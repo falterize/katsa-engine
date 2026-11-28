@@ -57,7 +57,7 @@ function PauseMenu:build()
         align = 'left',
     }, panel)
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0, 12, 0, 62 },
             size = { 1, -24, 0, 48 },
             text = 'Resume',
@@ -69,7 +69,7 @@ function PauseMenu:build()
         end)
     end
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0, 12, 0, 122 },
             size = { 1, -24, 0, 48 },
             text = 'Return to menu',

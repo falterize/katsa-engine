@@ -39,30 +39,6 @@ local descriptions = {
         tileSize = { visibleWhen = { key = 'fitMode', equals = 'Tile' } },
         tileOffset = { visibleWhen = { key = 'fitMode', equals = 'Tile' } },
     },
-    Button = {
-        imageColor = { visibleWhen = { key = 'image', present = true } },
-        imageTransparency = { visibleWhen = { key = 'image', present = true } },
-        fitMode = { visibleWhen = { key = 'image', present = true } },
-        pixel = { visibleWhen = { key = 'image', present = true } },
-        tileSize = {
-            visibleWhen = {
-                { key = 'image', present = true },
-                {
-                    key = 'fitMode',
-                    equals = 'Tile',
-                },
-            },
-        },
-        tileOffset = {
-            visibleWhen = {
-                { key = 'image', present = true },
-                {
-                    key = 'fitMode',
-                    equals = 'Tile',
-                },
-            },
-        },
-    },
     Decal3D = {
         textureSize = { visibleWhen = { key = 'mode', equals = 'Texture' } },
         textureOffset = { visibleWhen = { key = 'mode', equals = 'Texture' } },

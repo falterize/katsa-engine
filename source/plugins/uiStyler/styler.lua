@@ -3,9 +3,9 @@
 -- Selectors (specificity in brackets; later rules win ties):
 --   '*'               every node                      [0]
 --   'uicorner'        a bare lowercase word is a tag   [10]  (style files: assets/styles)
---   'Button'          a class (isA, so 'Frame' matches buttons too)  [1]
+--   'Label'           a class (isA, so 'Frame' matches labels too)  [1]
 --   '.primary'        a tag (node:addTag('primary'))  [10]
---   'Button.primary'  class and tag together          [11]
+--   'Label.primary'   class and tag together          [11]
 --   '#Search'         the node name                   [100]
 -- Rule values: plain values, '$token' (theme lookup), a table whose strings are resolved
 -- recursively, or function(tokens, node) -> value. Pseudo properties:

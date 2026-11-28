@@ -46,7 +46,7 @@ function Editor.open(workspace)
     local render
 
     local function button(text, x, y, width, fn, enabled)
-        local node = popup.ui:button({
+        local node = popup.ui:labelButton({
             position = { x, 4, 0, y },
             size = { width, -8, 0, 34 },
             text = text,

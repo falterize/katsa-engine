@@ -14,7 +14,11 @@ the interaction source). Signals on both: `press`, `release`, `click`, `cancel`,
 `(pointerId, target)`. Code can call `press(id)`, `release(id)`, `cancel(id)` and `click(id)`.
 
 ```lua
--- A text button: a Label with a Button2D inside.
+-- A text button: `ui:labelButton` builds a Label with the theme button look, a Button2D inside
+-- and the `button` tag (style all buttons with uiStyler's 'Label.button').
+local quit = ui:labelButton({ text = 'Quit' }, ui.content)
+
+-- The same by hand:
 local play = ui:create('Label', { text = 'Play', size = { 0, 160, 0, 48 } }, ui.content)
 ui:create('Button2D', {}, play):connect('click', function(id, target)
     startGame()

@@ -130,7 +130,7 @@ function Inspector.install(Workspace)
             local name, groupFields = group.name, group.fields
             do
                 do
-                    local node = self.ui:button({
+                    local node = self.ui:labelButton({
                         position = { 0, 6, 0, y },
                         size = { 1, -12, 0, 30 },
                         text = (self.categoryCollapsed[name] and '+ ' or '- ') .. name,
@@ -220,7 +220,7 @@ function Inspector.install(Workspace)
                                         and not field.colorMaximum
                                         and c
                                     or nil
-                                local button = self.ui:button({
+                                local button = self.ui:labelButton({
                                     position = compact and { 0.42, 0, 0, y }
                                         or {
                                             (c - 1) / count,

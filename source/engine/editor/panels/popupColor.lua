@@ -50,7 +50,7 @@ function PopupColor.install(Popup)
         )
         for i, c in ipairs(palette) do
             do
-                local node = self.ui:button({
+                local node = self.ui:labelButton({
                     position = { (i - 1) % 6 / 6, 4, 0, 40 + math.floor((i - 1) / 6) * 34 },
                     size = { 1 / 6, -8, 0, 30 },
                     text = '',

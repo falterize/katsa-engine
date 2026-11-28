@@ -19,7 +19,7 @@ local function build(scene)
     world:create('Label', { name = 'ScreenText', text = 'screen' }, surface)
     local ui = scene.root:find('World3D/World2D')
     world:create('Node2D', { name = 'Marker', position = { 3, 4 } })
-    ui:button({ name = 'CrateButton', text = 'Crate', size = { 0, 80, 0, 30 } }, ui.content)
+    ui:labelButton({ name = 'CrateButton', text = 'Crate', size = { 0, 80, 0, 30 } }, ui.content)
 end
 
 -- Scripts that run for every copy.

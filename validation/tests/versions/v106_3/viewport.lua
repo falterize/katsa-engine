@@ -16,7 +16,7 @@ function Viewport.run(tests, ui, density)
         scrollBarThickness = 12,
     }, inner.content)
     do
-        local node = inner:button({
+        local node = inner:labelButton({
             size = { 0, 600, 0, 500 },
             text = 'Viewport text',
             fontSize = 13,

@@ -17,7 +17,7 @@ root._world.environment.ambient = { 120, 140, 180 }
 root._world.environment.sky.enabled = false
 root:create('Mesh3D', { position = { 0, 10, 30 }, size = { 20, 20, 20 } })
 local overlay = root:create('World2D', { name = 'PreviewUI' })
-local preview = overlay:button({
+local preview = overlay:labelButton({
     position = { 0, 8, 1, -40 },
     size = { 0, 100, 0, 32 },
     text = 'Preview input',

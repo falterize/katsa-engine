@@ -100,7 +100,7 @@ function Navigation:buildMixer()
         align = 'left',
     }, scene.mixerPanel)
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 1, -10, 0, 8 },
             size = { 0, 80, 0, 36 },
             anchorPoint = { 1, 0 },
@@ -200,7 +200,7 @@ function Navigation:build()
             textScaled = true,
             maxTextSize = 18,
         }
-        local node = ui:button(settings, primary and header or scene.toolsPanel)
+        local node = ui:labelButton(settings, primary and header or scene.toolsPanel)
         node:connect('press', function()
             scene.audio:play('assets/audio/effects/click.wav', { group = 'ui', timeScaled = false })
             callback()
@@ -212,7 +212,7 @@ function Navigation:build()
         return x + width + 10
     end
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0.6, 8, 0, 6 },
             size = { 0.2, -12, 0, 42 },
             text = 'Tools',

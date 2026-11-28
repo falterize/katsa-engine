@@ -22,7 +22,6 @@ function Module.run(self)
     local frame = fieldSet(scene, 'Frame')
     local image = fieldSet(scene, 'ImageRect')
     local text = fieldSet(scene, 'Label')
-    local button = fieldSet(scene, 'Button')
     self:check(image.image and image.imageMode and image.pixelate, 'ImageRect lists image fields')
     self:check(
         not (image.text or image.fontSize or image.textColor),
@@ -37,7 +36,6 @@ function Module.run(self)
         not (frame.image or frame.imageMode or frame.pixelate or frame.text),
         'Frame lists neither image nor text fields'
     )
-    self:check(button.image and button.text, 'Button lists image and text fields')
     local Properties = require('source.engine.editor.inspectors.properties')
     local label = scene.root:find('World3D/World2D'):create('ImageRect', {}, scene.root:find('World3D/World2D').content)
     local ok, message = Properties.set(scene, label, { key = 'text', kind = 'string' }, 'hello')

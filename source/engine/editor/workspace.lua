@@ -53,7 +53,7 @@ function Workspace.new(scene)
         size = { 0, 56, 0, 3 },
         backgroundColor = { 0.3, 0.75, 1 },
     }, self.panel)
-    self.groupsButton = ui:button({
+    self.groupsButton = ui:labelButton({
         position = { 1, -110, 0, 8 },
         size = { 0, 78, 0, 32 },
         anchorPoint = { 1, 0 },
@@ -64,7 +64,7 @@ function Workspace.new(scene)
     self.groupsButton:connect('press', function()
         require('source.engine.editor.panels.groupEditor').open(self)
     end)
-    self.shaderLayersButton = ui:button({
+    self.shaderLayersButton = ui:labelButton({
         position = { 1, -196, 0, 8 },
         size = { 0, 82, 0, 32 },
         anchorPoint = { 1, 0 },
@@ -75,7 +75,7 @@ function Workspace.new(scene)
     self.shaderLayersButton:connect('press', function()
         require('source.engine.editor.panels.shaderLayers').open(self)
     end)
-    self.close = ui:button({
+    self.close = ui:labelButton({
         position = { 1, -12, 0, 8 },
         size = { 0, 90, 0, 32 },
         anchorPoint = { 1, 0 },
@@ -85,7 +85,7 @@ function Workspace.new(scene)
     self.close:connect('press', function()
         self:toggle(false)
     end)
-    self.search = ui:button({
+    self.search = ui:labelButton({
         position = { 0, 12, 0, 48 },
         size = { 1, -24, 0, 34 },
         text = 'Search nodes…',
@@ -140,7 +140,7 @@ function Workspace.new(scene)
     self.entry:connect('press', function()
         self:showKeyboard()
     end)
-    self.apply = ui:button({
+    self.apply = ui:labelButton({
         position = { 1, -170, 1, -40 },
         size = { 0, 76, 0, 32 },
         text = 'Apply',
@@ -151,7 +151,7 @@ function Workspace.new(scene)
     self.apply:connect('press', function()
         self:commit()
     end)
-    self.cancel = ui:button({
+    self.cancel = ui:labelButton({
         position = { 1, -88, 1, -40 },
         size = { 0, 76, 0, 32 },
         text = 'Cancel',
@@ -162,7 +162,7 @@ function Workspace.new(scene)
     self.cancel:connect('press', function()
         self:cancelEdit()
     end)
-    self.tab = ui:button({
+    self.tab = ui:labelButton({
         name = 'WorkspaceToggle',
         position = { 1, -8, 0, 6 },
         size = { 0.2, -12, 0, 42 },

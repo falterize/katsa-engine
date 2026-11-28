@@ -170,7 +170,7 @@ function Module.run(self)
     )
     local button
     for _, child in ipairs(entry.panel.children) do
-        if child:isA('Button') then
+        if rawget(child, '_button2D') then
             button = child
             break
         end

@@ -1,13 +1,13 @@
 local UI = require('source.engine.ui')
 return function(test, scene)
     local ui = UI.new(32, 32, scene.resources)
-    local a = ui:button({ width = 32, height = 32, color = { 1, 0, 0, 1 }, zIndex = 2 }, ui.content)
-    local b = ui:button({ width = 32, height = 32, color = { 0, 1, 0, 1 }, zIndex = 1 }, ui.content)
+    local a = ui:labelButton({ width = 32, height = 32, color = { 1, 0, 0, 1 }, zIndex = 2 }, ui.content)
+    local b = ui:labelButton({ width = 32, height = 32, color = { 0, 1, 0, 1 }, zIndex = 1 }, ui.content)
     test:check(ui:hit(8, 8) == a, 'CanvasGroup zIndex orders drawing and picking consistently')
     a.zIndex = 0
     test:check(ui:hit(8, 8) == b, 'Runtime zIndex edits reorder UI')
     test:check(not pcall(function()
-        ui:button({ width = 8, height = 8 })
+        ui:labelButton({ width = 8, height = 8 })
     end), 'UI creation rejects missing parents')
     test:check(not pcall(function()
         a.parent = ui

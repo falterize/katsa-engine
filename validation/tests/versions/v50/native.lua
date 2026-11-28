@@ -12,7 +12,7 @@ return function(test)
         ui.content
     )
     local group = ui:canvasGroup({ position = { 0, 10, 0, 30 }, size = { 0, 120, 0, 120 } }, scroll)
-    local button = ui:button({
+    local button = ui:labelButton({
         position = { 0, 10, 0, 10 },
         size = { 0, 60, 0, 30 },
         backgroundColor = { 0, 1, 0 },
@@ -65,7 +65,7 @@ return function(test)
         { size = { 0, 100, 0, 60 }, automaticLength = true, contentPadding = 10 },
         ui.content
     )
-    local a = ui:button({ position = { 0, 0, 0, 100 }, size = { 0, 30, 0, 40 } }, auto)
+    local a = ui:labelButton({ position = { 0, 0, 0, 100 }, size = { 0, 30, 0, 40 } }, auto)
     ui:layout()
     test:check(auto.length == 150, 'Automatic Length measures position, size and trailing padding')
     local count = auto._lengthCalculations

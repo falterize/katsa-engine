@@ -41,7 +41,7 @@ return function(test)
         length = 400,
     }, ui.content)
     local button =
-        ui:create('Button', { x = 10, y = 220, width = 100, height = 40, text = 'Scroll' }, panel)
+        ui:labelButton({ x = 10, y = 220, width = 100, height = 40, text = 'Scroll' }, panel)
     ui:create('UICorner', { cornerRadius = 18 }, button)
     ui:layout()
     test:check(

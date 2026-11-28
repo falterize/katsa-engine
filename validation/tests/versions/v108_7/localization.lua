@@ -45,7 +45,7 @@ function Tests.run(tester)
     local ui = world:create('World2D', { width = 320, height = 240 })
     local params = { count = 2 }
     local label = ui:create('Label', { textKey = 'items', textParams = params, size = { 0, 200, 0, 30 } }, ui.content)
-    local button = ui:create('Button', { textKey = 'menu.play', size = { 0, 100, 0, 30 } }, ui.content)
+    local button = ui:labelButton({ textKey = 'menu.play', size = { 0, 100, 0, 30 } }, ui.content)
     ui:draw()
     tester:check(label.text == '2 предмета' and button.text == 'Играть', 'Label and Button follow textKey')
     params.count = 5

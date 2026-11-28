@@ -72,11 +72,11 @@ function Runtime:update()
         )
         local button
         for _, child in ipairs(panel.children[1].children) do
-            if child:isA('Button') then
+            if rawget(child, '_button2D') then
                 button = child
             end
         end
-        self:check(button:isA('Button'), 'Surface panel owns actual UI button')
+        self:check(button ~= nil, 'Surface panel owns actual UI button')
         local wx, wy, wz = Math.transform(panel.matrix, 0, -0.18, 0)
         local x, y = scene.camera:project({ wx, wy, wz })
         local hit = panel:hit(scene.world, scene.camera, x, y)
@@ -149,7 +149,7 @@ function Runtime:update()
             },
             onTop = true,
         })
-        board.ui:button({ size = { 1, 0, 1, 0 }, text = 'Behind' }, board)
+        board.ui:labelButton({ size = { 1, 0, 1, 0 }, text = 'Behind' }, board)
         board:update(scene.world, camera)
         board:refresh()
         scene.renderer.top[#scene.renderer.top + 1] = board

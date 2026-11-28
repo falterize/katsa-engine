@@ -14,7 +14,7 @@ function Tests.layers(tester)
     world.layerGroups:set('TestViewer', 'TestHidden', false)
     local camera = ui:create('Camera2D', { layerGroup = 'TestViewer' })
     local object = body(50, 50, 'Static')
-    local visual = ui:create('Button', { size = { 1, 0, 1, 0 }, layerGroup = 'TestHidden' }, object)
+    local visual = ui:labelButton({ size = { 1, 0, 1, 0 }, layerGroup = 'TestHidden' }, object)
     local x, y = ui:worldToScreen2D(50, 50)
     tester:check(
         not ui:layerVisible(visual) and ui:hit(x, y) ~= visual,
@@ -25,7 +25,7 @@ function Tests.layers(tester)
         ui:layerVisible(visual) and ui:hit(x, y) == visual,
         'Changing the camera layer restores its spatial UI'
     )
-    local hud = ui:button({ size = { 0, 60, 0, 40 }, layerGroup = 'TestHidden' }, ui.content)
+    local hud = ui:labelButton({ size = { 0, 60, 0, 40 }, layerGroup = 'TestHidden' }, ui.content)
     ui.layerGroup = 'TestViewer'
     tester:check(
         not ui:layerVisible(hud) and ui:hit(10, 10) ~= hud,
@@ -253,7 +253,7 @@ function Tests.scenes(tester)
     tester:check(empty._imageMissing, 'An empty ImageRect path renders without crashing')
     empty:destroy()
     local emptyButton =
-        scene.root:find('World3D/World2D'):create('Button', { image = '', size = { 0, 32, 0, 32 } }, scene.root:find('World3D/World2D').content)
+        scene.root:find('World3D/World2D'):create('ImageRect', { image = '', size = { 0, 32, 0, 32 } }, scene.root:find('World3D/World2D').content)
     scene:draw()
     tester:check(
         emptyButton._imageMissing,
@@ -365,7 +365,7 @@ function Tests.scenes(tester)
     )
     state.sprite.imageMode = 'XML'
     local button = scene.root:find('World3D/World2D'):create(
-        'Button',
+        'ImageRect',
         { imageMode = 'XML', xml = state.sprite.xml, size = { 0, 16, 0, 16 } },
         scene.root:find('World3D/World2D').content
     )

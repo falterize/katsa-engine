@@ -64,7 +64,7 @@ function Test:update()
             'Camera-free world does not capture world look or picking'
         )
         local fired = false
-        local button = scene.root:find('World3D/World2D'):button({
+        local button = scene.root:find('World3D/World2D'):labelButton({
             position = { 0, 400, 0, 80 },
             size = { 0, 100, 0, 40 },
             text = 'UI test',

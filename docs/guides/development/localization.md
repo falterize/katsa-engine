@@ -23,11 +23,11 @@ A key missing in the current language falls back to the `fallback` locale (defau
 
 ## In the UI
 
-`Label`, `Button` and `TextBox` have `textKey` and `textParams`; set them and the text follows the language,
+`Label` (and so a `labelButton`) and `TextBox` have `textKey` and `textParams`; set them and the text follows the language,
 also while the game runs:
 
 ```lua
-local more = ui:button({ textKey = 'lab.more' }, panel)
+local more = ui:labelButton({ textKey = 'lab.more' }, panel)
 more:connect('click', function() print('more') end)
 ui:text({ textKey = 'lab.items', textParams = params }, panel)   -- change params.count in place
 ```

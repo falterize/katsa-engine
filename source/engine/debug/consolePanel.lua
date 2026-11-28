@@ -33,7 +33,7 @@ function Panel.new(ui, parent)
     }
     for index, button in ipairs(buttons) do
         do
-            local node = ui:button({
+            local node = ui:labelButton({
                 position = { 0, 8 + (index - 1) * 88, 0, 8 },
                 size = { 0, 82, 0, 26 },
                 text = button[1],

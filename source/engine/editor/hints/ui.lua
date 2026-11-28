@@ -4,9 +4,6 @@
 local Common = require('./common')
 
 return {
-    Button = {
-        image = Common.shared.optionalImage,
-    },
     ImageRect = {
         image = Common.shared.optionalImage,
     },

@@ -104,7 +104,7 @@ function Tests:scrolling(ui, scale)
         scrollBarThickness = 12,
     }, ui.content)
     local clicks = 0
-    local child = ui:button({
+    local child = ui:labelButton({
         size = { 0, 600, 0, 500 },
         text = 'Content',
     }, frame)

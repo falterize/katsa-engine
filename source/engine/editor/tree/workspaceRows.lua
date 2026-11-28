@@ -107,7 +107,7 @@ function WorkspaceRows.install(Workspace)
             local item = self.rowPool[i]
             if not item then
                 item = {}
-                item.background = self.ui:button({
+                item.background = self.ui:labelButton({
                     size = { 0, width, 0, ROW - 2 },
                     fontSize = 13,
                     backgroundColor = ROW_COLOR,
@@ -117,7 +117,7 @@ function WorkspaceRows.install(Workspace)
                         self:select(item.row.node)
                     end
                 end)
-                item.fold = self.ui:button({
+                item.fold = self.ui:labelButton({
                     size = { 0, 24, 0, ROW - 6 },
                     fontSize = 15,
                     backgroundTransparency = 1,

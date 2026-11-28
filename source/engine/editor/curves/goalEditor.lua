@@ -14,7 +14,7 @@ local function clear(popup)
 end
 
 local function button(popup, text, x, y, w, callback)
-    local node = popup.ui:button({
+    local node = popup.ui:labelButton({
         position = { x, 4, 0, y },
         size = { w, -8, 0, 34 },
         text = text,

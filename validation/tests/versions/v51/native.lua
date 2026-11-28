@@ -345,7 +345,7 @@ return function(test)
     board.extentsOffsetWorldSpace = { 0, 0, 0 }
     board.anchorPoint = { 0.2, 0.7 }
     board:update(world, camera)
-    board.ui:button({ name = 'PanelButton', size = { 1, 0, 1, 0 }, text = '' }, board)
+    board.ui:labelButton({ name = 'PanelButton', size = { 1, 0, 1, 0 }, text = '' }, board)
     board:refresh()
     board:update(world, camera)
     local px, py, pz = M.transform(board.matrix, 0.15, 0.1, 0)
@@ -457,7 +457,7 @@ return function(test)
     check(count == 1, 'Closer object without detector blocks 3D interaction')
     blocker:destroy()
     local overlay =
-        ui:button({ position = { 0, 300, 0, 160 }, size = { 0, 40, 0, 40 } }, ui.content)
+        ui:labelButton({ position = { 0, 300, 0, 160 }, size = { 0, 40, 0, 40 } }, ui.content)
     input:press('touch', 320, 180)
     input:release('touch', 320, 180)
     check(count == 1, 'Screen UI input prevents underlying detector activation')

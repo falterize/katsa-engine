@@ -79,7 +79,6 @@ function Types.kind(node, key)
         key == 'tileSize'
         and (
             node:isA('ImageRect')
-            or node:isA('Button')
             or node:isA('Decal3D')
             or node:isA('SurfaceAppearance3D')
         )

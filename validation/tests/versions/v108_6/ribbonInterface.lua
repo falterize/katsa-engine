@@ -6,7 +6,7 @@ local Module = {}
 function Module.run(self)
     local buttons = {}
     local ui = {}
-    function ui:button(props)
+    function ui:labelButton(props)
         buttons[#buttons + 1] = props
         return props
     end
