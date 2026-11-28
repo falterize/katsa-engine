@@ -4,6 +4,7 @@
 --   '*'               every node                      [0]
 --   'uicorner'        a bare lowercase word is a tag   [10]  (style files: assets/styles)
 --   'Label'           a class (isA, so 'Frame' matches labels too)  [1]
+--   'Button2D'        a component class: nodes holding a Button2D  [1]
 --   '.primary'        a tag (node:addTag('primary'))  [10]
 --   'Label.primary'   class and tag together          [11]
 --   '#Search'         the node name                   [100]
@@ -44,12 +45,27 @@ local function parse(selector)
     return { class = class, tag = tag, name = name, specificity = specificity }
 end
 
+-- A class selector also matches a UI node that holds a non-UI component of that class
+-- ('Button2D' styles every node with a Button2D inside).
+local function hasComponent(node, class)
+    for _, child in ipairs(node.children) do
+        if child:isA(class) and not child:isA('UINode') then
+            return true
+        end
+    end
+    return false
+end
+
 local function matches(selector, node)
     if selector.name and node.name ~= selector.name then
         return false
     end
-    if selector.class and not node:isA(selector.class) then
-        return false
+    if selector.class then
+        -- The component itself is not styled, only the UI node that holds it.
+        local own = node:isA(selector.class) and node:isA('UINode')
+        if not own and not (node:isA('UINode') and hasComponent(node, selector.class)) then
+            return false
+        end
     end
     if selector.tag and not node:hasTag(selector.tag) then
         return false

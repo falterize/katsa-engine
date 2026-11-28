@@ -188,8 +188,6 @@ function UI:labelButton(settings, parent)
     end
     local node = self:create('Label', settings, parent)
     self:create('Button2D', {}, node)
-    -- Style every button at once with the `button` tag (uiStyler: 'Label.button').
-    node:addTag('button')
     return node
 end
 

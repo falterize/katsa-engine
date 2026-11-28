@@ -36,6 +36,24 @@ function Interaction.install(UI)
     end
     UI.buttonOf = buttonOf
 
+    -- A descendant that is only clickable through an ancestor's Button2D is part of that button:
+    -- the pointer goes to the UI node that owns the Button2D, where its signals are connected
+    -- (a Label button with title Labels inside). Other owners (Node2D, Body2D) keep the hit node.
+    local function asOwner(node)
+        if
+            node.interactive
+            or node.capture
+            or rawget(node, '_button2D')
+            or node:hasConnections('press')
+            or node:hasConnections('click')
+        then
+            return node
+        end
+        local button = buttonOf(node)
+        local owner = button and button.parent
+        return owner and owner:isA('UINode') and owner or node
+    end
+
     local function hit(list, x, y, px, py)
         list = require('source.engine.ui.layout.order').get(list)
         for i = #list, 1, -1 do
@@ -62,7 +80,7 @@ function Interaction.install(UI)
                 end
                 local found = inClip and hit(n.children, x, y, nx, ny)
                 if found then
-                    return found
+                    return asOwner(found)
                 end
                 if
                     inClip

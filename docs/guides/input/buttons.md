@@ -15,7 +15,7 @@ the interaction source). Signals on both: `press`, `release`, `click`, `cancel`,
 
 ```lua
 -- A text button: `ui:labelButton` builds a Label with the theme button look, a Button2D inside
--- and the `button` tag (style all buttons with uiStyler's 'Label.button').
+-- (uiStyler finds every button with the 'Button2D' selector).
 local quit = ui:labelButton({ text = 'Quit' }, ui.content)
 
 -- The same by hand:

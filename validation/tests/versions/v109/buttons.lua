@@ -19,7 +19,10 @@ function Module.run(self)
     button.includeDescendants = true
     ui:invalidate()
     ui:layout()
-    self:check(ui:hit(65, 20) == overflow, 'includeDescendants (the default) adds descendants overflowing the target')
+    self:check(ui:hit(65, 20) == label, 'includeDescendants adds overflowing descendants; the hit is the button node')
+    local title = ui:create('Label', { x = 2, y = 2, width = 20, height = 10, text = 'T' }, label)
+    ui:layout()
+    self:check(ui:hit(15, 15) == label, 'a title Label inside a button does not take the press')
     local seen = 0
     button:connect('click', function(id, target)
         seen = seen + (target == label and id == 'code' and 1 or 0)
