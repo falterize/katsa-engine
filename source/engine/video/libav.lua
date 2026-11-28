@@ -4,9 +4,9 @@
 --
 -- Supported: FFmpeg 5.1 or newer (libavcodec 59 and up). Only the leading fields of a few structs are
 -- declared, the ones whose layout did not change between 5.1 and 7.x (AVPacket, AVStream,
--- the head of AVFormatContext, the first two fields of AVCodecParameters). AVCodecParameters moved
--- coded_side_data in front of width/height with libavcodec 61 (FFmpeg 7.0), and AVFrame differs from
--- FFmpeg 8 on: both are declared twice. Everything else goes through function calls and AVOption getters.
+-- the head of AVFormatContext up to `streams`, the first two fields of AVCodecParameters). AVCodecParameters (coded_side_data) and
+-- AVFormatContext (stream groups, chapters) gained fields in front of the ones read here with
+-- FFmpeg 7.0 (libavcodec/libavformat 61), and AVFrame differs from FFmpeg 8 on: all are declared twice. Everything else goes through function calls and AVOption getters.
 local ffi = require('ffi')
 local Native = require('source.katsa.core.native')
 
@@ -46,6 +46,15 @@ typedef struct AVFormatContext {
     void* av_class; void* iformat; void* oformat; void* priv_data; void* pb; int ctx_flags;
     unsigned nb_streams; AVStream** streams; char* url; int64_t start_time; int64_t duration;
 } AVFormatContext;
+typedef struct AVFormatContextOld {
+    void* av_class; void* iformat; void* oformat; void* priv_data; void* pb; int ctx_flags;
+    unsigned nb_streams; AVStream** streams; char* url; int64_t start_time; int64_t duration;
+} AVFormatContextOld;
+typedef struct AVFormatContextNew {
+    void* av_class; void* iformat; void* oformat; void* priv_data; void* pb; int ctx_flags;
+    unsigned nb_streams; AVStream** streams; unsigned nb_stream_groups; void** stream_groups;
+    unsigned nb_chapters; void** chapters; char* url; int64_t start_time; int64_t duration;
+} AVFormatContextNew;
 
 unsigned avformat_version(void);
 int avformat_open_input(AVFormatContext** ps, const char* url, void* fmt, void** options);
@@ -116,23 +125,32 @@ function Libav.load()
         return libraries or nil, failure
     end
     local loaded = {}
-    -- Dependencies first, in a fixed order. On Windows a DLL loaded by full path does not look in
-    -- its own folder for dependencies; it finds the ones already loaded by file name, so avutil
-    -- must come before swresample, avcodec, swscale and avformat.
-    for _, entry in ipairs({
-        { 'util', 'AVUtil' },
-        { 'resample', 'SWResample' },
-        { 'codec', 'AVCodec' },
-        { 'scale', 'SWScale' },
-        { 'format', 'AVFormat' },
-    }) do
-        local key, name = entry[1], entry[2]
-        local library, message = Native.load(name)
-        if not library then
-            libraries, failure = false, message
-            return nil, message
+    -- One merged library (Windows) answers for all five names; elsewhere they are separate files.
+    local merged, mergedMessage = Native.load('Video')
+    if not merged and Native.os() == 'Windows' then
+        libraries, failure = false, mergedMessage
+        return nil, mergedMessage
+    end
+    if merged then
+        for _, key in ipairs({ 'util', 'resample', 'codec', 'scale', 'format' }) do
+            loaded[key] = merged
         end
-        loaded[key] = library
+    else
+        for _, entry in ipairs({
+            { 'util', 'AVUtil' },
+            { 'resample', 'SWResample' },
+            { 'codec', 'AVCodec' },
+            { 'scale', 'SWScale' },
+            { 'format', 'AVFormat' },
+        }) do
+            local key, name = entry[1], entry[2]
+            local library, message = Native.load(name)
+            if not library then
+                libraries, failure = false, message
+                return nil, message
+            end
+            loaded[key] = library
+        end
     end
     local major = loaded.codec.avcodec_version() / 65536
     if major < 59 then
@@ -140,8 +158,10 @@ function Libav.load()
         failure = ('FFmpeg is too old (libavcodec %d); 5.1 or newer is needed'):format(major)
         return nil, failure
     end
-    -- FFmpeg 8 (avutil 60) dropped AVFrame.key_frame, which moved pts.
+    local formatMajor = loaded.format.avformat_version() / 65536
+    loaded.formatType = formatMajor >= 61 and 'AVFormatContextNew*' or 'AVFormatContextOld*'
     loaded.parametersType = major >= 61 and 'AVCodecParametersNew*' or 'AVCodecParametersOld*'
+    -- FFmpeg 8 (avutil 60) dropped AVFrame.key_frame, which moved pts.
     loaded.frameType = loaded.util.avutil_version() / 65536 >= 60 and 'AVFrameNew*' or 'AVFrameOld*'
     loaded.util.av_log_set_level(-8) -- quiet: no per-file chatter on stderr
     libraries = loaded

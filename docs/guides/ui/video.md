@@ -30,12 +30,16 @@ from a render callback. A video that is not drawn (hidden, off screen, panel out
 
 ## Formats and requirements
 
-FFmpeg is **not bundled**. Without its shared libraries a VideoFrame draws the checker and the
-console prints `VideoFrame: Cannot load AVUtil; tried: ...` once. On Windows download an FFmpeg
-"shared" build (the `avformat-61.dll`, `avcodec-61.dll`, `avutil-59.dll`, `swscale-8.dll`,
-`swresample-5.dll` family) and put the DLLs next to `luajit.exe` or the game `.exe`, in its `lib`
-folder, or in the folder named by the `KATSA_LIB_DIR` environment variable. On Linux install the
-FFmpeg packages (`libavformat`, `libavcodec`, `libswscale`, `libswresample`).
+FFmpeg is **not bundled**. Without it a VideoFrame draws the checker and the console prints
+`VideoFrame: Cannot load Video from [folders]; first error: ...` once (it lists the searched
+folders and the reason Windows gave).
+
+On Windows the engine needs one file, `katsa_video.dll`: a small LGPL FFmpeg with avformat, avcodec,
+swscale, swresample and avutil merged. Build it with the `ffmpeg` GitHub workflow
+(`.github/workflows/ffmpeg.yml`, run by hand, the `version` input picks the FFmpeg release) and
+put the DLL next to `luajit.exe` or the game `.exe`, in its `lib` folder, or in the folder named
+by the `KATSA_LIB_DIR` environment variable. On Linux and macOS the system libraries are used
+(`libavformat`, `libavcodec`, `libswscale`, `libswresample`).
 
 Decoding uses FFmpeg (libavformat, libavcodec, libswscale, libswresample, libavutil, 5.1 or newer)
 loaded as shared libraries through FFI, so MP4, MOV, MKV, WebM, AVI, OGV and the usual codecs
