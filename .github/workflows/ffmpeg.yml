@@ -20,6 +20,7 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
       - name: Tools
         run: sudo apt-get update && sudo apt-get install -y mingw-w64 nasm xz-utils
       - name: Source
@@ -38,28 +39,32 @@ jobs:
             --enable-demuxer=mov,matroska,avi,ogg,mp3,wav,flac,aac,mpegts,flv \
             --enable-parser=h264,hevc,vp8,vp9,aac,mpegaudio,vorbis,opus,mpeg4video,flac \
             --enable-decoder=h264,hevc,vp8,vp9,theora,mpeg4,mpeg2video,aac,mp3,mp3float,vorbis,opus,flac,pcm_s16le,pcm_s24le,pcm_f32le \
-            --extra-ldflags=-static-libgcc
+            --extra-cflags='-ffunction-sections -fdata-sections' --extra-ldflags=-static-libgcc
       - name: Build
         working-directory: ffmpeg
         run: make -j"$(nproc)" && make install
-      # Every FFmpeg object goes into one DLL (--whole-archive keeps the exported API complete);
-      # the C runtime is linked statically so only Windows system DLLs remain as imports.
+      # The five static libraries are linked into one DLL that exports only the functions the
+      # engine declares (tools/native/videoExports.py); the linker drops everything unreachable
+      # from them. The C runtime is linked statically so only Windows system DLLs remain imports.
       - name: Merge into katsa_video.dll
         run: |
           mkdir -p pack
-          cd out/lib
-          x86_64-w64-mingw32-gcc -shared -o ../../pack/katsa_video.dll \
-            -Wl,--export-all-symbols -Wl,--whole-archive \
-            libavformat.a libavcodec.a libswscale.a libswresample.a libavutil.a \
-            -Wl,--no-whole-archive -static-libgcc -lbcrypt -lole32 -luser32 -lws2_32 -lm
-          x86_64-w64-mingw32-strip --strip-unneeded ../../pack/katsa_video.dll
+          python3 tools/native/videoExports.py > katsa_video.def
+          x86_64-w64-mingw32-gcc -shared -o pack/katsa_video.dll katsa_video.def \
+            out/lib/libavformat.a out/lib/libavcodec.a out/lib/libswscale.a \
+            out/lib/libswresample.a out/lib/libavutil.a \
+            -Wl,--gc-sections -static-libgcc -lbcrypt -lole32 -luser32 -lws2_32 -lm
+          x86_64-w64-mingw32-strip --strip-unneeded pack/katsa_video.dll
       - name: Verify the DLL
         run: |
           cd pack
           x86_64-w64-mingw32-objdump -p katsa_video.dll > dump.txt
-          for symbol in avformat_open_input avcodec_send_packet avutil_version sws_scale swr_convert \
-              av_opt_get_chlayout avformat_seek_file; do
+          for symbol in $(sed -n 's/^    //p' ../katsa_video.def); do
             grep -qw "$symbol" dump.txt || { echo "missing export $symbol"; exit 1; }
+          done
+          # Components are found through tables; make sure the linker kept the ones we need.
+          for text in 'H.264 / AVC' 'AAC (Advanced Audio Coding)' 'matroska,webm' 'mov,mp4,m4a,3gp,3g2,mj2' 'Vorbis'; do
+            strings -a katsa_video.dll | grep -qF "$text" || { echo "component missing: $text"; exit 1; }
           done
           echo "Imports:"; grep 'DLL Name' dump.txt
           if grep 'DLL Name' dump.txt | grep -viE 'KERNEL32|msvcrt|USER32|bcrypt|ole32|WS2_32|api-ms-win'; then
