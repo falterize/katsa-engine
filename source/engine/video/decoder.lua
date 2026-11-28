@@ -104,9 +104,10 @@ function Decoder.open(path, options)
         self.height = limit
     end
     -- Both streams count from the container's start time.
-    local start = format.start_time ~= Libav.NOPTS and tonumber(format.start_time) / 1e6 or 0
+    local view = ffi.cast(lib.formatType, format)
+    local start = view.start_time ~= Libav.NOPTS and tonumber(view.start_time) / 1e6 or 0
     self.origin = start
-    self.duration = format.duration ~= Libav.NOPTS and tonumber(format.duration) / 1e6 or 0
+    self.duration = view.duration ~= Libav.NOPTS and tonumber(view.duration) / 1e6 or 0
     local frames = tonumber(self.video.stream.nb_frames)
     self.fps = frames > 0 and self.duration > 0 and frames / self.duration or 30
     self.hasAudio = self.audio ~= nil
