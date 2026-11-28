@@ -16,6 +16,8 @@ env:
 jobs:
   windows:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Tools
         run: sudo apt-get update && sudo apt-get install -y mingw-w64 nasm xz-utils
@@ -50,3 +52,13 @@ jobs:
         with:
           name: ffmpeg-windows-x64
           path: ffmpeg-windows-x64.zip
+      # Also kept on a branch so the DLLs can be fetched with git (raw link or clone) without
+      # opening the Actions page.
+      - name: Publish on the ffmpeg-windows branch
+        run: |
+          git config --global user.name 'github-actions'
+          git config --global user.email 'actions@users.noreply.github.com'
+          mkdir publish && cd publish && git init -q -b ffmpeg-windows
+          cp ../ffmpeg-windows-x64.zip .
+          git add . && git commit -qm "FFmpeg ${{ inputs.version || '7.1.1' }} LGPL, Windows x64 (decoders for VideoFrame)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ffmpeg-windows
