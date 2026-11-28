@@ -4,8 +4,9 @@
 --
 -- Supported: FFmpeg 5.1 or newer (libavcodec 59 and up). Only the leading fields of a few structs are
 -- declared, the ones whose layout did not change between 5.1 and 7.x (AVPacket, AVStream,
--- AVCodecParameters, the head of AVFormatContext); AVFrame differs from FFmpeg 8 on and is declared
--- twice. Everything else goes through function calls and AVOption getters.
+-- the head of AVFormatContext, the first two fields of AVCodecParameters). AVCodecParameters moved
+-- coded_side_data in front of width/height with libavcodec 61 (FFmpeg 7.0), and AVFrame differs from
+-- FFmpeg 8 on: both are declared twice. Everything else goes through function calls and AVOption getters.
 local ffi = require('ffi')
 local Native = require('source.katsa.core.native')
 
@@ -24,10 +25,19 @@ typedef struct AVFrameNew {
     int nb_samples; int format; int pict_type; AVRational sample_aspect_ratio; int64_t pts;
 } AVFrameNew;
 typedef struct AVCodecParameters {
+    int codec_type; int codec_id;
+} AVCodecParameters;
+typedef struct AVCodecParametersOld {
     int codec_type; int codec_id; uint32_t codec_tag; uint8_t* extradata; int extradata_size;
     int format; int64_t bit_rate; int bits_per_coded_sample; int bits_per_raw_sample; int profile;
     int level; int width; int height;
-} AVCodecParameters;
+} AVCodecParametersOld;
+typedef struct AVCodecParametersNew {
+    int codec_type; int codec_id; uint32_t codec_tag; uint8_t* extradata; int extradata_size;
+    void* coded_side_data; int nb_coded_side_data;
+    int format; int64_t bit_rate; int bits_per_coded_sample; int bits_per_raw_sample; int profile;
+    int level; int width; int height;
+} AVCodecParametersNew;
 typedef struct AVStream {
     void* av_class; int index; int id; AVCodecParameters* codecpar; void* priv_data;
     AVRational time_base; int64_t start_time; int64_t duration; int64_t nb_frames; int disposition;
@@ -131,6 +141,7 @@ function Libav.load()
         return nil, failure
     end
     -- FFmpeg 8 (avutil 60) dropped AVFrame.key_frame, which moved pts.
+    loaded.parametersType = major >= 61 and 'AVCodecParametersNew*' or 'AVCodecParametersOld*'
     loaded.frameType = loaded.util.avutil_version() / 65536 >= 60 and 'AVFrameNew*' or 'AVFrameOld*'
     loaded.util.av_log_set_level(-8) -- quiet: no per-file chatter on stderr
     libraries = loaded
