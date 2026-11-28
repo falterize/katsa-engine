@@ -3,6 +3,7 @@
 Per-version notes. Test results and logs for each release live in Git history and tags.
 
 ## v109
+- Native library load errors name the searched folders and the first loader reason (a missing file and a missing dependency now read differently), so a video "FFmpeg libraries are not available" message says where to put the DLLs.
 
 - The `Button` UI class is gone: a text button is a `Label` with a `Button2D` inside. `UI:button` became `UI:labelButton(settings, parent)` (Label, theme button background when none is given, and a `Button2D` child; uiStyler's `'Button2D'` selector restyles all buttons). An image button is an `ImageRect` with a `Button2D`. No alias for the old class. Scenes, tests, uiStyler rules and docs use the new form.
 - `ClickDetector3D` is now `Button3D`, with `includeDescendants` (default on, as before). New `Button2D`: an invisible component that makes its parent (a UI node, `Node2D`, `Body2D`, any node of a screen World2D) clickable, with the same `enabled`, `priority`, `includeDescendants` and press/release/click/cancel signals; both share `components/interaction/pointerVerbs.lua`. Guide: `docs/guides/input/buttons.md`. The nightPlayer fixture archive was updated to the new name.
