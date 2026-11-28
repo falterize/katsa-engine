@@ -3,6 +3,7 @@
 Per-version notes. Test results and logs for each release live in Git history and tags.
 
 ## v109
+- FFmpeg libraries load in dependency order (avutil first). Windows does not resolve a DLL's dependencies from its own folder when it is loaded by full path, so the random `pairs` order could fail with the libraries in `lib/`.
 - Native library load errors name the searched folders and the first loader reason (a missing file and a missing dependency now read differently), so a video "FFmpeg libraries are not available" message says where to put the DLLs.
 
 - The `Button` UI class is gone: a text button is a `Label` with a `Button2D` inside. `UI:button` became `UI:labelButton(settings, parent)` (Label, theme button background when none is given, and a `Button2D` child; uiStyler's `'Button2D'` selector restyles all buttons). An image button is an `ImageRect` with a `Button2D`. No alias for the old class. Scenes, tests, uiStyler rules and docs use the new form.
