@@ -150,7 +150,7 @@ function Native.load(name)
     local names = assert(candidates[name],
         'Unknown native library: ' .. tostring(name))[Native.os()]
         or {}
-    local tried = {}
+    local tried, reasons = {}, {}
     local directories = {}
     local override = os.getenv('KATSA_LIB_DIR')
     if override and override ~= '' then
@@ -168,6 +168,7 @@ function Native.load(name)
                 Native.cache[name], Native.paths[name] = library, path
                 return library
             end
+            reasons[#reasons + 1] = tostring(library):match('[^\r\n]*')
         end
     end
     for _, file in ipairs(names) do
@@ -179,7 +180,19 @@ function Native.load(name)
         end
     end
     Native.cache[name] = false
-    return nil, 'Cannot load ' .. name .. '; tried: ' .. table.concat(tried, ', ')
+    -- Folders first: the message is shown in a narrow status line and cut at the end. The first
+    -- loader reason tells "file missing" from "a dependency of the file is missing".
+    local folders = {}
+    for _, directory in ipairs(directories) do
+        folders[#folders + 1] = directory
+    end
+    return nil,
+        ('Cannot load %s from [%s]; first error: %s; tried: %s'):format(
+            name,
+            table.concat(folders, ', '),
+            reasons[1] or 'none',
+            table.concat(tried, ', ')
+        )
 end
 
 function Native.require(name)
