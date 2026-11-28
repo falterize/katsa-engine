@@ -14,6 +14,8 @@ Libraries (all of them when none is named):
     katsa_box2d    Box2D bridge (native/src/box2d/*.cpp + vendor/box2d)
     katsa_net      ENet bridge (native/src/net/*.c + vendor/enet)
     katsa_threads  OS threads, message queues and shared memory for actors (native/src/threads/*.c)
+    katsa_video    Windows only: the prebuilt FFmpeg DLL for VideoFrame, fetched (not compiled) from
+                   the `ffmpeg-windows` branch that the `ffmpeg` GitHub workflow publishes
     host           the katsa executable (native/src/host/*.c); built only when named or when
                    LUAJIT_PREFIX (linux, macos) / LUAJIT_WIN_LIB (windows) is set
 
@@ -29,9 +31,11 @@ See docs/guides/katsa/building.md.
 import os
 import pathlib
 import platform
+import io
 import shutil
 import subprocess
 import sys
+import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SRC = ROOT / 'native' / 'src'
@@ -61,7 +65,7 @@ THREADS_FLAGS = ['-O2', '-fvisibility=hidden', '-I' + str(SRC)]
 # android.c compiles to nothing off Android; Android builds the host with CMake instead.
 HOST_SOURCES = sorted((SRC / 'host').glob('*.c'))
 
-LIBRARIES = ['katsa_native', 'katsa_box2d', 'katsa_net', 'katsa_threads', 'host']
+LIBRARIES = ['katsa_native', 'katsa_box2d', 'katsa_net', 'katsa_threads', 'katsa_video', 'host']
 
 
 # Helpers ----------------------------------------------------------------------------------------
@@ -154,6 +158,27 @@ def build_threads(tc, out, target):
          '-o', tc.library(out, 'katsa_threads')])
 
 
+VIDEO_BRANCH = 'ffmpeg-windows'
+VIDEO_ARCHIVE = 'katsa-video-windows-x64.zip'
+
+
+def build_video(tc, out, target):
+    """Windows: copies katsa_video.dll (FFmpeg, one DLL) out of the `ffmpeg-windows` branch.
+
+    FFmpeg is built by the `ffmpeg` GitHub workflow (.github/workflows/ffmpeg.yml), which keeps
+    the result as a zip on that branch; the other systems load the system FFmpeg instead.
+    """
+    if target != 'windows':
+        print('Skipped katsa_video: ' + target + ' uses the system FFmpeg libraries')
+        return
+    print('git fetch origin ' + VIDEO_BRANCH)
+    subprocess.run(['git', 'fetch', '--depth', '1', 'origin', VIDEO_BRANCH], cwd=ROOT, check=True)
+    archive = subprocess.run(['git', 'show', 'FETCH_HEAD:' + VIDEO_ARCHIVE], cwd=ROOT,
+                             check=True, stdout=subprocess.PIPE).stdout
+    with zipfile.ZipFile(io.BytesIO(archive)) as package:
+        package.extractall(out)
+
+
 def build_host(tc, out, target, required):
     """The executable links LuaJIT statically and exports its C API for katsa_threads.
 
@@ -199,6 +224,7 @@ BUILDERS = {
     'katsa_box2d': build_box2d,
     'katsa_net': build_net,
     'katsa_threads': build_threads,
+    'katsa_video': build_video,
 }
 
 

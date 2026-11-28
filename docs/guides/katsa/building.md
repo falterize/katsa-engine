@@ -21,6 +21,7 @@ The engine is Lua code (`source/`) on top of a small native layer:
 | `katsa_box2d` | 2D physics (Box2D) | built from `native/src/box2d` + `vendor/box2d` |
 | `katsa_net` | networking (ENet) | built from `native/src/net` + `vendor/enet` |
 | `katsa_threads` | worker threads for the Actor node | built from `native/src/threads` |
+| `katsa_video` | FFmpeg (one DLL) for `VideoFrame`, Windows only | `build.py windows` copies it from the `ffmpeg-windows` branch (built by the `ffmpeg` GitHub workflow); other systems use the system FFmpeg |
 | SDL2 | window, OpenGL context, input | downloaded (see each platform) |
 | OpenAL Soft | audio | downloaded |
 | FreeType (optional) | alternative font renderer | downloaded; the built-in one is used when absent |
@@ -106,7 +107,8 @@ python tools\native\build.py windows
 ```
 
 Result in `build\native\windows\`: `katsa_native.dll`, `katsa_box2d.dll`, `katsa_net.dll`,
-`katsa_threads.dll`. A warning from `stb_vorbis` is harmless. To rebuild only some of them, name them:
+`katsa_threads.dll` and `katsa_video.dll` (FFmpeg, fetched with `git` from the `ffmpeg-windows` branch,
+so the folder needs the `origin` remote and network access to GitHub). A warning from `stb_vorbis` is harmless. To rebuild only some of them, name them:
 `python tools\native\build.py windows net threads` ([reference](#buildpy-reference)).
 
 ### 3. Add SDL2 and OpenAL Soft
@@ -284,7 +286,7 @@ python tools/native/build.py <target> [library ...]
 | --- | --- |
 | `<target>` | `windows`, `linux`, `macos` or `android` |
 | no library | build all libraries; the host only when its LuaJIT variable is set |
-| `katsa_native`, `katsa_box2d`, `katsa_net`, `katsa_threads`, `host` | build only these |
+| `katsa_native`, `katsa_box2d`, `katsa_net`, `katsa_threads`, `katsa_video`, `host` | build (or, for `katsa_video`, fetch) only these |
 | `net`, `katsa_net.c`, `--katsa_net.c` | the same as `katsa_net` (prefix and extension are optional) |
 | a source file name (`font.c`, `joint.cpp`, `lan.c`, `actor.c`) | the library that file belongs to |
 
