@@ -32,7 +32,7 @@ jobs:
           ./configure --arch=x86_64 --target-os=mingw32 --cross-prefix=x86_64-w64-mingw32- \
             --prefix="$PWD/../out" --enable-static --disable-shared \
             --disable-programs --disable-doc --disable-network --disable-everything \
-            --disable-avfilter --disable-avdevice --disable-postproc \
+            --disable-avfilter --disable-avdevice \
             --disable-iconv --disable-zlib --disable-bzlib --disable-lzma --disable-schannel \
             --enable-protocol=file \
             --enable-demuxer=mov,matroska,avi,ogg,mp3,wav,flac,aac,mpegts,flv \
