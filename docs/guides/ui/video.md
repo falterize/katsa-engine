@@ -30,6 +30,13 @@ from a render callback. A video that is not drawn (hidden, off screen, panel out
 
 ## Formats and requirements
 
+FFmpeg is **not bundled**. Without its shared libraries a VideoFrame draws the checker and the
+console prints `VideoFrame: Cannot load AVUtil; tried: ...` once. On Windows download an FFmpeg
+"shared" build (the `avformat-61.dll`, `avcodec-61.dll`, `avutil-59.dll`, `swscale-8.dll`,
+`swresample-5.dll` family) and put the DLLs next to `luajit.exe` or the game `.exe`, in its `lib`
+folder, or in the folder named by the `KATSA_LIB_DIR` environment variable. On Linux install the
+FFmpeg packages (`libavformat`, `libavcodec`, `libswscale`, `libswresample`).
+
 Decoding uses FFmpeg (libavformat, libavcodec, libswscale, libswresample, libavutil, 5.1 or newer)
 loaded as shared libraries through FFI, so MP4, MOV, MKV, WebM, AVI, OGV and the usual codecs
 (H.264, H.265, VP8, VP9, AV1, Theora, MPEG-4) work when the libraries are present. Use LGPL

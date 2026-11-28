@@ -99,6 +99,8 @@ function Class:stop()
     self.time = 0
 end
 
+local reported = {}
+
 local function load(self, ui)
     unload(self)
     local source = self.source
@@ -123,6 +125,11 @@ local function load(self, ui)
     })
     if not created then
         rawset(self, '_failure', message)
+        -- Once per distinct reason: every VideoFrame of a scene fails the same way.
+        if not reported[message] then
+            reported[message] = true
+            katsa.log.write('warn', 'VideoFrame: ' .. tostring(message), 'video')
+        end
         local journal = ui.resources.store and ui.resources.store.journal
         if journal then
             journal:record('Resources', 'Video: ' .. tostring(message), self, source)
