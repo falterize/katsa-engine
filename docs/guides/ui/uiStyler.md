@@ -13,7 +13,7 @@ styler:defineTheme('dark', UIStyler.themes.dark)     -- tokens: plugins/uiStyler
 styler:defineTheme('light', UIStyler.themes.light)
 styler:sheet({
     { 'Frame.toolbar', { backgroundColor = '$toolbar', stroke = { color = '$border', thickness = 1 } } },
-    { 'Label.button', { textColor = '$text', corner = '$corner' } },
+    { 'Button2D', { textColor = '$text', corner = '$corner' } },
     { 'Label.primary', { backgroundColor = '$accent' } },
     { '#Search', { textColor = '$muted' } },
 })
