@@ -106,13 +106,17 @@ function Libav.load()
         return libraries or nil, failure
     end
     local loaded = {}
-    for key, name in pairs({
-        util = 'AVUtil',
-        codec = 'AVCodec',
-        format = 'AVFormat',
-        scale = 'SWScale',
-        resample = 'SWResample',
+    -- Dependencies first, in a fixed order. On Windows a DLL loaded by full path does not look in
+    -- its own folder for dependencies; it finds the ones already loaded by file name, so avutil
+    -- must come before swresample, avcodec, swscale and avformat.
+    for _, entry in ipairs({
+        { 'util', 'AVUtil' },
+        { 'resample', 'SWResample' },
+        { 'codec', 'AVCodec' },
+        { 'scale', 'SWScale' },
+        { 'format', 'AVFormat' },
     }) do
+        local key, name = entry[1], entry[2]
         local library, message = Native.load(name)
         if not library then
             libraries, failure = false, message
