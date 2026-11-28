@@ -102,8 +102,7 @@ local resources = {
 local UI = require('source.engine.ui')
 
 local ui = UI.new(400, 240, resources)
-local button = ui:create(
-    'Button',
+local button = ui:labelButton(
     { x = 20, y = 30, width = 180, height = 60, text = 'Gradient', color = { 1, 1, 1, 1 } },
     ui.content
 )

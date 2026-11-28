@@ -1,5 +1,6 @@
 local ipairs = require('../math.array').ipairs
 local pairs = require('../math.array').pairs
+local unpack = require('../math.array').unpack
 local Node = require('../nodes')
 require('./nodes')
 
@@ -175,8 +176,21 @@ function UI:video(settings, parent)
     return self:create('VideoFrame', settings, parent)
 end
 
-function UI:button(settings, parent)
-    return self:create('Button', settings, parent)
+-- A clickable text: a Label with the theme's button look and a Button2D inside. Connect
+-- `press`/`click` on the returned Label, or on its Button2D child (`node._button2D`).
+function UI:labelButton(settings, parent)
+    settings = settings or {}
+    if settings.backgroundColor == nil then
+        settings.backgroundColor = { unpack(require('source.engine.ui.theme').button) }
+        if settings.backgroundTransparency == nil then
+            settings.backgroundTransparency = 0
+        end
+    end
+    local node = self:create('Label', settings, parent)
+    self:create('Button2D', {}, node)
+    -- Style every button at once with the `button` tag (uiStyler: 'Label.button').
+    node:addTag('button')
+    return node
 end
 
 function UI:slider(settings, parent)

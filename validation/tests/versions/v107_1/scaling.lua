@@ -25,7 +25,7 @@ function Tests.run(tester)
         size = { 20, 12 },
         scale = { 0.75, 1.4 },
     }, item)
-    local visual = ui:create('Button', {
+    local visual = ui:labelButton({
         size = { 1, 0, 1, 0 },
         backgroundColor = { 1, 0, 0 },
         text = '',

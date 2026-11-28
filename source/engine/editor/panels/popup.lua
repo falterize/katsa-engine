@@ -27,7 +27,7 @@ function Popup.new(workspace, field)
             _noOffscreen = true,
         })
     do
-        local node = self.ui:button({
+        local node = self.ui:labelButton({
             size = { 1, 0, 1, 0 },
             text = '',
             backgroundColor = { 0, 0, 0 },
@@ -65,7 +65,7 @@ function Popup.new(workspace, field)
         align = 'left',
     }, self.panel)
     do
-        local node = self.ui:button({
+        local node = self.ui:labelButton({
             position = { 0, 10, 1, -38 },
             size = { 0.5, -15, 0, 32 },
             name = 'Confirm',
@@ -78,7 +78,7 @@ function Popup.new(workspace, field)
         end)
     end
     do
-        local node = self.ui:button({
+        local node = self.ui:labelButton({
             position = { 0.5, 5, 1, -38 },
             size = { 0.5, -15, 0, 32 },
             name = 'Cancel',

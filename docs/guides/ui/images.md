@@ -1,6 +1,6 @@
 # Shared image component and viewport resolution
 
-UI ImageRect and image-bearing Button use imageMode and the shared component.
+UI ImageRect uses imageMode and the shared component.
 
 | Mode | Settings and units |
 | --- | --- |
@@ -85,13 +85,13 @@ playback:update(dt)
 
 `playback:pause()` allows manual frame selection while retaining the clip state.
 The convenience `Xml.load(resources, path, target)` sets XML mode/path and creates
-playback. ImageRect and image-bearing Button share this mode; SurfaceAppearance3D
+playback. ImageRect shares this mode; SurfaceAppearance3D
 uses the manifest image as its color map and the same grid for its UV modes.
 Decal3D uses the same imageMode API; its legacy mode property remains synchronized.
 
 ## Missing assets
 
-An absent/empty ImageRect image, an explicitly empty image-bearing Button,
+An absent/empty ImageRect image, an explicitly empty ImageRect,
 a missing path or an undecodable image displays an opaque black/purple checker.
 Ordinary text-only buttons keep their normal appearance. Missing XML image files
 use the complete checker and bypass frame-dimension validation of the substitute;

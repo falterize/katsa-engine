@@ -4,8 +4,8 @@
 --   local styler = UIStyler.new(scene.root:find('World3D/World2D'))
 --   styler:defineTheme('dark', UIStyler.themes.dark)
 --   styler:defineTheme('light', UIStyler.themes.light)
---   styler:rule('Button', { backgroundColor = '$button', textColor = '$text', corner = '$corner' })
---   styler:rule('Button.primary', { backgroundColor = '$accent' })      -- class + tag
+--   styler:rule('Label.button', { backgroundColor = '$button', textColor = '$text', corner = '$corner' })
+--   styler:rule('Label.primary', { backgroundColor = '$accent' })      -- class + tag
 --   styler:rule('#Search', { stroke = { color = '$border', thickness = 1 } })
 --   styler:setTheme('dark')           -- resolves tokens and styles every tracked root
 --   styler:apply(panel)               -- style a new subtree later

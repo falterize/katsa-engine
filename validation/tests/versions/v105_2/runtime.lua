@@ -27,7 +27,7 @@ end
 function Tests:display()
     local resources = self.manager.resources:scope()
     local ui = UI.new(1280, 720, resources)
-    local button = ui:button(
+    local button = ui:labelButton(
         { position = { 0, 20, 0, 30 }, size = { 0, 100, 0, 48 }, text = 'Logical pixels' },
         ui.content
     )

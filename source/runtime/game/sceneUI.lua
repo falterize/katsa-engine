@@ -6,7 +6,7 @@ local Methods = {}
 function Methods:buildUI()
     self.cameraButtons = {}
     for i, label in ipairs({ 'UP', 'DOWN' }) do
-        local node = self._ui:button({
+        local node = self._ui:labelButton({
             position = { 0, 1120, 0, 490 + (i - 1) * 80 },
             size = { 0, 130, 0, 62 },
 

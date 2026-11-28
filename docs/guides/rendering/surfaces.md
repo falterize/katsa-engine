@@ -42,7 +42,7 @@ local panel = world:create('SurfaceUI', {
     interactable = true,
     onTop = false,
 }, box)
-local activate = panel.ui:create('Button', {
+local activate = panel.ui:labelButton({
     position = { 0.5, 0, 0.5, 0 },
     size = { 0.8, 0, 0.4, 0 },
     anchorPoint = { 0.5, 0.5 },

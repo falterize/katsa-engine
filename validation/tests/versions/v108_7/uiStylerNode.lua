@@ -30,7 +30,7 @@ function Tests:draw()
     local before = first and first.backgroundColor
     local button
     for _, candidate in ipairs(self.host.root:find('World3D/World2D').content:getDescendants()) do
-        if candidate.className == 'Button' and candidate.text == 'Help' then
+        if rawget(candidate, '_button2D') and candidate.text == 'Help' then
             button = candidate
         end
     end

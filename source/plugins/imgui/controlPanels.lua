@@ -14,13 +14,18 @@ local ControlPanels = {}
 local WIDTH = 360
 local AUTO_RESIZE = 64
 
+-- A Label with a Button2D inside (see UI:labelButton) is a button.
+local function isButton(node)
+    return node:isA('Label') and rawget(node, '_button2D') ~= nil
+end
+
 -- Flattens visible widgets of a panel in order: Button, Slider, TextBox, Label.
 local function collect(node, list)
     for _, child in ipairs(node.children or {}) do
         if child.visible ~= false and not child.destroyed then
             if child:isA('Slider') or child:isA('TextBox') then
                 list[#list + 1] = child
-            elseif child:isA('Button') then
+            elseif isButton(child) then
                 if tostring(child.text or '') ~= '' then
                     list[#list + 1] = child
                 end
@@ -130,7 +135,7 @@ local function drawList(ig, list)
                     node.onTextChanged(node)
                 end
             end
-        elseif node:isA('Button') and not node:isA('TextBox') then
+        elseif isButton(node) and not node:isA('TextBox') then
             if isToggle(node) then
                 drawChecks(ig, node)
             else
@@ -138,7 +143,7 @@ local function drawList(ig, list)
                 local group = { node }
                 while
                     list[i + 1]
-                    and list[i + 1]:isA('Button')
+                    and isButton(list[i + 1])
                     and not isToggle(list[i + 1])
                     and top(list[i + 1]) == top(node)
                 do

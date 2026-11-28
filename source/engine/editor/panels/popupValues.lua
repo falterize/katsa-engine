@@ -9,7 +9,7 @@ function PopupValues.install(Popup)
         self.body.length = #self.field.options * 40
         for i, option in ipairs(self.field.options) do
             do
-                local node = self.ui:button({
+                local node = self.ui:labelButton({
                     position = { 0, 4, 0, (i - 1) * 40 },
                     size = { 1, -8, 0, 36 },
                     text = tostring(option),
@@ -100,7 +100,7 @@ function PopupValues.install(Popup)
         self.body.length = offset + #rows * 44
         for i, row in ipairs(rows) do
             do
-                local node = self.ui:button({
+                local node = self.ui:labelButton({
                     position = { 0, 4, 0, offset + (i - 1) * 44 },
                     size = { 1, -8, 0, 40 },
                     text = row.label,

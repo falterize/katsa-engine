@@ -10,7 +10,7 @@ end
 
 function Module.run(self)
     local ui = {}
-    for _, kind in ipairs({ 'container', 'button', 'text', 'scroll' }) do
+    for _, kind in ipairs({ 'container', 'labelButton', 'text', 'scroll' }) do
         ui[kind] = function(_, props)
             return node(props)
         end

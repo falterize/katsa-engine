@@ -20,7 +20,7 @@ function D.open(workspace)
 
     local function button(text, fn, x, width)
         do
-            local node = popup.ui:button({
+            local node = popup.ui:labelButton({
                 position = { x or 0, 4, 0, y },
                 size = { width or 1, -8, 0, 34 },
                 text = text,

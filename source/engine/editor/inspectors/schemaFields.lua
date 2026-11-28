@@ -125,15 +125,6 @@ local groups = {
         'imageTransparency',
         'maxResolution',
     },
-    Button = {
-        'image',
-        'imageColor',
-        'imageTransparency',
-        'fitMode',
-        'pixelate',
-        'tileSize',
-        'tileOffset',
-    },
     Body3D = {
         'bodyType',
         'autoSleep',

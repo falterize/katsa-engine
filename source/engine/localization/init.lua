@@ -13,7 +13,7 @@
 -- `params.count`. A missing key falls back to the fallback locale, then to the key itself (also
 -- recorded in `getMissing()` so untranslated text is easy to find).
 --
--- Label, Button and TextBox translate by themselves: set `textKey` (and `textParams`) and the
+-- Label (also a labelButton) and TextBox translate by themselves: set `textKey` (and `textParams`) and the
 -- text follows the locale. `onChange` tells scripts about a locale switch.
 local Plurals = require('./plurals')
 

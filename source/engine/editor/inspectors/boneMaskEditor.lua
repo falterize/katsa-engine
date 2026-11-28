@@ -11,7 +11,7 @@ function Editor.open(popup)
     local nodes = popup.target._animator.model.nodes
     local y = 0
     do
-        local node = popup.ui:button({
+        local node = popup.ui:labelButton({
             size = { 1, 0, 0, 32 },
             text = 'Clear mask (all bones)',
             fontSize = 13,
@@ -35,7 +35,7 @@ function Editor.open(popup)
             local name = node.name
             local weight = popup.target.boneMask[name]
             do
-                local node = popup.ui:button({
+                local node = popup.ui:labelButton({
                     position = { 0, 0, 0, y },
                     size = { 0.7, -4, 0, 32 },
                     text = (weight ~= nil and '- ' or '+ ') .. name,

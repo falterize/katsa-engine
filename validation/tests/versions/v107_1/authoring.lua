@@ -27,7 +27,7 @@ function Tests.run(tester)
     )
     local item = body(128, 128, 'Static')
     local collider = ui:create('Collider2D', { size = { 40, 20 }, position = { 10, 0 } }, item)
-    local visual = world:create('Button', {
+    local visual = world:create('Label', {
         name = 'Visual',
         size = { 1, 0, 1, 0 },
         backgroundColor = { 1, 0, 0 },
@@ -50,7 +50,7 @@ function Tests.run(tester)
     )
     local original = ui:getChildren()
     local a = ui:create('Frame', { size = { 0, 20, 0, 20 }, zIndex = 20 }, ui.content)
-    local b = ui:create('Button', { size = { 0, 20, 0, 20 }, zIndex = -1 }, ui.content)
+    local b = ui:labelButton({ size = { 0, 20, 0, 20 }, zIndex = -1 }, ui.content)
     local stable = true
     for i = 1, 100 do
         b.zIndex = i % 2 == 0 and 30 or -1

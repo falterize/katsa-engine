@@ -34,7 +34,7 @@ function Overlay:created()
         zIndex = 200,
     })
     scene.console = Console.new(ui, controls)
-    scene.debugButton = ui:button({
+    scene.debugButton = ui:labelButton({
         position = { 1, -12, 0, 64 },
         size = { 0, 110, 0, 34 },
         anchorPoint = { 1, 0 },

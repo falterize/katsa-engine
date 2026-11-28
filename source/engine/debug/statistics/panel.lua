@@ -44,7 +44,7 @@ function Panel.new(ui, parent, definitions)
     self.header = text(ui, self.scroll, 8, 76)
     self.header.textScaled, self.header.minTextSize, self.header.maxTextSize = true, 10, 13
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0, 8, 0, 84 },
             size = { 1, -16, 0, 30 },
             text = 'Export Stats logs...',
@@ -76,7 +76,7 @@ function Panel.new(ui, parent, definitions)
     self.legend = text(ui, self.popup, 320, 24, 12)
     self.legend.text = 'Bars: mean | whiskers: min/max | yellow line: window mean'
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0, 12, 1, -34 },
             size = { 0, 132, 0, 28 },
             text = 'Export logs...',
@@ -87,7 +87,7 @@ function Panel.new(ui, parent, definitions)
         end)
     end
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 1, -44, 0, 8 },
             size = { 0, 32, 0, 28 },
             text = 'X',
@@ -98,7 +98,7 @@ function Panel.new(ui, parent, definitions)
     end
     for index, seconds in ipairs({ 5, 30 }) do
         do
-            local node = ui:button({
+            local node = ui:labelButton({
                 position = { 1, -184 + (index - 1) * 82, 1, -34 },
                 size = { 0, 76, 0, 28 },
                 text = 'Last ' .. seconds .. 's',
@@ -143,7 +143,7 @@ function Panel:buildExport(parent)
         { 'all', 30 },
     }) do
         local scope, seconds = choice[1], choice[2]
-        self.exportButtons[index] = self.ui:button({
+        self.exportButtons[index] = self.ui:labelButton({
             position = { 0, 12, 0, 44 + (index - 1) * 36 },
             size = { 1, -24, 0, 32 },
             text = (scope == 'selected' and 'Selected value' or 'All Stats')
@@ -161,7 +161,7 @@ function Panel:buildExport(parent)
     self.exportStatus = text(self.ui, self.exportDialog, 192, 58, 12)
     self.exportStatus.textScaled, self.exportStatus.maxTextSize = true, 12
     do
-        local node = self.ui:button({
+        local node = self.ui:labelButton({
             position = { 0, 12, 1, -40 },
             size = { 0.55, -18, 0, 30 },
             text = 'Open log folder',
@@ -176,7 +176,7 @@ function Panel:buildExport(parent)
         end)
     end
     do
-        local node = self.ui:button({
+        local node = self.ui:labelButton({
             position = { 0.55, 0, 1, -40 },
             size = { 0.45, -12, 0, 30 },
             text = 'Close',
@@ -227,7 +227,7 @@ function Panel:ensureRows()
     for index, definition in ipairs(self.definitions) do
         self.histories[definition.id] = self.histories[definition.id]
             or History.new(nil, nil, definition.aggregation)
-        self.rows[index] = self.ui:button({
+        self.rows[index] = self.ui:labelButton({
             position = { 0, 8, 0, 124 + (index - 1) * 30 },
             size = { 1, -16, 0, 28 },
             text = definition.label .. ': --',

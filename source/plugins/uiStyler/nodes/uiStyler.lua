@@ -3,7 +3,7 @@
 --
 --   local node = world:create('UIStyler', { theme = 'dark', stylesFolder = 'scene://styles' })
 --   node:bind(scene.root:find('World3D/World2D'), scene.resources) -- the UI the sheet styles and the scope that resolves scene://
---   node:getStyler():style('Button', { backgroundColor = '$button' })   -- code rules still work
+--   node:getStyler():style('Label.button', { backgroundColor = '$button' })   -- code rules still work
 --
 -- Editing `theme` restyles every bound root; editing `stylesFolder` reloads the `*.lua` style files
 -- of that folder (a table of rules or a list of { selector, values }, see the plugin guide).

@@ -34,7 +34,7 @@ function Debug.new(scene)
         fontSize = 28,
     }, panel)
     do
-        local node = ui:create('Button', {
+        local node = ui:labelButton({
             position = { 0, 635, 0, 15 },
             size = { 0, 85, 0, 44 },
 
@@ -54,7 +54,7 @@ function Debug.new(scene)
     end
 
     local function row(text, callback)
-        local button = ui:create('Button', {
+        local button = ui:labelButton({
             position = { 0, 20, 0, y },
             size = { 0, 700, 0, 44 },
 
@@ -511,7 +511,7 @@ function Debug.new(scene)
         'Directions',
         'Diagnostics',
     }) do
-        tabs[name] = ui:button({
+        tabs[name] = ui:labelButton({
             name = 'DebugTab' .. index,
             position = { 0, 270 + (index - 1) * 148, 0, 95 },
             size = { 0, 144, 0, 42 },

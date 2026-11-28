@@ -97,7 +97,7 @@ callbacks receive `(node, x, y, pointerId)` and `connect` returns a connection w
 A node with a `press` or `click` connection is an input target for hit-testing.
 
 ```lua
-local button = ui:button({ text = 'Play', size = { 0, 120, 0, 40 } }, panel)
+local button = ui:labelButton({ text = 'Play', size = { 0, 120, 0, 40 } }, panel)
 local hover = button:connect('enter', function() button.backgroundColor = { 0.2, 0.4, 0.6 } end)
 button:connect('leave', function() button.backgroundColor = { 0.1, 0.2, 0.3 } end)
 button:connect('click', function(_, x, y, id) print('clicked by', id) end)
@@ -132,7 +132,7 @@ positions). With scale 1 and no offset the two pairs are equal.
 
 ```lua
 -- the UI is 800x450 logical units and the window shows it at scale 2
-local button = ui:button({ size = { 0.5, 0, 0, 100 } }, ui.content)
+local button = ui:labelButton({ size = { 0.5, 0, 0, 100 } }, ui.content)
 
 button.size                      --> { 0.5, 0, 0, 100 }  what you wrote
 local w, h = button:getAbsoluteSize()   --> 400, 100      half the UI width, 100 units

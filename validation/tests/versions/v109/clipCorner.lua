@@ -95,7 +95,7 @@ function Module.run(self)
         on.center and not on.outside and not on.corner,
         'clip on: nested descendants stop at the rounded shape'
     )
-    for _, class in ipairs({ 'ImageRect', 'Button', 'CanvasGroup' }) do
+    for _, class in ipairs({ 'ImageRect', 'Label', 'CanvasGroup' }) do
         local r = render(true, class)
         self:check(
             r.center and not r.outside and not r.corner,

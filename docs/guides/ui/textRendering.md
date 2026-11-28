@@ -1,7 +1,7 @@
 # Text rendering
 
 Menu, Workspace, inspector dialogs, Stats, example HUDs and world UI use the
-same Label/Button nodes and `source/engine/ui/drawing/text.lua`. Custom
+same Label nodes and `source/engine/ui/drawing/text.lua`. Custom
 widgets should use `ui:drawText(node)` instead of creating separate font paths.
 
 ## Physical glyphs, logical layout

@@ -1,0 +1,49 @@
+name: ffmpeg
+# Builds a small LGPL FFmpeg for Windows (x64): only the libraries and decoders VideoFrame needs,
+# so the download is a few MB instead of a 60-100 MB full build. Run it by hand, take the
+# `ffmpeg-windows-x64` artifact and copy its DLLs next to luajit.exe / katsa.exe (or into lib/).
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: FFmpeg release to build
+        default: '7.1.1'
+env:
+  PYTHONUNBUFFERED: '1'
+jobs:
+  windows:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tools
+        run: sudo apt-get update && sudo apt-get install -y mingw-w64 nasm xz-utils
+      - name: Source
+        run: |
+          curl -fsSL "https://ffmpeg.org/releases/ffmpeg-${{ inputs.version }}.tar.xz" | tar xJ
+          mv "ffmpeg-${{ inputs.version }}" ffmpeg
+      - name: Configure
+        working-directory: ffmpeg
+        run: |
+          ./configure --arch=x86_64 --target-os=mingw32 --cross-prefix=x86_64-w64-mingw32- \
+            --prefix="$PWD/../out" --enable-shared --disable-static \
+            --disable-programs --disable-doc --disable-network --disable-everything \
+            --disable-avfilter --disable-avdevice --disable-postproc \
+            --disable-iconv --disable-zlib --disable-bzlib --disable-lzma --disable-schannel \
+            --enable-protocol=file \
+            --enable-demuxer=mov,matroska,avi,ogg,mp3,wav,flac,aac,mpegts,flv \
+            --enable-parser=h264,hevc,vp8,vp9,aac,mpegaudio,vorbis,opus,mpeg4video,flac \
+            --enable-decoder=h264,hevc,vp8,vp9,theora,mpeg4,mpeg2video,aac,mp3,mp3float,vorbis,opus,flac,pcm_s16le,pcm_s24le,pcm_f32le \
+            --extra-ldflags=-static-libgcc
+      - name: Build
+        working-directory: ffmpeg
+        run: make -j"$(nproc)" && make install
+      - name: Collect
+        run: |
+          mkdir -p pack
+          cp out/bin/*.dll pack/
+          cp ffmpeg/COPYING.LGPLv2.1 pack/
+          ls -l pack
+          cd pack && zip -9 ../ffmpeg-windows-x64.zip *
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ffmpeg-windows-x64
+          path: ffmpeg-windows-x64.zip

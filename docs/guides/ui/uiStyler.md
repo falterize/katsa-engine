@@ -13,8 +13,8 @@ styler:defineTheme('dark', UIStyler.themes.dark)     -- tokens: plugins/uiStyler
 styler:defineTheme('light', UIStyler.themes.light)
 styler:sheet({
     { 'Frame.toolbar', { backgroundColor = '$toolbar', stroke = { color = '$border', thickness = 1 } } },
-    { 'Button', { textColor = '$text', corner = '$corner' } },
-    { 'Button.primary', { backgroundColor = '$accent' } },
+    { 'Label.button', { textColor = '$text', corner = '$corner' } },
+    { 'Label.primary', { backgroundColor = '$accent' } },
     { '#Search', { textColor = '$muted' } },
 })
 styler:setTheme('dark')
@@ -28,9 +28,9 @@ styler:setTheme('light')             -- every applied root is restyled
 | Selector | Matches | Specificity |
 | --- | --- | --- |
 | `*` | every node | 0 |
-| `Button` | a class (inheritance counts, `Frame` also matches buttons) | 1 |
+| `Label` | a class (inheritance counts, `Frame` also matches labels) | 1 |
 | `.primary` | a tag | 10 |
-| `Button.primary` | class and tag | 11 |
+| `Label.primary` | class and tag | 11 |
 | `#Search` | the node name | 100 |
 
 Higher specificity wins; equal specificity: the later rule wins.
