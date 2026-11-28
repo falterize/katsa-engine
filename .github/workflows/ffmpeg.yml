@@ -1,7 +1,9 @@
 name: ffmpeg
 # Builds a small LGPL FFmpeg for Windows (x64) as ONE DLL, `katsa_video.dll`: only the decoders
 # VideoFrame needs, statically merged (avformat, avcodec, swscale, swresample, avutil), so the
-# engine ships one file instead of five. Run it by hand, take the `katsa-video-windows-x64`
+# engine ships one file instead of five. By default only royalty-free formats are included
+# (VP8, VP9, AV1 through dav1d, Theora; Vorbis, Opus, FLAC, MP3): H.264, H.265, MPEG-4 and AAC are
+# patent-encumbered and are added only with the `patented` input. Run it by hand, take the `katsa-video-windows-x64`
 # artifact and copy the DLL next to luajit.exe / katsa.exe (or into lib/).
 on:
   push:
@@ -12,6 +14,10 @@ on:
       version:
         description: FFmpeg release to build
         default: '8.0'
+      patented:
+        description: Also include H.264, H.265, MPEG-4, MPEG-2 and AAC decoders (patent-encumbered)
+        type: boolean
+        default: false
 env:
   PYTHONUNBUFFERED: '1'
 jobs:
@@ -22,24 +28,55 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Tools
-        run: sudo apt-get update && sudo apt-get install -y mingw-w64 nasm xz-utils
+        run: sudo apt-get update && sudo apt-get install -y mingw-w64 nasm xz-utils meson ninja-build
       - name: Source
         run: |
           curl -fsSL "https://ffmpeg.org/releases/ffmpeg-${{ inputs.version || '8.0' }}.tar.xz" | tar xJ
           mv "ffmpeg-${{ inputs.version || '8.0' }}" ffmpeg
+          curl -fsSL "https://code.videolan.org/videolan/dav1d/-/archive/1.5.1/dav1d-1.5.1.tar.gz" | tar xz
+          mv dav1d-1.5.1 dav1d
+      # dav1d (BSD) is the AV1 decoder; built as a static library and linked into the DLL.
+      - name: dav1d
+        run: |
+          cat > cross.txt <<'EOF'
+          [binaries]
+          c = 'x86_64-w64-mingw32-gcc'
+          cpp = 'x86_64-w64-mingw32-g++'
+          ar = 'x86_64-w64-mingw32-ar'
+          strip = 'x86_64-w64-mingw32-strip'
+          windres = 'x86_64-w64-mingw32-windres'
+          pkg-config = 'pkg-config'
+          [host_machine]
+          system = 'windows'
+          cpu_family = 'x86_64'
+          cpu = 'x86_64'
+          endian = 'little'
+          EOF
+          meson setup dav1d/build dav1d --cross-file cross.txt --default-library=static \
+            --buildtype=release -Denable_tools=false -Denable_tests=false \
+            --prefix="$PWD/deps" --libdir=lib
+          ninja -C dav1d/build install
       - name: Configure
         working-directory: ffmpeg
+        env:
+          PATENTED: ${{ inputs.patented && '1' || '' }}
         run: |
-          ./configure --arch=x86_64 --target-os=mingw32 --cross-prefix=x86_64-w64-mingw32- \
+          decoders=vp8,vp9,theora,libdav1d,mp3,mp3float,vorbis,opus,flac,pcm_s16le,pcm_s24le,pcm_f32le
+          parsers=vp8,vp9,av1,mpegaudio,vorbis,opus,flac
+          if [ -n "$PATENTED" ]; then
+            decoders="$decoders,h264,hevc,mpeg4,mpeg2video,aac"
+            parsers="$parsers,h264,hevc,aac,mpeg4video"
+          fi
+          PKG_CONFIG_PATH="$PWD/../deps/lib/pkgconfig" ./configure --arch=x86_64 --target-os=mingw32 \
+            --cross-prefix=x86_64-w64-mingw32- --pkg-config=pkg-config --pkg-config-flags=--static \
             --prefix="$PWD/../out" --enable-static --disable-shared \
             --disable-programs --disable-doc --disable-network --disable-everything \
             --disable-avfilter --disable-avdevice \
             --disable-iconv --disable-zlib --disable-bzlib --disable-lzma --disable-schannel \
-            --enable-protocol=file \
+            --enable-libdav1d --enable-protocol=file \
             --enable-demuxer=mov,matroska,avi,ogg,mp3,wav,flac,aac,mpegts,flv \
-            --enable-parser=h264,hevc,vp8,vp9,aac,mpegaudio,vorbis,opus,mpeg4video,flac \
-            --enable-decoder=h264,hevc,vp8,vp9,theora,mpeg4,mpeg2video,aac,mp3,mp3float,vorbis,opus,flac,pcm_s16le,pcm_s24le,pcm_f32le \
-            --extra-cflags='-ffunction-sections -fdata-sections' --extra-ldflags=-static-libgcc
+            --enable-parser=$parsers --enable-decoder=$decoders \
+            --extra-ldflags=-static-libgcc
       - name: Build
         working-directory: ffmpeg
         run: make -j"$(nproc)" && make install
@@ -52,7 +89,7 @@ jobs:
           python3 tools/native/videoExports.py > katsa_video.def
           x86_64-w64-mingw32-gcc -shared -o pack/katsa_video.dll katsa_video.def \
             out/lib/libavformat.a out/lib/libavcodec.a out/lib/libswscale.a \
-            out/lib/libswresample.a out/lib/libavutil.a \
+            out/lib/libswresample.a out/lib/libavutil.a deps/lib/libdav1d.a \
             -Wl,--gc-sections -static-libgcc -lbcrypt -lole32 -luser32 -lws2_32 -lm
           x86_64-w64-mingw32-strip --strip-unneeded pack/katsa_video.dll
       - name: Verify the DLL
@@ -62,10 +99,16 @@ jobs:
           for symbol in $(sed -n 's/^    //p' ../katsa_video.def); do
             grep -qw "$symbol" dump.txt || { echo "missing export $symbol"; exit 1; }
           done
-          # Components are found through tables; make sure the linker kept the ones we need.
-          for text in 'H.264 / AVC' 'AAC (Advanced Audio Coding)' 'matroska,webm' 'mov,mp4,m4a,3gp,3g2,mj2' 'Vorbis'; do
+          # Components are found through tables; make sure the linker kept the free ones, and that
+          # the patent-encumbered ones are really absent unless they were asked for.
+          for text in 'matroska,webm' 'mov,mp4,m4a,3gp,3g2,mj2' 'Vorbis' 'Opus' 'VP9' 'dav1d'; do
             strings -a katsa_video.dll | grep -qF "$text" || { echo "component missing: $text"; exit 1; }
           done
+          if [ -z "${{ inputs.patented && '1' || '' }}" ]; then
+            if strings -a katsa_video.dll | grep -qF 'H.264 / AVC'; then echo 'H.264 present'; exit 1; fi
+          else
+            strings -a katsa_video.dll | grep -qF 'H.264 / AVC' || { echo 'H.264 missing'; exit 1; }
+          fi
           echo "Imports:"; grep 'DLL Name' dump.txt
           if grep 'DLL Name' dump.txt | grep -viE 'KERNEL32|msvcrt|USER32|bcrypt|ole32|WS2_32|api-ms-win'; then
             echo 'unexpected dependency'; exit 1
@@ -88,5 +131,5 @@ jobs:
           git config --global user.email 'actions@users.noreply.github.com'
           mkdir publish && cd publish && git init -q -b ffmpeg-windows
           cp ../katsa-video-windows-x64.zip .
-          git add . && git commit -qm "FFmpeg ${{ inputs.version || '8.0' }} LGPL, Windows x64, one DLL (decoders for VideoFrame)"
+          git add . && git commit -qm "FFmpeg ${{ inputs.version || '8.0' }} LGPL, Windows x64, one DLL, ${{ inputs.patented && 'with' || 'without' }} patented codecs"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ffmpeg-windows

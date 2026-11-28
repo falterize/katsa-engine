@@ -6,7 +6,7 @@ transparency and uiStyler work unchanged, and it works on screen UI, `BillboardU
 ```lua
 local video = ui:video({
     name = 'Intro',
-    source = 'scene://video/intro.mp4',
+    source = 'scene://video/intro.webm',
     size = { 1, 0, 1, 0 },
     looped = true,
 })
@@ -25,7 +25,7 @@ local video = ui:video({
 | `duration`, `status` | Read only. `status` is `ready`, `playing`, `finished` or `error`. |
 | `fitMode` | `Fit`, `Crop` or `Stretch`. |
 
-A video that cannot be opened draws the diagnostic checker and logs the reason; it never raises
+A video that cannot be opened (or uses a codec the DLL lacks) draws the diagnostic checker and logs the reason; it never raises
 from a render callback. A video that is not drawn (hidden, off screen, panel out of range) pauses.
 
 ## Formats and requirements
@@ -43,10 +43,12 @@ by the `KATSA_LIB_DIR` environment variable. On Linux and macOS the system libra
 (`libavformat`, `libavcodec`, `libswscale`, `libswresample`).
 
 Decoding uses FFmpeg (libavformat, libavcodec, libswscale, libswresample, libavutil, 5.1 or newer)
-loaded as shared libraries through FFI, so MP4, MOV, MKV, WebM, AVI, OGV and the usual codecs
-(H.264, H.265, VP8, VP9, AV1, Theora, MPEG-4) work when the libraries are present. Use LGPL
-builds. H.264 and H.265 are patent-encumbered; VP9, AV1 and Theora are free. Files inside
-archives are copied to `video-cache/` first.
+loaded through FFI. The Windows `katsa_video.dll` that the workflow builds is **royalty-free by
+default**: WebM/MKV/OGG/MP4 containers with VP8, VP9, AV1 (dav1d), Theora video and Vorbis, Opus,
+FLAC, MP3 audio. **Use WebM (VP9 + Opus) for game videos.** H.264, H.265, MPEG-4 and AAC are
+patent-encumbered (a commercial release may owe royalties); run the workflow with the `patented`
+input to add their decoders, or use a system FFmpeg elsewhere. Use LGPL builds and ship the license
+text. Files inside archives are copied to `video-cache/` first.
 
 Decoding runs on a worker thread into a ring buffer; audio goes through an OpenAL queue and its
 played time is the master clock (wall clock when there is no audio device).

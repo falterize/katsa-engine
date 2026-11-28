@@ -3,6 +3,7 @@
 Per-version notes. Test results and logs for each release live in Git history and tags.
 
 ## v109
+- The Windows `katsa_video.dll` is royalty-free by default (VP8/VP9/AV1/Theora, Vorbis/Opus/FLAC/MP3); the `ffmpeg` workflow input `patented` adds H.264, H.265, MPEG-4, MPEG-2 and AAC. The test clip and the surfaceGallery demo video are WebM (VP9 + Opus).
 - `python tools/native/build.py windows` also fetches `katsa_video.dll` (new library `katsa_video`) from the `ffmpeg-windows` branch, so one command provides every Windows DLL.
 - Windows video needs one file, `katsa_video.dll` (FFmpeg 8.0, LGPL, five libraries merged by the `ffmpeg` workflow) instead of five DLLs. The AVFormatContext fields `start_time` and `duration` are read through the layout of the loaded FFmpeg version (7.0+ added fields in front of them).
 - Video: the picture size is read through the AVCodecParameters layout that matches the FFmpeg version (libavcodec 61 / FFmpeg 7.0+ moved fields in front of width and height, which squashed and blurred the picture with 7.x DLLs).

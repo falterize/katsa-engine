@@ -2,7 +2,7 @@
 -- shared memory, this side shows the frame that is due on a GPU image and plays the audio through a
 -- queue source. The audio device clock is the master clock; without sound a wall clock is used.
 --
---   local player, message = Player.new({ path = 'clip.mp4', loop = true })
+--   local player, message = Player.new({ path = 'clip.webm', loop = true })
 --   player:play(); player:update(dt)        -- every frame
 --   player.image                            -- a katsa Image, valid once player.state ~= 'loading'
 --

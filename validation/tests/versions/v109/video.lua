@@ -24,7 +24,7 @@ function Module.run(self)
     end
     local finished = 0
     local player, message = Player.new({
-        path = 'validation/tests/fixtures/video/test.mp4',
+        path = 'validation/tests/fixtures/video/test.webm',
         autoplay = true,
         onFinished = function()
             finished = finished + 1
@@ -83,7 +83,7 @@ function Module.node(self)
     local video = ui:video({
         width = 160,
         height = 90,
-        source = 'validation/tests/fixtures/video/test.mp4',
+        source = 'validation/tests/fixtures/video/test.webm',
         playing = true,
         fitMode = 'Stretch',
     }, ui.content)
