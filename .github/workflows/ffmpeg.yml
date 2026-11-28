@@ -99,16 +99,21 @@ jobs:
           for symbol in $(sed -n 's/^    //p' ../katsa_video.def); do
             grep -qw "$symbol" dump.txt || { echo "missing export $symbol"; exit 1; }
           done
-          # Components are found through tables; make sure the linker kept the free ones, and that
-          # the patent-encumbered ones are really absent unless they were asked for.
-          for text in 'matroska,webm' 'mov,mp4,m4a,3gp,3g2,mj2' 'Vorbis' 'Opus' 'VP9' 'dav1d'; do
-            strings -a katsa_video.dll | grep -qF "$text" || { echo "component missing: $text"; exit 1; }
+          # Components are listed in tables, so check the static libraries they were linked from:
+          # the free ones must be there, the patent-encumbered ones only when asked for.
+          for object in ff_vp8_decoder ff_vp9_decoder ff_theora_decoder ff_libdav1d_decoder \
+              ff_vorbis_decoder ff_opus_decoder ff_matroska_demuxer ff_mov_demuxer; do
+            nm ../out/lib/libavcodec.a ../out/lib/libavformat.a | grep -q " [DR] $object$" \
+              || { echo "component missing: $object"; exit 1; }
           done
           if [ -z "${{ inputs.patented && '1' || '' }}" ]; then
-            if strings -a katsa_video.dll | grep -qF 'H.264 / AVC'; then echo 'H.264 present'; exit 1; fi
+            if nm ../out/lib/libavcodec.a | grep -q ' [DR] ff_h264_decoder$'; then
+              echo 'H.264 present'; exit 1
+            fi
           else
-            strings -a katsa_video.dll | grep -qF 'H.264 / AVC' || { echo 'H.264 missing'; exit 1; }
+            nm ../out/lib/libavcodec.a | grep -q ' [DR] ff_h264_decoder$' || { echo 'H.264 missing'; exit 1; }
           fi
+          ls -l katsa_video.dll
           echo "Imports:"; grep 'DLL Name' dump.txt
           if grep 'DLL Name' dump.txt | grep -viE 'KERNEL32|msvcrt|USER32|bcrypt|ole32|WS2_32|api-ms-win'; then
             echo 'unexpected dependency'; exit 1
