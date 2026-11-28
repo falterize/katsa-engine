@@ -35,9 +35,10 @@ FFmpeg is **not bundled**. Without it a VideoFrame draws the checker and the con
 folders and the reason Windows gave).
 
 On Windows the engine needs one file, `katsa_video.dll`: a small LGPL FFmpeg with avformat, avcodec,
-swscale, swresample and avutil merged. Build it with the `ffmpeg` GitHub workflow
-(`.github/workflows/ffmpeg.yml`, run by hand, the `version` input picks the FFmpeg release) and
-put the DLL next to `luajit.exe` or the game `.exe`, in its `lib` folder, or in the folder named
+swscale, swresample and avutil merged. `python tools\native\build.py windows` copies it into `native\build\windows` together with the other
+DLLs (it comes from the `ffmpeg-windows` branch, which the `ffmpeg` GitHub workflow
+(`.github/workflows/ffmpeg.yml`, run by hand, the `version` input picks the FFmpeg release) keeps
+up to date). Put the DLL next to `luajit.exe` or the game `.exe`, in its `lib` folder, or in the folder named
 by the `KATSA_LIB_DIR` environment variable. On Linux and macOS the system libraries are used
 (`libavformat`, `libavcodec`, `libswscale`, `libswresample`).
 
