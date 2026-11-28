@@ -3,6 +3,9 @@ name: ffmpeg
 # so the download is a few MB instead of a 60-100 MB full build. Run it by hand, take the
 # `ffmpeg-windows-x64` artifact and copy its DLLs next to luajit.exe / katsa.exe (or into lib/).
 on:
+  push:
+    branches: ['v1[0-9][0-9]*']
+    paths: ['.github/workflows/ffmpeg.yml']
   workflow_dispatch:
     inputs:
       version:
@@ -18,8 +21,8 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y mingw-w64 nasm xz-utils
       - name: Source
         run: |
-          curl -fsSL "https://ffmpeg.org/releases/ffmpeg-${{ inputs.version }}.tar.xz" | tar xJ
-          mv "ffmpeg-${{ inputs.version }}" ffmpeg
+          curl -fsSL "https://ffmpeg.org/releases/ffmpeg-${{ inputs.version || '7.1.1' }}.tar.xz" | tar xJ
+          mv "ffmpeg-${{ inputs.version || '7.1.1' }}" ffmpeg
       - name: Configure
         working-directory: ffmpeg
         run: |
