@@ -70,7 +70,7 @@ function Decoder.open(path, options)
     for index = 0, format.nb_streams - 1 do
         local stream = format.streams[index]
         local kind = stream.codecpar.codec_type
-        if kind == Libav.VIDEO and not self.video and stream.codecpar.width > 0 then
+        if kind == Libav.VIDEO and not self.video then
             self.video = { index = index, stream = stream, base = stream.time_base }
         elseif kind == Libav.AUDIO and not self.audio then
             self.audio = { index = index, stream = stream, base = stream.time_base }
@@ -91,8 +91,13 @@ function Decoder.open(path, options)
             self.audio = nil -- play the picture without sound
         end
     end
-    local parameters = self.video.stream.codecpar
+    -- AVCodecParameters changed layout in FFmpeg 7.0, so it is read through the matching struct.
+    local parameters = ffi.cast(lib.parametersType, self.video.stream.codecpar)
     self.width, self.height = parameters.width, parameters.height
+    if self.width <= 0 or self.height <= 0 then
+        self:close()
+        return nil, 'Unknown picture size in ' .. path
+    end
     local limit = options and options.maxHeight or 0
     if limit > 0 and self.height > limit then
         self.width = math.max(2, math.floor(self.width * limit / self.height / 2 + 0.5) * 2)
