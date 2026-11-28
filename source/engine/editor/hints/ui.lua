@@ -10,7 +10,7 @@ return {
     VideoFrame = {
         source = 'Video file: MP4, MOV, MKV, WebM, AVI, OGV and other formats FFmpeg reads '
             .. '(needs the FFmpeg libraries next to the game). Paths like image paths: '
-            .. 'scene://clip.mp4 or shared://.',
+            .. 'scene://clip.webm or shared://.',
         playing = 'Plays when true; turns false by itself when a non-looping video ends. '
             .. 'Playback also holds still while the node is not drawn.',
         looped = 'Start again from the first frame at the end.',
