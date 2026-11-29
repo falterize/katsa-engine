@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds validation/native/threadsStress.c against native/src/threads with ThreadSanitizer and
+# Builds validation/native/threadsStress.c against native/source/threads with ThreadSanitizer and
 # AddressSanitizer and runs both. Usage: sh validation/native/threadsStress.sh [rounds]
 set -e
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
@@ -7,9 +7,9 @@ LUAJIT=${LUAJIT_PREFIX:-/usr/local}
 OUT=${TMPDIR:-/tmp}/katsa-threads-stress
 ROUNDS=${1:-150}
 mkdir -p "$OUT"
-FLAGS="-O1 -g -rdynamic -I$ROOT/native/src -I$LUAJIT/include/luajit-2.1"
+FLAGS="-O1 -g -rdynamic -I$ROOT/native/source -I$LUAJIT/include/luajit-2.1"
 LIBS="$LUAJIT/lib/libluajit-5.1.a -lm -ldl -lpthread"
-SOURCES="$ROOT/validation/native/threadsStress.c $ROOT/native/src/threads/*.c"
+SOURCES="$ROOT/validation/native/threadsStress.c $ROOT/native/source/threads/*.c"
 gcc $FLAGS -fsanitize=thread $SOURCES $LIBS -o "$OUT/tsan"
 gcc $FLAGS -fsanitize=address $SOURCES $LIBS -o "$OUT/asan"
 # setarch -R: TSan needs a non-randomized address space on recent kernels.

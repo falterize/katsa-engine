@@ -133,7 +133,7 @@ Lua, and for long Ogg Vorbis tracks.
 
 ## Native layer and platforms
 
-`native/src/threads/` (pthreads / Win32 threads, condition variables, atomics; `threads.h` lists the
+`native/source/threads/` (pthreads / Win32 threads, condition variables, atomics; `threads.h` lists the
 files and the thread-safety rules) builds to `libkatsa_threads.so` / `katsa_threads.dll` /
 `libkatsa_threads.dylib` with `tools/native/build.py <target> threads`.
 It does not link Lua: at start-up the process hands it `luaL_newstate`, `lua_pcall` and the few other
@@ -147,7 +147,7 @@ ones; a worker is cooperative, so a handler must return in reasonable time for `
 (an unresponsive worker is detached and frees itself when it ends); never touch scene nodes from a
 worker, compute with plain data and apply the result in the main-thread callback.
 
-After changing `native/src/threads`, run `sh validation/native/threadsStress.sh` on Linux: it
+After changing `native/source/threads`, run `sh validation/native/threadsStress.sh` on Linux: it
 builds a stress test with ThreadSanitizer and AddressSanitizer (hundreds of actors destroyed at
 random moments) and must report `races=0` and no ASan errors.
 

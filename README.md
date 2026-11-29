@@ -46,7 +46,7 @@ rendering, animation, physics, audio, input and multiplayer to tools and referen
 | `source/runtime/`, `source/devtools/` | The runtime any scene gets: Workspace, F4 debug menu, pause menu, catalog |
 | `source/plugins/` | Optional features: `ik`, `pathfinding`, `uiStyler`, `ads`, `imgui` |
 | `validation/` | All tests: integration, performance, fixtures and versioned regression suites (`validation/tests/`) |
-| `native/` | The project's C/C++ sources: one folder per native library in `native/src` |
+| `native/` | The project's C/C++ sources: one folder per native library in `native/source` |
 | `assets/` | Only what the engine itself needs: shaders, the default font, fallback textures, the click sound |
 | `vendor/` | Pinned third-party dependencies and licenses (Box2D, stb, Jolt, Oimo, json) |
 | `tools/` | Asset generation, importing, building, documentation and dependency verification |
