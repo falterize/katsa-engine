@@ -4,3 +4,4 @@ __pycache__/
 /native/build/
 validation/logs/
 lib/
+!vendor/**/lib/
