@@ -1,4 +1,4 @@
--- Built-in Ogg Theora + Vorbis decoder (katsa_native, native/src/native/video.c). Same interface
+-- Built-in Ogg Theora + Vorbis decoder (katsa_native, native/src/video/video.c). Same interface
 -- as a decoder plugin's modules, but it needs no external library, so `.ogv` plays on every platform.
 --
 --   local decoder = Theora.open(path)            -- or nil, message

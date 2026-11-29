@@ -37,6 +37,17 @@ There are two decoders, chosen by the file:
 | **Built in** (libtheora, libvorbis, libogg inside `katsa_native`) | **Ogg Theora + Vorbis (`.ogv`)** | nothing: the same code on Windows, Linux, macOS and Android |
 | **`ffmpeg` plugin** (optional) | WebM (VP8/VP9/AV1), MKV, MP4, AVI, ... | `plugins = { ffmpeg = true }` and the FFmpeg binaries, below |
 
+> **Platform support.** Read this before choosing a format.
+>
+> | | Windows | Linux | macOS | Android |
+> | --- | --- | --- | --- | --- |
+> | `.ogv` (built in) | yes, same binary | yes | yes | yes |
+> | `ffmpeg` plugin | yes, with the bundled `katsa_video.dll` | only with FFmpeg 5.1+ installed on the machine | only with FFmpeg 5.1+ installed | **no** (no binary, no build yet) |
+>
+> The plugin ships no FFmpeg for Linux, macOS or Android, so a game that must play on those
+> systems has to use `.ogv`. The Windows DLL and the `.ogv` path are tested on Linux in CI and by
+> hand on Windows; macOS and Android playback has not been run.
+
 **Use `.ogv` for video that must play everywhere** (this is what Godot and LÖVE do). Encode with
 `ffmpeg -i in.mp4 -c:v libtheora -q:v 7 -c:a libvorbis -q:a 4 out.ogv`. Theora and Vorbis are
 royalty-free. Pictures are decoded at their own size (`maxHeight` is ignored), and seeking restarts

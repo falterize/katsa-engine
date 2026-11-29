@@ -1,6 +1,6 @@
 # Ogg Theora / Vorbis decoder libraries
 
-The built-in video decoder (`native/src/native/video.c`) uses three Xiph libraries, BSD-3-Clause
+The built-in video decoder (`native/src/video/video.c`) uses three Xiph libraries, BSD-3-Clause
 (each folder keeps its `COPYING`). Only the files needed for decoding are included.
 
 | Folder | Upstream | Commit | Included |
