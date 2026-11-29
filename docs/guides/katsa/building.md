@@ -334,12 +334,6 @@ Verified by the maintainers: Linux (libraries, host, packaged executables, test 
 (libraries and `katsa.exe` on the owner's PC). Not yet verified on real hardware: macOS and the
 Android APK build.
 
-<!-- book:nav -->
----
-**Katsa book** · chapter 1, First steps · page 4 of 8
-
-[← Getting started](../development/gettingStarted.md) · [Contents](../../book/README.md) · [Create an independent game →](../development/newGame.md)
-<!-- /book:nav -->
 
 ### Video library (`katsa_video`)
 
@@ -356,3 +350,10 @@ Android APK build.
 builds only the decoders `VideoFrame` needs, and links everything into one DLL that exports exactly
 the functions `source/engine/video/libav.lua` declares (`exports.py` reads them from there). The
 result is LGPL: ship `COPYING.LGPLv2.1` with it and point users at the FFmpeg and dav1d sources.
+
+<!-- book:nav -->
+---
+**Katsa book** · chapter 1, First steps · page 4 of 8
+
+[← Getting started](../development/gettingStarted.md) · [Contents](../../book/README.md) · [Create an independent game →](../development/newGame.md)
+<!-- /book:nav -->

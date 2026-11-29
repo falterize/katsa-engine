@@ -160,7 +160,7 @@ return {
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 10, Tools and workflow · page 9 of 12
+**Katsa book** · chapter 10, Tools and workflow · page 9 of 13
 
-[← Statistics and history](statistics.md) · [Contents](../../book/README.md) · [Profiling and budgets →](../performance/profiling.md)
+[← Statistics and history](statistics.md) · [Contents](../../book/README.md) · [Device benchmark →](deviceBench.md)
 <!-- /book:nav -->

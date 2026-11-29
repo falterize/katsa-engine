@@ -144,7 +144,7 @@ Panels registered through `ui/widgets/collapsible` (or `Collapsible.adopt`) show
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 10, Tools and workflow · page 4 of 12
+**Katsa book** · chapter 10, Tools and workflow · page 4 of 13
 
 [← Plugins](plugins.md) · [Contents](../../book/README.md) · [Console, logs and crash reports →](console.md)
 <!-- /book:nav -->

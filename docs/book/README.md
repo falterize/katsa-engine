@@ -43,7 +43,8 @@ Layout, text, images, scrolling, styling and world-space UI.
 6. [UI modifiers](../guides/ui/uiModifiers.md)
 7. [UIStyler plugin](../guides/ui/uiStyler.md)
 8. [Independent worlds and ViewportFrame](../guides/ui/viewportFrame.md)
-9. [TileMap](../guides/ui/tileMap.md)
+9. [VideoFrame](../guides/ui/video.md)
+10. [TileMap](../guides/ui/tileMap.md)
 
 ## 4. Rendering
 
@@ -107,6 +108,7 @@ Actions, input maps and gamepads.
 1. [Scene-owned input actions](../guides/input/actions.md)
 2. [InputMap: named actions](../guides/input/inputMap.md)
 3. [Gamepads, vibration and gyro](../guides/input/gamepad.md)
+4. [Button2D and Button3D](../guides/input/buttons.md)
 
 ## 9. Multiplayer
 
@@ -131,9 +133,10 @@ Editors, plugins, debugging, profiling and tests.
 7. [Hot reload](../guides/development/hotReload.md)
 8. [Statistics and history](../guides/development/statistics.md)
 9. [Runtime performance](../guides/development/performance.md)
-10. [Profiling and budgets](../guides/performance/profiling.md)
-11. [Testing and build verification](../guides/development/testing.md)
-12. [Repeatable validation](../guides/development/validation.md)
+10. [Device benchmark](../guides/development/deviceBench.md)
+11. [Profiling and budgets](../guides/performance/profiling.md)
+12. [Testing and build verification](../guides/development/testing.md)
+13. [Repeatable validation](../guides/development/validation.md)
 
 ## 11. Reference
 

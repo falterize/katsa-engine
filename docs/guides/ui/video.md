@@ -67,3 +67,10 @@ played time is the master clock (wall clock when there is no audio device).
 
 Theora fallback without FFmpeg, a YUV to RGB shader, a `SurfaceAppearance3D` video texture and
 Android/iOS backends. Not verified outside Linux: Windows DLL layout, macOS, Android, real audio.
+
+<!-- book:nav -->
+---
+**Katsa book** · chapter 3, User interface · page 9 of 10
+
+[← Independent worlds and ViewportFrame](viewportFrame.md) · [Contents](../../book/README.md) · [TileMap →](tileMap.md)
+<!-- /book:nav -->

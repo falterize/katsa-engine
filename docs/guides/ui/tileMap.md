@@ -64,7 +64,7 @@ Tests: `validation/tests/versions/v108_7/tileMap.lua`. The example tileset is ma
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 3, User interface · page 9 of 9
+**Katsa book** · chapter 3, User interface · page 10 of 10
 
-[← Independent worlds and ViewportFrame](viewportFrame.md) · [Contents](../../book/README.md) · [Render quality →](../rendering/renderQuality.md)
+[← VideoFrame](video.md) · [Contents](../../book/README.md) · [Render quality →](../rendering/renderQuality.md)
 <!-- /book:nav -->

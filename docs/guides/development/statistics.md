@@ -160,7 +160,7 @@ World2D and World3D time-scale rows expose each scene world independently of the
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 10, Tools and workflow · page 8 of 12
+**Katsa book** · chapter 10, Tools and workflow · page 8 of 13
 
 [← Hot reload](hotReload.md) · [Contents](../../book/README.md) · [Runtime performance →](performance.md)
 <!-- /book:nav -->

@@ -45,7 +45,7 @@ See [UI layout](uiLayout.md) for units and [Workspace](../editor/workspace.md) f
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 3, User interface · page 6 of 9
+**Katsa book** · chapter 3, User interface · page 6 of 10
 
 [← ScrollFrame](scrolling.md) · [Contents](../../book/README.md) · [UIStyler plugin →](uiStyler.md)
 <!-- /book:nav -->

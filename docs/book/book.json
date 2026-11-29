@@ -41,6 +41,7 @@
         "docs/guides/ui/uiModifiers.md",
         "docs/guides/ui/uiStyler.md",
         "docs/guides/ui/viewportFrame.md",
+        "docs/guides/ui/video.md",
         "docs/guides/ui/tileMap.md"
       ]
     },
@@ -109,7 +110,8 @@
       "pages": [
         "docs/guides/input/actions.md",
         "docs/guides/input/inputMap.md",
-        "docs/guides/input/gamepad.md"
+        "docs/guides/input/gamepad.md",
+        "docs/guides/input/buttons.md"
       ]
     },
     {
@@ -136,6 +138,7 @@
         "docs/guides/development/hotReload.md",
         "docs/guides/development/statistics.md",
         "docs/guides/development/performance.md",
+        "docs/guides/development/deviceBench.md",
         "docs/guides/performance/profiling.md",
         "docs/guides/development/testing.md",
         "docs/guides/development/validation.md"

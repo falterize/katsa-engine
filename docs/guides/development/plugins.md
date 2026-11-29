@@ -348,7 +348,7 @@ and limits refills with a per-player cooldown. Keep your ids in
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 10, Tools and workflow · page 3 of 12
+**Katsa book** · chapter 10, Tools and workflow · page 3 of 13
 
 [← Level editor scene (`levelEditor`, v108.9)](levelEditor.md) · [Contents](../../book/README.md) · [ImGui plugin →](imgui.md)
 <!-- /book:nav -->
