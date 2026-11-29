@@ -33,7 +33,7 @@ in-place rebuild. `source/engine/debug/hotReload.lua` has the details; test: `v1
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 10, Tools and workflow · page 7 of 12
+**Katsa book** · chapter 10, Tools and workflow · page 7 of 13
 
 [← Debug settings and error reports](debugging.md) · [Contents](../../book/README.md) · [Statistics and history →](statistics.md)
 <!-- /book:nav -->

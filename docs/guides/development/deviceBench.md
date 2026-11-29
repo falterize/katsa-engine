@@ -22,3 +22,10 @@ then the Gradle build, as in [building](../katsa/building.md). On a PC the game 
 archive: `python3 tools/build/packageKatsa.py --source . --project tools/diagnostics/androidBench
 --with-runtime --output bench.katsa` and `luajit tools/dev/katsa.lua bench.katsa` (software GL, so
 only the CPU rows mean anything there).
+
+<!-- book:nav -->
+---
+**Katsa book** · chapter 10, Tools and workflow · page 10 of 13
+
+[← Runtime performance](performance.md) · [Contents](../../book/README.md) · [Profiling and budgets →](../performance/profiling.md)
+<!-- /book:nav -->

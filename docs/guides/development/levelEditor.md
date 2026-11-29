@@ -223,7 +223,7 @@ Grouped by purpose: the ground grid (Grid toggle, Cell size, Bright line every N
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 10, Tools and workflow · page 2 of 12
+**Katsa book** · chapter 10, Tools and workflow · page 2 of 13
 
 [← Workspace editor](../editor/workspace.md) · [Contents](../../book/README.md) · [Plugins →](plugins.md)
 <!-- /book:nav -->

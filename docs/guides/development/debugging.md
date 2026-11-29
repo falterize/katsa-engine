@@ -40,7 +40,7 @@ on failure. A native driver/process fault cannot be kept alive by Lua's handler.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 10, Tools and workflow · page 6 of 12
+**Katsa book** · chapter 10, Tools and workflow · page 6 of 13
 
 [← Console, logs and crash reports](console.md) · [Contents](../../book/README.md) · [Hot reload →](hotReload.md)
 <!-- /book:nav -->

@@ -192,7 +192,7 @@ editor for the map.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 8, Input · page 2 of 3
+**Katsa book** · chapter 8, Input · page 2 of 4
 
 [← Scene-owned input actions](actions.md) · [Contents](../../book/README.md) · [Gamepads, vibration and gyro →](gamepad.md)
 <!-- /book:nav -->

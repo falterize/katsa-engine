@@ -47,7 +47,7 @@ false/nil instead of failing.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 8, Input · page 3 of 3
+**Katsa book** · chapter 8, Input · page 3 of 4
 
-[← InputMap: named actions](inputMap.md) · [Contents](../../book/README.md) · [katsa.net: transport →](../katsa/net.md)
+[← InputMap: named actions](inputMap.md) · [Contents](../../book/README.md) · [Button2D and Button3D →](buttons.md)
 <!-- /book:nav -->

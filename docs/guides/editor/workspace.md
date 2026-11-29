@@ -18,7 +18,7 @@ The drawer is a debugging tool: no source rewriting, undo stack or scene seriali
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 10, Tools and workflow · page 1 of 12
+**Katsa book** · chapter 10, Tools and workflow · page 1 of 13
 
 [← multiplayerCars: the networked sample scene](../development/multiplayerCars.md) · [Contents](../../book/README.md) · [Level editor scene (`levelEditor`, v108.9) →](../development/levelEditor.md)
 <!-- /book:nav -->

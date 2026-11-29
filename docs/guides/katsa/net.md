@@ -50,5 +50,5 @@ count). Discovery works on a local network; internet matchmaking needs a separat
 ---
 **Katsa book** · chapter 9, Multiplayer · page 1 of 5
 
-[← Gamepads, vibration and gyro](../input/gamepad.md) · [Contents](../../book/README.md) · [Multiplayer (engine networking) →](../development/multiplayer.md)
+[← Button2D and Button3D](../input/buttons.md) · [Contents](../../book/README.md) · [Multiplayer (engine networking) →](../development/multiplayer.md)
 <!-- /book:nav -->

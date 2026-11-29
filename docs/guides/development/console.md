@@ -40,7 +40,7 @@ view, Clear. On a phone, touch three fingers at once to open and close the conso
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 10, Tools and workflow · page 5 of 12
+**Katsa book** · chapter 10, Tools and workflow · page 5 of 13
 
 [← ImGui plugin](imgui.md) · [Contents](../../book/README.md) · [Debug settings and error reports →](debugging.md)
 <!-- /book:nav -->

@@ -175,7 +175,7 @@ camera zoom should only act when neither returned true.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 3, User interface · page 1 of 9
+**Katsa book** · chapter 3, User interface · page 1 of 10
 
 [← Localization](../development/localization.md) · [Contents](../../book/README.md) · [Shared image component and viewport resolution →](images.md)
 <!-- /book:nav -->

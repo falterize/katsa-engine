@@ -31,3 +31,10 @@ ui:create('Button2D', {}, body):connect('click', function() end)
 `Button2D` works on UI nodes (Frame, Label, ImageRect...), `Node2D`, `Body2D` and plain nodes of
 a screen `World2D`. A `Node2D` or `Body2D` is hit through the UI nodes below it; a bare
 `Collider2D` without a visual child is not picked.
+
+<!-- book:nav -->
+---
+**Katsa book** · chapter 8, Input · page 4 of 4
+
+[← Gamepads, vibration and gyro](gamepad.md) · [Contents](../../book/README.md) · [katsa.net: transport →](../katsa/net.md)
+<!-- /book:nav -->
