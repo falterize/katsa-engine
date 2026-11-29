@@ -92,6 +92,7 @@ return function(Platform, K)
     function Platform:setSize(width, height)
         self:remember('size', width, height)
         self.sdl.SDL_SetWindowSize(self.window, width, height)
+        self.rawSize = nil
     end
 
     function Platform:getMinimumSize()
@@ -143,6 +144,7 @@ return function(Platform, K)
         end
         local visible = self:isCursorVisible()
         local ok = self.sdl.SDL_SetWindowFullscreen(self.window, flag) == 0
+        self.rawSize = nil
         -- Windows can drop the cursor image and its visibility when the window changes mode; set
         -- both again (the scene's own cursor when it chose one, otherwise the system arrow).
         self.sdl.SDL_SetCursor(self.activeCursor or self.sdl.SDL_GetDefaultCursor())
