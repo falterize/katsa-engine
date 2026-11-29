@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the FFmpeg library of the plugin into native/win-x64/ (katsa_ffmpeg.dll).
+"""Builds the FFmpeg library of the plugin into native/win-x64/ (ffmpeg_merged.dll).
 
 FFmpeg and dav1d are linked statically into ONE DLL that exports only the functions
 binding/libav.lua declares. The recipe is build.sh; this script runs it the way the ImGui plugin's
@@ -29,7 +29,7 @@ def main():
         command.append('patented')
     print(' '.join(command))
     subprocess.run(command, check=True)
-    dll = output / 'katsa_ffmpeg.dll'
+    dll = output / 'ffmpeg_merged.dll'
     print(f'built {dll} ({dll.stat().st_size} bytes)')
 
 
