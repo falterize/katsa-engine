@@ -173,10 +173,12 @@ end
 function Player:getTime()
     if self.audioRunning then
         local played = self.audio:getPlayedSeconds()
-        if played then
-            -- The wall clock follows the audio one, so it takes over without a jump.
+        -- A source that is not playing has run dry (the decoder is behind, or the sound ended
+        -- before the picture): the wall clock, advanced by update, keeps the picture moving
+        -- instead of waiting for audio that may never come. It follows the audio clock otherwise,
+        -- so the hand-over has no jump.
+        if played and self.audio:isPlaying() then
             self.wall = (self.audioBase or 0) + played
-            return self.wall
         end
     end
     return self.wall
