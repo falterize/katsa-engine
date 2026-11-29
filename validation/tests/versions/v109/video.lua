@@ -85,8 +85,38 @@ function Module.extensions(self)
     self:check(#Extensions.list('unknownKind') == 0, 'An unknown kind lists nothing')
 end
 
+-- A queue source that ran dry (OpenAL leaves it STOPPED) plays again when more audio is queued.
+function Module.underrun(self)
+    local plays, state = 0, 4116 -- AL_STOPPED
+    local lib = setmetatable({}, {
+        __index = function()
+            return function() end
+        end,
+    })
+    lib.alGetSourcei = function(_, parameter, out)
+        out[0] = parameter == 0x1010 and state or 0 -- AL_SOURCE_STATE
+    end
+    lib.alSourcePlay = function()
+        plays = plays + 1
+    end
+    local source = setmetatable(
+        { lib = lib, id = 1, rate = 8000, channels = 1, free = { 7 }, sizes = {}, played = 0, autoplay = false },
+        require('source.katsa.audio.stream').Queue
+    )
+    local pcm = require('ffi').new('int16_t[4]')
+    source:queue(pcm, 4)
+    self:check(plays == 0, 'A paused queue source stays silent when audio is queued')
+    source:resume()
+    source:queue(pcm, 4)
+    self:check(plays == 2, 'A resumed queue source that ran dry is played again by the next audio')
+    source:pause()
+    source:queue(pcm, 4)
+    self:check(plays == 2, 'A paused queue source is not restarted by queued audio')
+end
+
 function Module.run(self)
     Module.extensions(self)
+    Module.underrun(self)
     local Player = require('source.engine.video.player')
     if not Player.isSupported() then
         print('SKIP video: worker threads are not available')

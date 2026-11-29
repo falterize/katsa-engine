@@ -272,6 +272,22 @@ local function run(host)
         end
     end
 
+    if platform.getRawMode then
+        -- One line that tells "the window is large" from "the scale is large" in a bug report.
+        local rawWidth, rawHeight = platform:getRawMode()
+        local drawableWidth, drawableHeight = platform:getDrawableSize()
+        io.stderr:write(
+            ('Window: %dx%d units, drawable %dx%d pixels, DPI scale %.2f, UI scale %.2f\n'):format(
+                rawWidth,
+                rawHeight,
+                drawableWidth,
+                drawableHeight,
+                platform:getDPIScale(),
+                platform:getUIScale(math.min(rawWidth, rawHeight))
+            )
+        )
+    end
+
     local ok, err = xpcall(function()
         require('main')
     end, debug.traceback)
