@@ -62,19 +62,20 @@ With the plugin but no binaries, the message says which library is missing.
 
 The binaries live in the plugin, like ImGui's: on Windows one file,
 `source/plugins/ffmpeg/native/win-x64/katsa_ffmpeg.dll` (a small LGPL build with avformat, avcodec,
-swscale, swresample and avutil merged), copied to a cache in the save directory at the first use.
-`python tools\native\build.py windows` puts it there; `--ffmpeg=none|build|build-patented` changes
-that (see `docs/guides/katsa/building.md`). The recipe is `source/plugins/ffmpeg/build/build.sh`, run by the
-`ffmpeg` GitHub workflow. A build for another platform goes into `native/<os>-<arch>/`
+swscale, swresample and avutil merged), committed to the repository and copied to a cache in the save directory at the first use.
+`tools/native/build.py` does not build it. To rebuild it, run
+`python source/plugins/ffmpeg/build/buildNative.py` (`--patented` adds the patent-encumbered
+decoders) in a Linux or WSL shell; the recipe is `build/build.sh`, which the `ffmpeg` GitHub
+workflow also runs. A build for another platform goes into `native/<os>-<arch>/`
 (`libkatsa_ffmpeg.so`, `libkatsa_ffmpeg.dylib`); when the plugin has none, Linux and macOS use the
 system libraries (`libavformat`, `libavcodec`, `libswscale`, `libswresample`, FFmpeg 5.1 or newer).
 
 Another decoder can be added the same way: a plugin manifest adds an entry to the `videoDecoder` extension point (see
 `docs/guides/development/plugins.md`).
 
-The `katsa_ffmpeg.dll` of the workflow is **royalty-free by default**: WebM/MKV/OGG/MP4 containers
+The committed `katsa_ffmpeg.dll` is **royalty-free**: WebM/MKV/OGG/MP4 containers
 with VP8, VP9, AV1 (dav1d), Theora video and Vorbis, Opus, FLAC, MP3 audio. H.264, H.265, MPEG-4
-and AAC are patent-encumbered (a commercial release may owe royalties); the `patented` input adds
+and AAC are patent-encumbered (a commercial release may owe royalties); `--patented` adds
 their decoders. FFmpeg is LGPL: ship its license text. Files inside archives are copied to
 `video-cache/` first.
 

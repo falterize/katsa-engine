@@ -15,11 +15,6 @@ Libraries (all of them when none is named):
     katsa_net      ENet bridge (native/src/net/*.c + vendor/enet)
     katsa_threads  OS threads, message queues and shared memory for actors (native/src/threads/*.c)
     katsa_video    built-in Ogg Theora/Vorbis video decoder (native/src/video/*.c + vendor/ogg, theora, vorbis)
-    katsa_ffmpeg   Windows only, for the ffmpeg plugin: FFmpeg + dav1d merged into one DLL for VideoFrame. By default the
-                   prebuilt DLL is fetched from the `ffmpeg-windows` branch (built by the `ffmpeg`
-                   GitHub workflow from source/plugins/ffmpeg/build/build.sh). --ffmpeg=<mode> chooses:
-                   fetch (default), build / build-patented (compile it here with that script;
-                   needs a Linux or WSL shell), none (skip; videos then draw the checker).
     host           the katsa executable (native/src/host/*.c); built only when named or when
                    LUAJIT_PREFIX (linux, macos) / LUAJIT_WIN_LIB (windows) is set
 
@@ -35,11 +30,9 @@ See docs/guides/katsa/building.md.
 import os
 import pathlib
 import platform
-import io
 import shutil
 import subprocess
 import sys
-import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SRC = ROOT / 'native' / 'src'
@@ -90,8 +83,7 @@ THREADS_FLAGS = ['-O2', '-fvisibility=hidden', '-I' + str(SRC)]
 # android.c compiles to nothing off Android; Android builds the host with CMake instead.
 HOST_SOURCES = sorted((SRC / 'host').glob('*.c'))
 
-LIBRARIES = ['katsa_native', 'katsa_box2d', 'katsa_net', 'katsa_threads', 'katsa_video',
-             'katsa_ffmpeg', 'host']
+LIBRARIES = ['katsa_native', 'katsa_box2d', 'katsa_net', 'katsa_threads', 'katsa_video', 'host']
 
 
 # Helpers ----------------------------------------------------------------------------------------
@@ -184,54 +176,10 @@ def build_threads(tc, out, target):
          '-o', tc.library(out, 'katsa_threads')])
 
 
-FFMPEG_BRANCH = 'ffmpeg-windows'
-FFMPEG_ARCHIVE = 'katsa-ffmpeg-windows-x64.zip'
-
-
-FFMPEG_MODE = 'fetch'
-FFMPEG_MODES = ('fetch', 'build', 'build-patented', 'none')
-
-
-FFMPEG_PLUGIN = ROOT / 'source' / 'plugins' / 'ffmpeg' / 'native' / 'win-x64'
-FFMPEG_RECIPE = ROOT / 'source' / 'plugins' / 'ffmpeg' / 'build' / 'build.sh'
-
-
 def build_video(tc, out, target):
     libs = [] if target == 'windows' else ['-lm']
     run([tc.cc, *tc.shared, *VIDEO_FLAGS, *VIDEO_SOURCES, *libs, *tc.static,
          '-o', tc.library(out, 'katsa_video')])
-
-
-def build_ffmpeg(tc, out, target):
-    """Windows: puts katsa_ffmpeg.dll (FFmpeg, one DLL) into the ffmpeg plugin's native folder.
-
-    The plugin loads it from there (not from lib/); the result is the `ffmpeg-windows` branch's zip
-    or a local build.
-
-    FFmpeg is built by the `ffmpeg` GitHub workflow (.github/workflows/ffmpeg.yml), which keeps
-    the result as a zip on that branch; the other systems load the system FFmpeg instead.
-    """
-    if target != 'windows':
-        print('Skipped katsa_ffmpeg: ' + target + ' uses the system FFmpeg libraries (ffmpeg plugin)')
-        return
-    mode = FFMPEG_MODE
-    if mode == 'none':
-        print('Skipped katsa_ffmpeg: --ffmpeg=none')
-        return
-    if mode in ('build', 'build-patented'):
-        # Compiles FFmpeg + dav1d here (Linux or WSL with mingw-w64; see the script's header).
-        flag = ['patented'] if mode == 'build-patented' else []
-        subprocess.run(['bash', str(FFMPEG_RECIPE), str(FFMPEG_PLUGIN)] + flag,
-                       check=True)
-        return
-    print('git fetch origin ' + FFMPEG_BRANCH)
-    subprocess.run(['git', 'fetch', '--depth', '1', 'origin', FFMPEG_BRANCH], cwd=ROOT, check=True)
-    archive = subprocess.run(['git', 'show', 'FETCH_HEAD:' + FFMPEG_ARCHIVE], cwd=ROOT,
-                             check=True, stdout=subprocess.PIPE).stdout
-    with zipfile.ZipFile(io.BytesIO(archive)) as package:
-        FFMPEG_PLUGIN.mkdir(parents=True, exist_ok=True)
-        package.extractall(FFMPEG_PLUGIN)
-    print('katsa_ffmpeg.dll is in ' + str(FFMPEG_PLUGIN.relative_to(ROOT)))
 
 
 def build_host(tc, out, target, required):
@@ -280,7 +228,6 @@ BUILDERS = {
     'katsa_net': build_net,
     'katsa_threads': build_threads,
     'katsa_video': build_video,
-    'katsa_ffmpeg': build_ffmpeg,
 }
 
 
@@ -359,15 +306,7 @@ def library_name(argument):
 
 
 def main():
-    global FFMPEG_MODE
-    arguments = []
-    for argument in sys.argv[1:]:
-        if argument.startswith('--ffmpeg='):
-            FFMPEG_MODE = argument.split('=', 1)[1]
-            if FFMPEG_MODE not in FFMPEG_MODES:
-                sys.exit('--ffmpeg must be one of: ' + ', '.join(FFMPEG_MODES))
-        else:
-            arguments.append(argument)
+    arguments = sys.argv[1:]
     if len(arguments) < 1 or arguments[0] not in TARGETS:
         sys.exit(__doc__)
     target = arguments[0]
