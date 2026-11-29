@@ -14,8 +14,11 @@ Libraries (all of them when none is named):
     katsa_box2d    Box2D bridge (native/src/box2d/*.cpp + vendor/box2d)
     katsa_net      ENet bridge (native/src/net/*.c + vendor/enet)
     katsa_threads  OS threads, message queues and shared memory for actors (native/src/threads/*.c)
-    katsa_video    Windows only: the prebuilt FFmpeg DLL for VideoFrame, fetched (not compiled) from
-                   the `ffmpeg-windows` branch that the `ffmpeg` GitHub workflow publishes
+    katsa_video    Windows only: FFmpeg + dav1d merged into one DLL for VideoFrame. By default the
+                   prebuilt DLL is fetched from the `ffmpeg-windows` branch (built by the `ffmpeg`
+                   GitHub workflow from tools/native/video/build.sh). --video=<mode> chooses:
+                   fetch (default), build / build-patented (compile it here with that script;
+                   needs a Linux or WSL shell), none (skip; videos then draw the checker).
     host           the katsa executable (native/src/host/*.c); built only when named or when
                    LUAJIT_PREFIX (linux, macos) / LUAJIT_WIN_LIB (windows) is set
 
@@ -162,6 +165,10 @@ VIDEO_BRANCH = 'ffmpeg-windows'
 VIDEO_ARCHIVE = 'katsa-video-windows-x64.zip'
 
 
+VIDEO_MODE = 'fetch'
+VIDEO_MODES = ('fetch', 'build', 'build-patented', 'none')
+
+
 def build_video(tc, out, target):
     """Windows: copies katsa_video.dll (FFmpeg, one DLL) out of the `ffmpeg-windows` branch.
 
@@ -170,6 +177,16 @@ def build_video(tc, out, target):
     """
     if target != 'windows':
         print('Skipped katsa_video: ' + target + ' uses the system FFmpeg libraries')
+        return
+    mode = VIDEO_MODE
+    if mode == 'none':
+        print('Skipped katsa_video: --video=none')
+        return
+    if mode in ('build', 'build-patented'):
+        # Compiles FFmpeg + dav1d here (Linux or WSL with mingw-w64; see the script's header).
+        flag = ['patented'] if mode == 'build-patented' else []
+        subprocess.run(['bash', str(ROOT / 'tools' / 'native' / 'video' / 'build.sh'), str(out)] + flag,
+                       check=True)
         return
     print('git fetch origin ' + VIDEO_BRANCH)
     subprocess.run(['git', 'fetch', '--depth', '1', 'origin', VIDEO_BRANCH], cwd=ROOT, check=True)
@@ -302,10 +319,19 @@ def library_name(argument):
 
 
 def main():
-    if len(sys.argv) < 2 or sys.argv[1] not in TARGETS:
+    global VIDEO_MODE
+    arguments = []
+    for argument in sys.argv[1:]:
+        if argument.startswith('--video='):
+            VIDEO_MODE = argument.split('=', 1)[1]
+            if VIDEO_MODE not in VIDEO_MODES:
+                sys.exit('--video must be one of: ' + ', '.join(VIDEO_MODES))
+        else:
+            arguments.append(argument)
+    if len(arguments) < 1 or arguments[0] not in TARGETS:
         sys.exit(__doc__)
-    target = sys.argv[1]
-    requested = [library_name(argument) for argument in sys.argv[2:]]
+    target = arguments[0]
+    requested = [library_name(argument) for argument in arguments[1:]]
     names = [name for name in LIBRARIES if not requested or name in requested]
     out = ROOT / 'native' / 'build' / target
     out.mkdir(parents=True, exist_ok=True)
