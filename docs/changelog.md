@@ -3,6 +3,7 @@
 Per-version notes. Test results and logs for each release live in Git history and tags.
 
 ## v109
+- ImGui Controls window: labels and buttons that use a `textKey` show their translated text (they were skipped because the hidden source panel never drew them; the Localization scene looked empty).
 - Video: the Ogg sound is decoded on its own file handle and kept 1.5 s ahead of the pictures (the audio pages trail the pictures by about a second in the file, which starved the audio queue and froze playback every second). Rebuild `katsa_video`.
 - FFmpeg left the core and became the `ffmpeg` plugin (`source/plugins/ffmpeg`: `libav`, `decoder`, `library`, binaries in `native/<os>-<arch>/` like ImGui). The core has no FFmpeg-specific registry: plugin manifests got a generic `extensions = { kind = { name = spec } }` field (`engine/plugins/extensions.lua`) and the video player reads the `videoDecoder` kind, so new libraries plug in without core changes; enable the plugin with `plugins = { ffmpeg = true }`. `katsa_video.dll` is no longer looked up in `lib/`: `build.py windows` puts it into `source/plugins/ffmpeg/native/win-x64/`. The FFmpeg names are gone from `katsa.core.native`.
 - The FFmpeg DLL recipe moved from tools/native/video to the plugin (`source/plugins/ffmpeg/build/`), like the ImGui plugin's build scripts.

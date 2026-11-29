@@ -19,6 +19,15 @@ local function isButton(node)
     return node:isA('Label') and rawget(node, '_button2D') ~= nil
 end
 
+-- The text a node shows. Nodes with a `textKey` get their text while they are drawn, and the panel
+-- a window mirrors is hidden, so the translation is resolved here (and follows language changes).
+local function shown(node)
+    if node.textKey and node.textKey ~= '' then
+        return require('source.engine.localization').get():resolve(node) or ''
+    end
+    return tostring(node.text or '')
+end
+
 -- Flattens visible widgets of a panel in order: Button, Slider, TextBox, Label.
 local function collect(node, list)
     for _, child in ipairs(node.children or {}) do
@@ -26,11 +35,11 @@ local function collect(node, list)
             if child:isA('Slider') or child:isA('TextBox') then
                 list[#list + 1] = child
             elseif isButton(child) then
-                if tostring(child.text or '') ~= '' then
+                if shown(child) ~= '' then
                     list[#list + 1] = child
                 end
             elseif child:isA('Label') then
-                if tostring(child.text or '') ~= '' then
+                if shown(child) ~= '' then
                     list[#list + 1] = child
                 end
             else
@@ -78,14 +87,14 @@ local function drawButtons(ig, group)
     columns = math.min(math.max(columns, math.min(#group, columns)), 4)
     local widest = 0
     for _, node in ipairs(group) do
-        widest = math.max(widest, ig.textWidth(tostring(node.text)) + 20)
+        widest = math.max(widest, ig.textWidth(shown(node)) + 20)
     end
     while columns > 1 and (avail - spacing * (columns - 1)) / columns < widest do
         columns = columns - 1
     end
     local width = (avail - spacing * (columns - 1)) / columns
     for i, node in ipairs(group) do
-        local text = tostring(node.text)
+        local text = shown(node)
         if (i - 1) % columns > 0 then
             ig.sameLine(0, spacing)
         end
@@ -100,7 +109,7 @@ local function drawButtons(ig, group)
 end
 
 local function toggleParts(node)
-    local name, state = tostring(node.text):match('^(.*):%s*([OoNnFf]+)$')
+    local name, state = shown(node):match('^(.*):%s*([OoNnFf]+)$')
     state = state and state:upper()
     if state == 'ON' or state == 'OFF' then
         return name, state == 'ON'
@@ -125,7 +134,7 @@ local function drawList(ig, list)
         ig.pushID(i)
         if node:isA('Slider') then
             local previous = list[i - 1]
-            local name = previous and previous:isA('Label') and title(tostring(previous.text))
+            local name = previous and previous:isA('Label') and title(shown(previous))
             slider(ig, node, name)
         elseif node:isA('TextBox') then
             local changed, text = ig.inputText('##text' .. i, node.text or '')
@@ -156,7 +165,7 @@ local function drawList(ig, list)
             -- A label above a slider is that slider's name; it is drawn with the slider.
             local following = list[i + 1]
             if not (following and following:isA('Slider')) then
-                ig.textWrapped(tostring(node.text))
+                ig.textWrapped(shown(node))
             end
         end
         ig.popID()
@@ -197,5 +206,7 @@ function ControlPanels.draw(ig, scene, host)
     end
     ig.finish()
 end
+
+ControlPanels.shown = shown
 
 return ControlPanels
