@@ -21,7 +21,7 @@ The engine is Lua code (`source/`) on top of a small native layer:
 | `katsa_box2d` | 2D physics (Box2D) | built from `native/src/box2d` + `vendor/box2d` |
 | `katsa_net` | networking (ENet) | built from `native/src/net` + `vendor/enet` |
 | `katsa_threads` | worker threads for the Actor node | built from `native/src/threads` |
-| `katsa_video` | FFmpeg (one DLL) for `VideoFrame`, Windows only | `build.py windows` copies it from the `ffmpeg-windows` branch (built by the `ffmpeg` GitHub workflow); other systems use the system FFmpeg |
+| `katsa_video` | FFmpeg + dav1d merged into one DLL for `VideoFrame`, Windows only | source and recipe in `tools/native/video/` (`build.sh`, `exports.py`); `build.py windows` fetches the prebuilt DLL from the `ffmpeg-windows` branch, which the `ffmpeg` GitHub workflow builds with that script; other systems use the system FFmpeg |
 | SDL2 | window, OpenGL context, input | downloaded (see each platform) |
 | OpenAL Soft | audio | downloaded |
 | FreeType (optional) | alternative font renderer | downloaded; the built-in one is used when absent |
@@ -340,3 +340,19 @@ Android APK build.
 
 [← Getting started](../development/gettingStarted.md) · [Contents](../../book/README.md) · [Create an independent game →](../development/newGame.md)
 <!-- /book:nav -->
+
+### Video library (`katsa_video`)
+
+`build.py windows --video=<mode>` picks how `katsa_video.dll` is produced:
+
+| Mode | Result |
+| --- | --- |
+| `fetch` (default) | copies the royalty-free DLL from the `ffmpeg-windows` branch (needs `git`, the `origin` remote and network) |
+| `build` | compiles it here with `tools/native/video/build.sh` (Linux or WSL with `mingw-w64`, `nasm`, `meson`, `ninja`, `curl`, `xz`) |
+| `build-patented` | same, plus the patent-encumbered H.264, H.265, MPEG-4, MPEG-2 and AAC decoders |
+| `none` | skips it; `VideoFrame` then draws the checker with a console message |
+
+`build.sh` downloads the pinned FFmpeg and dav1d releases (`FFMPEG_VERSION`, `DAV1D_VERSION`),
+builds only the decoders `VideoFrame` needs, and links everything into one DLL that exports exactly
+the functions `source/engine/video/libav.lua` declares (`exports.py` reads them from there). The
+result is LGPL: ship `COPYING.LGPLv2.1` with it and point users at the FFmpeg and dav1d sources.
