@@ -213,7 +213,9 @@ function Queue:queue(pcm, count)
     self.lib.alSourceQueueBuffers(self.id, 1, ids)
     local state = ffi.new('int[1]')
     self.lib.alGetSourcei(self.id, AL.SOURCE_STATE, state)
-    if self.autoplay ~= false and state[0] ~= AL.PLAYING then
+    -- `running` (set by resume) keeps a manually started source alive: after an underrun OpenAL
+    -- leaves it STOPPED and newly queued buffers stay silent until it is played again.
+    if (self.autoplay ~= false or self.running) and state[0] ~= AL.PLAYING then
         self.lib.alSourcePlay(self.id)
     end
 end
@@ -234,16 +236,19 @@ function Queue:isPlaying()
 end
 
 function Queue:pause()
+    self.running = false
     self.lib.alSourcePause(self.id)
 end
 
 -- Starts a source that was paused or whose first buffers are queued but not yet playing.
 function Queue:resume()
+    self.running = true
     self.lib.alSourcePlay(self.id)
 end
 
 -- Stops and drops everything queued (a seek); the played-time counter restarts at zero.
 function Queue:clear()
+    self.running = false
     self.lib.alSourceStop(self.id)
     recycle(self)
     self.played = 0
@@ -279,5 +284,7 @@ function Queue:release()
         self.id = nil
     end
 end
+
+Audio.Queue = Queue
 
 return Audio
