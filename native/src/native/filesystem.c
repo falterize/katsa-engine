@@ -23,6 +23,7 @@
 #include <string.h>
 
 #include "common/export.h"
+#include "common/file.h"
 
 #if defined(_WIN32)
 #include <windows.h>
@@ -69,7 +70,7 @@ static int narrow(const wchar_t* wide, char* out, int capacity) {
 #endif
 
 /* fopen with a UTF-8 path. `mode` is a plain ASCII mode such as "rb". */
-static FILE* open_file(const char* path, const char* mode) {
+FILE* katsa_open_file(const char* path, const char* mode) {
 #if defined(_WIN32)
     wchar_t wide_mode[8];
     size_t i = 0;
@@ -280,7 +281,7 @@ KATSA_EXPORT int64_t katsa_fs_list(const char* path, char* buffer, int64_t capac
 
 /* Reads a whole file. Returns a malloc'd buffer (release with katsa_free) and sets *size, or NULL. */
 KATSA_EXPORT uint8_t* katsa_fs_read(const char* path, int64_t* size) {
-    FILE* file = open_file(path, "rb");
+    FILE* file = katsa_open_file(path, "rb");
     if (!file) {
         return NULL;
     }
@@ -311,7 +312,7 @@ KATSA_EXPORT uint8_t* katsa_fs_read(const char* path, int64_t* size) {
 /* Reads up to `length` bytes at `offset` into `buffer`. Returns the bytes read, or -1. */
 KATSA_EXPORT int64_t katsa_fs_read_range(const char* path, int64_t offset, uint8_t* buffer,
                                          int64_t length) {
-    FILE* file = open_file(path, "rb");
+    FILE* file = katsa_open_file(path, "rb");
     if (!file) {
         return -1;
     }
@@ -326,7 +327,7 @@ KATSA_EXPORT int64_t katsa_fs_read_range(const char* path, int64_t offset, uint8
 
 /* Writes `size` bytes, replacing the file or appending to it when `append` is non-zero. */
 KATSA_EXPORT int katsa_fs_write(const char* path, const uint8_t* data, int64_t size, int append) {
-    FILE* file = open_file(path, append ? "ab" : "wb");
+    FILE* file = katsa_open_file(path, append ? "ab" : "wb");
     if (!file) {
         return -1;
     }

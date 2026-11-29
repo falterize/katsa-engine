@@ -16,29 +16,29 @@ local function pump(player, seconds, until_)
     return until_ == nil
 end
 
-function Module.run(self)
+-- Plays `path` through a Player: size, sound, first frame, finish, seek, release.
+local function play(self, label, path)
     local Player = require('source.engine.video.player')
-    if not Player.isSupported() then
-        print('SKIP video: FFmpeg libraries or worker threads are not available')
-        return
+    local function check(ok, text)
+        self:check(ok, label .. ': ' .. text)
     end
     local finished = 0
     local player, message = Player.new({
-        path = 'validation/tests/fixtures/video/test.webm',
+        path = path,
         autoplay = true,
         onFinished = function()
             finished = finished + 1
         end,
     })
-    self:check(player ~= nil, 'A video player opens the file: ' .. tostring(message))
+    check(player ~= nil, 'A video player opens the file: ' .. tostring(message))
     if not player then
         return
     end
     pump(player, 5, function()
         return player.state ~= 'loading'
     end)
-    self:check(player.width == 160 and player.height == 90, 'The player reports the video size')
-    self:check(math.abs(player.duration - 1.5) < 0.1 and player.hasAudio, 'Duration and audio are found')
+    check(player.width == 160 and player.height == 90, 'The player reports the video size')
+    check(math.abs(player.duration - 1.5) < 0.1 and player.hasAudio, 'Duration and audio are found')
     pump(player, 1, function()
         return (player.frameCount or 0) > 0
     end)
@@ -53,12 +53,12 @@ function Module.run(self)
     local r, g, b = pixels:getPixel(80, 45)
     pixels:release()
     canvas:release()
-    self:check(r + g + b > 0.05, 'The first frame is on the GPU image')
+    check(r + g + b > 0.05, 'The first frame is on the GPU image')
     local ended = pump(player, 6, function()
         return player.state == 'finished'
     end)
-    self:check(ended and finished == 1, 'Playback finishes once and reports it')
-    self:check((player.frameCount or 0) >= 20, 'Most of the frames were shown')
+    check(ended and finished == 1, 'Playback finishes once and reports it')
+    check((player.frameCount or 0) >= 20, 'Most of the frames were shown')
     player:seek(0.5)
     pump(player, 2, function()
         return not player.seeking
@@ -66,9 +66,23 @@ function Module.run(self)
     pump(player, 1, function()
         return (player.shown or 0) > 0.3
     end)
-    self:check((player.shown or 0) >= 0.3, 'Seeking shows a frame from the new position')
+    check((player.shown or 0) >= 0.3, 'Seeking shows a frame from the new position')
     player:release()
-    self:check(player.state == 'released', 'Releasing stops the worker')
+    check(player.state == 'released', 'Releasing stops the worker')
+end
+
+function Module.run(self)
+    local Player = require('source.engine.video.player')
+    if not Player.isSupported() then
+        print('SKIP video: worker threads are not available')
+        return
+    end
+    play(self, 'Ogg Theora', 'validation/tests/fixtures/video/test.ogv')
+    if Player.supportsFfmpeg() then
+        play(self, 'WebM (FFmpeg)', 'validation/tests/fixtures/video/test.webm')
+    else
+        print('SKIP WebM video: FFmpeg libraries are not available')
+    end
     Module.node(self)
 end
 
@@ -83,7 +97,7 @@ function Module.node(self)
     local video = ui:video({
         width = 160,
         height = 90,
-        source = 'validation/tests/fixtures/video/test.webm',
+        source = 'validation/tests/fixtures/video/test.ogv',
         playing = true,
         fitMode = 'Stretch',
     }, ui.content)
