@@ -47,9 +47,26 @@ LUAJIT = os.environ.get('LUAJIT_PREFIX', '/usr/local')
 
 # Source lists and flags per library -------------------------------------------------------------
 
-NATIVE_SOURCES = sorted((SRC / 'native').glob('*.c'))
+# Ogg Theora/Vorbis video (native/src/native/video.c): libogg, libtheora (decoder) and libvorbis.
+OGV = [VENDOR / 'ogg', VENDOR / 'theora', VENDOR / 'vorbis']
+OGV_SOURCES = (
+    [VENDOR / 'ogg' / 'src' / 'bitwise.c', VENDOR / 'ogg' / 'src' / 'framing.c']
+    + [VENDOR / 'theora' / 'lib' / name for name in (
+        'bitpack.c', 'decinfo.c', 'decode.c', 'dequant.c', 'fragment.c', 'huffdec.c', 'idct.c',
+        'info.c', 'internal.c', 'quant.c', 'state.c')]
+    + [VENDOR / 'vorbis' / 'lib' / name for name in (
+        'analysis.c', 'bitrate.c', 'block.c', 'codebook.c', 'envelope.c', 'floor0.c', 'floor1.c',
+        'info.c', 'lookup.c', 'lpc.c', 'lsp.c', 'mapping0.c', 'mdct.c', 'psy.c', 'registry.c',
+        'res0.c', 'sharedbook.c', 'smallft.c', 'synthesis.c', 'window.c')]
+)
+OGV_FLAGS = ['-I' + str(root / 'include') for root in OGV] + [
+    '-I' + str(VENDOR / 'vorbis' / 'lib'), '-I' + str(VENDOR / 'theora' / 'lib'),
+    '-DOC_C64X_ASM_DISABLED',
+]
+
+NATIVE_SOURCES = sorted((SRC / 'native').glob('*.c')) + OGV_SOURCES
 NATIVE_FLAGS = ['-O2', '-fvisibility=hidden', '-I' + str(VENDOR / 'stb'),
-                '-I' + str(VENDOR / 'drlibs'), '-I' + str(SRC)]
+                '-I' + str(VENDOR / 'drlibs'), '-I' + str(SRC), *OGV_FLAGS]
 
 BOX2D_SOURCES = sorted((VENDOR / 'box2d' / 'Box2D').rglob('*.cpp')) + sorted((SRC / 'box2d').glob('*.cpp'))
 BOX2D_FLAGS = ['-O2', '-DNDEBUG', '-fvisibility=hidden', '-I' + str(VENDOR / 'box2d'), '-std=c++11']

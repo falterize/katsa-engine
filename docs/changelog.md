@@ -3,6 +3,7 @@
 Per-version notes. Test results and logs for each release live in Git history and tags.
 
 ## v109
+- Built-in video decoder: Ogg Theora + Vorbis (`.ogv`) plays on every platform without FFmpeg (libogg, libtheora, libvorbis vendored into `katsa_native`, `native/src/native/video.c`, `video/decoders/theora.lua`). FFmpeg (`decoders/ffmpeg.lua`) stays optional for WebM/MP4/other formats; `video/decoder.lua` picks the decoder by file. The surfaceGallery demo is `.ogv`.
 - The `katsa_video.dll` build recipe is in the repository (`tools/native/video/build.sh`, `exports.py`); the `ffmpeg` workflow only runs it. `build.py windows --video=fetch|build|build-patented|none` chooses between the prebuilt DLL, a local build and no video library.
 - The Windows `katsa_video.dll` is royalty-free by default (VP8/VP9/AV1/Theora, Vorbis/Opus/FLAC/MP3); the `ffmpeg` workflow input `patented` adds H.264, H.265, MPEG-4, MPEG-2 and AAC. The test clip and the surfaceGallery demo video are WebM (VP9 + Opus).
 - `python tools/native/build.py windows` also fetches `katsa_video.dll` (new library `katsa_video`) from the `ffmpeg-windows` branch, so one command provides every Windows DLL.
