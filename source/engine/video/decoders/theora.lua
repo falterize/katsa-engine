@@ -52,6 +52,15 @@ function Theora.open(path)
     }, Decoder)
     if self.hasAudio then
         self.pcm = ffi.new('int16_t[?]', AUDIO_CHUNK * self.channels)
+        -- The sound has its own handle on the file: in the Ogg the audio pages trail the pictures
+        -- by about a second, so reading it with the pictures would starve the audio queue.
+        local audio = lib.katsa_ogv_open(path, ffi.new('KatsaOgvInfo[1]'))
+        if audio ~= nil then
+            self.audioHandle = ffi.gc(audio, lib.katsa_ogv_close)
+            lib.katsa_ogv_set_sound(self.handle, 0)
+            self.audioSkip = 0
+            self.audioEnd = 0
+        end
     end
     return self
 end
@@ -59,14 +68,38 @@ end
 -- Hands the sound decoded so far to `sink(time, pcmString, frames)`.
 local function drainAudio(self, sink)
     local lib, bytes = self.lib, self.channels * 2
+    local handle = self.audioHandle or self.handle
     while true do
-        local frames = lib.katsa_ogv_audio(self.handle, self.pcm, AUDIO_CHUNK, self.time)
+        local frames = lib.katsa_ogv_audio(handle, self.pcm, AUDIO_CHUNK, self.time)
         if frames <= 0 then
             return
         end
-        if sink then
-            sink(self.time[0], ffi.string(self.pcm, frames * bytes), frames)
+        local first, time = 0, self.time[0]
+        if self.audioSkip and self.audioSkip > time then
+            -- After a seek: drop the sound before the target time.
+            first = math.min(frames, math.floor((self.audioSkip - time) * self.sampleRate))
         end
+        if sink and first < frames then
+            local from = first * bytes
+            sink(time + first / self.sampleRate, ffi.string(self.pcm, frames * bytes):sub(from + 1), frames - first)
+        end
+        self.audioEnd = time + frames / self.sampleRate
+    end
+end
+
+-- Keeps the sound decoded up to `time` seconds (the player asks for a little more than the picture
+-- it has just read), independently of the pictures. Does nothing without a separate sound handle.
+function Decoder:feedAudio(sink, time)
+    local handle = self.audioHandle
+    if not handle then
+        return
+    end
+    local lib = self.lib
+    while self.audioEnd < time do
+        if lib.katsa_ogv_pump_audio(handle, AUDIO_CHUNK) <= 0 then
+            return
+        end
+        drainAudio(self, sink)
     end
 end
 
@@ -87,6 +120,10 @@ end
 function Decoder:seek(time)
     local lib = self.lib
     lib.katsa_ogv_rewind(self.handle)
+    if self.audioHandle then
+        lib.katsa_ogv_rewind(self.audioHandle)
+        self.audioSkip, self.audioEnd = time, 0
+    end
     if time > 0 then
         lib.katsa_ogv_skip_to(self.handle, time)
     end
@@ -97,6 +134,11 @@ function Decoder:close()
         ffi.gc(self.handle, nil)
         self.lib.katsa_ogv_close(self.handle)
         self.handle = nil
+        if self.audioHandle then
+            ffi.gc(self.audioHandle, nil)
+            self.lib.katsa_ogv_close(self.audioHandle)
+            self.audioHandle = nil
+        end
     end
 end
 

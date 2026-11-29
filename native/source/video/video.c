@@ -63,6 +63,7 @@ typedef struct {
     int ended;
     int pending;         /* a decoded picture waits for katsa_ogv_next */
     double pending_time;
+    int sound_off;       /* pictures are decoded without the sound (a second handle plays it) */
 } Ogv;
 
 /* ---------------------------------------------------------------------------------------------- */
@@ -417,7 +418,7 @@ static int decode_picture(Ogv* ogv, double* time) {
             break;
         }
         ogg_stream_pagein(&ogv->theora_stream, &page);
-        if (ogv->has_vorbis) {
+        if (ogv->has_vorbis && !ogv->sound_off) {
             ogg_stream_pagein(&ogv->vorbis_stream, &page);
             decode_sound(ogv);
         }
@@ -472,4 +473,29 @@ KATSA_EXPORT int katsa_ogv_audio(void* handle, int16_t* out, int capacity, doubl
     ogv->sound_frames -= frames;
     ogv->sound_taken += frames;
     return frames;
+}
+
+/* Stops the picture decoding of this handle from collecting sound: another handle on the same file
+ * supplies it through katsa_ogv_pump_audio, so the sound is not tied to how far pictures are read. */
+KATSA_EXPORT void katsa_ogv_set_sound(void* handle, int enabled) {
+    ((Ogv*)handle)->sound_off = !enabled;
+}
+
+/* Reads only the Vorbis stream (pictures are skipped without decoding) until at least
+ * `min_frames` sound frames wait in the buffer. Returns the number of buffered frames; 0 means the
+ * end of the file with nothing left. */
+KATSA_EXPORT int katsa_ogv_pump_audio(void* handle, int min_frames) {
+    Ogv* ogv = (Ogv*)handle;
+    ogg_page page;
+    while (ogv->has_vorbis && !ogv->ended && ogv->sound_frames < min_frames) {
+        if (!next_page(ogv, &page)) {
+            ogv->ended = 1;
+            break;
+        }
+        if (ogg_page_serialno(&page) == ogv->vorbis_stream.serialno) {
+            ogg_stream_pagein(&ogv->vorbis_stream, &page);
+            decode_sound(ogv);
+        }
+    }
+    return ogv->sound_frames;
 }
