@@ -16,7 +16,7 @@ Libraries (all of them when none is named):
     katsa_threads  OS threads, message queues and shared memory for actors (native/src/threads/*.c)
     katsa_video    Windows only: FFmpeg + dav1d merged into one DLL for VideoFrame. By default the
                    prebuilt DLL is fetched from the `ffmpeg-windows` branch (built by the `ffmpeg`
-                   GitHub workflow from tools/native/video/build.sh). --video=<mode> chooses:
+                   GitHub workflow from source/plugins/ffmpeg/build/build.sh). --video=<mode> chooses:
                    fetch (default), build / build-patented (compile it here with that script;
                    needs a Linux or WSL shell), none (skip; videos then draw the checker).
     host           the katsa executable (native/src/host/*.c); built only when named or when
@@ -187,6 +187,7 @@ VIDEO_MODES = ('fetch', 'build', 'build-patented', 'none')
 
 
 VIDEO_PLUGIN = ROOT / 'source' / 'plugins' / 'ffmpeg' / 'native' / 'win-x64'
+VIDEO_RECIPE = ROOT / 'source' / 'plugins' / 'ffmpeg' / 'build' / 'build.sh'
 
 
 def build_video(tc, out, target):
@@ -208,7 +209,7 @@ def build_video(tc, out, target):
     if mode in ('build', 'build-patented'):
         # Compiles FFmpeg + dav1d here (Linux or WSL with mingw-w64; see the script's header).
         flag = ['patented'] if mode == 'build-patented' else []
-        subprocess.run(['bash', str(ROOT / 'tools' / 'native' / 'video' / 'build.sh'), str(VIDEO_PLUGIN)] + flag,
+        subprocess.run(['bash', str(VIDEO_RECIPE), str(VIDEO_PLUGIN)] + flag,
                        check=True)
         return
     print('git fetch origin ' + VIDEO_BRANCH)

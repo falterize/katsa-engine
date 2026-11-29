@@ -8,7 +8,7 @@ name: ffmpeg
 on:
   push:
     branches: ['v1[0-9][0-9]*']
-    paths: ['.github/workflows/ffmpeg.yml', 'tools/native/video/**']
+    paths: ['.github/workflows/ffmpeg.yml', 'source/plugins/ffmpeg/build/**']
   workflow_dispatch:
     inputs:
       version:
@@ -29,11 +29,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Tools
         run: sudo apt-get update && sudo apt-get install -y mingw-w64 nasm xz-utils meson ninja-build
-      # All the build logic lives in the repository: tools/native/video/build.sh.
+      # All the build logic lives in the repository: source/plugins/ffmpeg/build/build.sh.
       - name: Build katsa_video.dll
         env:
           FFMPEG_VERSION: ${{ inputs.version || '8.0' }}
-        run: tools/native/video/build.sh pack "${{ inputs.patented && 'patented' || '' }}"
+        run: source/plugins/ffmpeg/build/build.sh pack "${{ inputs.patented && 'patented' || '' }}"
       - name: Collect
         run: cd pack && zip -9 ../katsa-video-windows-x64.zip *
       - uses: actions/upload-artifact@v4

@@ -53,7 +53,7 @@ The binaries live in the plugin, like ImGui's: on Windows one file,
 `source/plugins/ffmpeg/native/win-x64/katsa_video.dll` (a small LGPL build with avformat, avcodec,
 swscale, swresample and avutil merged), copied to a cache in the save directory at the first use.
 `python tools\native\build.py windows` puts it there; `--video=none|build|build-patented` changes
-that (see `docs/guides/katsa/building.md`). The recipe is `tools/native/video/build.sh`, run by the
+that (see `docs/guides/katsa/building.md`). The recipe is `source/plugins/ffmpeg/build/build.sh`, run by the
 `ffmpeg` GitHub workflow. A build for another platform goes into `native/<os>-<arch>/`
 (`libkatsa_video.so`, `libkatsa_video.dylib`); when the plugin has none, Linux and macOS use the
 system libraries (`libavformat`, `libavcodec`, `libswscale`, `libswresample`, FFmpeg 5.1 or newer).
