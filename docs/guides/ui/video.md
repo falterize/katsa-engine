@@ -42,7 +42,7 @@ There are two decoders, chosen by the file:
 > | | Windows | Linux | macOS | Android |
 > | --- | --- | --- | --- | --- |
 > | `.ogv` (built in) | yes, same binary | yes | yes | yes |
-> | `ffmpeg` plugin | yes, with the bundled `katsa_ffmpeg.dll` | only with FFmpeg 5.1+ installed on the machine | only with FFmpeg 5.1+ installed | **no** (no binary, no build yet) |
+> | `ffmpeg` plugin | yes, with the bundled `ffmpeg_merged.dll` | only with FFmpeg 5.1+ installed on the machine | only with FFmpeg 5.1+ installed | **no** (no binary, no build yet) |
 >
 > The plugin ships no FFmpeg for Linux, macOS or Android, so a game that must play on those
 > systems has to use `.ogv`. The Windows DLL and the `.ogv` path are tested on Linux in CI and by
@@ -61,19 +61,19 @@ Without the plugin, other formats draw the checker and the console prints
 With the plugin but no binaries, the message says which library is missing.
 
 The binaries live in the plugin, like ImGui's: on Windows one file,
-`source/plugins/ffmpeg/native/win-x64/katsa_ffmpeg.dll` (a small LGPL build with avformat, avcodec,
+`source/plugins/ffmpeg/native/win-x64/ffmpeg_merged.dll` (a small LGPL build with avformat, avcodec,
 swscale, swresample and avutil merged), committed to the repository and copied to a cache in the save directory at the first use.
 `tools/native/build.py` does not build it. To rebuild it, run
 `python source/plugins/ffmpeg/build/buildNative.py` (`--patented` adds the patent-encumbered
 decoders) in a Linux or WSL shell; the recipe is `build/build.sh`, which the `ffmpeg` GitHub
 workflow also runs. A build for another platform goes into `native/<os>-<arch>/`
-(`libkatsa_ffmpeg.so`, `libkatsa_ffmpeg.dylib`); when the plugin has none, Linux and macOS use the
+(`libffmpeg_merged.so`, `libffmpeg_merged.dylib`); when the plugin has none, Linux and macOS use the
 system libraries (`libavformat`, `libavcodec`, `libswscale`, `libswresample`, FFmpeg 5.1 or newer).
 
 Another decoder can be added the same way: a plugin manifest adds an entry to the `videoDecoder` extension point (see
 `docs/guides/development/plugins.md`).
 
-The committed `katsa_ffmpeg.dll` is **royalty-free**: WebM/MKV/OGG/MP4 containers
+The committed `ffmpeg_merged.dll` is **royalty-free**: WebM/MKV/OGG/MP4 containers
 with VP8, VP9, AV1 (dav1d), Theora video and Vorbis, Opus, FLAC, MP3 audio. H.264, H.265, MPEG-4
 and AAC are patent-encumbered (a commercial release may owe royalties); `--patented` adds
 their decoders. FFmpeg is LGPL: ship its license text. Files inside archives are copied to

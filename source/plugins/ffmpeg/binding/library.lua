@@ -67,9 +67,9 @@ local function bundled()
     if not (platform and arch) then
         return nil, 'No FFmpeg binary for ' .. system .. '/' .. architecture
     end
-    local filename = system == 'Windows' and 'katsa_ffmpeg.dll'
-        or system == 'OS X' and 'libkatsa_ffmpeg.dylib'
-        or 'libkatsa_ffmpeg.so'
+    local filename = system == 'Windows' and 'ffmpeg_merged.dll'
+        or system == 'OS X' and 'libffmpeg_merged.dylib'
+        or 'libffmpeg_merged.so'
     local relative = ROOT .. 'native/' .. platform .. '-' .. arch .. '/' .. filename
     local bytes = katsa.filesystem.read(relative)
     if not bytes then
