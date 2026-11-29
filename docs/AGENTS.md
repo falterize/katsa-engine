@@ -41,6 +41,14 @@ Sections: 1 Working with the owner · 2 Repository map · 3 Code style · 4 Modu
 
 One README in the repository root. Screenshots go to `docs/images`, never the root. Per-version notes go to `docs/changelog.md` (there is no `releases` folder).
 
+### Consistent style (applies to everything)
+
+- One way to do each thing across the whole repository. Before adding a folder, file, name, script, library or workflow, find the nearest existing counterpart and copy its shape; do not invent a second convention next to it. Folder names, file names, entry-point names, flags, docs layout and tests follow what is already there.
+- The ImGui plugin is the model for a plugin with a native library: sources in its own `vendor/`, `binding/` for the FFI side, `build/buildNative.py` that touches nothing outside the plugin, compiled libraries committed under `native/<os>-<arch>/`, `UPSTREAM.md` for pins, a short `README.md`. The `ffmpeg` plugin follows it; so should the next one. The shared `tools/native/build.py` builds only the engine's own libraries.
+- Our own naming is uniform: if one place calls something `source`, `build` or `native`, every comparable place does. Names fixed from outside (Gradle's `android/app/src`, the layout of vendored upstream code, file names a tool requires) are the only exceptions; say so in a comment or the docs when it is not obvious.
+- When you notice a place that breaks the pattern, fix it everywhere in the same change (code, build scripts, CI, docs, changelog) or tell the owner what you saw; do not leave it half-moved and do not add to the inconsistency.
+- A new engine capability that others may extend goes through a generic extension point (`engine/plugins/extensions.lua`), not through code in the core that names one library or plugin.
+
 ## 3. Code style
 
 - `stylua.toml` is law: four spaces, ~100 columns, single quotes. Format first-party Lua with `stylua --syntax LuaJIT` on `source/engine game validation/tests main.lua conf.lua` when stylua is available. Do not reformat vendor code or historical comparison fixtures.
