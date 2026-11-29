@@ -1,7 +1,8 @@
 local Node = require('../../nodes')
 local ImageDraw = require('../drawing.image')
 
--- Plays a video file with its sound: Ogg Theora (.ogv) on the built-in decoder, MP4, MOV, MKV, WebM, AVI ... with the ffmpeg plugin.
+-- Plays a video file with its sound: Ogg Theora (.ogv) on the built-in decoder, other formats
+-- with a video decoder plugin.
 -- Decoding runs on a worker thread; the node shows the frame that is due, so it works on screen UI,
 -- BillboardUI and SurfaceUI alike. Playback pauses by itself while the node is not drawn.
 local Class = Node.define('VideoFrame', 'Frame')

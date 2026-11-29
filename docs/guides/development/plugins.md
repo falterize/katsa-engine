@@ -33,7 +33,7 @@ project: they are packed into `.katsa` archives and fused executables with every
 | `ragdoll` | `Ragdoll3D` node: physical capsule bodies and joints for a humanoid model (`docs/guides/animation/ragdoll.md`) |
 | `lod` | `LODGroup` node (level of detail by distance or screen size, fade, billboard level), grouping of `-lodN` model nodes, quality-profile bias (`docs/guides/rendering/lod.md`) |
 | `ik` | `InverseKinematics3D` node with TwoBone, CCD, FABRIK, Jacobian, Spline, LookAt and FK types (`docs/guides/animation/ik.md`) |
-| `ffmpeg` | Video formats beyond Ogg Theora for `VideoFrame` (WebM, MKV, MP4 ...): registers a decoder through `videoDecoders`; the Windows `katsa_video.dll` lives in the plugin (`docs/guides/ui/video.md`) |
+| `ffmpeg` | Video formats beyond Ogg Theora for `VideoFrame` (WebM, MKV, MP4 ...): adds an entry to the `videoDecoder` extension point; the Windows `katsa_video.dll` lives in the plugin (`docs/guides/ui/video.md`) |
 | `imgui` | Dear ImGui through the LuaJIT FFI: the `ImGuiLayer` node and the engine's Stats, Debug, Profiler, Console, Explorer and Properties windows; a template for binding native libraries (`docs/guides/development/imgui.md`) |
 
 ## Enabling a plugin in a scene
@@ -109,15 +109,29 @@ Scripts then use the settings like built-ins: `world:create('Body3D', { navFloor
 after the first scene activated the plugin in this process. Property or method names that
 already exist are an error, so two plugins cannot silently clash.
 
-### Video decoders (`videoDecoders`)
+### Extension points (`extensions`)
 
-`videoDecoders = { ffmpeg = { module = './decoder', preload = { './libav', './decoder' }, library = './library' } }`
-registers a decoder with the video player when a world activates the plugin. `module` has
-`open(path, options)` and the decoder interface of `source/plugins/ffmpeg/decoder.lua`. `preload`
-names every module the decoder thread needs (the thread has no access to the project files).
-`library` is a main-thread module whose `locate()` returns plain data about the binaries (or nil and a
-reason); the player hands it to the thread as `options.library`. The core has no knowledge of any
-plugin: it only keeps the registry.
+`extensions = { <kind> = { <name> = spec } }` adds entries to an extension point that some part of the
+engine declares. The loader knows no kind: it stores each entry (strings starting with `./` become
+absolute module names relative to the plugin) in `source/engine/plugins/extensions.lua`, and the
+subsystem reads them with `Extensions.list(kind)`. A new plugin library therefore works without a
+change in the core, and a new extension point needs only a name and a reader.
+
+The video player declares `videoDecoder`:
+
+```lua
+extensions = { videoDecoder = { ffmpeg = {
+    module = './decoder',                    -- open(path, options), the decoder interface
+    preload = { './libav', './decoder' },    -- every module the decoder thread needs
+    library = './library',                   -- main-thread module: locate() -> config | nil, reason
+} } }
+```
+
+`locate()` returns plain data about the binaries; the player hands it to the thread as
+`options.library`. Entries are global and appear at the first activation of the plugin.
+
+To declare your own point: pick a kind name, document the spec fields, and iterate
+`Extensions.list('myKind')` where you need it.
 
 ### Debug sections (`debug`)
 

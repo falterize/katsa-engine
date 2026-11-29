@@ -43,10 +43,10 @@ royalty-free. Pictures are decoded at their own size (`maxHeight` is ignored), a
 the file and skips to the time, which is instant for short clips.
 
 FFmpeg is **not part of the core**: it is the `ffmpeg` plugin (`source/plugins/ffmpeg`). Enable it in
-`conf.lua` (`plugins = { ffmpeg = true }`) or per scene; activation registers its decoder with the
-player (`source/engine/video/decoder.lua`), so a game that only uses `.ogv` ships no FFmpeg at all.
+`conf.lua` (`plugins = { ffmpeg = true }`) or per scene; activation adds its decoder to the player's
+`videoDecoder` extension point, so a game that only uses `.ogv` ships no FFmpeg at all.
 Without the plugin, other formats draw the checker and the console prints
-`VideoFrame: Only Ogg Theora .ogv plays without a plugin: enable plugins = { ffmpeg = true } ...` once.
+`VideoFrame: Only Ogg Theora .ogv plays without a video decoder plugin ...` once.
 With the plugin but no binaries, the message says which library is missing.
 
 The binaries live in the plugin, like ImGui's: on Windows one file,
@@ -58,7 +58,7 @@ that (see `docs/guides/katsa/building.md`). The recipe is `tools/native/video/bu
 (`libkatsa_video.so`, `libkatsa_video.dylib`); when the plugin has none, Linux and macOS use the
 system libraries (`libavformat`, `libavcodec`, `libswscale`, `libswresample`, FFmpeg 5.1 or newer).
 
-Another decoder can be added the same way: a plugin manifest lists `videoDecoders` (see
+Another decoder can be added the same way: a plugin manifest adds an entry to the `videoDecoder` extension point (see
 `docs/guides/development/plugins.md`).
 
 The `katsa_video.dll` of the workflow is **royalty-free by default**: WebM/MKV/OGG/MP4 containers

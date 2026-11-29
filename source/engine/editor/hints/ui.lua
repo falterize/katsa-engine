@@ -9,7 +9,7 @@ return {
     },
     VideoFrame = {
         source = 'Video file: Ogg Theora .ogv plays everywhere; MP4, MOV, MKV, WebM, AVI and other '
-            .. 'formats need the ffmpeg plugin. Paths like image paths: '
+            .. 'formats need a video decoder plugin. Paths like image paths: '
             .. 'scene://clip.webm or shared://.',
         playing = 'Plays when true; turns false by itself when a non-looping video ends. '
             .. 'Playback also holds still while the node is not drawn.',
