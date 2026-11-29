@@ -35,24 +35,31 @@ There are two decoders, chosen by the file:
 | Decoder | Plays | Needs |
 | --- | --- | --- |
 | **Built in** (libtheora, libvorbis, libogg inside `katsa_native`) | **Ogg Theora + Vorbis (`.ogv`)** | nothing: the same code on Windows, Linux, macOS and Android |
-| **FFmpeg** (optional) | WebM (VP8/VP9/AV1), MKV, MP4, AVI, ... | the FFmpeg libraries, below |
+| **`ffmpeg` plugin** (optional) | WebM (VP8/VP9/AV1), MKV, MP4, AVI, ... | `plugins = { ffmpeg = true }` and the FFmpeg binaries, below |
 
 **Use `.ogv` for video that must play everywhere** (this is what Godot and LÖVE do). Encode with
 `ffmpeg -i in.mp4 -c:v libtheora -q:v 7 -c:a libvorbis -q:a 4 out.ogv`. Theora and Vorbis are
 royalty-free. Pictures are decoded at their own size (`maxHeight` is ignored), and seeking restarts
 the file and skips to the time, which is instant for short clips.
 
-FFmpeg is **not bundled**. Without it, other formats draw the checker and the console prints
-`VideoFrame: FFmpeg libraries are not available (only Ogg Theora .ogv plays without them): ...` once,
-with the searched folders and the reason the system gave.
+FFmpeg is **not part of the core**: it is the `ffmpeg` plugin (`source/plugins/ffmpeg`). Enable it in
+`conf.lua` (`plugins = { ffmpeg = true }`) or per scene; activation registers its decoder with the
+player (`source/engine/video/decoder.lua`), so a game that only uses `.ogv` ships no FFmpeg at all.
+Without the plugin, other formats draw the checker and the console prints
+`VideoFrame: Only Ogg Theora .ogv plays without a plugin: enable plugins = { ffmpeg = true } ...` once.
+With the plugin but no binaries, the message says which library is missing.
 
-On Windows FFmpeg is one file, `katsa_video.dll` (a small LGPL build with avformat, avcodec,
-swscale, swresample and avutil merged). `python tools\native\build.py windows` copies it into
-`native\build\windows` with the other DLLs; `--video=none|build|build-patented` changes that (see
-`docs/guides/katsa/building.md`). The recipe is `tools/native/video/build.sh`, run by the `ffmpeg`
-GitHub workflow. Put the DLL next to `luajit.exe` or the game `.exe`, in its `lib` folder, or in the
-folder named by `KATSA_LIB_DIR`. On Linux and macOS the system libraries are used (`libavformat`,
-`libavcodec`, `libswscale`, `libswresample`, FFmpeg 5.1 or newer).
+The binaries live in the plugin, like ImGui's: on Windows one file,
+`source/plugins/ffmpeg/native/win-x64/katsa_video.dll` (a small LGPL build with avformat, avcodec,
+swscale, swresample and avutil merged), copied to a cache in the save directory at the first use.
+`python tools\native\build.py windows` puts it there; `--video=none|build|build-patented` changes
+that (see `docs/guides/katsa/building.md`). The recipe is `tools/native/video/build.sh`, run by the
+`ffmpeg` GitHub workflow. A build for another platform goes into `native/<os>-<arch>/`
+(`libkatsa_video.so`, `libkatsa_video.dylib`); when the plugin has none, Linux and macOS use the
+system libraries (`libavformat`, `libavcodec`, `libswscale`, `libswresample`, FFmpeg 5.1 or newer).
+
+Another decoder can be added the same way: a plugin manifest lists `videoDecoders` (see
+`docs/guides/development/plugins.md`).
 
 The `katsa_video.dll` of the workflow is **royalty-free by default**: WebM/MKV/OGG/MP4 containers
 with VP8, VP9, AV1 (dav1d), Theora video and Vorbis, Opus, FLAC, MP3 audio. H.264, H.265, MPEG-4
@@ -65,7 +72,7 @@ played time is the master clock (wall clock when there is no audio device).
 
 ## Not done yet
 
-Theora fallback without FFmpeg, a YUV to RGB shader, a `SurfaceAppearance3D` video texture and
+a YUV to RGB shader, a `SurfaceAppearance3D` video texture and
 Android/iOS backends. Not verified outside Linux: Windows DLL layout, macOS, Android, real audio.
 
 <!-- book:nav -->

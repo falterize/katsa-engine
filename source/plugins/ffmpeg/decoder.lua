@@ -12,7 +12,7 @@
 -- its time in seconds, or nil at the end of the file. Audio decoded on the way goes to the callback
 -- (pcm is a Lua string of `frames` interleaved int16 frames, `channels` per frame).
 local ffi = require('ffi')
-local Libav = require('source.engine.video.libav')
+local Libav = require('source.plugins.ffmpeg.libav')
 
 local Decoder = {}
 Decoder.__index = Decoder
@@ -41,8 +41,9 @@ local function openCodec(lib, stream)
 end
 
 -- options.maxHeight (optional) scales larger pictures down while decoding (width follows).
+-- options.library: where the FFmpeg binaries are (library.lua `locate`); the video player passes it.
 function Decoder.open(path, options)
-    local lib, message = Libav.load()
+    local lib, message = Libav.load(options and options.library)
     if not lib then
         return nil, message
     end

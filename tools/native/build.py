@@ -186,14 +186,20 @@ VIDEO_MODE = 'fetch'
 VIDEO_MODES = ('fetch', 'build', 'build-patented', 'none')
 
 
+VIDEO_PLUGIN = ROOT / 'source' / 'plugins' / 'ffmpeg' / 'native' / 'win-x64'
+
+
 def build_video(tc, out, target):
-    """Windows: copies katsa_video.dll (FFmpeg, one DLL) out of the `ffmpeg-windows` branch.
+    """Windows: puts katsa_video.dll (FFmpeg, one DLL) into the ffmpeg plugin's native folder.
+
+    The plugin loads it from there (not from lib/); the result is the `ffmpeg-windows` branch's zip
+    or a local build.
 
     FFmpeg is built by the `ffmpeg` GitHub workflow (.github/workflows/ffmpeg.yml), which keeps
     the result as a zip on that branch; the other systems load the system FFmpeg instead.
     """
     if target != 'windows':
-        print('Skipped katsa_video: ' + target + ' uses the system FFmpeg libraries')
+        print('Skipped katsa_video: ' + target + ' uses the system FFmpeg libraries (ffmpeg plugin)')
         return
     mode = VIDEO_MODE
     if mode == 'none':
@@ -202,7 +208,7 @@ def build_video(tc, out, target):
     if mode in ('build', 'build-patented'):
         # Compiles FFmpeg + dav1d here (Linux or WSL with mingw-w64; see the script's header).
         flag = ['patented'] if mode == 'build-patented' else []
-        subprocess.run(['bash', str(ROOT / 'tools' / 'native' / 'video' / 'build.sh'), str(out)] + flag,
+        subprocess.run(['bash', str(ROOT / 'tools' / 'native' / 'video' / 'build.sh'), str(VIDEO_PLUGIN)] + flag,
                        check=True)
         return
     print('git fetch origin ' + VIDEO_BRANCH)
@@ -210,7 +216,9 @@ def build_video(tc, out, target):
     archive = subprocess.run(['git', 'show', 'FETCH_HEAD:' + VIDEO_ARCHIVE], cwd=ROOT,
                              check=True, stdout=subprocess.PIPE).stdout
     with zipfile.ZipFile(io.BytesIO(archive)) as package:
-        package.extractall(out)
+        VIDEO_PLUGIN.mkdir(parents=True, exist_ok=True)
+        package.extractall(VIDEO_PLUGIN)
+    print('katsa_video.dll is in ' + str(VIDEO_PLUGIN.relative_to(ROOT)))
 
 
 def build_host(tc, out, target, required):
