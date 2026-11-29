@@ -21,7 +21,7 @@ The engine is Lua code (`source/`) on top of a small native layer:
 | `katsa_box2d` | 2D physics (Box2D) | built from `native/src/box2d` + `vendor/box2d` |
 | `katsa_net` | networking (ENet) | built from `native/src/net` + `vendor/enet` |
 | `katsa_threads` | worker threads for the Actor node | built from `native/src/threads` |
-| `katsa_video` | FFmpeg + dav1d merged into one DLL for the `ffmpeg` plugin, Windows only | source and recipe in `tools/native/video/` (`build.sh`, `exports.py`); `build.py windows` puts the prebuilt DLL from the `ffmpeg-windows` branch into `source/plugins/ffmpeg/native/win-x64/`, which the `ffmpeg` GitHub workflow builds with that script; other systems use the system FFmpeg |
+| `katsa_video` | FFmpeg + dav1d merged into one DLL for the `ffmpeg` plugin, Windows only | source and recipe in `source/plugins/ffmpeg/build/` (`build.sh`, `exports.py`); `build.py windows` puts the prebuilt DLL from the `ffmpeg-windows` branch into `source/plugins/ffmpeg/native/win-x64/`, which the `ffmpeg` GitHub workflow builds with that script; other systems use the system FFmpeg |
 | SDL2 | window, OpenGL context, input | downloaded (see each platform) |
 | OpenAL Soft | audio | downloaded |
 | FreeType (optional) | alternative font renderer | downloaded; the built-in one is used when absent |
@@ -344,7 +344,7 @@ Android APK build.
 | Mode | Result |
 | --- | --- |
 | `fetch` (default) | copies the royalty-free DLL from the `ffmpeg-windows` branch (needs `git`, the `origin` remote and network) |
-| `build` | compiles it here with `tools/native/video/build.sh` (Linux or WSL with `mingw-w64`, `nasm`, `meson`, `ninja`, `curl`, `xz`) |
+| `build` | compiles it here with `source/plugins/ffmpeg/build/build.sh` (Linux or WSL with `mingw-w64`, `nasm`, `meson`, `ninja`, `curl`, `xz`) |
 | `build-patented` | same, plus the patent-encumbered H.264, H.265, MPEG-4, MPEG-2 and AAC decoders |
 | `none` | skips it; with the plugin enabled `VideoFrame` then draws the checker with a console message |
 

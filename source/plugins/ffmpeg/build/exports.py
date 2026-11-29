@@ -4,7 +4,7 @@ declares, so katsa_video.dll can drop everything else (see .github/workflows/ffm
 import pathlib
 import re
 
-SOURCE = pathlib.Path(__file__).resolve().parents[3] / 'source' / 'plugins' / 'ffmpeg' / 'binding' / 'libav.lua'
+SOURCE = pathlib.Path(__file__).resolve().parents[1] / 'binding' / 'libav.lua'
 
 
 def exported_names():
