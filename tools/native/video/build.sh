@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds katsa_video.dll for Windows x64: FFmpeg + dav1d statically merged into ONE DLL that
-# exports only the functions source/engine/video/libav.lua declares (exports.py).
+# exports only the functions source/plugins/ffmpeg/libav.lua declares (exports.py).
 #
 # Needs a Linux (or WSL) shell with: mingw-w64, nasm, meson, ninja, make, curl, xz, python3.
 #   tools/native/video/build.sh <output-dir> [patented]

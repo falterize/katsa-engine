@@ -21,7 +21,7 @@ The engine is Lua code (`source/`) on top of a small native layer:
 | `katsa_box2d` | 2D physics (Box2D) | built from `native/src/box2d` + `vendor/box2d` |
 | `katsa_net` | networking (ENet) | built from `native/src/net` + `vendor/enet` |
 | `katsa_threads` | worker threads for the Actor node | built from `native/src/threads` |
-| `katsa_video` | FFmpeg + dav1d merged into one DLL for `VideoFrame`, Windows only | source and recipe in `tools/native/video/` (`build.sh`, `exports.py`); `build.py windows` fetches the prebuilt DLL from the `ffmpeg-windows` branch, which the `ffmpeg` GitHub workflow builds with that script; other systems use the system FFmpeg |
+| `katsa_video` | FFmpeg + dav1d merged into one DLL for the `ffmpeg` plugin, Windows only | source and recipe in `tools/native/video/` (`build.sh`, `exports.py`); `build.py windows` puts the prebuilt DLL from the `ffmpeg-windows` branch into `source/plugins/ffmpeg/native/win-x64/`, which the `ffmpeg` GitHub workflow builds with that script; other systems use the system FFmpeg |
 | SDL2 | window, OpenGL context, input | downloaded (see each platform) |
 | OpenAL Soft | audio | downloaded |
 | FreeType (optional) | alternative font renderer | downloaded; the built-in one is used when absent |
@@ -107,8 +107,9 @@ python tools\native\build.py windows
 ```
 
 Result in `build\native\windows\`: `katsa_native.dll`, `katsa_box2d.dll`, `katsa_net.dll`,
-`katsa_threads.dll` and `katsa_video.dll` (FFmpeg, fetched with `git` from the `ffmpeg-windows` branch,
-so the folder needs the `origin` remote and network access to GitHub). A warning from `stb_vorbis` is harmless. To rebuild only some of them, name them:
+and `katsa_threads.dll`. `katsa_video.dll` (FFmpeg for the `ffmpeg` plugin, fetched with `git` from the
+`ffmpeg-windows` branch, so the folder needs the `origin` remote and network access to GitHub) goes to
+`source\plugins\ffmpeg\native\win-x64\` instead, where the plugin loads it. A warning from `stb_vorbis` is harmless. To rebuild only some of them, name them:
 `python tools\native\build.py windows net threads` ([reference](#buildpy-reference)).
 
 ### 3. Add SDL2 and OpenAL Soft
@@ -337,18 +338,19 @@ Android APK build.
 
 ### Video library (`katsa_video`)
 
-`build.py windows --video=<mode>` picks how `katsa_video.dll` is produced:
+`build.py windows --video=<mode>` picks how `katsa_video.dll` is produced; the file lands in
+`source/plugins/ffmpeg/native/win-x64/`, not in `native/build`:
 
 | Mode | Result |
 | --- | --- |
 | `fetch` (default) | copies the royalty-free DLL from the `ffmpeg-windows` branch (needs `git`, the `origin` remote and network) |
 | `build` | compiles it here with `tools/native/video/build.sh` (Linux or WSL with `mingw-w64`, `nasm`, `meson`, `ninja`, `curl`, `xz`) |
 | `build-patented` | same, plus the patent-encumbered H.264, H.265, MPEG-4, MPEG-2 and AAC decoders |
-| `none` | skips it; `VideoFrame` then draws the checker with a console message |
+| `none` | skips it; with the plugin enabled `VideoFrame` then draws the checker with a console message |
 
 `build.sh` downloads the pinned FFmpeg and dav1d releases (`FFMPEG_VERSION`, `DAV1D_VERSION`),
 builds only the decoders `VideoFrame` needs, and links everything into one DLL that exports exactly
-the functions `source/engine/video/libav.lua` declares (`exports.py` reads them from there). The
+the functions `source/plugins/ffmpeg/libav.lua` declares (`exports.py` reads them from there). The
 result is LGPL: ship `COPYING.LGPLv2.1` with it and point users at the FFmpeg and dav1d sources.
 
 <!-- book:nav -->

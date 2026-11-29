@@ -78,11 +78,28 @@ function Module.run(self)
         return
     end
     play(self, 'Ogg Theora', 'validation/tests/fixtures/video/test.ogv')
-    if Player.supportsFfmpeg() then
-        play(self, 'WebM (FFmpeg)', 'validation/tests/fixtures/video/test.webm')
+    -- Without the plugin only .ogv plays, and the player says how to get the rest.
+    local webm = 'validation/tests/fixtures/video/test.webm'
+    local _, reason = Player.new({ path = webm })
+    self:check(
+        reason and reason:find('ffmpeg', 1, true),
+        'A format without a registered decoder names the ffmpeg plugin in its error'
+    )
+    -- Activating the plugin in a world registers its decoder with the player.
+    local World = require('source.engine.world.world')
+    local world = World.new(self.manager.resources:scope())
+    require('source.engine.plugins').activate(world, { 'ffmpeg' })
+    local plugin = require('source.plugins.ffmpeg')
+    self:check(
+        require('source.engine.video.decoder').registered('ffmpeg'),
+        'The ffmpeg plugin registers its decoder'
+    )
+    if plugin.available() then
+        play(self, 'WebM (FFmpeg plugin)', webm)
     else
-        print('SKIP WebM video: FFmpeg libraries are not available')
+        print('SKIP WebM video: ' .. tostring(plugin.reason()))
     end
+    world:release()
     Module.node(self)
 end
 

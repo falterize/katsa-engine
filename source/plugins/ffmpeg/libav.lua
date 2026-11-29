@@ -1,5 +1,5 @@
 -- LuaJIT binding to the FFmpeg shared libraries (libavformat, libavcodec, libswscale,
--- libswresample, libavutil). The libraries are optional: `Libav.load()` returns nil and a message
+-- libswresample, libavutil). The libraries are optional: `Libav.load(config)` returns nil and a message
 -- when they are not installed, and the engine keeps running without video.
 --
 -- Supported: FFmpeg 5.1 or newer (libavcodec 59 and up). Only the leading fields of a few structs are
@@ -8,7 +8,6 @@
 -- AVFormatContext (stream groups, chapters) gained fields in front of the ones read here with
 -- FFmpeg 7.0 (libavcodec/libavformat 61), and AVFrame differs from FFmpeg 8 on: all are declared twice. Everything else goes through function calls and AVOption getters.
 local ffi = require('ffi')
-local Native = require('source.katsa.core.native')
 
 ffi.cdef([[
 typedef struct AVRational { int num; int den; } AVRational;
@@ -119,35 +118,47 @@ local Libav = {
 
 local libraries, failure
 
--- Returns { format, codec, util, scale, resample, frameType } or nil plus the reason.
-function Libav.load()
+-- Loads the first library of `names` (full file paths or bare names); nil plus the first error.
+local function first(names)
+    local reason
+    for _, name in ipairs(names) do
+        local ok, library = pcall(ffi.load, name)
+        if ok then
+            return library
+        end
+        reason = reason or tostring(library):match('[^\r\n]*')
+    end
+    return nil, reason or 'no candidates'
+end
+
+-- `config` comes from library.lua (the main thread resolves files; a decoder thread cannot):
+-- { merged = '<path to the one-file build>' } or { system = { util = { names }, codec = ... } }.
+-- Returns { format, codec, util, scale, resample, frameType, ... } or nil plus the reason.
+function Libav.load(config)
     if libraries ~= nil then
         return libraries or nil, failure
     end
-    local loaded = {}
-    -- One merged library (Windows) answers for all five names; elsewhere they are separate files.
-    local merged, mergedMessage = Native.load('Video')
-    if not merged and Native.os() == 'Windows' then
-        libraries, failure = false, mergedMessage
-        return nil, mergedMessage
+    if not config then
+        return nil, 'FFmpeg library location is unknown (enable the ffmpeg plugin)'
     end
-    if merged then
+    local loaded = {}
+    if config.merged then
+        -- One library answers for all five names.
+        local merged, message = first({ config.merged })
+        if not merged then
+            libraries, failure = false, message
+            return nil, message
+        end
         for _, key in ipairs({ 'util', 'resample', 'codec', 'scale', 'format' }) do
             loaded[key] = merged
         end
     else
-        for _, entry in ipairs({
-            { 'util', 'AVUtil' },
-            { 'resample', 'SWResample' },
-            { 'codec', 'AVCodec' },
-            { 'scale', 'SWScale' },
-            { 'format', 'AVFormat' },
-        }) do
-            local key, name = entry[1], entry[2]
-            local library, message = Native.load(name)
+        -- util first: the other libraries depend on it.
+        for _, key in ipairs({ 'util', 'resample', 'codec', 'scale', 'format' }) do
+            local library, message = first(config.system[key] or {})
             if not library then
-                libraries, failure = false, message
-                return nil, message
+                libraries, failure = false, ('Cannot load FFmpeg (%s): %s'):format(key, message)
+                return nil, failure
             end
             loaded[key] = library
         end
@@ -168,13 +179,9 @@ function Libav.load()
     return loaded
 end
 
-function Libav.available()
-    return Libav.load() ~= nil
-end
-
 -- Message for a negative AVERROR code.
 function Libav.describe(code)
-    local lib = assert(Libav.load())
+    local lib = assert(libraries, 'FFmpeg is not loaded')
     local buffer = ffi.new('char[128]')
     lib.util.av_strerror(code, buffer, 128)
     return ffi.string(buffer)

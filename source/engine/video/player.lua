@@ -1,5 +1,5 @@
--- Video playback engine: a decoder thread (video/worker.lua: built-in Theora or FFmpeg) fills a ring of RGBA frames in
--- shared memory, this side shows the frame that is due on a GPU image and plays the audio through a
+-- Video playback engine: a decoder thread (video/worker.lua: the built-in Theora decoder or one a plugin registered) fills a ring of
+-- RGBA frames in shared memory, this side shows the frame that is due on a GPU image and plays the audio through a
 -- queue source. The audio device clock is the master clock; without sound a wall clock is used.
 --
 --   local player, message = Player.new({ path = 'clip.webm', loop = true })
@@ -9,7 +9,7 @@
 -- States: 'loading', 'ready' (first frame shown, not started), 'playing', 'paused', 'finished',
 -- 'error' (player.error says why). Only real files can be decoded: a path inside an archive is
 -- copied to the save directory first.
-local Theora = require('./decoders.theora')
+local Decoder = require('./decoder')
 
 local Player = {}
 Player.__index = Player
@@ -29,7 +29,7 @@ local function readSource(path)
     return data
 end
 
--- A path FFmpeg can open: a real file as it is, otherwise a copy in the save directory.
+-- A path the decoders can open: a real file as it is, otherwise a copy in the save directory.
 function Player.resolveFile(path)
     local Native = require('source.katsa.core.nativeLib')
     if Native.stat(path) == 'file' then
@@ -53,13 +53,14 @@ function Player.resolveFile(path)
 end
 
 -- True when worker threads are available: Ogg Theora (.ogv) then plays on the built-in decoder.
--- Other formats also need FFmpeg (Player.supportsFfmpeg).
+-- Other formats need a decoder from a plugin (Player.canPlay).
 function Player.isSupported()
     return katsa.thread and katsa.thread.isSupported()
 end
 
-function Player.supportsFfmpeg()
-    return require('source.engine.video.libav').available()
+-- True when a decoder for this file is available (.ogv always; other formats with a plugin).
+function Player.canPlay(path)
+    return Decoder.plan(path) ~= nil
 end
 
 -- options: path (required), loop, volume, speed, maxHeight (0 = native), pixelate, autoplay,
@@ -72,12 +73,9 @@ function Player.new(options)
     if not file then
         return nil, problem
     end
-    if not Theora.accepts(file) then
-        local ok, message = require('source.engine.video.libav').load()
-        if not ok then
-            return nil, 'FFmpeg libraries are not available (only Ogg Theora .ogv plays without them): '
-                .. tostring(message)
-        end
+    local plan, reason = Decoder.plan(file)
+    if not plan then
+        return nil, reason
     end
     local self = setmetatable({
         path = options.path,
@@ -94,9 +92,8 @@ function Player.new(options)
         rate = 0,
     }, Player)
     local modules = {}
-    for _, name in ipairs({ 'libav', 'decoder', 'decoders.ffmpeg', 'decoders.theora' }) do
-        modules['source.engine.video.' .. name] =
-            readSource('source/engine/video/' .. name:gsub('%.', '/') .. '.lua')
+    for name in pairs(Decoder.modules()) do
+        modules[name] = readSource((name:gsub('%.', '/')) .. '.lua')
     end
     modules['source.katsa.core.nativeLib'] = readSource('source/katsa/core/nativeLib.lua')
     self.thread = katsa.thread.spawn({
@@ -111,7 +108,7 @@ function Player.new(options)
     self.thread:on('audio', function(chunk)
         self:onAudio(chunk)
     end)
-    self.thread:request('open', { path = file, maxHeight = options.maxHeight or 0 }, function(good, info)
+    self.thread:request('open', { path = file, maxHeight = options.maxHeight or 0, plan = plan }, function(good, info)
         if not good or info.error then
             self:fail(good and info.error or tostring(info))
         else

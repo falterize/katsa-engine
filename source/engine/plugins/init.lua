@@ -77,6 +77,10 @@ end
 --   importers = { lodGroups = './autoLod' }
 --       Modules run after every model instantiation in worlds that activated the plugin. A module
 --       returns `apply(world, model, objects, settings)`; its result is stored as `model.<key>`.
+--   videoDecoders = { ffmpeg = { module = './decoder', preload = { './libav', './decoder' },
+--                                 library = './library' } }
+--       Decoders for the video player (source/engine/video/decoder.lua). Registered globally at the
+--       first activation; `library` returns where the decoder's binaries are (`locate()`).
 --   quality = { Low = { lodBias = 1.5 }, High = { lodBias = 1 } }
 --       Extra Environment.render values a quality profile (Low / Medium / High) sets.
 --   debug = { key = 'pathfinding', title = 'Pathfinding', defaults = { enabled = false, ... },
@@ -88,11 +92,15 @@ end
 
 -- Activates plugins for one world. Safe to call twice with the same names.
 -- A manifest names its modules relative to the plugin folder ('./nodes.navMap3D') or absolutely.
-local function load(name, path)
+local function absolute(name, path)
     if path:sub(1, 2) == './' then
-        path = 'source.plugins.' .. name .. '.' .. path:sub(3)
+        return 'source.plugins.' .. name .. '.' .. path:sub(3)
     end
-    return require(path)
+    return path
+end
+
+local function load(name, path)
+    return require(absolute(name, path))
 end
 
 -- The project's `plugins = { ik = true }` apply to every scene; a scene's own `plugins` table is laid
@@ -155,6 +163,17 @@ function Plugins.activate(world, names)
                 local spec = load(name, modulePath)
                 spec.plugin = name
                 require('source.engine.nodes.core.extensions').add(className, spec)
+            end
+            for decoderName, spec in pairs(info.videoDecoders or {}) do
+                local preload = {}
+                for _, modulePath in ipairs(spec.preload or { spec.module }) do
+                    preload[#preload + 1] = absolute(name, modulePath)
+                end
+                require('source.engine.video.decoder').register(decoderName, {
+                    module = absolute(name, spec.module),
+                    preload = preload,
+                    locate = load(name, spec.library).locate,
+                })
             end
             for key, modulePath in pairs(info.importers or {}) do
                 state.importers[#state.importers + 1] = { key = key, module = load(name, modulePath) }

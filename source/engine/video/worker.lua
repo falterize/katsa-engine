@@ -1,5 +1,5 @@
 -- Decoder thread script (run by katsa.thread through source/engine/video/player.lua). It owns the
--- FFmpeg decoder and fills a ring of RGBA frames in shared memory; the player reads it. Decoded
+-- decoder and fills a ring of RGBA frames in shared memory; the player reads it. Decoded
 -- audio goes back as messages. Shared layout (int32 `control`): [0] frames written, [1] frames
 -- read, [2] end-of-file flag. Both counters restart at zero on every seek; the player does not
 -- touch the ring between sending `seek` and receiving the reply, so the reset cannot race.
@@ -17,7 +17,7 @@ local function sendAudio(pts, pcm, count)
 end
 
 Actor.on('open', function(data)
-    local opened, message = Decoder.open(data.path, { maxHeight = data.maxHeight })
+    local opened, message = Decoder.open(data.path, { maxHeight = data.maxHeight, plan = data.plan })
     if not opened then
         return { error = message }
     end

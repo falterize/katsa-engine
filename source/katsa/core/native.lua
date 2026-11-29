@@ -45,37 +45,6 @@ local candidates = {
         OSX = { 'libkatsa_threads.dylib' },
         Android = { 'libkatsa_threads.so' },
     },
-    -- FFmpeg (video decoding), newest first: 8.x, 7.x, 6.x, 5.1. Optional; the engine runs without.
-    -- Windows ships all five libraries merged into one `katsa_video.dll` (.github/workflows/ffmpeg.yml);
-    -- the other systems use the system's separate libraries below.
-    Video = {
-        Windows = { 'katsa_video.dll' },
-    },
-    AVUtil = {
-        Linux = { 'libavutil.so.60', 'libavutil.so.59', 'libavutil.so.58', 'libavutil.so.57' },
-        OSX = { 'libavutil.60.dylib', 'libavutil.59.dylib', 'libavutil.58.dylib', 'libavutil.57.dylib' },
-        Android = { 'libavutil.so' },
-    },
-    AVCodec = {
-        Linux = { 'libavcodec.so.62', 'libavcodec.so.61', 'libavcodec.so.60', 'libavcodec.so.59' },
-        OSX = { 'libavcodec.62.dylib', 'libavcodec.61.dylib', 'libavcodec.60.dylib', 'libavcodec.59.dylib' },
-        Android = { 'libavcodec.so' },
-    },
-    AVFormat = {
-        Linux = { 'libavformat.so.62', 'libavformat.so.61', 'libavformat.so.60', 'libavformat.so.59' },
-        OSX = { 'libavformat.62.dylib', 'libavformat.61.dylib', 'libavformat.60.dylib', 'libavformat.59.dylib' },
-        Android = { 'libavformat.so' },
-    },
-    SWScale = {
-        Linux = { 'libswscale.so.9', 'libswscale.so.8', 'libswscale.so.7', 'libswscale.so.6' },
-        OSX = { 'libswscale.9.dylib', 'libswscale.8.dylib', 'libswscale.7.dylib', 'libswscale.6.dylib' },
-        Android = { 'libswscale.so' },
-    },
-    SWResample = {
-        Linux = { 'libswresample.so.6', 'libswresample.so.5', 'libswresample.so.4' },
-        OSX = { 'libswresample.6.dylib', 'libswresample.5.dylib', 'libswresample.4.dylib' },
-        Android = { 'libswresample.so' },
-    },
     Katsa = {
         Windows = { 'katsa_native.dll' },
         Linux = { 'libkatsa_native.so' },

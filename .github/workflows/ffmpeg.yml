@@ -4,7 +4,7 @@ name: ffmpeg
 # engine ships one file instead of five. By default only royalty-free formats are included
 # (VP8, VP9, AV1 through dav1d, Theora; Vorbis, Opus, FLAC, MP3): H.264, H.265, MPEG-4 and AAC are
 # patent-encumbered and are added only with the `patented` input. Run it by hand, take the `katsa-video-windows-x64`
-# artifact and copy the DLL next to luajit.exe / katsa.exe (or into lib/).
+# artifact and copy the DLL into source/plugins/ffmpeg/native/win-x64/ (the ffmpeg plugin loads it from there).
 on:
   push:
     branches: ['v1[0-9][0-9]*']
