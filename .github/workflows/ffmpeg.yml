@@ -1,9 +1,9 @@
 name: ffmpeg
-# Builds a small LGPL FFmpeg for Windows (x64) as ONE DLL, `katsa_video.dll`: only the decoders
+# Builds a small LGPL FFmpeg for Windows (x64) as ONE DLL, `katsa_ffmpeg.dll`: only the decoders
 # VideoFrame needs, statically merged (avformat, avcodec, swscale, swresample, avutil), so the
 # engine ships one file instead of five. By default only royalty-free formats are included
 # (VP8, VP9, AV1 through dav1d, Theora; Vorbis, Opus, FLAC, MP3): H.264, H.265, MPEG-4 and AAC are
-# patent-encumbered and are added only with the `patented` input. Run it by hand, take the `katsa-video-windows-x64`
+# patent-encumbered and are added only with the `patented` input. Run it by hand, take the `katsa-ffmpeg-windows-x64`
 # artifact and copy the DLL into source/plugins/ffmpeg/native/win-x64/ (the ffmpeg plugin loads it from there).
 on:
   push:
@@ -30,16 +30,16 @@ jobs:
       - name: Tools
         run: sudo apt-get update && sudo apt-get install -y mingw-w64 nasm xz-utils meson ninja-build
       # All the build logic lives in the repository: source/plugins/ffmpeg/build/build.sh.
-      - name: Build katsa_video.dll
+      - name: Build katsa_ffmpeg.dll
         env:
           FFMPEG_VERSION: ${{ inputs.version || '8.0' }}
         run: source/plugins/ffmpeg/build/build.sh pack "${{ inputs.patented && 'patented' || '' }}"
       - name: Collect
-        run: cd pack && zip -9 ../katsa-video-windows-x64.zip *
+        run: cd pack && zip -9 ../katsa-ffmpeg-windows-x64.zip *
       - uses: actions/upload-artifact@v4
         with:
-          name: katsa-video-windows-x64
-          path: katsa-video-windows-x64.zip
+          name: katsa-ffmpeg-windows-x64
+          path: katsa-ffmpeg-windows-x64.zip
       # Also kept on a branch so the DLLs can be fetched with git (raw link or clone) without
       # opening the Actions page.
       - name: Publish on the ffmpeg-windows branch
@@ -47,6 +47,6 @@ jobs:
           git config --global user.name 'github-actions'
           git config --global user.email 'actions@users.noreply.github.com'
           mkdir publish && cd publish && git init -q -b ffmpeg-windows
-          cp ../katsa-video-windows-x64.zip .
+          cp ../katsa-ffmpeg-windows-x64.zip .
           git add . && git commit -qm "FFmpeg ${{ inputs.version || '8.0' }} LGPL, Windows x64, one DLL, ${{ inputs.patented && 'with' || 'without' }} patented codecs"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ffmpeg-windows

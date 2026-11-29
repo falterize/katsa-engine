@@ -45,6 +45,13 @@ local candidates = {
         OSX = { 'libkatsa_threads.dylib' },
         Android = { 'libkatsa_threads.so' },
     },
+    -- Built-in Ogg Theora/Vorbis video decoder.
+    Video = {
+        Windows = { 'katsa_video.dll' },
+        Linux = { 'libkatsa_video.so' },
+        OSX = { 'libkatsa_video.dylib' },
+        Android = { 'libkatsa_video.so' },
+    },
     Katsa = {
         Windows = { 'katsa_native.dll' },
         Linux = { 'libkatsa_native.so' },

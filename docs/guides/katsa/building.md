@@ -17,11 +17,12 @@ The engine is Lua code (`source/`) on top of a small native layer:
 | --- | --- | --- |
 | LuaJIT | the Lua VM | `luajit` executable (development) or built into the Katsa host |
 | Host `katsa` / `katsa.exe` | a tiny executable: LuaJIT plus the Lua runtime appended as a ZIP | built from `native/src/host` |
-| `katsa_native` | UTF-8 files, image, Ogg Vorbis, MP3, FLAC and font decoding, and the built-in Ogg Theora video decoder (libogg, libtheora, libvorbis from `vendor/`) | built from `native/src/native` and `native/src/video` (the Theora/Vorbis decoder) |
+| `katsa_native` | UTF-8 files, image, Ogg Vorbis, MP3, FLAC and font decoding | built from `native/src/native` |
 | `katsa_box2d` | 2D physics (Box2D) | built from `native/src/box2d` + `vendor/box2d` |
 | `katsa_net` | networking (ENet) | built from `native/src/net` + `vendor/enet` |
 | `katsa_threads` | worker threads for the Actor node | built from `native/src/threads` |
-| `katsa_video` | FFmpeg + dav1d merged into one DLL for the `ffmpeg` plugin, Windows only | source and recipe in `source/plugins/ffmpeg/build/` (`build.sh`, `exports.py`); `build.py windows` puts the prebuilt DLL from the `ffmpeg-windows` branch into `source/plugins/ffmpeg/native/win-x64/`, which the `ffmpeg` GitHub workflow builds with that script; other systems use the system FFmpeg |
+| `katsa_video` | built-in Ogg Theora + Vorbis video decoder for `VideoFrame` (libogg, libtheora, libvorbis from `vendor/`) | built from `native/src/video` |
+| `katsa_ffmpeg` | FFmpeg + dav1d merged into one DLL for the `ffmpeg` plugin, Windows only | source and recipe in `source/plugins/ffmpeg/build/` (`build.sh`, `exports.py`); `build.py windows` puts the prebuilt DLL from the `ffmpeg-windows` branch into `source/plugins/ffmpeg/native/win-x64/`, which the `ffmpeg` GitHub workflow builds with that script; other systems use the system FFmpeg |
 | SDL2 | window, OpenGL context, input | downloaded (see each platform) |
 | OpenAL Soft | audio | downloaded |
 | FreeType (optional) | alternative font renderer | downloaded; the built-in one is used when absent |
@@ -107,7 +108,7 @@ python tools\native\build.py windows
 ```
 
 Result in `build\native\windows\`: `katsa_native.dll`, `katsa_box2d.dll`, `katsa_net.dll`,
-and `katsa_threads.dll`. `katsa_video.dll` (FFmpeg for the `ffmpeg` plugin, fetched with `git` from the
+and `katsa_threads.dll`. `katsa_video.dll` is the built-in video decoder. `katsa_ffmpeg.dll` (FFmpeg for the `ffmpeg` plugin, fetched with `git` from the
 `ffmpeg-windows` branch, so the folder needs the `origin` remote and network access to GitHub) goes to
 `source\plugins\ffmpeg\native\win-x64\` instead, where the plugin loads it. A warning from `stb_vorbis` is harmless. To rebuild only some of them, name them:
 `python tools\native\build.py windows net threads` ([reference](#buildpy-reference)).
@@ -287,7 +288,7 @@ python tools/native/build.py <target> [library ...]
 | --- | --- |
 | `<target>` | `windows`, `linux`, `macos` or `android` |
 | no library | build all libraries; the host only when its LuaJIT variable is set |
-| `katsa_native`, `katsa_box2d`, `katsa_net`, `katsa_threads`, `katsa_video`, `host` | build (or, for `katsa_video`, fetch) only these |
+| `katsa_native`, `katsa_box2d`, `katsa_net`, `katsa_threads`, `katsa_video`, `katsa_ffmpeg`, `host` | build (or, for `katsa_ffmpeg`, fetch) only these |
 | `net`, `katsa_net.c`, `--katsa_net.c` | the same as `katsa_net` (prefix and extension are optional) |
 | a source file name (`font.c`, `joint.cpp`, `lan.c`, `actor.c`) | the library that file belongs to |
 
@@ -336,9 +337,9 @@ Verified by the maintainers: Linux (libraries, host, packaged executables, test 
 Android APK build.
 
 
-### Video library (`katsa_video`)
+### FFmpeg library (`katsa_ffmpeg`)
 
-`build.py windows --video=<mode>` picks how `katsa_video.dll` is produced; the file lands in
+`build.py windows --ffmpeg=<mode>` picks how `katsa_ffmpeg.dll` is produced; the file lands in
 `source/plugins/ffmpeg/native/win-x64/`, not in `native/build`:
 
 | Mode | Result |

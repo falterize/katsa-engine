@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds katsa_video.dll for Windows x64: FFmpeg + dav1d statically merged into ONE DLL that
+# Builds katsa_ffmpeg.dll for Windows x64: FFmpeg + dav1d statically merged into ONE DLL that
 # exports only the functions source/plugins/ffmpeg/binding/libav.lua declares (exports.py).
 #
 # Needs a Linux (or WSL) shell with: mingw-w64, nasm, meson, ninja, make, curl, xz, python3.
@@ -69,18 +69,18 @@ fi
     make install
 )
 
-echo "== katsa_video.dll"
-python3 "$HERE/exports.py" > katsa_video.def
-"$CROSS-gcc" -shared -o "$OUT/katsa_video.dll" katsa_video.def \
+echo "== katsa_ffmpeg.dll"
+python3 "$HERE/exports.py" > katsa_ffmpeg.def
+"$CROSS-gcc" -shared -o "$OUT/katsa_ffmpeg.dll" katsa_ffmpeg.def \
     ffout/lib/libavformat.a ffout/lib/libavcodec.a ffout/lib/libswscale.a \
     ffout/lib/libswresample.a ffout/lib/libavutil.a deps/lib/libdav1d.a \
     -Wl,--gc-sections -static-libgcc -lbcrypt -lole32 -luser32 -lws2_32 -lm
-"$CROSS-strip" --strip-unneeded "$OUT/katsa_video.dll"
+"$CROSS-strip" --strip-unneeded "$OUT/katsa_ffmpeg.dll"
 cp ffmpeg/COPYING.LGPLv2.1 "$OUT/"
 
 echo "== verify"
-"$CROSS-objdump" -p "$OUT/katsa_video.dll" > dump.txt
-for symbol in $(sed -n 's/^    //p' katsa_video.def); do
+"$CROSS-objdump" -p "$OUT/katsa_ffmpeg.dll" > dump.txt
+for symbol in $(sed -n 's/^    //p' katsa_ffmpeg.def); do
     grep -qw "$symbol" dump.txt || { echo "missing export $symbol"; exit 1; }
 done
 # Components are listed in tables, so check the static libraries they were linked from: the free
@@ -98,4 +98,4 @@ fi
 if grep 'DLL Name' dump.txt | grep -viE 'KERNEL32|msvcrt|USER32|bcrypt|ole32|WS2_32|api-ms-win'; then
     echo 'unexpected dependency'; exit 1
 fi
-ls -l "$OUT/katsa_video.dll"
+ls -l "$OUT/katsa_ffmpeg.dll"

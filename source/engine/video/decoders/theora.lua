@@ -1,4 +1,4 @@
--- Built-in Ogg Theora + Vorbis decoder (katsa_native, native/src/video/video.c). Same interface
+-- Built-in Ogg Theora + Vorbis decoder (katsa_video, native/src/video/video.c). Same interface
 -- as a decoder plugin's modules, but it needs no external library, so `.ogv` plays on every platform.
 --
 --   local decoder = Theora.open(path)            -- or nil, message
@@ -8,7 +8,7 @@
 --
 -- `options.maxHeight` is ignored: pictures are always decoded at their own size.
 local ffi = require('ffi')
-local NativeLib = require('source.katsa.core.nativeLib')
+local VideoLib = require('source.katsa.core.videoLib')
 
 local Theora = {}
 local Decoder = {}
@@ -28,9 +28,9 @@ function Theora.accepts(path)
 end
 
 function Theora.open(path)
-    local lib = NativeLib.get()
+    local lib, reason = VideoLib.get()
     if not lib then
-        return nil, 'katsa_native is not available'
+        return nil, 'katsa_video is not available: ' .. tostring(reason)
     end
     local info = ffi.new('KatsaOgvInfo[1]')
     local handle = lib.katsa_ogv_open(path, info)
