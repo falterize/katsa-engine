@@ -128,8 +128,28 @@ function Module.windowSize(self)
     extra:close()
 end
 
+-- The picture keeps moving when the audio clock stops (the sound ran dry or ended early).
+function Module.clock(self)
+    local Player = require('source.engine.video.player')
+    local playing = true
+    local audio = {
+        getPlayedSeconds = function()
+            return 2
+        end,
+        isPlaying = function()
+            return playing
+        end,
+    }
+    local player = { audio = audio, audioRunning = true, audioBase = 0.5, wall = 9 }
+    self:check(Player.getTime(player) == 2.5, 'The audio clock is the master while the source plays')
+    playing = false
+    player.wall = 3.1
+    self:check(Player.getTime(player) == 3.1, 'A source that is not playing hands the clock to the wall clock')
+end
+
 function Module.run(self)
     Module.extensions(self)
+    Module.clock(self)
     Module.underrun(self)
     Module.windowSize(self)
     local Player = require('source.engine.video.player')
