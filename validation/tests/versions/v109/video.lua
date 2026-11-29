@@ -114,9 +114,24 @@ function Module.underrun(self)
     self:check(plays == 2, 'A paused queue source is not restarted by queued audio')
 end
 
+-- The per-frame window size cache is kept per window: pointing platform calls at an extra window
+-- (events, size queries) must not leave its size behind for the main window (UI scaled 5x).
+function Module.windowSize(self)
+    local extra = katsa.window.create(200, 120, { title = 'Size cache' })
+    local platform = extra._platform
+    local mainWidth = platform:getRawMode()
+    platform:target(extra._record.raw)
+    local otherWidth = platform:getRawMode() -- the extra window's own size
+    platform:target(platform.mainWindow)
+    self:check(otherWidth == 200, 'A call pointed at an extra window reads that window')
+    self:check(platform:getRawMode() == mainWidth, 'The main window size survives pointing calls at another window')
+    extra:close()
+end
+
 function Module.run(self)
     Module.extensions(self)
     Module.underrun(self)
+    Module.windowSize(self)
     local Player = require('source.engine.video.player')
     if not Player.isSupported() then
         print('SKIP video: worker threads are not available')

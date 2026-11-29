@@ -238,6 +238,8 @@ function Platform:setMode(width, height, flags)
             sdl.SDL_SetWindowPosition(self.window, CENTERED, CENTERED)
         end
         self.flags = flags
+        -- The size was read (cached) before SDL_SetWindowSize above: drop that stale copy.
+        self.rawSize = nil
         self:setVSync(flags.vsync == nil and 1 or flags.vsync)
         return true
     end
@@ -343,12 +345,14 @@ end
 -- frame: the cache is dropped when events are polled, a frame is presented, or the mode is set.
 function Platform:getRawMode()
     local cached = self.rawSize
-    if cached then
+    -- The cache belongs to one window: Platform:target/bind point every call at another window
+    -- (extra OS windows), and that window's size must not leak into the main one.
+    if cached and cached[3] == self.window then
         return cached[1], cached[2]
     end
     local w, h = self.rects[1], self.rects[2]
     self.sdl.SDL_GetWindowSize(self.window, w, h)
-    self.rawSize = { w[0], h[0] }
+    self.rawSize = { w[0], h[0], self.window }
     return w[0], h[0]
 end
 
