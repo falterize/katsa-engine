@@ -1,5 +1,5 @@
 -- Finds the FFmpeg binaries for the decoder (main thread only: it reads the project files and the
--- save directory, which a decoder thread cannot). The result is plain data for libav.lua:
+-- save directory, which a decoder thread cannot). The result is plain data for binding/libav.lua:
 --
 --   { merged = '<file>' }                       the one-file build shipped with the plugin
 --   { system = { util = { names }, ... } }      the system's separate libraries
@@ -91,7 +91,7 @@ local function bundled()
     return { merged = path:find('[\128-\255]') and filename or path }
 end
 
--- Returns the config for libav.lua or nil plus why FFmpeg cannot be used here.
+-- Returns the config for binding/libav.lua or nil plus why FFmpeg cannot be used here.
 function Library.locate()
     if state == nil then
         local config, message = bundled()

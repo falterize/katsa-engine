@@ -13,8 +13,8 @@ return {
         videoDecoder = {
             ffmpeg = {
                 module = './decoder',
-                preload = { './libav', './decoder' },
-                library = './library',
+                preload = { './binding.libav', './decoder' },
+                library = './binding.library',
             },
         },
     },
