@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Prints a .def file exporting exactly the FFmpeg functions that source/plugins/ffmpeg/libav.lua
+"""Prints a .def file exporting exactly the FFmpeg functions that source/plugins/ffmpeg/binding/libav.lua
 declares, so katsa_video.dll can drop everything else (see .github/workflows/ffmpeg.yml)."""
 import pathlib
 import re
 
-SOURCE = pathlib.Path(__file__).resolve().parents[3] / 'source' / 'plugins' / 'ffmpeg' / 'libav.lua'
+SOURCE = pathlib.Path(__file__).resolve().parents[3] / 'source' / 'plugins' / 'ffmpeg' / 'binding' / 'libav.lua'
 
 
 def exported_names():

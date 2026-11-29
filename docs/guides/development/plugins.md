@@ -122,8 +122,8 @@ The video player declares `videoDecoder`:
 ```lua
 extensions = { videoDecoder = { ffmpeg = {
     module = './decoder',                    -- open(path, options), the decoder interface
-    preload = { './libav', './decoder' },    -- every module the decoder thread needs
-    library = './library',                   -- main-thread module: locate() -> config | nil, reason
+    preload = { './binding.libav', './decoder' },    -- every module the decoder thread needs
+    library = './binding.library',            -- main-thread module: locate() -> config | nil, reason
 } } }
 ```
 

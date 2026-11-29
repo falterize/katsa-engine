@@ -350,7 +350,7 @@ Android APK build.
 
 `build.sh` downloads the pinned FFmpeg and dav1d releases (`FFMPEG_VERSION`, `DAV1D_VERSION`),
 builds only the decoders `VideoFrame` needs, and links everything into one DLL that exports exactly
-the functions `source/plugins/ffmpeg/libav.lua` declares (`exports.py` reads them from there). The
+the functions `source/plugins/ffmpeg/binding/libav.lua` declares (`exports.py` reads them from there). The
 result is LGPL: ship `COPYING.LGPLv2.1` with it and point users at the FFmpeg and dav1d sources.
 
 <!-- book:nav -->
