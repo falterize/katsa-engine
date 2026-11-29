@@ -8,8 +8,8 @@
 | `box2d/` | Box2D 2.3.1 source and zlib license (one local patch: squared weld threshold in `b2PolygonShape.cpp`) | Built into `katsa_box2d` by `tools/native/build.py`; used by `source/katsa/physics` |
 | `enet/` | ENet 1.3.18 sources (reliable UDP) and MIT license | Built into `katsa_net` by `tools/native/build.py`; used by `source/katsa/net` |
 | `stb/` | `stb_image`, `stb_image_write`, `stb_truetype`, `stb_vorbis` and the stb license | Compiled into `katsa_native` by `tools/native/build.py` |
-| `drlibs/` | `dr_mp3` 0.7.5 and `dr_flac` 0.13.5 (public domain / MIT-0), pinned commit in `UPSTREAM.md` | Compiled into `katsa_native` (`native/src/native/audioFormats.c`) |
-| `ogg/`, `theora/`, `vorbis/` | libogg, libtheora (decoder only) and libvorbis (decoder files), BSD-3-Clause; pinned commits in `theora/UPSTREAM.md` | Compiled into `katsa_native` (`native/src/video/video.c`, source lists in `tools/native/build.py`); the built-in Ogg Theora video decoder |
+| `drlibs/` | `dr_mp3` 0.7.5 and `dr_flac` 0.13.5 (public domain / MIT-0), pinned commit in `UPSTREAM.md` | Compiled into `katsa_native` (`native/source/native/audioFormats.c`) |
+| `ogg/`, `theora/`, `vorbis/` | libogg, libtheora (decoder only) and libvorbis (decoder files), BSD-3-Clause; pinned commits in `theora/UPSTREAM.md` | Compiled into `katsa_native` (`native/source/video/video.c`, source lists in `tools/native/build.py`); the built-in Ogg Theora video decoder |
 | `oimoPhysics/` | Generated Lua runtime, Haxe source, licenses and upstream/local-patch notes | `source/engine/physics/3d/backends/oimo/` |
 | `joltPhysics/` | Pinned joltc header, generated FFI declarations, platform libraries, licenses and provenance | `source/engine/physics/3d/backends/jolt/` |
 

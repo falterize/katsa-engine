@@ -16,12 +16,12 @@ The engine is Lua code (`source/`) on top of a small native layer:
 | Piece | What it is | Who provides it |
 | --- | --- | --- |
 | LuaJIT | the Lua VM | `luajit` executable (development) or built into the Katsa host |
-| Host `katsa` / `katsa.exe` | a tiny executable: LuaJIT plus the Lua runtime appended as a ZIP | built from `native/src/host` |
-| `katsa_native` | UTF-8 files, image, Ogg Vorbis, MP3, FLAC and font decoding | built from `native/src/native` |
-| `katsa_box2d` | 2D physics (Box2D) | built from `native/src/box2d` + `vendor/box2d` |
-| `katsa_net` | networking (ENet) | built from `native/src/net` + `vendor/enet` |
-| `katsa_threads` | worker threads for the Actor node | built from `native/src/threads` |
-| `katsa_video` | built-in Ogg Theora + Vorbis video decoder for `VideoFrame` (libogg, libtheora, libvorbis from `vendor/`) | built from `native/src/video` |
+| Host `katsa` / `katsa.exe` | a tiny executable: LuaJIT plus the Lua runtime appended as a ZIP | built from `native/source/host` |
+| `katsa_native` | UTF-8 files, image, Ogg Vorbis, MP3, FLAC and font decoding | built from `native/source/native` |
+| `katsa_box2d` | 2D physics (Box2D) | built from `native/source/box2d` + `vendor/box2d` |
+| `katsa_net` | networking (ENet) | built from `native/source/net` + `vendor/enet` |
+| `katsa_threads` | worker threads for the Actor node | built from `native/source/threads` |
+| `katsa_video` | built-in Ogg Theora + Vorbis video decoder for `VideoFrame` (libogg, libtheora, libvorbis from `vendor/`) | built from `native/source/video` |
 | SDL2 | window, OpenGL context, input | downloaded (see each platform) |
 | OpenAL Soft | audio | downloaded |
 | FreeType (optional) | alternative font renderer | downloaded; the built-in one is used when absent |
@@ -40,7 +40,7 @@ double-click, with no `luajit` installed.
 
 1. It reads **its own file**. After the machine code, a ZIP archive is appended (the Lua runtime
    `source/`, and for a fused game also the game's files). The layout is described in
-   `native/src/host/host.h`.
+   `native/source/host/host.h`.
 2. It creates a Lua state and runs `__katsa/boot.lua` from that archive. From there the engine
    starts exactly as it does from source.
 3. It gives Lua one global, `katsa_host`: `exe` (the path of the file, UTF-8), `args` (the command
@@ -55,7 +55,7 @@ On its own the host is an empty shell: it has no engine and no game. A file beco
 host (native/build/<platform>/katsa[.exe])  +  ZIP archive  =  dist/katsa[.exe]  (or dist/MyGame[.exe])
 ```
 
-You rebuild the host rarely: only when `native/src/host` or `native/src/threads` changes, or for a
+You rebuild the host rarely: only when `native/source/host` or `native/source/threads` changes, or for a
 new platform. Changing Lua code needs no host build, because the Lua code lives in the archive and
 is replaced at packaging time. Developing from source (`luajit tools/dev/katsa.lua .`) never needs
 the host at all.
@@ -185,7 +185,7 @@ Lua as UTF-8 and DLLs are loaded through the Unicode Windows API.
 5. Run through the host: `python3 tools/build/packageKatsa.py --runtime-only --host native/build/linux/katsa --output dist/katsa`,
    copy `native/build/linux/*.so` to `dist/lib/`, then `dist/katsa .`.
 6. Tests: `tools/dev/runTests.sh --test-v108.7`, or `xvfb-run -a luajit tools/dev/katsa.lua . --test-v108.7`
-   without a display. After changing `native/src/threads`, also run `sh validation/native/threadsStress.sh`.
+   without a display. After changing `native/source/threads`, also run `sh validation/native/threadsStress.sh`.
 
 </details>
 
@@ -220,7 +220,7 @@ hardware by the maintainers.
 <details><summary>Android: SDK/NDK, prepare.py, Gradle, release</summary><br>
 
 The project template is the folder `android/` (Gradle + SDL2). `libmain.so` is the host
-(`native/src/host`); at start it copies `assets/game.katsa` to internal storage (only when it
+(`native/source/host`); at start it copies `assets/game.katsa` to internal storage (only when it
 changed), runs the Lua runtime from it and forwards stdout/stderr to logcat (`adb logcat -s katsa`).
 
 1. Install **Android Studio** (or the command line tools), then in *SDK Manager*: SDK Platform 34,
@@ -300,7 +300,7 @@ python tools/native/build.py <target> [library ...]
 The last line printed lists the libraries actually built; a skipped host says which variable is
 missing. Output: `native/build/<target>/` (Android: `native/build/android/<abi>/`).
 
-Source layout: `native/src/` has one folder per library (`native/`, `box2d/`, `net/`, `threads/`,
+Source layout: `native/source/` has one folder per library (`native/`, `box2d/`, `net/`, `threads/`,
 `host/`) and `common/export.h`. Each folder starts with a header or file comment that lists its files
 and its conventions (units, ownership, threads). Third-party code stays in `vendor/`.
 

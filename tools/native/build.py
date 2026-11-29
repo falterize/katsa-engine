@@ -10,12 +10,12 @@ Targets:
     macos     run on a Mac; universal x86_64 + arm64 dylibs
 
 Libraries (all of them when none is named):
-    katsa_native   UTF-8 files, image/audio/font decoding (native/src/native/*.c)
-    katsa_box2d    Box2D bridge (native/src/box2d/*.cpp + vendor/box2d)
-    katsa_net      ENet bridge (native/src/net/*.c + vendor/enet)
-    katsa_threads  OS threads, message queues and shared memory for actors (native/src/threads/*.c)
-    katsa_video    built-in Ogg Theora/Vorbis video decoder (native/src/video/*.c + vendor/ogg, theora, vorbis)
-    host           the katsa executable (native/src/host/*.c); built only when named or when
+    katsa_native   UTF-8 files, image/audio/font decoding (native/source/native/*.c)
+    katsa_box2d    Box2D bridge (native/source/box2d/*.cpp + vendor/box2d)
+    katsa_net      ENet bridge (native/source/net/*.c + vendor/enet)
+    katsa_threads  OS threads, message queues and shared memory for actors (native/source/threads/*.c)
+    katsa_video    built-in Ogg Theora/Vorbis video decoder (native/source/video/*.c + vendor/ogg, theora, vorbis)
+    host           the katsa executable (native/source/host/*.c); built only when named or when
                    LUAJIT_PREFIX (linux, macos) / LUAJIT_WIN_LIB (windows) is set
 
 A library may be named as `katsa_net`, `net`, `katsa_net.c` or `--katsa_net.c`; a file of
@@ -35,13 +35,13 @@ import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-SRC = ROOT / 'native' / 'src'
+SRC = ROOT / 'native' / 'source'
 VENDOR = ROOT / 'vendor'
 LUAJIT = os.environ.get('LUAJIT_PREFIX', '/usr/local')
 
 # Source lists and flags per library -------------------------------------------------------------
 
-# Ogg Theora/Vorbis video (native/src/video/video.c, its own library katsa_video): libogg, libtheora (decoder) and libvorbis.
+# Ogg Theora/Vorbis video (native/source/video/video.c, its own library katsa_video): libogg, libtheora (decoder) and libvorbis.
 OGV = [VENDOR / 'ogg', VENDOR / 'theora', VENDOR / 'vorbis']
 OGV_SOURCES = (
     [VENDOR / 'ogg' / 'src' / 'bitwise.c', VENDOR / 'ogg' / 'src' / 'framing.c']

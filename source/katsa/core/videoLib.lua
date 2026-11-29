@@ -1,4 +1,4 @@
--- LuaJIT binding to katsa_video, the built-in Ogg Theora + Vorbis decoder (native/src/video).
+-- LuaJIT binding to katsa_video, the built-in Ogg Theora + Vorbis decoder (native/source/video).
 -- It is a library of its own, so a build without video leaves it out. Loaded on the decoder thread.
 local ffi = require('ffi')
 local Native = require('source.katsa.core.native')
