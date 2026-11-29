@@ -69,27 +69,6 @@ static int narrow(const wchar_t* wide, char* out, int capacity) {
 
 #endif
 
-/* fopen with a UTF-8 path. `mode` is a plain ASCII mode such as "rb". */
-FILE* katsa_open_file(const char* path, const char* mode) {
-#if defined(_WIN32)
-    wchar_t wide_mode[8];
-    size_t i = 0;
-    for (; mode[i] != '\0' && i + 1 < sizeof wide_mode / sizeof wide_mode[0]; i++) {
-        wide_mode[i] = (wchar_t)mode[i];
-    }
-    wide_mode[i] = L'\0';
-    wchar_t* wide = widen(path);
-    if (!wide) {
-        return NULL;
-    }
-    FILE* file = _wfopen(wide, wide_mode);
-    free(wide);
-    return file;
-#else
-    return fopen(path, mode);
-#endif
-}
-
 /* 64-bit seek and tell: `long` is 32 bits on Windows, so plain fseek/ftell stop at 2 GB. */
 static int seek_to(FILE* file, int64_t offset, int origin) {
 #if defined(_WIN32)

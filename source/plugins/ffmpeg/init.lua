@@ -1,6 +1,6 @@
 -- FFmpeg video decoder for VideoFrame. Enable it with `plugins = { ffmpeg = true }` in conf.lua;
 -- activation registers the decoder (see plugin.lua). The binaries are not part of the core:
--- `native/<os>-<arch>/` of this plugin (Windows: katsa_video.dll) or the system's FFmpeg.
+-- `native/<os>-<arch>/` of this plugin (Windows: katsa_ffmpeg.dll) or the system's FFmpeg.
 local Library = require('./binding.library')
 
 local Ffmpeg = {}

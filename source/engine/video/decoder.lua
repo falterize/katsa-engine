@@ -27,6 +27,7 @@ function Decoder.modules()
         ['source.engine.video.decoder'] = true,
         ['source.engine.video.decoders.theora'] = true,
         ['source.engine.plugins.extensions'] = true,
+        ['source.katsa.core.videoLib'] = true,
     }
     for _, entry in ipairs(Extensions.list(KIND)) do
         for _, module in ipairs(entry.spec.preload or { entry.spec.module }) do

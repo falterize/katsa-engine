@@ -27,17 +27,6 @@ uint8_t* katsa_font_bitmap(void* font, int codepoint, float scale, int* w, int* 
 int16_t* katsa_vorbis_decode(const uint8_t* data, int size, int* channels, int* rate, int* frames);
 int16_t* katsa_mp3_decode(const uint8_t* data, int size, int* channels, int* rate, int* frames);
 int16_t* katsa_flac_decode(const uint8_t* data, int size, int* channels, int* rate, int* frames);
-typedef struct {
-    int width, height;
-    double fps, duration;
-    int has_audio, sample_rate, channels;
-} KatsaOgvInfo;
-void* katsa_ogv_open(const char* path, KatsaOgvInfo* info);
-void katsa_ogv_close(void* handle);
-int katsa_ogv_rewind(void* handle);
-int katsa_ogv_next(void* handle, uint8_t* rgba, double* time);
-int katsa_ogv_skip_to(void* handle, double target);
-int katsa_ogv_audio(void* handle, int16_t* out, int capacity, double* time);
 ]])
 
 local Lib = {}

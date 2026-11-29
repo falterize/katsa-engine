@@ -95,7 +95,6 @@ function Player.new(options)
     for name in pairs(Decoder.modules()) do
         modules[name] = readSource((name:gsub('%.', '/')) .. '.lua')
     end
-    modules['source.katsa.core.nativeLib'] = readSource('source/katsa/core/nativeLib.lua')
     self.thread = katsa.thread.spawn({
         name = 'video',
         script = assert(readSource('source/engine/video/worker.lua'), 'worker script missing'),

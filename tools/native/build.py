@@ -10,13 +10,14 @@ Targets:
     macos     run on a Mac; universal x86_64 + arm64 dylibs
 
 Libraries (all of them when none is named):
-    katsa_native   UTF-8 files, image/audio/font decoding (native/src/native/*.c) and the built-in Ogg Theora/Vorbis video decoder (native/src/video/*.c)
+    katsa_native   UTF-8 files, image/audio/font decoding (native/src/native/*.c)
     katsa_box2d    Box2D bridge (native/src/box2d/*.cpp + vendor/box2d)
     katsa_net      ENet bridge (native/src/net/*.c + vendor/enet)
     katsa_threads  OS threads, message queues and shared memory for actors (native/src/threads/*.c)
-    katsa_video    Windows only: FFmpeg + dav1d merged into one DLL for VideoFrame. By default the
+    katsa_video    built-in Ogg Theora/Vorbis video decoder (native/src/video/*.c + vendor/ogg, theora, vorbis)
+    katsa_ffmpeg   Windows only, for the ffmpeg plugin: FFmpeg + dav1d merged into one DLL for VideoFrame. By default the
                    prebuilt DLL is fetched from the `ffmpeg-windows` branch (built by the `ffmpeg`
-                   GitHub workflow from source/plugins/ffmpeg/build/build.sh). --video=<mode> chooses:
+                   GitHub workflow from source/plugins/ffmpeg/build/build.sh). --ffmpeg=<mode> chooses:
                    fetch (default), build / build-patented (compile it here with that script;
                    needs a Linux or WSL shell), none (skip; videos then draw the checker).
     host           the katsa executable (native/src/host/*.c); built only when named or when
@@ -47,7 +48,7 @@ LUAJIT = os.environ.get('LUAJIT_PREFIX', '/usr/local')
 
 # Source lists and flags per library -------------------------------------------------------------
 
-# Ogg Theora/Vorbis video (native/src/video/video.c, linked into katsa_native): libogg, libtheora (decoder) and libvorbis.
+# Ogg Theora/Vorbis video (native/src/video/video.c, its own library katsa_video): libogg, libtheora (decoder) and libvorbis.
 OGV = [VENDOR / 'ogg', VENDOR / 'theora', VENDOR / 'vorbis']
 OGV_SOURCES = (
     [VENDOR / 'ogg' / 'src' / 'bitwise.c', VENDOR / 'ogg' / 'src' / 'framing.c']
@@ -64,9 +65,13 @@ OGV_FLAGS = ['-I' + str(root / 'include') for root in OGV] + [
     '-DOC_C64X_ASM_DISABLED',
 ]
 
-NATIVE_SOURCES = sorted((SRC / 'native').glob('*.c')) + sorted((SRC / 'video').glob('*.c')) + OGV_SOURCES
+COMMON_SOURCES = [SRC / 'common' / 'file.c']
+NATIVE_SOURCES = sorted((SRC / 'native').glob('*.c')) + COMMON_SOURCES
 NATIVE_FLAGS = ['-O2', '-fvisibility=hidden', '-I' + str(VENDOR / 'stb'),
-                '-I' + str(VENDOR / 'drlibs'), '-I' + str(SRC), *OGV_FLAGS]
+                '-I' + str(VENDOR / 'drlibs'), '-I' + str(SRC)]
+
+VIDEO_SOURCES = sorted((SRC / 'video').glob('*.c')) + COMMON_SOURCES + OGV_SOURCES
+VIDEO_FLAGS = ['-O2', '-fvisibility=hidden', '-I' + str(SRC), *OGV_FLAGS]
 
 BOX2D_SOURCES = sorted((VENDOR / 'box2d' / 'Box2D').rglob('*.cpp')) + sorted((SRC / 'box2d').glob('*.cpp'))
 BOX2D_FLAGS = ['-O2', '-DNDEBUG', '-fvisibility=hidden', '-I' + str(VENDOR / 'box2d'), '-std=c++11']
@@ -85,7 +90,8 @@ THREADS_FLAGS = ['-O2', '-fvisibility=hidden', '-I' + str(SRC)]
 # android.c compiles to nothing off Android; Android builds the host with CMake instead.
 HOST_SOURCES = sorted((SRC / 'host').glob('*.c'))
 
-LIBRARIES = ['katsa_native', 'katsa_box2d', 'katsa_net', 'katsa_threads', 'katsa_video', 'host']
+LIBRARIES = ['katsa_native', 'katsa_box2d', 'katsa_net', 'katsa_threads', 'katsa_video',
+             'katsa_ffmpeg', 'host']
 
 
 # Helpers ----------------------------------------------------------------------------------------
@@ -178,20 +184,26 @@ def build_threads(tc, out, target):
          '-o', tc.library(out, 'katsa_threads')])
 
 
-VIDEO_BRANCH = 'ffmpeg-windows'
-VIDEO_ARCHIVE = 'katsa-video-windows-x64.zip'
+FFMPEG_BRANCH = 'ffmpeg-windows'
+FFMPEG_ARCHIVE = 'katsa-ffmpeg-windows-x64.zip'
 
 
-VIDEO_MODE = 'fetch'
-VIDEO_MODES = ('fetch', 'build', 'build-patented', 'none')
+FFMPEG_MODE = 'fetch'
+FFMPEG_MODES = ('fetch', 'build', 'build-patented', 'none')
 
 
-VIDEO_PLUGIN = ROOT / 'source' / 'plugins' / 'ffmpeg' / 'native' / 'win-x64'
-VIDEO_RECIPE = ROOT / 'source' / 'plugins' / 'ffmpeg' / 'build' / 'build.sh'
+FFMPEG_PLUGIN = ROOT / 'source' / 'plugins' / 'ffmpeg' / 'native' / 'win-x64'
+FFMPEG_RECIPE = ROOT / 'source' / 'plugins' / 'ffmpeg' / 'build' / 'build.sh'
 
 
 def build_video(tc, out, target):
-    """Windows: puts katsa_video.dll (FFmpeg, one DLL) into the ffmpeg plugin's native folder.
+    libs = [] if target == 'windows' else ['-lm']
+    run([tc.cc, *tc.shared, *VIDEO_FLAGS, *VIDEO_SOURCES, *libs, *tc.static,
+         '-o', tc.library(out, 'katsa_video')])
+
+
+def build_ffmpeg(tc, out, target):
+    """Windows: puts katsa_ffmpeg.dll (FFmpeg, one DLL) into the ffmpeg plugin's native folder.
 
     The plugin loads it from there (not from lib/); the result is the `ffmpeg-windows` branch's zip
     or a local build.
@@ -200,26 +212,26 @@ def build_video(tc, out, target):
     the result as a zip on that branch; the other systems load the system FFmpeg instead.
     """
     if target != 'windows':
-        print('Skipped katsa_video: ' + target + ' uses the system FFmpeg libraries (ffmpeg plugin)')
+        print('Skipped katsa_ffmpeg: ' + target + ' uses the system FFmpeg libraries (ffmpeg plugin)')
         return
-    mode = VIDEO_MODE
+    mode = FFMPEG_MODE
     if mode == 'none':
-        print('Skipped katsa_video: --video=none')
+        print('Skipped katsa_ffmpeg: --ffmpeg=none')
         return
     if mode in ('build', 'build-patented'):
         # Compiles FFmpeg + dav1d here (Linux or WSL with mingw-w64; see the script's header).
         flag = ['patented'] if mode == 'build-patented' else []
-        subprocess.run(['bash', str(VIDEO_RECIPE), str(VIDEO_PLUGIN)] + flag,
+        subprocess.run(['bash', str(FFMPEG_RECIPE), str(FFMPEG_PLUGIN)] + flag,
                        check=True)
         return
-    print('git fetch origin ' + VIDEO_BRANCH)
-    subprocess.run(['git', 'fetch', '--depth', '1', 'origin', VIDEO_BRANCH], cwd=ROOT, check=True)
-    archive = subprocess.run(['git', 'show', 'FETCH_HEAD:' + VIDEO_ARCHIVE], cwd=ROOT,
+    print('git fetch origin ' + FFMPEG_BRANCH)
+    subprocess.run(['git', 'fetch', '--depth', '1', 'origin', FFMPEG_BRANCH], cwd=ROOT, check=True)
+    archive = subprocess.run(['git', 'show', 'FETCH_HEAD:' + FFMPEG_ARCHIVE], cwd=ROOT,
                              check=True, stdout=subprocess.PIPE).stdout
     with zipfile.ZipFile(io.BytesIO(archive)) as package:
-        VIDEO_PLUGIN.mkdir(parents=True, exist_ok=True)
-        package.extractall(VIDEO_PLUGIN)
-    print('katsa_video.dll is in ' + str(VIDEO_PLUGIN.relative_to(ROOT)))
+        FFMPEG_PLUGIN.mkdir(parents=True, exist_ok=True)
+        package.extractall(FFMPEG_PLUGIN)
+    print('katsa_ffmpeg.dll is in ' + str(FFMPEG_PLUGIN.relative_to(ROOT)))
 
 
 def build_host(tc, out, target, required):
@@ -268,6 +280,7 @@ BUILDERS = {
     'katsa_net': build_net,
     'katsa_threads': build_threads,
     'katsa_video': build_video,
+    'katsa_ffmpeg': build_ffmpeg,
 }
 
 
@@ -321,7 +334,8 @@ TARGETS = ['linux', 'windows', 'macos', 'android']
 # `build.py windows font.c` builds katsa_native. File names shared by several libraries are
 # left out on purpose.
 FILE_LIBRARIES = {
-    'katsa_native': ('native', 'core', 'filesystem', 'audio', 'font', 'video'),
+    'katsa_native': ('native', 'core', 'filesystem', 'audio', 'font'),
+    'katsa_video': ('video',),
     'katsa_box2d': ('box2d', 'bridge', 'world', 'body', 'shape', 'fixture', 'contact', 'joint'),
     'katsa_net': ('net', 'lan'),
     'katsa_threads': ('threads', 'platform', 'queue', 'actor', 'shared'),
@@ -345,13 +359,13 @@ def library_name(argument):
 
 
 def main():
-    global VIDEO_MODE
+    global FFMPEG_MODE
     arguments = []
     for argument in sys.argv[1:]:
-        if argument.startswith('--video='):
-            VIDEO_MODE = argument.split('=', 1)[1]
-            if VIDEO_MODE not in VIDEO_MODES:
-                sys.exit('--video must be one of: ' + ', '.join(VIDEO_MODES))
+        if argument.startswith('--ffmpeg='):
+            FFMPEG_MODE = argument.split('=', 1)[1]
+            if FFMPEG_MODE not in FFMPEG_MODES:
+                sys.exit('--ffmpeg must be one of: ' + ', '.join(FFMPEG_MODES))
         else:
             arguments.append(argument)
     if len(arguments) < 1 or arguments[0] not in TARGETS:

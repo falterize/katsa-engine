@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Prints a .def file exporting exactly the FFmpeg functions that source/plugins/ffmpeg/binding/libav.lua
-declares, so katsa_video.dll can drop everything else (see .github/workflows/ffmpeg.yml)."""
+declares, so katsa_ffmpeg.dll can drop everything else (see .github/workflows/ffmpeg.yml)."""
 import pathlib
 import re
 
@@ -15,7 +15,7 @@ def exported_names():
 
 
 if __name__ == '__main__':
-    print('LIBRARY katsa_video')
+    print('LIBRARY katsa_ffmpeg')
     print('EXPORTS')
     for name in exported_names():
         print('    ' + name)
