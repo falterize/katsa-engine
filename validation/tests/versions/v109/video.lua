@@ -147,8 +147,33 @@ function Module.clock(self)
     self:check(Player.getTime(player) == 3.1, 'A source that is not playing hands the clock to the wall clock')
 end
 
+-- The sound is decoded on its own handle, so it runs ahead of the pictures (in the file the audio
+-- pages trail the pictures) and a seek restarts it at the target time.
+function Module.audioAhead(self)
+    local Theora = require('source.engine.video.decoders.theora')
+    local decoder = Theora.open('validation/tests/fixtures/video/test.ogv')
+    if not decoder or not decoder.audioHandle then
+        self:check(decoder ~= nil and not decoder.hasAudio, 'A file without sound has no audio handle')
+        return
+    end
+    local frames, first = 0, nil
+    local function sink(time, _, count)
+        first = first or time
+        frames = frames + count
+    end
+    local pts = decoder:readFrame(require('ffi').new('uint8_t[?]', decoder.width * decoder.height * 4), nil)
+    decoder:feedAudio(sink, pts + 1.5)
+    self:check(frames / decoder.sampleRate >= math.min(1.5, decoder.duration), 'Sound is decoded 1.5 s ahead of the first picture')
+    decoder:seek(1)
+    frames, first = 0, nil
+    decoder:feedAudio(sink, 2)
+    self:check(first ~= nil and first >= 0.99, 'After a seek the sound starts at the target time')
+    decoder:close()
+end
+
 function Module.run(self)
     Module.extensions(self)
+    Module.audioAhead(self)
     Module.clock(self)
     Module.underrun(self)
     Module.windowSize(self)

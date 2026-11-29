@@ -15,6 +15,8 @@ int katsa_ogv_rewind(void* handle);
 int katsa_ogv_next(void* handle, uint8_t* rgba, double* time);
 int katsa_ogv_skip_to(void* handle, double target);
 int katsa_ogv_audio(void* handle, int16_t* out, int capacity, double* time);
+void katsa_ogv_set_sound(void* handle, int enabled);
+int katsa_ogv_pump_audio(void* handle, int min_frames);
 ]])
 
 local Lib = {}

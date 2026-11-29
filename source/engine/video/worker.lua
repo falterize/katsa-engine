@@ -11,6 +11,8 @@ Actor.manual = true
 local decoder, control, times, frames
 local slots, frameBytes = 0, 0
 local epoch, atEnd = 0, false
+local lastPts = 0
+local AUDIO_AHEAD = 1.5 -- seconds of sound kept decoded beyond the last picture
 
 local function sendAudio(pts, pcm, count)
     Actor.send('audio', { epoch = epoch, pts = pts, pcm = pcm, frames = count })
@@ -45,6 +47,7 @@ Actor.on('seek', function(data)
     epoch = data.epoch
     decoder:seek(data.time)
     atEnd = false
+    lastPts = data.time
     control:store(2, 0)
     control:store(0, 0)
     control:store(1, 0)
@@ -59,6 +62,7 @@ while not Actor.stopped() do
             local slot = written % slots
             local pts = decoder:readFrame(frames.data + slot * frameBytes, sendAudio)
             if pts then
+                lastPts = pts
                 times.data[slot] = pts
                 control:store(0, written + 1)
             else
@@ -67,6 +71,9 @@ while not Actor.stopped() do
             end
         else
             Actor.sleep(2)
+        end
+        if decoder.feedAudio then
+            decoder:feedAudio(sendAudio, lastPts + AUDIO_AHEAD)
         end
     else
         Actor.sleep(4)
