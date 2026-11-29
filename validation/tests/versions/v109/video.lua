@@ -171,8 +171,24 @@ function Module.audioAhead(self)
     decoder:close()
 end
 
+-- The Controls window shows the translated text of nodes that have a `textKey`, although those
+-- nodes are hidden (never drawn) once their panel is mirrored.
+function Module.shownText(self)
+    local shown = require('source.plugins.imgui.controlPanels').shown
+    local Localization = require('source.engine.localization')
+    local original = Localization.get
+    Localization.get = function()
+        return { resolve = function(_, node) return 'T:' .. node.textKey end }
+    end
+    local ok, keyed = pcall(shown, { textKey = 'lab.more', text = '' })
+    Localization.get = original
+    self:check(ok and keyed == 'T:lab.more', 'A node with a textKey shows its resolved text in the Controls window')
+    self:check(shown({ text = 'Plain' }) == 'Plain', 'A node without a textKey shows its own text')
+end
+
 function Module.run(self)
     Module.extensions(self)
+    Module.shownText(self)
     Module.audioAhead(self)
     Module.clock(self)
     Module.underrun(self)
