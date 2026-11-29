@@ -1,46 +1,35 @@
 -- Chooses the video decoder for a file. Ogg Theora/Vorbis (.ogv) plays on the built-in decoder
 -- (decoders/theora.lua, no external library). Other formats need a decoder that a plugin
--- registered (the `ffmpeg` plugin: WebM, MKV, MP4 ...); the core never requires a plugin.
+-- added as an extension (a plugin with WebM, MKV, MP4 ... support); the core never requires a plugin.
 --
 -- Main thread:
---   Decoder.register('ffmpeg', { module = 'source.plugins.ffmpeg.decoder', preload = { ... },
---                                locate = function() return config | nil, message end })
 --   local plan, message = Decoder.plan(path)    -- before the decoder thread starts
 -- Decoder thread:
 --   local decoder, message = Decoder.open(path, { maxHeight = 720, plan = plan })
 --
+-- Decoders are entries of the `videoDecoder` extension point (plugins/extensions.lua):
+-- { module = '<decoder module>', library = '<module with locate()>', preload = { modules } }.
+-- `locate()` returns what the decoder needs to find its binaries, or nil and a reason.
 -- A decoder module has `open(path, options)` (options.library = what `locate` returned) and the
--- shared interface described in plugins/ffmpeg/decoder.lua. A plan is plain data, so it can cross
+-- shared interface of decoders/theora.lua. A plan is plain data, so it can cross
 -- into the thread. This module runs inside the thread too, whose preloaded modules have no
 -- calling file for relative requires: absolute names only.
 local Theora = require('source.engine.video.decoders.theora')
+local Extensions = require('source.engine.plugins.extensions')
 
 local Decoder = {}
 
-local registered, order = {}, {}
-
--- Registers (or replaces) a decoder. `entry.module` is the absolute module name,
--- `entry.preload` the absolute names of every module the decoder thread must have.
-function Decoder.register(name, entry)
-    assert(type(entry.module) == 'string' and type(entry.locate) == 'function', 'Invalid video decoder')
-    if not registered[name] then
-        order[#order + 1] = name
-    end
-    registered[name] = entry
-end
-
-function Decoder.registered(name)
-    return registered[name] ~= nil
-end
+local KIND = 'videoDecoder'
 
 -- Module names the decoder thread needs, as a set.
 function Decoder.modules()
     local modules = {
         ['source.engine.video.decoder'] = true,
         ['source.engine.video.decoders.theora'] = true,
+        ['source.engine.plugins.extensions'] = true,
     }
-    for _, name in ipairs(order) do
-        for _, module in ipairs(registered[name].preload or { registered[name].module }) do
+    for _, entry in ipairs(Extensions.list(KIND)) do
+        for _, module in ipairs(entry.spec.preload or { entry.spec.module }) do
             modules[module] = true
         end
     end
@@ -51,11 +40,10 @@ end
 function Decoder.plan(path)
     local plan = { engines = {} }
     local reason
-    for _, name in ipairs(order) do
-        local entry = registered[name]
-        local config, message = entry.locate()
+    for _, entry in ipairs(Extensions.list(KIND)) do
+        local config, message = require(entry.spec.library).locate()
         if config then
-            plan.engines[#plan.engines + 1] = { module = entry.module, library = config }
+            plan.engines[#plan.engines + 1] = { module = entry.spec.module, library = config }
         else
             reason = reason or message
         end
@@ -66,7 +54,7 @@ function Decoder.plan(path)
     return nil,
         reason
             and ('No decoder for this video format: ' .. reason .. ' (only Ogg Theora .ogv plays without it)')
-        or 'Only Ogg Theora .ogv plays without a plugin: enable plugins = { ffmpeg = true } for WebM, MP4 and others'
+        or 'Only Ogg Theora .ogv plays without a video decoder plugin (see docs/guides/ui/video.md)'
 end
 
 function Decoder.open(path, options)

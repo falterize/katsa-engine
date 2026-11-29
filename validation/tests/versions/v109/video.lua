@@ -71,7 +71,22 @@ local function play(self, label, path)
     check(player.state == 'released', 'Releasing stops the worker')
 end
 
+-- The generic extension store: entries by kind, replaced by name, order kept.
+function Module.extensions(self)
+    local Extensions = require('source.engine.plugins.extensions')
+    Extensions.add('testKind', 'a', { value = 1 }, 'p')
+    Extensions.add('testKind', 'b', { value = 2 }, 'p')
+    Extensions.add('testKind', 'a', { value = 3 }, 'p')
+    local list = Extensions.list('testKind')
+    self:check(
+        #list == 2 and list[1].name == 'a' and list[1].spec.value == 3 and list[2].name == 'b',
+        'Extensions keep order and replace an entry by name'
+    )
+    self:check(#Extensions.list('unknownKind') == 0, 'An unknown kind lists nothing')
+end
+
 function Module.run(self)
+    Module.extensions(self)
     local Player = require('source.engine.video.player')
     if not Player.isSupported() then
         print('SKIP video: worker threads are not available')
@@ -82,17 +97,17 @@ function Module.run(self)
     local webm = 'validation/tests/fixtures/video/test.webm'
     local _, reason = Player.new({ path = webm })
     self:check(
-        reason and reason:find('ffmpeg', 1, true),
-        'A format without a registered decoder names the ffmpeg plugin in its error'
+        reason and reason:find('plugin', 1, true),
+        'A format without a registered decoder says a decoder plugin is needed'
     )
-    -- Activating the plugin in a world registers its decoder with the player.
+    -- Activating the plugin in a world adds its entry to the player's extension point.
     local World = require('source.engine.world.world')
     local world = World.new(self.manager.resources:scope())
     require('source.engine.plugins').activate(world, { 'ffmpeg' })
     local plugin = require('source.plugins.ffmpeg')
     self:check(
-        require('source.engine.video.decoder').registered('ffmpeg'),
-        'The ffmpeg plugin registers its decoder'
+        require('source.engine.plugins.extensions').get('videoDecoder', 'ffmpeg'),
+        'The ffmpeg plugin adds its videoDecoder extension'
     )
     if plugin.available() then
         play(self, 'WebM (FFmpeg plugin)', webm)

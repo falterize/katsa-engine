@@ -4,6 +4,8 @@
 --
 --   local pathfinding = Plugins.require('pathfinding')
 --   Plugins.list()          -- manifests of every plugin in this build
+local Extensions = require('./extensions')
+
 local Plugins = {}
 
 local ROOT = 'source/plugins'
@@ -77,10 +79,10 @@ end
 --   importers = { lodGroups = './autoLod' }
 --       Modules run after every model instantiation in worlds that activated the plugin. A module
 --       returns `apply(world, model, objects, settings)`; its result is stored as `model.<key>`.
---   videoDecoders = { ffmpeg = { module = './decoder', preload = { './libav', './decoder' },
---                                 library = './library' } }
---       Decoders for the video player (source/engine/video/decoder.lua). Registered globally at the
---       first activation; `library` returns where the decoder's binaries are (`locate()`).
+--   extensions = { videoDecoder = { mine = { module = './decoder', library = './library' } } }
+--       Entries for extension points that a subsystem declares (plugins/extensions.lua). The loader
+--       knows no kind: it stores the entries, './x' strings made absolute, and the subsystem reads
+--       them with `Extensions.list(kind)`. Global, added at the first activation.
 --   quality = { Low = { lodBias = 1.5 }, High = { lodBias = 1 } }
 --       Extra Environment.render values a quality profile (Low / Medium / High) sets.
 --   debug = { key = 'pathfinding', title = 'Pathfinding', defaults = { enabled = false, ... },
@@ -97,6 +99,20 @@ local function absolute(name, path)
         return 'source.plugins.' .. name .. '.' .. path:sub(3)
     end
     return path
+end
+
+-- Copies a spec table, turning every './module' string into an absolute module name.
+local function absolutes(name, value)
+    if type(value) == 'string' then
+        return absolute(name, value)
+    elseif type(value) ~= 'table' then
+        return value
+    end
+    local copy = {}
+    for key, item in pairs(value) do
+        copy[key] = absolutes(name, item)
+    end
+    return copy
 end
 
 local function load(name, path)
@@ -164,16 +180,10 @@ function Plugins.activate(world, names)
                 spec.plugin = name
                 require('source.engine.nodes.core.extensions').add(className, spec)
             end
-            for decoderName, spec in pairs(info.videoDecoders or {}) do
-                local preload = {}
-                for _, modulePath in ipairs(spec.preload or { spec.module }) do
-                    preload[#preload + 1] = absolute(name, modulePath)
+            for kind, entries in pairs(info.extensions or {}) do
+                for entryName, spec in pairs(entries) do
+                    Extensions.add(kind, entryName, absolutes(name, spec), name)
                 end
-                require('source.engine.video.decoder').register(decoderName, {
-                    module = absolute(name, spec.module),
-                    preload = preload,
-                    locate = load(name, spec.library).locate,
-                })
             end
             for key, modulePath in pairs(info.importers or {}) do
                 state.importers[#state.importers + 1] = { key = key, module = load(name, modulePath) }
