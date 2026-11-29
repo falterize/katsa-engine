@@ -10,7 +10,7 @@ Targets:
     macos     run on a Mac; universal x86_64 + arm64 dylibs
 
 Libraries (all of them when none is named):
-    katsa_native   UTF-8 files, image/audio/font decoding (native/src/native/*.c)
+    katsa_native   UTF-8 files, image/audio/font decoding (native/src/native/*.c) and the built-in Ogg Theora/Vorbis video decoder (native/src/video/*.c)
     katsa_box2d    Box2D bridge (native/src/box2d/*.cpp + vendor/box2d)
     katsa_net      ENet bridge (native/src/net/*.c + vendor/enet)
     katsa_threads  OS threads, message queues and shared memory for actors (native/src/threads/*.c)
@@ -47,7 +47,7 @@ LUAJIT = os.environ.get('LUAJIT_PREFIX', '/usr/local')
 
 # Source lists and flags per library -------------------------------------------------------------
 
-# Ogg Theora/Vorbis video (native/src/native/video.c): libogg, libtheora (decoder) and libvorbis.
+# Ogg Theora/Vorbis video (native/src/video/video.c, linked into katsa_native): libogg, libtheora (decoder) and libvorbis.
 OGV = [VENDOR / 'ogg', VENDOR / 'theora', VENDOR / 'vorbis']
 OGV_SOURCES = (
     [VENDOR / 'ogg' / 'src' / 'bitwise.c', VENDOR / 'ogg' / 'src' / 'framing.c']
@@ -64,7 +64,7 @@ OGV_FLAGS = ['-I' + str(root / 'include') for root in OGV] + [
     '-DOC_C64X_ASM_DISABLED',
 ]
 
-NATIVE_SOURCES = sorted((SRC / 'native').glob('*.c')) + OGV_SOURCES
+NATIVE_SOURCES = sorted((SRC / 'native').glob('*.c')) + sorted((SRC / 'video').glob('*.c')) + OGV_SOURCES
 NATIVE_FLAGS = ['-O2', '-fvisibility=hidden', '-I' + str(VENDOR / 'stb'),
                 '-I' + str(VENDOR / 'drlibs'), '-I' + str(SRC), *OGV_FLAGS]
 
@@ -321,7 +321,7 @@ TARGETS = ['linux', 'windows', 'macos', 'android']
 # `build.py windows font.c` builds katsa_native. File names shared by several libraries are
 # left out on purpose.
 FILE_LIBRARIES = {
-    'katsa_native': ('native', 'core', 'filesystem', 'audio', 'font'),
+    'katsa_native': ('native', 'core', 'filesystem', 'audio', 'font', 'video'),
     'katsa_box2d': ('box2d', 'bridge', 'world', 'body', 'shape', 'fixture', 'contact', 'joint'),
     'katsa_net': ('net', 'lan'),
     'katsa_threads': ('threads', 'platform', 'queue', 'actor', 'shared'),
