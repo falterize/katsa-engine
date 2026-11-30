@@ -122,7 +122,13 @@ function Audio:update(camera)
         if
             v.released
             or v.stopped
-            or (not self.paused and not v.manualPause and not v.timePaused and not v:isPlaying())
+            or (
+                not v.persistent
+                and not self.paused
+                and not v.manualPause
+                and not v.timePaused
+                and not v:isPlaying()
+            )
         then
             v:release()
             table.remove(self.voices, i)

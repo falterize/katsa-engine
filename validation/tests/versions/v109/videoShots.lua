@@ -30,7 +30,16 @@ function Tests:draw()
         local videos = scene and scene.videos or {}
         local parts = {}
         for _, video in ipairs(videos) do
-            parts[#parts + 1] = ('%s %.2f/%s'):format(video.name, video.time, video.status)
+            local sound = rawget(video, '_sound')
+            local detail = ''
+            if sound then
+                detail = (' [sound %s, queue %s, %.2fs]'):format(
+                    sound.status,
+                    sound._live and sound._live.queue:isPlaying() and 'playing' or 'idle',
+                    sound:getQueueTime()
+                )
+            end
+            parts[#parts + 1] = ('%s %.2f/%s%s'):format(video.name, video.time, video.status, detail)
         end
         print('VIDEOS frame ' .. frame .. ': ' .. table.concat(parts, ' | '))
     end

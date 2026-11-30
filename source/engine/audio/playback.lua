@@ -54,8 +54,12 @@ function Playback.install(Audio)
 
     function Audio:play(path, options)
         options = options or {}
-        path = self.resources:canonical(path)
-        assert(katsa.filesystem.getInfo(path), 'Missing sound: ' .. path)
+        -- `options.sources`: ready-made Source-style objects (a live queue source) instead of a file.
+        local custom = options.sources
+        if not custom then
+            path = self.resources:canonical(path)
+            assert(katsa.filesystem.getInfo(path), 'Missing sound: ' .. path)
+        end
         local spatial = options.object ~= nil or options.position ~= nil
         local stream = options.stream or options.music or false
         local minDistance = options.minDistance or options.referenceDistance or 20
@@ -86,7 +90,11 @@ function Playback.install(Audio)
             'Invalid stereoWidth'
         )
         local sources = {}
-        if stream then
+        if custom then
+            for i, source in ipairs(custom) do
+                sources[i] = source
+            end
+        elseif stream then
             sources[1] = katsa.audio.newSource(path, 'stream')
             if spatial and sources[1]:getChannelCount() ~= 1 then
                 sources[1]:release()
@@ -117,6 +125,7 @@ function Playback.install(Audio)
             rolloff = mode,
             timeScaled = options.timeScaled ~= false,
             manualPause = options.autoplay == false,
+            persistent = custom ~= nil, -- fed live: running dry is not the end of the voice
             gain = 1,
         }, Voice)
         assert(

@@ -172,10 +172,9 @@ function Audio.newQueueSource(sampleRate, channels)
     end
     local id = ffi.new('unsigned int[1]')
     lib.alGenSources(1, id)
-    lib.alSourcef(id[0], AL.REFERENCE_DISTANCE, 4)
-    lib.alSourcef(id[0], AL.ROLLOFF_FACTOR, 1)
-    lib.alSourcef(id[0], AL.MAX_DISTANCE, 80)
-    return setmetatable({
+    -- The Source-style fields below are applied by the driver (State.driver.update), so a queue
+    -- source has the same properties, filter and effects as a loaded Source.
+    local queue = setmetatable({
         lib = lib,
         id = id[0],
         rate = sampleRate or 12000,
@@ -183,7 +182,14 @@ function Audio.newQueueSource(sampleRate, channels)
         free = {},
         sizes = {}, -- frames in each buffer, by buffer id
         played = 0, -- frames of buffers that finished playing
+        _looping = false, _volume = 1, _pitch = 1,
+        _position = { 0, 0, 0 }, _velocity = { 0, 0, 0 }, _direction = { 0, 0, 0 },
+        _cone = { 6.2831855, 6.2831855, 0 },
+        _relative = false, _rolloff = 1, _refDistance = 4, _maxDistance = 80,
+        _airAbsorption = 0, _minVolume = 0, _maxVolume = 1, _effects = {},
     }, Queue)
+    State.driver.adopt(queue, id[0])
+    return queue
 end
 
 local function recycle(self)
@@ -262,16 +268,80 @@ function Queue:getQueued()
     return queued[0]
 end
 
+local function refresh(self)
+    State.driver.update(self)
+end
+
 function Queue:setPosition(x, y, z)
-    self.lib.alSource3f(self.id, AL.POSITION, x, y, z)
+    self._position = { x, y, z or 0 }
+    refresh(self)
 end
 
 function Queue:setVolume(volume)
-    self.lib.alSourcef(self.id, AL.GAIN, volume)
+    self._volume = volume
+    refresh(self)
+end
+
+function Queue:setPitch(value)
+    self._pitch = value
+    refresh(self)
+end
+
+function Queue:setRelative(value)
+    self._relative = not not value
+    refresh(self)
+end
+
+function Queue:setRolloff(value)
+    self._rolloff = value
+    refresh(self)
+end
+
+function Queue:setAttenuationDistances(reference, maximum)
+    self._refDistance, self._maxDistance = reference, maximum
+    refresh(self)
+end
+
+-- A live queue does not loop: the feeder queues the data again.
+function Queue:setLooping() end
+
+function Queue:setFilter(settings)
+    self._filter = settings
+    refresh(self)
+    return true
+end
+
+function Queue:setEffect(name, filter)
+    if filter == false then
+        self._effects[name] = nil
+    else
+        if not State.effects[name] then
+            error(('Effect %s has not been defined.'):format(tostring(name)), 2)
+        end
+        self._effects[name] = filter or true
+    end
+    refresh(self)
+    return true
+end
+
+function Queue:getChannelCount()
+    return self.channels
+end
+
+-- Source-style play: starts (or resumes) the queue, keeping it alive across underruns.
+function Queue:play()
+    self:resume()
+    return true
+end
+
+-- Source-style stop: halts playback and keeps nothing queued.
+function Queue:stop()
+    self:clear()
 end
 
 function Queue:release()
     if self.id then
+        State.driver.forget(self)
         self.lib.alSourceStop(self.id)
         recycle(self)
         local buffers = ffi.new('unsigned int[?]', math.max(1, #self.free))

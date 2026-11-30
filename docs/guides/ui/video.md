@@ -80,7 +80,18 @@ their decoders. FFmpeg is LGPL: ship its license text. Files inside archives are
 `video-cache/` first.
 
 Decoding runs on a worker thread into a ring buffer; audio goes through an OpenAL queue and its
-played time is the master clock (wall clock when there is no audio device).
+played time is the master clock (wall clock when there is no audio device). The Ogg sound is read
+on its own file handle, kept about 1.5 s ahead of the pictures.
+
+### Sound
+
+The sound of a video is a child `Sound` node named `VideoSound` (created when the video has an
+audio track and the scene has audio). It has everything a Sound has: `volume`, `playbackSpeed`,
+`group` (`SoundGroup` ancestors and the master volume apply), `SoundEffect` children, `spatial`
+with its distance settings, and `enabled`. It is not spatial by default, so a video is heard at the
+same level wherever the camera is. `VideoFrame.volume` and the child's `volume` are one setting.
+The engine's pause and a World3D time scale of 0 hold the sound and the picture together; a
+`playbackSpeed` other than 1 plays the video at that speed (the picture follows the sound).
 
 ## Not done yet
 
