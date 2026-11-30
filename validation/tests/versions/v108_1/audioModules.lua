@@ -1,4 +1,4 @@
--- AudioSource, AudioListener and SoundManager against instrumented katsa audio
+-- Sound (spatial), AudioListener and SoundManager against instrumented katsa audio
 -- (routing and bookkeeping, not audible output).
 local Module = {}
 
@@ -146,45 +146,50 @@ function Module.run(self)
         local names = manager:getGroupNames()
         self:check(names[1] == 'effects' and #names == 5, 'SoundManager lists groups')
 
-        -- AudioSource is a spatial Node3D with the Sound API.
-        local source = create('AudioSource', {
-            resource = 'probe.wav',
+        -- A spatial Sound has its own position (a world position without a Node3D ancestor).
+        local source = create('Sound', {
+            source = 'probe.wav',
+            spatial = true,
             position = { 10, 0, 20 },
             looped = true,
             volume = 0.8,
         })
-        self:check(source:isA('AudioSource') and source:isA('Node3D'), 'AudioSource is a Node3D')
-        self:check(source:isA('Sound'), 'AudioSource is accepted wherever Sound is')
-        self:check(source.spatial == true, 'AudioSource is spatial by default')
+        self:check(source:isA('Sound') and not source:isA('Node3D'), 'Sound is not a Node3D')
+        self:check(Node.classes.AudioSource == nil, 'There is no separate AudioSource class')
         source:play()
         audio:update(nil)
         local voiceSource = source._voice.source
         self:check(
             voiceSource.position[1] == 10 and voiceSource.position[3] == -20,
-            'AudioSource emits from its own transform'
+            'A spatial Sound emits from its own position'
         )
         local parent = create('Attachment3D', { position = { 0, 5, 0 } })
         local child =
-            create('AudioSource', { resource = 'probe.wav', position = { 1, 0, 0 } }, parent)
+            create('Sound', { source = 'probe.wav', spatial = true, position = { 1, 0, 0 } }, parent)
         child:play()
         audio:update(nil)
-        self:check(child._voice.source.position[2] == 5, 'AudioSource follows its parent transform')
+        self:check(child._voice.source.position[2] == 5, 'A spatial Sound follows its Node3D ancestor')
         local reverb = create('SoundReverb', { decaytime = 1 }, source)
-        self:check(reverb.parent == source, 'Sound effects can be children of an AudioSource')
+        self:check(reverb.parent == source, 'Sound effects can be children of a Sound')
         self:check(manager:getVoiceCount() == 2, 'SoundManager counts voices')
         source.position = { 40, 0, 0 }
         audio:update(nil)
-        self:check(source._voice.source.position[1] == 40, 'AudioSource tracks position changes')
+        self:check(source._voice.source.position[1] == 40, 'A spatial Sound tracks position changes')
         source:stop()
-        self:check(source.status == 'Stopped', 'AudioSource stops')
-        local flat = create('AudioSource', { resource = 'probe.wav', spatial = false })
-        self:check(flat.spatial == false, 'AudioSource spatial can be disabled')
+        self:check(source.status == 'Stopped', 'A Sound stops')
+        local flat = create('Sound', { source = 'probe.wav' })
+        self:check(flat.spatial == false, 'A Sound is not spatial by default')
+        source:setWorldPosition(3, 4, 5)
+        local world = source:getWorldPosition()
+        self:check(world[1] == 3 and world[2] == 4 and world[3] == 5, 'setWorldPosition moves the emitter')
+        child:setWorldPosition(0, 5, 0)
+        self:check(child.position[1] == 0 and child.position[3] == 0, 'setWorldPosition is relative to the ancestor')
         source:destroy()
         local registered = false
         for _, node in ipairs(audio.nodes) do
             registered = registered or node == source
         end
-        self:check(not registered, 'Destroyed AudioSource unregisters')
+        self:check(not registered, 'A destroyed Sound unregisters')
 
         -- AudioListener replaces the camera as the listener.
         local camera = { worldPosition = { 1, 2, 3 }, forward = { 0, 0, 1 }, up = { 0, 1, 0 } }
@@ -219,8 +224,9 @@ function Module.run(self)
         self:check(#audio.listeners == 0, 'Destroyed listeners unregister')
 
         -- Spatial attenuation uses the active listener.
-        local emitter = create('AudioSource', {
-            resource = 'probe.wav',
+        local emitter = create('Sound', {
+            source = 'probe.wav',
+            spatial = true,
             position = { 0, 0, 0 },
             minDistance = 10,
             maxDistance = 110,

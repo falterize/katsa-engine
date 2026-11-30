@@ -53,7 +53,7 @@ function Test:update()
         self:check(ramp.track.elapsed == 0, 'Playing true restarts Ramp from the beginning')
         local sound = scene.world:create(
             'Sound',
-            { resource = 'validation/tests/fixtures/audio/ambient.wav', looped = true, playing = true }
+            { source = 'validation/tests/fixtures/audio/ambient.wav', looped = true, playing = true }
         )
         sound.Enabled = false
         self:check(

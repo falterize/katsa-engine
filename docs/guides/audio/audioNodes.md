@@ -12,7 +12,7 @@ local music = world:create('SoundGroup', {
 local sound = world:create('Sound', {
     name = 'Chime',
     group = music,
-    resource = 'scene://audio/effectProbe.wav',
+    source = 'scene://audio/effectProbe.wav',
     spatial = true,
     volume = 0.8,
     playbackSpeed = 1,
@@ -26,22 +26,24 @@ sound:play()
 
 ## Playback and ownership
 
-Sound exposes play(), pause(), stop(), isPlaying(), seek(seconds), tell(). Play
+Sound exposes play(), pause(), stop(), isPlaying(), seek(seconds), tell(). The properties
+`playing`, `looped`, `volume`, `playbackSpeed`, `time` (seconds, assignable), `duration` (read-only) and
+`status` are shared with VideoFrame. Play
 resumes a paused loaded voice; stop releases it. SoundPitch children multiply
 playbackSpeed, with total rate capped at 8. Positive finite rates are required.
 Pitch changes both pitch and playback duration, not independent time stretching.
 
-Sound resource is a katsa-supported audio path. stream=true uses streaming for
+Sound `source` is a katsa-supported audio path. stream=true uses streaming for
 long recordings; static sample data is cached in the scene's existing Audio
 scope and voices clone it. Cache data is released with the scene, not on each
-stop. Stop/play after changing resource, stream or spatial mode. looped, gain,
+stop. Stop/play after changing source, stream or spatial mode. looped, gain,
 pitch and distance changes affect existing voices. Missing resources fail with
 the existing asset error; no silent replacement asset is invented.
 
-Sound is a Node, not Node3D: it follows its nearest spatial ancestor's world
-position and orientation through Folders. A spatial source requires a Node3D
-ancestor; detaching it stops playback. Reattaching requires play(). Attachment3D
-scale follows the common transform API. No skeleton/socket importer exists yet.
+Sound is a Node, not Node3D. A spatial Sound has `position`: an offset from its nearest
+Node3D ancestor (through Folders), or a world position when it has none, so one Sound node
+works as a free-standing speaker or under a mesh or Attachment3D. `getWorldPosition()` and
+`setWorldPosition(x, y, z)` convert to and from world space. Sound has no rotation. No skeleton/socket importer exists yet.
 The active camera supplies the shared listener. Existing engine-to-OpenAL axes,
 rolloff and stereo-emitter behavior are retained. Distance uses engine world
 units. Default rolloff is LinearSquare; the other supported modes are Linear and Inverse. Spatial mono recordings are recommended.
@@ -91,9 +93,11 @@ The probe was generated for this release; no third-party library/audio was added
 
 Primary API: `katsa.audio.setEffect`, `katsa.audio.isEffectsSupported`, `katsa.audio.getMaxSourceEffects`, `Source:setEffect`, `Source:setFilter`, `Source:setPitch`.
 
+
+
 <!-- book:nav -->
 ---
 **Katsa book** · chapter 7, Particles and audio · page 4 of 5
 
-[← Particle visibility and material composition — v69](../particles/visibility.md) · [Contents](../../book/README.md) · [SoundManager, AudioListener and AudioSource (v108.1) →](audioModules.md)
+[← Particle visibility and material composition — v69](../particles/visibility.md) · [Contents](../../book/README.md) · [SoundManager and AudioListener (v108.1) →](audioModules.md)
 <!-- /book:nav -->

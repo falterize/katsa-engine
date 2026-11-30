@@ -89,7 +89,6 @@ local omit = {
     InverseKinematics3D = { 'visible' },
     Bone3D = { 'transparency' },
     AudioListener = { 'transparency', 'scale', 'inheritScale' },
-    AudioSource = { 'transparency', 'scale', 'inheritScale' },
     StorageFolder = { 'replicated' },
     Root = { 'visible', 'replicated' },
 }

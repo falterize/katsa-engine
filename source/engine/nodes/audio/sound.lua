@@ -1,9 +1,14 @@
 local ipairs = require('../../math.array').ipairs
 local Node = require('../core.baseNode')
 local Routing = require('../../audio.effects.routing')
+local Affine = require('../../math.affine')
 
 local Sound = Node.define('Sound', 'Node')
-Sound.propertySchema = { playing = {}, enabled = {} }
+Sound.propertySchema = {
+    playing = {},
+    enabled = {},
+    position = { visibleWhen = { key = 'spatial', equals = true } },
+}
 
 -- Playback state shared with VideoFrame (same names, same meaning): `time` is the position in
 -- seconds (assignable), `duration` the length.
@@ -65,7 +70,7 @@ function Sound:setPlaying(value)
 end
 
 function Sound.initialize(self)
-    self.resource = self.resource or ''
+    self.source = self.source or ''
     self.volume = self.volume or 1
     local time = rawget(self, 'time')
     rawset(self, 'time', nil)
@@ -73,6 +78,9 @@ function Sound.initialize(self)
     rawset(self, '_pendingTime', time)
     self.looped = self.looped == true
     self.spatial = self.spatial == true
+    -- Where the sound sits: an offset from the nearest Node3D ancestor, or a world position when
+    -- there is none. Only used while `spatial`.
+    self.position = self.position or { 0, 0, 0 }
     self.stream = self.stream == true
     rawset(self, '_enabled', rawget(self, 'enabled') ~= false)
     rawset(self, 'enabled', nil)
@@ -124,18 +132,6 @@ function Sound:sync(deferApply)
         rawset(self, '_playing', false)
         self.status = 'Stopped'
         return
-    end
-    if self.spatial then
-        -- AudioSource is itself a Node3D; Sound follows its nearest spatial ancestor.
-        local parent = self.getWorldMatrix and self or self.parent
-        while parent and not parent.getWorldMatrix do
-            parent = parent.parent
-        end
-        if not parent then
-            self:stop()
-            self.status = 'Detached'
-            return
-        end
     end
     local effects = self._effects
     for i = #effects, 1, -1 do
@@ -200,9 +196,9 @@ function Sound:sync(deferApply)
         gain, pitch, self.minDistance, self.maxDistance, self.rolloff, self.stereoWidth
     assert(
         v.spatial == self.spatial
-            and v.nodeResource == self.resource
+            and v.nodeResource == self.source
             and v.nodeStream == self.stream,
-        'Stop and play Sound after changing resource, stream or spatial mode'
+        'Stop and play Sound after changing source, stream or spatial mode'
     )
     if v.nodeLooped ~= self.looped then
         for _, source in ipairs(v.sources) do
@@ -218,22 +214,41 @@ function Sound:sync(deferApply)
         or (v.manualPause and 'Paused' or 'Playing')
 end
 
-function Sound:getWorldPosition(out)
+local IDENTITY = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 }
+
+-- The nearest Node3D ancestor's world matrix (the identity when the sound has none).
+local function anchor(self)
     local parent = self.parent
     while parent and not parent.getWorldMatrix do
         parent = parent.parent
     end
-    assert(parent, 'Spatial Sound requires a Node3D ancestor')
-    return parent:getWorldPosition(out)
+    return parent and parent:getWorldMatrix() or IDENTITY
 end
 
+-- World position of the emitter: `position` carried through the ancestor's transform.
+function Sound:getWorldPosition(out)
+    local m, p = anchor(self), self.position
+    out = out or {}
+    out[1] = m[1] * p[1] + m[2] * p[2] + m[3] * p[3] + m[4]
+    out[2] = m[5] * p[1] + m[6] * p[2] + m[7] * p[3] + m[8]
+    out[3] = m[9] * p[1] + m[10] * p[2] + m[11] * p[3] + m[12]
+    return out
+end
+
+-- Moves the sound so that its emitter is at the given world position.
+function Sound:setWorldPosition(x, y, z)
+    local inverse = Affine.inverse(anchor(self))
+    self.position = {
+        inverse[1] * x + inverse[2] * y + inverse[3] * z + inverse[4],
+        inverse[5] * x + inverse[6] * y + inverse[7] * z + inverse[8],
+        inverse[9] * x + inverse[10] * y + inverse[11] * z + inverse[12],
+    }
+    return self
+end
+
+-- Orientation for the left/right offset of stereo sounds: the ancestor's axes.
 function Sound:getEmitterMatrix()
-    local parent = self.parent
-    while parent and not parent.getWorldMatrix do
-        parent = parent.parent
-    end
-    assert(parent, 'Spatial Sound requires a Node3D ancestor')
-    return parent:getWorldMatrix()
+    return anchor(self)
 end
 
 function Sound:play()
@@ -250,7 +265,7 @@ function Sound:play()
     end
     self:stop()
     local live = self._live
-    self._voice = self._audio:play(self.resource, {
+    self._voice = self._audio:play(self.source, {
         sources = live and { live.queue } or nil,
         volume = self.volume,
         pitch = self.playbackSpeed,
@@ -265,7 +280,7 @@ function Sound:play()
         timeScaled = self.timeScaled,
         autoplay = false,
     })
-    self._voice.nodeResource, self._voice.nodeStream = self.resource, self.stream
+    self._voice.nodeResource, self._voice.nodeStream = self.source, self.stream
     self:sync()
     local pending = rawget(self, '_pendingTime')
     if pending then

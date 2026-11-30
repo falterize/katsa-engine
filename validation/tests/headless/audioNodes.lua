@@ -145,7 +145,7 @@ local function create(kind, props, parent)
     return Node.create(kind, props, parent or root, world)
 end
 local group = create('SoundGroup', { volume = 0.5 })
-local sound = create('Sound', { resource = 'probe.wav', volume = 0.8, looped = true }, group)
+local sound = create('Sound', { source = 'probe.wav', volume = 0.8, looped = true }, group)
 local reverb = create('SoundReverb', { decaytime = 2 }, sound)
 local echo = create('SoundEcho', {}, group)
 local pitch = create('SoundPitch', { playbackSpeed = 0.5 }, sound)
@@ -258,7 +258,7 @@ check(
     sound.destroyed and v.released and #audio.nodes == 0,
     'Destroying spatial parent releases Sound and mixer membership'
 )
-local fallback = create('Sound', { resource = 'probe.wav' })
+local fallback = create('Sound', { source = 'probe.wav' })
 local unavailable = create('SoundEcho', {}, fallback)
 audio.effectsSupported = nil
 katsa.audio.isEffectsSupported = function()
