@@ -266,9 +266,22 @@ function Module.sound(self)
         video.volume = 0.75
         frame()
         self:check(sound.volume == 0.75, 'Changing the video volume changes the Sound volume')
+        video.speed = 2
+        frame()
+        self:check(
+            video.playbackSpeed == 2 and sound.playbackSpeed == 2,
+            'VideoFrame.speed is playbackSpeed and the Sound child follows it'
+        )
+        sound.playbackSpeed = 1.5
+        frame()
+        self:check(video.playbackSpeed == 1.5, 'Changing the Sound playbackSpeed changes the video speed')
     end
     video:destroy()
     canvas:release()
+    -- Sound shares the playback properties of VideoFrame: time, duration, speed.
+    local plain = world:create('Sound', { resource = '', time = 2, speed = 1.25 })
+    self:check(plain.playbackSpeed == 1.25 and plain.speed == 1.25, 'Sound.speed is playbackSpeed')
+    self:check(plain.time == 2 and plain.duration == 0, 'An unloaded Sound keeps its time and has no duration')
     world:release()
 end
 
