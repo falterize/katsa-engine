@@ -85,6 +85,7 @@ function Player.new(options)
         pixelate = options.pixelate == true,
         onFinished = options.onFinished,
         onLooped = options.onLooped,
+        audioFactory = options.audio,
         state = 'loading',
         wall = 0,
         epoch = 0,
@@ -140,9 +141,14 @@ function Player:onOpened(info)
     local filter = self.pixelate and 'nearest' or 'linear'
     self.image:setFilter(filter, filter)
     if self.hasAudio then
-        self.audio = katsa.audio.newQueueSource(self.sampleRate, self.channels)
-        self.audio.autoplay = false
-        self.audio:setVolume(self.volume)
+        -- The factory (VideoFrame: a Sound node) returns an object with the queue-source methods
+        -- used below plus `isHeld`; without one the audio is a plain queue source.
+        self.audio = self.audioFactory and self.audioFactory(self.sampleRate, self.channels)
+        if not self.audio then
+            self.audio = katsa.audio.newQueueSource(self.sampleRate, self.channels)
+            self.audio.autoplay = false
+            self.audio:setVolume(self.volume)
+        end
     end
     self.thread:request('attach', {
         control = self.control:getHandle(),
@@ -330,7 +336,9 @@ function Player:update(dt)
     if self.seeking then
         return
     end
-    if self.playing then
+    -- The engine holds the sound (game pause, time scale 0): the picture waits with it.
+    local held = self.audio and self.audio.isHeld and self.audio:isHeld()
+    if self.playing and not held then
         self.wall = self.wall + dt * self.speed
     end
     if self.playing or self.needFrame then

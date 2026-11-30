@@ -222,6 +222,54 @@ function Module.run(self)
     end
     world:release()
     Module.node(self)
+    Module.sound(self)
+end
+
+-- The video's sound is a child Sound node (volume, group, effects and spatial settings of the
+-- engine's audio apply), and its volume is one setting with VideoFrame.volume.
+function Module.sound(self)
+    local World = require('source.engine.world.world')
+    local world = World.new(self.manager.resources:scope())
+    world.audio = self.manager.audio:scope(self.manager.resources:scope())
+    local ui = world:create('World2D', { width = 160, height = 90 })
+    local video = ui:video({
+        width = 160,
+        height = 90,
+        source = 'validation/tests/fixtures/video/test.ogv',
+        playing = true,
+        volume = 0.5,
+    }, ui.content)
+    local deadline = katsa.timer.getTime() + 5
+    local canvas = katsa.graphics.newCanvas(160, 90)
+    local function frame()
+        ui:update(0.016, 0.016)
+        katsa.graphics.push('all')
+        katsa.graphics.setCanvas({ canvas, stencil = true })
+        ui:draw()
+        katsa.graphics.setCanvas()
+        katsa.graphics.pop()
+    end
+    while katsa.timer.getTime() < deadline and not rawget(video, '_sound') do
+        frame()
+        katsa.timer.sleep(0.004)
+    end
+    local sound = rawget(video, '_sound')
+    self:check(
+        sound ~= nil and sound:isA('Sound') and sound.parent == video,
+        'A video with sound has a Sound child node'
+    )
+    if sound then
+        self:check(sound.volume == 0.5, 'The Sound child starts with the video volume')
+        sound.volume = 0.25
+        frame()
+        self:check(video.volume == 0.25, 'Changing the Sound volume changes the video volume')
+        video.volume = 0.75
+        frame()
+        self:check(sound.volume == 0.75, 'Changing the video volume changes the Sound volume')
+    end
+    video:destroy()
+    canvas:release()
+    world:release()
 end
 
 -- The VideoFrame node on a screen UI: loads, plays through the UI update, draws, reports state.

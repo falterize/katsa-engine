@@ -52,6 +52,7 @@ function Sound.mount(world, properties, parent)
     nodes[#nodes + 1] = node
     node:onDestroy(function()
         node:stop()
+        node:closeQueue()
         for i = #nodes, 1, -1 do
             if nodes[i] == node then
                 table.remove(nodes, i)
@@ -205,7 +206,9 @@ function Sound:play()
         return self
     end
     self:stop()
+    local live = self._live
     self._voice = self._audio:play(self.resource, {
+        sources = live and { live.queue } or nil,
         volume = self.volume,
         pitch = self.playbackSpeed,
         loop = self.looped,
@@ -225,6 +228,52 @@ function Sound:play()
     self.status = 'Playing'
     rawset(self, '_playing', true)
     return self
+end
+
+-- Live sound: instead of a file, the node plays PCM that code feeds into a queue (a VideoFrame's
+-- audio track). The voice still goes through the node's volume, groups, effects, pitch and spatial
+-- settings. `channels` is 1 (positional when `spatial`) or 2; the queue lives until the node does.
+function Sound:openQueue(sampleRate, channels)
+    assert(self._audio, 'Sound must be created through World3D:create')
+    self:closeQueue()
+    self._live = { queue = katsa.audio.newQueueSource(sampleRate, channels) }
+    return self._live.queue
+end
+
+function Sound:closeQueue()
+    local live = self._live
+    if live then
+        self:stop()
+        live.queue:release()
+        self._live = nil
+    end
+end
+
+-- Appends `count` int16 frames (interleaved for stereo) to the live queue.
+function Sound:queue(pcm, count)
+    local live = assert(self._live, 'Sound has no live queue (call openQueue first)')
+    live.queue:queue(pcm, count)
+end
+
+-- Seconds of queued audio played since the start or the last clearQueue (a media clock).
+function Sound:getQueueTime()
+    local live = self._live
+    return live and live.queue:getPlayedSeconds() or 0
+end
+
+-- True while the voice is paused by the engine (game pause, a time scale of 0), not by the feeder
+-- running dry: a media clock should stand still then.
+function Sound:isHeld()
+    local v = self._voice
+    return v ~= nil and not v.released and (v.timePaused or self._audio.paused) or false
+end
+
+-- Drops everything queued and restarts the media clock (a seek).
+function Sound:clearQueue()
+    local live = self._live
+    if live then
+        live.queue:clear()
+    end
 end
 
 function Sound:pause()

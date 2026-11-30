@@ -67,6 +67,7 @@ local function unload(self)
         current:release()
     end
     rawset(self, '_player', nil)
+    rawset(self, '_sound', nil)
     rawset(self, '_failure', nil)
     self._animating = false
 end
@@ -102,6 +103,70 @@ end
 
 local reported = {}
 
+-- The video's sound is a child `Sound` node (named `VideoSound`): volume, group, effects, playback
+-- speed, spatial settings and the engine's pause and time scale all apply to it like to any Sound.
+-- This adapter gives the player the queue-source calls it needs on top of that node.
+local Track = {}
+Track.__index = Track
+
+function Track:queue(pcm, count)
+    self.node:queue(pcm, count)
+end
+
+function Track:resume()
+    self.node:play()
+end
+
+function Track:pause()
+    self.node:pause()
+end
+
+function Track:clear()
+    self.node:clearQueue()
+end
+
+function Track:getPlayedSeconds()
+    return self.node:getQueueTime()
+end
+
+function Track:isPlaying()
+    local queue = self.node._live and self.node._live.queue
+    return queue ~= nil and queue:isPlaying()
+end
+
+function Track:isHeld()
+    return self.node:isHeld()
+end
+
+function Track:setVolume(volume)
+    self.node.volume = volume
+end
+
+function Track:release()
+    if not self.node.destroyed then
+        self.node:destroy()
+    end
+end
+
+-- Player option `audio`: makes the Sound child for a track of `rate` Hz, or nil when the scene has
+-- no audio (the player then falls back to a plain queue source).
+local function trackFactory(self, ui)
+    return function(rate, channels)
+        -- Surface and billboard UIs reach the scene through their owner.
+        local world = ui._sceneWorld or ui.owner and (ui.owner._world or ui.owner._sceneWorld)
+        if not (world and world.audio and world.create) then
+            return nil
+        end
+        local node = world:create('Sound', {
+            name = 'VideoSound',
+            volume = self.volume,
+        }, self)
+        node:openQueue(rate, channels)
+        rawset(self, '_sound', node)
+        return setmetatable({ node = node }, Track)
+    end
+end
+
 local function load(self, ui)
     unload(self)
     local source = self.source
@@ -114,6 +179,7 @@ local function load(self, ui)
         loop = self.looped,
         volume = self.volume,
         speed = self.speed,
+        audio = trackFactory(self, ui),
         pixelate = self.pixelate,
         maxHeight = self.maxResolution,
         onFinished = function()
@@ -162,6 +228,11 @@ function Class:tickVideo(ui)
         return
     end
     current.loop = self.looped == true
+    -- `volume` and the VideoSound child's volume are one setting: whichever changed wins.
+    local sound = rawget(self, '_sound')
+    if sound and not sound.destroyed and sound.volume ~= current.volume then
+        self.volume, current.volume = sound.volume, sound.volume
+    end
     if current.volume ~= self.volume then
         current:setVolume(self.volume)
     end

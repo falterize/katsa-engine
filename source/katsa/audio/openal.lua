@@ -132,6 +132,23 @@ function Driver.createVoice(source)
     Driver.update(source)
 end
 
+-- Lets an object with Source-style fields (a live queue source, see audio/stream.lua) share this
+-- driver's property, filter and effect handling for an OpenAL source it owns. Buffers and the
+-- source itself stay with the owner.
+function Driver.adopt(source, id)
+    voices[source] = id
+    Driver.update(source)
+end
+
+function Driver.forget(source)
+    local filter = directFilters[source]
+    if filter then
+        directFilters[source] = nil
+        efx.deleteFilters(1, ffi.new('unsigned int[1]', filter))
+    end
+    voices[source] = nil
+end
+
 function Driver.destroyVoice(source)
     local id = voices[source]
     local filter = directFilters[source]
