@@ -13,15 +13,6 @@ end
 
 -- Live playback state, read and written through the node (`video.time = 12`).
 Class.computed = {
-    -- `speed` is the older name of `playbackSpeed` (the name Sound uses).
-    speed = {
-        get = function(self)
-            return self.playbackSpeed
-        end,
-        set = function(self, value)
-            self.playbackSpeed = value
-        end,
-    },
     time = {
         get = function(self)
             local current = player(self)
@@ -86,9 +77,7 @@ function Class.initialize(self)
     self.playing = self.playing == true
     self.looped = self.looped == true
     self.volume = self.volume or 1
-    local speed = rawget(self, 'speed')
-    rawset(self, 'speed', nil)
-    self.playbackSpeed = self.playbackSpeed or speed or 1
+    self.playbackSpeed = self.playbackSpeed or 1
     self.fitMode = self.fitMode or 'Fit'
     self.pixelate = self.pixelate == true
     self.maxResolution = self.maxResolution or 0

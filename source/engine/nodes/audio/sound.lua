@@ -6,7 +6,7 @@ local Sound = Node.define('Sound', 'Node')
 Sound.propertySchema = { playing = {}, enabled = {} }
 
 -- Playback state shared with VideoFrame (same names, same meaning): `time` is the position in
--- seconds (assignable), `duration` the length, `speed` another name for `playbackSpeed`.
+-- seconds (assignable), `duration` the length.
 -- A live queue (a video's sound) has no length and cannot seek: its time is the played time.
 Sound.computed = {
     time = {
@@ -41,14 +41,6 @@ Sound.computed = {
             return ok and tonumber(seconds) or 0
         end,
     },
-    speed = {
-        get = function(self)
-            return self.playbackSpeed
-        end,
-        set = function(self, value)
-            self.playbackSpeed = value
-        end,
-    },
 }
 Sound.propertySchema.time = { get = Sound.computed.time.get }
 Sound.propertySchema.duration = { readOnly = true, get = Sound.computed.duration.get }
@@ -75,10 +67,9 @@ end
 function Sound.initialize(self)
     self.resource = self.resource or ''
     self.volume = self.volume or 1
-    local speed, time = rawget(self, 'speed'), rawget(self, 'time')
-    rawset(self, 'speed', nil)
+    local time = rawget(self, 'time')
     rawset(self, 'time', nil)
-    self.playbackSpeed = self.playbackSpeed or speed or 1
+    self.playbackSpeed = self.playbackSpeed or 1
     rawset(self, '_pendingTime', time)
     self.looped = self.looped == true
     self.spatial = self.spatial == true
