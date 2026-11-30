@@ -40,10 +40,11 @@ stop. Stop/play after changing source, stream or spatial mode. looped, gain,
 pitch and distance changes affect existing voices. Missing resources fail with
 the existing asset error; no silent replacement asset is invented.
 
-Sound is a Node, not Node3D. A spatial Sound has `position`: an offset from its nearest
-Node3D ancestor (through Folders), or a world position when it has none, so one Sound node
-works as a free-standing speaker or under a mesh or Attachment3D. `worldPosition` (readable and assignable)
-converts to and from world space. Sound has no rotation. No skeleton/socket importer exists yet.
+Sound is a Node3D, like Attachment3D, with the whole transform API (`position`, `rotation`,
+`getWorldPosition`, `setWorldCFrame`, ...). While `spatial`, its transform places the emitter, so
+one Sound works as a free-standing speaker or under a mesh or Attachment3D; its X axis is the
+left/right axis of stereo sounds (a stereo recording is played as two emitters `stereoWidth` apart).
+Scale and transparency do not apply. No skeleton/socket importer exists yet.
 The active camera supplies the shared listener. Existing engine-to-OpenAL axes,
 rolloff and stereo-emitter behavior are retained. Distance uses engine world
 units. Default rolloff is LinearSquare; the other supported modes are Linear and Inverse. Spatial mono recordings are recommended.
@@ -92,6 +93,8 @@ automatic. Its three-second mono probe includes silence so tails are audible.
 The probe was generated for this release; no third-party library/audio was added.
 
 Primary API: `katsa.audio.setEffect`, `katsa.audio.isEffectsSupported`, `katsa.audio.getMaxSourceEffects`, `Source:setEffect`, `Source:setFilter`, `Source:setPitch`.
+
+
 
 
 

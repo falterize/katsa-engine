@@ -1,6 +1,6 @@
 # SoundManager and AudioListener (v108.1)
 
-Two modules separate the roles that `Sound` used to combine. A spatial `Sound` has its own `position` (see audioNodes.md); there is no separate AudioSource class.
+Two modules separate the roles that `Sound` used to combine. `Sound` is a Node3D (see audioNodes.md); there is no separate AudioSource class.
 
 | Module | Role | File |
 | --- | --- | --- |

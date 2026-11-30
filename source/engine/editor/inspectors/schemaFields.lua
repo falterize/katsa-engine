@@ -112,6 +112,7 @@ local groups = {
     },
     VideoFrame = {
         'source',
+        'sound',
         'playing',
         'looped',
         'volume',
@@ -256,7 +257,6 @@ local groups = {
         'time',
         'duration',
         'spatial',
-        'position',
         'stream',
         'minDistance',
         'maxDistance',

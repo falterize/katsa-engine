@@ -85,14 +85,19 @@ on its own file handle, kept about 1.5 s ahead of the pictures.
 
 ### Sound
 
-The sound of a video is a child `Sound` node named `VideoSound` (created when the video has an
-audio track and the scene has audio). It has everything a Sound has: `volume`, `playbackSpeed`,
-`group` (`SoundGroup` ancestors and the master volume apply), `SoundEffect` children, `spatial`
-with its distance settings, and `enabled`. It is not spatial by default, so a video is heard at the
-same level wherever the camera is. `VideoFrame.volume` and the child's `volume` are one setting,
-and so are `VideoFrame.playbackSpeed` and the child's `playbackSpeed`.
-The engine's pause and a World3D time scale of 0 hold the sound and the picture together. The
-sound is not muted at other speeds: its pitch follows the speed and the picture follows the sound.
+The sound of a video plays through a `Sound` node that the `sound` property points to (an ordinary
+node reference: pick it in the inspector or pass the node when creating the video). **Without a
+`sound` the video is silent.** The Sound gives the video everything a Sound has: `volume`,
+`playbackSpeed`, `group` (`SoundGroup` ancestors and the master volume apply), `SoundEffect`
+children and `spatial` with its distance settings. A Sound is a Node3D, so it can sit at the TV
+model or a speaker and be heard from there; a non-spatial Sound is heard the same everywhere.
+Several videos may share one Sound, but only one plays through it at a time, so give each its own.
+
+`VideoFrame.volume` and the Sound's `volume` are one setting, and so are `VideoFrame.playbackSpeed`
+and the Sound's `playbackSpeed` (a newly attached Sound's values win). The engine's pause and a
+World3D time scale of 0 hold the sound and the picture together. The sound is not muted at other
+speeds: its pitch follows the speed and the picture follows the sound. Changing `sound` moves the
+audio to the other Sound without a restart of the video.
 
 `VideoFrame` and `Sound` share one set of playback properties with the same names
 and meaning: `playing`, `looped`, `volume`, `playbackSpeed`, `time` (seconds, assignable),

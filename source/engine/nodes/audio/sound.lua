@@ -1,27 +1,15 @@
 local ipairs = require('../../math.array').ipairs
 local Node = require('../core.baseNode')
 local Routing = require('../../audio.effects.routing')
-local Affine = require('../../math.affine')
 
-local Sound = Node.define('Sound', 'Node')
+local Sound = Node.define('Sound', 'Node3D')
 Sound.propertySchema = {
     playing = {},
     enabled = {},
-    position = { visibleWhen = { key = 'spatial', equals = true } },
 }
 
-local IDENTITY = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 }
-
--- The nearest Node3D ancestor's world matrix (the identity when the sound has none).
-local function anchor(self)
-    local parent = self.parent
-    while parent and not parent.getWorldMatrix do
-        parent = parent.parent
-    end
-    return parent and parent:getWorldMatrix() or IDENTITY
-end
-
--- Playback state shared with VideoFrame (same names, same meaning): `time` is the position in
+-- A Sound is a Node3D (like Attachment3D): its transform places the emitter while `spatial`, and
+-- its X axis is the left/right axis of stereo sounds. Playback state shared with VideoFrame (same names, same meaning): `time` is the position in
 -- seconds (assignable), `duration` the length.
 -- A live queue (a video's sound) has no length and cannot seek: its time is the played time.
 Sound.computed = {
@@ -45,20 +33,6 @@ Sound.computed = {
             else
                 rawset(self, '_pendingTime', value)
             end
-        end,
-    },
-    -- Same as Node3D.worldPosition: where the emitter is in the world (assignable).
-    worldPosition = {
-        get = function(self)
-            return self:getWorldPosition()
-        end,
-        set = function(self, value)
-            local inverse = Affine.inverse(anchor(self))
-            self.position = {
-                inverse[1] * value[1] + inverse[2] * value[2] + inverse[3] * value[3] + inverse[4],
-                inverse[5] * value[1] + inverse[6] * value[2] + inverse[7] * value[3] + inverse[8],
-                inverse[9] * value[1] + inverse[10] * value[2] + inverse[11] * value[3] + inverse[12],
-            }
         end,
     },
     duration = {
@@ -103,9 +77,6 @@ function Sound.initialize(self)
     rawset(self, '_pendingTime', time)
     self.looped = self.looped == true
     self.spatial = self.spatial == true
-    -- Where the sound sits: an offset from the nearest Node3D ancestor, or a world position when
-    -- there is none. Only used while `spatial`.
-    self.position = self.position or { 0, 0, 0 }
     self.stream = self.stream == true
     rawset(self, '_enabled', rawget(self, 'enabled') ~= false)
     rawset(self, 'enabled', nil)
@@ -237,21 +208,6 @@ function Sound:sync(deferApply)
     end
     self.status = (self._audio.paused or v.timePaused) and 'Suspended'
         or (v.manualPause and 'Paused' or 'Playing')
-end
-
--- World position of the emitter: `position` carried through the ancestor's transform.
-function Sound:getWorldPosition(out)
-    local m, p = anchor(self), self.position
-    out = out or {}
-    out[1] = m[1] * p[1] + m[2] * p[2] + m[3] * p[3] + m[4]
-    out[2] = m[5] * p[1] + m[6] * p[2] + m[7] * p[3] + m[8]
-    out[3] = m[9] * p[1] + m[10] * p[2] + m[11] * p[3] + m[12]
-    return out
-end
-
--- Orientation for the left/right offset of stereo sounds: the ancestor's axes.
-function Sound:getEmitterMatrix()
-    return anchor(self)
 end
 
 function Sound:play()

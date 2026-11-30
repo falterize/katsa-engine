@@ -252,6 +252,14 @@ function Player:setSpeed(speed)
     end
 end
 
+-- The sound goes to another Sound node: restart from the current time so the new queue's clock
+-- and the pictures agree.
+function Player:rebindAudio()
+    self.wall = self:getTime()
+    self.audioRunning, self.audioStarted = false, false
+    self:seek(self.wall)
+end
+
 function Player:seek(time)
     if not self.slots then
         self.pendingSeek = time
