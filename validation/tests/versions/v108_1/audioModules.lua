@@ -179,11 +179,11 @@ function Module.run(self)
         self:check(source.status == 'Stopped', 'A Sound stops')
         local flat = create('Sound', { source = 'probe.wav' })
         self:check(flat.spatial == false, 'A Sound is not spatial by default')
-        source:setWorldPosition(3, 4, 5)
-        local world = source:getWorldPosition()
-        self:check(world[1] == 3 and world[2] == 4 and world[3] == 5, 'setWorldPosition moves the emitter')
-        child:setWorldPosition(0, 5, 0)
-        self:check(child.position[1] == 0 and child.position[3] == 0, 'setWorldPosition is relative to the ancestor')
+        source.worldPosition = { 3, 4, 5 }
+        local world = source.worldPosition
+        self:check(world[1] == 3 and world[2] == 4 and world[3] == 5, 'Assigning worldPosition moves the emitter')
+        child.worldPosition = { 0, 5, 0 }
+        self:check(child.position[1] == 0 and child.position[3] == 0, 'worldPosition is converted through the ancestor')
         source:destroy()
         local registered = false
         for _, node in ipairs(audio.nodes) do
