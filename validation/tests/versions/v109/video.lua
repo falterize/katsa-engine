@@ -223,6 +223,7 @@ function Module.run(self)
     world:release()
     Module.node(self)
     Module.sound(self)
+    Module.failed(self)
 end
 
 -- The video's sound plays through the Sound node in `sound` (its volume and speed are one setting
@@ -387,6 +388,46 @@ function Module.node(self)
     video:destroy()
     canvas:release()
     ui:release()
+end
+
+
+-- A video that cannot load shows the engine's diagnostic checker and keeps its Sound silent.
+function Module.failed(self)
+    local World = require('source.engine.world.world')
+    local world = World.new(self.manager.resources:scope())
+    world.audio = self.manager.audio:scope(self.manager.resources:scope())
+    local ui = world:create('World2D', { width = 64, height = 64 })
+    local sound = world:create('Sound', {})
+    local video = ui:video({
+        width = 64,
+        height = 64,
+        source = 'validation/tests/fixtures/video/missing.ogv',
+        playing = true,
+        sound = sound,
+    }, ui.content)
+    local canvas = katsa.graphics.newCanvas(64, 64)
+    katsa.graphics.push('all')
+    katsa.graphics.setCanvas({ canvas, stencil = true })
+    katsa.graphics.clear(0, 1, 0, 1)
+    ui:update(0.016, 0.016)
+    ui:update(0.016, 0.016)
+    ui:draw()
+    katsa.graphics.setCanvas()
+    katsa.graphics.pop()
+    self:check(rawget(video, '_failure') ~= nil, 'A missing video file reports a failure')
+    self:check(sound._live == nil and sound._voice == nil, 'A Sound linked to a failed video stays silent')
+    sound:play()
+    self:check(sound._voice == nil and video.playing == true, 'Sound:play drives the video, not its own source')
+    local data = canvas:newImageData()
+    local seen = {}
+    for y = 0, 63, 4 do
+        for x = 0, 63, 4 do
+            local r, g, b = data:getPixel(x, y)
+            seen[(r > 0.5 and 'r' or 'k') .. (g > 0.5 and 'g' or 'k') .. (b > 0.5 and 'b' or 'k')] = true
+        end
+    end
+    self:check(not seen.kgk and not seen.krk, 'A failed video is covered by the checker texture')
+    world:release()
 end
 
 return Module
