@@ -277,11 +277,11 @@ function PropertyWrite.install(Properties)
                 return false, 'Use Linear, LinearSquare or Inverse'
             end
             if
-                (key == 'resource' or key == 'stream' or key == 'spatial')
+                (key == 'source' or key == 'stream' or key == 'spatial')
                 and target._voice
                 and not target._voice.released
             then
-                return false, 'Stop Sound before changing its resource, stream or spatial mode'
+                return false, 'Stop Sound before changing its source, stream or spatial mode'
             end
         end
         if

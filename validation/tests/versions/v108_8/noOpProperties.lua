@@ -10,7 +10,6 @@ local Module = {}
 local expected = {
     Bone3D = { 'transparency' },
     AudioListener = { 'transparency', 'scale', 'inheritScale' },
-    AudioSource = { 'transparency', 'scale', 'inheritScale' },
     StorageFolder = { 'replicated' },
     Root = { 'visible', 'replicated' },
 }

@@ -30,7 +30,7 @@ local fields = {
     'toneMapping',
     'exposure',
     'launchSpeed',
-    'resource',
+    'source',
     'volume',
     'playbackSpeed',
     'looped',

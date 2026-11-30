@@ -99,7 +99,7 @@ Particle systems and sound.
 2. [Particle collisions and lighting](../guides/particles/collisionsLighting.md)
 3. [Particle visibility and material composition — v69](../guides/particles/visibility.md)
 4. [Sound nodes in v46](../guides/audio/audioNodes.md)
-5. [SoundManager, AudioListener and AudioSource (v108.1)](../guides/audio/audioModules.md)
+5. [SoundManager and AudioListener (v108.1)](../guides/audio/audioModules.md)
 
 ## 8. Input
 

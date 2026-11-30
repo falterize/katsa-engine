@@ -94,7 +94,7 @@ and so are `VideoFrame.playbackSpeed` and the child's `playbackSpeed`.
 The engine's pause and a World3D time scale of 0 hold the sound and the picture together. The
 sound is not muted at other speeds: its pitch follows the speed and the picture follows the sound.
 
-`VideoFrame` and `Sound`/`AudioSource` share one set of playback properties with the same names
+`VideoFrame` and `Sound` share one set of playback properties with the same names
 and meaning: `playing`, `looped`, `volume`, `playbackSpeed`, `time` (seconds, assignable),
 `duration` (read-only) and `status`.
 

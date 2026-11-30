@@ -279,7 +279,7 @@ function Module.sound(self)
     video:destroy()
     canvas:release()
     -- Sound shares the playback properties of VideoFrame: time, duration, speed.
-    local plain = world:create('Sound', { resource = '', time = 2, playbackSpeed = 1.25 })
+    local plain = world:create('Sound', { source = '', time = 2, playbackSpeed = 1.25 })
     self:check(plain.playbackSpeed == 1.25, 'A Sound keeps its authored playbackSpeed')
     self:check(plain.time == 2 and plain.duration == 0, 'An unloaded Sound keeps its time and has no duration')
     world:release()

@@ -171,7 +171,7 @@ project shader on desktop GL 3.3 core and GLES 3.0 through a headless EGL contex
 libEGL/Mesa; GL checks are skipped with a notice when no EGL driver exists. See
 [katsa runtime layer](../katsa/platform.md).
 
-`--test-v108.1` covers the SoundManager/AudioSource/AudioListener modules (against instrumented audio), Shader2D
+`--test-v108.1` covers the SoundManager/spatial Sound/AudioListener modules (against instrumented audio), Shader2D
 `affects3D` rendering and Shader3D scope rules. Constraint families are exercised by `--test-v103` on both physics
 backends, including SliderConstraint3D.
 
