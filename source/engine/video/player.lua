@@ -144,6 +144,9 @@ function Player:onOpened(info)
         -- The factory (VideoFrame: a Sound node) returns an object with the queue-source methods
         -- used below plus `isHeld`; without one the audio is a plain queue source.
         self.audio = self.audioFactory and self.audioFactory(self.sampleRate, self.channels)
+        -- A managed track changes its own pitch with the speed, so the sound stays on at any
+        -- speed and the picture follows its clock; a plain queue is muted off normal speed.
+        self.audioManaged = self.audio ~= nil
         if not self.audio then
             self.audio = katsa.audio.newQueueSource(self.sampleRate, self.channels)
             self.audio.autoplay = false
@@ -170,7 +173,7 @@ function Player:onAudio(chunk)
         self.audioStarted = true
     end
     self.audio:queue(chunk.pcm, chunk.frames)
-    if self.playing and self.speed == 1 and not self.audioRunning then
+    if self.playing and (self.speed == 1 or self.audioManaged) and not self.audioRunning then
         self.audio:resume()
         self.audioRunning = true
     end
@@ -202,7 +205,7 @@ end
 
 function Player:start()
     self.state, self.playing = 'playing', true
-    if self.audio and self.audioStarted and self.speed == 1 then
+    if self.audio and self.audioStarted and (self.speed == 1 or self.audioManaged) then
         self.audio:resume()
         self.audioRunning = true
     end
@@ -241,7 +244,9 @@ function Player:setSpeed(speed)
     end
     self.wall = self:getTime()
     self.speed = speed
-    if self.audio and self.audioRunning and speed ~= 1 then
+    if self.audioManaged then
+        self.audio:setSpeed(speed)
+    elseif self.audio and self.audioRunning and speed ~= 1 then
         self.audio:pause() -- no pitch correction: sound is muted off normal speed
         self.audioRunning = false
     end

@@ -13,6 +13,15 @@ end
 
 -- Live playback state, read and written through the node (`video.time = 12`).
 Class.computed = {
+    -- `speed` is the older name of `playbackSpeed` (the name Sound uses).
+    speed = {
+        get = function(self)
+            return self.playbackSpeed
+        end,
+        set = function(self, value)
+            self.playbackSpeed = value
+        end,
+    },
     time = {
         get = function(self)
             local current = player(self)
@@ -50,7 +59,7 @@ Class.propertySchema = {
     playing = {},
     looped = {},
     volume = { min = 0, max = 1 },
-    speed = { min = 0.1, max = 4 },
+    playbackSpeed = { min = 0.1, max = 4 },
     time = { get = Class.computed.time.get },
     duration = { readOnly = true, get = Class.computed.duration.get },
     status = { readOnly = true, get = Class.computed.status.get },
@@ -77,7 +86,9 @@ function Class.initialize(self)
     self.playing = self.playing == true
     self.looped = self.looped == true
     self.volume = self.volume or 1
-    self.speed = self.speed or 1
+    local speed = rawget(self, 'speed')
+    rawset(self, 'speed', nil)
+    self.playbackSpeed = self.playbackSpeed or speed or 1
     self.fitMode = self.fitMode or 'Fit'
     self.pixelate = self.pixelate == true
     self.maxResolution = self.maxResolution or 0
@@ -142,6 +153,10 @@ function Track:setVolume(volume)
     self.node.volume = volume
 end
 
+function Track:setSpeed(speed)
+    self.node.playbackSpeed = speed
+end
+
 function Track:release()
     if not self.node.destroyed then
         self.node:destroy()
@@ -160,6 +175,7 @@ local function trackFactory(self, ui)
         local node = world:create('Sound', {
             name = 'VideoSound',
             volume = self.volume,
+            playbackSpeed = self.playbackSpeed,
         }, self)
         node:openQueue(rate, channels)
         rawset(self, '_sound', node)
@@ -178,7 +194,7 @@ local function load(self, ui)
         path = ui.resources:canonical(source),
         loop = self.looped,
         volume = self.volume,
-        speed = self.speed,
+        speed = self.playbackSpeed,
         audio = trackFactory(self, ui),
         pixelate = self.pixelate,
         maxHeight = self.maxResolution,
@@ -236,8 +252,12 @@ function Class:tickVideo(ui)
     if current.volume ~= self.volume then
         current:setVolume(self.volume)
     end
-    if current.speed ~= self.speed then
-        current:setSpeed(self.speed)
+    -- Same for `playbackSpeed`: the sound's pitch is the speed of the video.
+    if sound and not sound.destroyed and sound.playbackSpeed ~= current.speed then
+        self.playbackSpeed = sound.playbackSpeed
+    end
+    if current.speed ~= self.playbackSpeed then
+        current:setSpeed(self.playbackSpeed)
     end
     -- Not drawn for a moment (hidden, off screen, behind another UI): playback holds still.
     local seen = now - (rawget(self, '_drawnAt') or now) < 0.25

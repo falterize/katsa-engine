@@ -9,7 +9,7 @@ local Source = Node.define('AudioSource', 'Node3D')
 Source._types.Sound = true
 
 for key, value in pairs(Sound) do
-    if type(value) == 'function' and Source[key] == nil or key == 'propertySchema' then
+    if type(value) == 'function' and Source[key] == nil or key == 'propertySchema' or key == 'computed' then
         rawset(Source, key, value)
     end
 end

@@ -3,6 +3,7 @@
 Per-version notes. Test results and logs for each release live in Git history and tags.
 
 ## v109
+- Media nodes share one property set: `Sound`/`AudioSource` gain `time` and `duration` and the alias `speed`; `VideoFrame.speed` is now `playbackSpeed` (`speed` stays as an alias); the inspector lists `playing, looped, volume, playbackSpeed, time, duration` in the same order. Video playback speed no longer mutes the sound: its pitch follows the speed.
 - Video sound is a child `Sound` node (`VideoSound`): volume, playback speed, groups, effects and spatial settings apply, the sound is not positional by default (it was a raw OpenAL source attenuated by the camera distance, which could be inaudible), and pause and time scale hold the picture with it. Live queue sources share the OpenAL driver's property, filter and effect handling (`Sound:openQueue`, `Audio:play{ sources = ... }`).
 - ImGui Controls window: labels and buttons that use a `textKey` show their translated text (they were skipped because the hidden source panel never drew them; the Localization scene looked empty).
 - Video: the Ogg sound is decoded on its own file handle and kept 1.5 s ahead of the pictures (the audio pages trail the pictures by about a second in the file, which starved the audio queue and froze playback every second). Rebuild `katsa_video`.

@@ -89,9 +89,14 @@ The sound of a video is a child `Sound` node named `VideoSound` (created when th
 audio track and the scene has audio). It has everything a Sound has: `volume`, `playbackSpeed`,
 `group` (`SoundGroup` ancestors and the master volume apply), `SoundEffect` children, `spatial`
 with its distance settings, and `enabled`. It is not spatial by default, so a video is heard at the
-same level wherever the camera is. `VideoFrame.volume` and the child's `volume` are one setting.
-The engine's pause and a World3D time scale of 0 hold the sound and the picture together; a
-`playbackSpeed` other than 1 plays the video at that speed (the picture follows the sound).
+same level wherever the camera is. `VideoFrame.volume` and the child's `volume` are one setting,
+and so are `VideoFrame.playbackSpeed` (also written `speed`) and the child's `playbackSpeed`.
+The engine's pause and a World3D time scale of 0 hold the sound and the picture together. The
+sound is not muted at other speeds: its pitch follows the speed and the picture follows the sound.
+
+`VideoFrame` and `Sound`/`AudioSource` share one set of playback properties with the same names
+and meaning: `playing`, `looped`, `volume`, `playbackSpeed`, `time` (seconds, assignable),
+`duration` (read-only) and `status`.
 
 ## Not done yet
 
