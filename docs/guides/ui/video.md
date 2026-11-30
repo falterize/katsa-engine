@@ -20,7 +20,7 @@ local video = ui:video({
 | `playing` | Plays while true; pauses while false. Default true. |
 | `looped` | Restart at the end. Emits `looped` instead of `finished`. |
 | `volume` | 0..1. |
-| `speed` | 0.1..4. Any speed other than 1 mutes audio. |
+| `playbackSpeed` | 0.1..4. The sound pitch follows it. |
 | `time` | Playback position in seconds (writable: seeks). |
 | `duration`, `status` | Read only. `status` is `ready`, `playing`, `finished` or `error`. |
 | `fitMode` | `Fit`, `Crop` or `Stretch`. |
@@ -90,7 +90,7 @@ audio track and the scene has audio). It has everything a Sound has: `volume`, `
 `group` (`SoundGroup` ancestors and the master volume apply), `SoundEffect` children, `spatial`
 with its distance settings, and `enabled`. It is not spatial by default, so a video is heard at the
 same level wherever the camera is. `VideoFrame.volume` and the child's `volume` are one setting,
-and so are `VideoFrame.playbackSpeed` (also written `speed`) and the child's `playbackSpeed`.
+and so are `VideoFrame.playbackSpeed` and the child's `playbackSpeed`.
 The engine's pause and a World3D time scale of 0 hold the sound and the picture together. The
 sound is not muted at other speeds: its pitch follows the speed and the picture follows the sound.
 
