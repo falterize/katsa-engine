@@ -126,6 +126,7 @@ function Playback.install(Audio)
             timeScaled = options.timeScaled ~= false,
             manualPause = options.autoplay == false,
             persistent = custom ~= nil, -- fed live: running dry is not the end of the voice
+            ownsSources = custom == nil, -- ready-made sources belong to whoever passed them
             gain = 1,
         }, Voice)
         assert(

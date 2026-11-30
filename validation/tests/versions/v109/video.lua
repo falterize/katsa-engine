@@ -284,6 +284,45 @@ function Module.sound(self)
     sound.playbackSpeed = 1.5
     frame()
     self:check(video.playbackSpeed == 1.5, 'Changing the Sound playbackSpeed changes the video speed')
+    -- The video and its Sound are linked: playing, stopping, seeking and looping act on both.
+    self:check(sound.source == video.source, 'The linked Sound shows the source of the video')
+    sound.looped = true
+    frame()
+    self:check(video.looped == true, 'Changing the Sound looped changes the video looped')
+    video.looped = false
+    frame()
+    self:check(sound.looped == false, 'Changing the video looped changes the Sound looped')
+    local queue = sound._live.queue
+    sound:pause()
+    frame()
+    self:check(video.playing == false and sound.playing == false, 'Pausing the Sound pauses the video')
+    sound:play()
+    frame()
+    self:check(video.playing == true and sound.playing == true, 'Playing the Sound plays the video')
+    sound.time = 0.5
+    frame()
+    self:check(math.abs(video.time - 0.5) < 0.2 and math.abs(sound.time - video.time) < 1e-6, 'Seeking the Sound seeks the video')
+    sound:stop()
+    frame()
+    self:check(
+        video.playing == false and video.time < 0.2 and sound._live and sound._live.queue == queue,
+        'Stopping the Sound stops the video and keeps the audio queue'
+    )
+    video:play()
+    frame()
+    self:check(sound.playing == true, 'Playing the video plays the Sound')
+    -- A real audio device is needed to see the voice come back (the silent driver has no clock).
+    if type(queue.epoch) == 'number' then
+        local resumed = katsa.timer.getTime() + 3
+        while katsa.timer.getTime() < resumed and not sound._voice do
+            frame()
+            katsa.timer.sleep(0.004)
+        end
+        self:check(
+            sound._voice ~= nil and sound._voice.sources[1] == queue,
+            'The video plays through the same queue again after the Sound was stopped'
+        )
+    end
     -- Pointing `sound` at another Sound (or none) moves the audio.
     local other = world:create('Sound', {})
     video.sound = other

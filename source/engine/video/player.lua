@@ -205,6 +205,15 @@ end
 
 function Player:start()
     self.state, self.playing = 'playing', true
+    -- The audio clock moved while the picture was paused (the Sound was played by hand): resync.
+    if self.audioManaged and self.audioRunning and self.pausedAudio then
+        if self.audio:getPlayedSeconds() ~= self.pausedAudio then
+            self.pausedAudio = nil
+            self:rebindAudio()
+            return
+        end
+    end
+    self.pausedAudio = nil
     if self.audio and self.audioStarted and (self.speed == 1 or self.audioManaged) then
         self.audio:resume()
         self.audioRunning = true
@@ -215,6 +224,7 @@ function Player:pause()
     self.wantPlay = false
     if self.state == 'playing' then
         self.wall = self:getTime()
+        self.pausedAudio = self.audio and self.audioRunning and self.audio:getPlayedSeconds() or nil
         self.state, self.playing = 'paused', false
         if self.audio then
             self.audio:pause()
