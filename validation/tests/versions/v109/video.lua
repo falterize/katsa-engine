@@ -225,21 +225,27 @@ function Module.run(self)
     Module.sound(self)
 end
 
--- The video's sound is a child Sound node (volume, group, effects and spatial settings of the
--- engine's audio apply), and its volume is one setting with VideoFrame.volume.
+-- The video's sound plays through the Sound node in `sound` (its volume and speed are one setting
+-- with the video's); without one the video is silent.
 function Module.sound(self)
     local World = require('source.engine.world.world')
     local world = World.new(self.manager.resources:scope())
     world.audio = self.manager.audio:scope(self.manager.resources:scope())
     local ui = world:create('World2D', { width = 160, height = 90 })
+    local sound = world:create('Sound', { volume = 0.5 })
     local video = ui:video({
         width = 160,
         height = 90,
         source = 'validation/tests/fixtures/video/test.ogv',
         playing = true,
-        volume = 0.5,
+        sound = sound,
     }, ui.content)
-    local deadline = katsa.timer.getTime() + 5
+    local quiet = ui:video({
+        width = 160,
+        height = 90,
+        source = 'validation/tests/fixtures/video/test.ogv',
+        playing = true,
+    }, ui.content)
     local canvas = katsa.graphics.newCanvas(160, 90)
     local function frame()
         ui:update(0.016, 0.016)
@@ -249,37 +255,49 @@ function Module.sound(self)
         katsa.graphics.setCanvas()
         katsa.graphics.pop()
     end
-    while katsa.timer.getTime() < deadline and not rawget(video, '_sound') do
+    local deadline = katsa.timer.getTime() + 5
+    local function quietTrack()
+        local player = rawget(quiet, '_player')
+        return player and player.audio
+    end
+    while katsa.timer.getTime() < deadline and not (sound._live and quietTrack()) do
         frame()
         katsa.timer.sleep(0.004)
     end
-    local sound = rawget(video, '_sound')
+    self:check(sound._live ~= nil, 'The Sound in `sound` receives the video audio queue')
+    local track = quietTrack()
+    self:check(track ~= nil and track.node == nil, 'A video without `sound` has no audio output')
+    frame()
+    self:check(video.volume == 0.5, 'The video takes the volume of its Sound')
+    sound.volume = 0.25
+    frame()
+    self:check(video.volume == 0.25, 'Changing the Sound volume changes the video volume')
+    video.volume = 0.75
+    frame()
+    self:check(sound.volume == 0.75, 'Changing the video volume changes the Sound volume')
+    video.playbackSpeed = 2
+    frame()
     self:check(
-        sound ~= nil and sound:isA('Sound') and sound.parent == video,
-        'A video with sound has a Sound child node'
+        video.playbackSpeed == 2 and sound.playbackSpeed == 2,
+        'Setting VideoFrame.playbackSpeed moves the Sound with it'
     )
-    if sound then
-        self:check(sound.volume == 0.5, 'The Sound child starts with the video volume')
-        sound.volume = 0.25
-        frame()
-        self:check(video.volume == 0.25, 'Changing the Sound volume changes the video volume')
-        video.volume = 0.75
-        frame()
-        self:check(sound.volume == 0.75, 'Changing the video volume changes the Sound volume')
-        video.playbackSpeed = 2
-        frame()
-        self:check(
-            video.playbackSpeed == 2 and sound.playbackSpeed == 2,
-            'Setting VideoFrame.playbackSpeed moves the Sound child with it'
-        )
-        sound.playbackSpeed = 1.5
-        frame()
-        self:check(video.playbackSpeed == 1.5, 'Changing the Sound playbackSpeed changes the video speed')
-    end
+    sound.playbackSpeed = 1.5
+    frame()
+    self:check(video.playbackSpeed == 1.5, 'Changing the Sound playbackSpeed changes the video speed')
+    -- Pointing `sound` at another Sound (or none) moves the audio.
+    local other = world:create('Sound', {})
+    video.sound = other
+    frame()
+    self:check(other._live ~= nil and sound._live == nil, 'Changing `sound` moves the audio queue')
+    video.sound = nil
+    frame()
+    self:check(other._live == nil, 'Clearing `sound` silences the video')
     video:destroy()
+    quiet:destroy()
     canvas:release()
-    -- Sound shares the playback properties of VideoFrame: time, duration, speed.
+    -- A Sound is a Node3D that shares the playback properties of VideoFrame.
     local plain = world:create('Sound', { source = '', time = 2, playbackSpeed = 1.25 })
+    self:check(plain:isA('Node3D'), 'A Sound is a Node3D')
     self:check(plain.playbackSpeed == 1.25, 'A Sound keeps its authored playbackSpeed')
     self:check(plain.time == 2 and plain.duration == 0, 'An unloaded Sound keeps its time and has no duration')
     world:release()

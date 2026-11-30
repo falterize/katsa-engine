@@ -30,7 +30,7 @@ function Tests:draw()
         local videos = scene and scene.videos or {}
         local parts = {}
         for _, video in ipairs(videos) do
-            local sound = rawget(video, '_sound')
+            local sound = video.sound
             local detail = ''
             if sound then
                 detail = (' [sound %s, queue %s, %.2fs]'):format(

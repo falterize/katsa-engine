@@ -1,7 +1,7 @@
 local Node = require('../../nodes')
 local ImageDraw = require('../drawing.image')
 
--- Plays a video file with its sound: Ogg Theora (.ogv) on the built-in decoder, other formats
+-- Plays a video file; its sound plays through the Sound node in `sound` (silent without one): Ogg Theora (.ogv) on the built-in decoder, other formats
 -- with a video decoder plugin.
 -- Decoding runs on a worker thread; the node shows the frame that is due, so it works on screen UI,
 -- BillboardUI and SurfaceUI alike. Playback pauses by itself while the node is not drawn.
@@ -51,6 +51,7 @@ Class.propertySchema = {
     looped = {},
     volume = { min = 0, max = 1 },
     playbackSpeed = { min = 0.1, max = 4 },
+    sound = { kind = 'node', nodeClass = 'Sound' },
     time = { get = Class.computed.time.get },
     duration = { readOnly = true, get = Class.computed.duration.get },
     status = { readOnly = true, get = Class.computed.status.get },
@@ -67,7 +68,6 @@ local function unload(self)
         current:release()
     end
     rawset(self, '_player', nil)
-    rawset(self, '_sound', nil)
     rawset(self, '_failure', nil)
     self._animating = false
 end
@@ -103,72 +103,86 @@ end
 
 local reported = {}
 
--- The video's sound is a child `Sound` node (named `VideoSound`): volume, group, effects, playback
--- speed, spatial settings and the engine's pause and time scale all apply to it like to any Sound.
--- This adapter gives the player the queue-source calls it needs on top of that node.
+-- The video's sound goes through the `Sound` node in the `sound` property: its volume, group,
+-- effects, playback speed, transform and spatial settings, and the engine's pause and time scale,
+-- all apply to it like to any Sound. Without one the video is silent. This adapter gives the player
+-- the queue-source calls it needs; `node` is nil while there is no (valid) Sound.
 local Track = {}
 Track.__index = Track
 
+-- Moves the track to another Sound (or to none): the old queue is closed, a new one opened.
+function Track:attach(node)
+    if self.node and not self.node.destroyed then
+        self.node:closeQueue()
+    end
+    if node and (node.destroyed or not node._audio) then
+        node = nil
+    end
+    self.node = node
+    if node then
+        node:openQueue(self.rate, self.channels)
+    end
+end
+
 function Track:queue(pcm, count)
-    self.node:queue(pcm, count)
+    if self.node then
+        self.node:queue(pcm, count)
+    end
 end
 
 function Track:resume()
-    self.node:play()
+    if self.node then
+        self.node:play()
+    end
 end
 
 function Track:pause()
-    self.node:pause()
+    if self.node then
+        self.node:pause()
+    end
 end
 
 function Track:clear()
-    self.node:clearQueue()
+    if self.node then
+        self.node:clearQueue()
+    end
 end
 
 function Track:getPlayedSeconds()
-    return self.node:getQueueTime()
+    return self.node and self.node:getQueueTime() or nil
 end
 
 function Track:isPlaying()
-    local queue = self.node._live and self.node._live.queue
+    local queue = self.node and self.node._live and self.node._live.queue
     return queue ~= nil and queue:isPlaying()
 end
 
 function Track:isHeld()
-    return self.node:isHeld()
+    return self.node ~= nil and self.node:isHeld()
 end
 
 function Track:setVolume(volume)
-    self.node.volume = volume
-end
-
-function Track:setSpeed(speed)
-    self.node.playbackSpeed = speed
-end
-
-function Track:release()
-    if not self.node.destroyed then
-        self.node:destroy()
+    if self.node then
+        self.node.volume = volume
     end
 end
 
--- Player option `audio`: makes the Sound child for a track of `rate` Hz, or nil when the scene has
--- no audio (the player then falls back to a plain queue source).
-local function trackFactory(self, ui)
+function Track:setSpeed(speed)
+    if self.node then
+        self.node.playbackSpeed = speed
+    end
+end
+
+function Track:release()
+    self:attach(nil)
+end
+
+-- Player option `audio`: the track for a stream of `rate` Hz, attached to the `sound` node.
+local function trackFactory(self)
     return function(rate, channels)
-        -- Surface and billboard UIs reach the scene through their owner.
-        local world = ui._sceneWorld or ui.owner and (ui.owner._world or ui.owner._sceneWorld)
-        if not (world and world.audio and world.create) then
-            return nil
-        end
-        local node = world:create('Sound', {
-            name = 'VideoSound',
-            volume = self.volume,
-            playbackSpeed = self.playbackSpeed,
-        }, self)
-        node:openQueue(rate, channels)
-        rawset(self, '_sound', node)
-        return setmetatable({ node = node }, Track)
+        local track = setmetatable({ rate = rate, channels = channels }, Track)
+        track:attach(self.sound)
+        return track
     end
 end
 
@@ -184,7 +198,7 @@ local function load(self, ui)
         loop = self.looped,
         volume = self.volume,
         speed = self.playbackSpeed,
-        audio = trackFactory(self, ui),
+        audio = trackFactory(self),
         pixelate = self.pixelate,
         maxHeight = self.maxResolution,
         onFinished = function()
@@ -233,17 +247,31 @@ function Class:tickVideo(ui)
         return
     end
     current.loop = self.looped == true
-    -- `volume` and the VideoSound child's volume are one setting: whichever changed wins.
-    local sound = rawget(self, '_sound')
-    if sound and not sound.destroyed and sound.volume ~= current.volume then
-        self.volume, current.volume = sound.volume, sound.volume
+    -- The `sound` node (when there is a valid one) and the video share `volume` and
+    -- `playbackSpeed`: whichever changed wins; a newly attached Sound's values win.
+    local track = current.audio
+    local sound = self.sound
+    if sound and sound.destroyed then
+        sound = nil
+    end
+    if track and track.attach and track.node ~= sound then
+        track:attach(sound)
+        current:rebindAudio()
+        sound = track.node
+        if sound then
+            current.volume, current.speed = self.volume, self.playbackSpeed
+        end
+    end
+    if sound then
+        if sound.volume ~= current.volume then
+            self.volume, current.volume = sound.volume, sound.volume
+        end
+        if sound.playbackSpeed ~= current.speed then
+            self.playbackSpeed = sound.playbackSpeed
+        end
     end
     if current.volume ~= self.volume then
         current:setVolume(self.volume)
-    end
-    -- Same for `playbackSpeed`: the sound's pitch is the speed of the video.
-    if sound and not sound.destroyed and sound.playbackSpeed ~= current.speed then
-        self.playbackSpeed = sound.playbackSpeed
     end
     if current.speed ~= self.playbackSpeed then
         current:setSpeed(self.playbackSpeed)
