@@ -84,6 +84,11 @@ function Class.initialize(self)
     -- The decoder thread, audio source and GPU image go with the node.
     self:onDestroy(function()
         unload(self)
+        local linked = rawget(self, '_linked')
+        if linked and not linked.destroyed then
+            rawset(linked, '_link', nil)
+        end
+        rawset(self, '_linked', nil)
     end)
 end
 
@@ -113,15 +118,14 @@ Track.__index = Track
 -- Moves the track to another Sound (or to none): the old queue is closed, a new one opened.
 function Track:attach(node)
     if self.node and not self.node.destroyed then
-        self.node:closeQueue() -- also unlinks it from the video
+        self.node:closeQueue()
     end
     if node and (node.destroyed or not node._audio) then
         node = nil
     end
-    self.node, self.memory = node, {}
+    self.node = node
     if node then
         node:openQueue(self.rate, self.channels)
-        rawset(node, '_link', self.video)
         self.epoch = node._live.queue.epoch
     end
 end
@@ -250,6 +254,28 @@ local function mirror(video, sound, memory, key, nodeFirst)
     end
 end
 
+-- Links the `sound` node to this video (play, pause, stop and seek of the Sound act on the video),
+-- also when the video has no audio or failed to load: the Sound then simply stays silent.
+local function link(self)
+    local sound = self.sound
+    if sound and (sound.destroyed or not sound._audio) then
+        sound = nil
+    end
+    local linked = rawget(self, '_linked')
+    if linked == sound then
+        return sound
+    end
+    if linked and not linked.destroyed then
+        rawset(linked, '_link', nil)
+    end
+    rawset(self, '_linked', sound)
+    rawset(self, '_mirror', {})
+    if sound then
+        rawset(sound, '_link', self)
+    end
+    return sound
+end
+
 -- Called every frame from UI:update and from drawSelf: picks up property edits, steps the player.
 function Class:tickVideo(ui)
     local now = katsa.timer.getTime()
@@ -262,35 +288,35 @@ function Class:tickVideo(ui)
     if rawget(self, '_loaded') ~= self.source then
         load(self, ui)
     end
-    local current = player(self)
-    if not current then
-        return
-    end
     -- The video and its `sound` node are one thing: `source`, `looped`, `volume` and
     -- `playbackSpeed` are shared (a newly linked Sound takes the video's source and looping and
     -- gives its volume and speed); playing, stopping and seeking either one acts on both.
-    local track = current.audio
-    local sound = self.sound
-    if sound and sound.destroyed then
-        sound = nil
-    end
-    if track and track.attach and track.node ~= sound then
-        track:attach(sound)
-        current:rebindAudio()
-    end
-    sound = track and track.node or nil
+    local sound = link(self)
     if sound then
-        -- Someone else cleared the queue (the Sound's voice was released by hand): the audio
-        -- clock restarted, so restart the audio from the current picture time.
-        if sound._live and sound._live.queue.epoch ~= track.epoch then
-            current:rebindAudio()
-        end
-        local memory = track.memory
+        local memory = rawget(self, '_mirror')
         mirror(self, sound, memory, 'source')
         mirror(self, sound, memory, 'looped')
         mirror(self, sound, memory, 'volume', true)
         mirror(self, sound, memory, 'playbackSpeed', true)
         rawset(sound, '_playing', self.playing == true)
+        if rawget(self, '_loaded') ~= self.source then
+            load(self, ui) -- the Sound changed the source
+        end
+    end
+    local current = player(self)
+    if not current then
+        return
+    end
+    -- Only a video with an audio track plays sound, whatever Sound is linked.
+    local track = current.audio
+    if track and track.attach and track.node ~= sound then
+        track:attach(sound)
+        current:rebindAudio()
+    end
+    if track and track.node and track.node._live and track.node._live.queue.epoch ~= track.epoch then
+        -- Someone else cleared the queue (the Sound's voice was released by hand): the audio
+        -- clock restarted, so restart the audio from the current picture time.
+        current:rebindAudio()
     end
     current.loop = self.looped == true
     if current.volume ~= self.volume then

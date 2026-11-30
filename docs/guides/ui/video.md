@@ -101,6 +101,11 @@ The video and its Sound are **linked**, so they behave as one:
   `sound:stop()` play, pause and stop the video, `sound.time = 5` seeks it, and the video's own
   `play`/`pause`/`stop`/`time` show on the Sound (`playing`, `time` and `duration` are the video's).
 
+A linked Sound plays only what the video decodes: if the file has no audio track, or the video fails
+to load, the Sound stays silent (`sound:play()` just plays the video). A video that cannot load
+(missing file, unsupported format, no decoder plugin) shows the engine's black and purple diagnostic
+checker, like a missing image or model, and logs the reason once.
+
 The Sound's own queue is owned by the link: stopping the Sound does not break the video's audio.
 The engine's pause and a World3D time scale of 0 hold the sound and the picture together. The sound
 is not muted at other speeds: its pitch follows the speed and the picture follows the sound. Changing

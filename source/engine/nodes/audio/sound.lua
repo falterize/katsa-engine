@@ -296,7 +296,6 @@ end
 function Sound:closeQueue()
     local live = self._live
     if live then
-        rawset(self, '_link', nil)
         self:halt()
         live.queue:release()
         self._live = nil
