@@ -173,7 +173,7 @@ calling them again from gameplay can double-update the same work.
 | `Sound:getEnabled()` / `setEnabled(value)` | Read/change effective playback enabled state through property handling. |
 | `Sound:setPlaying(value)` | Route playing property assignment into playback control. |
 | `Sound:sync(deferApply)` | Audio-managed synchronization of node parameters/effects with its voice. |
-| `Sound:getWorldPosition(out)` | Resolve the spatial sound's ancestor position. |
+| `Sound.worldPosition` | The spatial sound's world position (assignable); `position` is the offset from its Node3D ancestor. |
 | `Sound:getEmitterMatrix()` | Resolve the spatial sound's ancestor world matrix. |
 | `Sound:play()` | Create/resume the voice and play. |
 | `Sound:pause()` | Pause the retained voice. |

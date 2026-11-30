@@ -42,8 +42,8 @@ the existing asset error; no silent replacement asset is invented.
 
 Sound is a Node, not Node3D. A spatial Sound has `position`: an offset from its nearest
 Node3D ancestor (through Folders), or a world position when it has none, so one Sound node
-works as a free-standing speaker or under a mesh or Attachment3D. `getWorldPosition()` and
-`setWorldPosition(x, y, z)` convert to and from world space. Sound has no rotation. No skeleton/socket importer exists yet.
+works as a free-standing speaker or under a mesh or Attachment3D. `worldPosition` (readable and assignable)
+converts to and from world space. Sound has no rotation. No skeleton/socket importer exists yet.
 The active camera supplies the shared listener. Existing engine-to-OpenAL axes,
 rolloff and stereo-emitter behavior are retained. Distance uses engine world
 units. Default rolloff is LinearSquare; the other supported modes are Linear and Inverse. Spatial mono recordings are recommended.

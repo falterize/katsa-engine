@@ -6,6 +6,19 @@ local spatialKeys =
 local propertyAliases = require('./classPolicy').propertyAliases
 local ClassDefinition = {}
 
+-- Live runtime state (`class.computed[key] = {get, set}`), looked up through the base classes: a
+-- subclass that defines its own table (Body3D) still has the ones its bases define (Node3D).
+local function computedEntry(class, key)
+    while class do
+        local computed = rawget(class, 'computed')
+        local entry = computed and computed[key]
+        if entry then
+            return entry
+        end
+        class = rawget(class, 'base')
+    end
+end
+
 function ClassDefinition.install(Node)
     function Node.define(name, base, registry)
         local classes = registry or Node.classes
@@ -96,8 +109,7 @@ function ClassDefinition.install(Node)
                     return rawget(instance, '_parent')
                 end
                 -- Live runtime state such as Body velocity: `class.computed[key] = {get, set}`.
-                local computed = class.computed
-                local entry = computed and computed[key]
+                local entry = computedEntry(class, key)
                 if entry then
                     return entry.get(instance)
                 end
@@ -113,8 +125,7 @@ function ClassDefinition.install(Node)
                     key = 'order'
                 end
                 key = propertyAliases[key] or key
-                local computed = class.computed
-                local entry = computed and computed[key]
+                local entry = computedEntry(class, key)
                 if entry then
                     assert(entry.set, 'Property is read-only: ' .. tostring(key))
                     entry.set(instance, value)

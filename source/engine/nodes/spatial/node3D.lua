@@ -303,4 +303,5 @@ function Node3D:setCFrame(frame)
     return self:setLocalTransform({ position = p, rotation = r })
 end
 require('./transformApi').install(Node3D)
+
 return Node3D
