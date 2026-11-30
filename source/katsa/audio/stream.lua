@@ -254,6 +254,8 @@ end
 
 -- Stops and drops everything queued (a seek); the played-time counter restarts at zero.
 function Queue:clear()
+    -- `epoch` counts clears, so a feeder can notice that someone else cleared its queue.
+    self.epoch = (self.epoch or 0) + 1
     self.running = false
     self.lib.alSourceStop(self.id)
     recycle(self)

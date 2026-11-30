@@ -70,7 +70,9 @@ function Voice:release()
     end
     for _, source in ipairs(self.sources) do
         source:stop()
-        source:release()
+        if self.ownsSources ~= false then
+            source:release()
+        end
     end
     self.released = true
 end

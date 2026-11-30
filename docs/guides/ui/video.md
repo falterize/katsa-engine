@@ -93,11 +93,18 @@ children and `spatial` with its distance settings. A Sound is a Node3D, so it ca
 model or a speaker and be heard from there; a non-spatial Sound is heard the same everywhere.
 Several videos may share one Sound, but only one plays through it at a time, so give each its own.
 
-`VideoFrame.volume` and the Sound's `volume` are one setting, and so are `VideoFrame.playbackSpeed`
-and the Sound's `playbackSpeed` (a newly attached Sound's values win). The engine's pause and a
-World3D time scale of 0 hold the sound and the picture together. The sound is not muted at other
-speeds: its pitch follows the speed and the picture follows the sound. Changing `sound` moves the
-audio to the other Sound without a restart of the video.
+The video and its Sound are **linked**, so they behave as one:
+- `source`, `looped`, `volume` and `playbackSpeed` are shared: change either side and the other follows
+  (when a Sound is first linked it takes the video's `source` and `looped` and gives its own `volume`
+  and `playbackSpeed`);
+- `playing`, `stop`, `time` and seeking act on both: `sound:play()`, `sound:pause()` and
+  `sound:stop()` play, pause and stop the video, `sound.time = 5` seeks it, and the video's own
+  `play`/`pause`/`stop`/`time` show on the Sound (`playing`, `time` and `duration` are the video's).
+
+The Sound's own queue is owned by the link: stopping the Sound does not break the video's audio.
+The engine's pause and a World3D time scale of 0 hold the sound and the picture together. The sound
+is not muted at other speeds: its pitch follows the speed and the picture follows the sound. Changing
+`sound` moves the audio to the other Sound without a restart of the video.
 
 `VideoFrame` and `Sound` share one set of playback properties with the same names
 and meaning: `playing`, `looped`, `volume`, `playbackSpeed`, `time` (seconds, assignable),

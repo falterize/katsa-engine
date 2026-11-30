@@ -113,14 +113,16 @@ Track.__index = Track
 -- Moves the track to another Sound (or to none): the old queue is closed, a new one opened.
 function Track:attach(node)
     if self.node and not self.node.destroyed then
-        self.node:closeQueue()
+        self.node:closeQueue() -- also unlinks it from the video
     end
     if node and (node.destroyed or not node._audio) then
         node = nil
     end
-    self.node = node
+    self.node, self.memory = node, {}
     if node then
         node:openQueue(self.rate, self.channels)
+        rawset(node, '_link', self.video)
+        self.epoch = node._live.queue.epoch
     end
 end
 
@@ -132,19 +134,20 @@ end
 
 function Track:resume()
     if self.node then
-        self.node:play()
+        self.node:feedStart()
     end
 end
 
 function Track:pause()
     if self.node then
-        self.node:pause()
+        self.node:feedHold()
     end
 end
 
 function Track:clear()
     if self.node then
         self.node:clearQueue()
+        self.epoch = self.node._live.queue.epoch
     end
 end
 
@@ -180,7 +183,7 @@ end
 -- Player option `audio`: the track for a stream of `rate` Hz, attached to the `sound` node.
 local function trackFactory(self)
     return function(rate, channels)
-        local track = setmetatable({ rate = rate, channels = channels }, Track)
+        local track = setmetatable({ video = self, rate = rate, channels = channels }, Track)
         track:attach(self.sound)
         return track
     end
@@ -230,6 +233,23 @@ local function load(self, ui)
     self._wantPlay = nil
 end
 
+-- One value shared by the video and its linked Sound: whichever changed since the last tick wins.
+-- When the Sound is first linked, `nodeFirst` says which side's value is taken.
+local function mirror(video, sound, memory, key, nodeFirst)
+    local mine, theirs, known = video[key], sound[key], memory[key]
+    if known == nil then
+        if nodeFirst then
+            video[key], memory[key] = theirs, theirs
+        else
+            sound[key], memory[key] = mine, mine
+        end
+    elseif mine ~= known then
+        sound[key], memory[key] = mine, mine
+    elseif theirs ~= known then
+        video[key], memory[key] = theirs, theirs
+    end
+end
+
 -- Called every frame from UI:update and from drawSelf: picks up property edits, steps the player.
 function Class:tickVideo(ui)
     local now = katsa.timer.getTime()
@@ -246,9 +266,9 @@ function Class:tickVideo(ui)
     if not current then
         return
     end
-    current.loop = self.looped == true
-    -- The `sound` node (when there is a valid one) and the video share `volume` and
-    -- `playbackSpeed`: whichever changed wins; a newly attached Sound's values win.
+    -- The video and its `sound` node are one thing: `source`, `looped`, `volume` and
+    -- `playbackSpeed` are shared (a newly linked Sound takes the video's source and looping and
+    -- gives its volume and speed); playing, stopping and seeking either one acts on both.
     local track = current.audio
     local sound = self.sound
     if sound and sound.destroyed then
@@ -257,19 +277,22 @@ function Class:tickVideo(ui)
     if track and track.attach and track.node ~= sound then
         track:attach(sound)
         current:rebindAudio()
-        sound = track.node
-        if sound then
-            current.volume, current.speed = self.volume, self.playbackSpeed
-        end
     end
+    sound = track and track.node or nil
     if sound then
-        if sound.volume ~= current.volume then
-            self.volume, current.volume = sound.volume, sound.volume
+        -- Someone else cleared the queue (the Sound's voice was released by hand): the audio
+        -- clock restarted, so restart the audio from the current picture time.
+        if sound._live and sound._live.queue.epoch ~= track.epoch then
+            current:rebindAudio()
         end
-        if sound.playbackSpeed ~= current.speed then
-            self.playbackSpeed = sound.playbackSpeed
-        end
+        local memory = track.memory
+        mirror(self, sound, memory, 'source')
+        mirror(self, sound, memory, 'looped')
+        mirror(self, sound, memory, 'volume', true)
+        mirror(self, sound, memory, 'playbackSpeed', true)
+        rawset(sound, '_playing', self.playing == true)
     end
+    current.loop = self.looped == true
     if current.volume ~= self.volume then
         current:setVolume(self.volume)
     end

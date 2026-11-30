@@ -8,6 +8,13 @@ Sound.propertySchema = {
     enabled = {},
 }
 
+-- A Sound that a VideoFrame plays through is linked to it (`_link`, set by the video): play, pause,
+-- stop, seek and the time act on the video, which drives the voice through feedStart/feedHold.
+local function linked(self)
+    local link = rawget(self, '_link')
+    return link and not link.destroyed and link or nil
+end
+
 -- A Sound is a Node3D (like Attachment3D): its transform places the emitter while `spatial`, and
 -- its X axis is the left/right axis of stereo sounds. Playback state shared with VideoFrame (same names, same meaning): `time` is the position in
 -- seconds (assignable), `duration` the length.
@@ -15,6 +22,10 @@ Sound.propertySchema = {
 Sound.computed = {
     time = {
         get = function(self)
+            local link = linked(self)
+            if link then
+                return link.time
+            end
             if self._live then
                 return self:getQueueTime()
             end
@@ -25,6 +36,11 @@ Sound.computed = {
                 type(value) == 'number' and value >= 0 and value < math.huge,
                 'Invalid playback time'
             )
+            local link = linked(self)
+            if link then
+                link.time = value
+                return
+            end
             if self._live then
                 return
             end
@@ -37,6 +53,10 @@ Sound.computed = {
     },
     duration = {
         get = function(self)
+            local link = linked(self)
+            if link then
+                return link.duration
+            end
             local voice = self._voice
             if self._live or not voice or voice.released then
                 return 0
@@ -98,7 +118,8 @@ function Sound.mount(world, properties, parent)
     local nodes = world.audio.nodes
     nodes[#nodes + 1] = node
     node:onDestroy(function()
-        node:stop()
+        rawset(node, '_link', nil)
+        node:halt()
         node:closeQueue()
         for i = #nodes, 1, -1 do
             if nodes[i] == node then
@@ -192,7 +213,7 @@ function Sound:sync(deferApply)
         gain, pitch, self.minDistance, self.maxDistance, self.rolloff, self.stereoWidth
     assert(
         v.spatial == self.spatial
-            and v.nodeResource == self.source
+            and (self._live or v.nodeResource == self.source)
             and v.nodeStream == self.stream,
         'Stop and play Sound after changing source, stream or spatial mode'
     )
@@ -211,6 +232,16 @@ function Sound:sync(deferApply)
 end
 
 function Sound:play()
+    local link = linked(self)
+    if link then
+        link.playing = true
+        return self
+    end
+    return self:start()
+end
+
+-- Creates (or resumes) the voice: what play() does for a Sound that is not linked.
+function Sound:start()
     rawset(self, '_playing', true)
     assert(not self.destroyed and not self._destroying, 'Sound requires a live node')
     assert(self._audio, 'Sound must be created through World3D:create')
@@ -222,7 +253,7 @@ function Sound:play()
         self:sync()
         return self
     end
-    self:stop()
+    self:halt()
     local live = self._live
     self._voice = self._audio:play(self.source, {
         sources = live and { live.queue } or nil,
@@ -265,7 +296,8 @@ end
 function Sound:closeQueue()
     local live = self._live
     if live then
-        self:stop()
+        rawset(self, '_link', nil)
+        self:halt()
         live.queue:release()
         self._live = nil
     end
@@ -298,7 +330,26 @@ function Sound:clearQueue()
     end
 end
 
+-- The linked video's side of play/pause: the voice follows, the `playing` flag is the video's.
+function Sound:feedStart()
+    local was = rawget(self, '_playing')
+    self:start()
+    rawset(self, '_playing', was)
+end
+
+function Sound:feedHold()
+    if self._voice and not self._voice.released then
+        self._voice:pause()
+        self.status = 'Paused'
+    end
+end
+
 function Sound:pause()
+    local link = linked(self)
+    if link then
+        link.playing = false
+        return self
+    end
     rawset(self, '_playing', false)
     if self._voice and not self._voice.released then
         self._voice:pause()
@@ -308,6 +359,16 @@ function Sound:pause()
 end
 
 function Sound:stop()
+    local link = linked(self)
+    if link then
+        link:stop()
+        return self
+    end
+    return self:halt()
+end
+
+-- Releases the voice (a linked Sound's own stop; the video's queue stays with the node).
+function Sound:halt()
     rawset(self, '_playing', false)
     if self._audio then
         for _, effect in ipairs(self.children) do
@@ -329,6 +390,11 @@ function Sound:isPlaying()
 end
 
 function Sound:seek(seconds)
+    local link = linked(self)
+    if link then
+        link.time = seconds
+        return self
+    end
     assert(self._voice and not self._voice.released, 'Sound must be loaded before seeking')
     assert(
         type(seconds) == 'number' and seconds >= 0 and seconds < math.huge,
