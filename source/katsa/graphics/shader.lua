@@ -82,7 +82,7 @@ local function resolveSource(code)
     return code
 end
 
-local function build(source, renderTargets)
+local function buildProgram(source, renderTargets)
     local translated, message = Translator.translate(source, {
         target = Core.es and 'es' or 'desktop',
         renderTargets = renderTargets,
@@ -113,6 +113,15 @@ local function build(source, renderTargets)
         local log = infoLog(program, true)
         gl.glDeleteProgram(program)
         return nil, 'Cannot link shader program:\n' .. log
+    end
+    return program, translated
+end
+
+local function build(source, renderTargets)
+    local started = katsa and katsa.loadNote and katsa.timer.getTime()
+    local program, translated = buildProgram(source, renderTargets)
+    if started then
+        katsa.loadNote('shaders', (katsa.timer.getTime() - started) * 1000, (source:match('[^\r\n]+') or ''):sub(1, 40) .. ' (' .. #source .. ' chars)')
     end
     return program, translated
 end

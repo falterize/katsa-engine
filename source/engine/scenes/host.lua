@@ -83,6 +83,9 @@ function Host:load()
     self:emit('created')
     self:resize(katsa.graphics.getDimensions())
     mark('Overlays and layout')
+    if not prefab then
+        profiler:finishLoad()
+    end
 end
 
 Modules.extend(Host)
