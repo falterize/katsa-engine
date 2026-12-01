@@ -102,6 +102,12 @@ hits are resolved in the start menu (**Car hits**; the dedicated server takes
 
 Tests: `v109/carHits.lua`.
 
+Two cars simulated in the same world (the driver's own car and a car lent to it, or two server cars)
+get the same equal-mass result from `PhysicsCar.meetCars` instead of the solver's contact, which at
+40 m/s is deep and spread over several steps (small dent, slow target). A stand-in that has just been
+hit ghosts for 0.4 s (`PhysicsCar:ghostFor`) so the car that hit it is not stopped by it a second
+time.
+
 ## The bot and the car park
 
 The bot (`server/scripts/bot.lua`) patrols and chases the nearest reachable human car on a
