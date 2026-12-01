@@ -115,6 +115,8 @@ function Game:load()
     if self.sampleType and self.options.prepareSample then
         self.options.prepareSample(self, self.sampleType)
     end
+    profiler:markLoad('Layout and ready')
+    profiler:finishLoad()
 end
 
 -- Called explicitly by main.create between content construction and private UI.

@@ -62,7 +62,12 @@ function Resources:cached(kind, key, loader)
     local entry = self.store.entries[id]
     if not entry then
         local owner = Resources.new(self.manifest, self.store, self.paths)
+        local started = katsa.loadNote and katsa.timer.getTime()
         local ok, value = pcall(loader, owner)
+        if started then
+            -- Nested loads (a model's textures) count in their own kind and in this one.
+            katsa.loadNote(kind, (katsa.timer.getTime() - started) * 1000, key)
+        end
         if not ok then
             owner:release()
             if self.store.journal then

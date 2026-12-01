@@ -97,6 +97,19 @@ loadTerrain();  profiler:markLoad('Terrain')      -- time since the previous mar
 buildNavMap();  profiler:markLoad('NavMap3D bake')
 ```
 
+Every scene load ends with one summary line in the console and the log, with counters from the
+lower layers (shaders compiled, models, images and other cached resources: count, total time and
+the three heaviest items):
+
+```
+load summary: multiplayerCars in 505 ms | slowest phases: Cars: character model warm-up 319 ms, ...
+  model: 1, 308 ms | heaviest: game/scenes/multiplayerCars/assets/models/character.glb 308 ms
+  shaders: 1, 1 ms | heaviest: ...
+```
+
+Custom code can add its own counter while a load is open: `katsa.loadNote(kind, ms, label)`
+(`nil` between loads). A scene that builds its own load calls `profiler:finishLoad()` at the end.
+
 * Scopes with a name of your choice work anywhere, across frames, nested:
 
 ```lua
