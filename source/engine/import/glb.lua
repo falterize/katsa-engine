@@ -3,11 +3,15 @@ local JSON = require('vendor.json')
 local Geometry = require('../graphics.geometry.primitives')
 local M = require('../math.math3d')
 local MorphTargets = require('./gltf.morphTargets')
+local Timing = require('./timing')
 
 local GLB = {}
 
 function GLB.load(path, resources)
+    local started = Timing.start()
     local data = assert(katsa.filesystem.read(path), 'Missing GLB: ' .. path)
+    Timing.stop('glb: read file', started, path)
+    started = Timing.start()
     if path:lower():match('%.gltf$') then
         local document = JSON.decode(data)
         local dir = path:match('^(.*[/])') or ''
@@ -35,6 +39,7 @@ function GLB.load(path, resources)
         offset = offset + size
     end
     assert(document and binary, 'GLB requires JSON and BIN chunks')
+    Timing.stop('glb: container and JSON', started, path)
     return GLB.decode(document, binary, path, resources)
 end
 
@@ -96,6 +101,7 @@ function GLB.decode(document, binary, path, resources)
             local indices = primitive.indices and accessor(primitive.indices)
             local count = indices and #indices or #positions
             assert(count % 3 == 0, 'GLB triangle index count must be divisible by three')
+            local vertexStart = Timing.start()
             local vertices, corners = {}, {}
             for i = 1, count do
                 local index = indices and indices[i][1] + 1 or i
@@ -136,6 +142,7 @@ function GLB.decode(document, binary, path, resources)
                     end
                 end
             end
+            Timing.stop('glb: vertex arrays', vertexStart, mesh.name)
             local material = primitive.material and document.materials[primitive.material + 1] or {}
             local pbr = material.pbrMetallicRoughness or {}
             local base = pbr.baseColorTexture
@@ -149,9 +156,11 @@ function GLB.decode(document, binary, path, resources)
             )
             local morph = primitive.targets
                 and MorphTargets.read(accessor, primitive, corners, shared)
+            local geometryStart = Timing.start()
             local batches = joints
                     and require('source.engine.import.gltf.skinGeometry').build(vertices, resources)
                 or { { geometry = Geometry.mesh(Geometry.normals(vertices)) } }
+            Timing.stop('glb: geometry and GPU upload', geometryStart, mesh.name)
             for _, batch in ipairs(batches) do
                 if not joints then
                     resources:own(batch.geometry.mesh)
@@ -174,6 +183,7 @@ function GLB.decode(document, binary, path, resources)
             end
         end
     end
+    local nodesStart = Timing.start()
     local nodes = {}
     for i, n in ipairs(document.nodes or {}) do
         local matrix
@@ -324,6 +334,7 @@ function GLB.decode(document, binary, path, resources)
     end
     require('source.engine.animation.skeleton.rig').initialize(model)
     model:update(0)
+    Timing.stop('glb: nodes, animations and skins', nodesStart, path)
     return model
 end
 
