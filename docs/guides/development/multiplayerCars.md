@@ -79,23 +79,26 @@ Tuning lives in `scripts/shared/physicsCar.lua` (`gravityScale`, `stiffness`, `d
 ## Car against car
 
 A car is simulated by one process only: its driver's client, or the server when nobody drives it.
-Every other process knows it as a stand-in that lags behind it, so a plain solver contact would be
-decided twice and differently (a stand-in is an immovable wall: the struck car flies off, the
-pusher is unaffected). The host picks how hits are resolved in the start menu (**Car hits**; the
-dedicated server takes `--collisions server|owner|classic`):
+Every other process knows it as a stand-in (a kinematic body that copies the replicated pose), an
+immovable wall to the solver. Left alone, every process then decides the same hit by itself and
+differently: the struck car flies off at the pusher's speed (the wall never slows down) while the
+pusher feels a wall, and the car that was hit in another process is slowed there. The host picks how
+hits are resolved in the start menu (**Car hits**; the dedicated server takes
+`--collisions soft|owner|classic`):
 
-- `server` (default): no solver contact between cars. The server finds overlapping chassis
-  (`GameServer:hitCars`, rectangles on the ground plane), applies one equal-mass collision with a
-  small restitution and sends each driver the change of velocity as a `bump`; the driver's client
-  adds it to its car and reports the dent. A hit is therefore decided once, but a driver feels it
-  one ping late.
-- `owner`: the server lends a server-driven car (the bot, an empty car) to the client of a player
-  who drives within 16 m of it, so the pair is simulated in one world and collides in the solver
-  (group `Car`). The bot keeps thinking on the server, which sends its input (`botInput`) to the
-  client; the car goes back when nobody is near for a second. Stand-ins (group `Ghost`) never touch
-  cars: hits between two players, or against a car that was not lent in time, go through the
-  `server` path.
-- `classic`: every car is a solid body in every process (the stand-in is a wall), for comparison.
+- `soft` (default): cars stay solid everywhere (no passing through). After the physics step a car
+  that touches a stand-in gets the velocity change of a collision of two equal masses
+  (`PhysicsCar:meetStandIns`, restitution 0.1), computed from the speeds before the step; the solver
+  has only separated the bodies. Each process does this for its own cars, so both cars get
+  consistent results and dents. The stand-in remembers its replicated velocity for half a second,
+  because the car it stands for was often already slowed by the same hit when this process sees the
+  contact one latency later.
+- `owner`: like `soft`, and the server lends a server-driven car (the bot, an empty car) to the
+  client of a player who drives within 40 m of it (`GameServer:shareCars`), so the pair is
+  simulated in one world and both are real dynamic bodies there. The bot keeps thinking on the
+  server, which sends its input (`botInput`) to the client; the car goes back when nobody is near for
+  1.5 s.
+- `classic`: no correction, the stand-in is a wall (for comparison).
 
 Tests: `v109/carHits.lua`.
 
