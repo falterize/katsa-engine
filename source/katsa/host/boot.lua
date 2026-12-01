@@ -22,13 +22,22 @@ local function installSearcher(FS)
     local function searcher(name)
         local path = name:gsub('%.', '/')
         local file = path .. '.lua'
+        local note = katsa and katsa.loadNote
+        local started = note and katsa.timer.getTime()
         if FS.getInfo(file, 'file') then
             local chunk, message = FS.load(file)
+            if started then
+                -- Read and compile of one Lua file while a scene load is open (not its run time).
+                note('lua: read and compile', (katsa.timer.getTime() - started) * 1000, file)
+            end
             return chunk or error(message, 0)
         end
         file = path .. '/init.lua'
         if FS.getInfo(file, 'file') then
             local chunk, message = FS.load(file)
+            if started then
+                note('lua: read and compile', (katsa.timer.getTime() - started) * 1000, file)
+            end
             return chunk or error(message, 0)
         end
         return "\n\tno file '" .. path .. ".lua' in the game source"

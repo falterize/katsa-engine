@@ -101,7 +101,13 @@ end
 
 function World3D:createPhysics3D(settings)
     assert(not self.physics, 'World physics is already configured')
-    self.physics = require('source.engine.physics').new(settings)
+    local Timing = require('source.engine.import.timing')
+    local started = Timing.start()
+    local Physics = require('source.engine.physics')
+    Timing.stop('physics: load modules (read, compile, run)', started, 'source.engine.physics')
+    started = Timing.start()
+    self.physics = Physics.new(settings)
+    Timing.stop('physics: create world', started, tostring(settings and settings.backend))
     return self.physics
 end
 
