@@ -96,7 +96,7 @@ function Module.fast(self)
         local carId, car = session.client:getCar()
         local heading = math.rad(car.heading)
         session.client.bodies[carId].node.physics:setVelocity({ math.sin(heading) * 40, 0, math.cos(heading) * 40 })
-        local peak, after = 0, nil
+        local peak, hitFrame, kept = 0, nil, 0
         for n = 1, 60 * 4 do
             frame()
             local speed = 0
@@ -105,17 +105,19 @@ function Module.fast(self)
                 speed = math.max(speed, math.sqrt(v[1] ^ 2 + v[3] ^ 2))
             end
             peak = math.max(peak, speed)
-            if not after and speed > 1 then
-                after = n + 3
+            if not hitFrame and speed > 1 then
+                hitFrame = n
             end
-            if n == after then
-                after = select(2, session.client:getCar()).speed
+            -- The hitter's best speed over the six frames after the hit (a stand-in wall would
+            -- leave it near zero).
+            if hitFrame and n <= hitFrame + 6 then
+                kept = math.max(kept, select(2, session.client:getCar()).speed)
             end
         end
         local label = mode .. ' (target peak %.1f, hitter %.1f m/s)'
-        self:check(peak > 12 and peak < 30, 'A 40 m/s ram sends the struck car off at the equal-mass speed in ' .. label:format(peak, type(after) == 'number' and after or -1))
+        self:check(peak > 12 and peak < 30, 'A 40 m/s ram sends the struck car off at the equal-mass speed in ' .. label:format(peak, kept))
         self:check(#game.cars[id].dents.dents > 0, 'A 40 m/s ram dents the struck car in ' .. mode)
-        self:check(type(after) == 'number' and after > 5, 'The car that rams keeps going in ' .. mode)
+        self:check(kept > 12, 'The car that rams keeps going in ' .. mode)
     end
 end
 

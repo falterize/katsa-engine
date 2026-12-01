@@ -1,3 +1,5 @@
+local Timing = require('../timing')
+
 local Textures = {}
 
 function Textures.create(document, binary, path, resources)
@@ -22,7 +24,9 @@ function Textures.create(document, binary, path, resources)
                     bytes,
                     'embedded.' .. (sourceImage.mimeType == 'image/png' and 'png' or 'jpg')
                 )
+                local started = Timing.start()
                 image = resources:loadImage(file, path .. '#image' .. tostring(definition.source))
+                Timing.stop('glb: texture decode and upload', started, path .. '#image' .. tostring(definition.source))
                 file:release()
             else
                 assert(

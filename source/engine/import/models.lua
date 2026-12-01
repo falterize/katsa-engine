@@ -3,6 +3,7 @@ local ipairs = require('../math.array').ipairs
 local pairs = require('../math.array').pairs
 
 local BlendShapes = require('../graphics.geometry.blendShapes')
+local Timing = require('./timing')
 
 local Models = {}
 local formats = {
@@ -22,7 +23,9 @@ function Models.supports(path)
 end
 
 function Models.decode(path, resources)
+    local started = Timing.start()
     local packed = require('source.engine.import.packedModel').try(path, resources)
+    Timing.stop(packed and 'model: sidecar (.kmesh) load' or 'model: sidecar check (none)', started, path)
     if packed then
         return packed
     end
@@ -90,6 +93,7 @@ function Models.load(path, resources)
     local started = katsa.timer.getTime()
     local instance = copy(asset)
     instance.cloneSeconds = katsa.timer.getTime() - started
+    Timing.stop('model: instance copy', Timing.start() and started, path)
     instance.source = instance.source or path -- lets a scene pack know what to re-import
     return instance
 end
