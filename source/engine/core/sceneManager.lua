@@ -15,6 +15,7 @@ function Manager.new(options)
     resources.store.journal = journal
     local self = setmetatable({
         stack = {},
+        frozen = {}, -- key -> { scenes } put aside by `freeze`, alive but not updated or drawn
         focused = true,
         frameDelta = 0,
         frameTime = 0,
@@ -79,6 +80,147 @@ function Manager:prepare(factory, ...)
         error('Scene load failed: ' .. tostring(err), 0)
     end
     return scene
+end
+
+-- Frozen scenes ------------------------------------------------------------------------------
+-- `switch` throws the old scenes away. `freeze` puts them aside under a key instead, with
+-- everything they own (world, physics, resources, state), and `thaw` brings them back: a mini-game
+-- or a menu can run on top of a game that continues where it was left. Like music: switch
+-- = stop and play, freeze/thaw = pause and resume, drop = stop.
+
+-- Puts a scene to rest. A scene may define suspend(); its input and audio are always silenced.
+local function suspendScene(scene)
+    if scene.input then
+        scene.input:reset()
+    end
+    if scene.audio and scene.audio.pause then
+        scene.audio:pause()
+    end
+    if scene.suspend then
+        scene:suspend()
+    end
+    scene.suspended = true
+end
+
+local function resumeScene(scene, manager)
+    scene.suspended = nil
+    if scene.world and scene.world.invalidateRender then
+        scene.world:invalidateRender()
+    end
+    if scene.audio and scene.audio.resume and (manager.focused or manager:runsInBackground()) then
+        scene.audio:resume()
+    end
+    if scene.resume then
+        scene:resume()
+    end
+end
+
+-- Runs `action` now, or right after the current update or event when a scene is running: a scene
+-- may ask for a transition from its own callbacks.
+function Manager:deferTransition(action)
+    if self._busy then
+        self.pendingCall = action
+        return nil
+    end
+    return action()
+end
+
+-- Creates the scene `factory(manager, ...)` and shows it alone; the scenes shown until now are
+-- frozen under `key` instead of being released. Returns the new scene. A key that is already in
+-- use is an error (thaw or drop it first). When the new scene cannot be created, nothing changes.
+function Manager:freeze(key, factory, ...)
+    assert(key ~= nil, 'freeze needs a key')
+    local arguments, count = { ... }, select('#', ...)
+    return self:deferTransition(function()
+        if self.frozen[key] then
+            self:reportError("A frozen scene named '" .. tostring(key) .. "' already exists")
+            return nil
+        end
+        local ok, scene = pcall(self.prepare, self, factory, unpack(arguments, 1, count))
+        if not ok then
+            self:reportError(scene)
+            return nil, scene
+        end
+        local old = self.stack
+        self.stack = { scene }
+        for i = #old, 1, -1 do
+            suspendScene(old[i])
+        end
+        self.frozen[key] = old
+        return scene
+    end)
+end
+
+-- Shows the scenes frozen under `key` again. The scenes shown now are released, or frozen under
+-- `options.freeze` (a key) when given: two scenes can take turns without ever being reloaded.
+function Manager:thaw(key, options)
+    return self:deferTransition(function()
+        local back = self.frozen[key]
+        if not back then
+            self:reportError("No frozen scene named '" .. tostring(key) .. "'")
+            return nil
+        end
+        self.frozen[key] = nil
+        local current = self.stack
+        self.stack = back
+        local keep = options and options.freeze
+        if keep ~= nil and self.frozen[keep] == nil then
+            for i = #current, 1, -1 do
+                suspendScene(current[i])
+            end
+            self.frozen[keep] = current
+        else
+            local actions = {}
+            for i = #current, 1, -1 do
+                local scene = current[i]
+                actions[#actions + 1] = function()
+                    dispose(scene)
+                end
+            end
+            local released, err = pcall(require('source.engine.core.cleanup').run, actions)
+            if not released then
+                self:reportError(err)
+            end
+            if #current > 0 and jit then
+                jit.flush()
+            end
+        end
+        for i = 1, #back do
+            resumeScene(back[i], self)
+        end
+        return back[#back]
+    end)
+end
+
+-- Releases the scenes frozen under `key` for good.
+function Manager:drop(key)
+    local scenes = self.frozen[key]
+    if not scenes then
+        return false
+    end
+    self.frozen[key] = nil
+    local actions = {}
+    for i = #scenes, 1, -1 do
+        local scene = scenes[i]
+        actions[#actions + 1] = function()
+            dispose(scene)
+        end
+    end
+    local ok, err = pcall(require('source.engine.core.cleanup').run, actions)
+    if not ok then
+        self:reportError(err)
+    end
+    return true
+end
+
+function Manager:isFrozen(key)
+    return self.frozen[key] ~= nil
+end
+
+-- The top scene of a frozen group, or nil.
+function Manager:getFrozen(key)
+    local scenes = self.frozen[key]
+    return scenes and scenes[#scenes] or nil
 end
 
 function Manager:push(factory, ...)
@@ -248,6 +390,12 @@ function Manager:dispatch(event, ...)
 end
 
 function Manager:flushTransitions()
+    local call = self.pendingCall
+    if call then
+        self.pendingCall = nil
+        call()
+        return
+    end
     local pending = self.pendingSwitch
     if pending then
         self.pendingSwitch, self.pendingPop, self.pendingPush = nil, nil, nil
@@ -322,6 +470,15 @@ function Manager:release()
     local stack = self.stack
     self.stack = {}
     local actions = {}
+    for _, scenes in pairs(self.frozen) do
+        for i = #scenes, 1, -1 do
+            local scene = scenes[i]
+            actions[#actions + 1] = function()
+                dispose(scene)
+            end
+        end
+    end
+    self.frozen = {}
     for i = #stack, 1, -1 do
         local scene = stack[i]
         actions[#actions + 1] = function()
