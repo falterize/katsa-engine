@@ -195,8 +195,14 @@ function Class:drawSelf(ui)
     if active then
         self._scrollX = math.max(0, math.min(self._scrollX, caret))
         self._scrollX = math.max(self._scrollX, caret - width + 2)
-        self._scrollY = math.max(0, math.min(self._scrollY, (row - 1) * height))
-        self._scrollY = math.max(self._scrollY, row * height - self._height + padding * 2)
+        if self.multiline then
+            self._scrollY = math.max(0, math.min(self._scrollY, (row - 1) * height))
+            self._scrollY = math.max(self._scrollY, row * height - self._height + padding * 2)
+        else
+            -- A single line is centred in the box and never scrolls vertically (the padding
+            -- rule above would lift it by the difference between the line and the box).
+            self._scrollY = 0
+        end
     end
     local x, y =
         self._x + padding - self._scrollX,
