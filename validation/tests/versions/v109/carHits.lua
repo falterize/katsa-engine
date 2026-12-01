@@ -1,4 +1,4 @@
--- multiplayerCars: car-to-car hits in the 'server' and 'owner' collision modes, through a real
+-- multiplayerCars: car-to-car hits in the 'soft' and 'owner' collision modes, through a real
 -- client hosted in this process (the server and the client simulate in two worlds).
 local Module = {}
 
@@ -35,8 +35,8 @@ local function setup(self, collisions, port)
 end
 
 function Module.run(self)
-    -- 'server': the struck car gets the equal-mass share of the hit, not the pusher's speed.
-    local session, id, frame = setup(self, 'server', 47300 + os.time() % 200)
+    -- 'soft': the struck car gets the equal-mass share of the hit, not the pusher's speed.
+    local session, id, frame = setup(self, 'soft', 47300 + os.time() % 200)
     session.client.input = function()
         return { throttle = 1 }
     end
