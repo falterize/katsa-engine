@@ -99,6 +99,7 @@ function World.new(physics, settings)
     stage = Timing.start()
     self.jobs = Jobs.create(self, settings, callbacks)
     Timing.stop('jolt world: job system and threads', stage, 'world')
+    katsa.log.write('log', ('jolt world: %d worker threads'):format(settings.workerThreads or self.workerThreads or 0), 'load')
     stage = Timing.start()
     worlds[self.token] = self
     self.listener =

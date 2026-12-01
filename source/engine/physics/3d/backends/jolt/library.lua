@@ -12,24 +12,58 @@ local filename = platformName == 'Windows' and 'joltc.dll'
     or platformName == 'OS X' and 'libjoltc.dylib'
     or 'libjoltc.so'
 local relative = 'vendor/joltPhysics/native/' .. platform .. '-' .. architecture .. '/' .. filename
-local bytes = assert(katsa.filesystem.read(relative), 'Missing Jolt native library: ' .. relative)
-Timing.stop('jolt: read bundled library', stage, relative)
-stage = Timing.start()
-local hash = require('source.engine.core.fingerprint').of(bytes)
-Timing.stop('jolt: fingerprint of the library', stage, #bytes .. ' bytes')
-stage = Timing.start()
-local folder = 'native-cache/joltc-' .. hash
-assert(katsa.filesystem.createDirectory(folder))
-local target = folder .. '/' .. filename
-local old = katsa.filesystem.read(target)
-Timing.stop('jolt: read cached copy', stage, target)
-stage = Timing.start()
--- A content-addressed path lets multiple project versions share the same
--- verified binary without trying to replace a DLL already loaded by Windows.
-if old ~= bytes then
-    assert(katsa.filesystem.write(target, bytes))
-    Timing.stop('jolt: write cached copy (first run or new version)', stage, target)
+local FS = katsa.filesystem
+local folderOf = function(hash)
+    return 'native-cache/joltc-' .. hash
 end
+-- Fast path: a stamp (size and modification time of the bundled file) remembers the fingerprint of
+-- the last verified copy, so a normal start reads and hashes nothing. Anything unusual (no stamp,
+-- different size or time, no modification time at all, cached copy missing or of another size)
+-- takes the full path below, which is the original verification.
+local stampPath = 'native-cache/joltc-' .. platform .. '-' .. architecture .. '.stamp'
+local info = FS.getInfo(relative, 'file')
+local stamp = info and info.modtime and info.modtime > 0 and ('%d:%d'):format(info.size, info.modtime)
+local hash, source
+local saved = stamp and FS.read(stampPath)
+if saved then
+    local savedStamp, savedHash = saved:match('^(.-)|(.+)$')
+    local cached = savedHash and FS.getInfo(folderOf(savedHash) .. '/' .. filename, 'file')
+    if savedStamp == stamp and cached and cached.size == info.size then
+        hash, source = savedHash, 'stamp match, nothing read'
+    end
+end
+Timing.stop('jolt: stamp check', stage, stampPath)
+stage = Timing.start()
+local folder, target
+if not hash then
+    local bytes = assert(FS.read(relative), 'Missing Jolt native library: ' .. relative)
+    Timing.stop('jolt: read bundled library', stage, relative)
+    stage = Timing.start()
+    hash = require('source.engine.core.fingerprint').of(bytes)
+    Timing.stop('jolt: fingerprint of the library', stage, #bytes .. ' bytes')
+    stage = Timing.start()
+    folder = folderOf(hash)
+    assert(FS.createDirectory(folder))
+    target = folder .. '/' .. filename
+    local old = FS.read(target)
+    Timing.stop('jolt: read cached copy', stage, target)
+    stage = Timing.start()
+    -- A content-addressed path lets multiple project versions share the same
+    -- verified binary without trying to replace a DLL already loaded by Windows.
+    source = 'verified'
+    if old ~= bytes then
+        assert(FS.write(target, bytes))
+        source = 'written'
+        Timing.stop('jolt: write cached copy (first run or new version)', stage, target)
+    end
+    if stamp then
+        FS.write(stampPath, stamp .. '|' .. hash)
+    end
+else
+    folder = folderOf(hash)
+    target = folder .. '/' .. filename
+end
+katsa.log.write('log', ('jolt library: %s, hash %s, %s'):format(relative, hash, source), 'load')
 stage = Timing.start()
 local lib
 if platformName == 'Android' then
