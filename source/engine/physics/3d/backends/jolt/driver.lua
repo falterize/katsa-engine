@@ -39,6 +39,8 @@ function World.liveWorldCount()
 end
 
 function World.new(physics, settings)
+    local Timing = require('source.engine.import.timing')
+    local stage = Timing.start()
     local token = Runtime.nextToken()
     local self = setmetatable({
         physics = physics,
@@ -84,12 +86,20 @@ function World.new(physics, settings)
         settings.maxBodies or 16384, 65536, 16384
     config.broadPhaseLayerInterface, config.objectLayerPairFilter, config.objectVsBroadPhaseLayerFilter =
         broad, self.pairs, filter
+    Timing.stop('jolt world: layer tables', stage, 'world')
+    stage = Timing.start()
     self.system = assert(C.JPH_PhysicsSystem_Create(config))
+    Timing.stop('jolt world: PhysicsSystem_Create', stage, ('maxBodies %d'):format(config.maxBodies))
+    stage = Timing.start()
     self.interface = C.JPH_PhysicsSystem_GetBodyInterface(self.system)
     self.narrow, self.broad =
         C.JPH_PhysicsSystem_GetNarrowPhaseQuery(self.system),
         C.JPH_PhysicsSystem_GetBroadPhaseQuery(self.system)
+    Timing.stop('jolt world: query interfaces', stage, 'world')
+    stage = Timing.start()
     self.jobs = Jobs.create(self, settings, callbacks)
+    Timing.stop('jolt world: job system and threads', stage, 'world')
+    stage = Timing.start()
     worlds[self.token] = self
     self.listener =
         C.JPH_ContactListener_Create(self.nativeContacts or ffi.cast('void*', self.token))
@@ -104,6 +114,7 @@ function World.new(physics, settings)
     self.settings = ffi.new('JPH_PhysicsSettings')
     C.JPH_PhysicsSystem_GetPhysicsSettings(self.system, self.settings)
     self:initializeQueries()
+    Timing.stop('jolt world: listener, gravity and queries', stage, 'world')
     return self
 end
 
