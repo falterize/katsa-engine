@@ -4,7 +4,7 @@ local Module = {}
 
 -- Hosts with `collisions`, sits the player in a car and drives it at full throttle towards a
 -- parked server car 14 m ahead. Returns the session, the server car's id and a `frame` function.
-local function setup(self, collisions, port)
+local function setup(self, collisions, port, distance)
     local scene = require('source.runtime.application').new(self.manager, 'multiplayerCars')
     scene:load()
     local session = scene.demo
@@ -24,8 +24,8 @@ local function setup(self, collisions, port)
     local _, car = session.client:getCar()
     local heading = math.rad(car.heading)
     local model, id = session.server.game:spawnCar({
-        x = car.x + math.sin(heading) * 14,
-        z = car.z + math.cos(heading) * 14,
+        x = car.x + math.sin(heading) * (distance or 14),
+        z = car.z + math.cos(heading) * (distance or 14),
         heading = car.heading,
     })
     model.getDriver = function()
@@ -82,6 +82,41 @@ function Module.run(self)
     end
     self:check(game.loans[id] == nil and game.server:getAuthority(id) == nil, 'The lent car goes back to the server')
     self:check(game.bodies[id].mode == 'dynamic', 'The returned car is simulated by the server again')
+end
+
+-- A ram at 40 m/s: the struck car gets the equal-mass share and a dent in both modes, and the
+-- car that hit it keeps going instead of stopping against the stand-in.
+function Module.fast(self)
+    for index, mode in ipairs({ 'soft', 'owner' }) do
+        local session, id, frame = setup(self, mode, 47700 + index * 10 + os.time() % 200, 30)
+        session.client.input = function()
+            return { throttle = 1 }
+        end
+        local game = session.server.game
+        local carId, car = session.client:getCar()
+        local heading = math.rad(car.heading)
+        session.client.bodies[carId].node.physics:setVelocity({ math.sin(heading) * 40, 0, math.cos(heading) * 40 })
+        local peak, after = 0, nil
+        for n = 1, 60 * 4 do
+            frame()
+            local speed = 0
+            for _, bodies in ipairs({ game.bodies, session.client.bodies }) do
+                local v = bodies[id].node.physics:getVelocity({})
+                speed = math.max(speed, math.sqrt(v[1] ^ 2 + v[3] ^ 2))
+            end
+            peak = math.max(peak, speed)
+            if not after and speed > 1 then
+                after = n + 3
+            end
+            if n == after then
+                after = select(2, session.client:getCar()).speed
+            end
+        end
+        local label = mode .. ' (target peak %.1f, hitter %.1f m/s)'
+        self:check(peak > 12 and peak < 30, 'A 40 m/s ram sends the struck car off at the equal-mass speed in ' .. label:format(peak, type(after) == 'number' and after or -1))
+        self:check(#game.cars[id].dents.dents > 0, 'A 40 m/s ram dents the struck car in ' .. mode)
+        self:check(type(after) == 'number' and after > 5, 'The car that rams keeps going in ' .. mode)
+    end
 end
 
 return Module
