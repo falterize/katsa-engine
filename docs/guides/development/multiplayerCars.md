@@ -76,6 +76,29 @@ dent centre; creased triangles are flat shaded. Parts a dent cannot reach are sk
 Tuning lives in `scripts/shared/physicsCar.lua` (`gravityScale`, `stiffness`, `damping`, grip) and
 `nodes/vehicle/model.lua` (`maxSpeed`, `acceleration`, `brake`, `drag`).
 
+## Car against car
+
+A car is simulated by one process only: its driver's client, or the server when nobody drives it.
+Every other process knows it as a stand-in that lags behind it, so a plain solver contact would be
+decided twice and differently (a stand-in is an immovable wall: the struck car flies off, the
+pusher is unaffected). The host picks how hits are resolved in the start menu (**Car hits**; the
+dedicated server takes `--collisions server|owner|classic`):
+
+- `server` (default): no solver contact between cars. The server finds overlapping chassis
+  (`GameServer:hitCars`, rectangles on the ground plane), applies one equal-mass collision with a
+  small restitution and sends each driver the change of velocity as a `bump`; the driver's client
+  adds it to its car and reports the dent. A hit is therefore decided once, but a driver feels it
+  one ping late.
+- `owner`: the server lends a server-driven car (the bot, an empty car) to the client of a player
+  who drives within 16 m of it, so the pair is simulated in one world and collides in the solver
+  (group `Car`). The bot keeps thinking on the server, which sends its input (`botInput`) to the
+  client; the car goes back when nobody is near for a second. Stand-ins (group `Ghost`) never touch
+  cars: hits between two players, or against a car that was not lent in time, go through the
+  `server` path.
+- `classic`: every car is a solid body in every process (the stand-in is a wall), for comparison.
+
+Tests: `v109/carHits.lua`.
+
 ## The bot and the car park
 
 The bot (`server/scripts/bot.lua`) patrols and chases the nearest reachable human car on a

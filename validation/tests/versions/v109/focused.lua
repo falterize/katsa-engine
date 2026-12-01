@@ -24,6 +24,7 @@ function Tests:draw()
     require('validation.tests.versions.v109.video').run(self)
     require('validation.tests.versions.v109.buttons').run(self)
     require('validation.tests.versions.v109.buttons').physics(self)
+    require('validation.tests.versions.v109.carHits').run(self)
     print('PASSED ' .. self.count .. ' v109 focused checks')
     katsa.event.quit()
 end
