@@ -398,6 +398,34 @@ does not turn helper code into a scheduled system. UI construction/controllers
 belong in scripts/ui; an optional dedicated UI behavior system can use them.
 See [node authoring](nodeAuthoring.md) for node hooks versus scene/system hooks.
 
+## Switching, stacking and freezing scenes
+
+`manager:switch(factory, ...)` creates a scene, shows it alone and releases every older scene
+(stop and play). `push`/`pop` stack a scene on top of another: the lower scene is paused through
+its optional `pause()`/`resume()` and still drawn. To leave a scene without losing it, freeze it:
+
+```lua
+-- In the hub scene: open a mini-game; the hub is put aside with its world, physics and state.
+self.manager:freeze('hub', MiniGame.new, level)
+
+-- In the mini-game: go back. The mini-game is released, the hub continues where it was.
+self.manager:thaw('hub')
+```
+
+- `manager:freeze(key, factory, ...)` creates the new scene first (when that fails nothing changes),
+  shows it alone and keeps the scenes shown until now under `key`. A frozen scene is not updated,
+  not drawn and gets no events; its input is reset and its audio scope is paused. It keeps all of its
+  memory (world, physics, resources), and no `jit.flush` happens, so a switch back is instant.
+- `manager:thaw(key, { freeze = otherKey })` shows the frozen scenes again and releases the scenes
+  shown now. With `freeze` they are frozen under `otherKey` instead, so two scenes can take turns
+  (hub and mini-game, a game and a map) without ever being reloaded.
+- `manager:drop(key)` releases a frozen scene for good; `manager:isFrozen(key)` and
+  `manager:getFrozen(key)` ask; releasing the manager releases every frozen scene.
+- A scene may define `suspend()` and `resume()` (stop a timer, hide a cursor ...). `scene.suspended`
+  is true while it is frozen. A scene may call `freeze` or `thaw` from its own update or events: the
+  transition runs right after them.
+- Frozen scenes cost memory, not time: keep few of them, and `drop` what will not come back.
+
 ## Pause menu
 
 `source/runtime/pauseMenu.lua` is the Esc menu as a module. `Game` attaches it to every scene by
