@@ -236,6 +236,7 @@ function G.present()
     State.flush()
     assert(not S.canvases, 'present cannot be called while a Canvas is active.')
     gpuTimerEnd()
+    require('source.katsa.graphics.gl').report()
     if #State.screenshots > 0 then
         local pending = State.screenshots
         State.screenshots = {}
