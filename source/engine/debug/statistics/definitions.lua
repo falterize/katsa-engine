@@ -156,6 +156,18 @@ function Statistics.new(scene, parent)
     }, function(c)
         return c.scene.root:find('World3D/World2D').physics2D and c.scene.root:find('World3D/World2D').physics2D.stats
     end)
+    fields(definitions, 'actors.', {
+        { 'pools', 'Actors' },
+        { 'threads', 'Actor workers on threads' },
+        { 'inline', 'Actor workers on the MAIN thread (no threads)' },
+        { 'outstanding', 'Actor requests in flight' },
+        { 'queued', 'Actor messages queued' },
+        { 'sent', 'Actor messages sent' },
+        { 'received', 'Actor messages received' },
+    }, function()
+        local summary = require('source.engine.actors.pool').summary()
+        return summary.pools > 0 and summary or nil
+    end)
     fields(definitions, 'net.', {
         { 'ping', 'Network ping', 'ms' },
         { 'loss', 'Network packet loss', '%' },
