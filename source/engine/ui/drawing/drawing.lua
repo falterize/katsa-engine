@@ -214,6 +214,7 @@ function Drawing.install(UI)
         -- `clipMode = 'ignore'`: the ancestors' scissor is replaced by the clip computed at layout
         -- (the scrollable window or none), not narrowed by it.
         local ignoring = rawget(n, 'clipMode') == 'ignore'
+        local lifted, liftedLevel
         if ignoring then
             g.push('all')
             local c = n._clip
@@ -223,6 +224,18 @@ function Drawing.install(UI)
                 g.setScissor(x1, y1, math.max(0, x2 - x1), math.max(0, y2 - y1))
             else
                 g.setScissor()
+            end
+            -- Rounded ancestors mask their subtree through the stencil: take their masks off for
+            -- this node (nothing to do without rounded ancestors) and put them back afterwards.
+            local stack = self._stencilStack
+            if stack and stack[1] then
+                lifted = stack
+                for i = #stack, 1, -1 do
+                    stencilRound(self, stack[i], 'decrement')
+                end
+                liftedLevel = self._stencilLevel
+                self._stencilStack, self._stencilLevel = {}, 0
+                g.setStencilTest()
             end
         end
         local clipped = n.clip
@@ -282,6 +295,12 @@ function Drawing.install(UI)
         end
         if clipped then
             g.pop()
+        end
+        if lifted then
+            for i = 1, #lifted do
+                stencilRound(self, lifted[i], 'increment')
+            end
+            self._stencilStack, self._stencilLevel = lifted, liftedLevel
         end
         if ignoring then
             g.pop()

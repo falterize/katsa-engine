@@ -179,8 +179,9 @@ camera zoom should only act when neither returned true.
 `clipMode = 'ignore'` makes a node drop the clips of all its ancestors, so a popup, drop-down or
 tooltip can leave the containers it lives in. The node can still clip its own descendants with
 `clip`. A ScrollFrame window stays a hard limit: an ignoring node inside it is never drawn or hit
-outside the window. Input follows the same rectangle as drawing. Known limit: rounded-corner masks
-(`UICorner`) of ancestors still apply. The cost exists only for nodes that set `clipMode`.
+outside the window. Input follows the same rectangle as drawing. Rounded-corner masks (`UICorner`) of ancestors are lifted for the node and put back after it.
+The cost exists only for nodes that set `clipMode` (the mask handling only when an ancestor is
+rounded). Not covered yet: ancestors that render into their own canvas (`CanvasGroup`).
 
 <!-- book:nav -->
 ---
