@@ -77,6 +77,7 @@ local groups = {
         'backgroundColor',
         'backgroundTransparency',
         'clip',
+        'clipMode',
         'layoutStatus',
     },
     Label = {
@@ -209,6 +210,7 @@ local groups = {
         'maxDistance',
         'interactable',
         'clip',
+        'clipMode',
         'transparency',
         'zIndex',
         'doubleSided',
@@ -283,6 +285,7 @@ local enum = {
     positionRelativeTo = { 'XY', 'XX', 'YY' },
     face = { 'Front', 'Back', 'Left', 'Right', 'Top', 'Bottom' },
     sizeMode = { 'Screen', 'World3D' },
+    clipMode = { 'inherit', 'ignore' },
     align = { 'left', 'center', 'right' },
     verticalAlign = { 'top', 'center', 'bottom' },
     waveform = { 'sine', 'triangle' },

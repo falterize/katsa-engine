@@ -173,6 +173,15 @@ should keep a click or wheel away from the world; pass `true` to ignore non-inte
 branches. `ui:wheel(x, y, dy, dx)` returns `true` when a scroll frame consumed the wheel, so a
 camera zoom should only act when neither returned true.
 
+## Clipping
+
+`clip = true` clips a node's descendants to its rectangle; ancestor clips always apply on top.
+`clipMode = 'ignore'` makes a node drop the clips of all its ancestors, so a popup, drop-down or
+tooltip can leave the containers it lives in. The node can still clip its own descendants with
+`clip`. A ScrollFrame window stays a hard limit: an ignoring node inside it is never drawn or hit
+outside the window. Input follows the same rectangle as drawing. Known limit: rounded-corner masks
+(`UICorner`) of ancestors still apply. The cost exists only for nodes that set `clipMode`.
+
 <!-- book:nav -->
 ---
 **Katsa book** · chapter 3, User interface · page 1 of 10
