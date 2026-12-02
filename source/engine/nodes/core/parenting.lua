@@ -133,7 +133,7 @@ local function validateSubtree(node, parent, world, screenHierarchy, uiAnchor)
                 break
             end
             assert(
-                not owner:isA('UINode') and not owner:isA('ScreenUI'),
+                not owner:isA('UINode') and not owner:isA('World2D'),
                 'Spatial nodes cannot belong to a screen widget hierarchy'
             )
             owner = owner.parent
@@ -145,7 +145,7 @@ local function validateSubtree(node, parent, world, screenHierarchy, uiAnchor)
         local owner = parent
         while owner and not owner:isA('World3D') do
             assert(
-                not owner:isA('UINode') and not owner:isA('ScreenUI') and not owner:isA('World2D'),
+                not owner:isA('UINode') and not owner:isA('World2D'),
                 'Shader3D belongs to World3D space; use Shader2D in interface hierarchies'
             )
             owner = owner.parent
@@ -165,7 +165,7 @@ local function validateSubtree(node, parent, world, screenHierarchy, uiAnchor)
     if
         node:isA('CanvasGroup')
         or node:isA('BillboardUI')
-        or node:isA('ScreenUI')
+        or node:isA('World2D')
         or node:isA('Node2D')
     then
         uiAnchor = node
@@ -217,7 +217,7 @@ function Parenting.validate(node, parent)
         if owner:isA('World3D') then
             break
         end
-        screenHierarchy = screenHierarchy or owner:isA('UINode') or owner:isA('ScreenUI')
+        screenHierarchy = screenHierarchy or owner:isA('UINode') or owner:isA('World2D')
         owner = owner.parent
     end
     local uiAnchor
@@ -226,7 +226,7 @@ function Parenting.validate(node, parent)
         if
             owner:isA('CanvasGroup')
             or owner:isA('BillboardUI')
-            or owner:isA('ScreenUI')
+            or owner:isA('World2D')
             or owner:isA('Node2D')
         then
             uiAnchor = owner

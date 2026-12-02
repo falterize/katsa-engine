@@ -98,7 +98,7 @@ function UI:validateParent(node, parent)
                         or node.className == 'UIGradient' and parent:isA('UIStroke')
                     )
                 ),
-            'CanvasGroup requires its ScreenUI owner or another CanvasGroup'
+            'CanvasGroup requires its World2D owner or another CanvasGroup'
         )
     else
         local root = parent

@@ -39,8 +39,8 @@ return function(test)
     reject(folder, pivot, 'Folder transfers preserve nested body World3D-space constraints')
     reject(mesh, pivot, 'Body3D parenting rejects spatial ancestors')
     mesh.physics = nil
-    local ui = Node.new('ScreenUI', {})
-    reject(folder, ui, 'Folder transfers cannot smuggle spatial descendants into ScreenUI')
+    local ui = Node.new('World2D', {})
+    reject(folder, ui, 'Folder transfers cannot smuggle spatial descendants into World2D')
     reject(a, b, 'World3D nodes remain roots')
     local dying = Node.new('Folder', {}, a)
     dying._destroying = true

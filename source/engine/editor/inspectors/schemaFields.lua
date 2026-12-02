@@ -182,7 +182,7 @@ local groups = {
         'overscroll',
         'bounceSpeed',
     },
-    CanvasGroup = { 'transparency' },
+    CanvasGroup = { 'transparency', 'groupColor' },
     UICorner = { 'radius' },
     UIStroke = { 'target', 'color', 'transparency', 'thickness' },
     BillboardUI = {

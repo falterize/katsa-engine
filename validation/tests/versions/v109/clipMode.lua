@@ -97,7 +97,7 @@ function Module.run(self)
     ui = UI.new(300, 200, Resources.new(require('validation.tests.fixtures.manifest')))
     ui.parent = Node.new('World3D', {})
     local group = ui:create('CanvasGroup', {
-        x = 20, y = 20, width = 100, height = 100, transparency = 0.5,
+        x = 20, y = 20, width = 100, height = 100, transparency = 0.5, clip = true,
     }, ui.content)
     local inner = ui:create('Frame', {
         x = 10, y = 10, width = 200, height = 30, color = { 1, 0, 0, 1 },

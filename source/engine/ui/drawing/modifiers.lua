@@ -3,7 +3,7 @@ local readValue = require('../../math.managedValue').read
 local Array = require('../../math.array')
 local unpack = require('../../math.array').unpack
 local ipairs = require('../../math.array').ipairs
--- Shared by ScreenUI and BillboardUI canvases; no separate surface UI renderer.
+-- Shared by World2D and BillboardUI canvases; no separate surface UI renderer.
 local Modifiers = {}
 
 function Modifiers.bindGradient(ui, node, target, override)

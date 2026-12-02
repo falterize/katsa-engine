@@ -55,7 +55,7 @@ lightSettings, sky, fog and gizmos settings. world.environment references this s
 node for compatibility. Each world has independent mutable environment settings.
 
 World2D is the screen UI owner beneath World3D; its CanvasGroups/widgets/modifiers
-retain their API. ScreenUI is an alias of the same class. Game scenes draw their
+retain their API. Game scenes draw their
 main World2D explicitly; ViewportFrame draws its own overlays. In-frame widgets
 receive pointer capture/release/cancellation. Unhandled taps can activate that
 world's Button3D. Camera dragging/gameplay controls must be authored in code.
