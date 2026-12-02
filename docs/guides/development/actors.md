@@ -35,6 +35,16 @@ main thread so archives work). A failing worker reports through the world's erro
 Results are delivered on the main thread while the node updates (so a paused world, whose delta is
 zero, delivers nothing until it runs again).
 
+## Seeing whether Actors really run on threads
+
+If the native thread library or the Lua C API is missing (some Windows builds), a pool silently runs
+its jobs on the main thread in 4 ms slices (`InlineWorker`): everything works, but the frame loses
+that time. Two places tell you: the log prints `Actor "<name>": worker threads are unavailable
+(<reason>); its jobs run on the main thread`, and the statistics panel (F4, in every project) has an
+**Actors** section: workers on threads, workers on the MAIN thread, requests in flight, queued and
+total messages. `voxelWorld` also prints an `Actor:` line on screen with the generate/mesh round trip
+and the upload time per frame.
+
 ## Voxel world (a real use)
 
 `voxelWorld` (category Games) is a creative-mode block world on an `Actor`: the workers generate

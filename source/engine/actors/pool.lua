@@ -16,6 +16,29 @@ function Pool.defaultSize()
     return math.max(1, Thread.getCpuCount() - 1)
 end
 
+-- Every living pool, for the statistics panel (weak: a collected pool disappears by itself).
+Pool.live = setmetatable({}, { __mode = 'k' })
+
+-- Totals over all pools: how many run on real threads and how many fell back to the main thread.
+function Pool.summary()
+    local total = { pools = 0, threads = 0, inline = 0, outstanding = 0, queued = 0, sent = 0, received = 0 }
+    for pool in pairs(Pool.live) do
+        total.pools = total.pools + 1
+        for index, worker in ipairs(pool.workers) do
+            if pool.threaded then
+                total.threads = total.threads + 1
+            else
+                total.inline = total.inline + 1
+            end
+            total.outstanding = total.outstanding + (pool.outstanding[index] or 0)
+            total.queued = total.queued + (worker:getPending(true) or 0)
+            total.sent = total.sent + (worker.sent or 0)
+            total.received = total.received + (worker.received or 0)
+        end
+    end
+    return total
+end
+
 -- options: script, size, name, args, modules, scriptName (see katsa.thread.spawn).
 function Pool.new(options)
     local size = options.size or Pool.defaultSize()
@@ -29,6 +52,18 @@ function Pool.new(options)
         reason = tostring(why or 'worker threads are unavailable')
     end
     self.threaded, self.fallbackReason = library, reason
+    Pool.live[self] = true
+    if not library then
+        -- Silent fallbacks hide "the Actor does nothing in parallel": say it once per pool.
+        katsa.log.write(
+            'warn',
+            ('Actor "%s": worker threads are unavailable (%s); its jobs run on the main thread'):format(
+                tostring(options.name or 'actor'),
+                reason
+            ),
+            'actor'
+        )
+    end
     for index = 1, size do
         local spawnOptions = {
             script = options.script,
@@ -142,6 +177,7 @@ end
 
 -- Stops every worker, waiting up to joinMs (default 0: do not wait) for them to finish.
 function Pool:destroy(joinMs)
+    Pool.live[self] = nil
     for _, worker in ipairs(self.workers) do
         worker:stop(joinMs)
         worker:destroy()
