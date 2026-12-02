@@ -438,7 +438,7 @@ Nested rounded clipping remains stencil-based; suppression uses rectangular excl
 
 ## Shader3D scope
 
-Shader3D belongs to World3D space only: creating it under a UI node, ScreenUI or World2D is rejected
+Shader3D belongs to World3D space only: creating it under a UI node or World2D is rejected
 ("use Shader2D in interface hierarchies"), and it must have a World3D ancestor. Shader3D is an
 organizational Folder plus a material modifier. `world:create` without an explicit parent places it
 directly beneath World3D. As a direct child of World3D it affects that world's 3D renderables. Inside a

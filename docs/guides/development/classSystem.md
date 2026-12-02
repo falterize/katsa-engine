@@ -8,7 +8,7 @@ World3D organizes top-level nodes under Geometry, Lights, Cameras, Billboards an
 
 Call node:setProcess(true) only for nodes with update(dt) that are attached to a World3D NodeTree. Registered callbacks receive scaled simulation time. Connections support disconnect; destruction is recursive and reentrant-safe and releases subscriptions and owner indexes. Resource-owned nodes cannot move between different Worlds.
 
-UI widgets require an explicit parent under a CanvasGroup or their BillboardUI owner. Raw ScreenUI roots accept CanvasGroup only. Reparenting enforces this policy as well as cycle protection.
+UI widgets require an explicit parent under a CanvasGroup or their BillboardUI owner. Raw World2D roots accept CanvasGroup only. Reparenting enforces this policy as well as cycle protection.
 
 For scene/game custom types use world:registerNodeType(name,definition), not the
 global Node.define registry. Each World3D holds independent names and property

@@ -179,7 +179,7 @@ local owner = button.parent
 local props = require('source.engine.editor.inspectors.properties')
 
 local path = props.parentPath(button)
-check(path == 'ScreenUI / HUD', 'Workspace parent path contains the complete ancestry')
+check(path == 'World2D / HUD', 'Workspace parent path contains the complete ancestry')
 local listed = props.list(button)
 check(
     listed[1].key == 'parent' and listed[1].readOnly,

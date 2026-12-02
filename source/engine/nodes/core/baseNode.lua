@@ -14,7 +14,6 @@ local Node = {
         EnvironmentLighting = 'Environment',
         EnviromentLighting = 'Environment',
         ['UIGradient'] = 'Ramp',
-        ['ScreenUI'] = 'World2D',
         ['RigidBody'] = 'Body3D',
         ['Body'] = 'Body3D',
         ['Collider'] = 'Collider3D',

@@ -89,6 +89,47 @@ function Drawing.install(UI)
         end
     end
 
+    -- Bounds of a group and everything its descendants draw (each node limited by the clip it
+    -- inherited), cut to the screen. Cached until the next layout. Returns nil when nothing of
+    -- the group can be seen.
+    local function expandBounds(list, b)
+        for _, child in ipairs(list) do
+            if child:isA('Folder') then
+                expandBounds(child.children, b)
+            elseif child:isA('UINode') and child.visible ~= false and not child._layoutCollapsed then
+                local x1, y1 = child._x, child._y
+                local x2, y2 = x1 + child._width, y1 + child._height
+                local clip = child._clip
+                if clip then
+                    x1, y1 = math.max(x1, clip[1]), math.max(y1, clip[2])
+                    x2, y2 = math.min(x2, clip[3]), math.min(y2, clip[4])
+                end
+                if x2 > x1 and y2 > y1 then
+                    b[1], b[2] = math.min(b[1], x1), math.min(b[2], y1)
+                    b[3], b[4] = math.max(b[3], x2), math.max(b[4], y2)
+                end
+                expandBounds(child.children, b)
+            end
+        end
+    end
+
+    function UI:groupBounds(n)
+        local revision = self._layoutRevision
+        local b = n._groupBounds
+        if not b or n._groupBoundsRevision ~= revision then
+            b = b or {}
+            b[1], b[2], b[3], b[4] = n._x, n._y, n._x + n._width, n._y + n._height
+            expandBounds(n.children, b)
+            n._groupBounds, n._groupBoundsRevision = b, revision
+        end
+        local x1, y1 = math.max(b[1], 0), math.max(b[2], 0)
+        local x2, y2 = math.min(b[3], self.width), math.min(b[4], self.height)
+        if x2 <= x1 or y2 <= y1 then
+            return nil
+        end
+        return x1, y1, x2, y2
+    end
+
     function UI:drawCanvasGroup(n)
         local g = katsa.graphics
         local alpha = 1 - math.max(0, math.min(1, n.transparency or 0))
@@ -97,7 +138,8 @@ function Drawing.install(UI)
         end
         -- A fully opaque group that opted out (editor panels) is drawn straight to the target:
         -- the offscreen copy would only cost a full-screen clear and composite every frame.
-        if alpha >= 1 and n._noOffscreen then
+        local tinted = n:isTinted()
+        if alpha >= 1 and n._noOffscreen and not tinted then
             n._drawingGroup = true
             self:drawNode(n)
             n._drawingGroup = nil
@@ -105,8 +147,23 @@ function Drawing.install(UI)
         end
         -- Capture in native pixels, then restore logical geometry with one inverse scale.
         -- Snapping the composite prevents a second interpolation of already rasterized glyphs.
-        local width = math.max(1, math.ceil(n._width * self.density))
-        local height = math.max(1, math.ceil(n._height * self.density))
+        -- Without `clip` the group is an ordinary element: what its descendants draw beyond the
+        -- rectangle stays visible, so the canvas covers their bounds (limited to the screen), in
+        -- steps of 64 px so a moving or growing subtree does not reallocate it every frame.
+        local rx, ry, rw, rh = n._x, n._y, n._width, n._height
+        local overflow = not n.clip
+        if overflow then
+            local x1, y1, x2, y2 = self:groupBounds(n)
+            if not x1 then
+                return
+            end
+            rx, ry, rw, rh = x1, y1, x2 - x1, y2 - y1
+        end
+        local width = math.max(1, math.ceil(rw * self.density))
+        local height = math.max(1, math.ceil(rh * self.density))
+        if overflow then
+            width, height = math.ceil(width / 64) * 64, math.ceil(height / 64) * 64
+        end
         if
             not n._groupCanvas
             or n._groupCanvas:getWidth() ~= width
@@ -138,7 +195,7 @@ function Drawing.install(UI)
         g.setShader()
         g.origin()
         g.scale(self.density)
-        g.translate(-n._x, -n._y)
+        g.translate(-rx, -ry)
         local level, stack = self._stencilLevel, self._stencilStack
         self._stencilLevel, self._stencilStack = 0, {}
         n._drawingGroup = true
@@ -163,8 +220,13 @@ function Drawing.install(UI)
         g.push('all')
         g.setShader()
         g.setBlendMode('alpha', 'premultiplied')
-        g.setColor(alpha, alpha, alpha, alpha)
-        local x, y = PixelGrid.snap(g, n._x, n._y)
+        local tint = n.groupColor
+        if tinted then
+            g.setColor(alpha * tint[1], alpha * tint[2], alpha * tint[3], alpha)
+        else
+            g.setColor(alpha, alpha, alpha, alpha)
+        end
+        local x, y = PixelGrid.snap(g, rx, ry)
         g.draw(n._groupCanvas, x, y, 0, 1 / self.density, 1 / self.density)
         g.pop()
     end
@@ -202,7 +264,11 @@ function Drawing.install(UI)
         then
             return
         end
-        if n:isA('CanvasGroup') and (n.transparency or 0) > 0 and not n._drawingGroup then
+        if
+            n:isA('CanvasGroup')
+            and not n._drawingGroup
+            and ((n.transparency or 0) > 0 or n:isTinted())
+        then
             self:drawCanvasGroup(n)
             return
         end

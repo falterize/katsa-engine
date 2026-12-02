@@ -1,6 +1,6 @@
 # Workspace editor
 
-Open the side tab or press F2. Opening and closing use real time, take 0.25 seconds and can reverse during motion. World3D, the scene's ScreenUI/CanvasGroup hierarchy, BillboardUI children and Lighting settings are visible. The editor's own CanvasGroup is excluded. Branches collapse; both panes support touch scrolling and mouse wheels.
+Open the side tab or press F2. Opening and closing use real time, take 0.25 seconds and can reverse during motion. World3D, the scene's World2D/CanvasGroup hierarchy, BillboardUI children and Lighting settings are visible. The editor's own CanvasGroup is excluded. Branches collapse; both panes support touch scrolling and mouse wheels.
 
 Select a node to inspect its supported public properties. Boolean buttons toggle directly. Scalar, string and vector-component buttons open an input field. Apply/Enter commits; Cancel/Escape cancels. Android requests the native text keyboard. Camera3D movement is suspended during text entry. Validation rejects non-finite numbers, invalid ranges and conflicting mesh names. Renames update World3D.byName and BillboardUI adornee references. Position/rotation edits teleport rigid bodies through the physics backend.
 

@@ -1,7 +1,7 @@
 # Responsive UI
 
 The engine uses lowerCamelCase properties. UI coordinates are logical pixels;
-Device DPI determines physical pixels. A new ScreenUI defaults to
+Device DPI determines physical pixels. A new World2D defaults to
 `layoutMode = 'Viewport'`: call `ui:fit(windowWidth, windowHeight)` on resize.
 The safe viewport becomes ui.width/ui.height after conversion to logical units.
 On Windows, Viewport uses the monitor scale divided by katsa graphics DPI, so SDL
@@ -38,7 +38,7 @@ parent width for both; YY uses parent height for both. `sizeRelativeTo` and
 to position is an engine extension; Roblox's SizeConstraint specifically concerns
 size. This is a layout convention, not replication of its scene architecture.
 
-ScreenUI, BillboardUI and SurfaceUI **children** use the same UDim2 layout, text,
+World2D, BillboardUI and SurfaceUI **children** use the same UDim2 layout, text,
 modifiers, clipping and input system. BillboardUI root Position/Offset are Vector3;
 Size and CanvasSize are UDim2, and AnchorPoint is Vector2. Screen-mode Size resolves
 against viewport logical dimensions; World3D-mode BillboardUI Size Scale uses local
@@ -181,7 +181,18 @@ tooltip can leave the containers it lives in. The node can still clip its own de
 `clip`. A ScrollFrame window stays a hard limit: an ignoring node inside it is never drawn or hit
 outside the window. Input follows the same rectangle as drawing. Rounded-corner masks (`UICorner`) of ancestors are lifted for the node and put back after it.
 The cost exists only for nodes that set `clipMode` (the mask handling only when an ancestor is
-rounded). A `CanvasGroup` and the canvas of a BillboardUI/SurfaceUI are hard limits like a ScrollFrame window: they render into a canvas of their own size, so an ignoring descendant stays inside it (drawing and input agree).
+rounded). A `CanvasGroup` with `clip = true` and the canvas of a BillboardUI/SurfaceUI are hard limits like a
+ScrollFrame window: they render into a canvas of their own size, so an ignoring descendant stays inside
+it (drawing and input agree).
+
+### CanvasGroup
+
+`transparency` fades the whole group once (overlapping children do not add up) and `groupColor`
+(white by default) multiplies the colour of the whole group picture. A group renders into its own canvas
+only when it is translucent or tinted; an opaque white group is drawn like a Frame, so the properties cost
+nothing until they are used. Without `clip` a group is an ordinary element: whatever its descendants draw
+beyond its rectangle stays visible, because the canvas then covers the bounds of the descendants (cut to
+the screen, allocated in steps of 64 px). With `clip = true` the canvas is exactly the rectangle.
 
 <!-- book:nav -->
 ---

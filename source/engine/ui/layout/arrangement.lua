@@ -61,8 +61,8 @@ function Arrangement.install(UI)
                     scrollable = class.scrollable
                 end
                 local childHard = scrollable and n.clip and childClip or hard
-                if class and class.canvasGroup then
-                    -- A group renders into a canvas of its own size: nothing can leave it.
+                if class and class.canvasGroup and n.clip then
+                    -- A clipping group renders into a canvas of its own size: nothing can leave it.
                     local r = n._groupRect or {}
                     n._groupRect = r
                     r[1], r[2], r[3], r[4] = n._x, n._y, n._x + w, n._y + h

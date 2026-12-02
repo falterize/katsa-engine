@@ -11,7 +11,7 @@ return function(test, scene)
     end), 'UI creation rejects missing parents')
     test:check(not pcall(function()
         a.parent = ui
-    end), 'UI reparenting rejects raw ScreenUI roots')
+    end), 'UI reparenting rejects raw World2D roots')
     ui.content.enabled = false
     test:check(ui:hit(8, 8) == nil, 'Disabled CanvasGroup blocks descendant interaction')
     local disabledCanvas = katsa.graphics.newCanvas(32, 32)
@@ -69,6 +69,6 @@ return function(test, scene)
     local board = scene.world.billboards[1]
     test:check(
         board.ui.content == board and board.children[1]:isA('UINode'),
-        'BillboardUI directly owns its UI widgets without an extra ScreenUI node'
+        'BillboardUI directly owns its UI widgets without an extra World2D node'
     )
 end
