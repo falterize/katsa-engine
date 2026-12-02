@@ -13,7 +13,12 @@ function Arrangement.install(UI)
     -- Records the inherited clip, the clip handed to children and the modifier results (corner
     -- radius, gradients) of a node whose rectangle (`_x/_y/_width/_height`) is already set. The
     -- owner of a BillboardUI/SurfaceUI goes through the same code as any container.
-    local function place(n, clip)
+    -- `hard` is the clip of the nearest scrollable ancestor (or the canvas owner): a node with
+    -- `clipMode = 'ignore'` drops every other ancestor clip but never leaves that window.
+    local function place(n, clip, hard)
+        if rawget(n, 'clipMode') == 'ignore' then
+            clip = hard
+        end
         n._clip = clip
         local childClip = clip
         if n.clip then
@@ -39,22 +44,23 @@ function Arrangement.install(UI)
         return childClip
     end
 
-    local function arrange(list, px, py, pw, ph, clip)
+    local function arrange(list, px, py, pw, ph, clip, hard)
         list = require('source.engine.ui.layout.order').refresh(list)
         for _, n in ipairs(list) do
             if n:isA('Folder') then
-                arrange(n.children, px, py, pw, ph, clip)
+                arrange(n.children, px, py, pw, ph, clip, hard)
             elseif n:isA('Node2D') then
-                arrange(n.children, 0, 0, n.size[1], n.size[2], nil)
+                arrange(n.children, 0, 0, n.size[1], n.size[2], nil, nil)
             elseif n:isA('UINode') then
                 local x, y, w, h = Metrics.rect(n, pw, ph)
                 n._x, n._y, n._width, n._height = px + x, py + y, w, h
-                local childClip = place(n, clip)
+                local childClip = place(n, clip, hard)
                 local class = rawget(n, '_class')
                 local scrollable = rawget(n, 'scrollable')
                 if scrollable == nil and class then
                     scrollable = class.scrollable
                 end
+                local childHard = scrollable and n.clip and childClip or hard
                 if not scrollable then
                     -- Ordinary widgets have no canvas/window state or convergence passes.
                     arrange(
@@ -63,7 +69,8 @@ function Arrangement.install(UI)
                         n._y + n:getChildOffset(),
                         w,
                         h,
-                        childClip
+                        childClip,
+                        childHard
                     )
                 else
                     if n.clip then
@@ -89,7 +96,8 @@ function Arrangement.install(UI)
                             n._y + n:getChildOffset(),
                             n._windowWidth or w,
                             n._windowHeight or h,
-                            childClip
+                            childClip,
+                            childHard
                         )
                         if not Length.update(n) then
                             break
@@ -132,9 +140,9 @@ function Arrangement.install(UI)
         if self.owner then
             local owner = self.owner
             owner._x, owner._y, owner._width, owner._height = 0, 0, self.width, self.height
-            rootClip = place(owner, nil)
+            rootClip = place(owner, nil, nil)
         end
-        arrange(self.children, 0, 0, self.width, self.height, rootClip)
+        arrange(self.children, 0, 0, self.width, self.height, rootClip, rootClip)
         self._layoutRevision, self._layoutWidth, self._layoutHeight =
             self.revision, self.width, self.height
         self.layoutPasses = (self.layoutPasses or 0) + 1

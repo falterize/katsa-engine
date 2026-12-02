@@ -210,11 +210,25 @@ function Drawing.install(UI)
         if n.modifier then
             return
         end
+        local g = katsa.graphics
+        -- `clipMode = 'ignore'`: the ancestors' scissor is replaced by the clip computed at layout
+        -- (the scrollable window or none), not narrowed by it.
+        local ignoring = rawget(n, 'clipMode') == 'ignore'
+        if ignoring then
+            g.push('all')
+            local c = n._clip
+            if c then
+                local x1, y1 = g.transformPoint(c[1], c[2])
+                local x2, y2 = g.transformPoint(c[3], c[4])
+                g.setScissor(x1, y1, math.max(0, x2 - x1), math.max(0, y2 - y1))
+            else
+                g.setScissor()
+            end
+        end
         local clipped = n.clip
         if clipped then
             enterClip(n)
         end
-        local g = katsa.graphics
         if n._rounded then
             enterCorner(self, n)
         end
@@ -267,6 +281,9 @@ function Drawing.install(UI)
             leaveCorner(self, n)
         end
         if clipped then
+            g.pop()
+        end
+        if ignoring then
             g.pop()
         end
     end
