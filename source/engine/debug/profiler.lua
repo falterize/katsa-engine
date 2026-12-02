@@ -52,7 +52,17 @@ end
 --   ... open the package ...    profiler:markLoad('Open package')
 --   ... create the world ...    profiler:markLoad('Create world')
 -- Each mark records the time since the previous mark (or the begin) as one phase.
+local gpuLogged = false
+
 function Profiler:beginLoad(scene)
+    if not gpuLogged then
+        -- One line that tells a real GPU from software rendering or a weak integrated chip.
+        gpuLogged = true
+        local ok, name, version, vendor, device = pcall(katsa.graphics.getRendererInfo)
+        if ok then
+            katsa.log.write('log', ('GPU: %s / %s (%s), %s'):format(tostring(device), tostring(name), tostring(vendor), tostring(version)), 'load')
+        end
+    end
     local loading = { scene = scene, phases = {}, notes = {}, started = katsa.timer.getTime() }
     self.loading = loading
     -- Lower layers (shader compiler, resource cache) report what they spend during the load
