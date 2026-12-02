@@ -71,7 +71,29 @@ end
 
 -- Single VAO: element buffer binding and attribute arrays are tracked here.
 Core.boundElementBuffer = nil
+Core.boundVAO = nil
+function Core.bindVAO(id)
+    if Core.boundVAO ~= id then
+        Core.gl.glBindVertexArray(id)
+        Core.boundVAO = id
+    end
+end
+
+function Core.deleteVertexArrays(list)
+    local gl = Core.gl
+    local one = ffi.new('GLuint[1]')
+    for _, id in ipairs(list) do
+        if Core.boundVAO == id then
+            Core.boundVAO = nil
+        end
+        one[0] = id
+        gl.glDeleteVertexArrays(1, one)
+    end
+end
+
+-- The element buffer binding lives in the bound VAO: this cache describes the shared VAO only.
 function Core.bindElementBuffer(id)
+    Core.bindVAO(Core.sharedVAO)
     if Core.boundElementBuffer ~= id then
         Core.gl.glBindBuffer(Core.enum.ELEMENT_ARRAY_BUFFER, id)
         Core.boundElementBuffer = id
@@ -79,13 +101,6 @@ function Core.bindElementBuffer(id)
 end
 
 Core.enabledAttributes = {}
--- What Mesh:_bindAttributes last pointed each location at (buffer, layout entry, stride, divisor).
--- Anything else that changes pointers or deletes a buffer must call forgetAttributes.
-Core.attributeState = {}
-function Core.forgetAttributes()
-    Core.attributeState = {}
-end
-
 function Core.setEnabledAttributes(wanted)
     local gl, enabled = Core.gl, Core.enabledAttributes
     for location in pairs(enabled) do
@@ -107,8 +122,13 @@ function Core.useProgram(program)
     end
 end
 
-function Core.bindTexture(unit, id)
+-- `lazy` draws only need the texture bound to the unit; the active unit changes just when a bind is
+-- needed (callers that edit a texture afterwards use bindForEdit, which always activates the unit).
+function Core.bindTexture(unit, id, lazy)
     local gl = Core.gl
+    if lazy and Core.boundTextures[unit] == id then
+        return
+    end
     if Core.activeUnit ~= unit then
         gl.glActiveTexture(gl.enum.TEXTURE0 + unit)
         Core.activeUnit = unit
@@ -177,9 +197,11 @@ local function deleteResources(res)
                 Core.boundElementBuffer = nil
             end
             one[0] = id
-            Core.forgetAttributes()
             gl.glDeleteBuffers(1, one)
         end
+    end
+    if res.vaos then
+        Core.deleteVertexArrays(res.vaos)
     end
     if res.program then
         if Core.currentProgram == res.program then
