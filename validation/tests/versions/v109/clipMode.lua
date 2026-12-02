@@ -78,7 +78,8 @@ end
 function Module.run(self)
     local ui, popup = build('ignore')
     ui:layout()
-    self:check(popup._clip == nil, 'An ignoring node has no inherited clip')
+    local limit = popup._clip
+    self:check(limit == nil or limit[1] <= 0 and limit[3] >= 300, 'An ignoring node keeps no clip of its ancestors')
     self:check(red(ui, 200, 45) > 0.9, 'An ignoring node is drawn outside its clipping parent')
     self:check(ui:hit(200, 45) == popup, 'An ignoring node receives input outside its clipping parent')
 
@@ -91,6 +92,21 @@ function Module.run(self)
     ui:layout()
     self:check(popup._clip ~= nil and red(ui, 200, 45) < 0.1, 'An ignoring node cannot leave a ScrollFrame')
     self:check(red(ui, 60, 45) > 0.9, 'An ignoring node is still drawn inside the ScrollFrame')
+
+    -- A CanvasGroup renders into a canvas of its own size: an ignoring descendant stays in it.
+    ui = UI.new(300, 200, Resources.new(require('validation.tests.fixtures.manifest')))
+    ui.parent = Node.new('World3D', {})
+    local group = ui:create('CanvasGroup', {
+        x = 20, y = 20, width = 100, height = 100, transparency = 0.5,
+    }, ui.content)
+    local inner = ui:create('Frame', {
+        x = 10, y = 10, width = 200, height = 30, color = { 1, 0, 0, 1 },
+        interactive = true, clipMode = 'ignore',
+    }, group)
+    ui:layout()
+    local c = inner._clip
+    self:check(c and c[1] == 20 and c[3] == 120, 'An ignoring node is limited to its CanvasGroup')
+    self:check(ui:hit(200, 45) ~= inner and ui:hit(60, 45) == inner, 'Input stops at the CanvasGroup edge too')
 
     local masked, free = roundedPixels('inherit'), roundedPixels('ignore')
     self:check(not masked.outside and not masked.corner and masked.center, 'A rounded clipping ancestor masks a child by default')

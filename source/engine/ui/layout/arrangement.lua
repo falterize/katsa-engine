@@ -61,6 +61,17 @@ function Arrangement.install(UI)
                     scrollable = class.scrollable
                 end
                 local childHard = scrollable and n.clip and childClip or hard
+                if class and class.canvasGroup then
+                    -- A group renders into a canvas of its own size: nothing can leave it.
+                    local r = n._groupRect or {}
+                    n._groupRect = r
+                    r[1], r[2], r[3], r[4] = n._x, n._y, n._x + w, n._y + h
+                    if hard then
+                        r[1], r[2] = math.max(r[1], hard[1]), math.max(r[2], hard[2])
+                        r[3], r[4] = math.min(r[3], hard[3]), math.min(r[4], hard[4])
+                    end
+                    childHard = r
+                end
                 if not scrollable then
                     -- Ordinary widgets have no canvas/window state or convergence passes.
                     arrange(
@@ -142,7 +153,20 @@ function Arrangement.install(UI)
             owner._x, owner._y, owner._width, owner._height = 0, 0, self.width, self.height
             rootClip = place(owner, nil, nil)
         end
-        arrange(self.children, 0, 0, self.width, self.height, rootClip, rootClip)
+        -- A BillboardUI/SurfaceUI renders into a canvas: nothing, an ignoring node included, can
+        -- leave it.
+        local hard = rootClip
+        if self.owner then
+            local r = self._canvasRect or {}
+            self._canvasRect = r
+            r[1], r[2], r[3], r[4] = 0, 0, self.width, self.height
+            if rootClip then
+                r[1], r[2] = math.max(r[1], rootClip[1]), math.max(r[2], rootClip[2])
+                r[3], r[4] = math.min(r[3], rootClip[3]), math.min(r[4], rootClip[4])
+            end
+            hard = r
+        end
+        arrange(self.children, 0, 0, self.width, self.height, rootClip, hard)
         self._layoutRevision, self._layoutWidth, self._layoutHeight =
             self.revision, self.width, self.height
         self.layoutPasses = (self.layoutPasses or 0) + 1
