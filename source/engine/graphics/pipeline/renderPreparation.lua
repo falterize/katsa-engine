@@ -84,6 +84,7 @@ function RenderPreparation.install(Renderer)
         clear(self.top)
         self.stats.distanceCulled = 0
         self.stats.updatedMeshes = 0
+        local refreshTime = 0
         for _, o in ipairs(world.objects) do
             local snapshot = dependencies.meshSnapshots and dependencies.nodes[o]
             if
@@ -93,6 +94,7 @@ function RenderPreparation.install(Renderer)
                 or not o._preparedMesh
                 or o._appearancePending and world.environment.shadows.enabled
             then
+                local refreshBegin = katsa.timer.getTime()
                 if not wire then
                     require('source.engine.graphics.shaders.materialResolver').resolve(world, o)
                 end
@@ -105,6 +107,7 @@ function RenderPreparation.install(Renderer)
                 end
                 o._preparedMesh = true
                 self.stats.updatedMeshes = self.stats.updatedMeshes + 1
+                refreshTime = refreshTime + (katsa.timer.getTime() - refreshBegin)
             end
             local limit = o.maxDistance or 0
             if self.maxMeshDistance > 0 then
@@ -158,6 +161,7 @@ function RenderPreparation.install(Renderer)
                 list[#list + 1] = o
             end
         end
+        self.stats.meshRefreshMilliseconds = refreshTime * 1000
         self.billboardDebugActive = false
         for _, b in ipairs(world.billboards) do
             world:resolveLayerGroup(b)

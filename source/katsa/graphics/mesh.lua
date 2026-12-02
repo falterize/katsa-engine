@@ -320,14 +320,32 @@ function Methods:_bindAttributes(shader)
     -- The 2D batch must point its attributes again after a mesh took the locations over.
     Core.batchAttributesValid = false
     local wanted = {}
+    -- `Core.attributeState[location]` is what the single VAO holds for a location after the last
+    -- mesh bind: skipping identical pointer/divisor/enable calls saves driver time per draw. The 2D
+    -- batch and buffer deletion reset it (see Core.forgetAttributes).
+    local state, enabled = Core.attributeState, Core.enabledAttributes
     local function bind(location, owner, attribute, step)
-        gl.glBindBuffer(E.ARRAY_BUFFER, owner._buffer)
-        local normalized = attribute.kind ~= 'float' and 1 or 0
-        local offset = ffi.cast('void*', attribute.offset)
-        gl.glVertexAttribPointer(location, attribute.count, glTypes[attribute.kind], normalized,
-            owner._stride, offset)
-        gl.glEnableVertexAttribArray(location)
-        gl.glVertexAttribDivisor(location, step == 'perinstance' and 1 or 0)
+        local buffer, divisor = owner._buffer, step == 'perinstance' and 1 or 0
+        local known = state[location]
+        if known == nil then
+            known = {}
+            state[location] = known
+        end
+        if known.buffer ~= buffer or known.attribute ~= attribute or known.stride ~= owner._stride then
+            gl.glBindBuffer(E.ARRAY_BUFFER, buffer)
+            local normalized = attribute.kind ~= 'float' and 1 or 0
+            local offset = ffi.cast('void*', attribute.offset)
+            gl.glVertexAttribPointer(location, attribute.count, glTypes[attribute.kind], normalized,
+                owner._stride, offset)
+            known.buffer, known.attribute, known.stride = buffer, attribute, owner._stride
+        end
+        if not enabled[location] then
+            gl.glEnableVertexAttribArray(location)
+        end
+        if known.divisor ~= divisor then
+            gl.glVertexAttribDivisor(location, divisor)
+            known.divisor = divisor
+        end
         wanted[location] = true
     end
     local function attach(name, location)

@@ -79,6 +79,13 @@ function Core.bindElementBuffer(id)
 end
 
 Core.enabledAttributes = {}
+-- What Mesh:_bindAttributes last pointed each location at (buffer, layout entry, stride, divisor).
+-- Anything else that changes pointers or deletes a buffer must call forgetAttributes.
+Core.attributeState = {}
+function Core.forgetAttributes()
+    Core.attributeState = {}
+end
+
 function Core.setEnabledAttributes(wanted)
     local gl, enabled = Core.gl, Core.enabledAttributes
     for location in pairs(enabled) do
@@ -170,6 +177,7 @@ local function deleteResources(res)
                 Core.boundElementBuffer = nil
             end
             one[0] = id
+            Core.forgetAttributes()
             gl.glDeleteBuffers(1, one)
         end
     end

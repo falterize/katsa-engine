@@ -161,6 +161,7 @@ function G._flushBatch()
         for _, location in pairs(shader._attributeLocations) do
             gl.glVertexAttrib4f(location, 0, 0, 0, 1)
         end
+        Core.forgetAttributes()
         Core.batchAttributesValid, attributeShader = true, shader
     end
     Core.setEnabledAttributes(batchAttributes)

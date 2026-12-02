@@ -204,7 +204,73 @@ function GL.load(platform)
             gl[name] = ffi.cast(signature, address)
         end
     end
+    if os.getenv('KATSA_GLPROFILE') == '1' then
+        GL.profile(gl)
+    end
     return gl
+end
+
+-- Diagnostic (KATSA_GLPROFILE=1): wraps every GL entry point to total its CPU time per call, so a
+-- frame with a low GPU time but a slow draw shows which driver calls block. GL.report is called
+-- once per presented frame and logs the heaviest calls every 300 frames.
+local profile = { names = {}, frames = 0 }
+
+function GL.profile(gl)
+    local names = profile.names
+    for name, signature in pairs(GL.signatures) do
+        local raw = gl[name]
+        if raw then
+            local record = { calls = 0, seconds = 0 }
+            names[name] = record
+            gl[name] = function(...)
+                local started = katsa.timer.getTime()
+                local result = raw(...)
+                record.seconds = record.seconds + (katsa.timer.getTime() - started)
+                record.calls = record.calls + 1
+                return result
+            end
+        end
+    end
+end
+
+function GL.report()
+    if next(profile.names) == nil then
+        return
+    end
+    profile.frames = profile.frames + 1
+    if profile.frames < 300 then
+        return
+    end
+    local list, total, calls = {}, 0, 0
+    for name, record in pairs(profile.names) do
+        if record.calls > 0 then
+            list[#list + 1] = { name = name, seconds = record.seconds, calls = record.calls }
+            total, calls = total + record.seconds, calls + record.calls
+        end
+        record.seconds, record.calls = 0, 0
+    end
+    table.sort(list, function(a, b)
+        return a.seconds > b.seconds
+    end)
+    local frames = profile.frames
+    profile.frames = 0
+    local parts = {}
+    for i = 1, math.min(10, #list) do
+        parts[#parts + 1] = ('%s %.2f ms (%.0f calls)'):format(
+            list[i].name,
+            list[i].seconds * 1000 / frames,
+            list[i].calls / frames
+        )
+    end
+    katsa.log.write(
+        'log',
+        ('GL profile per frame: %.1f ms in %.0f calls | %s'):format(
+            total * 1000 / frames,
+            calls / frames,
+            table.concat(parts, ', ')
+        ),
+        'gl'
+    )
 end
 
 return GL

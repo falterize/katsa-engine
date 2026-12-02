@@ -308,6 +308,36 @@ local matrixUniform = {
     [16] = function(gl) return gl.glUniformMatrix4fv end,
 }
 
+-- Uniform values live in the program, so an identical upload is skipped (drivers charge for every
+-- call). `entry.cache` holds what the program has; it is per Shader and a relink makes a new Shader.
+-- Entries the 2D batch writes behind send() (`nocache`) always upload.
+local function changed(entry, buffer, ctype, total, flag)
+    if entry.nocache then
+        return true
+    end
+    local cache = entry.cache
+    if cache == nil or entry.cacheCount ~= total or entry.cacheType ~= ctype
+        or entry.cacheFlag ~= flag then
+        cache = ffi.new(ctype .. '[?]', math.max(total, 1))
+        entry.cache, entry.cacheCount, entry.cacheType, entry.cacheFlag = cache, total, ctype, flag
+    else
+        local same = true
+        for i = 0, total - 1 do
+            if cache[i] ~= buffer[i] then
+                same = false
+                break
+            end
+        end
+        if same then
+            return false
+        end
+    end
+    for i = 0, total - 1 do
+        cache[i] = buffer[i]
+    end
+    return true
+end
+
 function Methods:send(name, ...)
     local entry = self._uniforms[name]
     if not entry then
@@ -371,9 +401,14 @@ function Methods:send(name, ...)
         end
         local n = total / comps
         if kind == 'float' then
-            floatUniform[comps](gl)(entry.location, n, scratch)
+            if changed(entry, scratch, 'float', total, 0) then
+                floatUniform[comps](gl)(entry.location, n, scratch)
+            end
         else
-            matrixUniform[comps](gl)(entry.location, n, layout == 'row' and 1 or 0, scratch)
+            local transpose = layout == 'row' and 1 or 0
+            if changed(entry, scratch, 'float', total, transpose) then
+                matrixUniform[comps](gl)(entry.location, n, transpose, scratch)
+            end
         end
         return
     end
@@ -383,8 +418,9 @@ function Methods:send(name, ...)
     end
     if kind == 'float' then
         local n = packComponents(entry, values, comps, scratch)
-        local fn = floatUniform[comps](gl)
-        fn(entry.location, n, scratch)
+        if changed(entry, scratch, 'float', n * comps, 0) then
+            floatUniform[comps](gl)(entry.location, n, scratch)
+        end
     elseif kind == 'int' or kind == 'bool' then
         local out = 0
         for index = 1, #values do
@@ -399,12 +435,15 @@ function Methods:send(name, ...)
                 out = out + 1
             end
         end
-        local fn = intUniform[comps](gl)
-        fn(entry.location, #values, iscratch)
+        if changed(entry, iscratch, 'int', out, 0) then
+            intUniform[comps](gl)(entry.location, #values, iscratch)
+        end
     else
         local n = packComponents(entry, values, comps, scratch)
-        local fn = matrixUniform[comps](gl)
-        fn(entry.location, n, layout == 'row' and 1 or 0, scratch)
+        local transpose = layout == 'row' and 1 or 0
+        if changed(entry, scratch, 'float', n * comps, transpose) then
+            matrixUniform[comps](gl)(entry.location, n, transpose, scratch)
+        end
     end
 end
 

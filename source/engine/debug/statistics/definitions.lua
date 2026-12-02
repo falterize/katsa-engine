@@ -20,6 +20,7 @@ local rendererFields = {
     { 'reusedFrames', 'Reused frames' },
     { 'renderedFrames', 'Rendered frames' },
     { 'updatedMeshes', 'Updated meshes' },
+    { 'meshRefreshMilliseconds', 'Mesh refresh CPU (updated meshes)', 'ms' },
     { 'cacheCheckAverageMilliseconds', 'Checks average (1s)', 'ms' },
     { 'cacheCheckMaxMilliseconds', 'Checks maximum (1s)', 'ms' },
     { 'scalarGroupsSkipped', 'Scalar groups reused' },
