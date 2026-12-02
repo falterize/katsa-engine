@@ -239,6 +239,7 @@ function Module.sound(self)
         height = 90,
         source = 'validation/tests/fixtures/video/test.ogv',
         playing = true,
+        looped = true, -- the 1.5 s clip must not end while a slow machine runs the checks
         sound = sound,
     }, ui.content)
     local quiet = ui:video({
@@ -246,6 +247,7 @@ function Module.sound(self)
         height = 90,
         source = 'validation/tests/fixtures/video/test.ogv',
         playing = true,
+        looped = true,
     }, ui.content)
     local canvas = katsa.graphics.newCanvas(160, 90)
     local function frame()
@@ -255,6 +257,16 @@ function Module.sound(self)
         ui:draw()
         katsa.graphics.setCanvas()
         katsa.graphics.pop()
+    end
+    -- The Sound's voice comes back a few frames after play() (the decoder thread feeds it), so a
+    -- state that depends on it is awaited instead of read after one frame.
+    local function settled(condition)
+        local limit = katsa.timer.getTime() + 3
+        while not condition() and katsa.timer.getTime() < limit do
+            frame()
+            katsa.timer.sleep(0.004)
+        end
+        return condition()
     end
     local deadline = katsa.timer.getTime() + 5
     local function quietTrack()
@@ -277,7 +289,9 @@ function Module.sound(self)
     frame()
     self:check(sound.volume == 0.75, 'Changing the video volume changes the Sound volume')
     video.playbackSpeed = 2
-    frame()
+    settled(function()
+        return sound.playbackSpeed == 2
+    end)
     self:check(
         video.playbackSpeed == 2 and sound.playbackSpeed == 2,
         'Setting VideoFrame.playbackSpeed moves the Sound with it'
@@ -310,8 +324,9 @@ function Module.sound(self)
         'Stopping the Sound stops the video and keeps the audio queue'
     )
     video:play()
-    frame()
-    self:check(sound.playing == true, 'Playing the video plays the Sound')
+    self:check(settled(function()
+        return sound.playing == true
+    end), 'Playing the video plays the Sound')
     -- A real audio device is needed to see the voice come back (the silent driver has no clock).
     if type(queue.epoch) == 'number' then
         local resumed = katsa.timer.getTime() + 3

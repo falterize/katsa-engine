@@ -181,7 +181,7 @@ tooltip can leave the containers it lives in. The node can still clip its own de
 `clip`. A ScrollFrame window stays a hard limit: an ignoring node inside it is never drawn or hit
 outside the window. Input follows the same rectangle as drawing. Rounded-corner masks (`UICorner`) of ancestors are lifted for the node and put back after it.
 The cost exists only for nodes that set `clipMode` (the mask handling only when an ancestor is
-rounded). Not covered yet: ancestors that render into their own canvas (`CanvasGroup`).
+rounded). A `CanvasGroup` and the canvas of a BillboardUI/SurfaceUI are hard limits like a ScrollFrame window: they render into a canvas of their own size, so an ignoring descendant stays inside it (drawing and input agree).
 
 <!-- book:nav -->
 ---
