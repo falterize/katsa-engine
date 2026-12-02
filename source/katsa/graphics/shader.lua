@@ -461,7 +461,7 @@ function Methods:_bindSamplers()
         for i = 0, entry.count - 1 do
             local texture = entry.textures[i + 1]
             Core.bindTexture(entry.unit + i,
-                texture and texture:_sampleId() or Core.defaultTextureId)
+                texture and texture:_sampleId() or Core.defaultTextureId, true)
         end
     end
 end

@@ -64,6 +64,8 @@ function G.setup(platform)
     local vao = ffi.new('GLuint[1]')
     gl.glGenVertexArrays(1, vao)
     gl.glBindVertexArray(vao[0])
+    -- The shared VAO serves the 2D batch; every Mesh has its own (see Mesh:_bindAttributes).
+    Core.sharedVAO, Core.boundVAO = vao[0], vao[0]
     local id = ffi.new('GLuint[1]')
     gl.glGenBuffers(1, id)
     batch.vbo = id[0]

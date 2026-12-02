@@ -128,7 +128,7 @@ local function prepareDraw(textureObject, modelview, withColor)
     if textureObject then
         id = textureObject:_sampleId()
     end
-    Core.bindTexture(0, id or Core.defaultTextureId)
+    Core.bindTexture(0, id or Core.defaultTextureId, true)
     return shader
 end
 
@@ -145,6 +145,7 @@ function G._flushBatch()
     end
     batch.count = 0
     prepareDraw(batch.texture, nil, false)
+    Core.bindVAO(Core.sharedVAO)
     gl.glBindBuffer(E.ARRAY_BUFFER, batch.vbo)
     gl.glBufferData(E.ARRAY_BUFFER, n * 20, batch.vertices, E.STREAM_DRAW)
     local shader = activeShader()
@@ -161,7 +162,6 @@ function G._flushBatch()
         for _, location in pairs(shader._attributeLocations) do
             gl.glVertexAttrib4f(location, 0, 0, 0, 1)
         end
-        Core.forgetAttributes()
         Core.batchAttributesValid, attributeShader = true, shader
     end
     Core.setEnabledAttributes(batchAttributes)
