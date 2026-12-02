@@ -179,6 +179,13 @@ GL.enum = {
 -- Entry points that may be missing (desktop only); loaded when present.
 GL.optional = {
     glPolygonMode = 'void (*)(GLenum, GLenum)',
+    -- Timer queries (GL 3.3 core ARB_timer_query): GPU time per frame for the statistics panel.
+    glGenQueries = 'void (*)(GLsizei, GLuint*)',
+    glDeleteQueries = 'void (*)(GLsizei, const GLuint*)',
+    glBeginQuery = 'void (*)(GLenum, GLuint)',
+    glEndQuery = 'void (*)(GLenum)',
+    glGetQueryObjectuiv = 'void (*)(GLuint, GLenum, GLuint*)',
+    glGetQueryObjectui64v = 'void (*)(GLuint, GLenum, unsigned long long*)',
 }
 
 -- Loads every entry point; returns the table or nil plus the first missing name.

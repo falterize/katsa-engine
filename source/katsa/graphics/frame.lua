@@ -147,6 +147,7 @@ end
 function G.getStats(into)
     local out = into or {}
     out.drawcalls = stats.drawcalls
+    out.gpumilliseconds = stats.gpuMilliseconds
     out.drawcallsbatched = stats.drawcallsbatched
     out.canvasswitches = stats.canvasswitches
     out.shaderswitches = stats.shaderswitches
@@ -179,10 +180,62 @@ local function readBackbuffer()
     return data
 end
 
+-- GPU time per frame with a ring of timer queries: one measures the frame being drawn, finished
+-- ones are read a few frames later so reading never stalls the pipeline. Missing on GLES.
+local GPU_TIME_ELAPSED, GPU_AVAILABLE = 0x88BF, 0x8867
+local timer = { queries = nil, head = 1, active = false, pending = {} }
+local RING = 4
+
+local function timerReady()
+    if timer.queries == nil then
+        timer.queries = false
+        if gl.glGenQueries and gl.glBeginQuery and gl.glEndQuery and gl.glGetQueryObjectui64v then
+            local ids = ffi.new('GLuint[?]', RING)
+            gl.glGenQueries(RING, ids)
+            timer.queries = ids
+            timer.available = ffi.new('GLuint[1]')
+            timer.nanoseconds = ffi.new('unsigned long long[1]')
+        end
+    end
+    return timer.queries
+end
+
+local function gpuTimerEnd()
+    if timer.active then
+        gl.glEndQuery(GPU_TIME_ELAPSED)
+        timer.active = false
+    end
+end
+
+local function gpuTimerBegin()
+    local queries = timerReady()
+    if not queries then
+        return
+    end
+    -- Read every finished query first (oldest results arrive a few frames late).
+    for slot = 0, RING - 1 do
+        if timer.pending[slot] then
+            gl.glGetQueryObjectuiv(queries[slot], GPU_AVAILABLE, timer.available)
+            if timer.available[0] ~= 0 then
+                gl.glGetQueryObjectui64v(queries[slot], 0x8866, timer.nanoseconds)
+                stats.gpuMilliseconds = tonumber(timer.nanoseconds[0]) / 1e6
+                timer.pending[slot] = nil
+            end
+        end
+    end
+    local slot = timer.head
+    if not timer.pending[slot] then
+        gl.glBeginQuery(GPU_TIME_ELAPSED, queries[slot])
+        timer.active, timer.pending[slot] = true, true
+        timer.head = (slot + 1) % RING
+    end
+end
+
 function G.present()
     State.requireReady()
     State.flush()
     assert(not S.canvases, 'present cannot be called while a Canvas is active.')
+    gpuTimerEnd()
     if #State.screenshots > 0 then
         local pending = State.screenshots
         State.screenshots = {}
@@ -196,6 +249,7 @@ function G.present()
         end
     end
     Core.platform:swap()
+    gpuTimerBegin()
     Core.collect()
     stats.drawcalls, stats.drawcallsbatched, stats.canvasswitches, stats.shaderswitches = 0, 0, 0, 0
     applyViewport()

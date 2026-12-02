@@ -106,6 +106,9 @@ function Statistics.new(scene, parent)
     add(definitions, 'drawcalls', 'Draw calls', nil, function(c)
         return c.graphics.drawcalls
     end)
+    add(definitions, 'gpu', 'GPU frame time (timer query)', 'ms', function(c)
+        return c.graphics.gpumilliseconds
+    end)
     add(definitions, 'texture', 'Texture memory', 'MB', function(c)
         return c.graphics.texturememory / 1048576
     end)
