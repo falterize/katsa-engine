@@ -3,7 +3,7 @@
 Per-version notes. Test results and logs for each release live in Git history and tags.
 
 ## v109
-- `katsa.window.setCoversTaskbar(false)` (Windows): sets the shell's NonRudeHWND property so the taskbar is not hidden for this window and is not recalculated on every size change (the shrink made the taskbar come and go). appShowcase uses it at Start.
+- `katsa.window.setBounds(x, y, w, h)`: position and size in one operation (on Windows one `SetWindowPos` with NOZORDER and NOACTIVATE). SDL's setSize and setPosition each re-apply the z-order and leave the window half-changed in between; animating a window through them flickered and made the taskbar come and go. appShowcase uses it for the shrink and the jump.
 - appShowcase: closing the application no longer restores the old window size first (the window flashed bigger for a moment before it closed); the shrink moves its edges only inwards so rounding cannot flip the display-cover state back and forth (taskbar flicker); every exit goes through one `quit`.
 - appShowcase shrinks with the position call before the size call, so the window keeps covering the display until the last moment (the taskbar flickered because each frame passed through a half-moved, non-covering state).
 - Fullscreen: `Platform:setFullscreen` raises the window after entering fullscreen so Windows keeps the taskbar hidden (reported flicker, see TODO).

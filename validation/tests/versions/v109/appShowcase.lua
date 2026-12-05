@@ -40,7 +40,6 @@ end
 
 function Module.run(self)
     timeline(self)
-    self:check(type(katsa.window.setCoversTaskbar(true)) == 'boolean', 'setCoversTaskbar answers whether it was applied')
     local scene, err = self.manager:switch(require('source.runtime.game').new, 'appShowcase')
     assert(scene, err)
     local state = scene.state or scene.package.instance
@@ -49,6 +48,10 @@ function Module.run(self)
         quits = quits + 1
     end
     local desktopWidth = katsa.window.getDesktopSize()
+    local x, y = katsa.window.getPosition()
+    local width, height = katsa.window.getSize()
+    katsa.window.setBounds(x, y, width, height)
+    self:check(katsa.window.getSize() == width, 'setBounds keeps a window that is already there')
     local mode = katsa.window.getFullscreen()
     self:check(katsa.window.isBorderless() and not mode, 'The scene opens as a borderless window over the display')
     state:start()
