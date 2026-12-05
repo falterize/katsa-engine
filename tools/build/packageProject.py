@@ -17,6 +17,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import appInfo  # noqa: E402
+import icons  # noqa: E402
 import packageKatsa  # noqa: E402
 import peResources  # noqa: E402
 import platformPackage  # noqa: E402
@@ -67,7 +68,7 @@ def main():
     if args.host and args.platform == 'windows':
         name += '.exe'
     target = args.output / (name if args.host else name + '.katsa')
-    icon = args.icon or (root / info['icon'] if info['icon'] else root / 'assets' / 'branding' / 'icon.png')
+    icon = icons.choose(root, info, args.icon)
     host_bytes = None
     if args.host and args.platform == 'windows':
         # The icon and version resources go into the host first; the archive is appended after.

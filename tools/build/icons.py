@@ -13,10 +13,22 @@ from io import BytesIO
 
 from PIL import Image
 
+DEFAULT_ICON = Path(__file__).resolve().parents[2] / 'assets' / 'branding' / 'icon.png'
 ICO_SIZES = [16, 24, 32, 48, 64, 128, 256]
 ANDROID = {'mdpi': 48, 'hdpi': 72, 'xhdpi': 96, 'xxhdpi': 144, 'xxxhdpi': 192}
 # type code -> pixel size of the PNG stored in the .icns
 ICNS = [(b'icp4', 16), (b'icp5', 32), (b'icp6', 64), (b'ic07', 128), (b'ic08', 256), (b'ic09', 512), (b'ic10', 1024)]
+
+
+def choose(project: Path, info: dict, override: Path | None = None) -> Path:
+    """The icon to package: the command-line override, `app.icon` of the project, the engine icon."""
+    if override:
+        return override
+    if info['icon'] and (project / info['icon']).is_file():
+        return project / info['icon']
+    if info['icon']:
+        print(f"note: icon {project / info['icon']} not found, using the engine icon")
+    return DEFAULT_ICON
 
 
 def load(path: Path) -> Image.Image:

@@ -6,19 +6,27 @@
              executable by peResources.py when the host carries the placeholder resources)
 """
 
+from contextlib import contextmanager
 from pathlib import Path
 from xml.sax.saxutils import escape
 import shutil
+import tempfile
 
 import icons
+
+
+@contextmanager
+def icon_set(icon_source: Path):
+    """The generated icon files (icons.build) in a scratch folder that is removed afterwards."""
+    with tempfile.TemporaryDirectory() as scratch:
+        yield icons.build(icon_source, Path(scratch))
 
 
 def linux(executable: Path, info: dict, icon_source: Path, output: Path) -> Path:
     output.mkdir(parents=True, exist_ok=True)
     name = executable.name
-    built = icons.build(icon_source, output / '.icons')
-    shutil.copy(built['png'], output / f'{name}.png')
-    shutil.rmtree(output / '.icons')
+    with icon_set(icon_source) as built:
+        shutil.copy(built['png'], output / f'{name}.png')
     (output / f'{name}.desktop').write_text(
         '[Desktop Entry]\nType=Application\n'
         f"Name={info['product']}\nComment={info['description']}\n"
@@ -36,9 +44,8 @@ def macos(executable: Path, info: dict, icon_source: Path, output: Path) -> Path
     resources.mkdir(parents=True, exist_ok=True)
     shutil.copy(executable, macos_dir / name)
     (macos_dir / name).chmod(0o755)
-    built = icons.build(icon_source, output / '.icons')
-    shutil.copy(built['icns'], resources / 'icon.icns')
-    shutil.rmtree(output / '.icons')
+    with icon_set(icon_source) as built:
+        shutil.copy(built['icns'], resources / 'icon.icns')
     values = {
         'CFBundleName': info['product'],
         'CFBundleDisplayName': info['product'],
@@ -63,7 +70,6 @@ def macos(executable: Path, info: dict, icon_source: Path, output: Path) -> Path
 
 
 def windows(executable: Path, info: dict, icon_source: Path, output: Path) -> Path:
-    built = icons.build(icon_source, output / '.icons')
-    shutil.copy(built['ico'], output / f'{executable.stem}.ico')
-    shutil.rmtree(output / '.icons')
+    with icon_set(icon_source) as built:
+        shutil.copy(built['ico'], output / f'{executable.stem}.ico')
     return output / f'{executable.stem}.ico'

@@ -145,10 +145,7 @@ def write_app_info(game, project=None):
         # The manifest always points at @mipmap/ic_launcher, so the engine icon must exist.
         print(f'note: {problem}; the APK keeps the default name and the engine icon')
         info = None
-    icon = folder / info['icon'] if info and info['icon'] else ROOT / 'assets' / 'branding' / 'icon.png'
-    if not icon.is_file():
-        print(f'note: icon {icon} not found, using the engine icon')
-        icon = ROOT / 'assets' / 'branding' / 'icon.png'
+    icon = icons.choose(folder, info) if info else icons.DEFAULT_ICON
     built = icons.build(icon, HERE / 'build' / 'icons')
     for density in icons.ANDROID:
         target = HERE / 'app' / 'src' / 'main' / 'res' / f'mipmap-{density}'

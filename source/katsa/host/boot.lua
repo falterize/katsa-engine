@@ -283,11 +283,15 @@ local function run(host)
 
     -- The icon comes from conf.app.icon (the engine's own icon when there is none).
     local iconOk, iconErr = pcall(function()
-        katsa.app.configure(conf.identity and conf or { identity = config.identity, title = config.window and config.window.title })
+        katsa.app.configure({
+            identity = config.identity,
+            title = config.window and config.window.title,
+            app = conf.app,
+        })
         katsa.app.setIcon()
     end)
     if not iconOk then
-        katsa.log.warn('Could not set the application icon: ' .. tostring(iconErr), 'app')
+        katsa.log.warn('Could not apply conf.app: ' .. tostring(iconErr), 'app')
     end
 
     if platform.getRawMode then
