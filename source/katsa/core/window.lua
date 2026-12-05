@@ -242,7 +242,14 @@ end
 
 -- mode: false/true or 'desktop' (borderless at desktop size) / 'exclusive'.
 function Window.setFullscreen(mode)
-    return platform:setFullscreen(mode)
+    local ok = platform:setFullscreen(mode)
+    -- The mode change makes the compositor discard the window contents, sometimes more than once,
+    -- and a change to the same size sends no resize: queue one so the loop redraws a few frames.
+    if ok and katsa.event then
+        local w, h = platform:getMode()
+        katsa.event.push('resize', w, h)
+    end
+    return ok
 end
 
 function Window.isFullscreen()
