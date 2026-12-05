@@ -89,6 +89,7 @@ function Module.run(self)
     self:check(quits == 1 and warnings == 0, 'The click reaches the close button, which quits once')
     self.manager:switch(require('source.runtime.menu').new)
     self:check(katsa.window.getOpacity() == 1, 'Leaving the scene restores the opacity')
+    self:check(katsa.window.getSize() == 520, 'Closing the application does not put the old window size back')
 end
 
 return Module

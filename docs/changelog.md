@@ -3,6 +3,7 @@
 Per-version notes. Test results and logs for each release live in Git history and tags.
 
 ## v109
+- appShowcase: closing the application no longer restores the old window size first (the window flashed bigger for a moment before it closed); the shrink moves its edges only inwards so rounding cannot flip the display-cover state back and forth (taskbar flicker); every exit goes through one `quit`.
 - appShowcase shrinks with the position call before the size call, so the window keeps covering the display until the last moment (the taskbar flickered because each frame passed through a half-moved, non-covering state).
 - Fullscreen: `Platform:setFullscreen` raises the window after entering fullscreen so Windows keeps the taskbar hidden (reported flicker, see TODO).
 - appShowcase window: the show starts from a borderless window overhanging the display by 2 px (still hides the taskbar, but not exactly screen sized) and sends only changed sizes and positions to the OS. README: Credits has an AI assistance table (Codex, Claude).
