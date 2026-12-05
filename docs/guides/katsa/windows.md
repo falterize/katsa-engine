@@ -29,7 +29,7 @@ and cannot be verified in the development sandbox: confirm on the target system.
 | `setResizable(b)`, `isResizable()` | Resizing by the user |
 | `setFullscreen(false / true / 'exclusive')`, `isFullscreen()`, `getFullscreen()` (false / 'desktop' / 'exclusive'), `toggleFullscreen()` | Fullscreen |
 | `setAlwaysOnTop(b)`, `center()`, `setPosition(x, y)`, `getPosition()` | Placement |
-| `setBounds(x, y, w, h)` | Position and size in one operation. Use it instead of `setPosition` + `setSize` when both change every frame: on Windows each of those calls re-applies the z-order and leaves the window half-changed in between, which flickers and makes the taskbar come and go |
+| `setBounds(x, y, w, h)`, `getBounds()` | Position and size in one operation. Use it instead of `setPosition` + `setSize` when both change every frame: on Windows each of those calls re-applies the z-order and leaves the window half-changed in between, which flickers and makes the taskbar come and go |
 
 **F11** (and Alt+Enter) toggles fullscreen in every scene; remove the check in
 `source/engine/scenes/bootstrap.lua` (`katsa.keypressed`) to disable it, or call
@@ -69,7 +69,9 @@ when the position did not change, and prefer `runScene` below, which already lim
 
 | Call | Meaning |
 | --- | --- |
-| `katsa.window.create(w, h, flags)` | flags: `title x y resizable borderless alwaysontop owner hidden opacity fullscreen minwidth minheight` |
+| `katsa.window.create(w, h, flags)` | flags: `id title x y resizable borderless alwaysontop owner hidden opacity fullscreen minwidth minheight` |
+| `katsa.window.get(id)`, `katsa.window.getIds()`, `window:getId()` | Windows by id (below) |
+| `setBounds(x, y, w, h)`, `getBounds()` | Position and size in one operation, as for the main window |
 | `window:draw(fn)` | Render into the window and present |
 | `setPosition(x, y)`, `getPosition()`, `center()` | Raw pixel position on the desktop |
 | `setSize(w, h)`, `getSize()`, `setMinimumSize`, `getMinimumSize` | Raw pixel size |
@@ -87,6 +89,26 @@ Desktop geometry for placing windows anywhere on the screen: `katsa.window.getDe
 and moved at any time; a program that imitates a pop-up or a "virus" window that follows the
 player, jumps around the desktop or grows can simply call `setPosition` / `setSize` every frame
 (see the cost note above).
+
+## Windows by id
+
+Give a window an `id` (a string, a number or any other value) and control it from anywhere
+without keeping the object:
+
+```lua
+katsa.window.create(260, 170, { id = 'tools', title = 'Tools' })
+katsa.window.create(180, 120, { id = 7 })
+
+katsa.window.get('tools'):setBounds(300, 200, 260, 170)   -- move and resize in one call
+katsa.window.get(7):setTitle('Seven')
+katsa.window.get('main'):setBounds(0, 0, 1280, 720)       -- the main window answers the same calls
+local x, y, w, h = katsa.window.get():getBounds()          -- no id is the main window
+```
+
+`get` returns nil for an unknown or closed id; an id that is already used is refused by `create`
+(it returns nil and a message), and `'main'` is the main window's id. A closed window frees its
+id. `katsa.window.getIds()` lists the open ones, `'main'` first. `setBounds` sends nothing to the
+system when the rectangle is already the current one.
 
 ## A scene in its own window
 

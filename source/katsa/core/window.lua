@@ -155,13 +155,69 @@ end
 -- Creates another window on the same graphics context. flags: title, x, y, resizable, borderless,
 -- alwaysontop, hidden, opacity, fullscreen, minwidth/minheight, owner (default true: the window
 -- stays above the main window without being topmost). Returns the window, or nil and a message.
+local MAIN_ID = 'main'
+local named = {} -- id -> extra window made with `create(..., { id = ... })`
+
+-- The main window as an object, so it answers the same method calls as an extra window:
+-- `katsa.window.get('main'):setBounds(...)` is `katsa.window.setBounds(...)`.
+local mainWindow = setmetatable({}, {
+    __index = function(_, key)
+        if key == 'getId' then
+            return function()
+                return MAIN_ID
+            end
+        end
+        local call = Window[key]
+        if type(call) ~= 'function' then
+            return nil
+        end
+        return function(_, ...)
+            return call(...)
+        end
+    end,
+})
+
 function Window.create(width, height, flags)
     assert(platform and mode.open, 'Open the main window before creating another one')
+    local id = flags and flags.id
+    if id ~= nil and (id == MAIN_ID or Window.get(id)) then
+        return nil, 'The window id ' .. tostring(id) .. ' is already used'
+    end
     local record, message = platform:createWindow(width, height, flags)
     if not record then
         return nil, message
     end
-    return require('./subWindow').new(platform, record, flags and flags.title)
+    local window = require('./subWindow').new(platform, record, flags and flags.title, id)
+    if id ~= nil then
+        named[id] = window
+    end
+    return window
+end
+
+-- The window with this id: the id given in `create` flags (a string, number or any other value),
+-- or 'main' (the default) for the main window. The returned object has the same methods for both
+-- (`window:setBounds(...)`, `window:getSize()`...). Returns nil for an unknown or closed window.
+function Window.get(id)
+    if id == nil or id == MAIN_ID then
+        return mainWindow
+    end
+    local window = named[id]
+    if window and not window:isOpen() then
+        named[id] = nil -- closed: the id is free again
+        window = nil
+    end
+    return window
+end
+
+-- The ids of the open windows, 'main' first.
+function Window.getIds()
+    local ids = { MAIN_ID }
+    for id in pairs(named) do
+        if Window.get(id) then
+            ids[#ids + 1] = id
+        end
+    end
+    return ids
 end
 
 -- Displays: raw-pixel bounds of display `index` (0 based, the primary by default) as x, y, width,
@@ -271,6 +327,10 @@ end
 -- half-changed in between, and on Windows each one re-applies the z-order.
 function Window.setBounds(x, y, width, height)
     platform:setBounds(x, y, width, height)
+end
+
+function Window.getBounds()
+    return platform:getBounds()
 end
 
 function Window.setAlwaysOnTop(onTop)
