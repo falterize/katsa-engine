@@ -1,9 +1,9 @@
-"""Reads the `app` block of a project's conf.lua with the same defaults as `katsa.app`.
+"""Reads the `app` block of a project's conf.lua with the same rules the running game uses.
 
     python tools/build/appInfo.py [project folder]      (prints the resolved settings as JSON)
 
-The conf file is evaluated by LuaJIT (the same interpreter the engine runs), so any valid conf.lua
-works. Defaults mirror source/katsa/core/app.lua.
+LuaJIT evaluates conf.lua and the shared resolver source/katsa/core/appInfo.lua, so the defaults
+live in one place. `luajit` must be on PATH (or passed to read()).
 """
 
 from pathlib import Path
@@ -13,54 +13,44 @@ import shutil
 import subprocess
 import sys
 
-LUA = r"""
-local chunk = assert(loadfile(arg[1]))
-local conf = chunk()
-local app = conf.app or {}
-local out = { identity = conf.identity, title = conf.title, version = conf.version }
-for key, value in pairs(app) do out['app_' .. key] = value end
-local parts = {}
-for key, value in pairs(out) do parts[#parts + 1] = key .. '\t' .. tostring(value) end
-io.write(table.concat(parts, '\n'))
+ROOT = Path(__file__).resolve().parents[2]
+
+# argv: conf.lua path (empty: no conf), repository root. Prints `key<TAB>value` lines.
+LUA = """
+package.path = arg[2] .. '/?.lua;' .. package.path
+local conf = arg[1] ~= '' and assert(loadfile(arg[1]))() or {}
+local info, problems = require('source.katsa.core.appInfo').resolve(conf)
+for key, value in pairs(info) do io.write(key, '\\t', value, '\\n') end
+for _, problem in ipairs(problems) do io.stderr:write(problem, '\\n') end
 """
 
 
-def numeric_version(text: str) -> str:
-    numbers = [str(min(int(n), 65535)) for n in re.findall(r'\d+', text)][:4]
-    return '.'.join(numbers + ['0'] * (4 - len(numbers)))
-
-
 def read(project: Path, luajit: str | None = None) -> dict:
+    """The resolved settings of `project`/conf.lua (defaults only when there is no conf.lua)."""
+    exe = luajit or shutil.which('luajit')
+    if exe is None:
+        raise RuntimeError('luajit is required to read conf.lua (pass --luajit or add it to PATH)')
     conf = project / 'conf.lua'
-    raw = {}
-    if conf.is_file():
-        exe = luajit or shutil.which('luajit')
-        if exe is None:
-            raise RuntimeError('luajit is required to read conf.lua (pass --luajit or add it to PATH)')
-        result = subprocess.run([exe, '-e', LUA.replace('arg[1]', repr(str(conf)))], capture_output=True, text=True)
-        if result.returncode != 0:
-            raise RuntimeError(f'Cannot read {conf}: {result.stderr.strip()}')
-        for line in result.stdout.split('\n'):
-            key, _, value = line.partition('\t')
-            if key:
-                raw[key] = value
-    identity = raw.get('identity') or 'katsa-game'
-    version = raw.get('app_version') or raw.get('version') or '1.0.0'
-    get = lambda key, default='': raw.get('app_' + key, default)
-    return {
-        'product': get('product', raw.get('title') or 'Katsa Game'),
-        'assemblyName': get('assemblyName', identity),
-        'company': get('company'),
-        'description': get('description'),
-        'copyright': get('copyright'),
-        'trademark': get('trademark'),
-        'version': version,
-        'informationalVersion': get('informationalVersion', version),
-        'fileVersion': get('fileVersion', numeric_version(version)),
-        'assemblyVersion': get('assemblyVersion', numeric_version(version)),
-        'packageId': get('packageId', 'com.katsa.' + re.sub(r'[^a-z0-9]+', '', identity.lower())),
-        'icon': get('icon', None) or None,
-    }
+    conf_path = str(conf) if conf.is_file() else ''
+    command = [exe, '-e', f'arg = {{ [1] = {conf_path!r}, [2] = {str(ROOT)!r} }}\n' + LUA]
+    result = subprocess.run(command, capture_output=True, text=True)
+    if result.returncode != 0:
+        raise RuntimeError(f'Cannot read {project / "conf.lua"}: {result.stderr.strip()}')
+    if result.stderr:
+        print(result.stderr.strip(), file=sys.stderr)
+    info = {}
+    for line in result.stdout.split('\n'):
+        key, _, value = line.partition('\t')
+        if key:
+            info[key] = value
+    info['icon'] = info.get('icon') or None
+    return info
+
+
+def numeric_version(text: str) -> list[int]:
+    """'1.2.3' -> [1, 2, 3, 0] (four numbers, as a Windows version resource wants)."""
+    numbers = [min(int(n), 65535) for n in re.findall(r'\d+', text)][:4]
+    return numbers + [0] * (4 - len(numbers))
 
 
 def file_name(info: dict) -> str:
@@ -69,5 +59,4 @@ def file_name(info: dict) -> str:
 
 
 if __name__ == '__main__':
-    folder = Path(sys.argv[1]) if len(sys.argv) > 1 else Path('.')
-    print(json.dumps(read(folder), indent=2))
+    print(json.dumps(read(Path(sys.argv[1]) if len(sys.argv) > 1 else Path('.')), indent=2))

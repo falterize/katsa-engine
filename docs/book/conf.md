@@ -60,7 +60,7 @@ The `app` block describes the program the way .NET's `Product`, `Company`, `Asse
 | `assemblyName` | `identity` | file name of the executable (`MyGame.exe`, `MyGame.app`, `MyGame.apk`) |
 | `company`, `description` | empty | Windows file properties, `.desktop` comment |
 | `copyright`, `trademark` | empty | Windows `LegalCopyright` / `LegalTrademarks`, macOS copyright line |
-| `version` | `conf.version` or `1.0.0` | shown version (Android `versionName`, macOS short version) |
+| `version` | `1.0.0` | shown version (Android `versionName`, macOS short version) |
 | `informationalVersion` | `version` | free text such as `1.0.9-beta+5` |
 | `fileVersion`, `assemblyVersion` | `version` as `a.b.c.d` | Windows numeric versions |
 | `packageId` | `com.katsa.<identity>` | macOS bundle id, Android application id |

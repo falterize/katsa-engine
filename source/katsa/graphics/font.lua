@@ -4,6 +4,7 @@ local Core = require('source.katsa.graphics.core')
 local Texture = require('source.katsa.graphics.texture')
 local ImageModule = require('source.katsa.image')
 local nativeLib = require('source.katsa.core.nativeLib')
+local RuntimeAsset = require('source.katsa.core.runtimeAsset')
 
 local Font = {}
 local Methods = {}
@@ -15,18 +16,8 @@ local defaultData
 local function defaultFontData()
     if not defaultData then
         local FS = require('source.katsa.core.filesystem')
-        local host = rawget(_G, 'katsa_host')
         local relative = 'assets/fonts/engine/DejaVuSans.ttf'
-        defaultData = host and host.read and host.read(relative)
-        if not defaultData then
-            local source = debug.getinfo(1, 'S').source:gsub('^@', '')
-            local directory = source:match('^(.*)[/\\][^/\\]*$') or '.'
-            local file = io.open(directory .. '/../../../' .. relative, 'rb')
-            if file then
-                defaultData = file:read('*a')
-                file:close()
-            end
-        end
+        defaultData = RuntimeAsset.read(relative)
         defaultData = defaultData or (FS.getInfo(relative, 'file') and FS.read(relative))
         assert(defaultData, 'The default font is missing from the katsa runtime')
     end

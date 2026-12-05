@@ -66,7 +66,7 @@ def main():
     check(tree[24][1][0x409] == MANIFEST, 'the manifest resource is kept')
     group = tree[pr.RT_GROUP_ICON][1][pr.LANGUAGE]
     count = struct.unpack_from('<H', group, 4)[0]
-    check(count == len(pr.ICON_SIZES) and set(tree[pr.RT_ICON]) == set(range(1, count + 1)), 'one RT_ICON per group entry')
+    check(count == len(pr.icons.ICO_SIZES) and set(tree[pr.RT_ICON]) == set(range(1, count + 1)), 'one RT_ICON per group entry')
     check(all(png[:8] == b'\x89PNG\r\n\x1a\n' for lang in tree[pr.RT_ICON].values() for png in lang.values()), 'icons are stored as PNG')
     version = tree[pr.RT_VERSION][1][pr.LANGUAGE]
     check(struct.unpack_from('<H', version, 0)[0] == len(version) and b'T\0e\0s\0t\0 \0G\0a\0m\0e\0' in version, 'VERSIONINFO length and product name')

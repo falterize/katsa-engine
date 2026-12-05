@@ -15,9 +15,12 @@ import json
 import struct
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import appInfo  # noqa: E402
+import icons  # noqa: E402
+
 RT_ICON, RT_GROUP_ICON, RT_VERSION = 3, 14, 16
 LANGUAGE = 0x0409  # English (US); the string table below is 040904b0
-ICON_SIZES = [16, 24, 32, 48, 64, 128, 256]
 
 
 class PeError(Exception):
@@ -43,7 +46,7 @@ class Pe:
         self.opt = self.pe + 24
         magic = struct.unpack_from('<H', self.data, self.opt)[0]
         if magic not in (0x10B, 0x20B):
-            raise PeError('Unknown optional header magic %#x' % magic)
+            raise PeError(f'Unknown optional header magic {magic:#x}')
         self.directories = self.opt + (0x60 if magic == 0x10B else 0x70)
         self.sections_at = self.opt + optional_size
         self.section_alignment, self.file_alignment = struct.unpack_from('<II', self.data, self.opt + 32)
@@ -64,7 +67,7 @@ class Pe:
         for section in self.sections():
             if section['va'] <= rva < section['va'] + max(section['vsize'], section['raw_size']):
                 return section['raw_at'] + rva - section['va']
-        raise PeError('RVA %#x is outside every section' % rva)
+        raise PeError(f'RVA {rva:#x} is outside every section')
 
     def resource_directory(self):
         return struct.unpack_from('<II', self.data, self.directories + 2 * 8)
@@ -116,9 +119,8 @@ def write_tree(tree: dict, section_va: int) -> bytes:
         return sorted((k for k in keys if isinstance(k, str)), key=str.upper) + sorted(k for k in keys if isinstance(k, int))
 
     # Layout: all directories, then the name strings, then the data entries, then the data.
-    directories, strings, leaves, blobs = [], BytesIO(), [], []
+    strings = BytesIO()
     root_keys = ordered(tree)
-    plan = []  # (offset, count named, count ids, [(key, target kind, ref)])
     size = 16 + 8 * len(root_keys)
     type_offsets, name_offsets = {}, {}
     for type_key in root_keys:
@@ -179,7 +181,7 @@ def write_tree(tree: dict, section_va: int) -> bytes:
 def store_tree(pe: Pe, tree: dict) -> bytes:
     """Returns the executable with `tree` as its resources."""
     sections = pe.sections()
-    old_rva, old_size = pe.resource_directory()
+    old_rva = pe.resource_directory()[0]
     last = max(sections, key=lambda s: s['raw_at'])
     old = next((s for s in sections if old_rva and s['va'] <= old_rva < s['va'] + max(s['vsize'], s['raw_size'])), None)
     data = pe.data
@@ -213,13 +215,10 @@ def store_tree(pe: Pe, tree: dict) -> bytes:
 
 def icon_resources(png_path: Path):
     """(RT_ICON entries {id: png bytes}, RT_GROUP_ICON bytes)."""
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
-    import icons
-
     image = icons.load(png_path)
     entries = {}
-    group = struct.pack('<HHH', 0, 1, len(ICON_SIZES))
-    for index, size in enumerate(ICON_SIZES, 1):
+    group = struct.pack('<HHH', 0, 1, len(icons.ICO_SIZES))
+    for index, size in enumerate(icons.ICO_SIZES, 1):
         png = icons.png_bytes(image, size)
         entries[index] = png
         group += struct.pack('<BBBBHHIH', size % 256, size % 256, 0, 0, 1, 32, len(png), index)
@@ -240,15 +239,8 @@ def _block(key: str, value: bytes, children: bytes, text: bool, value_length: in
     return struct.pack('<H', len(body)) + body[2:]
 
 
-def numeric(text: str):
-    numbers = []
-    for part in ''.join(c if c.isdigit() else ' ' for c in text).split():
-        numbers.append(min(int(part), 65535))
-    return (numbers + [0] * 4)[:4]
-
-
 def version_info(info: dict, file_name: str) -> bytes:
-    file_version, product_version = numeric(info['fileVersion']), numeric(info['version'])
+    file_version, product_version = appInfo.numeric_version(info['fileVersion']), appInfo.numeric_version(info['version'])
     fixed = struct.pack(
         '<IIIIIIIIIIIII', 0xFEEF04BD, 0x00010000,
         file_version[0] << 16 | file_version[1], file_version[2] << 16 | file_version[3],
