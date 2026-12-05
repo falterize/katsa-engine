@@ -160,7 +160,9 @@ local named = {} -- id -> extra window made with `create(..., { id = ... })`
 
 -- The main window as an object, so it answers the same method calls as an extra window:
 -- `katsa.window.get('main'):setBounds(...)` is `katsa.window.setBounds(...)`.
-local mainWindow = setmetatable({}, {
+local CHAINING = { center = true, minimize = true, maximize = true, restore = true, focus = true }
+local mainWindow
+mainWindow = setmetatable({}, {
     __index = function(_, key)
         if key == 'getId' then
             return function()
@@ -170,6 +172,12 @@ local mainWindow = setmetatable({}, {
         local call = Window[key]
         if type(call) ~= 'function' then
             return nil
+        end
+        -- The same chaining as an extra window: changing calls return the window first.
+        if key:find('^set') or CHAINING[key] then
+            return function(_, ...)
+                return mainWindow, call(...)
+            end
         end
         return function(_, ...)
             return call(...)
