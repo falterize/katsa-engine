@@ -22,6 +22,7 @@ return function(test)
         return math.abs(a - b) < 0.0001
     end
     local camera = world:addCamera()
+    world:setCamera(camera)
     camera:update(640, 360)
     local body = world:create(
         'Body3D',

@@ -41,7 +41,7 @@ function R:update(dt)
             end
             self:check(popup.body.length > 0, 'Group editor switches to a populated table view')
         elseif name == 'nightPlayer' then
-            self.scene.camera = self.scene.world:setCamera(self.scene.demo.third, 0.2)
+            self.scene.world:setCamera(self.scene.demo.third, 0.2)
             local old = self.scene.camera
             local p = { old.position[1], old.position[2], old.position[3] }
             local debug = require('source.engine.cameras.debugCamera')

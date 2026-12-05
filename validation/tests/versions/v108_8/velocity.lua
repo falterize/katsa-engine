@@ -15,6 +15,7 @@ local function build()
     settings.gizmos.enabled, settings.shadows.enabled = false, false
     local world = World3D.new(resources, settings)
     local camera = world:addCamera({ position = { 0, 0, 0 }, rotation = { 0, 0, 0 }, drawDistance = 800 })
+    world:setCamera(camera)
     world.environment.sky.enabled = false
     world:create('Mesh3D', {
         name = 'Wall',

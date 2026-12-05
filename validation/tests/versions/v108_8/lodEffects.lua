@@ -32,6 +32,7 @@ local function checkBillboard(self)
     local world = World3D.new(resources, settings)
     Plugins.activate(world, { 'lod' })
     local camera = world:addCamera({ position = { 0, 2, -10 }, rotation = { 0, 0, 0 }, drawDistance = 800 })
+    world:setCamera(camera)
     world.environment.sky.enabled = false
     local renderer = Renderer.new(resources)
     renderer.targetWidth, renderer.targetHeight = 160, 90

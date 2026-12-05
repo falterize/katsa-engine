@@ -28,6 +28,7 @@ local function build()
         rotation = { -22, 0, 0 },
         drawDistance = 2000,
     })
+    world:setCamera(camera)
     world:create('Mesh3D', {
         name = 'Floor',
         position = { 0, -2, 150 },

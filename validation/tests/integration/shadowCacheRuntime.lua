@@ -12,6 +12,7 @@ return function(test)
     settings.lightSettings.cullInvisible = false
     local world = World3D.new(resources, settings)
     local camera = world:addCamera({ position = { 0, 30, -100 } })
+    world:setCamera(camera)
     local renderer = Renderer.new(resources)
     world:create('Mesh3D', {
         name = 'CacheReceiver',

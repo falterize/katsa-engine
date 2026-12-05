@@ -34,7 +34,7 @@ function R:update()
             'Parented first-person camera stays above ground without drift for three seconds'
         )
         local target = scene.demo.third
-        scene.camera = scene.world:setCamera(target, 0.25)
+        scene.world:setCamera(target, 0.25)
         self:check(
             target.right[1] ~= nil,
             'First third-person transition initializes the camera basis'
@@ -108,13 +108,13 @@ function R:update()
         )
         wall:destroy()
         scene.demo.firstController.pitch, scene.demo.firstController.yaw = 0, 0
-        scene.camera = scene.world:setCamera(scene.demo.first, 0.25)
+        scene.world:setCamera(scene.demo.first, 0.25)
         for i = 1, 30 do
             scene:update(1 / 60, 1 / 60)
         end
         self.capture = 'first'
     elseif self.frame == 3 then
-        self.scene.camera = self.scene.world:setCamera(self.scene.demo.third, 0.25)
+        self.scene.world:setCamera(self.scene.demo.third, 0.25)
         for i = 1, 30 do
             self.scene:update(1 / 60, 1 / 60)
         end

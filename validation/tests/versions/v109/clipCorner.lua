@@ -53,6 +53,7 @@ local function renderPanel(class, clip)
     local resources = Resources.new(require('validation.tests.fixtures.manifest'))
     local world = World3D.new(resources, settings)
     local camera = world:addCamera()
+    world:setCamera(camera)
     camera:update(640, 360)
     local support = world:create('Mesh3D', {
         name = 'Support',

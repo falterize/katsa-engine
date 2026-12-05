@@ -93,7 +93,9 @@ Everything else is code in `main.lua` / `scripts/content.lua`, where the scene b
 
 ```lua
 function Scene.create(scene, context)
-    scene.world:addCamera() -- the engine makes no camera; a scene that shows 3D adds its own
+    -- The engine makes no camera: a scene that shows 3D creates one like any node.
+    local world3D = scene.root:find('World3D')
+    world3D.currentCamera = world3D:create('Camera3D', { position = { 0, 20, -60 } })
     scene.resources:define('portrait', 'scene://textures/portrait.jpg')
     scene.world:configure({ ambient = { 120, 120, 135 } })
     scene:createPhysics3D({ backend = 'jolt', unitsPerMeter = 20 })
@@ -101,10 +103,10 @@ function Scene.create(scene, context)
 end
 ```
 
-**Cameras are created in code.** A scene gets no camera by itself. `scene.world:addCamera(settings)`
-makes a `Camera3D` (the first one becomes the active camera; `scene.world:setCamera(camera, seconds)`
-switches). `scene.camera` is only another name for `scene.world.activeCamera`: it is `nil` when the
-scene has none, and assigning a camera to it makes that camera active. A scene without a camera
+**Cameras are nodes.** A scene gets no camera by itself. It creates a `Camera3D` with `create` like any
+other node and makes it the current one with `World3D.currentCamera` (also the inspector field of the
+World3D node); creating a camera never activates it. `scene.camera` is only another name for the
+current camera: it is `nil` when the scene has none and it is read-only. A scene without a camera
 (a menu, a 2D game, a tile editor) skips the whole 3D pass (sky, lights, shadows, culling) and draws
 just its UI, so it pays nothing for 3D, and the joystick and UP/DOWN buttons that steer a 3D camera
 stay hidden. Code that reads `scene.camera` must check for `nil`.

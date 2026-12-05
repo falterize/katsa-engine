@@ -44,6 +44,7 @@ return function(test)
         'Attachment3D visual transform inherits interpolation'
     )
     local camera = world:addCamera()
+    world:setCamera(camera)
     camera:update(640, 360)
     local board = world:create('BillboardUI', {
         name = 'InterpolatedBoard',
@@ -120,6 +121,7 @@ return function(test)
         'Quaternion interpolation crosses the 180 degree boundary through the short rotation arc'
     )
     local attachedCamera = world:addCamera({ position = { 0, 2, 0 } }, body)
+    world:setCamera(attachedCamera)
     attachedCamera:update(640, 360)
     check(
         near(attachedCamera.worldPosition[1], attachedCamera:getRenderWorldPosition()[1]),
