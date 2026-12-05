@@ -217,6 +217,30 @@ function Window.get(id)
     return window
 end
 
+-- Runs `fn` with the plain `katsa.window.*` calls (setBounds, getSize, setTitle...) aimed at the
+-- window with this id, then aims them back. `with` returns what `fn` returns (up to four values):
+--   katsa.window.with('tools', function()
+--       katsa.window.setBounds(300, 200, 260, 170)
+--       katsa.window.setTitle('Tools')
+--   end)
+-- The same aiming is already in place inside `window:draw(fn)` and the callbacks of a scene that
+-- runs in its own window, so such a scene calls katsa.window.* for its own window.
+function Window.with(id, fn)
+    local window = Window.get(id)
+    assert(window, 'No window with the id ' .. tostring(id))
+    local raw = window == mainWindow and (platform.mainWindow or platform.window)
+        or window._record.raw
+    assert(raw, 'The window is closed')
+    local previous = platform.window
+    platform:target(raw)
+    local ok, a, b, c, d = pcall(fn)
+    platform:target(previous)
+    if not ok then
+        error(a, 0)
+    end
+    return a, b, c, d
+end
+
 -- The ids of the open windows, 'main' first.
 function Window.getIds()
     local ids = { MAIN_ID }

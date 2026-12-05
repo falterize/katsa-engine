@@ -70,7 +70,7 @@ when the position did not change, and prefer `runScene` below, which already lim
 | Call | Meaning |
 | --- | --- |
 | `katsa.window.create(w, h, flags)` | flags: `id title x y resizable borderless alwaysontop owner hidden opacity fullscreen minwidth minheight` |
-| `katsa.window.get(id)`, `katsa.window.getIds()`, `window:getId()` | Windows by id (below) |
+| `katsa.window.get(id)`, `katsa.window.getIds()`, `window:getId()`, `katsa.window.with(id, fn)` | Windows by id (below) |
 | `setBounds(x, y, w, h)`, `getBounds()` | Position and size in one operation, as for the main window |
 | `window:draw(fn)` | Render into the window and present |
 | `setPosition(x, y)`, `getPosition()`, `center()` | Raw pixel position on the desktop |
@@ -117,6 +117,20 @@ print(katsa.window.get('tools')
 This holds for every `set...` method, `center`, `minimize`, `maximize`, `restore` and `focus`, on
 extra windows and on `get('main')`. A method that used to report a result (`setFullscreen`,
 `setAlwaysOnTop`, `setOwned`) now returns the window first and the result second.
+
+To work with one window for a while without repeating `get`, aim the plain `katsa.window.*`
+calls at it for the length of a function:
+
+```lua
+katsa.window.with('tools', function()
+    katsa.window.setBounds(300, 200, 260, 170)
+    katsa.window.setTitle('Tools')
+end)
+```
+
+The calls are aimed back afterwards (also when `fn` fails), so engine code that expects the main
+window never sees the switch. The same aiming already happens inside `window:draw(fn)` and in a
+scene that runs in its own window.
 
 `get` returns nil for an unknown or closed id; an id that is already used is refused by `create`
 (it returns nil and a message), and `'main'` is the main window's id. A closed window frees its
