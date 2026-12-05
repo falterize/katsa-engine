@@ -21,6 +21,15 @@ return {
         msaa = 0, depth = 24, stencil = 8,
         highdpi = true, usedpiscale = true,
     },
+    app = {                        -- about the application (see "Application info" below)
+        product = 'My Game', company = 'My Studio', description = 'A small game',
+        copyright = 'Copyright (c) 2026 My Studio', trademark = '',
+        version = '1.0.9', informationalVersion = '1.0.9-beta+5',
+        fileVersion = '1.0.9.0', assemblyVersion = '1.0.0.0',
+        assemblyName = 'MyGame',   -- file name of the executable; default: identity
+        packageId = 'com.mystudio.mygame', -- bundle / Android application id
+        icon = 'icon.png',         -- PNG of the project; default: the engine's icon
+    },
     audio = { mic = false, mixwithsystem = true },
     modules = { physics = true, video = false },
 
@@ -39,6 +48,62 @@ return {
 ```
 
 Menu data (`id`, `category`, `tags`, `description`) lives in the scene's `menu-settings.lua`.
+
+## Application info
+
+The `app` block describes the program the way .NET's `Product`, `Company`, `AssemblyName` and
+`FileVersion` do. Every field is optional and a missing one is derived:
+
+| Field | Default | Used for |
+| --- | --- | --- |
+| `product` | `title` | product name (Windows file properties, macOS bundle name, Android label) |
+| `assemblyName` | `identity` | file name of the executable (`MyGame.exe`, `MyGame.app`, `MyGame.apk`) |
+| `company`, `description` | empty | Windows file properties, `.desktop` comment |
+| `copyright`, `trademark` | empty | Windows `LegalCopyright` / `LegalTrademarks`, macOS copyright line |
+| `version` | `conf.version` or `1.0.0` | shown version (Android `versionName`, macOS short version) |
+| `informationalVersion` | `version` | free text such as `1.0.9-beta+5` |
+| `fileVersion`, `assemblyVersion` | `version` as `a.b.c.d` | Windows numeric versions |
+| `packageId` | `com.katsa.<identity>` | macOS bundle id, Android application id |
+| `icon` | engine icon | window icon and the icon the packager writes for every platform |
+
+Strings are cut at 250 characters. The window icon is set at start-up; the packager
+(`tools/build/packageProject.py`) writes the same values into the executable, so the file
+properties, the taskbar and the Task Manager show them before the game even starts.
+
+### Changing it while the game runs
+
+What the operating system took from the executable (the Task Manager description, version
+resources) is fixed when the file is built. What a running game can change:
+
+```lua
+-- Window icon: an image path of the project or an ImageData
+katsa.app.setIcon('icons/low-health.png')
+katsa.app.setIcon(katsa.image.newImageData(32, 32))
+katsa.app.setIcon()                     -- back to the configured icon
+
+-- Window title (taskbar, alt-tab, and the window list of the Task Manager)
+katsa.app.setTitle('My Game - level 3')
+
+-- Process name (Linux: top, ps, system monitor; Windows and macOS return false)
+katsa.app.setProcessName('mygame-lobby')
+
+-- Read what conf.lua said
+local info = katsa.app.get()
+print(info.product, info.version, info.company)
+```
+
+A title that follows the game state, an icon that shows an alert or a notification count, and a
+name that tells which mode a dedicated server runs in are the usual uses:
+
+```lua
+function scene:update(dt)
+    if self.health < 0.25 and not self.warned then
+        self.warned = true
+        katsa.app.setIcon('icons/danger.png')
+        katsa.app.setTitle('My Game - LOW HEALTH')
+    end
+end
+```
 
 ## Which conf counts
 

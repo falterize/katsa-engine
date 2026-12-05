@@ -14,6 +14,7 @@ local lazy = {
     event = 'source.katsa.core.event',
     system = 'source.katsa.core.system',
     window = 'source.katsa.core.window',
+    app = 'source.katsa.core.app',
     keyboard = 'source.katsa.core.keyboard',
     mouse = 'source.katsa.core.mouse',
     gamepad = 'source.katsa.core.gamepad',

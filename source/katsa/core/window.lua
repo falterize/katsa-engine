@@ -116,6 +116,24 @@ function Window.setTitle(title)
     platform:setTitle(title)
 end
 
+-- Sets the window icon from an ImageData or an image path (any size; the OS scales it).
+function Window.setIcon(source)
+    local data = source
+    if type(source) == 'string' then
+        data = katsa.image.newImageData(source)
+    end
+    local width, height = data:getDimensions()
+    local ok = platform ~= nil and platform:setIcon(data:getFFIPointer(), width, height)
+    if ok then
+        mode.icon = data
+    end
+    return ok == true
+end
+
+function Window.getIcon()
+    return mode.icon
+end
+
 function Window.getTitle()
     return platform.config.title or ''
 end

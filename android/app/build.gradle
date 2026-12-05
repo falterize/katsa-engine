@@ -5,6 +5,13 @@ plugins {
 def abis = (project.findProperty('katsaAbis') ?: 'arm64-v8a,x86_64').split(',').collect { it.trim() }
 def sdlRoot = file('../deps/SDL2')
 
+// prepare.py writes the `app` block of conf.lua here (name, id, version); -P properties still win.
+def appInfo = new Properties()
+def appInfoFile = file('katsa-app.properties')
+if (appInfoFile.exists()) {
+    appInfoFile.withInputStream { appInfo.load(it) }
+}
+
 android {
     namespace 'org.katsa.game'
     compileSdk 34
@@ -13,12 +20,12 @@ android {
     defaultConfig {
         // Change these for your own game, or pass -PkatsaAppId / -PkatsaAppName (the bench APK does,
         // so it installs next to the game instead of replacing it).
-        applicationId project.findProperty('katsaAppId') ?: 'org.katsa.game'
-        manifestPlaceholders = [appLabel: project.findProperty('katsaAppName') ?: 'Katsa Game']
+        applicationId project.findProperty('katsaAppId') ?: appInfo.getProperty('appId', 'org.katsa.game')
+        manifestPlaceholders = [appLabel: project.findProperty('katsaAppName') ?: appInfo.getProperty('appName', 'Katsa Game')]
         minSdk 24
         targetSdk 34
-        versionCode 1
-        versionName '1.0'
+        versionCode appInfo.getProperty('versionCode', '1').toInteger()
+        versionName appInfo.getProperty('versionName', '1.0')
         ndk { abiFilters(*abis) }
         externalNativeBuild {
             cmake {

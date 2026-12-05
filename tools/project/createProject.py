@@ -50,6 +50,7 @@ def create(source: Path, target: Path, name: str, identity: str | None = None,
         shutil.copy2(source / 'docs/AGENTS.md', stage / 'docs/AGENTS.md')
         for category in ('models', 'textures', 'audio', 'shaders', 'fonts'):
             (stage / 'assets' / category).mkdir(exist_ok=True)
+        shutil.copy2(source / 'assets/branding/icon.png', stage / 'assets' / 'icon.png')
         project = stage / 'conf.lua'
         settings = project.read_text(encoding='utf-8')
         settings = settings.replace("'My Game'", repr(name.replace('-', ' ').title()))
