@@ -299,6 +299,19 @@ return function(Platform, K)
         self.window = raw
     end
 
+    -- Runs `fn(...)` with the window calls aimed at `raw`, then aims them back, also when `fn`
+    -- fails. The one place that does this (SubWindow methods and katsa.window.with use it).
+    function Platform:aimed(raw, fn, ...)
+        local previous = self.window
+        self:target(raw)
+        local ok, a, b, c, d = pcall(fn, ...)
+        self:target(previous)
+        if not ok then
+            error(a, 0)
+        end
+        return a, b, c, d
+    end
+
     -- Displays: bounds of display `index` (0 based) in raw pixels, the primary one by default.
     function Platform:getDisplayCount()
         return self.sdl.SDL_GetNumVideoDisplays()

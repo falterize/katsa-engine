@@ -49,6 +49,27 @@ function Process.getLaunchCommand(extra)
     return command
 end
 
+-- Starts another copy of this program on a scene: `source` is a scene id, folder or archive, as
+-- for `--scene`. options: width, height, x, y, title, borderless (the child's window, raw pixels),
+-- args (more game arguments), console and log (as for spawn). Returns a child handle, or nil and a
+-- reason. The child is a program of its own: it shares nothing with this one (no OpenGL context,
+-- no memory) and talks to it only through what both can reach, such as katsa.net.
+function Process.openScene(source, options)
+    options = options or {}
+    local arguments = { '--scene', source }
+    for _, value in ipairs(require('source.katsa.host.windowArguments').build(options)) do
+        arguments[#arguments + 1] = value
+    end
+    for _, value in ipairs(options.args or {}) do
+        arguments[#arguments + 1] = value
+    end
+    local command = Process.getLaunchCommand(arguments)
+    if not command then
+        return nil, 'The command that started this program is not known'
+    end
+    return Process.spawn({ command = command, console = options.console, log = options.log })
+end
+
 function Process.isSupported()
     -- LuaJIT reports Android as Linux, but an app cannot start another copy of itself.
     if require('source.katsa.core.native').os() == 'Android' then

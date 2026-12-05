@@ -90,6 +90,14 @@ and moved at any time; a program that imitates a pop-up or a "virus" window that
 player, jumps around the desktop or grows can simply call `setPosition` / `setSize` every frame
 (see the cost note above).
 
+## A scene in a program of its own
+
+`katsa.process.openScene(source, { width, height, x, y, title, borderless })` starts another copy
+of the program on a scene (see [Starting programs](platform.md#starting-programs)). Choose it when
+the second window is a tool or a separate game: it shares nothing with the main program, so it
+cannot slow or crash it. Choose `window:runScene` when the scene must live inside the program
+(shared GL context and resources, the window closes with the main one, it stays above it).
+
 ## Windows by id
 
 Give a window an `id` (a string, a number or any other value) and control it from anywhere
