@@ -145,6 +145,12 @@ return function(Platform, K)
         local visible = self:isCursorVisible()
         local ok = self.sdl.SDL_SetWindowFullscreen(self.window, flag) == 0
         self.rawSize = nil
+        -- Windows shows the taskbar over a fullscreen window that is not the foreground one, and
+        -- the mode change can leave the window briefly behind it: raise it so the taskbar stays
+        -- hidden instead of flickering in and out.
+        if ok and flag ~= 0 then
+            self.sdl.SDL_RaiseWindow(self.window)
+        end
         -- Windows can drop the cursor image and its visibility when the window changes mode; set
         -- both again (the scene's own cursor when it chose one, otherwise the system arrow).
         self.sdl.SDL_SetCursor(self.activeCursor or self.sdl.SDL_GetDefaultCursor())
