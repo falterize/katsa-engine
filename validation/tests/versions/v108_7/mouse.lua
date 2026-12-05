@@ -1,4 +1,4 @@
--- katsa.mouse parity with Love2D: setPosition, grab, visibility and system cursors.
+-- katsa.mouse: setPosition, grab, visibility and system cursors.
 local Module = {}
 
 function Module.run(self)

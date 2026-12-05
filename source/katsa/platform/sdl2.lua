@@ -84,6 +84,7 @@ int SDL_GetDisplayDPI(int index, float* ddpi, float* hdpi, float* vdpi);
 int SDL_SetRelativeMouseMode(int enabled);
 int SDL_GetRelativeMouseMode(void);
 uint32_t SDL_GetMouseState(int* x, int* y);
+uint32_t SDL_GetGlobalMouseState(int* x, int* y);
 void SDL_StartTextInput(void);
 void SDL_StopTextInput(void);
 void SDL_SetTextInputRect(const SDL_Rect* rect);
@@ -452,6 +453,15 @@ function Platform:getMousePosition()
     return px / scale, py / scale
 end
 
+-- Where the operating system's pointer is on the desktop, in raw pixels. Unlike getMousePosition
+-- it is not what the window last saw: it is right when the pointer is outside the window or was
+-- just moved by the program.
+function Platform:getScreenMousePosition()
+    local x, y = self.rects[1], self.rects[2]
+    self.sdl.SDL_GetGlobalMouseState(x, y)
+    return x[0], y[0]
+end
+
 function Platform:isScancodeDown(name)
     local code = Keys.scancodeByName[name]
     if not code then
@@ -489,7 +499,7 @@ function Platform:getMouseGrab()
     return self.sdl.SDL_GetWindowGrab(self.window) ~= 0
 end
 
--- SDL_SystemCursor ids by Love2D's cursor names.
+-- SDL_SystemCursor ids by name.
 local SYSTEM_CURSORS = {
     arrow = 0, ibeam = 1, wait = 2, crosshair = 3, waitarrow = 4, sizenwse = 5, sizenesw = 6,
     sizewe = 7, sizens = 8, sizeall = 9, no = 10, hand = 11,

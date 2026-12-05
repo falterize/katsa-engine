@@ -92,8 +92,8 @@ local info = katsa.app.get()
 print(info.product, info.version, info.company)
 ```
 
-The scene `appShowcase` of the examples plays all of it: the window shrinks from borderless
-fullscreen, its title, icon and process name change every 0.12 s, it jumps, stretches and fades,
+The scene `appShowcase` of the examples plays all of it: the window shrinks from a borderless
+full-display window, its title, icon and process name change every 0.12 s, it jumps, stretches and fades,
 and the pointer is led to the close button, which quits (Escape or the red button quits at any
 moment).
 

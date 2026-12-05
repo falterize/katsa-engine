@@ -48,17 +48,18 @@ function Module.run(self)
         quits = quits + 1
     end
     local desktopWidth = katsa.window.getDesktopSize()
-    self:check(katsa.window.getFullscreen(), 'The scene opens fullscreen')
-    self:check(not katsa.window.isBorderless(), 'Opening changes nothing but the mode')
+    local mode = katsa.window.getFullscreen()
+    self:check(katsa.window.isBorderless() and not mode, 'The scene opens as a borderless window over the display')
     state:start()
-    self:check(katsa.window.isBorderless() and not katsa.window.getFullscreen(), 'Start leaves fullscreen into a borderless window')
+    self:check(katsa.window.getFullscreen() == mode and katsa.window.isBorderless(), 'Start changes no window mode')
     local titles, lowest = {}, 1
     local widthAtStart = katsa.window.getSize()
     -- A frame as the loop runs it: events (including the synthetic click) reach the handlers.
-    local warnings = 0
+    local warnings, onButton = 0, false
     local warn = katsa.log.warn
     katsa.log.warn = function(text, ...)
         warnings = warnings + (tostring(text):find('close button', 1, true) and 1 or 0)
+        warnings = warnings + (tostring(text):find('system placed', 1, true) and 1 or 0)
         return warn(text, ...)
     end
     for _ = 1, 180 do
@@ -67,6 +68,11 @@ function Module.run(self)
             katsa.handlers[name](a, b, c, d, e)
         end
         scene:update(0.1, 0.1)
+        if state.timeline and state.timeline:current() == 'press' then
+            local x, y, width, height = require('game.scenes.appShowcase.scripts.ui.interface').rectOf(state.widgets.close)
+            local px, py = katsa.mouse.getRealPosition()
+            onButton = onButton or (px >= x and px <= x + width and py >= y and py <= y + height)
+        end
         titles[katsa.window.getTitle()] = true
         lowest = math.min(lowest, katsa.window.getOpacity())
     end
@@ -79,6 +85,7 @@ function Module.run(self)
     self:check(count >= 4, 'The title changes repeatedly')
     self:check(lowest < 0.75, 'The opacity drops while the window fades')
     katsa.log.warn = warn
+    self:check(onButton, 'The real pointer stands on the close button when it is clicked')
     self:check(quits == 1 and warnings == 0, 'The click reaches the close button, which quits once')
     self.manager:switch(require('source.runtime.menu').new)
     self:check(katsa.window.getOpacity() == 1, 'Leaving the scene restores the opacity')
