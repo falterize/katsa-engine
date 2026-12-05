@@ -4,6 +4,8 @@ local Keys = require('source.katsa.platform.sdl2keys')
 local Keyboard = {}
 local platform
 local keyRepeat = false
+-- Keys held down by press() rather than by the user; isDown reads them too.
+local synthetic = {}
 
 function Keyboard.setPlatform(p)
     platform = p
@@ -26,7 +28,7 @@ end
 function Keyboard.isDown(...)
     for i = 1, select('#', ...) do
         local key = select(i, ...)
-        if platform and platform:isScancodeDown(Keyboard.getScancodeFromKey(key)) then
+        if synthetic[key] or platform and platform:isScancodeDown(Keyboard.getScancodeFromKey(key)) then
             return true
         end
     end
@@ -35,11 +37,38 @@ end
 
 function Keyboard.isScancodeDown(...)
     for i = 1, select('#', ...) do
-        if platform and platform:isScancodeDown((select(i, ...))) then
+        local scancode = select(i, ...)
+        if synthetic[scancode] or platform and platform:isScancodeDown(scancode) then
             return true
         end
     end
     return false
+end
+
+-- Programmatic input: the same events and the same isDown state as a real key, so the game cannot
+-- tell the difference. `key` is a key name such as 'space', 'return' or 'a'.
+function Keyboard.press(key)
+    if synthetic[key] then
+        return
+    end
+    synthetic[key] = true
+    katsa.event.push('keypressed', key, Keyboard.getScancodeFromKey(key), false)
+end
+
+function Keyboard.release(key)
+    if not synthetic[key] then
+        return
+    end
+    synthetic[key] = nil
+    katsa.event.push('keyreleased', key, Keyboard.getScancodeFromKey(key))
+end
+
+-- Presses the key now and releases it at the start of the next frame.
+function Keyboard.tap(key)
+    Keyboard.press(key)
+    katsa.event.defer(function()
+        Keyboard.release(key)
+    end)
 end
 
 function Keyboard.getScancodeFromKey(key)

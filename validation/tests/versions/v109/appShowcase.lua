@@ -48,11 +48,24 @@ function Module.run(self)
         quits = quits + 1
     end
     local desktopWidth = katsa.window.getDesktopSize()
-    self:check(katsa.window.isBorderless(), 'The scene opens borderless')
+    self:check(katsa.window.getFullscreen(), 'The scene opens fullscreen')
+    self:check(not katsa.window.isBorderless(), 'Opening changes nothing but the mode')
     state:start()
+    self:check(katsa.window.isBorderless() and not katsa.window.getFullscreen(), 'Start leaves fullscreen into a borderless window')
     local titles, lowest = {}, 1
     local widthAtStart = katsa.window.getSize()
+    -- A frame as the loop runs it: events (including the synthetic click) reach the handlers.
+    local warnings = 0
+    local warn = katsa.log.warn
+    katsa.log.warn = function(text, ...)
+        warnings = warnings + (tostring(text):find('close button', 1, true) and 1 or 0)
+        return warn(text, ...)
+    end
     for _ = 1, 180 do
+        katsa.event.pump()
+        for name, a, b, c, d, e in katsa.event.poll() do
+            katsa.handlers[name](a, b, c, d, e)
+        end
         scene:update(0.1, 0.1)
         titles[katsa.window.getTitle()] = true
         lowest = math.min(lowest, katsa.window.getOpacity())
@@ -65,7 +78,8 @@ function Module.run(self)
     end
     self:check(count >= 4, 'The title changes repeatedly')
     self:check(lowest < 0.75, 'The opacity drops while the window fades')
-    self:check(quits == 1, 'The show ends by asking to quit exactly once')
+    katsa.log.warn = warn
+    self:check(quits == 1 and warnings == 0, 'The click reaches the close button, which quits once')
     self.manager:switch(require('source.runtime.menu').new)
     self:check(katsa.window.getOpacity() == 1, 'Leaving the scene restores the opacity')
 end
