@@ -37,6 +37,7 @@ function Tests:draw()
     require('validation.tests.versions.v109.appInfo').run(self)
     require('validation.tests.versions.v109.peResources').run(self)
     require('validation.tests.versions.v109.appShowcase').run(self)
+    require('validation.tests.versions.v109.camera3D').run(self)
     print('PASSED ' .. self.count .. ' v109 focused checks')
     katsa.event.quit()
 end
