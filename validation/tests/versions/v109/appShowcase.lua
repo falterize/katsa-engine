@@ -80,7 +80,7 @@ function Module.run(self)
         titles[katsa.window.getTitle()] = true
         lowest = math.min(lowest, katsa.window.getOpacity())
     end
-    self:check(widthAtStart >= desktopWidth and widthAtStart <= desktopWidth + 8, 'The show starts from a window covering the desktop')
+    self:check(widthAtStart == desktopWidth, 'The show starts from the full desktop width')
     self:check(katsa.window.getSize() == 520, 'The window shrinks to its small size')
     local count = 0
     for _ in pairs(titles) do
