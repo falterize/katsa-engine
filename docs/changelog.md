@@ -3,6 +3,7 @@
 Per-version notes. Test results and logs for each release live in Git history and tags.
 
 ## v109
+- appShowcase shrinks with the position call before the size call, so the window keeps covering the display until the last moment (the taskbar flickered because each frame passed through a half-moved, non-covering state).
 - Fullscreen: `Platform:setFullscreen` raises the window after entering fullscreen so Windows keeps the taskbar hidden (reported flicker, see TODO).
 - appShowcase window: the show starts from a borderless window overhanging the display by 2 px (still hides the taskbar, but not exactly screen sized) and sends only changed sizes and positions to the OS. README: Credits has an AI assistance table (Codex, Claude).
 - Pointer fixes: `katsa.mouse.getRealPosition()` (system pointer in window units, also outside the window) and `getScreenPosition()` (desktop pixels). `getPosition` is only what the window last saw and was stale after the pointer left the window, so a scripted move started from the wrong point (the "teleport"); `move` now measures from the real position and warns once if the system placed the pointer elsewhere. appShowcase leads the pointer from the real position and warns, with numbers, when the pointer is not on the close button at the click. Its window no longer goes through the system fullscreen switch at Start (a black frame showed there): the scene opens as a borderless window over the whole display and Start only resizes it. Diagnostic `--test-v109.pointer`.
