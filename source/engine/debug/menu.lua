@@ -201,7 +201,7 @@ function Debug.new(scene)
             return scene.world.environment.lightSettings.maxActiveLights
         end,
         ['Mesh draw distance'] = function()
-            return scene.camera.drawDistance
+            return scene.camera and scene.camera.drawDistance or 0
         end,
         ['Shadow strength'] = function()
             return scene.world.environment.shadows.strength
@@ -302,12 +302,16 @@ function Debug.new(scene)
     slider('Active lights', scene.world.lighting.lightSettings.maxActiveLights, 0, 32, function(v)
         scene.world.lighting.lightSettings.maxActiveLights = math.floor(v)
     end)
-    slider('Mesh draw distance', scene.camera.drawDistance, 50, 3000, function(v)
-        scene.camera.drawDistance = v
-    end)
-    row('Camera3D layers: 1 / 2 / all', function()
-        scene.camera.layers = scene.camera.layers == 1 and 2 or scene.camera.layers == 2 and -1 or 1
-    end)
+    -- Both belong to the scene's 3D camera; a scene without one has no such settings.
+    if scene.camera then
+        slider('Mesh draw distance', scene.camera.drawDistance, 50, 3000, function(v)
+            scene.camera.drawDistance = v
+        end)
+        row('Camera3D layers: 1 / 2 / all', function()
+            local camera = scene.camera
+            camera.layers = camera.layers == 1 and 2 or camera.layers == 2 and -1 or 1
+        end)
+    end
     local lighting = scene.world.lighting
     toggle('Shadows', function()
         return lighting.shadows.enabled == true
@@ -398,6 +402,10 @@ function Debug.new(scene)
         end)
         local selected
         local inspector = row('Pick body at screen center', function(n)
+            if not scene.camera then
+                n.text = 'The scene has no 3D camera'
+                return
+            end
             scene.camera:update(katsa.graphics.getDimensions())
             local p, f = (scene.camera.worldPosition or scene.camera.position), scene.camera.forward
             local hit =

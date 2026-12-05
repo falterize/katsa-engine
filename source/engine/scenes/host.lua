@@ -11,7 +11,7 @@ local Modules = require('./modules')
 -- A game scene host without the demonstration menu, tools or example behavior.
 -- Scene scripts own content, systems and gameplay; the host owns engine resources.
 local Host = {}
-Host.__index = Host
+require('./cameraAlias').install(Host)
 
 function Host.new(manager, package, options)
     return setmetatable({
@@ -50,7 +50,6 @@ function Host:load()
     self.root = RootNode.create(self.world)
     self.world.audio = self.audio
     self.audio.worldRoot = self.world._node
-    self.camera = self.world:addCamera()
     self.renderer = not prefab and Renderer.new(self.resources) or nil
     self._ui = UI.new(1280, 720, self.resources):bindWorld(self.world)
     self._ui.parent = self.world._node
@@ -117,8 +116,9 @@ function Host:update(dt, realDt)
     self.lifecycle.update(self.state, dt)
     self.lifecycle.update3D(self.state, dt)
     self.world:updateCameras(dt)
-    self.camera = self.world.activeCamera or self.camera
-    self.camera:update(katsa.graphics.getDimensions())
+    if self.camera then
+        self.camera:update(katsa.graphics.getDimensions())
+    end
     self.audio:update(self.camera)
     self:emit('update', realDt or dt)
     self.updateMilliseconds = (katsa.timer.getTime() - started) * 1000
@@ -143,7 +143,9 @@ end
 
 function Host:resize(width, height)
     self._ui:fit(width, height)
-    self.camera:update(width, height)
+    if self.camera then
+        self.camera:update(width, height)
+    end
     self:emit('resize', width, height)
 end
 

@@ -411,7 +411,8 @@ function PropertyWrite.install(Properties)
                     if target.sizeMode == 'World3D' then
                         pw, ph = target:extentDimensions()
                     else
-                        pw, ph = scene.camera.width, scene.camera.height
+                        local camera = scene.camera
+                        pw, ph = camera and camera.width, camera and camera.height
                     end
                 end
                 if pw then

@@ -9,7 +9,7 @@ local Input = require('source.engine.input.input')
 local Modules = require('source.engine.scenes.modules')
 
 local Game = {}
-Game.__index = Game
+require('source.engine.scenes.cameraAlias').install(Game)
 
 function Game.new(manager, zone, sampleType, options)
     if type(sampleType) == 'table' then
@@ -76,7 +76,6 @@ function Game:load()
     self.systems = Systems.new(self)
     self.world.audio = self.audio
     self.audio.worldRoot = self.world._node
-    self.camera = self.world:addCamera()
     self.renderer = Renderer.new(self.resources)
     self._ui = UI.new(1280, 720, self.resources):bindWorld(self.world)
     self._ui.parent = self.world._node
@@ -129,7 +128,9 @@ function Game:preparePresentation()
 end
 
 function Game:enter()
-    self.camera:update(katsa.graphics.getDimensions())
+    if self.camera then
+        self.camera:update(katsa.graphics.getDimensions())
+    end
 end
 
 function Game:resize(w, h)
@@ -155,7 +156,9 @@ function Game:resize(w, h)
     if self.stressMotion then
         self.stressMotion:resize()
     end
-    self.camera:update(w, h)
+    if self.camera then
+        self.camera:update(w, h)
+    end
 end
 
 function Game:pointerpressed(id, x, y)

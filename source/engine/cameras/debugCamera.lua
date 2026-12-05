@@ -6,14 +6,15 @@ function Debug.toggle(scene)
         scene.freeDebugCamera = nil
         state.camera:destroy()
         if not state.previous.destroyed then
-            scene.camera = scene.world:setCamera(state.previous)
-        else
-            scene.camera = scene.world.activeCamera
+            scene.world:setCamera(state.previous)
         end
         scene.input:reset()
         return false
     end
     local previous = scene.world.activeCamera
+    if not previous then
+        return false -- a scene without a camera has nothing to fly
+    end
     local p, r = require('source.engine.math.affine').decompose(previous:getWorldMatrix())
     r[1], r[2] = -r[1], -r[2]
     local camera = scene.world:addCamera({
@@ -29,7 +30,7 @@ function Debug.toggle(scene)
         zoom = previous.zoom,
     })
     scene.freeDebugCamera = { camera = camera, previous = previous }
-    scene.camera = scene.world:setCamera(camera)
+    scene.world:setCamera(camera)
     scene.input:reset()
     return true
 end

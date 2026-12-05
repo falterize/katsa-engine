@@ -63,9 +63,6 @@ function Game:update(dt, realDt)
     end
     local profiler = self.manager.profiler
     local updateStamp = profiler:begin() or (self.showStats and katsa.timer.getTime())
-    if self.world.activeCamera then
-        self.camera = self.world.activeCamera
-    end
     if self.character and not self.freeDebugCamera then
         self.character.camera = self.camera
     end
@@ -84,9 +81,6 @@ function Game:update(dt, realDt)
     end
     self.time = self.time + dt
     self:emit('update', realDt or dt)
-    if self.world.activeCamera then
-        self.camera = self.world.activeCamera
-    end
     local inputStamp = profiler:begin()
     self.input:update(self:consume('blocksInput') and 0 or dt)
     profiler:finish('Input', inputStamp)
