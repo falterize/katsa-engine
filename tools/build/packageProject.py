@@ -18,6 +18,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import appInfo  # noqa: E402
 import packageKatsa  # noqa: E402
+import peResources  # noqa: E402
 import platformPackage  # noqa: E402
 import restoreEmptyDirs  # noqa: E402
 
@@ -30,7 +31,7 @@ def project_version(root: Path) -> str:
     return match.group(1)
 
 
-def package(root: Path, target: Path, host: Path | None = None, with_validation: bool = False) -> Path:
+def package(root: Path, target: Path, host: Path | None = None, with_validation: bool = False, host_bytes: bytes | None = None) -> Path:
     if not (root / 'main.lua').is_file():
         raise ValueError(f'Project is missing main.lua: {root}')
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -40,7 +41,7 @@ def package(root: Path, target: Path, host: Path | None = None, with_validation:
         temporary = target.with_suffix('.zip.tmp')
         try:
             files, directories = packageKatsa.write_zip(str(temporary), str(root), runtime=True, with_validation=with_validation)
-            target.write_bytes(host.read_bytes() + temporary.read_bytes())
+            target.write_bytes((host_bytes if host_bytes is not None else host.read_bytes()) + temporary.read_bytes())
         finally:
             temporary.unlink(missing_ok=True)
         target.chmod(target.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
@@ -66,9 +67,13 @@ def main():
     if args.host and args.platform == 'windows':
         name += '.exe'
     target = args.output / (name if args.host else name + '.katsa')
-    result = package(root, target, args.host, args.with_validation)
+    icon = args.icon or (root / info['icon'] if info['icon'] else root / 'assets' / 'branding' / 'icon.png')
+    host_bytes = None
+    if args.host and args.platform == 'windows':
+        # The icon and version resources go into the host first; the archive is appended after.
+        host_bytes = peResources.patch(args.host.read_bytes(), info, icon, target.stem)
+    result = package(root, target, args.host, args.with_validation, host_bytes)
     if args.host and args.platform:
-        icon = args.icon or (root / info['icon'] if info['icon'] else root / 'assets' / 'branding' / 'icon.png')
         written = getattr(platformPackage, args.platform)(result, info, icon, args.output)
         print(f'platform files -> {written}')
     print(hashlib.sha256(result.read_bytes()).hexdigest())

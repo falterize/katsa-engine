@@ -339,3 +339,20 @@ Android APK build.
 
 [← Getting started](../development/gettingStarted.md) · [Contents](../../book/README.md) · [Create an independent game →](../development/newGame.md)
 <!-- /book:nav -->
+
+
+### Name, icon and file properties of the .exe
+
+The `app` block of `conf.lua` (see `docs/book/conf.md`) decides what Explorer, the taskbar and the
+Task Manager show. After building `katsa.exe`, fuse it with your project; the packager writes the
+icon and the version information into the executable first (pure Python, no Windows SDK):
+
+```powershell
+python tools\build\packageProject.py --output dist --host build\host\windows\katsa.exe --platform windows
+```
+
+The file is named after `app.assemblyName` (else `identity`; `--name` overrides), the icon is
+`app.icon` (else the engine icon; `--icon` overrides), and `dist\<name>.ico` is written next to it.
+The same flags with `--platform linux` or `--platform macos` write a `.desktop` file or an `.app`
+bundle. Properties inside the executable are fixed once it is built; the running game can still
+change its window icon and title (`katsa.app.setIcon`, `katsa.app.setTitle`).
