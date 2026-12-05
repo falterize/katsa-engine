@@ -93,12 +93,13 @@ by the engine during `katsa . --test` were also compiled once on both targets wi
 
 ## katsa.mouse
 
-Love2D-style pointer API (window units, the same as `getPosition`):
+Pointer API (window units, the same as `getPosition`):
 
 | Call | Meaning |
 | --- | --- |
 | `getPosition()`, `getX()`, `getY()` | Pointer position |
 | `setPosition(x, y)`, `setX(x)`, `setY(y)` | Warp the pointer (needs pointer focus) |
+| `getRealPosition()`, `getScreenPosition()` | Where the system's pointer really is: in window units from this window's corner (negative or beyond the size while outside), and on the desktop in raw pixels. `getPosition` is only what the window last saw, which is stale after the pointer was outside it or the window lost focus |
 | `isDown(button, ...)` | Button state, 1 left, 2 right, 3 middle |
 | `move(x, y)`, `press(button, x, y)`, `release(button, x, y)`, `click(x, y, button)` | Programmatic input, see below |
 | `setRelativeMode(on)`, `getRelativeMode()` | Captured pointer; `mousemoved` carries `dx, dy` |
@@ -107,7 +108,7 @@ Love2D-style pointer API (window units, the same as `getPosition`):
 | `getSystemCursor(name)`, `setCursor(cursor)`, `getCursor()` | System cursors: `arrow ibeam wait crosshair waitarrow sizenwse sizenesw sizewe sizens sizeall no hand`; `setCursor(nil)` restores the arrow |
 
 Callbacks `mousepressed`, `mousereleased`, `mousemoved(x, y, dx, dy, istouch)` and `wheelmoved`
-match Love2D. Custom image cursors (`newCursor`) are not implemented yet.
+carry window units. Custom image cursors (`newCursor`) are not implemented yet.
 
 ## Programmatic input
 
@@ -125,7 +126,7 @@ every platform and need no OS permission.
 | `katsa.mouse.click(x, y, button)` | Move, press now, release next frame (button defaults to 1) |
 | `katsa.event.defer(fn)` | Run `fn` at the start of the next frame's pump |
 
-Points are window units, the same as `getPosition`. To click a UI node, aim at its middle:
+Points are window units, the same as `getPosition`. The pointer is moved by the operating system, which can place it elsewhere than asked (display scaling, window frames); `move` checks with `getRealPosition` and logs a warning once with both points if it is off by more than 2 units. To click a UI node, aim at its middle:
 
 ```lua
 local x, y = button:getPixelPosition()

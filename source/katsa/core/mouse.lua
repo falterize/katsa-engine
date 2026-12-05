@@ -21,6 +21,20 @@ function Mouse.getY()
     return y
 end
 
+-- The pointer as the operating system has it, on the desktop in raw pixels.
+function Mouse.getScreenPosition()
+    return platform:getScreenMousePosition()
+end
+
+-- The same pointer in window units, measured from this window's corner: it can be negative or
+-- beyond the window size while the pointer is outside. getPosition only knows what the window saw.
+function Mouse.getRealPosition()
+    local sx, sy = platform:getScreenMousePosition()
+    local wx, wy = platform:getPosition()
+    local scale = platform:getUIScale(platform:getShortSide())
+    return (sx - wx) / scale, (sy - wy) / scale
+end
+
 function Mouse.isDown(...)
     for i = 1, select('#', ...) do
         local button = select(i, ...)
@@ -35,9 +49,31 @@ end
 -- thing. Positions are window units, as in getPosition. The pointer really moves there (so the
 -- cursor is seen at the point), and the event carries that point, wherever the user's pointer is.
 function Mouse.move(x, y)
-    local ox, oy = Mouse.getPosition()
+    local ox, oy = Mouse.getRealPosition()
     Mouse.setPosition(x, y)
     katsa.event.push('mousemoved', x, y, x - ox, y - oy, false)
+    Mouse.checkLanding(x, y)
+end
+
+-- The pointer is moved by the operating system, which can place it elsewhere than asked (display
+-- scaling, window frames). Say so once, with the numbers, instead of letting a scripted pointer
+-- silently point at the wrong place.
+local landingReported = false
+
+function Mouse.checkLanding(x, y)
+    if landingReported then
+        return
+    end
+    local rx, ry = Mouse.getRealPosition()
+    if math.abs(rx - x) > 2 or math.abs(ry - y) > 2 then
+        landingReported = true
+        katsa.log.warn(
+            ('The pointer was moved to %.0f, %.0f but the system placed it at %.0f, %.0f'):format(
+                x, y, rx, ry
+            ),
+            'mouse'
+        )
+    end
 end
 
 -- Presses `button` (1 left, 2 right, 3 middle) at x, y (default: where the pointer is).
