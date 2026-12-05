@@ -107,12 +107,6 @@ function Game:load()
     require('source.engine.plugins').activateFor(self.world, self.settings.plugins)
     profiler:markLoad('Node types and plugins')
     self.demo = Loader.create(self)
-    -- A scene with no 3D content (`camera3D = false` in its conf.lua) has no active camera, so
-    -- the whole 3D pass (sky, lights, shadows, culling) is skipped; only its UI is drawn. A
-    -- camera the scene made itself stays.
-    if self.settings.camera3D == false and self.world.activeCamera == self.camera then
-        self.world.activeCamera = nil
-    end
     profiler:markLoad('Scene create script')
     self:emit('created')
     self._ui:adaptReference(1280, 720)

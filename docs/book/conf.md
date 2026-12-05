@@ -43,7 +43,6 @@ return {
     plugins = { ik = true, pathfinding = false }, -- project: for every scene; scene: true adds,
                                        -- false removes a project plugin for this scene
     runInBackground = false,           -- keep updating when the window loses focus
-    camera3D = true,                   -- false: no 3D camera, the 3D pass is skipped (UI-only or 2D scenes)
     server = 'server.main',            -- dedicated server entry (`--server`)
 }
 ```

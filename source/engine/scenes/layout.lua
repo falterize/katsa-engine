@@ -51,10 +51,6 @@ function Layout.validate(root, settings)
         settings.runInBackground == nil or type(settings.runInBackground) == 'boolean',
         'runInBackground must be a boolean'
     )
-    assert(
-        settings.camera3D == nil or type(settings.camera3D) == 'boolean',
-        'camera3D must be a boolean'
-    )
     if settings.frameRateLimit ~= nil then
         require('source.engine.core.runtime').validateFrameRateLimit(settings.frameRateLimit)
     end
