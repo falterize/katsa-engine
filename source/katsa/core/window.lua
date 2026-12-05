@@ -266,11 +266,11 @@ function Window.toggleFullscreen()
     return Window.isFullscreen()
 end
 
--- Windows only: `false` tells the shell this window is never a fullscreen one, so the taskbar
--- stays visible even while the window covers the display; `true` (the default) lets the shell
--- decide from the window's rectangle. Returns whether it was applied (false elsewhere).
-function Window.setCoversTaskbar(covers)
-    return platform:setCoversTaskbar(covers)
+-- Moves and resizes the window in one operation (position of the client area, size in pixels).
+-- Prefer it to setPosition + setSize when both change every frame: two calls leave the window
+-- half-changed in between, and on Windows each one re-applies the z-order.
+function Window.setBounds(x, y, width, height)
+    platform:setBounds(x, y, width, height)
 end
 
 function Window.setAlwaysOnTop(onTop)

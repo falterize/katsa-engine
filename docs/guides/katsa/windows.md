@@ -29,7 +29,7 @@ and cannot be verified in the development sandbox: confirm on the target system.
 | `setResizable(b)`, `isResizable()` | Resizing by the user |
 | `setFullscreen(false / true / 'exclusive')`, `isFullscreen()`, `getFullscreen()` (false / 'desktop' / 'exclusive'), `toggleFullscreen()` | Fullscreen |
 | `setAlwaysOnTop(b)`, `center()`, `setPosition(x, y)`, `getPosition()` | Placement |
-| `setCoversTaskbar(b)` | Windows only: `false` marks the window as never fullscreen for the shell, so the taskbar stays visible while the window covers the display or is being resized near its edges (the shell recalculates "fullscreen" on every size change and can make the taskbar come and go); `true` returns to automatic detection. Returns whether it was applied |
+| `setBounds(x, y, w, h)` | Position and size in one operation. Use it instead of `setPosition` + `setSize` when both change every frame: on Windows each of those calls re-applies the z-order and leaves the window half-changed in between, which flickers and makes the taskbar come and go |
 
 **F11** (and Alt+Enter) toggles fullscreen in every scene; remove the check in
 `source/engine/scenes/bootstrap.lua` (`katsa.keypressed`) to disable it, or call

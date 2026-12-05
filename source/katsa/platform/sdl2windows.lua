@@ -32,6 +32,53 @@ return function(Platform, K)
         self.sdl.SDL_SetWindowPosition(self.window, x, y)
     end
 
+    -- Places the main window by its client area in one operation. SDL's setSize and setPosition
+    -- each call SetWindowPos on Windows without SWP_NOZORDER (the z-order is applied again each
+    -- time) and leave the window half-changed in between, which the shell and the compositor
+    -- both see: a window animated through two calls per frame flickers and makes the taskbar
+    -- come and go. Here it is one call that keeps the z-order and does not activate. Other
+    -- platforms, and any failure, use the two SDL calls.
+    function Platform:setBounds(x, y, width, height)
+        self:remember('size', width, height)
+        if ffi.os == 'Windows' then
+            local ok = pcall(function()
+                if not self.boundsDeclared then
+                    ffi.cdef([[
+                        int SetWindowPos(void* window, void* after, int x, int y, int w, int h, unsigned flags);
+                    ]])
+                    self.boundsDeclared = true
+                end
+                local handle = nativeHandle(self, self.window)
+                assert(handle, 'no native handle')
+                local top, left = ffi.new('int[1]'), ffi.new('int[1]')
+                local bottom, right = ffi.new('int[1]'), ffi.new('int[1]')
+                self.sdl.SDL_GetWindowBordersSize(self.window, top, left, bottom, right)
+                -- NOZORDER | NOACTIVATE | NOOWNERZORDER | NOCOPYBITS; SDL positions the client
+                -- area, Windows the frame around it.
+                local flags = 0x4 + 0x10 + 0x200 + 0x100
+                assert(
+                    ffi.load('user32').SetWindowPos(
+                        handle,
+                        nil,
+                        x - left[0],
+                        y - top[0],
+                        width + left[0] + right[0],
+                        height + top[0] + bottom[0],
+                        flags
+                    ) ~= 0,
+                    'SetWindowPos failed'
+                )
+            end)
+            if ok then
+                self.rawSize = nil
+                return
+            end
+        end
+        self.sdl.SDL_SetWindowSize(self.window, width, height)
+        self.sdl.SDL_SetWindowPosition(self.window, x, y)
+        self.rawSize = nil
+    end
+
     -- Moves several windows in one call: `moves` is a list of { raw, x, y } (x, y as for
     -- setPosition). Windows moves them in a single batch (BeginDeferWindowPos), which the desktop
     -- compositor handles as one change; every other platform moves them one by one.
@@ -229,40 +276,6 @@ return function(Platform, K)
             self.sdl.SDL_HideWindow(raw)
             user.SetWindowLongPtrW(handle, -20, ffi.cast('intptr_t', style))
             self.sdl.SDL_ShowWindow(raw)
-        end))
-    end
-
-    -- Whether the shell may treat the window as a fullscreen one and hide the taskbar for it. The
-    -- shell decides from the window's rectangle (the client area when it has a caption) and
-    -- recalculates on every size change, so a window moving around the display edge can make the
-    -- taskbar come and go. `false` sets the "NonRudeHWND" window property, which declares the
-    -- window never fullscreen: the taskbar stays where it is. `true` removes it and the shell
-    -- decides from the rectangle again. Windows only; returns whether it was applied.
-    function Platform:setCoversTaskbar(covers)
-        if ffi.os ~= 'Windows' then
-            return false
-        end
-        return (pcall(function()
-            if not self.userPropDeclared then
-                ffi.cdef([[
-                    intptr_t SetPropW(void* window, const uint16_t* name, void* data);
-                    void* RemovePropW(void* window, const uint16_t* name);
-                ]])
-                self.userPropDeclared = true
-            end
-            local user = ffi.load('user32')
-            local handle = nativeHandle(self, self.window)
-            assert(handle, 'no native handle')
-            local name = 'NonRudeHWND'
-            local wide = ffi.new('uint16_t[?]', #name + 1)
-            for i = 1, #name do
-                wide[i - 1] = name:byte(i)
-            end
-            if covers then
-                user.RemovePropW(handle, wide)
-            else
-                assert(user.SetPropW(handle, wide, ffi.cast('void*', 1)) ~= 0, 'SetPropW failed')
-            end
         end))
     end
 
