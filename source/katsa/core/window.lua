@@ -231,14 +231,7 @@ function Window.with(id, fn)
     local raw = window == mainWindow and (platform.mainWindow or platform.window)
         or window._record.raw
     assert(raw, 'The window is closed')
-    local previous = platform.window
-    platform:target(raw)
-    local ok, a, b, c, d = pcall(fn)
-    platform:target(previous)
-    if not ok then
-        error(a, 0)
-    end
-    return a, b, c, d
+    return platform:aimed(raw, fn)
 end
 
 -- The ids of the open windows, 'main' first.

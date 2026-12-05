@@ -15,16 +15,9 @@ end
 -- Runs `call(platform)` with the platform's window calls pointed at this window. No GL context
 -- switch is involved, so state queries and moves are cheap.
 local function aimed(self, call)
-    assert(self._record.raw, 'The window is closed')
-    local platform = self._platform
-    local previous = platform.window
-    platform:target(self._record.raw)
-    local ok, a, b, c, d = pcall(call, platform)
-    platform:target(previous)
-    if not ok then
-        error(a, 0)
-    end
-    return a, b, c, d
+    local raw = self._record.raw
+    assert(raw, 'The window is closed')
+    return self._platform:aimed(raw, call, self._platform)
 end
 
 -- Renders `fn` into this window and presents it; clear it yourself with graphics.clear().

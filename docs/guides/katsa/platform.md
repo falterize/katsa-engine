@@ -56,6 +56,28 @@ local child = katsa.process.spawn({
 if child and child:isRunning() then child:kill() end
 ```
 
+To open another scene in a window of its own, start it as a program:
+
+```lua
+local child = katsa.process.openScene('myTool', {
+    width = 480, height = 270,      -- the child's window, raw pixels
+    x = 100, y = 80,                -- optional position
+    title = 'Tools', borderless = true,
+    args = { '--connect', '127.0.0.1:7777' },   -- more game arguments, if any
+})
+if child then print(child:isRunning()); child:kill() end
+```
+
+`source` is a scene id, folder or archive, as for `--scene`. The child is a program of its own: its
+own window, scene manager, debug menu, clock and pause, with nothing shared with the parent (no
+OpenGL context, no memory), so it cannot take the parent down and runs on another core. Talk to it
+through `katsa.net` or a file. The window options are plain command line arguments
+(`--window-size 480x270`, `--window-position 100,80`, `--window-title Tools`,
+`--window-borderless`) that any program started with `katsa <game>` understands. Not available on
+phones. For a window that lives inside the program (shared GL context, closes with it, stays above
+the main window) use `katsa.window.create` and `window:runScene`
+([Windows](windows.md)).
+
 `getLaunchCommand(extra)` is the command that started this process (executable, dev launcher script,
 game path) plus `extra` arguments. `katsa.process.isSupported()` is false on phones. Windows uses
 `CreateProcessW`, Linux and macOS `posix_spawnp`, both through ffi. `katsa.process.attachConsole()`

@@ -233,6 +233,9 @@ local function run(host)
         require('source.engine.core.windowConfig').apply(config, conf)
     end
     katsa.projectConfig = conf
+    for _, flag in ipairs(require('source.katsa.host.windowArguments').apply(config.window, host.args)) do
+        report('Ignored the window option ' .. flag .. ': it needs a value of the right form')
+    end
     local base = source:match('([^/\\]+)%.[%w]+$') or source:match('([^/\\]+)$') or 'game'
     FS.setIdentity(config.identity or base)
 
