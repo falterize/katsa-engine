@@ -232,6 +232,40 @@ return function(Platform, K)
         end))
     end
 
+    -- Whether the shell may treat the window as a fullscreen one and hide the taskbar for it. The
+    -- shell decides from the window's rectangle (the client area when it has a caption) and
+    -- recalculates on every size change, so a window moving around the display edge can make the
+    -- taskbar come and go. `false` sets the "NonRudeHWND" window property, which declares the
+    -- window never fullscreen: the taskbar stays where it is. `true` removes it and the shell
+    -- decides from the rectangle again. Windows only; returns whether it was applied.
+    function Platform:setCoversTaskbar(covers)
+        if ffi.os ~= 'Windows' then
+            return false
+        end
+        return (pcall(function()
+            if not self.userPropDeclared then
+                ffi.cdef([[
+                    intptr_t SetPropW(void* window, const uint16_t* name, void* data);
+                    void* RemovePropW(void* window, const uint16_t* name);
+                ]])
+                self.userPropDeclared = true
+            end
+            local user = ffi.load('user32')
+            local handle = nativeHandle(self, self.window)
+            assert(handle, 'no native handle')
+            local name = 'NonRudeHWND'
+            local wide = ffi.new('uint16_t[?]', #name + 1)
+            for i = 1, #name do
+                wide[i - 1] = name:byte(i)
+            end
+            if covers then
+                user.RemovePropW(handle, wide)
+            else
+                assert(user.SetPropW(handle, wide, ffi.cast('void*', 1)) ~= 0, 'SetPropW failed')
+            end
+        end))
+    end
+
     -- Points the window calls (position, size, flags...) at `raw` without touching the GL context.
     -- Callers restore the previous window with the same call.
     function Platform:target(raw)

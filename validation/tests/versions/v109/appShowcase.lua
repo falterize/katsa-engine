@@ -40,6 +40,7 @@ end
 
 function Module.run(self)
     timeline(self)
+    self:check(type(katsa.window.setCoversTaskbar(true)) == 'boolean', 'setCoversTaskbar answers whether it was applied')
     local scene, err = self.manager:switch(require('source.runtime.game').new, 'appShowcase')
     assert(scene, err)
     local state = scene.state or scene.package.instance
