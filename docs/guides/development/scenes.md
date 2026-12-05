@@ -93,12 +93,21 @@ Everything else is code in `main.lua` / `scripts/content.lua`, where the scene b
 
 ```lua
 function Scene.create(scene, context)
+    scene.world:addCamera() -- the engine makes no camera; a scene that shows 3D adds its own
     scene.resources:define('portrait', 'scene://textures/portrait.jpg')
     scene.world:configure({ ambient = { 120, 120, 135 } })
     scene:createPhysics3D({ backend = 'jolt', unitsPerMeter = 20 })
     ...
 end
 ```
+
+**Cameras are created in code.** A scene gets no camera by itself. `scene.world:addCamera(settings)`
+makes a `Camera3D` (the first one becomes the active camera; `scene.world:setCamera(camera, seconds)`
+switches). `scene.camera` is only another name for `scene.world.activeCamera`: it is `nil` when the
+scene has none, and assigning a camera to it makes that camera active. A scene without a camera
+(a menu, a 2D game, a tile editor) skips the whole 3D pass (sky, lights, shadows, culling) and draws
+just its UI, so it pays nothing for 3D, and the joystick and UP/DOWN buttons that steer a 3D camera
+stay hidden. Code that reads `scene.camera` must check for `nil`.
 
 `menu-settings.lua` (optional) holds the launcher metadata and nothing else; `id` defaults to the folder
 name, and naming `id`, `category`, `tags` or `description` in `conf.lua` is an error. Read it

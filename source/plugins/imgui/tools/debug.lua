@@ -84,6 +84,10 @@ end
 
 -- The Body3D under the screen centre, for the per-body controls below.
 local function pick(scene, physics, state)
+    if not scene.camera then
+        state.selected, state.pickText = nil, 'The scene has no 3D camera'
+        return
+    end
     scene.camera:update(katsa.graphics.getDimensions())
     local p, f = scene.camera.worldPosition or scene.camera.position, scene.camera.forward
     local hit = physics:raycast(p, { p[1] + f[1] * 1000, p[2] + f[2] * 1000, p[3] + f[3] * 1000 })
@@ -257,15 +261,19 @@ local function rendering(ig, scene)
     slider(ig, 'Active lights', lighting.lightSettings.maxActiveLights, 0, 32, function(value)
         lighting.lightSettings.maxActiveLights = math.floor(value)
     end, '%.0f')
-    slider(ig, 'Mesh draw distance', scene.camera.drawDistance, 50, 3000, function(value)
-        scene.camera.drawDistance = value
-    end, '%.0f')
-    local layers = scene.camera.layers
-    local layerNames = { '1', '2', 'All' }
-    local layer = layers == 1 and 1 or layers == 2 and 2 or 3
-    local layerChanged, newLayer = ig.combo('Camera3D layers', layer, layerNames)
-    if layerChanged then
-        scene.camera.layers = ({ 1, 2, -1 })[newLayer]
+    -- Both belong to the scene's 3D camera; a scene without one has no such settings.
+    local camera = scene.camera
+    if camera then
+        slider(ig, 'Mesh draw distance', camera.drawDistance, 50, 3000, function(value)
+            camera.drawDistance = value
+        end, '%.0f')
+        local layers = camera.layers
+        local layerNames = { '1', '2', 'All' }
+        local layer = layers == 1 and 1 or layers == 2 and 2 or 3
+        local layerChanged, newLayer = ig.combo('Camera3D layers', layer, layerNames)
+        if layerChanged then
+            camera.layers = ({ 1, 2, -1 })[newLayer]
+        end
     end
     ig.separator()
     local shadows = lighting.shadows
