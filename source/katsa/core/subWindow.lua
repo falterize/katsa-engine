@@ -251,4 +251,19 @@ function SubWindow:setListener(listener)
     self._record.listener = listener
 end
 
+-- Methods that change the window return the window itself, so calls chain:
+--   window:setBounds(10, 10, 300, 200):setTitle('Tools'):setOpacity(0.9)
+-- A method that reported a result before (setFullscreen, setAlwaysOnTop, setOwned) returns it
+-- second: `local _, ok = window:setFullscreen(true)`.
+for _, name in ipairs({
+    'setPosition', 'setSize', 'setBounds', 'setTitle', 'setOpacity', 'setVisible',
+    'setMinimumSize', 'setBorderless', 'setResizable', 'setFullscreen', 'setAlwaysOnTop',
+    'setOwned', 'setListener', 'center', 'minimize', 'maximize', 'restore', 'focus',
+}) do
+    local method = SubWindow[name]
+    SubWindow[name] = function(self, ...)
+        return self, method(self, ...)
+    end
+end
+
 return SubWindow

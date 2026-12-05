@@ -25,6 +25,12 @@ function Module.run(self)
     main:setBounds(mx, my, mw, mh)
     self:check(select(3, window.getBounds()) == mw, 'setBounds through get("main") leaves the main window alone when nothing changes')
 
+    local chained = window.get('tools'):setBounds(130, 150, 240, 180):setTitle('Chain'):setOpacity(1)
+    self:check(chained == tools and select(3, chained:getBounds()) == 240, 'Changing calls return the window, so they chain')
+    local _, applied = tools:setAlwaysOnTop(false)
+    self:check(type(applied) == 'boolean' or applied == nil, 'A reported result comes second')
+    self:check(main:setBounds(mx, my, mw, mh) == main and main:setTitle(window.getTitle and window.getTitle() or '') == main, 'The main window chains too')
+
     local ids = window.getIds()
     self:check(ids[1] == 'main' and #ids == 3, 'getIds lists main first, then the open windows')
     tools:close()

@@ -105,6 +105,19 @@ katsa.window.get('main'):setBounds(0, 0, 1280, 720)       -- the main window ans
 local x, y, w, h = katsa.window.get():getBounds()          -- no id is the main window
 ```
 
+Changing calls return the window, so they chain, and a getter can end the chain:
+
+```lua
+print(katsa.window.get('tools')
+    :setBounds(300, 200, 260, 170)
+    :setTitle('Seven')
+    :getBounds())          --> 300  200  260  170
+```
+
+This holds for every `set...` method, `center`, `minimize`, `maximize`, `restore` and `focus`, on
+extra windows and on `get('main')`. A method that used to report a result (`setFullscreen`,
+`setAlwaysOnTop`, `setOwned`) now returns the window first and the result second.
+
 `get` returns nil for an unknown or closed id; an id that is already used is refused by `create`
 (it returns nil and a message), and `'main'` is the main window's id. A closed window frees its
 id. `katsa.window.getIds()` lists the open ones, `'main'` first. `setBounds` sends nothing to the
