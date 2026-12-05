@@ -78,5 +78,16 @@ Katsa is built on the work of others. Each library keeps its own license next to
 | [json.lua](https://github.com/rxi/json.lua) | rxi | JSON |
 | [DejaVu Sans](https://dejavu-fonts.github.io/) | Bitstream, Inc. and the DejaVu authors (Stepan Roh and others) | the default UI font |
 
+### AI assistance
+
+Katsa was developed with a great deal of help from AI services, which wrote and reviewed much of
+the code, tests and documentation under the author's direction. Credit goes to these services and
+to the companies behind them:
+
+| Service | Company | Used for |
+| --- | --- | --- |
+| [Codex](https://openai.com/codex/) | OpenAI | early engine development, code and review |
+| [Claude](https://claude.com/) (Claude Code) | Anthropic | development, refactoring, tests, documentation |
+
 Assets of the example scenes (models, textures, music) and their credits live in the
 [examples repository](https://github.com/falterize/katsa-engine-examples).
