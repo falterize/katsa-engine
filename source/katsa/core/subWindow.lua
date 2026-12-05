@@ -3,8 +3,13 @@
 local SubWindow = {}
 SubWindow.__index = SubWindow
 
-function SubWindow.new(platform, record, title)
-    return setmetatable({ _platform = platform, _record = record, _title = title }, SubWindow)
+function SubWindow.new(platform, record, title, id)
+    return setmetatable({ _platform = platform, _record = record, _title = title, _id = id }, SubWindow)
+end
+
+-- The id given in the `create` flags (nil without one).
+function SubWindow:getId()
+    return self._id
 end
 
 -- Runs `call(platform)` with the platform's window calls pointed at this window. No GL context
@@ -14,12 +19,12 @@ local function aimed(self, call)
     local platform = self._platform
     local previous = platform.window
     platform:target(self._record.raw)
-    local ok, a, b = pcall(call, platform)
+    local ok, a, b, c, d = pcall(call, platform)
     platform:target(previous)
     if not ok then
         error(a, 0)
     end
-    return a, b
+    return a, b, c, d
 end
 
 -- Renders `fn` into this window and presents it; clear it yourself with graphics.clear().
@@ -68,6 +73,20 @@ end
 function SubWindow:getSize()
     return aimed(self, function(platform)
         return platform:getRawMode()
+    end)
+end
+
+-- Position (of the client area) and size in one operation: see katsa.window.setBounds.
+function SubWindow:setBounds(x, y, width, height)
+    assert(self._record.raw, 'The window is closed')
+    aimed(self, function(platform)
+        platform:setBounds(x, y, width, height)
+    end)
+end
+
+function SubWindow:getBounds()
+    return aimed(self, function(platform)
+        return platform:getBounds()
     end)
 end
 

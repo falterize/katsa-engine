@@ -32,13 +32,20 @@ return function(Platform, K)
         self.sdl.SDL_SetWindowPosition(self.window, x, y)
     end
 
-    -- Places the main window by its client area in one operation. SDL's setSize and setPosition
+    -- Places the window (main, or the one a SubWindow aimed the platform at) by its client area in
+    -- one operation. SDL's setSize and setPosition
     -- each call SetWindowPos on Windows without SWP_NOZORDER (the z-order is applied again each
     -- time) and leave the window half-changed in between, which the shell and the compositor
     -- both see: a window animated through two calls per frame flickers and makes the taskbar
     -- come and go. Here it is one call that keeps the z-order and does not activate. Other
     -- platforms, and any failure, use the two SDL calls.
     function Platform:setBounds(x, y, width, height)
+        -- A call that changes nothing still makes the system resize or move the window.
+        local cx, cy = self:getPosition()
+        local cw, ch = self:getRawMode()
+        if cx == x and cy == y and cw == width and ch == height then
+            return
+        end
         self:remember('size', width, height)
         if ffi.os == 'Windows' then
             local ok = pcall(function()
@@ -77,6 +84,12 @@ return function(Platform, K)
         self.sdl.SDL_SetWindowSize(self.window, width, height)
         self.sdl.SDL_SetWindowPosition(self.window, x, y)
         self.rawSize = nil
+    end
+
+    function Platform:getBounds()
+        local x, y = self:getPosition()
+        local width, height = self:getRawMode()
+        return x, y, width, height
     end
 
     -- Moves several windows in one call: `moves` is a list of { raw, x, y } (x, y as for
