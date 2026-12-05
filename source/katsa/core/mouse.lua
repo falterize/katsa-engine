@@ -1,6 +1,8 @@
 -- katsa.mouse: pointer state.
 local Mouse = {}
 local platform
+-- Buttons held down by press() rather than by the user; isDown reads them too.
+local synthetic = {}
 
 function Mouse.setPlatform(p)
     platform = p
@@ -21,11 +23,50 @@ end
 
 function Mouse.isDown(...)
     for i = 1, select('#', ...) do
-        if platform:isMouseDown((select(i, ...))) then
+        local button = select(i, ...)
+        if synthetic[button] or platform:isMouseDown(button) then
             return true
         end
     end
     return false
+end
+
+-- Programmatic input, like katsa.keyboard.press: the same events and isDown state as the real
+-- thing. Positions are window units, as in getPosition. The pointer really moves there (so the
+-- cursor is seen at the point), and the event carries that point, wherever the user's pointer is.
+function Mouse.move(x, y)
+    local ox, oy = Mouse.getPosition()
+    Mouse.setPosition(x, y)
+    katsa.event.push('mousemoved', x, y, x - ox, y - oy, false)
+end
+
+-- Presses `button` (1 left, 2 right, 3 middle) at x, y (default: where the pointer is).
+function Mouse.press(button, x, y)
+    if x then
+        Mouse.move(x, y)
+    else
+        x, y = Mouse.getPosition()
+    end
+    button = button or 1
+    synthetic[button] = true
+    katsa.event.push('mousepressed', x, y, button, false, 1)
+end
+
+function Mouse.release(button, x, y)
+    button = button or 1
+    if not x then
+        x, y = Mouse.getPosition()
+    end
+    synthetic[button] = nil
+    katsa.event.push('mousereleased', x, y, button, false, 1)
+end
+
+-- A full click: moves to x, y, presses now and releases at the start of the next frame.
+function Mouse.click(x, y, button)
+    Mouse.press(button, x, y)
+    katsa.event.defer(function()
+        Mouse.release(button, x, y)
+    end)
 end
 
 function Mouse.setRelativeMode(enabled)

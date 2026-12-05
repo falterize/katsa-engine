@@ -3,6 +3,7 @@ local Event = {}
 
 local queue, head, tail = {}, 1, 0
 local pumpSource
+local deferred = {}
 
 -- The platform registers the function that yields OS events as tables { name, ... }.
 function Event.setSource(iteratorFactory)
@@ -15,7 +16,20 @@ function Event.push(name, ...)
     queue[tail] = { name, n = select('#', ...), ... }
 end
 
+-- Runs `fn` at the start of the next pump (the next frame). Programmatic input uses it to
+-- release what it pressed one frame later, so a press is visible for a whole frame.
+function Event.defer(fn)
+    deferred[#deferred + 1] = fn
+end
+
 function Event.pump()
+    local due = deferred
+    if #due > 0 then
+        deferred = {}
+        for _, fn in ipairs(due) do
+            fn()
+        end
+    end
     if not pumpSource then
         return
     end

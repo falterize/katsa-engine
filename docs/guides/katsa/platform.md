@@ -100,6 +100,7 @@ Love2D-style pointer API (window units, the same as `getPosition`):
 | `getPosition()`, `getX()`, `getY()` | Pointer position |
 | `setPosition(x, y)`, `setX(x)`, `setY(y)` | Warp the pointer (needs pointer focus) |
 | `isDown(button, ...)` | Button state, 1 left, 2 right, 3 middle |
+| `move(x, y)`, `press(button, x, y)`, `release(button, x, y)`, `click(x, y, button)` | Programmatic input, see below |
 | `setRelativeMode(on)`, `getRelativeMode()` | Captured pointer; `mousemoved` carries `dx, dy` |
 | `setVisible(on)`, `isVisible()` | Cursor visibility (really queried) |
 | `setGrabbed(on)`, `isGrabbed()` | Confine the pointer to the window |
@@ -107,6 +108,36 @@ Love2D-style pointer API (window units, the same as `getPosition`):
 
 Callbacks `mousepressed`, `mousereleased`, `mousemoved(x, y, dx, dy, istouch)` and `wheelmoved`
 match Love2D. Custom image cursors (`newCursor`) are not implemented yet.
+
+## Programmatic input
+
+Code can press keys and click the mouse as if the user did. The calls queue the same events a real
+device does (`keypressed`, `keyreleased`, `mousemoved`, `mousepressed`, `mousereleased`) and update
+the state that `isDown` reads, so the game cannot tell the difference. They work the same on
+every platform and need no OS permission.
+
+| Call | Meaning |
+| --- | --- |
+| `katsa.keyboard.press(key)` / `release(key)` | Hold / let go of a key (`'space'`, `'return'`, `'a'`...) |
+| `katsa.keyboard.tap(key)` | Press now, release at the start of the next frame |
+| `katsa.mouse.move(x, y)` | Move the pointer to a point (it really moves there) and queue `mousemoved` |
+| `katsa.mouse.press(button, x, y)` / `release(button, x, y)` | Button 1 left, 2 right, 3 middle; the point is optional (default: where the pointer is) |
+| `katsa.mouse.click(x, y, button)` | Move, press now, release next frame (button defaults to 1) |
+| `katsa.event.defer(fn)` | Run `fn` at the start of the next frame's pump |
+
+Points are window units, the same as `getPosition`. To click a UI node, aim at its middle:
+
+```lua
+local x, y = button:getPixelPosition()
+local width, height = button:getPixelSize()
+katsa.mouse.click(x + width / 2, y + height / 2)   -- the button gets a real press at its own position
+
+katsa.keyboard.tap('escape')                       -- the same path as pressing Escape
+```
+
+The click lands on whatever is at the point, so a missed aim presses nothing. The scene
+`appShowcase` uses it: its pointer is led to the close button and clicked, and the application
+closes through the button's own handler.
 
 <!-- book:nav -->
 ---
