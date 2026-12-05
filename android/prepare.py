@@ -131,6 +131,44 @@ def pack_game(game, project=None):
     print(f'packed {files} files, {empty} empty folders -> {ASSETS / "game.katsa"}')
 
 
+def write_app_info(game, project=None):
+    """Writes the `app` block of conf.lua into what Gradle reads: katsa-app.properties and the
+    launcher icons (res/mipmap-*). The project's conf.lua wins over the game folder's."""
+    sys.path.insert(0, str(ROOT / 'tools' / 'build'))
+    import appInfo
+    import icons
+
+    folder = project if project and (project / 'conf.lua').is_file() else game
+    try:
+        info = appInfo.read(folder)
+    except RuntimeError as problem:
+        # The manifest always points at @mipmap/ic_launcher, so the engine icon must exist.
+        print(f'note: {problem}; the APK keeps the default name and the engine icon')
+        info = None
+    icon = folder / info['icon'] if info and info['icon'] else ROOT / 'assets' / 'branding' / 'icon.png'
+    if not icon.is_file():
+        print(f'note: icon {icon} not found, using the engine icon')
+        icon = ROOT / 'assets' / 'branding' / 'icon.png'
+    built = icons.build(icon, HERE / 'build' / 'icons')
+    for density in icons.ANDROID:
+        target = HERE / 'app' / 'src' / 'main' / 'res' / f'mipmap-{density}'
+        target.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(built['android'] / f'mipmap-{density}' / 'ic_launcher.png', target / 'ic_launcher.png')
+    if info is None:
+        return
+    numbers = [int(n) for n in info['fileVersion'].split('.')]
+    # versionCode: major * 1_000_000 + minor * 10_000 + patch * 100 + build (fits Google Play's limit)
+    code = numbers[0] * 1000000 + numbers[1] * 10000 + numbers[2] * 100 + min(numbers[3], 99)
+    lines = {
+        'appId': info['packageId'], 'appName': info['product'],
+        'versionName': info['version'], 'versionCode': str(max(code, 1)),
+    }
+    (HERE / 'app' / 'katsa-app.properties').write_text(
+        ''.join(f'{key}={value}\n' for key, value in lines.items()), encoding='utf-8'
+    )
+    print(f'app info: {info["product"]} {info["version"]} ({info["packageId"]}) -> katsa-app.properties')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--game', type=pathlib.Path, default=ROOT, help='game folder with main.lua (default: this repository)')
@@ -152,6 +190,7 @@ def main():
             build_luajit(abi, bin_dir)
         build_katsa_libraries(abis)
     pack_game(args.game, args.project)
+    write_app_info(args.game, args.project)
     print('\nNext: cd android && gradle assembleDebug   (APK: android/app/build/outputs/apk/debug/)')
 
 

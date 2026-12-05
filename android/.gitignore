@@ -6,3 +6,4 @@
 /app/.cxx/
 /app/src/main/jniLibs/
 /app/src/main/assets/game.katsa
+/app/katsa-app.properties

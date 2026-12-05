@@ -53,6 +53,10 @@ const char* SDL_GetError(void);
 SDL_Window* SDL_CreateWindow(const char* title, int x, int y, int w, int h, uint32_t flags);
 void SDL_DestroyWindow(SDL_Window* window);
 void SDL_SetWindowTitle(SDL_Window* window, const char* title);
+typedef struct SDL_Surface SDL_Surface;
+SDL_Surface* SDL_CreateRGBSurfaceFrom(void* pixels, int width, int height, int depth, int pitch, uint32_t rmask, uint32_t gmask, uint32_t bmask, uint32_t amask);
+void SDL_FreeSurface(SDL_Surface* surface);
+void SDL_SetWindowIcon(SDL_Window* window, SDL_Surface* icon);
 void SDL_SetWindowSize(SDL_Window* window, int w, int h);
 void SDL_SetWindowPosition(SDL_Window* window, int x, int y);
 void SDL_SetWindowMinimumSize(SDL_Window* window, int w, int h);
@@ -403,6 +407,24 @@ function Platform:setTitle(title)
         self.sdl.SDL_SetWindowTitle(self.window, title)
     end
     self.config.title = title
+end
+
+-- Sets the window icon from straight RGBA8 pixels (`width * height * 4` bytes). SDL copies them,
+-- so the caller keeps ownership of `pixels`.
+function Platform:setIcon(pixels, width, height)
+    if not self.window then
+        return false
+    end
+    local sdl = self.sdl
+    local surface = sdl.SDL_CreateRGBSurfaceFrom(
+        pixels, width, height, 32, width * 4, 0xff, 0xff00, 0xff0000, 0xff000000
+    )
+    if surface == nil then
+        return false
+    end
+    sdl.SDL_SetWindowIcon(self.window, surface)
+    sdl.SDL_FreeSurface(surface)
+    return true
 end
 
 function Platform:hasFocus()

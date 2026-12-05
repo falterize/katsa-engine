@@ -34,6 +34,7 @@ function Tests:draw()
     require('validation.tests.versions.v109.clipMode').run(self)
     require('validation.tests.versions.v109.groupColor').run(self)
     require('validation.tests.versions.v109.sceneFreeze').run(self)
+    require('validation.tests.versions.v109.appInfo').run(self)
     print('PASSED ' .. self.count .. ' v109 focused checks')
     katsa.event.quit()
 end

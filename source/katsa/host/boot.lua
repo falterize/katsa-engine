@@ -281,6 +281,15 @@ local function run(host)
         end
     end
 
+    -- The icon comes from conf.app.icon (the engine's own icon when there is none).
+    local iconOk, iconErr = pcall(function()
+        katsa.app.configure(conf.identity and conf or { identity = config.identity, title = config.window and config.window.title })
+        katsa.app.setIcon()
+    end)
+    if not iconOk then
+        katsa.log.warn('Could not set the application icon: ' .. tostring(iconErr), 'app')
+    end
+
     if platform.getRawMode then
         -- One line that tells "the window is large" from "the scale is large" in a bug report.
         local rawWidth, rawHeight = platform:getRawMode()

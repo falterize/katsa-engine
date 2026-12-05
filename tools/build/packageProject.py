@@ -16,7 +16,9 @@ import stat
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import appInfo  # noqa: E402
 import packageKatsa  # noqa: E402
+import platformPackage  # noqa: E402
 import restoreEmptyDirs  # noqa: E402
 
 
@@ -50,14 +52,25 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=Path('dist'))
     parser.add_argument('--host', type=Path, help='katsa host executable to fuse with')
+    parser.add_argument('--platform', choices=['linux', 'macos', 'windows'], help='also write the platform files (desktop entry, .app bundle, .ico)')
+    parser.add_argument('--name', help='file name of the program (default: app.assemblyName, then identity)')
+    parser.add_argument('--icon', type=Path, help='icon PNG (default: app.icon of conf.lua, then the engine icon)')
+    parser.add_argument('--luajit', help='luajit used to read conf.lua')
     parser.add_argument('--with-validation', action='store_true', help='include validation/ (tests, fixtures) in the archive')
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[2]
     # A fresh Git checkout has no empty scene categories; the archive must keep them.
     restoreEmptyDirs.restore(root)
-    name = f'Katsa-{project_version(root)}'
+    info = appInfo.read(root, args.luajit)
+    name = args.name or (appInfo.file_name(info) if args.host else f'Katsa-{project_version(root)}')
+    if args.host and args.platform == 'windows':
+        name += '.exe'
     target = args.output / (name if args.host else name + '.katsa')
     result = package(root, target, args.host, args.with_validation)
+    if args.host and args.platform:
+        icon = args.icon or (root / info['icon'] if info['icon'] else root / 'assets' / 'branding' / 'icon.png')
+        written = getattr(platformPackage, args.platform)(result, info, icon, args.output)
+        print(f'platform files -> {written}')
     print(hashlib.sha256(result.read_bytes()).hexdigest())
 
 
