@@ -26,6 +26,7 @@ return function(test)
         rotation = { -28, 0, 0 },
         drawDistance = 1000,
     })
+    world:setCamera(camera)
     local renderer = Renderer.new(resources)
     local ground = world:create('Mesh3D', {
         name = 'Ground',

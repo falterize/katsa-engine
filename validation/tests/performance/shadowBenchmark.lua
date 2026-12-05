@@ -35,6 +35,7 @@ function Benchmark.new(manager)
         rotation = { -12, 0, 0 },
         drawDistance = 1000,
     })
+    world:setCamera(camera)
     world:create('Mesh3D', {
         name = 'Floor',
         kind = 'plane',

@@ -23,7 +23,6 @@ function Cameras.install(World3D)
                 self.activeCamera = self.cameras[1]
             end
         end)
-        self.activeCamera = self.activeCamera or camera
         return camera
     end
 

@@ -179,7 +179,7 @@ function R:update()
         local eye, cube =
             scene.demo.head:getWorldPosition(), scene.demo.interactCube:getWorldPosition()
         local dx, dy, dz = cube[1] - eye[1], cube[2] - eye[2], cube[3] - eye[3]
-        scene.camera = scene.world:setCamera(scene.demo.first)
+        scene.world:setCamera(scene.demo.first)
         rig.pitch = math.deg(math.atan2(dy, math.sqrt(dx * dx + dz * dz)))
         rig.yaw = math.deg(math.atan2(dx, dz))
         rig:update(0, true)

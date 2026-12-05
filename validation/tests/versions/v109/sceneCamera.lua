@@ -1,5 +1,5 @@
--- The engine makes no camera: `scene.camera` follows the world's active camera, scenes add their
--- own in code, and a scene without one draws only its UI.
+-- The engine makes no camera: a scene creates a Camera3D and sets World3D.currentCamera;
+-- `scene.camera` follows it, and a scene without one draws only its UI.
 local Module = {}
 
 function Module.run(self)
@@ -13,9 +13,12 @@ function Module.run(self)
     local solid = assert(self.manager:switch(require('source.runtime.game').new, 'objects'))
     solid:update(0.05, 0.05)
     self:check(solid.camera == solid.world.activeCamera, 'scene.camera is the active camera')
-    local other = solid.world:addCamera()
-    solid.camera = other
-    self:check(solid.world.activeCamera == other, 'Assigning scene.camera makes it active')
+    local world = solid.root:find('World3D')
+    local other = world:create('Camera3D', {})
+    self:check(solid.camera ~= other, 'A new Camera3D does not take over by itself')
+    world.currentCamera = other
+    self:check(solid.camera == other, 'World3D.currentCamera makes it the active camera')
+    self:check(not pcall(function() solid.camera = other end), 'scene.camera is read-only')
     self.manager:switch(require('source.runtime.menu').new)
 end
 

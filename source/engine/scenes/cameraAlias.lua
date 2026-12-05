@@ -1,7 +1,7 @@
--- `scene.camera` is the world's active Camera3D, never a camera the engine made on its own: a
--- scene creates its cameras in code (`scene.world:addCamera()`), and a scene with none draws
--- no 3D at all. Reading gives the active camera (nil without one); assigning a camera makes it
--- the active one, like `world:setCamera`.
+-- `scene.camera` is the world's current Camera3D, never a camera the engine made on its own: a
+-- scene creates its camera like any node and sets `World3D.currentCamera`; a scene with none draws
+-- no 3D at all. Reading gives the current camera (nil without one); it cannot be assigned, set
+-- `World3D.currentCamera` instead.
 local CameraAlias = {}
 
 -- Makes `Class` (whose instances hold `world`) expose the `camera` property.
@@ -16,10 +16,7 @@ function CameraAlias.install(Class)
 
     function Class.__newindex(self, key, value)
         if key == 'camera' then
-            if value ~= self.world.activeCamera then
-                self.world:setCamera(value)
-            end
-            return
+            error('scene.camera is read-only: set World3D.currentCamera', 2)
         end
         rawset(self, key, value)
     end

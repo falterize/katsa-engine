@@ -67,6 +67,7 @@ return function(test)
         'Static simulation/render alternation no longer rebuilds derived matrices'
     )
     local camera = world:addCamera()
+    world:setCamera(camera)
     world.layerGroups:add('Hidden')
     world.layerGroups:set('Default', 'Hidden', false)
     obj.layerGroup = 'Hidden'

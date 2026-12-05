@@ -39,6 +39,7 @@ function T:draw()
         drawDistance = 1000,
         layers = -1,
     })
+    world:setCamera(camera)
     local renderer = require('source.engine.graphics.pipeline.renderer').new(resources)
     local ground = world:create(
         'Mesh3D',

@@ -262,6 +262,7 @@ return function(test)
     settings.fog.enabled = false
     local world = World3D.new(resources, settings)
     local camera = world:addCamera()
+    world:setCamera(camera)
     camera:update(640, 360)
     local support = world:create('Mesh3D', {
         name = 'Support',

@@ -14,6 +14,7 @@ local function build()
     settings.gizmos.enabled, settings.shadows.enabled = false, false
     local world = World3D.new(resources, settings)
     local camera = world:addCamera({ position = { 0, 5, 0 }, rotation = { 0, 0, 0 }, drawDistance = 800 })
+    world:setCamera(camera)
     world:create('Mesh3D', {
         name = 'Floor',
         position = { 0, -2, 200 },

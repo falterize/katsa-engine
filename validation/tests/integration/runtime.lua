@@ -247,7 +247,7 @@ function Runtime:update()
         )
         s.input:release('look')
         m.time:setScale(1)
-        s.camera = s.world:setCamera(s.demo.third)
+        s.world:setCamera(s.demo.third)
         s.character.camera = s.camera
         s.demo.third.rotation = { unpack(s.demo.first.rotation) }
         s:update(1 / 60, 1 / 60)
