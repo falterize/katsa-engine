@@ -26,6 +26,20 @@ function Module.run(self)
     local x, y = ContentScale.toContent(keep, 1, 576 + 3 * 10, 60 + 3 * 20)
     self:check(x == 10 and y == 20, 'The pointer is mapped back into game units')
 
+    -- ViewportFrame uses the same component; its defaults stretch the picture over the frame.
+    local Component = require('source.engine.components.media.contentScale')
+    local world = require('source.engine.world.world').new(self.manager.resources:scope())
+    local panel = world:create('Window', { name = 'Holder', open = false })
+    local frame = world:create('ViewportFrame', { name = 'Pixels', size = { 0, 400, 0, 300 }, canvasSize = { 0, 256, 0, 320 } }, panel)
+    self:check(frame.contentAspect == 'ignore' and frame.contentScaleMode == 'fractional' and frame.contentFactor == 1, 'A ViewportFrame stretches by default')
+    local stretched = Component.fit(frame, 256, 320, 400, 300)
+    self:check(stretched.lw == 256 and stretched.lh == 320 and stretched.rw == 400 and stretched.rh == 300 and stretched.rx == 0, 'The default fit fills the frame')
+    frame.contentAspect, frame.contentScaleMode = 'keep', 'integer'
+    local fitted = Component.fit(frame, 256, 320, 400, 700)
+    self:check(fitted.rw == 256 and fitted.rh == 320 and fitted.rx == 72 and fitted.ry == 190, 'Keep with an integer scale centres the picture in the frame')
+    panel:destroy()
+    world:release()
+
     -- A real window: the game sees the content size, the picture is scaled into the window.
     local window = assert(katsa.window.create(400, 300, { title = 'Content', id = 'ContentProbe' }))
     window:setContentScale({ width = 64, height = 48, mode = 'viewport', aspect = 'keep', scaleMode = 'integer' })

@@ -31,6 +31,7 @@ local Node = require('./baseNode')
 local Tables = require('../../core.tables')
 local WindowInput = require('../../ui.windowInput')
 local Display = require('../../core.displayDpi')
+local ContentScale = require('../../components.media.contentScale')
 
 local Window = Node.define('Window', 'Node')
 
@@ -111,25 +112,6 @@ Window.propertySchema = {
             .. 'window resolution (sharp); viewport: the game is drawn at the base size and that '
             .. 'picture is scaled (pixel art).',
     },
-    contentAspect = {
-        default = 'keep',
-        options = { 'ignore', 'keep', 'keepWidth', 'keepHeight', 'expand' },
-        hint = 'What happens when the window shape differs: ignore distorts, keep adds bars, '
-            .. 'keepWidth/keepHeight keep one side and show more of the other, expand grows both.',
-        visibleWhen = { key = 'contentMode', oneOf = { 'canvasItems', 'viewport' } },
-    },
-    contentScaleMode = {
-        default = 'fractional',
-        options = { 'fractional', 'integer' },
-        hint = 'integer rounds the scale down so every pixel is the same size.',
-        visibleWhen = { key = 'contentMode', oneOf = { 'canvasItems', 'viewport' } },
-    },
-    contentFactor = {
-        default = 1,
-        min = 0.1,
-        max = 16,
-        hint = 'Zooms the content: the game sees a size divided by it (disabled mode: one unit is this many pixels).',
-    },
     contentFilter = {
         default = 'nearest',
         options = { 'nearest', 'linear' },
@@ -140,6 +122,18 @@ Window.propertySchema = {
     console = { default = false, hint = 'Open a system console for this window (see console = true in conf.lua).', visibleWhen = owned },
     clearColor = { default = { 0.03, 0.04, 0.06, 1 }, hint = 'Background of a scene-less window, r g b a in 0..1.', visibleWhen = owned },
 }
+
+local STRETCHED = { key = 'contentMode', oneOf = { 'canvasItems', 'viewport' } }
+for key, descriptor in pairs(ContentScale.descriptors({
+    contentAspect = { visibleWhen = STRETCHED },
+    contentScaleMode = { visibleWhen = STRETCHED },
+    contentFactor = {
+        hint = 'Zooms the content: the game sees a size divided by it (disabled mode: one unit is '
+            .. 'this many pixels).',
+    },
+})) do
+    Window.propertySchema[key] = descriptor
+end
 
 Window.computed = {
     focused = {

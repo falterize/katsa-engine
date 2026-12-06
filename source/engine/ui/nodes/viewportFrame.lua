@@ -2,6 +2,7 @@ local Capture = require('../../input.uiCapture')
 local ipairs = require('../../math.array').ipairs
 local Node = require('../../nodes')
 local PixelGrid = require('../drawing.pixelGrid')
+local ContentScale = require('../../components.media.contentScale')
 
 local Class = Node.define('ViewportFrame', 'Frame')
 Class.interactive = true
@@ -16,7 +17,15 @@ Class.propertySchema = {
     },
 }
 
+-- canvasSize is the base size of the picture; contentAspect, contentScaleMode and contentFactor
+-- say how it fits the frame. The defaults (ignore, fractional, 1) stretch it over the whole frame.
+local CONTENT = { contentAspect = { default = 'ignore' } }
+for key, descriptor in pairs(ContentScale.descriptors(CONTENT)) do
+    Class.propertySchema[key] = descriptor
+end
+
 function Class.initialize(self)
+    ContentScale.initialize(self, CONTENT)
     self.clip = self.clip ~= false
     local scale = self.renderScale or 1
     self.canvasSize = self.canvasSize or { scale, 0, scale, 0 }
@@ -57,6 +66,11 @@ function Class:drawSelf(ui)
         self._height
     )
     assert(w > 0 and h > 0, 'ViewportFrame.CanvasSize must resolve to positive dimensions')
+    -- Where the picture goes in the frame, and the size it is rendered at (it differs from the
+    -- canvas size when the aspect shows more of the world).
+    local fit = ContentScale.fit(self, w, h, self._width, self._height)
+    self._fit = fit
+    w, h = fit.lw, fit.lh
     local limits = katsa.graphics.getSystemLimits()
     local budget = world.environment.render.maxRenderPixels
     local ratio = math.min(1, limits.texturesize / math.max(w, h), math.sqrt(budget / (w * h)))
@@ -81,7 +95,7 @@ function Class:drawSelf(ui)
         0.25,
         math.min(
             4,
-            ui.density * math.max(self._width / w, self._height / h),
+            ui.density * math.max(fit.rw / w, fit.rh / h),
             limits.texturesize / math.max(w, h),
             math.sqrt(budget / (w * h))
         )
@@ -131,11 +145,12 @@ function Class:drawSelf(ui)
     g.setMeshCullMode('none')
     g.setColor(1, 1, 1, 1)
     g.setBlendMode('alpha', 'premultiplied')
-    local sx, sy = self._width / w, self._height / h
+    local sx, sy = fit.rw / w, fit.rh / h
+    local px, py = self._x + fit.rx, self._y + fit.ry
     if canvas then
-        g.draw(canvas, self._x, self._y, 0, sx, sy)
+        g.draw(canvas, px, py, 0, sx, sy)
     end
-    local x, y = PixelGrid.snap(g, self._x, self._y)
+    local x, y = PixelGrid.snap(g, px, py)
     g.draw(world.overlayCanvas, x, y, 0, sx / density, sy / density)
     g.flushBatch()
     g.pop()
@@ -147,12 +162,13 @@ function Class:pointer(ui, phase, x, y, id)
         self._captures = {}
         return
     end
-    local lx = ((x - ui.offsetX) / ui.scale - self._x)
+    local fit = self._fit
+    local lx = ((x - ui.offsetX) / ui.scale - self._x - fit.rx)
         * self._canvasWidth
-        / math.max(1, self._width)
-    local ly = ((y - ui.offsetY) / ui.scale - self._y)
+        / math.max(1, fit.rw)
+    local ly = ((y - ui.offsetY) / ui.scale - self._y - fit.ry)
         * self._canvasHeight
-        / math.max(1, self._height)
+        / math.max(1, fit.rh)
     self._captures = self._captures or {}
     if phase == 'press' then
         for i = #world.uis, 1, -1 do
