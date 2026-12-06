@@ -31,6 +31,27 @@ function Tests:draw()
         local layout = katsa.window.getContentLayout()
         print('OVERSCAN window', w, h, 'game', gw, gh, 'rect', layout and layout.rx, layout and layout.rw)
     end
+    if os.getenv('KATSA_RUN') then
+        state:start()
+        local shots = 0
+        for frame = 1, 400 do
+            katsa.event.pump()
+            for name, a, b, c, d, e in katsa.event.poll() do
+                katsa.handlers[name](a, b, c, d, e)
+            end
+            katsa.update(0.1)
+            katsa.graphics.origin()
+            katsa.graphics.clear(katsa.graphics.getBackgroundColor())
+            katsa.draw()
+            local step = state.timeline and state.timeline:current()
+            if step == 'pixels' and frame % 5 == 0 and shots < 9 then
+                shots = shots + 1
+                katsa.graphics.captureScreenshot('tmp/pixels' .. shots .. '.png')
+                print('PIXELS', frame, katsa.graphics.getDimensions())
+            end
+            katsa.graphics.present()
+        end
+    end
     for _ = 1, 5 do
         katsa.update(0.1)
         katsa.graphics.origin()

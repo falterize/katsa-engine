@@ -247,11 +247,12 @@ local function readBackbuffer()
     local data = ImageModule.newImageData(w, h, 'rgba8')
     gl.glPixelStorei(E.PACK_ALIGNMENT, 1)
     gl.glReadPixels(0, 0, w, h, E.RGBA, E.UNSIGNED_BYTE, data:getPointer())
-    -- GL rows run bottom to top; images run top to bottom.
+    -- GL rows run bottom to top; images run top to bottom. A canvas is stored top to bottom
+    -- already (the root canvas of a window with scaled content).
     local row = w * 4
     local tmp = ffi.new('uint8_t[?]', row)
     local p = data:getPointer()
-    for y = 0, math.floor(h / 2) - 1 do
+    for y = 0, (rootCanvas() and 0 or math.floor(h / 2)) - 1 do
         ffi.copy(tmp, p + y * row, row)
         ffi.copy(p + y * row, p + (h - 1 - y) * row, row)
         ffi.copy(p + (h - 1 - y) * row, tmp, row)

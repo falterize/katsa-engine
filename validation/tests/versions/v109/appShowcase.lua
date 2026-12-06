@@ -66,7 +66,7 @@ function Module.run(self)
         warnings = warnings + (tostring(text):find('system placed', 1, true) and 1 or 0)
         return warn(text, ...)
     end
-    for _ = 1, 180 do
+    for _ = 1, 260 do -- the show lasts about 23 seconds
         katsa.event.pump()
         for name, a, b, c, d, e in katsa.event.poll() do
             katsa.handlers[name](a, b, c, d, e)
