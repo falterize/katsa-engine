@@ -193,6 +193,9 @@ function Module.run(self)
     scaled_world2:updateNodes(0.05)
     cw, ch = scaled:getWindow():getContentSize()
     self:check(cw == 100 and ch == 50, 'Changing the content size reaches the window')
+    scaled.contentLayoutScale = 0.5
+    scaled_world2:updateNodes(0.05)
+    self:check(scaled:getWindow():getContentScale().layoutScale == 0.5, 'contentLayoutScale reaches the window')
     self:check(Schema.visible(scaled, 'contentAspect') and (function()
         scaled.contentMode = 'disabled'
         return not Schema.visible(scaled, 'contentAspect')

@@ -118,6 +118,21 @@ Window.propertySchema = {
         hint = 'How the picture is scaled into the window (viewport mode).',
         visibleWhen = { key = 'contentMode', equals = 'viewport' },
     },
+    contentLayoutScale = {
+        default = 1,
+        min = 0.01,
+        max = 16,
+        hint = 'Multiplies the scale of the UI layout inside the content: the UI is laid out in '
+            .. 'size / this units. Use 1 / pixelation to keep a full-size layout in a coarse '
+            .. 'picture. Not the same as uiScale, which makes the window UI larger on screen.',
+        visibleWhen = { key = 'contentMode', oneOf = { 'canvasItems', 'viewport' } },
+    },
+    contentDisplayScale = {
+        default = false,
+        hint = 'Keep the display scale (Windows display scaling) for the layout of the content, as '
+            .. 'an ordinary window does; off makes the units of the content its own.',
+        visibleWhen = { key = 'contentMode', oneOf = { 'canvasItems', 'viewport' } },
+    },
     fps = { default = 60, min = 1, max = 1000, hint = 'Most frames per second this window draws (it has no vertical sync of its own).', visibleWhen = owned },
     console = { default = false, hint = 'Open a system console for this window (see console = true in conf.lua).', visibleWhen = owned },
     clearColor = { default = { 0.03, 0.04, 0.06, 1 }, hint = 'Background of a scene-less window, r g b a in 0..1.', visibleWhen = owned },
@@ -151,7 +166,8 @@ local function contentOptions(n)
     return {
         width = n.contentWidth, height = n.contentHeight, mode = n.contentMode,
         aspect = n.contentAspect, scaleMode = n.contentScaleMode, factor = n.contentFactor,
-        filter = n.contentFilter,
+        filter = n.contentFilter, layoutScale = n.contentLayoutScale,
+        displayScale = n.contentDisplayScale,
     }
 end
 
@@ -168,7 +184,7 @@ local SYNC = {
     {
         keys = {
             'contentWidth', 'contentHeight', 'contentMode', 'contentAspect', 'contentScaleMode',
-            'contentFactor', 'contentFilter',
+            'contentFactor', 'contentFilter', 'contentLayoutScale', 'contentDisplayScale',
         },
         apply = function(w, n)
             w:setContentScale(contentOptions(n))
@@ -179,6 +195,7 @@ local SYNC = {
                 contentWidth = c.width, contentHeight = c.height, contentMode = c.mode,
                 contentAspect = c.aspect, contentScaleMode = c.scaleMode,
                 contentFactor = c.factor, contentFilter = c.filter,
+                contentLayoutScale = c.layoutScale, contentDisplayScale = c.displayScale,
             }
         end,
     },

@@ -237,7 +237,7 @@ tools.open = false                 -- closes the window; true opens it again
 | `resizable`, `borderless`, `alwaysOnTop`, `fullscreen`, `opacity`, `minWidth`, `minHeight`, `visible` | The matching window settings. |
 | `parentWindow` (a `Window` node), `modal`, `quitOnClose` | Window nesting, as in the window system. |
 | `windowId` | Id for `katsa.window.get(id)` and messages; empty = the node name (a duplicate name gets no id). |
-| `contentWidth`, `contentHeight`, `contentMode`, `contentAspect`, `contentScaleMode`, `contentFactor`, `contentFilter` | Content scaling (below). |
+| `contentWidth`, `contentHeight`, `contentMode`, `contentAspect`, `contentScaleMode`, `contentFactor`, `contentFilter`, `contentLayoutScale`, `contentDisplayScale` | Content scaling (below). |
 | `uiScale` | Extra scale of the UI inside the window, on top of the scale of the display it is on (each window follows its own display, also after it moves to another one). |
 | `scene`, `fps`, `console` | A scene id or package to run in the window (changing it reopens the window), the most frames per second the window draws, a system console for it. |
 | `clearColor` | Background of a window without `scene`. |
