@@ -774,7 +774,17 @@ function Platform:translateEvent(e, state)
             state.visible = true
             return { 'visible', true }
         elseif kind == WINDOW_EVENT.CLOSE then
-            return { state == self and 'quit' or 'close' }
+            if state == self then
+                -- The main window quits the program unless its quit-on-close flag is switched off;
+                -- then the close only hides it.
+                local main = katsa.window.get('main')
+                if main and not main:getQuitOnClose() then
+                    self:setVisible(false)
+                    return nil
+                end
+                return { 'quit' }
+            end
+            return { 'close' }
         end
     end
     return nil

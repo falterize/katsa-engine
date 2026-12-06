@@ -252,15 +252,25 @@ function WindowObject:isBlocked()
     return false
 end
 
--- Closing this window by the user's hand ends the program too (default false; the main window
--- always does).
+-- Closing this window by the user's hand ends the program too. The default is true for the main
+-- window and false for the others; any window can be switched (nil restores the default). When the
+-- main window is switched off, closing it only hides it and the program runs on until a window that
+-- quits on close is closed, or no window is left.
 function WindowObject:setQuitOnClose(quit)
-    self._record.quitOnClose = quit == true
+    if quit == nil then
+        self._record.quitOnClose = nil
+    else
+        self._record.quitOnClose = quit == true
+    end
     return self
 end
 
 function WindowObject:getQuitOnClose()
-    return self._record.main == true or self._record.quitOnClose == true
+    local flag = self._record.quitOnClose
+    if flag == nil then
+        return self._record.main == true
+    end
+    return flag
 end
 
 return WindowObject

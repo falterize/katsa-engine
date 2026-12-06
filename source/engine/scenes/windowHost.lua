@@ -13,6 +13,7 @@
 local Runtime = require('../core.runtime')
 local Manager = require('../core.sceneManager')
 local WindowFailure = require('./windowFailure')
+local Display = require('../core.displayDpi')
 
 local WindowHost = {}
 WindowHost.__index = WindowHost
@@ -182,6 +183,16 @@ function EVENTS.close(host)
         host:close()
         if quit and not host.window:isMain() then
             katsa.event.quit()
+        else
+            -- A hidden main window that no longer quits on close: the last window going away ends it.
+            local main = katsa.window.get('main')
+            local open = false
+            for _, other in ipairs(katsa.window.getWindows()) do
+                open = open or other ~= host.window and other:isVisible()
+            end
+            if main and not main:isVisible() and not open then
+                katsa.event.quit()
+            end
         end
     end
 end
@@ -337,6 +348,18 @@ function WindowHost:step(dt)
         -- A scene that says its picture did not change (idle UI) is not drawn again, as in the
         -- main window; resizing, focus and visibility changes ask for fresh frames.
         local scene = self:getScene()
+        -- The window may have moved to a display with another scale (checked twice a second):
+        -- the scenes are fitted again, as for a resize.
+        self.scaleClock = (self.scaleClock or 0) + step
+        if self.scaleClock >= 0.5 or not self.uiScale then
+            self.scaleClock = 0
+            local scale = self.window:call(Display.uiScale)
+            if self.uiScale and scale ~= self.uiScale then
+                self.dirty = true
+            end
+            self.uiScale = scale
+            self.fittedScale = self.fittedScale or scale
+        end
         local reuse = not self.dirty
             and not self.redraw
             and scene
@@ -350,7 +373,8 @@ function WindowHost:step(dt)
         end
         katsa.graphics.drawToWindow(record, function()
             local width, height = katsa.graphics.getDimensions()
-            if width ~= self.width or height ~= self.height then
+            if width ~= self.width or height ~= self.height or self.fittedScale ~= self.uiScale then
+                self.fittedScale = self.uiScale
                 EVENTS.resize(self, width, height)
             end
             manager:update(step, step)

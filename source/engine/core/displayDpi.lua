@@ -123,6 +123,12 @@ function Display.uiScale()
     return Display.systemScale() / katsa.graphics.getDPIScale()
 end
 
+-- The UI scale of one window (a katsa.window object): the same number the main window uses, taken
+-- with the platform aimed at that window, since windows on different displays can differ.
+function Display.windowScale(window)
+    return window:call(Display.uiScale)
+end
+
 function Display.update(dt)
     Display.elapsed = (Display.elapsed or 0) + dt
     if not user or Display.elapsed < 0.5 then

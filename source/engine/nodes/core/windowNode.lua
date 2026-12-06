@@ -30,6 +30,7 @@ local pairs = require('../../math.array').pairs
 local Node = require('./baseNode')
 local Tables = require('../../core.tables')
 local WindowInput = require('../../ui.windowInput')
+local Display = require('../../core.displayDpi')
 
 local Window = Node.define('Window', 'Node')
 
@@ -82,9 +83,20 @@ Window.propertySchema = {
         hint = 'Window that owns this one: it stays above it and closes with it. Empty = the main window.',
     },
     modal = { default = false, hint = 'While open, blocks the input of the parent window.', visibleWhen = notMain },
-    quitOnClose = { default = false, hint = 'Closing this window ends the program.', visibleWhen = notMain },
+    quitOnClose = {
+        default = false,
+        hint = 'Closing this window ends the program (on by default for the main window; with it off, closing the main window only hides it).',
+    },
     windowId = { default = '', hint = 'Id for katsa.window.get(id) and messages. Empty = the node name.' },
     scene = { default = '', hint = 'Scene id, folder or package to run in the window. Empty = the node draws it (draw signal).', visibleWhen = owned },
+    uiScale = {
+        default = 1,
+        min = 0.25,
+        max = 8,
+        hint = 'Extra scale of the UI inside this window, on top of the display scale '
+            .. '(which each window takes from the display it is on).',
+        visibleWhen = owned,
+    },
     fps = { default = 60, min = 1, max = 1000, hint = 'Most frames per second this window draws (it has no vertical sync of its own).', visibleWhen = owned },
     console = { default = false, hint = 'Open a system console for this window (see console = true in conf.lua).', visibleWhen = owned },
     clearColor = { default = { 0.03, 0.04, 0.06, 1 }, hint = 'Background of a scene-less window, r g b a in 0..1.', visibleWhen = owned },
@@ -267,6 +279,7 @@ local function routeToUI(self, name, ...)
     if not input then
         return
     end
+    -- Pointer positions stay in window units: `ui:hit` divides by the UI scale itself.
     if name == 'mousepressed' then
         local x, y = ...
         input:press('mouse', x, y)
@@ -437,6 +450,10 @@ function Window:_draw(window, dt)
     local ui = rawget(self, 'ui')
     -- A UI that did not change and a window nobody asked to redraw keep their last frame; a
     -- `draw` listener paints every frame.
+    local scale = ui and window:call(Display.uiScale) * self.uiScale
+    if scale ~= self._scale then
+        self._scale, self._dirty = scale, true
+    end
     if ui and not self._dirty and not self:hasConnections('draw') then
         local revision = ui:changed()
         if revision == self._revision and not ui.animated then
@@ -449,8 +466,10 @@ function Window:_draw(window, dt)
         katsa.graphics.clear(color[1], color[2], color[3], color[4])
         if ui then
             local width, height = katsa.graphics.getDimensions()
-            ui.width, ui.height, ui.scale, ui.offsetX, ui.offsetY = width, height, 1, 0, 0
-            ui:setDensity(katsa.graphics.getDPIScale())
+            local scale = Display.uiScale() * self.uiScale
+            ui.width, ui.height = width / scale, height / scale
+            ui.scale, ui.offsetX, ui.offsetY = scale, 0, 0
+            ui:setDensity(scale * katsa.graphics.getDPIScale())
             ui:draw()
         end
         self:emit('draw', window)

@@ -210,7 +210,7 @@ katsa.window.broadcast('theme', 'dark')           -- every window's handlers
 - **Messages** (`window:send(name, ...)`, `window:on(name, fn)`, `katsa.window.broadcast(name, ...)`): queued per window and delivered from `katsa.update` (`katsa.window.flushMessages()`), in order, with `katsa.window.current()` aimed at the receiver. A message nobody listens for is dropped. Handlers get plain Lua values; nothing is copied, so send small values or tables you own.
 - **Parent and children**: `create(..., { parent = idOrWindow })`, `window:setParent(window)`, `getParent()`, `getChildren()`. A window without a parent belongs to the main window. Closing a parent closes its children; a window cannot take its own descendant as parent.
 - **Modal**: `{ modal = true }` or `window:setModal(true)` blocks input of the parent (and its other ancestors) until the modal window closes. `isBlocked()` tells; blocked windows still draw and update, they only stop receiving pointer, keyboard, touch and text events.
-- **quitOnClose**: `{ quitonclose = true }` / `setQuitOnClose(true)` ends the program when that window closes (the close request still goes through the scene's `quit` veto).
+- **quitOnClose**: `{ quitonclose = true }` / `setQuitOnClose(true)` ends the program when that window closes (the close request still goes through the scene's `quit` veto). It is on by default for `main` and can be switched off there: closing the main window then only hides it, and the program ends when a window with the flag closes or the last visible window goes away. `setQuitOnClose(nil)` restores the default.
 - `katsa.window.getCapabilities()` reports `multipleWindows`, `positioning`, `alwaysOnTop`, `transparency` and `videoDriver` (false on phones or Wayland where a system cannot do it). `window:moveToDisplay(index)` puts a window on another display, centred.
 - `katsa.scene.open(source, { width, height, title, id, parent, modal })` creates a window and runs a scene in it in one call (a second name of `create` + `runScene`).
 
@@ -237,6 +237,7 @@ tools.open = false                 -- closes the window; true opens it again
 | `resizable`, `borderless`, `alwaysOnTop`, `fullscreen`, `opacity`, `minWidth`, `minHeight`, `visible` | The matching window settings. |
 | `parentWindow` (a `Window` node), `modal`, `quitOnClose` | Window nesting, as in the window system. |
 | `windowId` | Id for `katsa.window.get(id)` and messages; empty = the node name (a duplicate name gets no id). |
+| `uiScale` | Extra scale of the UI inside the window, on top of the scale of the display it is on (each window follows its own display, also after it moves to another one). |
 | `scene`, `fps`, `console` | A scene id or package to run in the window (changing it reopens the window), the most frames per second the window draws, a system console for it. |
 | `clearColor` | Background of a window without `scene`. |
 | `focused` (read only) | Whether the window has input focus. |
@@ -276,7 +277,7 @@ The Workspace's Explorer shows the windows above the scene, nested by parent win
       ▾ picker         Scene
 ```
 
-The rows are only a view made from the window registry (`editor/tree/windowRows.lua`; a window's row is a Window node made by `Window.view(window)`, which shows and edits an existing window and never opens or closes it). Selecting a window opens the Window node's properties; the main window hides `open`, `enabled`, `parentWindow`, `modal`, `quitOnClose` and the scene settings. A window made by a Window node in a world appears in this tree once, under its parent.
+The rows are only a view made from the window registry (`editor/tree/windowRows.lua`; a window's row is a Window node made by `Window.view(window)`, which shows and edits an existing window and never opens or closes it). Selecting a window opens the Window node's properties; the main window hides `open`, `enabled`, `parentWindow`, `modal` and the scene settings. A window made by a Window node in a world appears in this tree once, under its parent.
 
 ## Messages between programs
 

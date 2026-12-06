@@ -149,6 +149,26 @@ function Module.run(self)
     self:check(not win:isOpen(), 'Destroying the node closes the window with its UI')
     ui_world:release()
 
+    -- UI scale: the node's uiScale enlarges the UI and pointer input follows it.
+    local scaled_world = require('source.engine.world.world').new(self.manager.resources:scope())
+    local zoomed = scaled_world:create('Window', { name = 'Zoomed', width = 300, height = 200, uiScale = 2 })
+    local zbox = scaled_world:create('Frame', { name = 'ZBox', position = { 0, 10, 0, 10 }, size = { 0, 100, 0, 40 } }, zoomed)
+    local zclicks = 0
+    zbox:connect('click', function()
+        zclicks = zclicks + 1
+    end)
+    scaled_world:updateNodes(0.1)
+    self:check(zoomed.ui.scale == 2 and zoomed.ui.width == 150, 'uiScale lays the UI out at a larger scale')
+    zoomed:_event('mousemoved', 40, 40, 0, 0)
+    zoomed:_event('mousepressed', 40, 40, 1, false)
+    zoomed:_event('mousereleased', 40, 40, 1, false)
+    self:check(zclicks == 1, 'A click lands on the scaled widget')
+    zoomed:_event('mousepressed', 270, 40, 1, false)
+    zoomed:_event('mousereleased', 270, 40, 1, false)
+    self:check(zclicks == 1, 'A click past the scaled widget misses it')
+    zoomed:destroy()
+    scaled_world:release()
+
     -- A view of the main window and of a window made from code.
     local WindowNode = require('source.engine.nodes.core.windowNode')
     local main = katsa.window.get('main')
@@ -163,6 +183,12 @@ function Module.run(self)
     mainView:syncView()
     self:check(mainView.title == 'Code title', 'A change made by code shows in the view')
     main:setTitle(before)
+    -- quit-on-close can be switched on any window, the main one included.
+    local main_quit = main:getQuitOnClose()
+    main:setQuitOnClose(false)
+    self:check(main_quit == true and main:getQuitOnClose() == false, 'The main window quits on close by default and the flag can be switched off')
+    main:setQuitOnClose(nil)
+    self:check(main:getQuitOnClose() == true, 'nil restores the default')
     local coded = assert(katsa.window.create(260, 180, { title = 'Coded' }))
     local coder = WindowNode.view(coded)
     coder.open = false
