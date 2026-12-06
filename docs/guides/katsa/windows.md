@@ -172,3 +172,25 @@ pauses).
 
 [← katsa runtime layer](platform.md) · [Contents](../../book/README.md) · [Public libraries →](../development/libraries.md)
 <!-- /book:nav -->
+
+## Message boxes and quit blocking
+
+```lua
+katsa.window.showMessageBox('Saved', 'The level was saved.')                  -- info, returns true
+katsa.window.showMessageBox('Oops', 'Disk is full.', 'error')
+local choice = katsa.window.showMessageBox('Quit', 'Save before leaving?',
+    { 'Save', 'Discard', 'Cancel' }, 'warning', true, 1, 3)                    -- 1, 2 or 3 (nil if closed)
+```
+
+`type` is `'info'` (default), `'warning'` or `'error'`; `attach` (default true) ties the box to the main window; `enter` and `escape` are the button indexes Return and Escape press. The program waits while the box is open and the wait is not counted as a frame.
+
+To stop the program from closing (the close button, `katsa.event.quit()`), return `true` from the scene's `quit`:
+
+```lua
+function scene:quit()
+    local choice = katsa.window.showMessageBox('Quit', 'Really leave?', { 'Yes', 'No' }, 'warning', true, 2, 2)
+    return choice ~= 1 -- true keeps the program running
+end
+```
+
+Nothing is released while a scene refuses. Only the top scene is asked.

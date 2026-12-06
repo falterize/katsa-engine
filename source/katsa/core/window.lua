@@ -134,6 +134,12 @@ function Window.getIcon()
     return mode.icon
 end
 
+-- A system message box; see source/katsa/core/messageBox.lua for both forms. Attached to the
+-- main window unless `attach` is false (the button-list form passes it fifth).
+function Window.showMessageBox(...)
+    return require('./messageBox').show(platform, ...)
+end
+
 function Window.getTitle()
     return platform.config.title or ''
 end

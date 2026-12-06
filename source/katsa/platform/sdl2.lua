@@ -53,6 +53,13 @@ const char* SDL_GetError(void);
 SDL_Window* SDL_CreateWindow(const char* title, int x, int y, int w, int h, uint32_t flags);
 void SDL_DestroyWindow(SDL_Window* window);
 void SDL_SetWindowTitle(SDL_Window* window, const char* title);
+typedef struct { uint32_t flags; int buttonid; const char* text; } SDL_MessageBoxButtonData;
+typedef struct {
+    uint32_t flags; SDL_Window* window; const char* title; const char* message;
+    int numbuttons; const SDL_MessageBoxButtonData* buttons; const void* colorScheme;
+} SDL_MessageBoxData;
+int SDL_ShowMessageBox(const SDL_MessageBoxData* data, int* buttonid);
+int SDL_ShowSimpleMessageBox(uint32_t flags, const char* title, const char* message, SDL_Window* window);
 typedef struct SDL_Surface SDL_Surface;
 SDL_Surface* SDL_CreateRGBSurfaceFrom(void* pixels, int width, int height, int depth, int pitch, uint32_t rmask, uint32_t gmask, uint32_t bmask, uint32_t amask);
 void SDL_FreeSurface(SDL_Surface* surface);
@@ -397,6 +404,32 @@ end
 function Platform:swap()
     self.rawSize = nil
     self.sdl.SDL_GL_SwapWindow(self.window)
+end
+
+-- Shows a system message box and waits for it. `kind` is the SDL icon flag (error 0x10, warning
+-- 0x20, information 0x40). Without buttons it returns whether the box was shown; with a list of
+-- button labels it returns the 1-based index of the pressed one (nil when the box could not be
+-- shown or was closed). `enter` and `escape` are button indexes answering those keys.
+function Platform:showMessageBox(title, message, kind, buttons, attach, enter, escape)
+    local window = attach and self.window or nil
+    if not buttons then
+        return self.sdl.SDL_ShowSimpleMessageBox(kind, title, message, window) == 0
+    end
+    local list = ffi.new('SDL_MessageBoxButtonData[?]', #buttons)
+    local keep = {}
+    for index, label in ipairs(buttons) do
+        -- Button ids count from 0 and SDL shows them right to left on some systems.
+        keep[index] = tostring(label)
+        list[index - 1].buttonid = index - 1
+        list[index - 1].text = keep[index]
+        list[index - 1].flags = (index == enter and 1 or 0) + (index == escape and 2 or 0)
+    end
+    local data = ffi.new('SDL_MessageBoxData', kind, window, title, message, #buttons, list, nil)
+    local pressed = ffi.new('int[1]', -1)
+    if self.sdl.SDL_ShowMessageBox(data, pressed) ~= 0 or pressed[0] < 0 then
+        return nil
+    end
+    return pressed[0] + 1
 end
 
 function Platform:getTicks()

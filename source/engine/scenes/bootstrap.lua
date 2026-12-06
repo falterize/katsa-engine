@@ -365,7 +365,13 @@ function Bootstrap.install(options)
         end
     end
 
+    -- A scene may refuse to quit by returning true from its `quit` method (the top scene is
+    -- asked; ask the player in it, with katsa.window.showMessageBox for instance). Windows, the
+    -- profile and the scenes are released only once nobody refuses.
     function katsa.quit()
+        if manager and manager:dispatch('quit') == true then
+            return true
+        end
         require('source.engine.debug.session').mark(nil, false)
         require('source.engine.scenes.windowScene').closeAll()
         if manager then
