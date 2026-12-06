@@ -237,6 +237,7 @@ tools.open = false                 -- closes the window; true opens it again
 | `resizable`, `borderless`, `alwaysOnTop`, `fullscreen`, `opacity`, `minWidth`, `minHeight`, `visible` | The matching window settings. |
 | `parentWindow` (a `Window` node), `modal`, `quitOnClose` | Window nesting, as in the window system. |
 | `windowId` | Id for `katsa.window.get(id)` and messages; empty = the node name (a duplicate name gets no id). |
+| `contentWidth`, `contentHeight`, `contentMode`, `contentAspect`, `contentScaleMode`, `contentFactor`, `contentFilter` | Content scaling (below). |
 | `uiScale` | Extra scale of the UI inside the window, on top of the scale of the display it is on (each window follows its own display, also after it moves to another one). |
 | `scene`, `fps`, `console` | A scene id or package to run in the window (changing it reopens the window), the most frames per second the window draws, a system console for it. |
 | `clearColor` | Background of a window without `scene`. |
@@ -347,3 +348,33 @@ end
 ```
 
 Windows shows a balloon in the notification area (its icon is removed when the program quits or the next notification replaces it), Linux needs `notify-send`, macOS uses the notification centre. Android posts to the status bar; the player has to allow it in the system dialog the first time (`requestPermission`, then ask `hasPermission` later).
+
+## Content size and scaling
+
+Every window, the main one included, can draw its game in a size of its own and show it in a window of any size, with the settings of Godot's `Window.content_scale_*`:
+
+```lua
+katsa.window.get('main'):setContentScale({
+    width = 256, height = 320,   -- the base size the game is made for
+    mode = 'viewport',           -- 'disabled' | 'canvasItems' | 'viewport'
+    aspect = 'keep',             -- 'ignore' | 'keep' | 'keepWidth' | 'keepHeight' | 'expand'
+    scaleMode = 'integer',       -- 'fractional' | 'integer'
+    factor = 1,                  -- zoom
+    filter = 'nearest',          -- 'nearest' | 'linear'
+})
+```
+
+In `conf.lua`: `t.window.content = { width = 256, height = 320, mode = 'viewport', aspect = 'keep', scaleMode = 'integer' }`. The `Window` node has the same settings as properties.
+
+| Setting | Meaning |
+| --- | --- |
+| `mode = 'disabled'` | No stretching. `factor = 2` makes every unit 2x2 pixels. |
+| `mode = 'canvasItems'` | The base size is stretched over the window and drawn at the window's own resolution (sharp text and 2D). |
+| `mode = 'viewport'` | The game is drawn at the base size and that picture is scaled into the window; pixel art keeps its pixels (use `integer` and `nearest`). |
+| `aspect` | `ignore` fills the window and may distort, `keep` keeps the base size with black bars, `keepWidth`/`keepHeight` keep one side and show more of the other, `expand` grows both. |
+| `scaleMode` | `integer` rounds the scale down (never below 1 unless the window is smaller than the base size) so every pixel has one size. |
+| `factor` | Zooms the content: the game sees a size divided by it. |
+
+What the game sees is the content size: `katsa.graphics.getDimensions()`, canvases created at the window's density, the pointer, touch and motion, `katsa.mouse.getPosition/setPosition`, resize events and screenshots-of-the-canvas all use it (a 1920x1080 window with a 256x320 `keep` content: the game sees 256x320 and a click on the picture arrives in those coordinates). `window:getSize()` stays the real window size and `window:getContentSize()` is the game's. `window:getContentLayout()` returns the geometry (`lw, lh` game size, `rx, ry, rw, rh` where the picture is, `sx, sy` pixels per unit) or nil when nothing is scaled; `katsa.graphics.getRootCanvas()` is the canvas a scaled window draws into.
+
+The geometry lives in `source/katsa/platform/contentScale.lua` (no GL), the drawing in `graphics/frame.lua` (`presentRoot`) and `graphics/canvas.lua` (the root framebuffer). The UI scale of the display (`Display.uiScale`) is 1 in a window with scaled content.

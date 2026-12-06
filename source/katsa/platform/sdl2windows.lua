@@ -524,6 +524,10 @@ return function(Platform, K)
         end
         log('window ' .. tostring(id) .. ': context to main')
         sdl.SDL_GL_MakeCurrent(main, self.context)
+        local aimed = self.window
+        self.window = raw
+        self:forgetContentScale()
+        self.window = aimed
         log('window ' .. tostring(id) .. ': hide')
         sdl.SDL_HideWindow(raw)
         log('window ' .. tostring(id) .. ': destroy')

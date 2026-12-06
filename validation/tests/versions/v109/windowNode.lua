@@ -183,6 +183,23 @@ function Module.run(self)
     mainView:syncView()
     self:check(mainView.title == 'Code title', 'A change made by code shows in the view')
     main:setTitle(before)
+    -- Content scaling as properties.
+    local scaled_world2 = require('source.engine.world.world').new(self.manager.resources:scope())
+    local scaled = scaled_world2:create('Window', { name = 'Scaled', width = 400, height = 300, contentWidth = 64, contentHeight = 48, contentMode = 'viewport', contentScaleMode = 'integer' })
+    scaled_world2:updateNodes(0.05)
+    local cw, ch = scaled:getWindow():getContentSize()
+    self:check(cw == 64 and ch == 48, 'contentWidth and contentHeight scale the content of the window')
+    scaled.contentWidth, scaled.contentHeight = 100, 50
+    scaled_world2:updateNodes(0.05)
+    cw, ch = scaled:getWindow():getContentSize()
+    self:check(cw == 100 and ch == 50, 'Changing the content size reaches the window')
+    self:check(Schema.visible(scaled, 'contentAspect') and (function()
+        scaled.contentMode = 'disabled'
+        return not Schema.visible(scaled, 'contentAspect')
+    end)(), 'The stretch options show only while the content is stretched')
+    scaled:destroy()
+    scaled_world2:release()
+
     -- quit-on-close can be switched on any window, the main one included.
     local main_quit = main:getQuitOnClose()
     main:setQuitOnClose(false)

@@ -23,10 +23,68 @@ local function windowDPI()
 end
 Texture.getWindowDPIScale = windowDPI
 
+-- Content scaling (katsa.window.setContentScale): a window whose content is scaled draws into a
+-- canvas of its own, the 'root canvas', in place of the window's framebuffer; presenting scales it
+-- into the window. The target of the window's own drawing is that canvas, so everything above this
+-- layer sees the content size and density. `drawingToWindow` is set while the picture is copied
+-- into the real framebuffer.
+local rootCanvases = {} -- window key -> { canvas, pw, ph, d, filter }
+local drawingToWindow = false
+
+local function windowKey()
+    return tonumber(ffi.cast('intptr_t', Core.platform.window))
+end
+
+local function contentLayout()
+    local platform = Core.platform
+    if drawingToWindow or not platform or not platform.getContentLayout or not platform.window then
+        return nil
+    end
+    return platform:getContentLayout()
+end
+
+-- The aimed window's root canvas, rebuilt when the size or density changes; nil without scaling.
+local function rootCanvas()
+    if drawingToWindow then
+        return nil
+    end
+    local layout = contentLayout()
+    local platform = Core.platform
+    local key = platform and platform.window and windowKey()
+    local entry = key and rootCanvases[key]
+    if not layout then
+        if entry then
+            entry.canvas:release()
+            rootCanvases[key] = nil
+        end
+        return nil
+    end
+    if entry and entry.pw == layout.pw and entry.ph == layout.ph and entry.d == layout.d
+        and entry.filter == layout.filter then
+        return entry.canvas, layout
+    end
+    if entry then
+        entry.canvas:release()
+    end
+    local canvas = Texture.newCanvas(layout.pw / layout.d, layout.ph / layout.d,
+        { dpiscale = layout.d })
+    canvas:setFilter(layout.filter, layout.filter)
+    rootCanvases[key] = {
+        canvas = canvas, pw = layout.pw, ph = layout.ph, d = layout.d, filter = layout.filter,
+    }
+    return canvas, layout
+end
+
 local function refreshBackbuffer()
+    local canvas = rootCanvas()
+    if canvas then
+        target.pw, target.ph, target.dpi = canvas._pw, canvas._ph, canvas._dpi
+        return true
+    end
     local pw, ph = Core.platform:getDrawableSize()
     target.pw, target.ph = pw, ph
     target.dpi = windowDPI()
+    return false
 end
 
 local function applyViewport()
@@ -34,8 +92,11 @@ local function applyViewport()
         local first = S.canvases[1] or S.canvasOptions.depthstencil
         target.pw, target.ph, target.dpi, target.isCanvas = first._pw, first._ph, first._dpi, true
     else
-        refreshBackbuffer()
-        target.isCanvas = false
+        target.isCanvas = refreshBackbuffer()
+        -- The framebuffer behind the window's own drawing: the root canvas or the window itself.
+        if Core.syncRoot then
+            Core.syncRoot()
+        end
     end
     target.w, target.h = target.pw / target.dpi, target.ph / target.dpi
     gl.glViewport(0, 0, target.pw, target.ph)
@@ -44,6 +105,12 @@ end
 -- The viewport is normally re-applied after a present, so a window that changed size between two
 -- frames (fullscreen, maximise) would draw its next frame into the old rectangle, and a scene that
 -- reuses its last frame would keep that crop. Called when the window reports a new size.
+-- The canvas the aimed window draws into while its content is scaled (nil otherwise). Useful for
+-- reading the picture back or post-processing it before it is presented.
+function G.getRootCanvas()
+    return (rootCanvas())
+end
+
 function G.refreshViewport()
     if State.ready and not S.canvases then
         applyViewport()
@@ -94,16 +161,21 @@ local function window()
     return require('source.katsa.core.window')
 end
 
+-- The size the game sees: the content size when the window's content is scaled.
 function G.getWidth()
-    return (window().getDimensions())
+    return (G.getDimensions())
 end
 
 function G.getHeight()
-    local _, h = window().getDimensions()
+    local _, h = G.getDimensions()
     return h
 end
 
 function G.getDimensions()
+    local canvas = rootCanvas()
+    if canvas then
+        return canvas._pw / canvas._dpi, canvas._ph / canvas._dpi
+    end
     return window().getDimensions()
 end
 
@@ -165,7 +237,7 @@ end
 
 local function readBackbuffer()
     local ImageModule = require('source.katsa.image')
-    Core.bindFramebuffer(0)
+    Core.bindFramebuffer(M.rootFbo and M.rootFbo() or 0)
     local w, h = target.pw, target.ph
     local data = ImageModule.newImageData(w, h, 'rgba8')
     gl.glPixelStorei(E.PACK_ALIGNMENT, 1)
@@ -233,6 +305,41 @@ local function gpuTimerBegin()
     end
 end
 
+-- Copies the root canvas into the window's framebuffer (letterboxed, scaled with its filter).
+-- Nothing is done when the window's content is not scaled.
+function M.presentRoot()
+    local canvas, layout = rootCanvas()
+    if not canvas then
+        return
+    end
+    State.flush()
+    G.push('all')
+    drawingToWindow = true
+    local ok, err = pcall(function()
+        applyViewport()
+        G.origin()
+        G.setShader()
+        G.setScissor()
+        G.setStencilTest()
+        G.setDepthMode()
+        G.setColorMask()
+        G.setBlendMode('replace')
+        G.setColor(1, 1, 1, 1)
+        G.clear(0, 0, 0, 1)
+        local k = layout.k
+        G.draw(canvas, layout.rx / k, layout.ry / k, 0,
+            layout.rw / k / (canvas._pw / canvas._dpi), layout.rh / k / (canvas._ph / canvas._dpi))
+        State.flush()
+    end)
+    drawingToWindow = false
+    G.pop()
+    applyViewport()
+    RenderState.applyScissor()
+    if not ok then
+        error(err, 0)
+    end
+end
+
 function G.present()
     State.requireReady()
     State.flush()
@@ -251,6 +358,7 @@ function G.present()
             end
         end
     end
+    M.presentRoot()
     Core.platform:swap()
     gpuTimerBegin()
     Core.collect()
@@ -293,6 +401,7 @@ function G.drawToWindow(record, fn)
     G.withWindow(record, function()
         fn()
         State.flush()
+        M.presentRoot()
         Core.platform:swap()
     end)
 end
@@ -330,5 +439,6 @@ function M.attach()
 end
 
 M.applyViewport = applyViewport
+M.rootCanvas = rootCanvas
 
 return M

@@ -18,6 +18,7 @@ local ffi = require('ffi')
 local bit = require('bit')
 local Native = require('source.katsa.core.native')
 local Keys = require('source.katsa.platform.sdl2keys')
+local ContentScale = require('source.katsa.platform.contentScale')
 
 ffi.cdef([[
 typedef struct SDL_Window SDL_Window;
@@ -383,7 +384,108 @@ function Platform:getDrawableSize()
     return w[0], h[0]
 end
 
+-- Content scaling (see contentScale.lua) is kept per window: the settings, and the layout worked
+-- out from them for the window's current size, which is cached until the size is read again.
+local function contentEntry(self, create)
+    local entries = self.contents
+    if not entries then
+        if not create then
+            return nil
+        end
+        entries = {}
+        self.contents = entries
+    end
+    local key = tonumber(ffi.cast('intptr_t', self.window))
+    local entry = entries[key]
+    if not entry and create then
+        entry = { key = key }
+        entries[key] = entry
+    end
+    return entry
+end
+
+function Platform:setContentScale(options)
+    local entry = contentEntry(self, true)
+    entry.config = ContentScale.normalize(options, entry.config)
+    entry.stamp, entry.layout = nil, nil
+    entry.revision = (entry.revision or 0) + 1
+    return entry.config
+end
+
+function Platform:getContentScale()
+    local entry = contentEntry(self, false)
+    return ContentScale.normalize(nil, entry and entry.config)
+end
+
+function Platform:forgetContentScale()
+    local entry = contentEntry(self, false)
+    if entry then
+        self.contents[entry.key] = nil
+    end
+end
+
+-- The layout of the aimed window, nil when its content is not scaled. `revision` changes with the
+-- settings, so the graphics layer knows when to rebuild its canvas.
+function Platform:getContentLayout()
+    local entry = contentEntry(self, false)
+    if not entry or not entry.config or not ContentScale.isActive(entry.config) then
+        return nil
+    end
+    local mw, mh = self:getMode()
+    local stamp = self.rawSize
+    if entry.layout and stamp and entry.stamp == stamp then
+        return entry.layout
+    end
+    local dw, dh = self:getDrawableSize()
+    local layout = ContentScale.layout(entry.config, mw, mh, dw, dh)
+    layout.k = dw / math.max(1, mw)
+    layout.revision = entry.revision
+    entry.layout, entry.stamp = layout, self.rawSize
+    return layout
+end
+
+-- The size the game sees: the content size when the content is scaled, else the window size.
+function Platform:getContentSize()
+    local layout = self:getContentLayout()
+    if layout then
+        return layout.lw, layout.lh
+    end
+    local w, h = self:getMode()
+    return w, h
+end
+
+-- A pointer position in window units to game units (unchanged when the content is not scaled).
+function Platform:toContent(x, y)
+    local layout = self:getContentLayout()
+    if layout then
+        return ContentScale.toContent(layout, layout.k, x, y)
+    end
+    return x, y
+end
+
+function Platform:deltaToContent(dx, dy)
+    local layout = self:getContentLayout()
+    if layout then
+        return ContentScale.deltaToContent(layout, layout.k, dx, dy)
+    end
+    return dx, dy
+end
+
+-- A position in game units back to window units (warping the pointer).
+function Platform:fromContent(x, y)
+    local layout = self:getContentLayout()
+    if layout then
+        return (x * layout.sx + layout.rx) / layout.k, (y * layout.sy + layout.ry) / layout.k
+    end
+    return x, y
+end
+
+-- Drawable pixels per game unit: the content canvas's own density when the content is scaled.
 function Platform:getDPIScale()
+    local layout = self:getContentLayout()
+    if layout then
+        return layout.d
+    end
     local w = self:getMode()
     local dw = self:getDrawableSize()
     return w > 0 and dw / w or 1
@@ -519,7 +621,7 @@ function Platform:getMousePosition()
     -- getShortSide() reuses the same rects buffers, so copy the pointer position out first.
     local px, py = x[0], y[0]
     local scale = self:getUIScale(self:getShortSide())
-    return px / scale, py / scale
+    return self:toContent(px / scale, py / scale)
 end
 
 -- Where the operating system's pointer is on the desktop, in raw pixels. Unlike getMousePosition
@@ -557,6 +659,7 @@ end
 -- Moves the pointer; x, y are in the same units getMousePosition returns.
 function Platform:setMousePosition(x, y)
     local scale = self:getUIScale(self:getShortSide())
+    x, y = self:fromContent(x, y)
     self.sdl.SDL_WarpMouseInWindow(self.window, math.floor(x * scale + 0.5), math.floor(y * scale + 0.5))
 end
 
@@ -715,17 +818,19 @@ function Platform:translateEvent(e, state)
     elseif t == EVENT.MOUSEMOTION then
         local touch = e.motion.which == 0xFFFFFFFF
         local scale = self:getUIScale(self:getShortSide())
-        state.mouseX, state.mouseY = e.motion.x / scale, e.motion.y / scale
-        return { 'mousemoved', state.mouseX, state.mouseY, e.motion.xrel / scale, e.motion.yrel / scale, touch }
+        state.mouseX, state.mouseY = self:toContent(e.motion.x / scale, e.motion.y / scale)
+        local dx, dy = self:deltaToContent(e.motion.xrel / scale, e.motion.yrel / scale)
+        return { 'mousemoved', state.mouseX, state.mouseY, dx, dy, touch }
     elseif t == EVENT.MOUSEBUTTONDOWN or t == EVENT.MOUSEBUTTONUP then
         local button = e.button.button
         local mapped = button == 1 and 1 or button == 3 and 2 or button == 2 and 3 or button
         local touch = e.button.which == 0xFFFFFFFF
         local scale = self:getUIScale(self:getShortSide())
+        local bx, by = self:toContent(e.button.x / scale, e.button.y / scale)
         return {
             t == EVENT.MOUSEBUTTONDOWN and 'mousepressed' or 'mousereleased',
-            e.button.x / scale,
-            e.button.y / scale,
+            bx,
+            by,
             mapped,
             touch,
             e.button.clicks,
@@ -744,6 +849,8 @@ function Platform:translateEvent(e, state)
         end
         local finger = e.tfinger
         local x, y, dx, dy = finger.x * w, finger.y * h, finger.dx * w, finger.dy * h
+        x, y = self:toContent(x, y)
+        dx, dy = self:deltaToContent(dx, dy)
         return { name, id, x, y, dx, dy, finger.pressure }
     elseif t == EVENT.DROPFILE then
         local path = ffi.string(e.drop.file)
@@ -755,7 +862,7 @@ function Platform:translateEvent(e, state)
         local kind = e.window.event
         if kind == WINDOW_EVENT.SIZE_CHANGED or kind == WINDOW_EVENT.RESIZED then
             self.rawSize = nil
-            local w, h = self:getMode()
+            local w, h = self:getContentSize()
             return { 'resize', w, h }
         elseif kind == WINDOW_EVENT.FOCUS_GAINED then
             state.focus = true

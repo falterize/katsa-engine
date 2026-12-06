@@ -275,6 +275,38 @@ function Window.getDPIScale()
     return platform:getDPIScale()
 end
 
+-- Content scaling, after Godot's Window.content_scale_*: the game is laid out and drawn at its own
+-- size and shown in a window of any size. `options`: width, height (the base size; 0 = none), mode
+-- ('disabled' | 'canvasItems' | 'viewport'), aspect ('ignore' | 'keep' | 'keepWidth' | 'keepHeight'
+-- | 'expand'), scaleMode ('fractional' | 'integer'), factor (zoom, default 1), filter ('nearest' |
+-- 'linear'). Only the given options change. katsa.graphics.getDimensions, the pointer and the
+-- canvases follow the content size; `getDimensions`/`getSize` stay the real window size.
+-- See contentScale.lua for what each option does.
+function Window.setContentScale(options)
+    local config = platform:setContentScale(options)
+    -- The size the scenes see may have changed: the main window's scene hears of it as of a resize
+    -- (another window's host notices when it draws).
+    local main = platform.mainWindow or platform.window
+    if platform.window == main and katsa.resize then
+        katsa.resize(platform:getContentSize())
+    end
+    return config
+end
+
+function Window.getContentScale()
+    return platform:getContentScale()
+end
+
+-- The size the game sees (the window size when the content is not scaled).
+function Window.getContentSize()
+    return platform:getContentSize()
+end
+
+-- The geometry of the scaled content (see contentScale.lua `layout`), nil when it is not scaled.
+function Window.getContentLayout()
+    return platform:getContentLayout()
+end
+
 function Window.toPixels(x, y)
     local scale = platform:getDPIScale()
     return x * scale, y and y * scale or nil

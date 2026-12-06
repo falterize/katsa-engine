@@ -125,6 +125,26 @@ Core.onAttachmentDeleted = function(kind, id)
     end
 end
 
+-- The framebuffer behind the window's own drawing: the root canvas of a window whose content is
+-- scaled, else the window itself (0). The window layer binds it whenever a window is aimed at.
+function Frame.rootFbo()
+    local canvas = Frame.rootCanvas()
+    if not canvas then
+        return 0
+    end
+    return fboFor({ canvas }, { stencil = true, depth = true }) or 0
+end
+
+Core.syncRoot = function()
+    local root = Frame.rootFbo()
+    if currentFbo ~= root then
+        State.flush()
+        currentFbo = root
+        Core.bindFramebuffer(root)
+        stats.canvasswitches = stats.canvasswitches + 1
+    end
+end
+
 local function markTargetsDirty()
     if S.canvases then
         for _, c in ipairs(S.canvases) do
@@ -172,11 +192,12 @@ function G.setCanvasInternal(canvases, options)
     if canvases == nil then
         -- push('all')/pop() restore the target every time; re-selecting the target that is
         -- already bound must not break the batch or touch the framebuffer.
-        if currentFbo ~= 0 then
+        local root = Frame.rootFbo()
+        if currentFbo ~= root then
             State.flush()
             S.canvases, S.canvasOptions = nil, nil
-            currentFbo = 0
-            Core.bindFramebuffer(0)
+            currentFbo = root
+            Core.bindFramebuffer(root)
             stats.canvasswitches = stats.canvasswitches + 1
         else
             S.canvases, S.canvasOptions = nil, nil

@@ -282,6 +282,10 @@ local function run(host)
             platform:close()
             return 1
         end
+        -- conf.lua: t.window.content = { width = 256, height = 320, mode = 'viewport', ... }
+        if window.content then
+            katsa.window.setContentScale(window.content)
+        end
     end
 
     -- The icon comes from conf.app.icon (the engine's own icon when there is none).

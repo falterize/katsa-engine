@@ -97,6 +97,45 @@ Window.propertySchema = {
             .. '(which each window takes from the display it is on).',
         visibleWhen = owned,
     },
+    contentWidth = {
+        default = 0,
+        min = 0,
+        hint = 'Base width of the game in its own units (0 = none): the game is laid out and drawn at '
+            .. 'this size and scaled into the window, like Godot content_scale_size.',
+    },
+    contentHeight = { default = 0, min = 0, hint = 'Base height of the game (see contentWidth).' },
+    contentMode = {
+        default = 'disabled',
+        options = { 'disabled', 'canvasItems', 'viewport' },
+        hint = 'disabled: no stretching; canvasItems: the base size is stretched and drawn at the '
+            .. 'window resolution (sharp); viewport: the game is drawn at the base size and that '
+            .. 'picture is scaled (pixel art).',
+    },
+    contentAspect = {
+        default = 'keep',
+        options = { 'ignore', 'keep', 'keepWidth', 'keepHeight', 'expand' },
+        hint = 'What happens when the window shape differs: ignore distorts, keep adds bars, '
+            .. 'keepWidth/keepHeight keep one side and show more of the other, expand grows both.',
+        visibleWhen = { key = 'contentMode', oneOf = { 'canvasItems', 'viewport' } },
+    },
+    contentScaleMode = {
+        default = 'fractional',
+        options = { 'fractional', 'integer' },
+        hint = 'integer rounds the scale down so every pixel is the same size.',
+        visibleWhen = { key = 'contentMode', oneOf = { 'canvasItems', 'viewport' } },
+    },
+    contentFactor = {
+        default = 1,
+        min = 0.1,
+        max = 16,
+        hint = 'Zooms the content: the game sees a size divided by it (disabled mode: one unit is this many pixels).',
+    },
+    contentFilter = {
+        default = 'nearest',
+        options = { 'nearest', 'linear' },
+        hint = 'How the picture is scaled into the window (viewport mode).',
+        visibleWhen = { key = 'contentMode', equals = 'viewport' },
+    },
     fps = { default = 60, min = 1, max = 1000, hint = 'Most frames per second this window draws (it has no vertical sync of its own).', visibleWhen = owned },
     console = { default = false, hint = 'Open a system console for this window (see console = true in conf.lua).', visibleWhen = owned },
     clearColor = { default = { 0.03, 0.04, 0.06, 1 }, hint = 'Background of a scene-less window, r g b a in 0..1.', visibleWhen = owned },
@@ -114,6 +153,14 @@ Window.propertySchema.focused = { readOnly = true, get = Window.computed.focused
 
 local DEFAULTS = Tables.copyAuthored
 
+local function contentOptions(n)
+    return {
+        width = n.contentWidth, height = n.contentHeight, mode = n.contentMode,
+        aspect = n.contentAspect, scaleMode = n.contentScaleMode, factor = n.contentFactor,
+        filter = n.contentFilter,
+    }
+end
+
 -- What each property does to a live window. `keys` are compared with what was applied last.
 local SYNC = {
     { keys = { 'title' }, apply = function(w, n) w:setTitle(n.title) end, read = function(w) return { title = w:getTitle() } end },
@@ -124,6 +171,23 @@ local SYNC = {
     { keys = { 'fullscreen' }, apply = function(w, n) w:setFullscreen(n.fullscreen) end, read = function(w) return { fullscreen = w:isFullscreen() } end },
     { keys = { 'opacity' }, apply = function(w, n) w:setOpacity(n.opacity) end, read = function(w) return { opacity = w:getOpacity() } end },
     { keys = { 'minWidth', 'minHeight' }, apply = function(w, n) w:setMinimumSize(n.minWidth, n.minHeight) end, read = function(w) local width, height = w:getMinimumSize() return { minWidth = width, minHeight = height } end },
+    {
+        keys = {
+            'contentWidth', 'contentHeight', 'contentMode', 'contentAspect', 'contentScaleMode',
+            'contentFactor', 'contentFilter',
+        },
+        apply = function(w, n)
+            w:setContentScale(contentOptions(n))
+        end,
+        read = function(w)
+            local c = w:getContentScale()
+            return {
+                contentWidth = c.width, contentHeight = c.height, contentMode = c.mode,
+                contentAspect = c.aspect, contentScaleMode = c.scaleMode,
+                contentFactor = c.factor, contentFilter = c.filter,
+            }
+        end,
+    },
     { keys = { 'visible' }, apply = function(w, n) w:setVisible(n.visible ~= false) end },
     {
         keys = { 'enabled' },
@@ -240,6 +304,9 @@ function Window:_create()
     window:setModal(self.modal):setQuitOnClose(self.quitOnClose):setMinimumSize(self.minWidth, self.minHeight)
     if self.opacity ~= 1 then
         window:setOpacity(self.opacity)
+    end
+    if self.contentWidth > 0 or self.contentMode ~= 'disabled' or self.contentFactor ~= 1 then
+        window:setContentScale(contentOptions(self))
     end
     if self.fullscreen then
         window:setFullscreen(true)
