@@ -12,6 +12,7 @@
 -- resource caches; only the target window differs.
 local Runtime = require('../core.runtime')
 local Manager = require('../core.sceneManager')
+local WindowFailure = require('./windowFailure')
 
 local WindowHost = {}
 WindowHost.__index = WindowHost
@@ -131,7 +132,7 @@ function EVENTS.focus(host, focused)
     if host.hooks.focus and host.hooks.focus(host, focused) == false then
         return
     end
-    host.focused = focused
+    host.focused, host.dirty = focused, true
     host.manager:focus(host.focused and host.visible)
 end
 
@@ -139,7 +140,7 @@ function EVENTS.visible(host, visible)
     if host.hooks.visible and host.hooks.visible(host, visible) == false then
         return
     end
-    host.visible = visible
+    host.visible, host.dirty = visible, true
     host.manager:focus(host.focused and host.visible)
 end
 
@@ -148,6 +149,8 @@ function EVENTS.resize(host, width, height)
         host.hooks.resize(host, width, height)
     end
     host.width, host.height = width, height
+    -- The compositor may drop the old contents while the size changes: draw a few frames.
+    host.dirty, host.redraw = true, 4
     for _, scene in ipairs(host.manager.stack) do
         if scene.input then
             scene.input:reset()
@@ -213,6 +216,7 @@ end
 
 -- Opens `source` (a scene id, folder or package, as for the main scene) in `window`.
 -- options: fps (refresh ceiling, default 60), clearColor, onClose(host) -> false keeps it open,
+-- onError(host, message) -> false closes the window after a scene error (else it shows the report),
 -- manager (options for the scene manager).
 function WindowHost.open(window, source, options)
     options = options or {}
@@ -283,6 +287,12 @@ function WindowHost:handle(name, ...)
             return
         end
     end
+    if self.failure then
+        if WindowFailure.handle(self, name, ...) then
+            self:close()
+        end
+        return
+    end
     local event = EVENTS[name]
     if event then
         return event(self, ...)
@@ -303,6 +313,29 @@ function WindowHost:step(dt)
     self.accumulated = 0
     local manager = self.manager
     local ok, message = pcall(function()
+        if self.failure then
+            if self.dirty then
+                katsa.graphics.drawToWindow(record, function()
+                    WindowFailure.draw(self)
+                end)
+                self.dirty = false
+            end
+            return
+        end
+        -- A scene that says its picture did not change (idle UI) is not drawn again, as in the
+        -- main window; resizing, focus and visibility changes ask for fresh frames.
+        local scene = self:getScene()
+        local reuse = not self.dirty
+            and not self.redraw
+            and scene
+            and scene.canReuseWindowFrame
+            and scene:canReuseWindowFrame()
+        if reuse then
+            self:aimed(function()
+                manager:update(step, step)
+            end)
+            return
+        end
         katsa.graphics.drawToWindow(record, function()
             local width, height = katsa.graphics.getDimensions()
             if width ~= self.width or height ~= self.height then
@@ -315,11 +348,21 @@ function WindowHost:step(dt)
             -- Closes the profiler's frame; without it a recording of this scene stays empty.
             manager.profiler:frame()
         end)
+        self.dirty = false
+        if self.redraw then
+            self.redraw = self.redraw > 1 and self.redraw - 1 or nil
+        end
     end)
     if not ok then
         manager.journal:record('Window scene', message, nil, 'windowHost.step')
-        katsa.log.warn('Window scene stopped: ' .. tostring(message))
-        self:close()
+        katsa.log.error('Window scene stopped: ' .. tostring(message), 'windowHost')
+        -- `onError(host, message)` returning false closes the window as before; otherwise the
+        -- window stays and shows the report.
+        if self.options.onError and self.options.onError(self, message) == false then
+            self:close()
+        else
+            self.failure, self.dirty = tostring(message), true
+        end
     end
 end
 

@@ -214,6 +214,8 @@ katsa.window.broadcast('theme', 'dark')           -- every window's handlers
 - `katsa.window.getCapabilities()` reports `multipleWindows`, `positioning`, `alwaysOnTop`, `transparency` and `videoDriver` (false on phones or Wayland where a system cannot do it). `window:moveToDisplay(index)` puts a window on another display, centred.
 - `katsa.scene.open(source, { width, height, title, id, parent, modal })` creates a window and runs a scene in it in one call (a second name of `create` + `runScene`).
 
+- **Scene errors**: a scene that throws in another window leaves the window open with its report (Ctrl+C or a click copies it; close the window to dismiss). Pass `onError = function(host, message) return false end` to `runScene` to close it instead. A scene that answers `canReuseWindowFrame()` true is not redrawn until the window changes.
+
 ## One console per window
 
 With `console = true` in the project's `conf.lua` (or the scene's), every window that runs a scene gets a system console of its own: a terminal titled `Console - <window title>` (PowerShell on Windows, a terminal emulator on Linux) that follows only that window's log and closes with the window. The main window uses the process's console (the engine asks Windows for one when the program started without it). Log entries remember their window (`entry.window`); the F1 console inside a window shows only that window's entries, with a `Window` / `All win.` button to switch. Phones, tests, smoke runs and `--server` never open them. Code: `source/engine/debug/windowConsole.lua`.
