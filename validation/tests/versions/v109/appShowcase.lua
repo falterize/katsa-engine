@@ -54,6 +54,16 @@ function Module.run(self)
     self:check(katsa.window.getSize() == width, 'setBounds keeps a window that is already there')
     local mode = katsa.window.getFullscreen()
     self:check(katsa.window.isBorderless() and not mode, 'The scene opens as a borderless window over the display')
+    local heard
+    local off = scene:onResize(function(w, h)
+        heard = { w, h }
+    end)
+    scene:emit('resize', 7, 9)
+    self:check(heard and heard[1] == 7 and heard[2] == 9, 'scene:onResize runs its callback on a resize')
+    heard = nil
+    off()
+    scene:emit('resize', 7, 9)
+    self:check(heard == nil, 'The function onResize returns takes the callback out')
     state:start()
     self:check(katsa.window.getFullscreen() == mode and katsa.window.isBorderless(), 'Start changes no window mode')
     local titles, lowest = {}, 1

@@ -29,6 +29,28 @@ function Methods:module(name)
     return self.moduleMap and self.moduleMap[name]
 end
 
+-- Runs `callback(width, height)` whenever the scene is resized (the 2D layer is fitted by then).
+-- It is a small module of its own, so it goes away with the scene; the returned function takes it
+-- out earlier.
+function Methods:onResize(callback)
+    local list = self.moduleList or {}
+    self.moduleList = list
+    local entry = {
+        resize = function(_, width, height)
+            callback(width, height)
+        end,
+    }
+    list[#list + 1] = entry
+    return function()
+        for index, module in ipairs(list) do
+            if module == entry then
+                table.remove(list, index)
+                return
+            end
+        end
+    end
+end
+
 -- Calls the hook on every module.
 function Methods:emit(hook, ...)
     for _, module in ipairs(self.moduleList or EMPTY) do

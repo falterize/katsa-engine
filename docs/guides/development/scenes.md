@@ -474,3 +474,11 @@ local Nav = require('./nodes.navMap3D')       -- subfolder: nodes/navMap3D.lua
 
 [← Project architecture](../../architecture.md) · [Contents](../../book/README.md) · [Nodes, hierarchy and lifecycle →](nodeLifecycle.md)
 <!-- /book:nav -->
+
+## Hearing of a resize
+
+`scene:onResize(function(width, height) ... end)` runs the callback whenever the scene is resized,
+after its 2D layer was fitted (so `ui.width` and `ui.height` are already the new size). It lives
+as long as the scene; the function it returns takes the callback out earlier. Use it for anything
+that depends on the screen size, such as the physics bounds of `appShowcase`, instead of comparing
+the size every frame.

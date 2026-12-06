@@ -3,6 +3,7 @@
 Per-version notes. Test results and logs for each release live in Git history and tags.
 
 ## v109
+- `scene:onResize(callback)` (scene modules): runs the callback on every resize after the 2D layer was fitted and returns a function that removes it; `appShowcase` fits its bounce world with it.
 - `appShowcase` has a 3D backdrop (turning solids on tiles, an orbiting camera) and 2D physics on the screen: a trampoline floor, walls and bouncing boxes and balls that are rebuilt to the screen size whenever the window changes (`scripts/builders/backdrop3D.lua`, `bounceWorld.lua`).
 - Fixed the overscan shifting the layout: the UI took the safe area from the (wider) window instead of the size the game sees. Content scaling gained `layoutScale` (zooms the UI layout, also for the ImGui tools), so a pixelated picture keeps the full-size layout.
 - appShowcase has a `pixels` step: the project's own size (not the window's) changes with `katsa.window.setContentScale`: the game turns pixelated step by step (1, 1/2, 1/4, 1/8 of the window and back) and then shows a 256x320 game in the landscape window with bars. Screenshots of a window with scaled content are no longer upside down.
