@@ -230,6 +230,8 @@ tools.open = false                 -- closes the window; true opens it again
 | Property | Meaning |
 | --- | --- |
 | `open` | The window exists while this is true; closing it with its title bar turns it off. |
+| `enabled` | As for UI elements: off **freezes** the window. Its scene is not updated or drawn and gets no input, it keeps its last frame and costs nothing (a close request still works). |
+| `visible` | Off **hides** the window; its scene keeps running (and is not drawn while hidden). |
 | `title`, `width`, `height` | Title bar text; client size in window units (follows the window when the player resizes it). |
 | `centered`, `x`, `y`, `display` | Placement: middle of the display, or `x`/`y` in desktop pixels (shown only when not centered); which display. |
 | `resizable`, `borderless`, `alwaysOnTop`, `fullscreen`, `opacity`, `minWidth`, `minHeight`, `visible` | The matching window settings. |
@@ -241,7 +243,23 @@ tools.open = false                 -- closes the window; true opens it again
 
 Signals: `opened(window)`, `closed`, `resized(w, h)`, `closeRequested` (when connected, the close button only raises it; set `open = false` to close), `draw(window)` for a window without `scene` (the window is the render target: use `katsa.graphics`), and every window event under the katsa callback's name (`mousepressed`, `keypressed`, `textinput`, ...). Methods: `getWindow()` (the `katsa.window` object, nil while closed), `getHost()` (the scene host).
 
-**Why a node.** A window then behaves like everything else in the scene: it is authored once in the scene file and shows its properties in the inspector with hints; it is created and closed with its scene (destroying the node closes the window and its scene, so no window is left behind when a scene is switched or released); its properties can be scripted or animated and are read back when the player changes them (resize, close), so what the node says is what the window is; a nested `parentWindow` reference is a normal node reference that the editor checks and resolves; and several windows are several siblings with ordinary names and clones instead of ids kept in a script. The runtime API (`katsa.window`, `runScene`, `katsa.scene.open`) stays the way for windows made from code; the node drives the same calls, so both can be mixed. Properties are applied from the node's update, so a node in a world that is not updated opens no window.
+**Why a node.** A window then behaves like everything else in the scene: it is authored once in the scene file and shows its properties in the inspector with hints; it is created and closed with its scene (destroying the node closes the window and its scene, so no window is left behind when a scene is switched or released); its properties can be scripted or animated and are read back when the player changes them (resize, close), so what the node says is what the window is; a nested `parentWindow` reference is a normal node reference that the editor checks and resolves; and several windows are several siblings with ordinary names and clones instead of ids kept in a script. The runtime API (`katsa.window`, `runScene`, `katsa.scene.open`) stays the way for windows made from code; the node drives the same calls, so both can be mixed. Properties are applied from the node's update, so a node in a world that is not updated opens no window. Code can change the window too (`katsa.window` calls, the player moving or resizing it): the node reads those changes back, so what it says is what the window is.
+
+### Windows in the Explorer
+
+The Workspace's Explorer shows the windows above the scene, nested by parent window, so the main window is no different from the others:
+
+```
+▾ Main window          Window
+  ▾ windowsLab         Scene
+    ▾ Root ...
+  ▾ Tools              Window
+    ▾ toolsPanel       Scene
+    ▾ Color picker     Window   (child of Tools)
+      ▾ picker         Scene
+```
+
+The rows are only a view made from the window registry (`editor/tree/windowRows.lua`; a window's row is a Window node made by `Window.view(window)`, which shows and edits an existing window and never opens or closes it). Selecting a window opens the Window node's properties; the main window hides `open`, `enabled`, `parentWindow`, `modal`, `quitOnClose` and the scene settings. A window made by a Window node in a world appears in this tree once, under its parent.
 
 ## Messages between programs
 

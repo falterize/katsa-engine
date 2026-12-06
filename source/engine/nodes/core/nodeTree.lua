@@ -12,7 +12,9 @@ local function process(record, dt, tree)
             node:emit('started', node)
         end
     end
-    if record.enabled and node.enabled ~= false and not node.destroyed and node._tree == tree then
+    -- A disabled node is not updated, unless its class says it must notice being disabled.
+    local active = node.enabled ~= false or node._class.runsWhenDisabled
+    if record.enabled and active and not node.destroyed and node._tree == tree then
         if record.engineUpdate then
             record.engineUpdate(node, dt)
         end

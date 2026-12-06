@@ -1,9 +1,15 @@
 -- Window: an operating-system window as a node. The window exists while `open` is true and its
--- node is alive; destroying the node closes it. Properties are the settings of katsa.window
+-- node is alive; destroying the node closes it. As for UI elements, `visible = false` hides the
+-- window (its scene keeps running) and `enabled = false` freezes it: the scene is neither updated
+-- nor drawn and takes no input, the window keeps its last frame and costs nothing. Properties are the settings of katsa.window
 -- (title, size, position, borders, opacity, display, parent, modal ...) and are applied to the
 -- window every frame they change, so they can be authored in the scene file, edited in the
 -- inspector and animated or scripted like any other node. Changes made by the player (resizing,
--- closing) are written back to the properties.
+-- closing) or by code (katsa.window calls) are written back to the properties.
+--
+-- `Window.view(window)` makes the same node for a window that already exists (the main window, or
+-- one made from code): it opens and closes nothing, it shows and edits that window. The editor's
+-- Explorer uses it to list every window (editor/tree/windowRows.lua).
 --
 --   local tools = world:create('Window', { title = 'Tools', width = 320, height = 480, scene = 'toolsPanel' })
 --   tools:connect('closed', function() print('tools closed') end)
@@ -21,8 +27,31 @@ local Tables = require('../../core.tables')
 
 local Window = Node.define('Window', 'Node')
 
+-- Views of existing windows hide what only a window made by this node can do.
+local function owned(node)
+    return not rawget(node, '_view')
+end
+
+local function notMain(node)
+    return not rawget(node, '_main')
+end
+
+-- A disabled window is frozen, not closed: its update still runs to apply that (see update).
+Window.runsWhenDisabled = true
+
 Window.propertySchema = {
-    open = { default = true, hint = 'The window exists while this is on; closing it with the title bar turns it off.' },
+    open = {
+        default = true,
+        hint = 'The window exists while this is on; turn it off to close it. Closing the window '
+            .. 'with its title bar turns it off.',
+        visibleWhen = notMain,
+    },
+    enabled = {
+        default = true,
+        hint = 'Off freezes the window: its scene is not updated or drawn and gets no input, the '
+            .. 'window keeps its last frame. Use visible to hide it.',
+        visibleWhen = notMain,
+    },
     title = { default = 'Window', hint = 'Text in the title bar and the taskbar.' },
     width = { default = 640, min = 1, hint = 'Client width in window units. Follows the window when the player resizes it.' },
     height = { default = 480, min = 1, hint = 'Client height in window units.' },
@@ -41,15 +70,16 @@ Window.propertySchema = {
         default = nil,
         kind = 'node',
         nodeClass = 'Window',
+        visibleWhen = notMain,
         hint = 'Window that owns this one: it stays above it and closes with it. Empty = the main window.',
     },
-    modal = { default = false, hint = 'While open, blocks the input of the parent window.' },
-    quitOnClose = { default = false, hint = 'Closing this window ends the program.' },
+    modal = { default = false, hint = 'While open, blocks the input of the parent window.', visibleWhen = notMain },
+    quitOnClose = { default = false, hint = 'Closing this window ends the program.', visibleWhen = notMain },
     windowId = { default = '', hint = 'Id for katsa.window.get(id) and messages. Empty = the node name.' },
-    scene = { default = '', hint = 'Scene id, folder or package to run in the window. Empty = the node draws it (draw signal).' },
-    fps = { default = 60, min = 1, max = 1000, hint = 'Most frames per second this window draws (it has no vertical sync of its own).' },
-    console = { default = false, hint = 'Open a system console for this window (see console = true in conf.lua).' },
-    clearColor = { default = { 0.03, 0.04, 0.06, 1 }, hint = 'Background of a scene-less window, r g b a in 0..1.' },
+    scene = { default = '', hint = 'Scene id, folder or package to run in the window. Empty = the node draws it (draw signal).', visibleWhen = owned },
+    fps = { default = 60, min = 1, max = 1000, hint = 'Most frames per second this window draws (it has no vertical sync of its own).', visibleWhen = owned },
+    console = { default = false, hint = 'Open a system console for this window (see console = true in conf.lua).', visibleWhen = owned },
+    clearColor = { default = { 0.03, 0.04, 0.06, 1 }, hint = 'Background of a scene-less window, r g b a in 0..1.', visibleWhen = owned },
 }
 
 Window.computed = {
@@ -66,17 +96,26 @@ local DEFAULTS = Tables.copyAuthored
 
 -- What each property does to a live window. `keys` are compared with what was applied last.
 local SYNC = {
-    { keys = { 'title' }, apply = function(w, n) w:setTitle(n.title) end },
-    { keys = { 'width', 'height' }, apply = function(w, n) w:setSize(n.width, n.height) end },
-    { keys = { 'resizable' }, apply = function(w, n) w:setResizable(n.resizable) end },
-    { keys = { 'borderless' }, apply = function(w, n) w:setBorderless(n.borderless) end },
+    { keys = { 'title' }, apply = function(w, n) w:setTitle(n.title) end, read = function(w) return { title = w:getTitle() } end },
+    { keys = { 'width', 'height' }, apply = function(w, n) w:setSize(n.width, n.height) end, read = function(w) local width, height = w:getSize() return { width = width, height = height } end },
+    { keys = { 'resizable' }, apply = function(w, n) w:setResizable(n.resizable) end, read = function(w) return { resizable = w:isResizable() } end },
+    { keys = { 'borderless' }, apply = function(w, n) w:setBorderless(n.borderless) end, read = function(w) return { borderless = w:isBorderless() } end },
     { keys = { 'alwaysOnTop' }, apply = function(w, n) w:setAlwaysOnTop(n.alwaysOnTop) end },
-    { keys = { 'fullscreen' }, apply = function(w, n) w:setFullscreen(n.fullscreen) end },
-    { keys = { 'opacity' }, apply = function(w, n) w:setOpacity(n.opacity) end },
-    { keys = { 'minWidth', 'minHeight' }, apply = function(w, n) w:setMinimumSize(n.minWidth, n.minHeight) end },
+    { keys = { 'fullscreen' }, apply = function(w, n) w:setFullscreen(n.fullscreen) end, read = function(w) return { fullscreen = w:isFullscreen() } end },
+    { keys = { 'opacity' }, apply = function(w, n) w:setOpacity(n.opacity) end, read = function(w) return { opacity = w:getOpacity() } end },
+    { keys = { 'minWidth', 'minHeight' }, apply = function(w, n) w:setMinimumSize(n.minWidth, n.minHeight) end, read = function(w) local width, height = w:getMinimumSize() return { minWidth = width, minHeight = height } end },
     { keys = { 'visible' }, apply = function(w, n) w:setVisible(n.visible ~= false) end },
-    { keys = { 'modal' }, apply = function(w, n) w:setModal(n.modal) end },
-    { keys = { 'quitOnClose' }, apply = function(w, n) w:setQuitOnClose(n.quitOnClose) end },
+    {
+        keys = { 'enabled' },
+        apply = function(w, n)
+            local host = w:getHost()
+            if host then
+                host:setFrozen(n.enabled == false)
+            end
+        end,
+    },
+    { keys = { 'modal' }, apply = function(w, n) w:setModal(n.modal) end, read = function(w) return { modal = w:isModal() } end },
+    { keys = { 'quitOnClose' }, apply = function(w, n) w:setQuitOnClose(n.quitOnClose) end, read = function(w) return { quitOnClose = w:getQuitOnClose() } end },
     {
         keys = { 'centered', 'x', 'y' },
         apply = function(w, n)
@@ -85,6 +124,11 @@ local SYNC = {
             else
                 w:setPosition(n.x, n.y)
             end
+        end,
+        -- Only a view follows the position (the OS adds the frame's offset to a window it placed).
+        viewRead = function(w)
+            local x, y = w:getPosition()
+            return { x = x, y = y }
         end,
     },
     { keys = { 'display' }, apply = function(w, n) w:moveToDisplay(n.display) end },
@@ -99,7 +143,7 @@ local SYNC = {
 
 function Window.initialize(self)
     for key, descriptor in pairs(Window.propertySchema) do
-        if rawget(self, key) == nil and descriptor.default ~= nil then
+        if self[key] == nil and descriptor.default ~= nil then
             self[key] = DEFAULTS(descriptor.default)
         end
     end
@@ -160,7 +204,7 @@ function Window:_create()
     self._window, self._applied = window, {}
     for _, entry in ipairs(SYNC) do
         for _, key in ipairs(entry.keys) do
-            self._applied[key] = rawget(self, key)
+            self._applied[key] = self[key]
         end
     end
     -- Not creation flags: applied once now.
@@ -194,6 +238,9 @@ function Window:_create()
 end
 
 function Window:_event(name, ...)
+    if self.enabled == false and name ~= 'close' then
+        return
+    end
     if name == 'close' then
         if self:hasConnections('closeRequested') then
             self:emit('closeRequested')
@@ -229,13 +276,13 @@ function Window:_sync(window)
     for _, entry in ipairs(SYNC) do
         local changed = false
         for _, key in ipairs(entry.keys) do
-            if rawget(self, key) ~= applied[key] then
+            if self[key] ~= applied[key] then
                 changed = true
             end
         end
         if changed then
             for _, key in ipairs(entry.keys) do
-                applied[key] = rawget(self, key)
+                applied[key] = self[key]
             end
             entry.apply(window, self)
         end
@@ -244,13 +291,70 @@ function Window:_sync(window)
         applied.display = self.display
         window:moveToDisplay(self.display)
     end
-    -- The player resized the window: the properties follow.
-    local width, height = window:getSize()
-    if width ~= applied.width or height ~= applied.height then
-        applied.width, applied.height = width, height
-        self.width, self.height = width, height
-        self:emit('resized', width, height)
+    self:_pull(window)
+end
+
+local function different(a, b)
+    if type(a) == 'number' and type(b) == 'number' then
+        return math.abs(a - b) > 1e-3
     end
+    return a ~= b
+end
+
+-- What the player or the code changed in the window: the properties follow, so the node says what
+-- the window is. (A view also follows the position.)
+function Window:_pull(window)
+    local applied = self._applied
+    local resized = false
+    for _, entry in ipairs(SYNC) do
+        local read = entry.read or (rawget(self, '_view') and entry.viewRead)
+        if read then
+            for key, value in pairs(read(window)) do
+                if different(value, applied[key]) then
+                    applied[key] = value
+                    self[key] = value
+                    resized = resized or key == 'width' or key == 'height'
+                end
+            end
+        end
+    end
+    if resized then
+        self:emit('resized', self.width, self.height)
+    end
+end
+
+-- A node for a window that already exists (the main window, one made from code): shows and edits
+-- it, never creates or closes it. Not part of any world; the editor's Explorer keeps these.
+function Window.view(window)
+    local node = Node.new('Window', { name = window:isMain() and 'Main window' or window:getTitle() })
+    rawset(node, '_view', true)
+    rawset(node, '_main', window:isMain() or nil)
+    rawset(node, '_window', window)
+    node.windowId = window:getId() or ''
+    node.centered, node.display = false, 1
+    node.visible = window:isVisible()
+    node._applied = { visible = node.visible, centered = false, display = 1 }
+    node:_pull(window)
+    return node
+end
+
+-- Pushes the view's edits to its window and refreshes it. False once the window is gone.
+function Window:syncView()
+    local window = rawget(self, '_window')
+    if not window or not window:isOpen() then
+        return false
+    end
+    if self.open == false and not window:isMain() then
+        local host = window:getHost()
+        if host then
+            host:close()
+        else
+            window:close()
+        end
+        return false
+    end
+    self:_sync(window)
+    return true
 end
 
 function Window:_draw(window, dt)
@@ -272,18 +376,19 @@ function Window:update(dt)
         -- Closed from outside (a scene, the platform): the node follows.
         self._window, self._scene = nil, nil
         window = nil
-        if self.open then
+        if self.open ~= false then
             self.open = false
         end
         self:emit('closed')
     end
-    if self.open and not window then
+    local wanted = self.open ~= false
+    if wanted and not window then
         self:_create()
         window = rawget(self, '_window')
         if not window then
             return
         end
-    elseif not self.open and window then
+    elseif not wanted and window then
         self:_close()
         self:emit('closed')
         return
@@ -298,7 +403,7 @@ function Window:update(dt)
         return
     end
     self:_sync(window)
-    if not self._scene then
+    if not self._scene and self.enabled ~= false then
         self:_draw(window, dt)
     end
 end

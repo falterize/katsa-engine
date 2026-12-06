@@ -252,6 +252,8 @@ return function(Platform, K)
     end
 
     function Platform:setVisible(visible)
+        -- The shown/hidden event arrives later; isVisible answers at once meanwhile.
+        self:state().visible = visible and true or false
         if visible then
             self.sdl.SDL_ShowWindow(self.window)
         else

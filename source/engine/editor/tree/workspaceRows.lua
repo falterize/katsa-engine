@@ -3,6 +3,7 @@
 -- keep their full width and stay offset from their parents.
 local Tree = require('./traversal')
 local Storage = require('source.engine.net.replication.storage')
+local WindowRows = require('./windowRows')
 
 local WorkspaceRows = {}
 
@@ -65,8 +66,9 @@ function WorkspaceRows.install(Workspace)
     function Workspace:treeRoots()
         local roots, extras = {}, nil
         if self.scene.root then
-            -- Root is the root of everything, the editor's Debug / Input settings included.
-            roots[1] = self.scene.root
+            -- Root is the root of everything, the editor's Debug / Input settings included. It sits
+            -- below the window that shows it (Main window > scene > Root, other windows beside).
+            roots[1] = WindowRows.tree(self.scene)
             extras = { [self.scene.root] = { self.settingsRoot } }
         else
             roots[1] = self.scene.world._node

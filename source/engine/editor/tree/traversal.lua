@@ -31,7 +31,8 @@ local function children(node)
     -- World-space UI keeps its internal settings Environment on the host; it is plumbing, not content.
     local hostsUI = node.ui ~= nil and (node:isA('BillboardUI') or node:isA('SurfaceUI'))
     local isWorld = node.isA ~= nil and (node:isA('World3D') or node:isA('World2D'))
-    for _, child in ipairs(node.children or {}) do
+    -- Window rows list their scene and child windows here: `children` of a node is authoritative.
+    for _, child in ipairs(rawget(node, '_editorChildren') or node.children or {}) do
         if not (hostsUI and child._environmentOwner and child:isA('Environment')) then
             result[#result + 1] = child
         end

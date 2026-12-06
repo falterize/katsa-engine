@@ -266,6 +266,15 @@ function WindowHost:getWindow()
     return self.window
 end
 
+-- Freezes or thaws the window: a frozen window does not update or draw its scenes and takes no
+-- input (it keeps its last frame and answers close requests), so it costs nothing.
+function WindowHost:setFrozen(frozen)
+    self.frozen = frozen == true
+    if not self.frozen then
+        self.dirty = true
+    end
+end
+
 -- What a modal window above this one holds back: input, not focus or sizing.
 local INPUT = {
     touchpressed = true, touchmoved = true, touchreleased = true, mousepressed = true,
@@ -276,6 +285,9 @@ local INPUT = {
 -- Gives an event of the window to the scenes. The name is the katsa callback's.
 function WindowHost:handle(name, ...)
     if self.closed then
+        return
+    end
+    if self.frozen and INPUT[name] then
         return
     end
     if INPUT[name] then
@@ -302,7 +314,7 @@ end
 -- One update and one frame of the scene of another window, at most `fps` times per second.
 function WindowHost:step(dt)
     local record = self.window._record
-    if self.closed or not record.raw then
+    if self.closed or not record.raw or self.frozen then
         return
     end
     self.accumulated = self.accumulated + dt
