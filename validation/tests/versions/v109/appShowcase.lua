@@ -88,6 +88,13 @@ function Module.run(self)
     end
     self:check(count >= 4, 'The title changes repeatedly')
     self:check(lowest < 0.75, 'The opacity drops while the window fades')
+    local bounce, inside = state.bounce, true
+    for _, item in ipairs(bounce.items) do
+        local x, y = item.position[1], -item.position[2]
+        inside = inside and x > 0 and x < bounce.width and y > 0 and y < bounce.height
+    end
+    self:check(#bounce.items > 0 and inside, 'The bouncing bodies stay inside the screen after it was resized')
+    self:check(bounce.width == state.ui.width and bounce.height == state.ui.height, 'The 2D world follows the size of the screen')
     katsa.log.warn = warn
     self:check(onButton, 'The real pointer stands on the close button when it is clicked')
     self:check(quits == 1 and warnings == 0, 'The click reaches the close button, which quits once')

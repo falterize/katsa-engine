@@ -3,6 +3,7 @@
 Per-version notes. Test results and logs for each release live in Git history and tags.
 
 ## v109
+- `appShowcase` has a 3D backdrop (turning solids on tiles, an orbiting camera) and 2D physics on the screen: a trampoline floor, walls and bouncing boxes and balls that are rebuilt to the screen size whenever the window changes (`scripts/builders/backdrop3D.lua`, `bounceWorld.lua`).
 - Fixed the overscan shifting the layout: the UI took the safe area from the (wider) window instead of the size the game sees. Content scaling gained `layoutScale` (zooms the UI layout, also for the ImGui tools), so a pixelated picture keeps the full-size layout.
 - appShowcase has a `pixels` step: the project's own size (not the window's) changes with `katsa.window.setContentScale`: the game turns pixelated step by step (1, 1/2, 1/4, 1/8 of the window and back) and then shows a 256x320 game in the landscape window with bars. Screenshots of a window with scaled content are no longer upside down.
 - Overscan keeps the game's look: content scaling had made `Display.uiScale()` 1, so on Windows with display scaling (125%, 150%...) the whole screen came out smaller with overscan on. New content option `displayScale` (default false) keeps the display's UI scale for a window's layout; `setOverscan` sets it. Test `v109/contentScale.lua`.
