@@ -39,8 +39,10 @@ function Module.run(self)
             depthOf[row.node] = row.depth
         end
         self:check(
-            depthOf[root] == 0 and depthOf[workspace.settingsRoot] == 1,
-            'Debug / Input sits under the Root row in the Explorer'
+            depthOf[root] ~= nil
+                and depthOf[workspace.settingsRoot] == depthOf[root] + 1
+                and depthOf[root] == 2,
+            'Debug / Input sits under the Root row in the Explorer (below the window and scene rows)'
         )
     end
     scene:release()
