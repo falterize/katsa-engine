@@ -1,4 +1,6 @@
 -- katsa.window: window creation and queries.
+local WindowObject = require('./windowObject')
+
 local Window = {}
 
 local platform
@@ -7,6 +9,7 @@ local hooks = {}
 
 function Window.setPlatform(p)
     platform = p
+    Window.install(p)
 end
 
 -- Called after a window (re)creation so graphics can rebuild its default framebuffer state.
@@ -56,6 +59,14 @@ end
 function Window.getMode()
     local w, h = platform:getMode()
     local f = mode.flags or {}
+    -- Another window was not opened by setMode: its flags are read from the system.
+    if platform.window ~= (platform.mainWindow or platform.window) then
+        f = {
+            fullscreen = platform:isFullscreen() and platform:getFullscreen() or nil,
+            resizable = platform:isResizable(),
+            borderless = not platform:isBordered(),
+        }
+    end
     return w, h, {
         fullscreen = f.fullscreen ~= nil,
         fullscreentype = f.fullscreen == 'exclusive' and 'exclusive' or 'desktop',
@@ -97,6 +108,48 @@ function Window.hasFocus()
     return platform ~= nil and platform:hasFocus()
 end
 
+-- Window state calls, shared by the main window and every other one (see windowObject.lua).
+function Window.setVisible(visible)
+    platform:setVisible(visible)
+end
+
+function Window.minimize()
+    platform:minimize()
+end
+
+function Window.maximize()
+    platform:maximize()
+end
+
+function Window.restore()
+    platform:restore()
+end
+
+-- Brings the window to the front and gives it the keyboard focus.
+function Window.focus()
+    platform:raise()
+end
+
+function Window.setMinimumSize(width, height)
+    platform:setMinimumSize(width, height)
+end
+
+-- Index (0 based) of the display the window is on; see getDisplayBounds.
+function Window.getDisplay()
+    return platform:getDisplayIndex()
+end
+
+-- Owned (the default of created windows): stays above the main window and minimises with it. Free:
+-- an independent top-level window. The main window has no owner.
+function Window.setOwned(owned)
+    local record = platform:state()
+    if record == platform then
+        return false
+    end
+    record.owned = platform:setOwner(record.raw, owned and (platform.mainWindow or platform.window) or nil)
+    return record.owned
+end
+
 function Window.isVisible()
     return platform ~= nil and platform:isVisible()
 end
@@ -125,13 +178,13 @@ function Window.setIcon(source)
     local width, height = data:getDimensions()
     local ok = platform ~= nil and platform:setIcon(data:getFFIPointer(), width, height)
     if ok then
-        mode.icon = data
+        platform:state().icon = data
     end
     return ok == true
 end
 
 function Window.getIcon()
-    return mode.icon
+    return platform:state().icon
 end
 
 -- A system message box; see source/katsa/core/messageBox.lua for both forms. Attached to the
@@ -203,7 +256,7 @@ function Window.dialogShow(title, description, buttons, callback)
 end
 
 function Window.getTitle()
-    return platform.config.title or ''
+    return platform:getTitle()
 end
 
 function Window.getDPIScale()
@@ -222,36 +275,24 @@ end
 
 -- Creates another window on the same graphics context. flags: title, x, y, resizable, borderless,
 -- alwaysontop, hidden, opacity, fullscreen, minwidth/minheight, owner (default true: the window
--- stays above the main window without being topmost). Returns the window, or nil and a message.
+-- stays above the main window without being topmost), id (see `get`). Returns the window, which has
+-- every method of the main window, or nil and a message.
 local MAIN_ID = 'main'
-local named = {} -- id -> extra window made with `create(..., { id = ... })`
-
--- The main window as an object, so it answers the same method calls as an extra window:
--- `katsa.window.get('main'):setBounds(...)` is `katsa.window.setBounds(...)`.
-local CHAINING = { center = true, minimize = true, maximize = true, restore = true, focus = true }
+local named = {} -- id -> window made with `create(..., { id = ... })`
+local bySystemId = {} -- the system's window id -> window, for event delivery
 local mainWindow
-mainWindow = setmetatable({}, {
-    __index = function(_, key)
-        if key == 'getId' then
-            return function()
-                return MAIN_ID
+
+-- The main window as an object. Its native window can be replaced by setMode, so the record
+-- looks it up each time.
+local function mainRecord()
+    return setmetatable({ main = true }, {
+        __index = function(_, key)
+            if key == 'raw' then
+                return platform.mainWindow or platform.window
             end
-        end
-        local call = Window[key]
-        if type(call) ~= 'function' then
-            return nil
-        end
-        -- The same chaining as an extra window: changing calls return the window first.
-        if key:find('^set') or CHAINING[key] then
-            return function(_, ...)
-                return mainWindow, call(...)
-            end
-        end
-        return function(_, ...)
-            return call(...)
-        end
-    end,
-})
+        end,
+    })
+end
 
 function Window.create(width, height, flags)
     assert(platform and mode.open, 'Open the main window before creating another one')
@@ -263,7 +304,8 @@ function Window.create(width, height, flags)
     if not record then
         return nil, message
     end
-    local window = require('./subWindow').new(platform, record, flags and flags.title, id)
+    local window = WindowObject.new(record, id, flags and flags.title)
+    bySystemId[record.id] = window
     if id ~= nil then
         named[id] = window
     end
@@ -272,7 +314,8 @@ end
 
 -- The window with this id: the id given in `create` flags (a string, number or any other value),
 -- or 'main' (the default) for the main window. The returned object has the same methods for both
--- (`window:setBounds(...)`, `window:getSize()`...). Returns nil for an unknown or closed window.
+-- (`window:setBounds(...)`, `window:getSize()`, `window:runScene(...)`...). Returns nil for an
+-- unknown or closed window.
 function Window.get(id)
     if id == nil or id == MAIN_ID then
         return mainWindow
@@ -285,21 +328,24 @@ function Window.get(id)
     return window
 end
 
+-- The window the calls are aimed at: the one whose callback is running, the one `with` or
+-- `window:call` named, otherwise the main window.
+function Window.current()
+    return bySystemId[platform:getWindowId()] or mainWindow
+end
+
 -- Runs `fn` with the plain `katsa.window.*` calls (setBounds, getSize, setTitle...) aimed at the
 -- window with this id, then aims them back. `with` returns what `fn` returns (up to four values):
 --   katsa.window.with('tools', function()
 --       katsa.window.setBounds(300, 200, 260, 170)
 --       katsa.window.setTitle('Tools')
 --   end)
--- The same aiming is already in place inside `window:draw(fn)` and the callbacks of a scene that
--- runs in its own window, so such a scene calls katsa.window.* for its own window.
+-- The same aiming is in place inside `window:draw(fn)` and the callbacks of a window's scene, so
+-- such a scene calls katsa.window.* for its own window.
 function Window.with(id, fn)
     local window = Window.get(id)
     assert(window, 'No window with the id ' .. tostring(id))
-    local raw = window == mainWindow and (platform.mainWindow or platform.window)
-        or window._record.raw
-    assert(raw, 'The window is closed')
-    return platform:aimed(raw, fn)
+    return window:call(fn)
 end
 
 -- The ids of the open windows, 'main' first.
@@ -311,6 +357,36 @@ function Window.getIds()
         end
     end
     return ids
+end
+
+-- The window objects that are open, the main window first.
+function Window.getWindows()
+    local list = { mainWindow }
+    for _, window in pairs(bySystemId) do
+        if window:isOpen() then
+            list[#list + 1] = window
+        end
+    end
+    return list
+end
+
+-- Hands an event of another window (see Platform:translateFor) to that window: its listener gets
+-- `listener(name, ...)` with the platform aimed at the window. Called by the frame loop.
+function Window.deliver(id, event)
+    local window = bySystemId[id]
+    if not window or not window:isOpen() then
+        return
+    end
+    local record = window._record
+    if event[1] == 'close' then
+        record.closeRequested = true
+    end
+    local listener = record.listener
+    if listener then
+        window:call(function()
+            listener(unpack(event))
+        end)
+    end
 end
 
 -- Displays: raw-pixel bounds of display `index` (0 based, the primary by default) as x, y, width,
@@ -444,6 +520,32 @@ function Window.close()
         platform:close()
         mode.open = false
     end
+end
+
+-- Methods that only a window object has. The main window closes by quitting the program (a scene
+-- may refuse, see `quit` in the scene guide); another window is destroyed.
+function WindowObject:isOpen()
+    if self._record.main then
+        return Window.isOpen()
+    end
+    return self._record.raw ~= nil
+end
+
+function WindowObject:close()
+    if self._record.main then
+        katsa.event.quit()
+        return
+    end
+    if self._record.raw then
+        bySystemId[self._record.id] = nil
+        platform:destroyWindow(self._record)
+    end
+end
+
+function Window.install(p)
+    platform = p
+    WindowObject.install(Window, p)
+    mainWindow = WindowObject.new(mainRecord(), MAIN_ID, nil)
 end
 
 return Window

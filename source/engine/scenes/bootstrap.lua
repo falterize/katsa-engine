@@ -1,6 +1,7 @@
 local Runtime = require('../core.runtime')
 local Manager = require('../core.sceneManager')
 local Display = require('../core.displayDpi')
+local WindowHost = require('./windowHost')
 
 local Bootstrap = {}
 
@@ -34,12 +35,12 @@ function Bootstrap.install(options)
             )
         end
     Runtime.createScene = createScene
-    require('source.engine.scenes.windowScene').install()
+    WindowHost.install()
     local manager
+    local host -- the scenes of the main window: this manager's WindowHost
     local testRunner
     local testing = false
     local smoke, frames = false, 0
-    local windowFocused, windowVisible = true, true
     katsa.run = require('source.engine.core.frameLoop').run
 
     Runtime.activeScene = function()
@@ -102,6 +103,30 @@ function Bootstrap.install(options)
         katsa.graphics.setDefaultFilter('linear', 'linear')
         manager = Manager.new(options.managerOptions)
         manager.sceneFactory, manager.startScene = createScene, source
+        host = WindowHost.attach(manager, {
+            -- What only the main window does around the shared handling of these events.
+            focus = function()
+                if Runtime.headless then
+                    return false -- a server has no window to lose focus
+                end
+                Runtime.windowFrameDirty = true
+            end,
+            visible = function(_, visible)
+                if Runtime.headless then
+                    return false
+                end
+                Runtime.windowFrameDirty = true
+                require('source.engine.debug.session').mark(nil, visible)
+            end,
+            resize = function()
+                Runtime.windowFrameDirty = true
+                -- The desktop compositor may discard the old contents more than once while a
+                -- window changes mode, so a reused frame would show black: draw a few frames at
+                -- the new size.
+                Runtime.windowRedrawFrames = 4
+                katsa.graphics.refreshViewport()
+            end,
+        })
         -- Plain functions for scripts: katsa.profiler.start('name') ... katsa.profiler.stop('name').
         local profiler = manager.profiler
         katsa.profiler = {
@@ -197,7 +222,7 @@ function Bootstrap.install(options)
         end
         manager:update(math.min(dt, 0.1), Runtime.frameDelta or dt)
         local windowsStart = manager.profiler:begin()
-        require('source.engine.scenes.windowScene').updateAll(dt)
+        WindowHost.updateAll(dt)
         manager.profiler:finish('Window scenes', windowsStart)
         if testRunner then
             testRunner:update(dt)
@@ -221,19 +246,7 @@ function Bootstrap.install(options)
     end
 
     function katsa.resize(w, h)
-        Runtime.windowFrameDirty = true
-        -- The desktop compositor may discard the old contents more than once while a window
-        -- changes mode, so a reused frame would show black: draw a few frames at the new size.
-        Runtime.windowRedrawFrames = 4
-        katsa.graphics.refreshViewport()
-        for _, scene in ipairs(manager.stack) do
-            if scene.input then
-                scene.input:reset()
-            end
-            if scene.resize then
-                scene:resize(w, h)
-            end
-        end
+        host:handle('resize', w, h)
     end
 
     -- The OS resize loop (dragging a window edge) blocks the frame loop; the platform calls this
@@ -254,114 +267,22 @@ function Bootstrap.install(options)
         end)
     end
 
-    -- Breadcrumbs: when a run is killed, the last lines of logs/previous.log say what it was doing.
-    function katsa.touchpressed(id, x, y)
-        katsa.log.write('log', ('touch down %s at %.0f,%.0f'):format(tostring(id), x, y), 'input')
-        manager:dispatch('pointerpressed', id, x, y)
-        katsa.log.write('log', 'touch down handled', 'input')
-    end
-
-    function katsa.touchmoved(id, x, y, dx, dy)
-        manager:dispatch('pointermoved', id, x, y, dx, dy)
-    end
-
-    function katsa.touchreleased(id, x, y)
-        katsa.log.write('log', ('touch up %s'):format(tostring(id)), 'input')
-        manager:dispatch('pointerreleased', id, x, y)
-        katsa.log.write('log', 'touch up handled', 'input')
-    end
-
-    function katsa.mousepressed(x, y, button, istouch)
-        if not istouch then
-            manager:dispatch('mousebutton', button, true)
-        end
-        if not istouch and button == 1 then
-            manager:dispatch('pointerpressed', 'mouse', x, y)
+    -- The window's events go to its host, the same code every other window uses.
+    for _, name in ipairs({
+        'touchpressed', 'touchmoved', 'touchreleased', 'mousepressed', 'mousemoved',
+        'mousereleased', 'wheelmoved', 'textinput', 'keypressed', 'keyreleased', 'focus', 'visible',
+    }) do
+        katsa[name] = function(...)
+            return host:handle(name, ...)
         end
     end
 
-    function katsa.mousemoved(x, y, dx, dy, istouch)
-        if not istouch then
-            manager:dispatch('pointermoved', 'mouse', x, y, dx, dy)
-        end
-    end
-
-    function katsa.mousereleased(x, y, button, istouch)
-        if not istouch then
-            manager:dispatch('mousebutton', button, false)
-        end
-        if not istouch and button == 1 then
-            manager:dispatch('pointerreleased', 'mouse', x, y)
-        end
-    end
-
-    function katsa.wheelmoved(x, y)
-        manager:dispatch('wheelmoved', x, y)
-    end
-
-    function katsa.textinput(text)
-        manager:dispatch('textinput', text)
-    end
-
-    -- Controllers: the platform reports instance ids, scenes receive katsa.gamepad objects.
-    function katsa.gamepadadded(id)
-        manager:dispatch('gamepadadded', katsa.gamepad.get(id))
-    end
-
-    function katsa.gamepadremoved(id)
-        manager:dispatch('gamepadremoved', katsa.gamepad.forget(id))
-    end
-
-    function katsa.gamepadpressed(id, button)
-        manager:dispatch('gamepadpressed', katsa.gamepad.get(id), button)
-    end
-
-    function katsa.gamepadreleased(id, button)
-        manager:dispatch('gamepadreleased', katsa.gamepad.get(id), button)
-    end
-
-    function katsa.gamepadaxis(id, axis, value)
-        manager:dispatch('gamepadaxis', katsa.gamepad.get(id), axis, value)
-    end
-
-    function katsa.keyreleased(key)
-        manager:dispatch('keyreleased', key)
-    end
-
-    function katsa.keypressed(key)
-        -- F11 toggles fullscreen in every scene (desktop only; Alt+Enter does too).
-        if
-            key == 'f11'
-            or key == 'return' and (katsa.keyboard.isDown('lalt') or katsa.keyboard.isDown('ralt'))
-        then
-            if katsa.window.toggleFullscreen then
-                katsa.window.toggleFullscreen()
-            end
-            return
-        end
-        manager:dispatch('keypressed', key)
-    end
-
-    function katsa.focus(focused)
-        if Runtime.headless then
-            return -- a server has no window to lose focus
-        end
-        Runtime.windowFrameDirty = true
-        windowFocused = focused
-        if manager then
-            manager:focus(windowFocused and windowVisible)
-        end
-    end
-
-    function katsa.visible(visible)
-        if Runtime.headless then
-            return
-        end
-        Runtime.windowFrameDirty = true
-        windowVisible = visible
-        require('source.engine.debug.session').mark(nil, visible)
-        if manager then
-            manager:focus(windowFocused and windowVisible)
+    -- Controllers belong to no window: the focused window's scenes get them.
+    for _, name in ipairs({
+        'gamepadadded', 'gamepadremoved', 'gamepadpressed', 'gamepadreleased', 'gamepadaxis',
+    }) do
+        katsa[name] = function(...)
+            return WindowHost.focused():handle(name, ...)
         end
     end
 
@@ -373,7 +294,7 @@ function Bootstrap.install(options)
             return true
         end
         require('source.engine.debug.session').mark(nil, false)
-        require('source.engine.scenes.windowScene').closeAll()
+        WindowHost.closeAll()
         if package.loaded['source.katsa.dialog.windows'] then
             package.loaded['source.katsa.dialog.windows'].closeNotifications()
         end

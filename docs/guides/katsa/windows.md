@@ -40,6 +40,30 @@ engine now keeps updating and drawing from SDL's event watch during that time (a
 per 8 ms, and only while the OS loop is running), so the game no longer freezes. Extra windows made
 by `window:draw` are redrawn in those frames too.
 
+## One kind of window
+
+The main window and every window made by `katsa.window.create` are the same kind of object:
+`katsa.window.get('main')` and `katsa.window.get(id)` have the same methods, so nothing a window can
+do is reserved for the main one. A function of `katsa.window` that is about one window (`setBounds`,
+`setTitle`, `setIcon`, `setFullscreen`, `hasFocus`, `showMessageBox`, `fileDialogShow`,
+`requestAttention`, `minimize`, `focus`, `setOwned`, `setVisible`...) is a method of every window
+automatically; the plain call acts on the **current** window.
+
+- `katsa.window.current()` is the window the calls are aimed at: the main window by default, a
+  window while its events, its scene or `window:call(fn)` / `katsa.window.with(id, fn)` run. A scene
+  in another window therefore calls `katsa.window.setTitle(...)` and means its own window.
+- `window:runScene(source, options)` runs a scene in any window, the main one included (there it
+  switches the program's scene). It returns the window's host (`getScene()`, `isOpen()`, `close()`,
+  `handle(name, ...)`); `window:getHost()` returns it later.
+- Events of every window reach its scenes through one table (`source/engine/scenes/windowHost.lua`):
+  pointer, touch, wheel, keyboard (F11 and Alt+Enter toggle that window's fullscreen), text, resize,
+  focus, visibility, dropped files and close requests. Controller events go to the window that has
+  the focus.
+- Closing a window is a request: the scene's `quit` may return `true` to refuse, exactly as for
+  the main window. `mainWindow:close()` quits the program.
+- Real differences remain only where the system has them: one window waits for vertical sync (the
+  others present at once), and a phone has one window.
+
 ## More windows
 
 ```lua
@@ -80,9 +104,9 @@ when the position did not change, and prefer `runScene` below, which already lim
 | `setFullscreen(false/true/'exclusive')`, `isFullscreen()`, `getFullscreen()`, `toggleFullscreen()` | Per-window fullscreen |
 | `setAlwaysOnTop(b)`, `minimize()`, `maximize()`, `restore()`, `focus()`, `isFocused()`, `getDisplay()` | Window state |
 | `setTitle`, `setOpacity`, `getOpacity`, `setVisible` | Window properties |
-| `setListener(fn)` | `fn(name, ...)` gets `close`, `focus`, `mousemoved`, `mousepressed`, `mousereleased`, `wheelmoved`, `keypressed`, `keyreleased`, `textinput` of that window |
+| `setListener(fn)` | `fn(name, ...)` gets the events of that window under the names of the katsa callbacks (`close`, `focus`, `visible`, `resize`, `mousemoved`, `mousepressed`, `touchpressed`, `wheelmoved`, `keypressed`, `textinput`, `filedropped`...), with the platform aimed at it |
 | `isCloseRequested()`, `close()`, `isOpen()` | Closing the button only requests; call `close()` |
-| `window:runScene(source, options)` | A whole scene in the window (below) |
+| `window:runScene(source, options)`, `window:getHost()` | A whole scene in the window (below); every window has it |
 
 Desktop geometry for placing windows anywhere on the screen: `katsa.window.getDesktopSize()`,
 `getDisplayCount()` and `getDisplayBounds(index)` (x, y, width, height). Windows may be resized
@@ -155,10 +179,11 @@ local second = window:runScene('platformer', { fps = 60 })
 
 `runScene` gives the window its own scene manager, world, renderer, UI and input, so a full second
 scene (any scene id, folder or package that works as the main scene) runs beside the main one:
-every node type works, the window's mouse, wheel and keyboard events reach that scene, it is
-re-fitted when the window is resized, and closing the window (or `second:close()`) releases the
-scene. Options: `fps` (refresh ceiling, default 60), `clearColor`, `onClose(scene)` (return `false`
-to keep the window open when the user presses its close button). All scenes share the GL context,
+every node type works, the window's pointer, touch, wheel, keyboard, text and controller events
+reach that scene exactly as in the main window, it is re-fitted when the window is resized, told
+when the window loses focus or is hidden, and closing the window (or `second:close()`) releases the
+scene. Options: `fps` (refresh ceiling, default 60), `clearColor`, `onClose(host)` (return `false`
+to keep the window open when the user presses its close button; a scene's own `quit` may refuse too). All scenes share the GL context,
 so assets are loaded once per scene manager but textures and shaders are compatible. Closing the
 main scene's window quits the application and closes every window scene.
 

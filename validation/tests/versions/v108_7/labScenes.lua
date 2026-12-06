@@ -110,9 +110,9 @@ function Module.run(self)
     local cellX, cellY = 3, 3
     local px, py = x0 + cellX * cell + cell / 2, y0 + cellY * cell + cell / 2
     lab.brush = 17
-    scene:receive('mousemoved', px, py, 0, 0)
-    scene:receive('mousepressed', px, py, 1, false, 1)
-    scene:receive('mousereleased', px, py, 1, false, 1)
+    scene:handle('mousemoved', px, py, 0, 0)
+    scene:handle('mousepressed', px, py, 1, false, 1)
+    scene:handle('mousereleased', px, py, 1, false, 1)
     scene:step(0.05)
     self:check(map:getCell(cellX, cellY, 'Ground') == 17, 'A click on the tileMapLab map paints the brush tile')
     window:close()

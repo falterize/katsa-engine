@@ -85,6 +85,10 @@ katsa.handlers = setmetatable({}, {
         return handler
     end,
 })
+-- Events of windows other than the main one arrive wrapped (see Platform:translateFor).
+katsa.handlers.window = function(id, event)
+    katsa.window.deliver(id, event)
+end
 katsa.handlers.keypressed = function(key, scancode, isrepeat)
     if isrepeat and not katsa.keyboard.acceptsRepeat() then
         return

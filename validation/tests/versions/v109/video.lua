@@ -118,7 +118,7 @@ end
 -- (events, size queries) must not leave its size behind for the main window (UI scaled 5x).
 function Module.windowSize(self)
     local extra = katsa.window.create(200, 120, { title = 'Size cache' })
-    local platform = extra._platform
+    local platform = katsa.platform
     local mainWidth = platform:getRawMode()
     platform:target(extra._record.raw)
     local otherWidth = platform:getRawMode() -- the extra window's own size

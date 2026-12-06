@@ -53,6 +53,7 @@ const char* SDL_GetError(void);
 SDL_Window* SDL_CreateWindow(const char* title, int x, int y, int w, int h, uint32_t flags);
 void SDL_DestroyWindow(SDL_Window* window);
 void SDL_SetWindowTitle(SDL_Window* window, const char* title);
+const char* SDL_GetWindowTitle(SDL_Window* window);
 typedef struct { uint32_t flags; int buttonid; const char* text; } SDL_MessageBoxButtonData;
 typedef struct {
     uint32_t flags; SDL_Window* window; const char* title; const char* message;
@@ -458,7 +459,14 @@ function Platform:setTitle(title)
     if self.window then
         self.sdl.SDL_SetWindowTitle(self.window, title)
     end
-    self.config.title = title
+    if self.window == (self.mainWindow or self.window) then
+        self.config.title = title
+    end
+end
+
+-- The title of the window the calls are aimed at, as the system has it.
+function Platform:getTitle()
+    return ffi.string(self.sdl.SDL_GetWindowTitle(self.window))
 end
 
 -- Sets the window icon from straight RGBA8 pixels (`width * height * 4` bytes). SDL copies them,
@@ -479,12 +487,21 @@ function Platform:setIcon(pixels, width, height)
     return true
 end
 
+-- The table that keeps focus, visibility and pointer position of the window the calls are aimed
+-- at: the platform itself for the main window, the window's record for any other.
+function Platform:state()
+    if self.mainWindow and self.window ~= self.mainWindow and self.subWindows then
+        return self.subWindows[self.sdl.SDL_GetWindowID(self.window)] or self
+    end
+    return self
+end
+
 function Platform:hasFocus()
-    return self.focus
+    return self:state().focus == true
 end
 
 function Platform:isVisible()
-    return self.visible
+    return self:state().visible ~= false
 end
 
 function Platform:setRelativeMouse(enabled)
@@ -638,8 +655,26 @@ function Platform:windowIdOf(e)
         return e.button.windowID
     elseif t == EVENT.MOUSEWHEEL then
         return e.wheel.windowID
+    elseif t == EVENT.FINGERDOWN or t == EVENT.FINGERUP or t == EVENT.FINGERMOTION then
+        return e.tfinger.windowID
+    elseif t == EVENT.DROPFILE then
+        return e.drop.windowID
     end
     return nil
+end
+
+-- Events of a window other than the main one are translated with the calls aimed at that window
+-- (its size, its pointer scale) and wrapped: { 'window', id, { name, ... } }. The frame loop hands
+-- them to katsa.window.deliver, which gives them to that window's scenes in the order they came.
+function Platform:translateFor(record, e)
+    local previous = self.window
+    self:target(record.raw)
+    local ok, event = pcall(self.translateEvent, self, e, record)
+    self:target(previous)
+    if not ok then
+        error(event, 0)
+    end
+    return event and { 'window', record.id, event } or nil
 end
 
 function Platform:translate(e)
@@ -647,16 +682,25 @@ function Platform:translate(e)
     if self:isGamepadEvent(t) then
         return self:translateGamepad(e)
     end
-    if self.subWindows and self:routeSubWindowEvent(e) then
-        return nil
+    local owner = self:windowIdOf(e)
+    local record = owner and self.subWindows and self.subWindows[owner]
+    if record then
+        return self:translateFor(record, e)
     end
     -- Whatever is left must belong to the main window. Events of a window that was just closed
     -- (its HIDDEN, FOCUS_LOST, CLOSE...) still arrive after its record is gone; taken as the main
     -- window's they turned the game "unfocused and hidden" (a frozen scene) or even quit it.
-    local owner = self:windowIdOf(e)
     if owner and owner ~= 0 and owner ~= self.sdl.SDL_GetWindowID(self.mainWindow or self.window) then
         return nil
     end
+    return self:translateEvent(e, self)
+end
+
+-- One SDL event as { name, ... } for the window the calls are aimed at. `state` is the table that
+-- keeps that window's focus, visibility and pointer position (the platform, or a window record);
+-- a close request of the main window is a 'quit', of any other a 'close'.
+function Platform:translateEvent(e, state)
+    local t = e.type
     if t == EVENT.QUIT then
         return { 'quit' }
     elseif t == EVENT.KEYDOWN or t == EVENT.KEYUP then
@@ -670,8 +714,8 @@ function Platform:translate(e)
     elseif t == EVENT.MOUSEMOTION then
         local touch = e.motion.which == 0xFFFFFFFF
         local scale = self:getUIScale(self:getShortSide())
-        self.mouseX, self.mouseY = e.motion.x / scale, e.motion.y / scale
-        return { 'mousemoved', self.mouseX, self.mouseY, e.motion.xrel / scale, e.motion.yrel / scale, touch }
+        state.mouseX, state.mouseY = e.motion.x / scale, e.motion.y / scale
+        return { 'mousemoved', state.mouseX, state.mouseY, e.motion.xrel / scale, e.motion.yrel / scale, touch }
     elseif t == EVENT.MOUSEBUTTONDOWN or t == EVENT.MOUSEBUTTONUP then
         local button = e.button.button
         local mapped = button == 1 and 1 or button == 3 and 2 or button == 2 and 3 or button
@@ -713,23 +757,23 @@ function Platform:translate(e)
             local w, h = self:getMode()
             return { 'resize', w, h }
         elseif kind == WINDOW_EVENT.FOCUS_GAINED then
-            self.focus = true
+            state.focus = true
             return { 'focus', true }
         elseif kind == WINDOW_EVENT.FOCUS_LOST then
-            self.focus = false
+            state.focus = false
             return { 'focus', false }
         elseif kind == WINDOW_EVENT.MINIMIZED or kind == WINDOW_EVENT.HIDDEN then
-            self.visible = false
+            state.visible = false
             return { 'visible', false }
         elseif
             kind == WINDOW_EVENT.RESTORED
             or kind == WINDOW_EVENT.SHOWN
             or kind == WINDOW_EVENT.MAXIMIZED
         then
-            self.visible = true
+            state.visible = true
             return { 'visible', true }
         elseif kind == WINDOW_EVENT.CLOSE then
-            return { 'quit' }
+            return { state == self and 'quit' or 'close' }
         end
     end
     return nil

@@ -32,7 +32,7 @@ return function(Platform, K)
         self.sdl.SDL_SetWindowPosition(self.window, x, y)
     end
 
-    -- Places the window (main, or the one a SubWindow aimed the platform at) by its client area in
+    -- Places the window (main, or the one a window object aimed the platform at) by its client area in
     -- one operation. SDL's setSize and setPosition
     -- each call SetWindowPos on Windows without SWP_NOZORDER (the z-order is applied again each
     -- time) and leave the window half-changed in between, which the shell and the compositor
@@ -240,6 +240,41 @@ return function(Platform, K)
         return info.info.win.window
     end
 
+    -- The system's id of the window the calls are aimed at.
+    function Platform:getWindowId()
+        return self.sdl.SDL_GetWindowID(self.window)
+    end
+
+    function Platform:setVisible(visible)
+        if visible then
+            self.sdl.SDL_ShowWindow(self.window)
+        else
+            self.sdl.SDL_HideWindow(self.window)
+        end
+    end
+
+    function Platform:minimize()
+        self.sdl.SDL_MinimizeWindow(self.window)
+    end
+
+    function Platform:maximize()
+        self.sdl.SDL_MaximizeWindow(self.window)
+    end
+
+    function Platform:restore()
+        self.sdl.SDL_RestoreWindow(self.window)
+    end
+
+    -- Brings the window to the front and gives it the keyboard focus.
+    function Platform:raise()
+        self.sdl.SDL_RaiseWindow(self.window)
+        self.sdl.SDL_SetWindowInputFocus(self.window)
+    end
+
+    function Platform:setMinimumSize(width, height)
+        self.sdl.SDL_SetWindowMinimumSize(self.window, width, height)
+    end
+
     -- Native handle of the current window (Windows only; nil elsewhere).
     function Platform:getNativeWindow()
         if ffi.os ~= 'Windows' then
@@ -308,7 +343,7 @@ return function(Platform, K)
     end
 
     -- Runs `fn(...)` with the window calls aimed at `raw`, then aims them back, also when `fn`
-    -- fails. The one place that does this (SubWindow methods and katsa.window.with use it).
+    -- fails. The one place that does this (the methods of a window object and katsa.window.with use it).
     function Platform:aimed(raw, fn, ...)
         local previous = self.window
         self:target(raw)
@@ -423,7 +458,8 @@ return function(Platform, K)
         if raw == nil then
             return nil, 'Could not create window: ' .. ffi.string(sdl.SDL_GetError())
         end
-        local record = { raw = raw, id = sdl.SDL_GetWindowID(raw) }
+        -- focus / visible / mouseX / mouseY of the window are kept here (see Platform:state).
+        local record = { raw = raw, id = sdl.SDL_GetWindowID(raw), focus = false, visible = not flags.hidden }
         self.subWindows = self.subWindows or {}
         self.subWindows[record.id] = record
         -- Present without waiting: the main loop already paces the frame.
@@ -521,90 +557,5 @@ return function(Platform, K)
         for _, entry in ipairs(list) do
             destroyRaw(self, entry.raw, entry.id)
         end
-    end
-
-    -- Events of other windows go to their record's `listener(name, ...)`; a close request marks the
-    -- window closed instead of quitting. Returns true when the event belonged to another window.
-    function Platform:routeSubWindowEvent(e)
-        local t, EVENT = e.type, K.EVENT
-        local id
-        if t == EVENT.WINDOW then
-            id = e.window.windowID
-        elseif t == EVENT.MOUSEMOTION then
-            id = e.motion.windowID
-        elseif t == EVENT.MOUSEBUTTONDOWN or t == EVENT.MOUSEBUTTONUP then
-            id = e.button.windowID
-        elseif t == EVENT.MOUSEWHEEL then
-            id = e.wheel.windowID
-        elseif t == EVENT.KEYDOWN or t == EVENT.KEYUP then
-            id = e.key.windowID
-        elseif t == EVENT.TEXTINPUT then
-            id = e.text.windowID
-        end
-        local record = id and self.subWindows[id]
-        if not record then
-            return false
-        end
-        local listener = record.listener
-        if t == EVENT.WINDOW then
-            local kind = e.window.event
-            if kind == K.WINDOW_EVENT.CLOSE then
-                record.closeRequested = true
-                if listener then
-                    listener('close')
-                end
-            elseif kind == K.WINDOW_EVENT.FOCUS_GAINED or kind == K.WINDOW_EVENT.FOCUS_LOST then
-                record.focused = kind == K.WINDOW_EVENT.FOCUS_GAINED
-                if listener then
-                    listener('focus', record.focused)
-                end
-            elseif kind == K.WINDOW_EVENT.MINIMIZED or kind == K.WINDOW_EVENT.HIDDEN then
-                record.visible = false
-            elseif kind == K.WINDOW_EVENT.RESTORED or kind == K.WINDOW_EVENT.SHOWN then
-                record.visible = true
-            end
-        elseif listener then
-            -- Pointer coordinates are in the window's own units (raw pixels / UI scale).
-            local scale = 1
-            if t ~= EVENT.KEYDOWN and t ~= EVENT.KEYUP and t ~= EVENT.TEXTINPUT then
-                local previous = self.window
-                self:target(record.raw)
-                scale = self:getUIScale(self:getShortSide())
-                self:target(previous)
-            end
-            if t == EVENT.KEYDOWN or t == EVENT.KEYUP then
-                local key, scancode = require('source.katsa.platform.sdl2keys').fromSDL(
-                    e.key.keysym.sym,
-                    e.key.keysym.scancode
-                )
-                if t == EVENT.KEYDOWN then
-                    listener('keypressed', key, scancode, e.key.repeat_ ~= 0)
-                else
-                    listener('keyreleased', key, scancode)
-                end
-            elseif t == EVENT.TEXTINPUT then
-                listener('textinput', ffi.string(e.text.text))
-            elseif t == EVENT.MOUSEMOTION then
-                listener(
-                    'mousemoved',
-                    e.motion.x / scale,
-                    e.motion.y / scale,
-                    e.motion.xrel / scale,
-                    e.motion.yrel / scale
-                )
-            elseif t == EVENT.MOUSEBUTTONDOWN or t == EVENT.MOUSEBUTTONUP then
-                local button = e.button.button
-                local mapped = button == 1 and 1 or button == 3 and 2 or button == 2 and 3 or button
-                listener(
-                    t == EVENT.MOUSEBUTTONDOWN and 'mousepressed' or 'mousereleased',
-                    e.button.x / scale,
-                    e.button.y / scale,
-                    mapped
-                )
-            elseif t == EVENT.MOUSEWHEEL then
-                listener('wheelmoved', e.wheel.x, e.wheel.y)
-            end
-        end
-        return true
     end
 end
