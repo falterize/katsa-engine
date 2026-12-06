@@ -541,14 +541,6 @@ function Window.setBorderless(borderless)
     platform:setBordered(not borderless)
 end
 
--- Clips the window to a rectangle of its client area, in raw pixels (nothing outside is drawn or
--- hit); no arguments remove the clip. Windows only, returns whether it was applied. Godot makes a
--- fullscreen window two pixels wider than the display and clips them away so that Windows does not
--- switch it to exclusive fullscreen (no black frame when it changes size).
-function Window.setRegion(x, y, width, height)
-    return platform:setRegion(x, y, width, height)
-end
-
 -- Overscan, after Godot's fullscreen window: a window that covers its display is made `pixels`
 -- wider (half on each side, 2 when true) and clipped back to the display, so Windows does not
 -- treat it as an exclusive fullscreen window (the black frame when it starts to change size). The
@@ -576,7 +568,7 @@ function Window.setOverscan(pixels)
         platform:setBounds(x - pixels / 2, y, width + pixels, height)
         platform:setContentScale({
             width = width, height = height, mode = 'viewport', aspect = 'keep',
-            scaleMode = 'integer', filter = 'nearest', factor = 1,
+            scaleMode = 'integer', filter = 'nearest', factor = 1, displayScale = true,
         })
         platform:setRegion(pixels / 2, 0, width, height)
     end

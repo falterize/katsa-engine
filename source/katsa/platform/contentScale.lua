@@ -16,6 +16,9 @@
 --                            unless the window is smaller than the base size)
 --   factor     zooms the content: the game sees a size divided by it (default 1)
 --   filter     'nearest' | 'linear' for the picture scaled into the window ('viewport' mode)
+--   displayScale  true: the display's UI scale (Windows DPI scaling) still applies to the game's
+--              layout, as in a window without content scaling; false (default): the game's units
+--              are its own and the display scale is ignored (a 256x320 pixel game)
 local ContentScale = {}
 
 local MODES = { disabled = true, canvasItems = true, viewport = true }
@@ -38,6 +41,7 @@ function ContentScale.normalize(options, previous)
         scaleMode = 'fractional',
         factor = 1,
         filter = 'nearest',
+        displayScale = false,
     }
     for key, value in pairs(previous or {}) do
         out[key] = value
@@ -93,6 +97,7 @@ function ContentScale.layout(config, rawW, rawH, drawW, drawH)
         return {
             lw = pw / d, lh = ph / d, pw = pw, ph = ph, d = d,
             rx = 0, ry = 0, rw = drawW, rh = drawH, sx = d, sy = d, filter = config.filter,
+            displayScale = config.displayScale,
         }
     end
     local bw, bh = config.width, config.height
@@ -156,6 +161,7 @@ function ContentScale.layout(config, rawW, rawH, drawW, drawH)
     return {
         lw = lw, lh = lh, pw = pw, ph = ph, d = d,
         rx = rx, ry = ry, rw = rw, rh = rh, sx = rw / lw, sy = rh / lh, filter = config.filter,
+        displayScale = config.displayScale,
     }
 end
 

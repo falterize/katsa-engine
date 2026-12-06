@@ -115,8 +115,11 @@ function Display.initialSize(width, height)
 end
 
 function Display.uiScale()
-    -- A window with scaled content draws in its own canvas: the display's scale does not apply.
-    if not user or katsa.window.getContentLayout() then
+    -- A window with scaled content draws in its own canvas: the display's scale does not apply
+    -- unless the content asks for it (`displayScale`, as the overscan does: the game looks as it
+    -- would without it).
+    local layout = katsa.window.getContentLayout()
+    if not user or layout and not layout.displayScale then
         return 1
     end
     -- SDL on Windows may expose native pixels with graphics DPI 1. Compensate
