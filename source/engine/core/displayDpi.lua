@@ -119,7 +119,7 @@ function Display.uiScale()
     -- unless the content asks for it (`displayScale`, as the overscan does: the game looks as it
     -- would without it).
     local layout = katsa.window.getContentLayout()
-    local zoom = layout and layout.uiScale or 1
+    local zoom = layout and layout.layoutScale or 1
     if not user or layout and not layout.displayScale then
         return zoom
     end

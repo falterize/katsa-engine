@@ -375,6 +375,7 @@ In `conf.lua`: `t.window.content = { width = 256, height = 320, mode = 'viewport
 | `scaleMode` | `integer` rounds the scale down (never below 1 unless the window is smaller than the base size) so every pixel has one size. |
 | `factor` | Zooms the content: the game sees a size divided by it. |
 | `displayScale` | `true` keeps the display's UI scale (Windows display scaling) for the game's layout, as in an ordinary window; `false` (default) makes the game's units its own. `setOverscan` sets it. |
+| `layoutScale` | Multiplies the scale of the game's UI layout (default 1): the UI is laid out in size / `layoutScale` units, so a coarse picture of a full-size layout uses 1 / pixelation. It is not the Window node's `uiScale`, which makes the UI of a window larger or smaller on screen. |
 
 What the game sees is the content size: `katsa.graphics.getDimensions()`, canvases created at the window's density, the pointer, touch and motion, `katsa.mouse.getPosition/setPosition`, resize events and screenshots-of-the-canvas all use it (a 1920x1080 window with a 256x320 `keep` content: the game sees 256x320 and a click on the picture arrives in those coordinates). `window:getSize()` stays the real window size and `window:getContentSize()` is the game's. `window:getContentLayout()` returns the geometry (`lw, lh` game size, `rx, ry, rw, rh` where the picture is, `sx, sy` pixels per unit) or nil when nothing is scaled; `katsa.graphics.getRootCanvas()` is the canvas a scaled window draws into.
 

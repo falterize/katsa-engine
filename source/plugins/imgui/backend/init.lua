@@ -77,7 +77,7 @@ function Backend:frame(dt, build)
     local C, io = self.C, self.io
     -- Another scene's context may have been created or destroyed since the last frame.
     C.igSetCurrentContext(self.context)
-    -- A window whose content asks for a UI zoom (content scale `uiScale`, a coarse picture of a
+    -- A window whose content asks for a UI zoom (content scale `layoutScale`, a coarse picture of a
     -- full-size layout) gets the tools laid out in size / zoom units like the game's own UI.
     local width, height = katsa.graphics.getDimensions()
     local zoom = self:zoom()
@@ -104,7 +104,7 @@ end
 -- The UI zoom of the window's content scaling (1 when there is none).
 function Backend:zoom()
     local layout = katsa.window.getContentLayout and katsa.window.getContentLayout()
-    return layout and layout.uiScale or 1
+    return layout and layout.layoutScale or 1
 end
 
 -- Draws the last frame into the current canvas.
