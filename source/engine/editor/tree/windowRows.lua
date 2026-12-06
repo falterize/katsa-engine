@@ -18,7 +18,12 @@ local WindowRows = {}
 local views = setmetatable({}, { __mode = 'k' }) -- window -> its row node
 local sceneRows = setmetatable({}, { __mode = 'k' }) -- window -> its scene row
 
+-- The node that made the window, else a view of it.
 local function view(window)
+    local owner = window._record.node
+    if owner and not owner.destroyed then
+        return owner
+    end
     local node = views[window]
     if not node or node.destroyed then
         node = WindowNode.view(window)
@@ -60,15 +65,14 @@ function WindowRows.tree(mainScene)
     local rows, children = {}, {}
     for _, window in ipairs(windows) do
         local row = view(window)
-        if not window:isMain() then
-            local ok = row:syncView()
-            if not ok then
+        local owned = window._record.node == row
+        if not owned then
+            -- A node that made its window syncs itself; a view is synced here.
+            if not row:syncView() then
                 views[window] = nil
             end
-        else
-            row:syncView()
+            row.name = window:isMain() and 'Main window' or window:getTitle()
         end
-        row.name = window:isMain() and 'Main window' or window:getTitle()
         rows[window] = row
         children[window] = {}
     end
@@ -93,6 +97,12 @@ function WindowRows.tree(mainScene)
         end
     end
     for window, row in pairs(rows) do
+        if window._record.node == row then
+            -- The node's own children (its UI) follow the scene and the child windows.
+            for _, child in ipairs(row.children) do
+                table.insert(children[window], child)
+            end
+        end
         row._editorChildren = children[window]
     end
     return rows[main]

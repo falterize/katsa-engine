@@ -199,6 +199,10 @@ function World3D:create(className, properties, parent)
     end
     while c do
         if c.name == 'UINode' then
+            -- A Window node holds its widgets in its own UI.
+            if parent and parent._class.hostsWindowUI and rawget(parent, 'ui') then
+                parent = parent.ui.content
+            end
             context = parent and (parent.ui or parent._plane or parent:isA('World2D') and parent)
                 or self.uis[1]
             assert(context, 'UI nodes require World2D')

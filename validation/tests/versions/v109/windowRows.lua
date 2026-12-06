@@ -43,6 +43,24 @@ function Module.run(self)
     local folded = Tree.rows({ top }, collapsed, nil, '', nil)
     self:check(not find(folded, 'Picker') and find(folded, 'Lone'), 'Folding a window hides what is inside it')
 
+    -- A window made by a Window node is listed as that node (with its UI), once.
+    local resources = self.manager.resources:scope()
+    local world = require('source.engine.world.world').new(resources)
+    local made = world:create('Window', { name = 'MadeWindow', title = 'Made', width = 200, height = 120 })
+    world:updateNodes(0.02)
+    local listed = Tree.rows({ WindowRows.tree(fake) }, {}, nil, '', nil)
+    local madeRow = find(listed, 'MadeWindow', 'Window')
+    self:check(madeRow and madeRow.node == made and find(listed, 'UI', 'World2D'), 'A window made by a node is listed as that node, with its UI below it')
+    local count = 0
+    for _, row in ipairs(listed) do
+        if row.node == made then
+            count = count + 1
+        end
+    end
+    self:check(count == 1, 'It is listed once')
+    made:destroy()
+    world:release()
+
     picker:close()
     tools:close()
     lone:close()

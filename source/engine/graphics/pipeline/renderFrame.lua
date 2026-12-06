@@ -198,9 +198,12 @@ function RenderFrame.install(Renderer)
                 g.setStencilTest()
                 g.origin()
                 for _, ui in ipairs(world.uis) do
-                    ui.width, ui.height, ui.scale, ui.offsetX, ui.offsetY =
-                        self.width, self.height, 1, 0, 0
-                    ui:draw()
+                    -- The UI of a Window node is drawn in that window.
+                    if not ui._window then
+                        ui.width, ui.height, ui.scale, ui.offsetX, ui.offsetY =
+                            self.width, self.height, 1, 0, 0
+                        ui:draw()
+                    end
                 end
             end
             g.pop()

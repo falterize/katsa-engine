@@ -15,6 +15,11 @@
 --   tools:connect('closed', function() print('tools closed') end)
 --   tools.title = 'Tools (2)'                -- applied on the next update
 --
+-- Without `scene` the window has a UI of its own: the node's `ui` child (a World2D named UI), drawn
+-- into the window at scale 1 with the window's size as its layout size. Create widgets with the
+-- node as parent (`world:create('Frame', { ... }, windowNode)`) or under `windowNode.ui.content`;
+-- they get pointer, wheel and text input like a scene's UI, and the node's own signals still fire.
+--
 -- With `scene` set, that scene runs in the window (see katsa.scene.open, `fps`, `console`).
 -- Without it the node draws the window itself: connect to `draw` and use katsa.graphics (the
 -- window is the render target); window events arrive as signals named like the katsa callbacks
@@ -24,6 +29,7 @@ local ipairs = require('../../math.array').ipairs
 local pairs = require('../../math.array').pairs
 local Node = require('./baseNode')
 local Tables = require('../../core.tables')
+local WindowInput = require('../../ui.windowInput')
 
 local Window = Node.define('Window', 'Node')
 
@@ -38,6 +44,8 @@ end
 
 -- A disabled window is frozen, not closed: its update still runs to apply that (see update).
 Window.runsWhenDisabled = true
+-- Widgets created with a Window as parent go into its UI (see World3D:create).
+Window.hostsWindowUI = true
 
 Window.propertySchema = {
     open = {
@@ -158,6 +166,14 @@ function Window.mount(world, properties, parent)
     node:onDestroy(function()
         node:_close()
     end)
+    -- The window's own UI, unless a scene will fill the window.
+    if (properties.scene or '') == '' then
+        local width, height = node.width, node.height
+        local ui = world:create('World2D', { name = 'UI', width = width, height = height }, node)
+        ui._window = node
+        rawset(node, 'ui', ui)
+        rawset(node, '_input', WindowInput.new(ui))
+    end
     return node
 end
 
@@ -202,6 +218,7 @@ function Window:_create()
         return
     end
     self._window, self._applied = window, {}
+    window._record.node = self -- the Explorer lists this node for the window
     for _, entry in ipairs(SYNC) do
         for _, key in ipairs(entry.keys) do
             self._applied[key] = self[key]
@@ -237,10 +254,60 @@ function Window:_create()
     self:emit('opened', window)
 end
 
+-- Events that a modal window above this one holds back.
+local BLOCKED = {
+    mousepressed = true, mousemoved = true, mousereleased = true, wheelmoved = true,
+    touchpressed = true, touchmoved = true, touchreleased = true, keypressed = true,
+    keyreleased = true, textinput = true,
+}
+
+-- The UI takes the window's pointer, wheel and text events (positions are window units).
+local function routeToUI(self, name, ...)
+    local input = rawget(self, '_input')
+    if not input then
+        return
+    end
+    if name == 'mousepressed' then
+        local x, y = ...
+        input:press('mouse', x, y)
+    elseif name == 'mousemoved' then
+        local x, y = ...
+        input:move('mouse', x, y)
+    elseif name == 'mousereleased' then
+        local x, y = ...
+        input:release('mouse', x, y)
+    elseif name == 'touchpressed' then
+        local id, x, y = ...
+        input:press(id, x, y)
+    elseif name == 'touchmoved' then
+        local id, x, y = ...
+        input:move(id, x, y)
+    elseif name == 'touchreleased' then
+        local id, x, y = ...
+        input:release(id, x, y)
+    elseif name == 'wheelmoved' then
+        input:wheel(...)
+    elseif name == 'keypressed' then
+        input:keypressed((...))
+    elseif name == 'textinput' then
+        input:textinput((...))
+    end
+end
+
 function Window:_event(name, ...)
     if self.enabled == false and name ~= 'close' then
         return
     end
+    if BLOCKED[name] then
+        local window = rawget(self, '_window')
+        if window and window:isBlocked() then
+            return
+        end
+    end
+    if name == 'resize' or name == 'visible' or name == 'focus' then
+        self._dirty = true
+    end
+    routeToUI(self, name, ...)
     if name == 'close' then
         if self:hasConnections('closeRequested') then
             self:emit('closeRequested')
@@ -259,6 +326,9 @@ end
 function Window:_close()
     local window = rawget(self, '_window')
     self._window, self._scene = nil, nil
+    if window then
+        window._record.node = nil
+    end
     if window and window:isOpen() then
         local host = window:getHost()
         if host then
@@ -319,6 +389,7 @@ function Window:_pull(window)
         end
     end
     if resized then
+        self._dirty = true
         self:emit('resized', self.width, self.height)
     end
 end
@@ -363,11 +434,31 @@ function Window:_draw(window, dt)
         return
     end
     self._elapsed = 0
+    local ui = rawget(self, 'ui')
+    -- A UI that did not change and a window nobody asked to redraw keep their last frame; a
+    -- `draw` listener paints every frame.
+    if ui and not self._dirty and not self:hasConnections('draw') then
+        local revision = ui:changed()
+        if revision == self._revision and not ui.animated then
+            return
+        end
+    end
+    self._dirty = nil
     window:draw(function()
         local color = self.clearColor
         katsa.graphics.clear(color[1], color[2], color[3], color[4])
+        if ui then
+            local width, height = katsa.graphics.getDimensions()
+            ui.width, ui.height, ui.scale, ui.offsetX, ui.offsetY = width, height, 1, 0, 0
+            ui:setDensity(katsa.graphics.getDPIScale())
+            ui:draw()
+        end
         self:emit('draw', window)
     end)
+    -- Drawing lays the UI out, which bumps its revision: remember the one that was drawn.
+    if ui then
+        self._revision = ui.revision
+    end
 end
 
 function Window:update(dt)

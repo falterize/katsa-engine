@@ -83,7 +83,10 @@ function C:update(dt)
     end
     world.viewportTime = (world.viewportTime or 0) + dt
     for _, ui in ipairs(world.uis or {}) do
-        ui:update(realDt, realDt)
+        -- The UI of a frozen Window node stands still with it.
+        if not (ui._window and ui._window.enabled == false) then
+            ui:update(realDt, realDt)
+        end
     end
     world:updateNodes(dt)
     world:updateCameras(dt)

@@ -245,6 +245,23 @@ Signals: `opened(window)`, `closed`, `resized(w, h)`, `closeRequested` (when con
 
 **Why a node.** A window then behaves like everything else in the scene: it is authored once in the scene file and shows its properties in the inspector with hints; it is created and closed with its scene (destroying the node closes the window and its scene, so no window is left behind when a scene is switched or released); its properties can be scripted or animated and are read back when the player changes them (resize, close), so what the node says is what the window is; a nested `parentWindow` reference is a normal node reference that the editor checks and resolves; and several windows are several siblings with ordinary names and clones instead of ids kept in a script. The runtime API (`katsa.window`, `runScene`, `katsa.scene.open`) stays the way for windows made from code; the node drives the same calls, so both can be mixed. Properties are applied from the node's update, so a node in a world that is not updated opens no window. Code can change the window too (`katsa.window` calls, the player moving or resizing it): the node reads those changes back, so what it says is what the window is.
 
+### A UI inside the window
+
+A Window node without `scene` has a UI of its own, so a window can be built from widgets in the scene tree, no separate scene needed:
+
+```lua
+local tools = world:create('Window', { title = 'Tools', width = 260, height = 320 })
+local panel = world:create('Frame', { size = { 1, 0, 1, 0 }, backgroundColor = { 0.1, 0.12, 0.16 } }, tools)
+local button = world:create('Frame', { position = { 0, 12, 0, 12 }, size = { 0, 120, 0, 36 } }, panel)
+button:connect('click', function() print('clicked in the Tools window') end)
+```
+
+- The node owns a `World2D` child named `UI` (`tools.ui`, its `content` is the HUD group). Widgets created with the **node as parent** go into it (`world:create(widget, props, tools)` works like `world:create(widget, props, tools.ui.content)`), so in the Explorer they sit below the window: `Window > UI > HUD > ...`.
+- The UI is drawn into this window only (never into the main window), at scale 1 with the window's size as its layout size. It is redrawn only when something changed (or when a `draw` signal is connected), so an idle window costs no drawing.
+- Pointer, touch, wheel and text input reach the widgets as in a scene's UI (press captures until release, scroll frames take drags, hover enters and leaves, TextBox focus works). A modal window above blocks the input as for any window.
+- `enabled = false` freezes the UI with the window (not updated, not drawn, no input); `visible = false` hides it.
+- A node with `scene` has no UI: the scene fills the window.
+
 ### Windows in the Explorer
 
 The Workspace's Explorer shows the windows above the scene, nested by parent window, so the main window is no different from the others:

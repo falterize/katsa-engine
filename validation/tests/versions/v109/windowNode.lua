@@ -101,6 +101,54 @@ function Module.run(self)
     node:destroy()
     world:release()
 
+
+    -- The embedded UI: widgets created under the node are drawn in its window and take input.
+    local ui_world = require('source.engine.world.world').new(self.manager.resources:scope())
+    local panel = ui_world:create('Window', { name = 'UIPanel', title = 'UI', width = 300, height = 200 })
+    self:check(panel.ui ~= nil and panel.ui:isA('World2D') and panel.ui._window == panel, 'A scene-less Window node has a UI of its own')
+    local box = ui_world:create('Frame', { name = 'Box', position = { 0, 10, 0, 10 }, size = { 0, 100, 0, 40 } }, panel)
+    self:check(box.parent == panel.ui.content and box.ui == panel.ui, 'Widgets created with the node as parent go into its UI')
+    local clicks = 0
+    box:connect('click', function()
+        clicks = clicks + 1
+    end)
+    local draws = 0
+    local drawUI = panel.ui.draw
+    panel.ui.draw = function(...)
+        draws = draws + 1
+        return drawUI(...)
+    end
+    ui_world:updateNodes(0.1)
+    self:check(panel:getWindow() ~= nil and draws == 1 and panel.ui.width == 300, 'The window draws its UI at the window size')
+    ui_world:updateNodes(0.1)
+    ui_world:updateNodes(0.1)
+    self:check(draws == 1, 'An unchanged UI is not drawn again')
+    box.size = { 0, 120, 0, 40 }
+    ui_world:updateNodes(0.1)
+    self:check(draws == 2, 'A changed widget is drawn again')
+    panel:_event('mousemoved', 20, 20, 0, 0)
+    panel:_event('mousepressed', 20, 20, 1, false)
+    panel:_event('mousereleased', 20, 20, 1, false)
+    self:check(clicks == 1, 'A click in the window reaches the widget')
+    panel:_event('mousepressed', 250, 150, 1, false)
+    panel:_event('mousereleased', 250, 150, 1, false)
+    self:check(clicks == 1, 'A click beside the widget does not')
+    panel.enabled = false
+    ui_world:updateNodes(0.1)
+    local frozenDraws = draws
+    box.size = { 0, 90, 0, 40 }
+    ui_world:updateNodes(0.1)
+    panel:_event('mousepressed', 20, 20, 1, false)
+    panel:_event('mousereleased', 20, 20, 1, false)
+    self:check(draws == frozenDraws and clicks == 1, 'A frozen window neither draws nor takes input')
+    panel.enabled = true
+    ui_world:updateNodes(0.1)
+    self:check(draws > frozenDraws, 'A thawed window draws the change')
+    local win = panel:getWindow()
+    panel:destroy()
+    self:check(not win:isOpen(), 'Destroying the node closes the window with its UI')
+    ui_world:release()
+
     -- A view of the main window and of a window made from code.
     local WindowNode = require('source.engine.nodes.core.windowNode')
     local main = katsa.window.get('main')
