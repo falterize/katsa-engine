@@ -549,6 +549,45 @@ function Window.setRegion(x, y, width, height)
     return platform:setRegion(x, y, width, height)
 end
 
+-- Overscan, after Godot's fullscreen window: a window that covers its display is made `pixels`
+-- wider (half on each side, 2 when true) and clipped back to the display, so Windows does not
+-- treat it as an exclusive fullscreen window (the black frame when it starts to change size). The
+-- game does not feel it: the content size stays the display's (the picture is centred in the wider
+-- window at scale 1 and the rim is clipped away by setRegion), so layout, pointer and sizes are
+-- those of the display. Call it on a window that has the size of its display; setOverscan(0) (or
+-- false) takes it away and restores the window and its content settings. It replaces the content
+-- settings while it is on. Returns the overscan in pixels.
+local overscans = {} -- window key -> { pixels, content = the content settings to restore }
+
+function Window.setOverscan(pixels)
+    pixels = pixels == true and 2 or math.max(0, tonumber(pixels) or 0)
+    local key = platform:getWindowKey()
+    local state = overscans[key]
+    if state then
+        local x, y, width, height = platform:getBounds()
+        platform:setRegion()
+        platform:setContentScale(state.content)
+        platform:setBounds(x + state.pixels / 2, y, width - state.pixels, height)
+        overscans[key] = nil
+    end
+    if pixels > 0 then
+        local x, y, width, height = platform:getBounds()
+        overscans[key] = { pixels = pixels, content = platform:getContentScale() }
+        platform:setBounds(x - pixels / 2, y, width + pixels, height)
+        platform:setContentScale({
+            width = width, height = height, mode = 'viewport', aspect = 'keep',
+            scaleMode = 'integer', filter = 'nearest', factor = 1,
+        })
+        platform:setRegion(pixels / 2, 0, width, height)
+    end
+    return pixels
+end
+
+function Window.getOverscan()
+    local state = overscans[platform:getWindowKey()]
+    return state and state.pixels or 0
+end
+
 function Window.isBorderless()
     return not platform:isBordered()
 end

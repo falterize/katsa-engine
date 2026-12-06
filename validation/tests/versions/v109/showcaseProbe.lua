@@ -18,6 +18,19 @@ function Tests:draw()
     local scene = assert(self.manager:switch(require('source.runtime.game').new, 'appShowcase'))
     local state = scene.state or scene.package.instance
     state.onQuit = function() end
+    if os.getenv('KATSA_OVERSCAN') then
+        state:setOverscan(true)
+        for _ = 1, 3 do
+            katsa.event.pump()
+            for name, a, b, c, d, e in katsa.event.poll() do
+                katsa.handlers[name](a, b, c, d, e)
+            end
+        end
+        local w, h = katsa.window.getSize()
+        local gw, gh = katsa.graphics.getDimensions()
+        local layout = katsa.window.getContentLayout()
+        print('OVERSCAN window', w, h, 'game', gw, gh, 'rect', layout and layout.rx, layout and layout.rw)
+    end
     for _ = 1, 5 do
         katsa.update(0.1)
         katsa.graphics.origin()

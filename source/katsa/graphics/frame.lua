@@ -32,7 +32,7 @@ local rootCanvases = {} -- window key -> { canvas, pw, ph, d, filter }
 local drawingToWindow = false
 
 local function windowKey()
-    return tonumber(ffi.cast('intptr_t', Core.platform.window))
+    return Core.platform:getWindowKey()
 end
 
 local function contentLayout()

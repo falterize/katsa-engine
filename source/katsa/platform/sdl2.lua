@@ -386,6 +386,11 @@ end
 
 -- Content scaling (see contentScale.lua) is kept per window: the settings, and the layout worked
 -- out from them for the window's current size, which is cached until the size is read again.
+-- A number that names the aimed window (its address); for tables kept per window.
+function Platform:getWindowKey()
+    return tonumber(ffi.cast('intptr_t', self.window))
+end
+
 local function contentEntry(self, create)
     local entries = self.contents
     if not entries then
@@ -397,7 +402,7 @@ local function contentEntry(self, create)
     elseif not create and next(entries) == nil then
         return nil -- no window has scaled content: no cdata is made for the lookup
     end
-    local key = tonumber(ffi.cast('intptr_t', self.window))
+    local key = self:getWindowKey()
     local entry = entries[key]
     if not entry and create then
         entry = { key = key }

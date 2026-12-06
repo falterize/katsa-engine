@@ -65,6 +65,16 @@ function Module.run(self)
     self:check(r > 0.9 and g < 0.1 and g2 > 0.9, 'The content holds what was drawn')
     window:setContentScale({ mode = 'disabled' })
     self:check(window:getContentLayout() == nil and select(1, window:getContentSize()) == 400, 'Switching it off restores the window size')
+    -- Overscan: a wider window whose game still sees the original size.
+    window:setBounds(100, 100, 300, 200)
+    window:setOverscan(true)
+    local ow, oh = window:getSize()
+    local gw, gh = window:getContentSize()
+    local layout = window:getContentLayout()
+    self:check(window:getOverscan() == 2 and ow == 302 and oh == 200 and gw == 300 and gh == 200 and layout.rx == 1, 'Overscan widens the window and the game still sees the original size')
+    window:setOverscan(0)
+    ow, oh = window:getSize()
+    self:check(window:getOverscan() == 0 and ow == 300 and window:getContentLayout() == nil, 'Overscan 0 restores the window and its content')
     window:close()
 end
 
