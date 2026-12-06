@@ -19,6 +19,8 @@
 --   displayScale  true: the display's UI scale (Windows DPI scaling) still applies to the game's
 --              layout, as in a window without content scaling; false (default): the game's units
 --              are its own and the display scale is ignored (a 256x320 pixel game)
+--   uiScale    multiplies the scale of the game's UI layout (default 1): the UI is laid out in
+--              size / uiScale units, so a pixelated picture of a full-size layout uses 1 / pixelation
 local ContentScale = {}
 
 local MODES = { disabled = true, canvasItems = true, viewport = true }
@@ -42,6 +44,7 @@ function ContentScale.normalize(options, previous)
         factor = 1,
         filter = 'nearest',
         displayScale = false,
+        uiScale = 1,
     }
     for key, value in pairs(previous or {}) do
         out[key] = value
@@ -58,6 +61,7 @@ function ContentScale.normalize(options, previous)
     assert(FILTERS[out.filter], 'Content scale filter must be nearest or linear')
     out.width, out.height = math.max(0, math.floor(out.width + 0.5)), math.max(0, math.floor(out.height + 0.5))
     out.factor = math.max(0.1, tonumber(out.factor) or 1)
+    out.uiScale = math.max(0.01, tonumber(out.uiScale) or 1)
     return out
 end
 
@@ -97,7 +101,7 @@ function ContentScale.layout(config, rawW, rawH, drawW, drawH)
         return {
             lw = pw / d, lh = ph / d, pw = pw, ph = ph, d = d,
             rx = 0, ry = 0, rw = drawW, rh = drawH, sx = d, sy = d, filter = config.filter,
-            displayScale = config.displayScale,
+            displayScale = config.displayScale, uiScale = config.uiScale,
         }
     end
     local bw, bh = config.width, config.height
@@ -161,7 +165,7 @@ function ContentScale.layout(config, rawW, rawH, drawW, drawH)
     return {
         lw = lw, lh = lh, pw = pw, ph = ph, d = d,
         rx = rx, ry = ry, rw = rw, rh = rh, sx = rw / lw, sy = rh / lh, filter = config.filter,
-        displayScale = config.displayScale,
+        displayScale = config.displayScale, uiScale = config.uiScale,
     }
 end
 

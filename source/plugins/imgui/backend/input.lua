@@ -32,7 +32,8 @@ function Input:sync()
 end
 
 function Input:position(x, y)
-    self.C.ImGuiIO_AddMousePosEvent(self.io, x, y)
+    local zoom = self.zoom and self.zoom() or 1
+    self.C.ImGuiIO_AddMousePosEvent(self.io, x / zoom, y / zoom)
 end
 
 -- Pointer ids: 'mouse' or a touch id. A touch acts as the left button.

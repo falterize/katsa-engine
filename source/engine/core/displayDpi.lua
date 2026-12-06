@@ -119,12 +119,13 @@ function Display.uiScale()
     -- unless the content asks for it (`displayScale`, as the overscan does: the game looks as it
     -- would without it).
     local layout = katsa.window.getContentLayout()
+    local zoom = layout and layout.uiScale or 1
     if not user or layout and not layout.displayScale then
-        return 1
+        return zoom
     end
     -- SDL on Windows may expose native pixels with graphics DPI 1. Compensate
     -- exactly once; platforms already exposing logical coordinates need no extra scale.
-    return Display.systemScale() / katsa.graphics.getDPIScale()
+    return zoom * Display.systemScale() / katsa.graphics.getDPIScale()
 end
 
 -- The UI scale of one window (a katsa.window object): the same number the main window uses, taken

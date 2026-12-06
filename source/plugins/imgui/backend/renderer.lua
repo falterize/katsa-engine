@@ -57,8 +57,9 @@ local function meshFor(self, index, vertices)
     return mesh
 end
 
--- Draws `drawData` (igGetDrawData()) into the current canvas, in logical pixels.
-function Renderer:draw(drawData)
+-- Draws `drawData` (igGetDrawData()) into the current canvas, in logical pixels (`zoom` scales the whole picture; scissors are in pixels).
+function Renderer:draw(drawData, zoom)
+    zoom = zoom or 1
     self.textures:update(drawData)
     local stats = self.stats
     stats.commands, stats.vertices = 0, 0
@@ -68,6 +69,7 @@ function Renderer:draw(drawData)
     local g = katsa.graphics
     g.push('all')
     g.origin()
+    g.scale(zoom, zoom)
     g.setShader()
     g.setBlendMode('alpha')
     g.setDepthMode()
@@ -93,7 +95,7 @@ function Renderer:draw(drawData)
                         local id = ref._TexData ~= nil and ref._TexData.TexID or ref._TexID
                         local image = self.textures:get(tonumber(id))
                         if image then
-                            g.setScissor(x1, y1, x2 - x1, y2 - y1)
+                            g.setScissor(x1 * zoom, y1 * zoom, (x2 - x1) * zoom, (y2 - y1) * zoom)
                             mesh:setTexture(image)
                             mesh:setDrawRange(command.IdxOffset + 1, command.ElemCount)
                             g.draw(mesh)

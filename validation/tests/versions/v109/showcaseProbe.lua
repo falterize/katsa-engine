@@ -48,6 +48,8 @@ function Tests:draw()
                 shots = shots + 1
                 katsa.graphics.captureScreenshot('tmp/pixels' .. shots .. '.png')
                 print('PIXELS', frame, katsa.graphics.getDimensions())
+                local ui = scene._ui or (scene.package and scene.package.instance and scene.package.instance._ui)
+                print('UI', ui and ui.width, ui and ui.scale, katsa.window.getContentLayout() and katsa.window.getContentLayout().uiScale)
             end
             katsa.graphics.present()
         end

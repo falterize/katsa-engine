@@ -48,6 +48,9 @@ function Backend.new(options)
     C.igStyleColorsDark(nil)
     self:loadFont(options.font or FONT)
     self.input = Input.new(C, io)
+    self.input.zoom = function()
+        return self:zoom()
+    end
     self.renderer = Renderer.new(C)
     self.frames = 0
     return self
@@ -74,8 +77,11 @@ function Backend:frame(dt, build)
     local C, io = self.C, self.io
     -- Another scene's context may have been created or destroyed since the last frame.
     C.igSetCurrentContext(self.context)
+    -- A window whose content asks for a UI zoom (content scale `uiScale`, a coarse picture of a
+    -- full-size layout) gets the tools laid out in size / zoom units like the game's own UI.
     local width, height = katsa.graphics.getDimensions()
-    io.DisplaySize.x, io.DisplaySize.y = width, height
+    local zoom = self:zoom()
+    io.DisplaySize.x, io.DisplaySize.y = width / zoom, height / zoom
     io.DeltaTime = math.max(dt, 1 / 1000)
     local scale = katsa.graphics.getDPIScale()
     io.DisplayFramebufferScale.x, io.DisplayFramebufferScale.y = scale, scale
@@ -95,9 +101,15 @@ function Backend:frame(dt, build)
     end
 end
 
+-- The UI zoom of the window's content scaling (1 when there is none).
+function Backend:zoom()
+    local layout = katsa.window.getContentLayout and katsa.window.getContentLayout()
+    return layout and layout.uiScale or 1
+end
+
 -- Draws the last frame into the current canvas.
 function Backend:draw()
-    self.renderer:draw(self.C.igGetDrawData())
+    self.renderer:draw(self.C.igGetDrawData(), self:zoom())
 end
 
 function Backend:sync()

@@ -504,7 +504,9 @@ function Platform:getSafeArea()
         local w, h = self:getMode()
         return 0, 0, w, h
     end
-    local w, h = self:getMode()
+    -- The game's own area: the size it sees when the content is scaled (the window may be larger,
+    -- as with the overscan).
+    local w, h = self:getContentSize()
     return 0, 0, w, h
 end
 
