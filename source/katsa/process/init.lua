@@ -313,4 +313,17 @@ function Process.attachConsole()
     return true
 end
 
+-- Windows: the title of this process's console window (nothing happens without one).
+local titleDeclared
+function Process.setConsoleTitle(title)
+    if ffi.os ~= 'Windows' then
+        return false
+    end
+    if not titleDeclared then
+        ffi.cdef('int SetConsoleTitleW(const wchar_t* title);')
+        titleDeclared = true
+    end
+    return ffi.load('kernel32').SetConsoleTitleW(wide(title)) ~= 0
+end
+
 return Process

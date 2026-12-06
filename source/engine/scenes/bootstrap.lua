@@ -94,6 +94,19 @@ function Bootstrap.install(options)
         if options.beforeLoad then
             options.beforeLoad(arguments)
         end
+        -- `console = true` in conf.lua: every window that runs a scene gets a console window of its
+        -- own, named after it (see debug/windowConsole.lua). The main window uses the process's
+        -- console, which Windows is asked to open when the program started without one.
+        Runtime.windowConsoles = project.console == true
+            and not testing
+            and not smoke
+            and not Runtime.headless
+            and katsa.system.getOS() ~= 'Android'
+        if Runtime.windowConsoles and katsa.process and katsa.process.isSupported() then
+            if katsa.process.attachConsole() then
+                katsa.process.setConsoleTitle('Console - ' .. katsa.window.getTitle())
+            end
+        end
         local interrupted = false
         if not testing and not smoke then
             interrupted = require('source.engine.debug.session').start(
@@ -217,6 +230,7 @@ function Bootstrap.install(options)
     end
 
     function katsa.update(dt)
+        katsa.window.flushMessages()
         if Display.update(dt) then
             katsa.resize(katsa.graphics.getDimensions())
         end

@@ -9,8 +9,19 @@ local LINES = 200
 local ROW = 15 -- pixel height of one 12 px log line
 local TAGS = { log = ' ', warn = 'W', error = 'E' }
 
+-- The console of the window the scene runs in: it shows that window's log (the entries carry the
+-- window they were written for); the `Window` / `All` button switches to every window's.
 function Panel.new(ui, parent)
-    local self = setmetatable({ ui = ui, filter = nil, dirty = true, visible = false }, Panel)
+    local window = katsa.window.current()
+    local self = setmetatable({
+        ui = ui,
+        filter = nil,
+        dirty = true,
+        visible = false,
+        window = window,
+        key = window:getKey(),
+        scope = 'window',
+    }, Panel)
     self.root = ui:container({
         name = 'Console',
         _viewportAuthored = true,
@@ -29,6 +40,7 @@ function Panel.new(ui, parent)
         { 'JSON', function() self:export('json') end },
         { 'CSV', function() self:export('csv') end },
         { 'Copy', function() self:copy() end },
+        { 'Window', function(node) self:toggleScope(node) end },
         { 'Clear', function() katsa.log.clear() end },
     }
     for index, button in ipairs(buttons) do
@@ -39,8 +51,13 @@ function Panel.new(ui, parent)
                 text = button[1],
                 fontSize = 12,
             }, self.root)
+            if button[1] == 'Window' then
+                self.scopeButton = node
+            end
             if button[2] then
-                node:connect('press', button[2])
+                node:connect('press', function()
+                    button[2](node)
+                end)
             end
         end
     end
@@ -72,13 +89,26 @@ function Panel.new(ui, parent)
     return self
 end
 
+-- The key of the window whose entries are shown, nil for all windows.
+function Panel:windowKey()
+    return self.scope == 'window' and self.key or nil
+end
+
+function Panel:toggleScope(node)
+    self.scope = self.scope == 'window' and 'all' or 'window'
+    if node then
+        node.text = self.scope == 'window' and 'Window' or 'All win.'
+    end
+    self.message, self.dirty = nil, true
+end
+
 function Panel:setFilter(level)
     self.filter, self.message, self.dirty = level, nil, true
 end
 
 function Panel:export(format)
     local ok, result = pcall(function()
-        return Export.save(katsa.log.entries(self.filter), format)
+        return Export.save(katsa.log.entries(self.filter, nil, self:windowKey()), format)
     end)
     self.message = ok and ('Saved ' .. result) or ('Export failed: ' .. tostring(result))
     self.dirty = true
@@ -86,7 +116,7 @@ end
 
 -- The clipboard is the way off a phone: paste the log into a message or an issue.
 function Panel:copy()
-    self.message = 'Copied ' .. Export.copy(katsa.log.entries(self.filter)) .. ' entries'
+    self.message = 'Copied ' .. Export.copy(katsa.log.entries(self.filter, nil, self:windowKey())) .. ' entries'
     self.dirty = true
 end
 
@@ -101,7 +131,8 @@ function Panel:toggle()
 end
 
 function Panel:refresh()
-    local entries = katsa.log.entries(self.filter)
+    local key = self:windowKey()
+    local entries = katsa.log.entries(self.filter, nil, key)
     local first = math.max(1, #entries - LINES + 1)
     local lines = {}
     for index = first, #entries do
@@ -118,10 +149,11 @@ function Panel:refresh()
     self.scroll.length = height + 8
     self.status.text = self.message
         or string.format(
-            '%d entries | %d warnings | %d errors',
-            katsa.log.count(),
-            katsa.log.count('warn'),
-            katsa.log.count('error')
+            'Console - %s | %d entries | %d warnings | %d errors',
+            self.window:getTitle(),
+            katsa.log.count(nil, key),
+            katsa.log.count('warn', key),
+            katsa.log.count('error', key)
         )
     self:showRows(true)
 end

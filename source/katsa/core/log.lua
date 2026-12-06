@@ -8,6 +8,7 @@ local limit, sequence = 2000, 0
 local entries, listeners = {}, {}
 local filePath
 local originalPrint
+local context -- function returning the key of the window that is logging
 
 Log.levels = LEVELS
 
@@ -43,6 +44,7 @@ function Log.write(level, message, source, silent)
         source = source or '',
         time = katsa.timer.getTime(),
         utc = stamp(),
+        window = context and context() or nil,
     }
     entries[#entries + 1] = entry
     if #entries > limit then
@@ -64,12 +66,23 @@ for level in pairs(LEVELS) do
     end
 end
 
--- Entries at or above `minimum` (default all), optionally containing `text` (plain match).
-function Log.entries(minimum, text)
+-- Every entry remembers the window that was current when it was written (`entry.window`, the key
+-- of katsa.window.get(...):getKey()); `fn` returns that key. Set by katsa.window.
+function Log.setContext(fn)
+    context = fn
+end
+
+-- Entries at or above `minimum` (default all), optionally containing `text` (plain match) and
+-- written by the window with this key.
+function Log.entries(minimum, text, window)
     local floor = minimum and LEVELS[minimum] or 1
     local result = {}
     for _, entry in ipairs(entries) do
-        if LEVELS[entry.level] >= floor and (not text or entry.message:find(text, 1, true)) then
+        if
+            LEVELS[entry.level] >= floor
+            and (not text or entry.message:find(text, 1, true))
+            and (not window or entry.window == window)
+        then
             result[#result + 1] = entry
         end
     end
@@ -85,10 +98,10 @@ function Log.tail(count)
     return result
 end
 
-function Log.count(level)
+function Log.count(level, window)
     local total = 0
     for _, entry in ipairs(entries) do
-        if not level or entry.level == level then
+        if (not level or entry.level == level) and (not window or entry.window == window) then
             total = total + 1
         end
     end

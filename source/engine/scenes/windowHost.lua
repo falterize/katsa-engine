@@ -175,7 +175,11 @@ function EVENTS.close(host)
     if keep then
         host.window._record.closeRequested = false
     else
+        local quit = host.window:getQuitOnClose()
         host:close()
+        if quit and not host.window:isMain() then
+            katsa.event.quit()
+        end
     end
 end
 
@@ -237,6 +241,7 @@ function WindowHost.open(window, source, options)
     end
     self.visible = window._record.visible ~= false
     hosts[#hosts + 1] = self
+    self:openConsole()
     return self
 end
 
@@ -257,10 +262,26 @@ function WindowHost:getWindow()
     return self.window
 end
 
+-- What a modal window above this one holds back: input, not focus or sizing.
+local INPUT = {
+    touchpressed = true, touchmoved = true, touchreleased = true, mousepressed = true,
+    mousemoved = true, mousereleased = true, wheelmoved = true, textinput = true,
+    keypressed = true, keyreleased = true,
+}
+
 -- Gives an event of the window to the scenes. The name is the katsa callback's.
 function WindowHost:handle(name, ...)
     if self.closed then
         return
+    end
+    if INPUT[name] then
+        local blocked, modal = self.window:isBlocked()
+        if blocked then
+            if name == 'mousepressed' or name == 'touchpressed' then
+                modal:focus()
+            end
+            return
+        end
     end
     local event = EVENTS[name]
     if event then
@@ -302,6 +323,32 @@ function WindowHost:step(dt)
     end
 end
 
+-- Whether this window gets a console window of its own: `console` in the options of `runScene`,
+-- else the scene's `console` setting, else the project's (see Bootstrap).
+function WindowHost:wantsConsole()
+    if self.options.console ~= nil then
+        return self.options.console == true
+    end
+    local scene = self:getScene()
+    local setting = scene and scene.settings and scene.settings.console
+    if setting ~= nil then
+        return setting == true and Runtime.windowConsoles == true
+    end
+    return Runtime.windowConsoles == true
+end
+
+function WindowHost:openConsole()
+    if self.console or not self:wantsConsole() then
+        return
+    end
+    local console, reason = require('source.engine.debug.windowConsole').open(self.window)
+    if console then
+        self.console = console
+    else
+        katsa.log.warn('No console for this window: ' .. tostring(reason), 'window')
+    end
+end
+
 -- Stops the scenes and closes the window (the main window's host only stops answering).
 function WindowHost:close()
     if self.closed then
@@ -315,6 +362,10 @@ function WindowHost:close()
         end
     end
     local window = self.window
+    if self.console then
+        self.console:close()
+        self.console = nil
+    end
     if window:isMain() then
         return
     end
@@ -356,6 +407,25 @@ end
 -- switches the program's scene).
 function WindowHost.install()
     local WindowObject = require('source.katsa.core.windowObject')
+    -- katsa.scene.open(source, options): a scene in a window. options.window is a window or an
+    -- id; without it a new window is made from width, height, title, id, parent, modal... (the
+    -- flags of katsa.window.create). Returns the window's host.
+    katsa.scene = katsa.scene or {}
+    function katsa.scene.open(source, options)
+        options = options or {}
+        local window = options.window
+        if type(window) ~= 'table' and window ~= nil then
+            window = assert(katsa.window.get(window), 'No window with the id ' .. tostring(window))
+        end
+        if not window then
+            local flags = {}
+            for key, value in pairs(options) do
+                flags[key] = value
+            end
+            window = assert(katsa.window.create(options.width or 960, options.height or 540, flags))
+        end
+        return window:runScene(source, options)
+    end
     function WindowObject:runScene(source, options)
         return WindowHost.open(self, source, options)
     end

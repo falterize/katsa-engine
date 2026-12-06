@@ -1,5 +1,6 @@
 -- katsa.window: window creation and queries.
 local WindowObject = require('./windowObject')
+local Log = require('./log')
 
 local Window = {}
 
@@ -139,6 +140,17 @@ function Window.getDisplay()
     return platform:getDisplayIndex()
 end
 
+-- Centers the window on display `index` (0 based, see getDisplayBounds); false for an unknown one.
+function Window.moveToDisplay(index)
+    local x, y, width, height = platform:getDisplayBounds(index)
+    if not x then
+        return false
+    end
+    local w, h = platform:getRawMode()
+    platform:setBounds(x + math.floor((width - w) / 2), y + math.floor((height - h) / 2), w, h)
+    return true
+end
+
 -- Owned (the default of created windows): stays above the main window and minimises with it. Free:
 -- an independent top-level window. The main window has no owner.
 function Window.setOwned(owned)
@@ -275,7 +287,9 @@ end
 
 -- Creates another window on the same graphics context. flags: title, x, y, resizable, borderless,
 -- alwaysontop, hidden, opacity, fullscreen, minwidth/minheight, owner (default true: the window
--- stays above the main window without being topmost), id (see `get`). Returns the window, which has
+-- stays above the main window without being topmost), id (see `get`), parent (a window or id: the
+-- window stays above it and closes with it), modal (blocks input to the parent), quitonclose (the
+-- program quits when the user closes it). Returns the window, which has
 -- every method of the main window, or nil and a message.
 local MAIN_ID = 'main'
 local named = {} -- id -> window made with `create(..., { id = ... })`
@@ -308,6 +322,15 @@ function Window.create(width, height, flags)
     bySystemId[record.id] = window
     if id ~= nil then
         named[id] = window
+    end
+    if flags then
+        if flags.parent ~= nil then
+            window:setParent(flags.parent)
+        end
+        window:setQuitOnClose(flags.quitonclose)
+        if flags.modal then
+            window:setModal(true)
+        end
     end
     return window
 end
@@ -368,6 +391,39 @@ function Window.getWindows()
         end
     end
     return list
+end
+
+-- Sends a message to every window except the current one (see window:send).
+function Window.broadcast(name, ...)
+    local sender = Window.current()
+    for _, window in ipairs(Window.getWindows()) do
+        if window ~= sender then
+            window:send(name, ...)
+        end
+    end
+end
+
+-- Delivers the queued window messages; the frame loop calls it before the scenes update.
+function Window.flushMessages()
+    for _, window in ipairs(Window.getWindows()) do
+        window:deliverMessages()
+    end
+end
+
+-- What this system can do with windows, so a program can choose another way instead of failing:
+-- multipleWindows (false on phones), positioning (false on Wayland, which does not let a program
+-- place windows), alwaysOnTop, transparency.
+function Window.getCapabilities()
+    local driver = platform:getVideoDriver()
+    local phone = require('source.katsa.core.native').os() == 'Android'
+    local wayland = driver == 'wayland'
+    return {
+        multipleWindows = not phone,
+        positioning = not phone and not wayland,
+        alwaysOnTop = not phone and not wayland,
+        transparency = not phone,
+        videoDriver = driver,
+    }
 end
 
 -- Hands an event of another window (see Platform:translateFor) to that window: its listener gets
@@ -536,16 +592,33 @@ function WindowObject:close()
         katsa.event.quit()
         return
     end
-    if self._record.raw then
-        bySystemId[self._record.id] = nil
-        platform:destroyWindow(self._record)
+    local record = self._record
+    if not record.raw then
+        return
     end
+    for _, child in ipairs(self:getChildren()) do
+        child:close()
+    end
+    self:setModal(false)
+    -- A window that runs scenes releases them first (the host then closes the window itself).
+    if record.host and not record.host.closed then
+        return record.host:close()
+    end
+    bySystemId[record.id] = nil
+    platform:destroyWindow(record)
 end
 
 function Window.install(p)
     platform = p
     WindowObject.install(Window, p)
     mainWindow = WindowObject.new(mainRecord(), MAIN_ID, nil)
+    -- Log entries are tagged with the window they were written for.
+    Log.setContext(function()
+        if not platform or not platform.window then
+            return nil
+        end
+        return Window.current():getKey()
+    end)
 end
 
 return Window

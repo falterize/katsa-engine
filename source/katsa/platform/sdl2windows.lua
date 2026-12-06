@@ -240,6 +240,12 @@ return function(Platform, K)
         return info.info.win.window
     end
 
+    -- The name of the video driver ('windows', 'x11', 'wayland', 'cocoa', 'android'...).
+    function Platform:getVideoDriver()
+        local name = self.sdl.SDL_GetCurrentVideoDriver()
+        return name ~= nil and ffi.string(name) or ''
+    end
+
     -- The system's id of the window the calls are aimed at.
     function Platform:getWindowId()
         return self.sdl.SDL_GetWindowID(self.window)

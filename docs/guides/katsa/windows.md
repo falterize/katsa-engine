@@ -198,6 +198,26 @@ pauses).
 [← katsa runtime layer](platform.md) · [Contents](../../book/README.md) · [Public libraries →](../development/libraries.md)
 <!-- /book:nav -->
 
+## Talking between windows, parents, modal windows
+
+```lua
+local tools = katsa.window.create(300, 400, { id = 'tools', title = 'Tools', parent = 'main', modal = false })
+tools:on('color', function(r, g, b) print('picked', r, g, b) end) -- runs inside `tools`
+katsa.window.get('main'):send('color', 1, 0, 0)  -- queued, delivered at the start of the next update
+katsa.window.broadcast('theme', 'dark')           -- every window's handlers
+```
+
+- **Messages** (`window:send(name, ...)`, `window:on(name, fn)`, `katsa.window.broadcast(name, ...)`): queued per window and delivered from `katsa.update` (`katsa.window.flushMessages()`), in order, with `katsa.window.current()` aimed at the receiver. A message nobody listens for is dropped. Handlers get plain Lua values; nothing is copied, so send small values or tables you own.
+- **Parent and children**: `create(..., { parent = idOrWindow })`, `window:setParent(window)`, `getParent()`, `getChildren()`. A window without a parent belongs to the main window. Closing a parent closes its children; a window cannot take its own descendant as parent.
+- **Modal**: `{ modal = true }` or `window:setModal(true)` blocks input of the parent (and its other ancestors) until the modal window closes. `isBlocked()` tells; blocked windows still draw and update, they only stop receiving pointer, keyboard, touch and text events.
+- **quitOnClose**: `{ quitonclose = true }` / `setQuitOnClose(true)` ends the program when that window closes (the close request still goes through the scene's `quit` veto).
+- `katsa.window.getCapabilities()` reports `multipleWindows`, `positioning`, `alwaysOnTop`, `transparency` and `videoDriver` (false on phones or Wayland where a system cannot do it). `window:moveToDisplay(index)` puts a window on another display, centred.
+- `katsa.scene.open(source, { width, height, title, id, parent, modal })` creates a window and runs a scene in it in one call (a second name of `create` + `runScene`).
+
+## One console per window
+
+With `console = true` in the project's `conf.lua` (or the scene's), every window that runs a scene gets a system console of its own: a terminal titled `Console - <window title>` (PowerShell on Windows, a terminal emulator on Linux) that follows only that window's log and closes with the window. The main window uses the process's console (the engine asks Windows for one when the program started without it). Log entries remember their window (`entry.window`); the F1 console inside a window shows only that window's entries, with a `Window` / `All win.` button to switch. Phones, tests, smoke runs and `--server` never open them. Code: `source/engine/debug/windowConsole.lua`.
+
 ## Message boxes and quit blocking
 
 ```lua

@@ -54,6 +54,7 @@ SDL_Window* SDL_CreateWindow(const char* title, int x, int y, int w, int h, uint
 void SDL_DestroyWindow(SDL_Window* window);
 void SDL_SetWindowTitle(SDL_Window* window, const char* title);
 const char* SDL_GetWindowTitle(SDL_Window* window);
+const char* SDL_GetCurrentVideoDriver(void);
 typedef struct { uint32_t flags; int buttonid; const char* text; } SDL_MessageBoxButtonData;
 typedef struct {
     uint32_t flags; SDL_Window* window; const char* title; const char* message;
