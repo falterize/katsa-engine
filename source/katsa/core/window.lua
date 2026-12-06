@@ -140,6 +140,68 @@ function Window.showMessageBox(...)
     return require('./messageBox').show(platform, ...)
 end
 
+-- The native handle of the window on Windows (an HWND pointer), nil elsewhere.
+function Window.getNativeHandle()
+    return platform ~= nil and platform:getNativeWindow() or nil
+end
+
+-- Draws the player's attention to the window while it is in the background (Godot:
+-- DisplayServer.window_request_attention). `continuous` (default true) lasts until the window is
+-- focused, false flashes briefly. Returns whether the system accepted it.
+function Window.requestAttention(continuous)
+    return platform ~= nil and platform:flashWindow(continuous ~= false)
+end
+
+function Window.cancelAttention()
+    return platform ~= nil and platform:cancelFlash()
+end
+
+-- Godot's DisplayServer.file_dialog_show: a native file dialog that answers through `callback(ok,
+-- paths, filterIndex)`. `mode` is 'openFile', 'openFiles', 'openDir', 'openAny' or 'saveFile';
+-- `filters` are Godot strings such as '*.png, *.jpg ; Images'. The call blocks until the dialog
+-- closes; the callback is optional, the paths (a list, empty when cancelled) are also returned.
+function Window.fileDialogShow(title, directory, filename, showHidden, mode, filters, callback)
+    local paths, index = require('source.katsa.dialog').pickFiles({
+        title = title,
+        directory = directory ~= '' and directory or nil,
+        filename = filename ~= '' and filename or nil,
+        showHidden = showHidden,
+        mode = mode,
+        filters = filters,
+    })
+    katsa.timer.step()
+    if callback then
+        callback(paths ~= nil and #paths > 0, paths or {}, index or 0)
+    end
+    return paths, index
+end
+
+-- Godot's DisplayServer.dialog_input_text: asks for a line of text in a system dialog. Answers
+-- through `callback(text)` and returns the text; nil when cancelled or unavailable.
+function Window.dialogInputText(title, description, existingText, callback, password)
+    local text, reason = require('source.katsa.dialog').inputText({
+        title = title,
+        description = description,
+        text = existingText,
+        password = password,
+    })
+    katsa.timer.step()
+    if callback and text ~= nil then
+        callback(text)
+    end
+    return text, reason
+end
+
+-- Godot's DisplayServer.dialog_show: a message box with your own buttons; `callback(index)` gets
+-- the 1-based number of the pressed button. Returns it too.
+function Window.dialogShow(title, description, buttons, callback)
+    local index = Window.showMessageBox(title, description, buttons, 'info')
+    if callback and index then
+        callback(index)
+    end
+    return index
+end
+
 function Window.getTitle()
     return platform.config.title or ''
 end

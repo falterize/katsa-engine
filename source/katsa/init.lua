@@ -26,6 +26,8 @@ local lazy = {
     net = 'source.katsa.net',
     thread = 'source.katsa.thread',
     process = 'source.katsa.process',
+    dialog = 'source.katsa.dialog',
+    notification = 'source.katsa.notification',
 }
 
 setmetatable(katsa, {

@@ -31,8 +31,14 @@ function System.setClipboardText(text)
 end
 
 -- Native open-file dialog: returns a list of paths ({} when cancelled) or nil plus a reason.
+-- Kept from the first version; `katsa.window.fileDialogShow` is the fuller call.
 function System.openFileDialog(options)
-    return require('source.katsa.core.fileDialog').open(options)
+    options = options or {}
+    return require('source.katsa.dialog').pickFiles({
+        title = options.title or 'Open',
+        mode = options.multiple and 'openFiles' or 'openFile',
+        filters = options.filters,
+    })
 end
 
 function System.openURL(url)

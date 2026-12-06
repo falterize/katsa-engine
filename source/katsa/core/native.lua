@@ -52,6 +52,8 @@ local candidates = {
         OSX = { 'libkatsa_video.dylib' },
         Android = { 'libkatsa_video.so' },
     },
+    -- The Android host (libmain.so): notifications reach Java through it.
+    Host = { Android = { 'libmain.so' } },
     Katsa = {
         Windows = { 'katsa_native.dll' },
         Linux = { 'libkatsa_native.so' },

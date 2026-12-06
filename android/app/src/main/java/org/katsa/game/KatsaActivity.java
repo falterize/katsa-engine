@@ -1,10 +1,16 @@
 package org.katsa.game;
 
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
 import android.content.Context;
+import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Matrix;
 import android.graphics.Rect;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.MotionEvent;
 import android.view.View;
@@ -106,5 +112,64 @@ public class KatsaActivity extends SDLActivity {
         } catch (PackageManager.NameNotFoundException ignored) {
         }
         return 720;
+    }
+
+    // ---- Notifications (katsa.notification; the C side is native/source/host/android.c) ----
+
+    private static final String NOTIFICATION_CHANNEL = "katsa";
+    private static final String NOTIFICATION_PERMISSION = "android.permission.POST_NOTIFICATIONS";
+
+    /** kind: 0 information, 1 warning, 2 error. A new notification with the same id replaces the old one. */
+    public boolean notifyUser(int id, String title, String text, int kind) {
+        if (!notificationPermission(false)) {
+            return false;
+        }
+        NotificationManager manager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+        Notification.Builder builder;
+        if (Build.VERSION.SDK_INT >= 26) {
+            manager.createNotificationChannel(new NotificationChannel(
+                NOTIFICATION_CHANNEL, "Katsa", NotificationManager.IMPORTANCE_DEFAULT));
+            builder = new Notification.Builder(this, NOTIFICATION_CHANNEL);
+        } else {
+            builder = new Notification.Builder(this);
+        }
+        int icon = getApplicationInfo().icon;
+        Intent open = new Intent(this, getClass()).setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        builder.setSmallIcon(icon != 0 ? icon : android.R.drawable.ic_dialog_info)
+            .setContentTitle(title)
+            .setContentText(text)
+            .setStyle(new Notification.BigTextStyle().bigText(text))
+            .setAutoCancel(true)
+            .setContentIntent(PendingIntent.getActivity(
+                this, 0, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
+        if (kind == 2) {
+            builder.setPriority(Notification.PRIORITY_HIGH);
+        }
+        manager.notify(id, builder.build());
+        return true;
+    }
+
+    public void cancelNotification(int id) {
+        ((NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE)).cancel(id);
+    }
+
+    /**
+     * Whether notifications may be shown. Android 13 and newer need the player's consent: with
+     * request set the system dialog opens (the answer comes later, ask again with request false).
+     */
+    public boolean notificationPermission(boolean request) {
+        if (Build.VERSION.SDK_INT >= 33
+            && checkSelfPermission(NOTIFICATION_PERMISSION) != PackageManager.PERMISSION_GRANTED) {
+            if (request) {
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        requestPermissions(new String[] { NOTIFICATION_PERMISSION }, 4711);
+                    }
+                });
+            }
+            return false;
+        }
+        return ((NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE)).areNotificationsEnabled();
     }
 }

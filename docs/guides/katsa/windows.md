@@ -194,3 +194,32 @@ end
 ```
 
 Nothing is released while a scene refuses. Only the top scene is asked.
+
+## File dialogs, text prompts, attention, notifications
+
+Names and parameters follow Godot's DisplayServer; indexes are 1-based like the rest of Lua. All calls wait for the player.
+
+```lua
+-- Godot: file_dialog_show. Modes: 'openFile', 'openFiles', 'openDir', 'openAny' (a file here), 'saveFile'.
+katsa.window.fileDialogShow('Open image', '', '', false, 'openFiles', { '*.png, *.jpg ; Images' },
+    function(ok, paths, filterIndex) if ok then print(paths[1]) end end)
+
+-- Godot: dialog_input_text. Returns the text too; nil when cancelled.
+local name = katsa.window.dialogInputText('Name', 'Name your save', 'Slot 1')
+
+-- Godot: dialog_show. The callback gets the number of the pressed button.
+katsa.window.dialogShow('Quit', 'Save first?', { 'Save', 'Discard', 'Cancel' }, function(index) end)
+
+katsa.window.requestAttention()   -- the taskbar button flashes until the window is focused
+katsa.window.cancelAttention()
+```
+
+Without a native dialog (a phone; Linux without zenity or kdialog) the calls return nil and a reason. `katsa.system.openFileDialog` is the older form of the open dialog.
+
+```lua
+if katsa.notification.requestPermission() then      -- Android 13+ asks once; true elsewhere
+    katsa.notification.show('Done', 'Export finished', { type = 'info', id = 1 })
+end
+```
+
+Windows shows a balloon in the notification area (its icon is removed when the program quits or the next notification replaces it), Linux needs `notify-send`, macOS uses the notification centre. Android posts to the status bar; the player has to allow it in the system dialog the first time (`requestPermission`, then ask `hasPermission` later).

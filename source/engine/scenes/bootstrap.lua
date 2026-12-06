@@ -374,6 +374,9 @@ function Bootstrap.install(options)
         end
         require('source.engine.debug.session').mark(nil, false)
         require('source.engine.scenes.windowScene').closeAll()
+        if package.loaded['source.katsa.dialog.windows'] then
+            package.loaded['source.katsa.dialog.windows'].closeNotifications()
+        end
         if manager then
             local recording = manager.profiler:stopRecording()
             if recording and #recording.rows > 0 then

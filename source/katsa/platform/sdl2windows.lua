@@ -240,6 +240,14 @@ return function(Platform, K)
         return info.info.win.window
     end
 
+    -- Native handle of the current window (Windows only; nil elsewhere).
+    function Platform:getNativeWindow()
+        if ffi.os ~= 'Windows' then
+            return nil
+        end
+        return nativeHandle(self, self.window)
+    end
+
     -- Makes `owner` the owner of `raw`: it stays above it, minimises with it and never fights the
     -- other windows for the top of the z-order (unlike always-on-top, which lets every such window
     -- flicker over the next one). Windows uses an owned window; X11 and Wayland a transient one.

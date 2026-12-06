@@ -12,6 +12,7 @@
 #include <string.h>
 
 #include <android/log.h>
+#include <jni.h>
 #include <fcntl.h>
 #include <pthread.h>
 #include <signal.h>
@@ -211,6 +212,84 @@ int host_load_image(HostImage* image, const char* argv0) {
         return 0;
     }
     return host_read_image_file(image);
+}
+
+/* ---------------------------------------------------------------------------------------------- */
+/* Notifications: methods of KatsaActivity                                                        */
+/* ---------------------------------------------------------------------------------------------- */
+
+/* Calls an instance method of the activity from the game thread. The method is looked up on the
+ * activity's own class: FindClass on a native thread would not see the app's classes. */
+static jmethodID activity_method(JNIEnv* env, jobject activity, const char* name, const char* signature) {
+    jclass type = (*env)->GetObjectClass(env, activity);
+    jmethodID method = (*env)->GetMethodID(env, type, name, signature);
+    (*env)->DeleteLocalRef(env, type);
+    if ((*env)->ExceptionCheck(env)) {
+        (*env)->ExceptionClear(env);
+        return NULL;
+    }
+    return method;
+}
+
+int katsa_android_notify(int id, const char* title, const char* text, int kind) {
+    JNIEnv* env = (JNIEnv*)SDL_AndroidGetJNIEnv();
+    jobject activity = (jobject)SDL_AndroidGetActivity();
+    int shown = 0;
+    if (env && activity) {
+        jmethodID method = activity_method(env, activity, "notifyUser", "(ILjava/lang/String;Ljava/lang/String;I)Z");
+        if (method) {
+            jstring java_title = (*env)->NewStringUTF(env, title);
+            jstring java_text = (*env)->NewStringUTF(env, text);
+            shown = (*env)->CallBooleanMethod(env, activity, method, (jint)id, java_title, java_text, (jint)kind);
+            if ((*env)->ExceptionCheck(env)) {
+                (*env)->ExceptionClear(env);
+                shown = 0;
+            }
+            (*env)->DeleteLocalRef(env, java_title);
+            (*env)->DeleteLocalRef(env, java_text);
+        }
+    }
+    if (activity) {
+        (*env)->DeleteLocalRef(env, activity);
+    }
+    return shown;
+}
+
+void katsa_android_cancel_notification(int id) {
+    JNIEnv* env = (JNIEnv*)SDL_AndroidGetJNIEnv();
+    jobject activity = (jobject)SDL_AndroidGetActivity();
+    if (env && activity) {
+        jmethodID method = activity_method(env, activity, "cancelNotification", "(I)V");
+        if (method) {
+            (*env)->CallVoidMethod(env, activity, method, (jint)id);
+            if ((*env)->ExceptionCheck(env)) {
+                (*env)->ExceptionClear(env);
+            }
+        }
+    }
+    if (activity) {
+        (*env)->DeleteLocalRef(env, activity);
+    }
+}
+
+int katsa_android_notification_permission(int request) {
+    JNIEnv* env = (JNIEnv*)SDL_AndroidGetJNIEnv();
+    jobject activity = (jobject)SDL_AndroidGetActivity();
+    int allowed = 0;
+    if (env && activity) {
+        jmethodID method = activity_method(env, activity, "notificationPermission", "(Z)Z");
+        if (method) {
+            allowed = (*env)->CallBooleanMethod(env, activity, method, (jboolean)(request != 0));
+            if ((*env)->ExceptionCheck(env)) {
+                (*env)->ExceptionClear(env);
+                allowed = 0;
+            }
+        }
+    }
+    if (activity) {
+        (*env)->DeleteLocalRef(env, activity);
+    }
+    return allowed;
 }
 
 #endif

@@ -58,6 +58,7 @@ typedef struct {
     uint32_t flags; SDL_Window* window; const char* title; const char* message;
     int numbuttons; const SDL_MessageBoxButtonData* buttons; const void* colorScheme;
 } SDL_MessageBoxData;
+int SDL_FlashWindow(SDL_Window* window, int operation);
 int SDL_ShowMessageBox(const SDL_MessageBoxData* data, int* buttonid);
 int SDL_ShowSimpleMessageBox(uint32_t flags, const char* title, const char* message, SDL_Window* window);
 typedef struct SDL_Surface SDL_Surface;
@@ -430,6 +431,23 @@ function Platform:showMessageBox(title, message, kind, buttons, attach, enter, e
         return nil
     end
     return pressed[0] + 1
+end
+
+-- Asks the system to draw attention to the window (taskbar button flashes, dock icon bounces).
+-- `untilFocused` keeps it up until the window is focused; otherwise it flashes briefly. Needs
+-- SDL 2.0.16; returns false where the call is missing or the system has no such thing.
+function Platform:flashWindow(untilFocused)
+    local ok, result = pcall(function()
+        return self.sdl.SDL_FlashWindow(self.window, untilFocused and 2 or 1)
+    end)
+    return ok and result == 0
+end
+
+function Platform:cancelFlash()
+    local ok, result = pcall(function()
+        return self.sdl.SDL_FlashWindow(self.window, 0)
+    end)
+    return ok and result == 0
 end
 
 function Platform:getTicks()

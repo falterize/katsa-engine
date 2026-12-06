@@ -46,6 +46,15 @@ const unsigned char* host_archive_find(const HostImage* image, const char* name,
 #if defined(__ANDROID__)
 /* Sends stdout and stderr (Lua's print, io.stderr) to logcat. */
 void host_android_redirect_output(void);
+
+/* Notifications (Android): the Lua runtime calls these through libmain.so; they reach the methods of
+ * KatsaActivity. kind: 0 information, 1 warning, 2 error. permission(request): 1 when notifications
+ * are allowed; with request set the system dialog is asked for first (Android 13 and newer). */
+#if defined(__ANDROID__)
+__attribute__((visibility("default"))) int katsa_android_notify(int id, const char* title, const char* text, int kind);
+__attribute__((visibility("default"))) void katsa_android_cancel_notification(int id);
+__attribute__((visibility("default"))) int katsa_android_notification_permission(int request);
+#endif
 /* Installs fatal-signal handlers; returns the file that receives the report, or NULL. */
 const char* host_android_install_crash_handler(void);
 
