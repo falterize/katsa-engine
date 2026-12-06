@@ -313,7 +313,7 @@ end
 PropertiesTool.readOnlyText = readOnlyText
 
 function PropertiesTool.draw(ig, scene, state, host)
-    local width, height = katsa.graphics.getDimensions()
+    local width, height = ig.displaySize()
     ig.setNextWindowPos(math.max(10, width - 380), 50)
     ig.setNextWindowSize(math.min(370, width * 0.45), math.min(600, height - 70))
     local visible, open = ig.begin('Properties', true)

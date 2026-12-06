@@ -58,7 +58,7 @@ end
 
 function Explorer.draw(ig, scene, state, host)
     local workspace = scene.workspace
-    local width, height = katsa.graphics.getDimensions()
+    local width, height = ig.displaySize()
     ig.setNextWindowPos(10, 50)
     ig.setNextWindowSize(math.min(340, width * 0.4), math.min(560, height - 70))
     local visible, open = ig.begin('Explorer', true)

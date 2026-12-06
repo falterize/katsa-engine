@@ -49,7 +49,7 @@ function Editors.draw(ig, scene, host)
     local index = 1
     while index <= #host.dialogs do
         local dialog = host.dialogs[index]
-        local width, height = katsa.graphics.getDimensions()
+        local width, height = ig.displaySize()
         ig.setNextWindowPos(math.max(10, (width - 560) / 2), 80)
         ig.setNextWindowSize(math.min(560, width - 20), math.min(520, height - 100))
         local visible, open = ig.begin(dialog.title .. '##dialog' .. dialog.name, true)

@@ -366,7 +366,7 @@ local TABS = {
 }
 
 function Debug.draw(ig, scene, state, host)
-    local width, height = katsa.graphics.getDimensions()
+    local width, height = ig.displaySize()
     ig.setNextWindowPos(10, 60)
     ig.setNextWindowSize(math.min(520, width - 20), math.min(600, height * 0.75))
     local visible, open = ig.begin('Debug', true)

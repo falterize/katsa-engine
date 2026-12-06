@@ -37,6 +37,12 @@ local function create(library)
     function ig.finish()
         C.igEnd()
     end
+    -- The size of the area the tools are laid out in (the window's, divided by its UI zoom).
+    function ig.displaySize()
+        local size = C.igGetIO_Nil().DisplaySize
+        return size.x, size.y
+    end
+
     function ig.setNextWindowPos(x, y, condition, pivotX, pivotY)
         C.igSetNextWindowPos(vec2(x, y), condition or C.ImGuiCond_FirstUseEver, vec2(pivotX, pivotY))
     end

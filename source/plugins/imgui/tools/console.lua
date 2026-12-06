@@ -41,7 +41,7 @@ local function save(state, format)
 end
 
 function Console.draw(ig, scene, state, host)
-    local width, height = katsa.graphics.getDimensions()
+    local width, height = ig.displaySize()
     ig.setNextWindowPos(12, 12)
     ig.setNextWindowSize(math.max(320, width - 24), math.max(200, height * 0.45))
     local visible, open = ig.begin('Console', true)

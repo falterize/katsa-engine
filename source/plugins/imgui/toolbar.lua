@@ -43,7 +43,7 @@ function Toolbar.draw(ig, scene, host)
     if host.hidden then
         return
     end
-    local width = katsa.graphics.getDimensions()
+    local width = ig.displaySize()
     ig.setNextWindowPos(0, 0, ig.C.ImGuiCond_Always)
     ig.setNextWindowSize(width, HEIGHT, ig.C.ImGuiCond_Always)
     ig.setNextWindowBgAlpha(0.92)

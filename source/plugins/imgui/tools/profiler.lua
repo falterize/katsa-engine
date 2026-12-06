@@ -143,7 +143,7 @@ local function errors(ig, journal)
 end
 
 function Profiler.draw(ig, scene, state, host)
-    local width, height = katsa.graphics.getDimensions()
+    local width, height = ig.displaySize()
     ig.setNextWindowPos(math.max(10, width - 620), 60)
     ig.setNextWindowSize(math.min(600, width - 20), math.min(620, height * 0.8))
     local visible, open = ig.begin('Profiler', true)

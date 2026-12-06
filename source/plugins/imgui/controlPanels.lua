@@ -187,7 +187,7 @@ function ControlPanels.draw(ig, scene, host)
     if #sections == 0 then
         return
     end
-    local _, height = katsa.graphics.getDimensions()
+    local _, height = ig.displaySize()
     ig.setNextWindowPos(10, 50)
     if #sections == 1 then
         -- A scene that starts its only panel hidden starts the window collapsed.

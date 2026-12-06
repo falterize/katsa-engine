@@ -44,7 +44,7 @@ end
 
 function Stats.draw(ig, scene, state)
     -- The first size keeps the lower left (on-screen joystick) free on small screens.
-    local width, height = katsa.graphics.getDimensions()
+    local width, height = ig.displaySize()
     ig.setNextWindowPos(10, 60)
     ig.setNextWindowSize(math.min(460, width * 0.45), math.min(560, height * 0.5))
     local visible, open = ig.begin('Stats', true)
