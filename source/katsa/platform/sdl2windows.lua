@@ -437,6 +437,31 @@ return function(Platform, K)
         return ok
     end
 
+    -- Clips the window to a rectangle of its own client area (x, y, width, height in raw pixels);
+    -- without arguments the clip is removed. What lies outside is neither drawn nor hit. This is
+    -- how Godot hides the two extra pixels it adds to a fullscreen window so Windows does not
+    -- treat it as an exclusive fullscreen window (SetWindowRgn). Windows only; elsewhere it does
+    -- nothing and returns false. The system owns the region once it is set.
+    function Platform:setRegion(x, y, width, height)
+        if ffi.os ~= 'Windows' then
+            return false
+        end
+        return (pcall(function()
+            if not self.regionDeclared then
+                declareDwm() -- CreateRectRgn
+                ffi.cdef('int SetWindowRgn(void* window, void* region, int redraw);')
+                self.regionDeclared = true
+            end
+            local handle = nativeHandle(self, self.window)
+            assert(handle, 'no native handle')
+            local region = nil
+            if x ~= nil then
+                region = ffi.load('gdi32').CreateRectRgn(x, y, x + width, y + height)
+            end
+            ffi.load('user32').SetWindowRgn(handle, region, 1)
+        end))
+    end
+
     -- Creates another window on the main OpenGL context. flags: title, x, y, resizable,
     -- borderless, alwaysontop, hidden. Returns a record { raw, id, listener } or nil, message.
     function Platform:createWindow(width, height, flags)

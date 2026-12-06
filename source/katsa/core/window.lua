@@ -541,6 +541,14 @@ function Window.setBorderless(borderless)
     platform:setBordered(not borderless)
 end
 
+-- Clips the window to a rectangle of its client area, in raw pixels (nothing outside is drawn or
+-- hit); no arguments remove the clip. Windows only, returns whether it was applied. Godot makes a
+-- fullscreen window two pixels wider than the display and clips them away so that Windows does not
+-- switch it to exclusive fullscreen (no black frame when it changes size).
+function Window.setRegion(x, y, width, height)
+    return platform:setRegion(x, y, width, height)
+end
+
 function Window.isBorderless()
     return not platform:isBordered()
 end
