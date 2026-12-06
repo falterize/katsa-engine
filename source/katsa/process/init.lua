@@ -11,6 +11,7 @@
 -- Supported on Windows, Linux and macOS (through the C library). Phones have no such thing:
 -- `katsa.process.isSupported()` is false there and `spawn` returns nil with a reason.
 local ffi = require('ffi')
+local Channel = require('./channel')
 
 local Process = {}
 local Child = {}
@@ -51,12 +52,20 @@ end
 
 -- Starts another copy of this program on a scene: `source` is a scene id, folder or archive, as
 -- for `--scene`. options: width, height, x, y, title, borderless (the child's window, raw pixels),
--- args (more game arguments), console and log (as for spawn). Returns a child handle, or nil and a
+-- args (more game arguments), channel (a name: the child gets `--channel name` and the handle's
+-- `channel` field is the host end of a message channel, see process/channel.lua), console and log
+-- (as for spawn). Returns a child handle, or nil and a
 -- reason. The child is a program of its own: it shares nothing with this one (no OpenGL context,
 -- no memory) and talks to it only through what both can reach, such as katsa.net.
 function Process.openScene(source, options)
     options = options or {}
     local arguments = { '--scene', source }
+    local channel
+    if options.channel then
+        channel = Channel.open(options.channel, 'host')
+        arguments[#arguments + 1] = '--channel'
+        arguments[#arguments + 1] = options.channel
+    end
     for _, value in ipairs(require('source.katsa.host.windowArguments').build(options)) do
         arguments[#arguments + 1] = value
     end
@@ -67,7 +76,30 @@ function Process.openScene(source, options)
     if not command then
         return nil, 'The command that started this program is not known'
     end
-    return Process.spawn({ command = command, console = options.console, log = options.log })
+    local child, reason = Process.spawn({ command = command, console = options.console, log = options.log })
+    if channel then
+        if child then
+            child.channel = channel
+        else
+            channel:close()
+        end
+    end
+    return child, reason
+end
+
+-- The channel this program was started with (`--channel name`, see `openScene`), nil without one.
+-- The same object every call.
+function Process.getChannel()
+    if Process._channel then
+        return Process._channel
+    end
+    local arguments = katsa.launchArguments or {}
+    for index, argument in ipairs(arguments) do
+        if argument == '--channel' and arguments[index + 1] then
+            Process._channel = Channel.open(arguments[index + 1], 'child')
+            return Process._channel
+        end
+    end
 end
 
 function Process.isSupported()

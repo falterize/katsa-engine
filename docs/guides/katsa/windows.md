@@ -216,6 +216,47 @@ katsa.window.broadcast('theme', 'dark')           -- every window's handlers
 
 - **Scene errors**: a scene that throws in another window leaves the window open with its report (Ctrl+C or a click copies it; close the window to dismiss). Pass `onError = function(host, message) return false end` to `runScene` to close it instead. A scene that answers `canReuseWindowFrame()` true is not redrawn until the window changes.
 
+## The Window node
+
+`Window` (`source/engine/nodes/core/windowNode.lua`) is an OS window as a node, for scenes that author their windows in the scene tree and the inspector instead of calling `katsa.window.create` in code.
+
+```lua
+local tools = world:create('Window', { title = 'Tools', width = 320, height = 480, scene = 'toolsPanel', parentWindow = main })
+tools:connect('closed', function() print('tools closed') end)
+tools.title = 'Tools (2)'          -- applied on the next update
+tools.open = false                 -- closes the window; true opens it again
+```
+
+| Property | Meaning |
+| --- | --- |
+| `open` | The window exists while this is true; closing it with its title bar turns it off. |
+| `title`, `width`, `height` | Title bar text; client size in window units (follows the window when the player resizes it). |
+| `centered`, `x`, `y`, `display` | Placement: middle of the display, or `x`/`y` in desktop pixels (shown only when not centered); which display. |
+| `resizable`, `borderless`, `alwaysOnTop`, `fullscreen`, `opacity`, `minWidth`, `minHeight`, `visible` | The matching window settings. |
+| `parentWindow` (a `Window` node), `modal`, `quitOnClose` | Window nesting, as in the window system. |
+| `windowId` | Id for `katsa.window.get(id)` and messages; empty = the node name (a duplicate name gets no id). |
+| `scene`, `fps`, `console` | A scene id or package to run in the window (changing it reopens the window), the most frames per second the window draws, a system console for it. |
+| `clearColor` | Background of a window without `scene`. |
+| `focused` (read only) | Whether the window has input focus. |
+
+Signals: `opened(window)`, `closed`, `resized(w, h)`, `closeRequested` (when connected, the close button only raises it; set `open = false` to close), `draw(window)` for a window without `scene` (the window is the render target: use `katsa.graphics`), and every window event under the katsa callback's name (`mousepressed`, `keypressed`, `textinput`, ...). Methods: `getWindow()` (the `katsa.window` object, nil while closed), `getHost()` (the scene host).
+
+**Why a node.** A window then behaves like everything else in the scene: it is authored once in the scene file and shows its properties in the inspector with hints; it is created and closed with its scene (destroying the node closes the window and its scene, so no window is left behind when a scene is switched or released); its properties can be scripted or animated and are read back when the player changes them (resize, close), so what the node says is what the window is; a nested `parentWindow` reference is a normal node reference that the editor checks and resolves; and several windows are several siblings with ordinary names and clones instead of ids kept in a script. The runtime API (`katsa.window`, `runScene`, `katsa.scene.open`) stays the way for windows made from code; the node drives the same calls, so both can be mixed. Properties are applied from the node's update, so a node in a world that is not updated opens no window.
+
+## Messages between programs
+
+```lua
+-- host
+local child = katsa.process.openScene('viewer', { channel = 'viewer' })
+child.channel:on('ready', function() child.channel:send('load', 'level1.xml') end)
+-- child (the started program)
+local channel = katsa.process.getChannel()
+channel:on('load', function(path) openLevel(path) end)
+channel:send('ready')
+```
+
+`send(name, ...)` takes numbers, strings, booleans and plain tables; `on(name, fn)` handlers run from `katsa.update` (at most 50 ms late). It needs only the save directory (JSON lines in `ipc/<name>.host` and `.child`), so it works the same on Windows, Linux and macOS and survives the other side starting later. Window-to-window messages inside one program use `window:send/on`.
+
 ## One console per window
 
 With `console = true` in the project's `conf.lua` (or the scene's), every window that runs a scene gets a system console of its own: a terminal titled `Console - <window title>` (PowerShell on Windows, a terminal emulator on Linux) that follows only that window's log and closes with the window. The main window uses the process's console (the engine asks Windows for one when the program started without it). Log entries remember their window (`entry.window`); the F1 console inside a window shows only that window's entries, with a `Window` / `All win.` button to switch. Phones, tests, smoke runs and `--server` never open them. Code: `source/engine/debug/windowConsole.lua`.

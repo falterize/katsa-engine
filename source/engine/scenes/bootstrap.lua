@@ -2,6 +2,7 @@ local Runtime = require('../core.runtime')
 local Manager = require('../core.sceneManager')
 local Display = require('../core.displayDpi')
 local WindowHost = require('./windowHost')
+local Channel = require('source.katsa.process.channel')
 
 local Bootstrap = {}
 
@@ -231,6 +232,7 @@ function Bootstrap.install(options)
 
     function katsa.update(dt)
         katsa.window.flushMessages()
+        Channel.pollAll(dt)
         if Display.update(dt) then
             katsa.resize(katsa.graphics.getDimensions())
         end
@@ -309,6 +311,7 @@ function Bootstrap.install(options)
         end
         require('source.engine.debug.session').mark(nil, false)
         WindowHost.closeAll()
+        Channel.closeAll()
         if package.loaded['source.katsa.dialog.windows'] then
             package.loaded['source.katsa.dialog.windows'].closeNotifications()
         end
