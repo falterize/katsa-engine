@@ -4,6 +4,7 @@ local entries = {
     ['--test-v108.1'] = { module = 'validation.tests.versions.v108_1.focused', mode = 'default' },
     ['--test-v109'] = { module = 'validation.tests.versions.v109.focused', mode = 'default' },
     ['--test-v109.content'] = { module = 'validation.tests.versions.v109.contentProbe', mode = 'default' },
+    ['--test-v109.showcase'] = { module = 'validation.tests.versions.v109.showcaseProbe', mode = 'default' },
     ['--test-v109.pointer'] = { module = 'validation.tests.versions.v109.pointerProbe', mode = 'default' },
     ['--test-v109.videoshots'] = { module = 'validation.tests.versions.v109.videoShots', mode = 'default' },
     ['--test-v108.9'] = { module = 'validation.tests.versions.v108_9.focused', mode = 'default' },

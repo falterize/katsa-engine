@@ -394,6 +394,8 @@ local function contentEntry(self, create)
         end
         entries = {}
         self.contents = entries
+    elseif not create and next(entries) == nil then
+        return nil -- no window has scaled content: no cdata is made for the lookup
     end
     local key = tonumber(ffi.cast('intptr_t', self.window))
     local entry = entries[key]

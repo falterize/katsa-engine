@@ -49,6 +49,11 @@ local function rootCanvas()
         return nil
     end
     local layout = contentLayout()
+    -- Called for every viewport change: windows without scaled content must cost nothing (no
+    -- cdata is made to look the window up).
+    if not layout and next(rootCanvases) == nil then
+        return nil
+    end
     local platform = Core.platform
     local key = platform and platform.window and windowKey()
     local entry = key and rootCanvases[key]
