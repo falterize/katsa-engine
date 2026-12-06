@@ -200,7 +200,7 @@ default sun when the level has no directional light.
 
 ## Importing and visual nodes
 
-- **Import** (Create and Assets tabs, Create menu, file browser) calls `katsa.system.openFileDialog`; several files can be picked. Without a native dialog (no zenity/kdialog) the editor says so and opens the file browser; dropping files on the window always works.
+- **Import** (Create and Assets tabs, Create menu, file browser) calls `katsa.window.fileDialogShow` (mode `openFiles`); several files can be picked. Without a native dialog (no zenity/kdialog) the editor says so and opens the file browser; dropping files on the window always works.
 - `core/importer.lua`: models are placed, images become sprite quads (or the colour map of the selected mesh from the browser), other files are copied to `editor/assets/{audio,fonts,files}` and reported.
 - **Create > Visual**: Billboard, Surface UI, Decal, Surface appearance, Particles, Attachment. The text of a Billboard/Surface UI is the `EditorText` attribute (inspector row `text`); the label inside the board is rebuilt from it on load.
 

@@ -214,7 +214,7 @@ katsa.window.requestAttention()   -- the taskbar button flashes until the window
 katsa.window.cancelAttention()
 ```
 
-Without a native dialog (a phone; Linux without zenity or kdialog) the calls return nil and a reason. `katsa.system.openFileDialog` is the older form of the open dialog.
+Without a native dialog (a phone; Linux without zenity or kdialog) the calls return nil and a reason.  On failure the second result is the reason (`paths, reason`).
 
 ```lua
 if katsa.notification.requestPermission() then      -- Android 13+ asks once; true elsewhere
