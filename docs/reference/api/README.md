@@ -6,14 +6,14 @@ Modules load lazily: `katsa.graphics` is required the first time you touch it.
 
 ## Application and system
 
-- [katsa (root)](katsa.md) — The root table. Modules load lazily on first access (`katsa.graphics`, `katsa.audio`, ...). Version and argument helpers live here. (4 functions)
+- [katsa (root)](katsa.md) — The root table. Modules load lazily on first access (`katsa.graphics`, `katsa.audio`, ...). Version and argument helpers live here. (4 functions, 24 callbacks)
 - [katsa.app](app.md) — Application information and lifecycle. (8 functions)
 - [katsa.system](system.md) — Operating-system information and clipboard. (7 functions)
-- [katsa.window](window.md) — Window creation, size, mode and display information. (98 functions)
+- [katsa.window](window.md) — Window creation, size, mode and display information. (99 functions)
 - [katsa.event](event.md) — Event queue. (8 functions)
 - [katsa.timer](timer.md) — Monotonic clock, frame delta and FPS. (6 functions)
 - [katsa.log](log.md) — In-memory log with levels and windows. (15 functions)
-- [katsa.math](math.md) — Random numbers and math helpers. (10 functions)
+- [katsa.math](math.md) — Random numbers and math helpers. (12 functions)
 - [katsa.data](data.md) — Binary data: byte buffers, encoding, hashing and packing. (15 functions)
 
 ## Input
@@ -24,27 +24,27 @@ Modules load lazily: `katsa.graphics` is required the first time you touch it.
 
 ## Files, images and sound data
 
-- [katsa.filesystem](filesystem.md) — Virtual file system: the save directory, mounted directories and archives, files and file data. (51 functions)
+- [katsa.filesystem](filesystem.md) — Virtual file system: the save directory, mounted directories and archives, files and file data. (60 functions)
 - [katsa.image](image.md) — Image data: load, edit pixels, encode. (18 functions)
 - [katsa.sound](sound.md) — Decoded sound data. (16 functions)
 
 ## Graphics
 
-- [katsa.graphics](graphics.md) — 2D renderer on OpenGL 3.3 core / GLES 3.0. Coordinates are logical units with y pointing down. (150 functions)
+- [katsa.graphics](graphics.md) — 2D renderer on OpenGL 3.3 core / GLES 3.0. Coordinates are logical units with y pointing down. (194 functions)
 
 ## Audio
 
-- [katsa.audio](audio.md) — OpenAL audio: sources, queues, listener, spatial settings and effects. (70 functions)
+- [katsa.audio](audio.md) — OpenAL audio: sources, queues, listener, spatial settings and effects. (99 functions)
 
 ## Physics
 
-- [katsa.physics](physics.md) — 2D physics over Box2D 2.3.1. Lengths are given in pixels and divided by the meter scale. (141 functions)
+- [katsa.physics](physics.md) — 2D physics over Box2D 2.3.1. Lengths are given in pixels and divided by the meter scale. (171 functions)
 
 ## Networking, threads and processes
 
-- [katsa.net](net.md) — Host/peer networking over UDP, with LAN discovery. (18 functions)
-- [katsa.net.lan](net.lan.md) — LAN discovery: announcers and browsers. (6 functions)
-- [katsa.thread](thread.md) — Threads, shared arrays and worker actors. (28 functions)
+- [katsa.net](net.md) — Host/peer networking over UDP, with LAN discovery. (19 functions)
+- [katsa.net.lan](net.lan.md) — LAN discovery: announcers and browsers. (8 functions)
+- [katsa.thread](thread.md) — Threads, shared arrays and worker actors. (31 functions)
 - [katsa.process](process.md) — Child processes and channels. (20 functions)
 
 ## System dialogs

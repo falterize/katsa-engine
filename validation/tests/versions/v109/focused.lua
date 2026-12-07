@@ -14,6 +14,7 @@ function Tests:draw()
     end
     self.done = true
     require('validation.tests.versions.v109.projects').run(self)
+    require('validation.tests.versions.v109.referenceDocs').run(self)
     require('validation.tests.versions.v109.phoneConsole').run(self)
     require('validation.tests.versions.v109.touchEvents').run(self)
     require('validation.tests.versions.v109.crispText').run(self)

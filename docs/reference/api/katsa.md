@@ -1,8 +1,6 @@
 # katsa (root)
 
-The root table. Modules load lazily on first access (`katsa.graphics`, `katsa.audio`, ...). Version and argument helpers live here.
-
-the engine's own runtime API (graphics, audio, physics, filesystem, ...). Modules load lazily; heavy ones (graphics, audio, physics) are only required when first touched.
+The root table: the engine's own runtime API (graphics, audio, physics, filesystem, ...). Modules load lazily on first access (`katsa.graphics`, `katsa.audio`, ...); heavy ones are only required when first touched. Version and argument helpers live here.
 
 ## Functions
 
@@ -38,6 +36,8 @@ the engine's own runtime API (graphics, audio, physics, filesystem, ...). Module
 | `katsa.touchpressed(id, x, y, dx, dy, pressure)` | finger id, content position | A finger touched down. |
 | `katsa.touchmoved(id, x, y, dx, dy, pressure)` | same | A finger moved. |
 | `katsa.touchreleased(id, x, y, dx, dy, pressure)` | same | A finger lifted. |
+| `katsa.gamepadadded(id)` | gamepad id | A gamepad was connected. |
+| `katsa.gamepadremoved(id)` | gamepad id | A gamepad was disconnected. |
 | `katsa.gamepadpressed(id, button)` | gamepad id, button name | A gamepad button went down. |
 | `katsa.gamepadreleased(id, button)` | same | A gamepad button went up. |
 | `katsa.gamepadaxis(id, axis, value)` | gamepad id, axis name, value | A gamepad axis moved. |

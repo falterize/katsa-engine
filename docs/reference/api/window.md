@@ -81,8 +81,8 @@ window creation and queries.
 | `katsa.window.setTitle(title)` | Sets the title. |
 | `katsa.window.setTransparent(enabled)` | Lets the desktop show through where the frame is cleared with alpha 0 (see guides/katsa/windows). |
 | `katsa.window.setVSync(interval)` | Sets the vsync. |
-| `katsa.window.setVisible(visible)` | Window state calls, shared by the main window and every other one (see windowObject.lua). |
-| `katsa.window.showMessageBox(...)` | A system message box; see source/katsa/core/messageBox.lua for both forms. Attached to the main window unless `attach` is false (the button-list form passes it fifth). |
+| `katsa.window.setVisible(visible)` | Window state calls, shared by the main window and every other one (see object.lua). |
+| `katsa.window.showMessageBox(...)` | A system message box; see messageBox.lua for both forms. Attached to the main window unless `attach` is false (the button-list form passes it fifth). |
 | `katsa.window.toPixels(x, y)` | Converts logical coordinates of the window to pixel coordinates. |
 | `katsa.window.toggleFullscreen()` | Switches between fullscreen and windowed mode. |
 | `katsa.window.with(id, fn)` | Runs `fn` with the plain `katsa.window.*` calls (setBounds, getSize, setTitle...) aimed at the window with this id, then aims them back. `with` returns what `fn` returns (up to four values): katsa.window.with('tools', function() katsa.window.setBounds(300, 200, 260, 170) katsa.window.setTitle('Tools') end) The same aiming is in place inside `window:draw(fn)` and the callbacks of a window's scene, so such a scene calls katsa.window.* for its own window. |

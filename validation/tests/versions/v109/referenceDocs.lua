@@ -1,0 +1,59 @@
+-- The reference pages (docs/reference/api and docs/reference/nodes) match the live runtime.
+local Node = require('source.engine.nodes')
+local Resources = require('source.engine.core.resources')
+local World3D = require('source.engine.world.world')
+local Plugins = require('source.engine.plugins')
+local Api = require('validation.tests.versions.v109.referenceApi')
+local Nodes = require('validation.tests.versions.v109.referenceNodes')
+
+local Module = {}
+
+-- Callbacks the game assigns itself are documented but are not functions of the runtime.
+local ASSIGNED = { ['katsa.lowmemory'] = true }
+
+local function listing(path)
+    local names = {}
+    local handle = io.popen('ls ' .. path)
+    for name in handle:lines() do
+        names[#names + 1] = name
+    end
+    handle:close()
+    return names
+end
+
+function Module.run(self)
+    local problems = {}
+    for _, page in ipairs(listing('docs/reference/api')) do
+        local name = page:match('^(.*)%.md$')
+        if name and name ~= 'README' then
+            local stale, missing =
+                Api.compare(page, name == 'katsa' and 'katsa' or 'katsa.' .. name)
+            for _, function_ in ipairs(stale) do
+                if not ASSIGNED[function_] then
+                    problems[#problems + 1] = function_ .. ': documented, not in code'
+                end
+            end
+            for _, function_ in ipairs(missing) do
+                problems[#problems + 1] = function_ .. ': in code, not documented'
+            end
+        end
+    end
+    self:check(
+        #problems == 0,
+        'The API reference lists the functions of every module ' .. table.concat(problems, '; ')
+    )
+    local resources = Resources.new(require('validation.tests.fixtures.manifest'))
+    local world =
+        World3D.new(resources, require('source.engine.graphics.lighting.defaults').create())
+    Plugins.activate(world, { 'pathfinding', 'ik', 'lod', 'ragdoll', 'uiStyler', 'imgui' })
+    local problems = Nodes.compare(function(name)
+        return world.nodeTypes[name] or Node.classes[name]
+    end)
+    self:check(
+        #problems == 0,
+        'The node reference matches the classes'
+            .. (#problems > 0 and ': ' .. table.concat(problems, '; ') or '')
+    )
+end
+
+return Module
