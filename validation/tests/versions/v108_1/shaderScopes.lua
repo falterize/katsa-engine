@@ -42,7 +42,10 @@ function Module.run(self)
         end
     end
     local layers = scene.world.shaderLayers
-    self:check(not layers:affects3D(effect.shaderLayer), 'Shader2D ignores the 3D render by default')
+    self:check(
+        not layers:affects3D(effect.shaderLayer),
+        'Shader2D ignores the 3D render by default'
+    )
     local r, g, b = render(scene, effect)
     self:check(
         math.abs(r - 0.2) < 0.02 and math.abs(g - 0.4) < 0.02 and math.abs(b - 0.6) < 0.02,
@@ -53,7 +56,11 @@ function Module.run(self)
     r, g, b = render(scene, effect)
     self:check(
         math.abs(r - 0.8) < 0.02 and math.abs(g - 0.6) < 0.02 and math.abs(b - 0.4) < 0.02,
-        ('Shader2D on a layer interacting with Default3D processes the 3D render (%.2f %.2f %.2f)'):format(r, g, b)
+        ('Shader2D on a layer interacting with Default3D processes the 3D render (%.2f %.2f %.2f)'):format(
+            r,
+            g,
+            b
+        )
     )
     effect.shaderLayer = 'Default2D'
     r, g, b = render(scene, effect)

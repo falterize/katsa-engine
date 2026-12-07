@@ -146,7 +146,9 @@ function utf8.codes(text)
             error('invalid UTF-8 code', 2)
         end
         return i, code
-    end, text, 0
+    end,
+        text,
+        0
 end
 
 return utf8

@@ -144,9 +144,7 @@ function T:update()
     elseif self.frame == 3 then
         local scene = self:load('models')
         self:check(
-            scene.model.animator == nil
-                and scene.model.controller
-                and scene.modelTrack.playing,
+            scene.model.animator == nil and scene.model.controller and scene.modelTrack.playing,
             'Rigid animation still plays without an Animator node'
         )
     elseif self.frame == 4 then

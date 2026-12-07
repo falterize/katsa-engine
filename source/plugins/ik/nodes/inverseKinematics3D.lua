@@ -43,17 +43,33 @@ local Definition = {
             hint = 'TwoBone: arm or leg. CCD / FABRIK / Jacobian: chains. Spline: chain follows a '
                 .. 'curve. LookAt: aim bones at a target. FK: pose bones by angles.',
         },
-        influence = { default = 1, min = 0, max = 1, hint = 'Blend between the animation (0) and the solved pose (1).' },
-        priority = { default = 0, hint = 'Order among the modifiers of one model; lower runs first.' },
+        influence = {
+            default = 1,
+            min = 0,
+            max = 1,
+            hint = 'Blend between the animation (0) and the solved pose (1).',
+        },
+        priority = {
+            default = 0,
+            hint = 'Order among the modifiers of one model; lower runs first.',
+        },
         debug = { default = false, hint = 'Draw the chain, target and pole over the 3D view.' },
-        rootBone = { default = '', options = boneNames, hint = 'First bone of the chain (TwoBone: the upper arm or thigh).' },
+        rootBone = {
+            default = '',
+            options = boneNames,
+            hint = 'First bone of the chain (TwoBone: the upper arm or thigh).',
+        },
         midBone = {
             default = '',
             options = boneNames,
             hint = 'Middle bone (elbow, knee). Empty = the parent of the tip bone.',
             visibleWhen = only('TwoBone'),
         },
-        tipBone = { default = '', options = boneNames, hint = 'Last bone of the chain: the hand, foot, head or end effector.' },
+        tipBone = {
+            default = '',
+            options = boneNames,
+            hint = 'Last bone of the chain: the hand, foot, head or end effector.',
+        },
         target = {
             default = nil,
             kind = 'node',

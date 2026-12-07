@@ -8,7 +8,10 @@ function Module.run(self)
         return
     end
     local gui = ImGui.new()
-    self:check(gui ~= nil and gui.library.hash ~= nil, 'The ImGui library loads and creates a context')
+    self:check(
+        gui ~= nil and gui.library.hash ~= nil,
+        'The ImGui library loads and creates a context'
+    )
 
     local width, height = 320, 240
     local canvas = katsa.graphics.newCanvas(width, height)
@@ -39,7 +42,10 @@ function Module.run(self)
             end
         end
     end
-    self:check(lit > 200 and gui.renderer.stats.commands > 0, 'A frame renders windows into the canvas')
+    self:check(
+        lit > 200 and gui.renderer.stats.commands > 0,
+        'A frame renders windows into the canvas'
+    )
 
     gui:pointermoved('mouse', 50, 50)
     frame()
@@ -47,7 +53,10 @@ function Module.run(self)
     gui:pointerreleased('mouse', 50, 50)
     gui:pointermoved('mouse', 300, 220)
     frame()
-    self:check(not gui:pointerpressed('mouse', 300, 220), 'A press outside the windows passes through')
+    self:check(
+        not gui:pointerpressed('mouse', 300, 220),
+        'A press outside the windows passes through'
+    )
     gui:pointerreleased('mouse', 300, 220)
 
     local World3D = require('source.engine.world.world')

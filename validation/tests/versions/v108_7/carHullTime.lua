@@ -21,7 +21,11 @@ function Tests:draw()
     local soup = {}
     for _, part in ipairs(asset.parts) do
         io.stderr:write('P ', part.node.name, ' ', #part.geometry.vertices, '\n')
-        if part.node.name == 'Body' or part.node.name == 'Hood' or part.node.name == 'Trunkdoor' then
+        if
+            part.node.name == 'Body'
+            or part.node.name == 'Hood'
+            or part.node.name == 'Trunkdoor'
+        then
             for _, v in ipairs(part.geometry.vertices) do
                 soup[#soup + 1] = { v[1], v[2], v[3] }
             end
@@ -37,7 +41,10 @@ function Tests:draw()
     local leaves, stats = Planner.plan(grid, { maxHulls = 6, concavity = 0.03 })
     io.stderr:write('P plan ', os.clock() - t, ' ', #leaves, '\n')
     t = os.clock()
-    local hulls = Decomposition.decompose(soup, { maxHulls = 6, hullPoints = 24, concavity = 0.03, resolution = 28 })
+    local hulls = Decomposition.decompose(
+        soup,
+        { maxHulls = 6, hullPoints = 24, concavity = 0.03, resolution = 28 }
+    )
     io.stderr:write('P hulls ', #hulls, ' s ', os.clock() - t, '\n')
     katsa.event.quit()
 end

@@ -81,7 +81,11 @@ local function drainAudio(self, sink)
         end
         if sink and first < frames then
             local from = first * bytes
-            sink(time + first / self.sampleRate, ffi.string(self.pcm, frames * bytes):sub(from + 1), frames - first)
+            sink(
+                time + first / self.sampleRate,
+                ffi.string(self.pcm, frames * bytes):sub(from + 1),
+                frames - first
+            )
         end
         self.audioEnd = time + frames / self.sampleRate
     end

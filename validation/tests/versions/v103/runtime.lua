@@ -21,7 +21,8 @@ function T:update() end
 local function fixture(manager, backend)
     local resources = manager.resources:scope()
     local world = require('source.engine.world.world').new(resources)
-    world.physics = require('source.engine.physics.3d').new({ backend = backend, interpolate = true })
+    world.physics =
+        require('source.engine.physics.3d').new({ backend = backend, interpolate = true })
     return world, resources
 end
 
@@ -73,10 +74,7 @@ function T:backend(name)
     hit = p:raycast({ 0, 100, 0 }, { 0, -40, 0 }, function(b)
         return b ~= cube.physics
     end)
-    self:check(
-        hit and hit.node == floor,
-        name .. ': filtered ray sees body behind rejected hit'
-    )
+    self:check(hit and hit.node == floor, name .. ': filtered ray sees body behind rejected hit')
     cube.physics:teleport({ 0, 80, 0 }, { 0, 0, 0 })
     step(w, 2)
     self:check(endCount > 0, name .. ': contactEnd after teleport')

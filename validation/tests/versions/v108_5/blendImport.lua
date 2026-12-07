@@ -10,14 +10,21 @@ function Module.run(self)
     if package.config:sub(1, 1) == '\\' then
         return
     end
-    ffi.cdef('int setenv(const char* name, const char* value, int overwrite); int unsetenv(const char* name);')
+    ffi.cdef(
+        'int setenv(const char* name, const char* value, int overwrite); int unsetenv(const char* name);'
+    )
     local fixture = 'validation/tests/fixtures/models/autoCollision.glb'
     -- The cache lives in the save directory and survives runs, so every run uses fresh contents.
     local salt = tostring(os.time()) .. tostring(os.clock())
     local save = katsa.filesystem.getSaveDirectory()
     local fake, calls = os.tmpname(), os.tmpname()
     local file = io.open(fake, 'w')
-    file:write(('#!/bin/sh\necho run >> %s\nfor last; do :; done\ncp "$(pwd)/%s" "$last"\n'):format(calls, fixture))
+    file:write(
+        ('#!/bin/sh\necho run >> %s\nfor last; do :; done\ncp "$(pwd)/%s" "$last"\n'):format(
+            calls,
+            fixture
+        )
+    )
     file:close()
     os.execute('chmod +x ' .. fake)
     local function runs()
@@ -35,7 +42,10 @@ function Module.run(self)
     assert(katsa.filesystem.createDirectory('blend-test'))
     assert(katsa.filesystem.write('blend-test/a.blend', 'BLENDER-v400 first ' .. salt))
     ok, message = pcall(Blend.convert, 'blend-test/a.blend')
-    self:check(not ok and tostring(message):find('missing file', 1, true), 'a bad KATSA_BLENDER is reported')
+    self:check(
+        not ok and tostring(message):find('missing file', 1, true),
+        'a bad KATSA_BLENDER is reported'
+    )
 
     ffi.C.setenv('KATSA_BLENDER', fake, 1)
     local model = Models.load('blend-test/a.blend', self.manager.resources:scope())
@@ -50,13 +60,21 @@ function Module.run(self)
     assert(katsa.filesystem.write('blend-test/b.blend', 'BLENDER-v400 shipped ' .. salt))
     local glb = assert(katsa.filesystem.read(fixture))
     assert(katsa.filesystem.write('blend-test/b.blend.glb', glb))
-    self:check(Blend.convert('blend-test/b.blend') == 'blend-test/b.blend.glb' and runs() == 2,
-        'a shipped .blend.glb needs no Blender')
+    self:check(
+        Blend.convert('blend-test/b.blend') == 'blend-test/b.blend.glb' and runs() == 2,
+        'a shipped .blend.glb needs no Blender'
+    )
 
     assert(katsa.filesystem.write('blend-test/c.blend', 'not a blend file'))
     ok, message = pcall(Blend.convert, 'blend-test/c.blend')
-    self:check(not ok and tostring(message):find('Not a .blend', 1, true), 'other files are rejected')
-    self:check(Models.supports('x.blend') and Models.supports('x.BLEND'), 'the importer registry knows .blend')
+    self:check(
+        not ok and tostring(message):find('Not a .blend', 1, true),
+        'other files are rejected'
+    )
+    self:check(
+        Models.supports('x.blend') and Models.supports('x.BLEND'),
+        'the importer registry knows .blend'
+    )
 
     ffi.C.unsetenv('KATSA_BLENDER')
     ffi.C.setenv('BLENDER', '', 1)

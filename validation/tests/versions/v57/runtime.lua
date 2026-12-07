@@ -141,8 +141,7 @@ function R:update()
         self.scene.demo.emitters[2].blendMode = 'Multiply'
         self.scene.demo.emitters[3].orientation = 'Axes'
     elseif self.frame == 3 then
-        local scene, err =
-            self.manager:switch(require('source.runtime.game').new, 'nightPlayer')
+        local scene, err = self.manager:switch(require('source.runtime.game').new, 'nightPlayer')
         assert(scene, err)
         self.scene = scene
         local rig = scene.demo.firstController
@@ -206,8 +205,7 @@ function R:update()
             'Renamed virtual Body3D remains editable without stale Parent state'
         )
     elseif self.frame == 4 then
-        local scene, err =
-            self.manager:switch(require('source.runtime.game').new, 'surfaceGallery')
+        local scene, err = self.manager:switch(require('source.runtime.game').new, 'surfaceGallery')
         assert(scene, err)
         self:check(
             scene.zone == 'surfaceGallery',

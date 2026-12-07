@@ -16,9 +16,11 @@ Shadows.__index = function(self, key)
             return nil
         end
         local shader = self.resources:own(
-            (require('source.engine.graphics.shaders.programs').compile(
-                'assets/shaders/engine/shadow.glsl'
-            ))
+            (
+                require('source.engine.graphics.shaders.programs').compile(
+                    'assets/shaders/engine/shadow.glsl'
+                )
+            )
         )
         rawset(self, key, shader)
         return shader

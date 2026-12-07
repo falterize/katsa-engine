@@ -24,7 +24,8 @@ function R:update()
             'Viewport worlds retain independent ownership and update trees'
         )
         self:check(
-            scene.root:find('World3D/World2D').className == 'World2D' and scene.root:find('World3D/World2D').parent == scene.root:find('World3D'),
+            scene.root:find('World3D/World2D').className == 'World2D'
+                and scene.root:find('World3D/World2D').parent == scene.root:find('World3D'),
             'Main World2D belongs to World3D'
         )
         self:check(
@@ -123,9 +124,11 @@ function R:update()
         )
         local button = a.ui.content.children[2]
         a.ui:layout()
-        local x = (a.frame._x + button._x + button._width / 2) * self.scene.root:find('World3D/World2D').scale
+        local x = (a.frame._x + button._x + button._width / 2)
+                * self.scene.root:find('World3D/World2D').scale
             + self.scene.root:find('World3D/World2D').offsetX
-        local y = (a.frame._y + button._y + button._height / 2) * self.scene.root:find('World3D/World2D').scale
+        local y = (a.frame._y + button._y + button._height / 2)
+                * self.scene.root:find('World3D/World2D').scale
             + self.scene.root:find('World3D/World2D').offsetY
         local before = a.root.currentCamera
         self.scene.input:press('viewport-ui', x, y)

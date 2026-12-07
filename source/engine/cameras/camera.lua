@@ -166,8 +166,7 @@ function Camera3D:update(width, height)
     state = state or {}
     self._cameraProjectionState = state
     state[1], state[2], state[3] = self._renderRevision, width, height
-    state[4], state[5], state[6], state[7] =
-        self.fov, self.referenceHeight, self.near, self.far
+    state[4], state[5], state[6], state[7] = self.fov, self.referenceHeight, self.near, self.far
     state[8], state[9], state[10] = self.projectionMode, self.orthoSize, self.orthoNear
     state[11] = self.zoom
 end

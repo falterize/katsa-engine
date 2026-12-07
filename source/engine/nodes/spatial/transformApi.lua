@@ -159,8 +159,7 @@ function TransformApi.install(Node3D)
                 and Math.multiply(Affine.inverse(parentMatrix), world)
             or world
         local target = pose(self, localMatrix)
-        compatible(self,
-            target) -- Reject shear/physics incompatibility before modifying the live hierarchy.
+        compatible(self, target) -- Reject shear/physics incompatibility before modifying the live hierarchy.
         if self.spatialPosition then
             self.spatialPosition = target.position
         else

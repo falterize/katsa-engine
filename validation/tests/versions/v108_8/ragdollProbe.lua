@@ -24,10 +24,27 @@ function Tests:draw()
     local body = scene.demo.player.body.node
     scene.demo.player.body:setVelocity({ 0, 0, tonumber(os.getenv('SPEED') or 9) })
     ragdoll:toggle()
-    local names = { 'Hips', 'Chest', 'Head', 'UpperArmL', 'ForearmL', 'HandL', 'UpperArmR', 'ForearmR', 'HandR', 'ThighL', 'ShinL', 'FootL', 'ThighR', 'ShinR', 'FootR' }
+    local names = {
+        'Hips',
+        'Chest',
+        'Head',
+        'UpperArmL',
+        'ForearmL',
+        'HandL',
+        'UpperArmR',
+        'ForearmR',
+        'HandR',
+        'ThighL',
+        'ShinL',
+        'FootL',
+        'ThighR',
+        'ShinR',
+        'FootR',
+    }
     for frame = 1, 900 do
         scene:update(1 / 60, 1 / 60)
-        if frame % 60 == 0 then local sec = frame / 60
+        if frame % 60 == 0 then
+            local sec = frame / 60
             local hips = ragdoll.node:getBody('Hips')
             local v = hips.physics:getVelocity({})
             local low, who = 1e9, ''
@@ -44,7 +61,18 @@ function Tests:draw()
                 end
             end
             local m = hips:getRenderWorldMatrix()
-            print(string.format('t=%2ds hips x=%.2f y=%.2f z=%.2f speed=%.2f lowest capsule point=%.3f (%s)', sec, m[4], m[8], m[12], math.sqrt(v[1] ^ 2 + v[2] ^ 2 + v[3] ^ 2), low, who))
+            print(
+                string.format(
+                    't=%2ds hips x=%.2f y=%.2f z=%.2f speed=%.2f lowest capsule point=%.3f (%s)',
+                    sec,
+                    m[4],
+                    m[8],
+                    m[12],
+                    math.sqrt(v[1] ^ 2 + v[2] ^ 2 + v[3] ^ 2),
+                    low,
+                    who
+                )
+            )
         end
     end
     local dir = os.getenv('KATSA_SHOT')

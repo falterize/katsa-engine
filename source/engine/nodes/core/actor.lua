@@ -92,7 +92,10 @@ function Actor:start(source)
         -- in short slices. Say why once, so a missing native library is easy to spot.
         katsa.log.write(
             'warn',
-            ('Actor %s runs on the main thread: %s'):format(tostring(self.name), self._pool.fallbackReason)
+            ('Actor %s runs on the main thread: %s'):format(
+                tostring(self.name),
+                self._pool.fallbackReason
+            )
         )
     end
     self._pool.onError = function(message, worker)

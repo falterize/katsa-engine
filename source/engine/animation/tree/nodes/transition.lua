@@ -15,9 +15,16 @@ local Transition = {}
 Transition.__index = Transition
 
 function Transition.new(definition, build)
-    assert(type(definition.inputs) == 'table' and next(definition.inputs), 'Transition needs inputs')
+    assert(
+        type(definition.inputs) == 'table' and next(definition.inputs),
+        'Transition needs inputs'
+    )
     local names, nodes = {}, {}
-    if definition.inputs[1] ~= nil and type(definition.inputs[1]) == 'table' and not definition.inputs[1].kind then
+    if
+        definition.inputs[1] ~= nil
+        and type(definition.inputs[1]) == 'table'
+        and not definition.inputs[1].kind
+    then
         for i, entry in ipairs(definition.inputs) do
             names[i], nodes[i] = tostring(entry[1]), build(entry[2])
         end

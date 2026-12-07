@@ -39,7 +39,10 @@ function R:update(dt)
                     break
                 end
             end
-            self:check(popup.body.canvasSize[4] > 0, 'Group editor switches to a populated table view')
+            self:check(
+                popup.body.canvasSize[4] > 0,
+                'Group editor switches to a populated table view'
+            )
         elseif name == 'nightPlayer' then
             self.scene.world:setCamera(self.scene.demo.third, 0.2)
             local old = self.scene.camera

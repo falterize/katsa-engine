@@ -76,7 +76,9 @@ function T:draw()
     end
     local rows = Tree.children(debugRow)
     self:check(
-        rows[1].name == 'Physics3D' and rows[2].name == 'Gizmos' and rows[1].parent == rows[2].parent,
+        rows[1].name == 'Physics3D'
+            and rows[2].name == 'Gizmos'
+            and rows[1].parent == rows[2].parent,
         'Physics and gizmos share the Debug parent'
     )
     world.physics = require('source.engine.physics.3d').new()

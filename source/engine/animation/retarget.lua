@@ -136,8 +136,10 @@ function Retarget.clip(clip, model, options)
     local total = #clip.channels
     if total == 0 or kept / total < MIN_MATCH then
         return nil,
-            ('only %d of %d channels of animation %s match bones of this model (%s); pass '
-                .. 'settings.retarget = { boneMap = { SourceBone = "TargetBone" } }'):format(
+            (
+                'only %d of %d channels of animation %s match bones of this model (%s); pass '
+                .. 'settings.retarget = { boneMap = { SourceBone = "TargetBone" } }'
+            ):format(
                 kept,
                 total,
                 tostring(clip.name),

@@ -32,7 +32,10 @@ local function timeline(self)
     line:update(0.5)
     self:check(line.steps[1] and log.last == 0.5, 'A step receives its progress')
     line:update(0.6)
-    self:check(line:current() == 'b' and log[2] == 'leave a', 'A finished step is left before the next one')
+    self:check(
+        line:current() == 'b' and log[2] == 'leave a',
+        'A finished step is left before the next one'
+    )
     line:update(1)
     self:check(not line:isRunning(), 'The timeline stops after its last step')
     self:check(Timeline.smooth(0) == 0 and Timeline.smooth(1) == 1, 'smooth() keeps its end points')
@@ -53,19 +56,28 @@ function Module.run(self)
     katsa.window.setBounds(x, y, width, height)
     self:check(katsa.window.getSize() == width, 'setBounds keeps a window that is already there')
     local mode = katsa.window.getFullscreen()
-    self:check(katsa.window.isBorderless() and not mode, 'The scene opens as a borderless window over the display')
+    self:check(
+        katsa.window.isBorderless() and not mode,
+        'The scene opens as a borderless window over the display'
+    )
     local heard
     local off = scene:onResize(function(w, h)
         heard = { w, h }
     end)
     scene:emit('resize', 7, 9)
-    self:check(heard and heard[1] == 7 and heard[2] == 9, 'scene:onResize runs its callback on a resize')
+    self:check(
+        heard and heard[1] == 7 and heard[2] == 9,
+        'scene:onResize runs its callback on a resize'
+    )
     heard = nil
     off()
     scene:emit('resize', 7, 9)
     self:check(heard == nil, 'The function onResize returns takes the callback out')
     state:start()
-    self:check(katsa.window.getFullscreen() == mode and katsa.window.isBorderless(), 'Start changes no window mode')
+    self:check(
+        katsa.window.getFullscreen() == mode and katsa.window.isBorderless(),
+        'Start changes no window mode'
+    )
     local titles, lowest = {}, 1
     local widthAtStart = katsa.window.getSize()
     -- A frame as the loop runs it: events (including the synthetic click) reach the handlers.
@@ -83,7 +95,8 @@ function Module.run(self)
         end
         scene:update(0.1, 0.1)
         if state.timeline and state.timeline:current() == 'press' then
-            local x, y, width, height = require('game.scenes.appShowcase.scripts.ui.interface').rectOf(state.widgets.close)
+            local x, y, width, height =
+                require('game.scenes.appShowcase.scripts.ui.interface').rectOf(state.widgets.close)
             local px, py = katsa.mouse.getRealPosition()
             onButton = onButton or (px >= x and px <= x + width and py >= y and py <= y + height)
         end
@@ -103,14 +116,23 @@ function Module.run(self)
         local x, y = item.position[1], -item.position[2]
         inside = inside and x > 0 and x < bounce.width and y > 0 and y < bounce.height
     end
-    self:check(#bounce.items > 0 and inside, 'The bouncing bodies stay inside the screen after it was resized')
-    self:check(bounce.width == state.ui.width and bounce.height == state.ui.height, 'The 2D world follows the size of the screen')
+    self:check(
+        #bounce.items > 0 and inside,
+        'The bouncing bodies stay inside the screen after it was resized'
+    )
+    self:check(
+        bounce.width == state.ui.width and bounce.height == state.ui.height,
+        'The 2D world follows the size of the screen'
+    )
     katsa.log.warn = warn
     self:check(onButton, 'The real pointer stands on the close button when it is clicked')
     self:check(quits == 1 and warnings == 0, 'The click reaches the close button, which quits once')
     self.manager:switch(require('source.runtime.menu').new)
     self:check(katsa.window.getOpacity() == 1, 'Leaving the scene restores the opacity')
-    self:check(katsa.window.getSize() == 520, 'Closing the application does not put the old window size back')
+    self:check(
+        katsa.window.getSize() == 520,
+        'Closing the application does not put the old window size back'
+    )
 end
 
 return Module

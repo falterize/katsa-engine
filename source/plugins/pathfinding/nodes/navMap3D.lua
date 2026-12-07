@@ -26,17 +26,55 @@ local Pathfinding = require('../../pathfinding')
 local NavMap3D = {
     base = 'Node3D',
     properties = {
-        areaSize = { default = { 100, 100 }, hint = 'Width and depth (X, Z) of the baked region, centered on the node.' },
-        cellSize = { default = 2, min = 0.05, hint = 'Edge of one navigation cell, in world units. Smaller is more exact and slower to bake.' },
-        floors = { default = 1, min = 1, hint = 'Number of storeys (car park, bridge). A collider belongs to a floor through its navFloor setting.' },
+        areaSize = {
+            default = { 100, 100 },
+            hint = 'Width and depth (X, Z) of the baked region, centered on the node.',
+        },
+        cellSize = {
+            default = 2,
+            min = 0.05,
+            hint = 'Edge of one navigation cell, in world units. Smaller is more exact and slower to bake.',
+        },
+        floors = {
+            default = 1,
+            min = 1,
+            hint = 'Number of storeys (car park, bridge). A collider belongs to a floor through its navFloor setting.',
+        },
         castTop = { default = 50, hint = 'Height above the node where baking rays start.' },
         castBottom = { default = -50, hint = 'Height below the node where baking rays stop.' },
-        agentRadius = { default = 1.5, min = 0, hint = 'Blocked cells grow by whole cells of this radius (radius / cellSize, rounded down) so routes keep clear of walls.' },
-        agentHeight = { default = 1.5, min = 0, hint = 'Free height a cell needs above its surface.' },
-        maxSlope = { default = 35, min = 0, max = 89, hint = 'Steepest walkable surface, in degrees.' },
-        maxStep = { default = 0.6, min = 0, hint = 'Largest height jump between neighboring cells before the edge counts as a cliff; also joins floors.' },
-        meshTile = { default = 16, min = 4, max = 64, integer = true, hint = 'Cells per side of one NavMesh tile. Obstacles rebuild whole tiles, so smaller tiles update faster but make more polygons.' },
-        meshFlatness = { default = 0.3, min = 0, hint = 'Largest height difference inside one NavMesh polygon. Lower values follow slopes more closely with more polygons.' },
+        agentRadius = {
+            default = 1.5,
+            min = 0,
+            hint = 'Blocked cells grow by whole cells of this radius (radius / cellSize, rounded down) so routes keep clear of walls.',
+        },
+        agentHeight = {
+            default = 1.5,
+            min = 0,
+            hint = 'Free height a cell needs above its surface.',
+        },
+        maxSlope = {
+            default = 35,
+            min = 0,
+            max = 89,
+            hint = 'Steepest walkable surface, in degrees.',
+        },
+        maxStep = {
+            default = 0.6,
+            min = 0,
+            hint = 'Largest height jump between neighboring cells before the edge counts as a cliff; also joins floors.',
+        },
+        meshTile = {
+            default = 16,
+            min = 4,
+            max = 64,
+            integer = true,
+            hint = 'Cells per side of one NavMesh tile. Obstacles rebuild whole tiles, so smaller tiles update faster but make more polygons.',
+        },
+        meshFlatness = {
+            default = 0.3,
+            min = 0,
+            hint = 'Largest height difference inside one NavMesh polygon. Lower values follow slopes more closely with more polygons.',
+        },
     },
 }
 
@@ -115,7 +153,12 @@ local function column(physics, node, x, z, ground, cosSlope)
     if hit.normal[2] < cosSlope then
         return height, true -- too steep to stand on
     end
-    local roof = physics:raycast({ x, height + 0.05, z }, { x, height + node.agentHeight, z }, blocksHeadroom, {})
+    local roof = physics:raycast(
+        { x, height + 0.05, z },
+        { x, height + node.agentHeight, z },
+        blocksHeadroom,
+        {}
+    )
     return height, roof ~= nil
 end
 
@@ -196,7 +239,10 @@ function NavMap3D:bake(physics)
                 if here and not blocked[index] and not dropped[index] then
                     for _, offset in ipairs({ { 1, 0 }, { 0, 1 }, { -1, 0 }, { 0, -1 } }) do
                         local nx, nz = cx + offset[1], cz + offset[2]
-                        local other = nx >= 1 and nz >= 1 and nx <= width and nz <= depth
+                        local other = nx >= 1
+                            and nz >= 1
+                            and nx <= width
+                            and nz <= depth
                             and raw[(nz - 1) * width + nx]
                         if other and math.abs(other - here) > self.maxStep then
                             cliffs[index] = true
@@ -237,7 +283,10 @@ function NavMap3D:bake(physics)
                                     local near = (nz - 1) * width + nx
                                     if
                                         not blockedLayers[other][near]
-                                        and math.abs(heightLayers[other][near] - heightLayers[level][index])
+                                        and math.abs(
+                                                heightLayers[other][near]
+                                                    - heightLayers[level][index]
+                                            )
                                             <= self.maxStep
                                     then
                                         local ax, az = map.levels[level]:toWorld(cx, cz)

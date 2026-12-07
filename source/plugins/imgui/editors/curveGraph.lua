@@ -51,7 +51,17 @@ end
 
 -- Draws the graph and applies drags. Returns the selected index and whether data changed.
 -- `state` keeps { drag } between frames.
-function CurveGraph.draw(ig, state, points, interpolation, channel, selected, width, height, duration)
+function CurveGraph.draw(
+    ig,
+    state,
+    points,
+    interpolation,
+    channel,
+    selected,
+    width,
+    height,
+    duration
+)
     local curve = interpolation == 'Curve'
     local x0, y0 = ig.cursorScreen()
     ig.invisibleButton('##curve', width, height)
@@ -77,7 +87,8 @@ function CurveGraph.draw(ig, state, points, interpolation, channel, selected, wi
             end
         end
         if curve and not best then
-            local point, nextPoint, previous = points[selected], points[selected + 1], points[selected - 1]
+            local point, nextPoint, previous =
+                points[selected], points[selected + 1], points[selected - 1]
             if nextPoint then
                 local out = handles(point, nextPoint, channel)
                 local dx, dy = px(out[1]) - mx, py(out[2]) - my
@@ -167,11 +178,21 @@ function CurveGraph.draw(ig, state, points, interpolation, channel, selected, wi
         end
     end
     for index, point in ipairs(points) do
-        canvas.circle(px(point.time), py(component(point.value, channel)), index == selected and 6 or 4.5, index == selected and PICKED or POINT)
+        canvas.circle(
+            px(point.time),
+            py(component(point.value, channel)),
+            index == selected and 6 or 4.5,
+            index == selected and PICKED or POINT
+        )
     end
     canvas.text(x0 + 4, y0 + 2, { 1, 1, 1, 0.5 }, ('%.3g'):format(high))
     canvas.text(x0 + 4, y0 + height - 16, { 1, 1, 1, 0.5 }, ('%.3g'):format(low))
-    canvas.text(x0 + width - 44, y0 + height - 16, { 1, 1, 1, 0.5 }, ('%.3g s'):format(duration or 1))
+    canvas.text(
+        x0 + width - 44,
+        y0 + height - 16,
+        { 1, 1, 1, 0.5 },
+        ('%.3g s'):format(duration or 1)
+    )
     return selected, changed
 end
 

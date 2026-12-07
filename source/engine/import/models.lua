@@ -25,7 +25,11 @@ end
 function Models.decode(path, resources)
     local started = Timing.start()
     local packed = require('source.engine.import.packedModel').try(path, resources)
-    Timing.stop(packed and 'model: sidecar (.kmesh) load' or 'model: sidecar check (none)', started, path)
+    Timing.stop(
+        packed and 'model: sidecar (.kmesh) load' or 'model: sidecar check (none)',
+        started,
+        path
+    )
     if packed then
         return packed
     end
@@ -265,12 +269,8 @@ function Models.instantiate(world, model, settings)
         model:update(0)
     end
     root.model = model
-    model.collisionBodies = require('source.engine.import.autoCollision').apply(
-        world,
-        model,
-        objects,
-        settings
-    )
+    model.collisionBodies =
+        require('source.engine.import.autoCollision').apply(world, model, objects, settings)
     require('source.engine.plugins').afterImport(world, model, objects, settings)
     -- A packed scene (scenes/packed) re-imports the model instead of copying these nodes: they carry
     -- skins and animation state that properties cannot describe.

@@ -15,7 +15,14 @@ local function box(soup, x0, y0, z0, x1, y1, z1)
             math.floor(i / 4) == 0 and z0 or z1,
         }
     end
-    local quads = { { 0, 1, 3, 2 }, { 4, 6, 7, 5 }, { 0, 2, 6, 4 }, { 1, 5, 7, 3 }, { 0, 4, 5, 1 }, { 2, 3, 7, 6 } }
+    local quads = {
+        { 0, 1, 3, 2 },
+        { 4, 6, 7, 5 },
+        { 0, 2, 6, 4 },
+        { 1, 5, 7, 3 },
+        { 0, 4, 5, 1 },
+        { 2, 3, 7, 6 },
+    }
     for _, q in ipairs(quads) do
         for _, n in ipairs({ 1, 2, 3, 1, 3, 4 }) do
             soup[#soup + 1] = c[q[n]]
@@ -26,7 +33,8 @@ end
 function Tests.run(tester)
     tester:check(Level.kind('Multiple Convex') == 'multiple', 'Multiple Convex level is known')
     tester:check(
-        Level.kind('Trimesh') == 'trimesh' and Level.kind('Single Convex') == 'convex'
+        Level.kind('Trimesh') == 'trimesh'
+            and Level.kind('Single Convex') == 'convex'
             and Level.kind('Bounding Box') == 'box',
         'level names map to their kinds'
     )
@@ -51,10 +59,16 @@ function Tests.run(tester)
         collisionLevel = 'Multiple Convex',
     }, body)
     world:updateNodes(1 / 60)
-    tester:check(collider.status == 'Ready' and #body.physics.shapes >= 1, 'Multiple Convex builds from a file')
+    tester:check(
+        collider.status == 'Ready' and #body.physics.shapes >= 1,
+        'Multiple Convex builds from a file'
+    )
     collider.collisionLevel = 'Simplified Convex'
     world:updateNodes(1 / 60)
-    tester:check(collider.status == 'Ready' and #body.physics.shapes >= 1, 'Simplified Convex builds from a file')
+    tester:check(
+        collider.status == 'Ready' and #body.physics.shapes >= 1,
+        'Simplified Convex builds from a file'
+    )
     tester:check(ModelCollider ~= nil, 'model collider module loads')
 end
 

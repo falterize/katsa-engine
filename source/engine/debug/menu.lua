@@ -97,7 +97,8 @@ function Debug.new(scene)
         button._debug2DSetting = setting
     end
     toggle('Pause 2D physics', function()
-        return scene.root:find('World3D/World2D').physics2D ~= nil and scene.root:find('World3D/World2D').physics2D.paused == true
+        return scene.root:find('World3D/World2D').physics2D ~= nil
+            and scene.root:find('World3D/World2D').physics2D.paused == true
     end, function()
         local physics = scene.root:find('World3D/World2D').physics2D
         if physics then
@@ -117,7 +118,8 @@ function Debug.new(scene)
     for _, dimension in ipairs({ '2D', '3D' }) do
         local key = 'orientation' .. dimension
         scene.root:find('World3D/World2D').debug = scene.root:find('World3D/World2D').debug or {}
-        local target = dimension == '2D' and scene.root:find('World3D/World2D').debug or scene.world.debug
+        local target = dimension == '2D' and scene.root:find('World3D/World2D').debug
+            or scene.world.debug
         toggle(dimension .. ' orientation axes', function()
             return target[key] == true
         end, function()
@@ -408,8 +410,7 @@ function Debug.new(scene)
                 physics:raycast(p, { p[1] + f[1] * 1000, p[2] + f[2] * 1000, p[3] + f[3] * 1000 })
             selected = hit and hit.node and hit.node.physics
             debugSelected = selected
-            n.text = selected and ('Selected: ' .. selected.node.name)
-                or 'No body at screen center'
+            n.text = selected and ('Selected: ' .. selected.node.name) or 'No body at screen center'
         end)
         for _, field in ipairs({
             'density',
@@ -526,7 +527,9 @@ function Debug.new(scene)
             overlay:setDebugSection(name)
         end)
     end
-    overlay:setDebugSection(scene.root:find('World3D/World2D').physics2D and '2D Physics' or 'Rendering')
+    overlay:setDebugSection(
+        scene.root:find('World3D/World2D').physics2D and '2D Physics' or 'Rendering'
+    )
     overlay._syncDebug = function()
         for _, refresh in ipairs(toggles) do
             refresh()

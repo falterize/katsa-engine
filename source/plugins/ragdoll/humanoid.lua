@@ -45,22 +45,61 @@ end
 -- Segment descriptions, top-down (a parent always comes before its children). A segment spans from
 -- its own bone to the next one (`to`); `limit` scales the joint limits to its parent segment.
 local SPEC = {
-    { name = 'Hips', bone = { 'pelvis', 'hips' }, exclude = { 'hip_l', 'hip_r' }, to = 'Chest', reach = 0.5, girth = 1.7 },
-    { name = 'Chest', bone = { 'chest', 'spine2', 'spine_002' }, parent = 'Hips', limit = 0.5, to = 'Head', chain = true, girth = 1.7 },
-    { name = 'Head', bone = { 'head' }, exclude = { 'end', 'top' }, parent = 'Chest', limit = 0.6, girth = 1.3 },
+    {
+        name = 'Hips',
+        bone = { 'pelvis', 'hips' },
+        exclude = { 'hip_l', 'hip_r' },
+        to = 'Chest',
+        reach = 0.5,
+        girth = 1.7,
+    },
+    {
+        name = 'Chest',
+        bone = { 'chest', 'spine2', 'spine_002' },
+        parent = 'Hips',
+        limit = 0.5,
+        to = 'Head',
+        chain = true,
+        girth = 1.7,
+    },
+    {
+        name = 'Head',
+        bone = { 'head' },
+        exclude = { 'end', 'top' },
+        parent = 'Chest',
+        limit = 0.6,
+        girth = 1.3,
+    },
 }
 -- Arms and legs are the same chain on both sides: upper part (hangs on `anchor`), lower part, tip.
 local LIMBS = {
     {
-        upper = { name = 'UpperArm', bone = { 'upper_arm', 'upperarm', 'arm' }, exclude = { 'fore', 'lower', 'twist' }, limit = 1.2 },
+        upper = {
+            name = 'UpperArm',
+            bone = { 'upper_arm', 'upperarm', 'arm' },
+            exclude = { 'fore', 'lower', 'twist' },
+            limit = 1.2,
+        },
         lower = { name = 'Forearm', bone = { 'forearm', 'lowerarm' }, limit = 0.9 },
-        tip = { name = 'Hand', bone = { 'hand' }, exclude = { 'index', 'thumb', 'finger' }, limit = 0.5, girth = 1.2 },
+        tip = {
+            name = 'Hand',
+            bone = { 'hand' },
+            exclude = { 'index', 'thumb', 'finger' },
+            limit = 0.5,
+            girth = 1.2,
+        },
         anchor = 'Chest',
     },
     {
         upper = { name = 'Thigh', bone = { 'thigh', 'upleg', 'upperleg' }, limit = 1.0 },
         lower = { name = 'Shin', bone = { 'shin', 'calf', 'lowerleg' }, limit = 0.8 },
-        tip = { name = 'Foot', bone = { 'foot', 'ankle' }, exclude = { '_001', 'end', 'toe' }, limit = 0.4, girth = 1.1 },
+        tip = {
+            name = 'Foot',
+            bone = { 'foot', 'ankle' },
+            exclude = { '_001', 'end', 'toe' },
+            limit = 0.4,
+            girth = 1.1,
+        },
         anchor = 'Hips',
     },
 }
@@ -69,18 +108,33 @@ for _, limb in ipairs(LIMBS) do
         local suffix, key = side[1], side[2]
         local upper, lower, tip = limb.upper, limb.lower, limb.tip
         SPEC[#SPEC + 1] = {
-            name = upper.name .. suffix, bone = upper.bone, exclude = upper.exclude, side = key,
-            parent = limb.anchor, limit = upper.limit, to = lower.name .. suffix,
+            name = upper.name .. suffix,
+            bone = upper.bone,
+            exclude = upper.exclude,
+            side = key,
+            parent = limb.anchor,
+            limit = upper.limit,
+            to = lower.name .. suffix,
         }
         SPEC[#SPEC + 1] = {
-            name = lower.name .. suffix, bone = lower.bone, side = key,
-            parent = upper.name .. suffix, limit = lower.limit, to = tip.name .. suffix,
+            name = lower.name .. suffix,
+            bone = lower.bone,
+            side = key,
+            parent = upper.name .. suffix,
+            limit = lower.limit,
+            to = tip.name .. suffix,
         }
         -- Hands and feet are segments too: without them the foot mesh hangs below the shin
         -- capsule and sinks into the floor.
         SPEC[#SPEC + 1] = {
-            name = tip.name .. suffix, bone = tip.bone, exclude = tip.exclude, side = key,
-            parent = lower.name .. suffix, limit = tip.limit, girth = tip.girth, optional = true,
+            name = tip.name .. suffix,
+            bone = tip.bone,
+            exclude = tip.exclude,
+            side = key,
+            parent = lower.name .. suffix,
+            limit = tip.limit,
+            girth = tip.girth,
+            optional = true,
         }
     end
 end

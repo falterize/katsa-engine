@@ -216,17 +216,14 @@ function T:draw()
         capture(false, false) == capture(false, true) and not renderer.depthPrepassActive,
         'Unknown/cutout alpha retains the original render path'
     )
-    local custom = require('source.engine.graphics.materials.material').new(
-        scene.resources,
-        {
-            shaders = {
-                require('source.engine.graphics.shaders.composer').parseText(
-                    'shader_type spatial;\nvoid fragment() { ALBEDO *= vec3(1.0); }\n',
-                    'custom.glsl'
-                ),
-            },
-        }
-    )
+    local custom = require('source.engine.graphics.materials.material').new(scene.resources, {
+        shaders = {
+            require('source.engine.graphics.shaders.composer').parseText(
+                'shader_type spatial;\nvoid fragment() { ALBEDO *= vec3(1.0); }\n',
+                'custom.glsl'
+            ),
+        },
+    })
     self:check(
         not custom.shader:hasUniform('depthPrepassTexture'),
         'Custom materials retain their original sampler interface'

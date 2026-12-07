@@ -11,8 +11,17 @@ local Joint = Object.class('Joint')
 require('source.katsa.physics.jointProperties')(Joint)
 
 local jointTypes = {
-    'revolute', 'prismatic', 'distance', 'pulley', 'mouse', 'gear',
-    'wheel', 'weld', 'friction', 'rope', 'motor',
+    'revolute',
+    'prismatic',
+    'distance',
+    'pulley',
+    'mouse',
+    'gear',
+    'wheel',
+    'weld',
+    'friction',
+    'rope',
+    'motor',
 }
 
 local function newJoint(world, handle, a, b)
@@ -106,8 +115,21 @@ function M.newMotorJoint(b1, b2, correction, collide)
 end
 
 function M.newPulleyJoint(b1, b2, gx1, gy1, gx2, gy2, x1, y1, x2, y2, ratio, collide)
-    return create('pulley', b1, b2, down(gx1), down(gy1), down(gx2), down(gy2), down(x1), down(y1),
-        down(x2), down(y2), ratio or 1, flag(collide))
+    return create(
+        'pulley',
+        b1,
+        b2,
+        down(gx1),
+        down(gy1),
+        down(gx2),
+        down(gy2),
+        down(x1),
+        down(y1),
+        down(x2),
+        down(y2),
+        ratio or 1,
+        flag(collide)
+    )
 end
 
 function M.newGearJoint(j1, j2, ratio, collide)

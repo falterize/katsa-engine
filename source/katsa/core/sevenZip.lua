@@ -15,10 +15,22 @@ SevenZip.__index = SevenZip
 SevenZip.signature = '7z\188\175\39\28'
 
 local ID = {
-    End = 0x00, Header = 0x01, MainStreamsInfo = 0x04, FilesInfo = 0x05, PackInfo = 0x06,
-    UnpackInfo = 0x07, SubStreamsInfo = 0x08, Size = 0x09, CRC = 0x0A, Folder = 0x0B,
-    CodersUnpackSize = 0x0C, NumUnpackStream = 0x0D, EmptyStream = 0x0E, EmptyFile = 0x0F,
-    Names = 0x11, EncodedHeader = 0x17,
+    End = 0x00,
+    Header = 0x01,
+    MainStreamsInfo = 0x04,
+    FilesInfo = 0x05,
+    PackInfo = 0x06,
+    UnpackInfo = 0x07,
+    SubStreamsInfo = 0x08,
+    Size = 0x09,
+    CRC = 0x0A,
+    Folder = 0x0B,
+    CodersUnpackSize = 0x0C,
+    NumUnpackStream = 0x0D,
+    EmptyStream = 0x0E,
+    EmptyFile = 0x0F,
+    Names = 0x11,
+    EncodedHeader = 0x17,
 }
 
 local COPY, DEFLATE, LZMA, LZMA2 = '\0', '\4\1\8', '\3\1\1', '\33'
@@ -374,8 +386,12 @@ function SevenZip.new(data, label)
     end
 
     local self = setmetatable({
-        data = data, label = label, files = {}, directories = { [''] = {} },
-        streams = header.streams, folderCache = {},
+        data = data,
+        label = label,
+        files = {},
+        directories = { [''] = {} },
+        streams = header.streams,
+        folderCache = {},
     }, SevenZip)
     local files, streams = header.files, header.streams
     local folderIndex, streamIndex, offset = 1, 1, 0

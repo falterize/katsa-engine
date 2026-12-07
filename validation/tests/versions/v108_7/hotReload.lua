@@ -49,16 +49,26 @@ function Tests.run(tester)
     service:loadFile(resources, 'hotreload/en.lua', 'en')
     tester:check(service:t('hi') == 'Hi', 'locale loaded from a file')
     write('hotreload/en.lua', "return { strings = { hi = 'Hello there' } }")
-    tester:check(service:reloadPath(resources:canonical('hotreload/en.lua')) and service:t('hi') == 'Hello there', 'a changed locale file is read again')
+    tester:check(
+        service:reloadPath(resources:canonical('hotreload/en.lua'))
+            and service:t('hi') == 'Hello there',
+        'a changed locale file is read again'
+    )
 
     -- Textures: same size is replaced in place, a different size asks for a new texture.
     local data = katsa.image.newImageData(4, 4)
     data:encode('png', 'hotreload/tex.png')
     local image = resources:image('hotreload/tex.png')
     local path = resources:canonical('hotreload/tex.png')
-    tester:check(image ~= nil and resources:reloadImage(path) >= 1, 'a loaded texture is reloaded in place')
+    tester:check(
+        image ~= nil and resources:reloadImage(path) >= 1,
+        'a loaded texture is reloaded in place'
+    )
     katsa.image.newImageData(8, 8):encode('png', 'hotreload/tex.png')
-    tester:check(resources:reloadImage(path) == false, 'a texture of another size needs a new texture')
+    tester:check(
+        resources:reloadImage(path) == false,
+        'a texture of another size needs a new texture'
+    )
     resources:release()
     fs.remove('hotreload/scene.lua')
     fs.remove('hotreload/en.lua')

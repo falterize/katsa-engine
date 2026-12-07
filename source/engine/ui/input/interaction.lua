@@ -84,13 +84,9 @@ function Interaction.install(UI)
                 end
                 if
                     inClip
-                    and (
-                        n.interactive
-                        or n.capture
-                        or buttonOf(n)
-                        or n:hasConnections('press')
-                        or n:hasConnections('click')
-                    )
+                    and (n.interactive or n.capture or buttonOf(n) or n:hasConnections('press') or n:hasConnections(
+                        'click'
+                    ))
                     and UI.contains(n, x, y)
                 then
                     return n
@@ -136,9 +132,7 @@ function Interaction.install(UI)
                             if
                                 background and Style.alpha(n, 'background') > 0
                                 or n.image and Style.alpha(n, 'image') > 0
-                                or n.text
-                                    and n.text ~= ''
-                                    and Style.alpha(n, 'text') > 0
+                                or n.text and n.text ~= '' and Style.alpha(n, 'text') > 0
                             then
                                 return true
                             end
@@ -219,8 +213,11 @@ function Interaction.install(UI)
         if phase == 'release' then
             -- A release over the node that was pressed is a click.
             local lx, ly = (px - self.offsetX) / self.scale, (py - self.offsetY) / self.scale
-            if lx >= node._x and lx < node._x + node._width
-                and ly >= node._y and ly < node._y + node._height
+            if
+                lx >= node._x
+                and lx < node._x + node._width
+                and ly >= node._y
+                and ly < node._y + node._height
             then
                 node:emit('click', node, x, y, id)
             end

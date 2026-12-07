@@ -118,14 +118,23 @@ function build(node)
     local definition = common(node, { type = kind })
     local roles = ROLES[kind]
     if roles then
-        assert(#children >= #roles, ('%s node %s needs %d input nodes'):format(kind, node.name, #roles))
+        assert(
+            #children >= #roles,
+            ('%s node %s needs %d input nodes'):format(kind, node.name, #roles)
+        )
         for i, role in ipairs(roles) do
             definition[role] = build(children[i])
         end
     elseif kind == 'Transition' or kind == 'Blend1D' or kind == 'Blend2D' then
         assert(#children >= 1, kind .. ' node ' .. node.name .. ' needs input nodes')
     end
-    if kind == 'Blend' or kind == 'Blend3' or kind == 'Add2' or kind == 'Sub2' or kind == 'Add3' then
+    if
+        kind == 'Blend'
+        or kind == 'Blend3'
+        or kind == 'Add2'
+        or kind == 'Sub2'
+        or kind == 'Add3'
+    then
         definition.amount = value(node)
     elseif kind == 'OneShot' then
         definition.request = node.request
@@ -205,7 +214,9 @@ function FromNodes.signature(node)
             parts[#parts + 1] = tostring(current[key])
         end
         for _, child in ipairs(current.children) do
-            if child.isA and (child:isA('AnimationGraphNode') or child:isA('AnimationTransition')) then
+            if
+                child.isA and (child:isA('AnimationGraphNode') or child:isA('AnimationTransition'))
+            then
                 walk(child)
             end
         end

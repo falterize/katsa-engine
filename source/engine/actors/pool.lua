@@ -21,7 +21,8 @@ Pool.live = setmetatable({}, { __mode = 'k' })
 
 -- Totals over all pools: how many run on real threads and how many fell back to the main thread.
 function Pool.summary()
-    local total = { pools = 0, threads = 0, inline = 0, outstanding = 0, queued = 0, sent = 0, received = 0 }
+    local total =
+        { pools = 0, threads = 0, inline = 0, outstanding = 0, queued = 0, sent = 0, received = 0 }
     for pool in pairs(Pool.live) do
         total.pools = total.pools + 1
         for index, worker in ipairs(pool.workers) do
@@ -43,7 +44,8 @@ end
 function Pool.new(options)
     local size = options.size or Pool.defaultSize()
     assert(size >= 1 and size == math.floor(size), 'Pool size must be a positive integer')
-    local self = setmetatable({ workers = {}, outstanding = {}, handlers = {}, nextWorker = 1 }, Pool)
+    local self =
+        setmetatable({ workers = {}, outstanding = {}, handlers = {}, nextWorker = 1 }, Pool)
     -- Without worker threads the same contract runs on the calling thread (InlineWorker), so a
     -- scene that uses Actors still works; `threaded` and `fallbackReason` tell which one it got.
     local library, reason = Thread.isSupported(), nil

@@ -6,7 +6,9 @@ local Schema = require('source.engine.editor.inspectors.schema')
 local Module = {}
 
 local function fieldSet(scene, class)
-    local node = scene.root:find('World3D/World2D'):create(class, {}, scene.root:find('World3D/World2D').content)
+    local node = scene.root
+        :find('World3D/World2D')
+        :create(class, {}, scene.root:find('World3D/World2D').content)
     local set = {}
     for _, key in ipairs(Schema.keys(node, {})) do
         set[key] = true
@@ -28,16 +30,15 @@ function Module.run(self)
         'ImageRect lists no text fields'
     )
     self:check(text.text and text.fontSize, 'Label lists text fields')
-    self:check(
-        not (text.image or text.imageMode or text.pixelate),
-        'Label lists no image fields'
-    )
+    self:check(not (text.image or text.imageMode or text.pixelate), 'Label lists no image fields')
     self:check(
         not (frame.image or frame.imageMode or frame.pixelate or frame.text),
         'Frame lists neither image nor text fields'
     )
     local Properties = require('source.engine.editor.inspectors.properties')
-    local label = scene.root:find('World3D/World2D'):create('ImageRect', {}, scene.root:find('World3D/World2D').content)
+    local label = scene.root
+        :find('World3D/World2D')
+        :create('ImageRect', {}, scene.root:find('World3D/World2D').content)
     local ok, message = Properties.set(scene, label, { key = 'text', kind = 'string' }, 'hello')
     self:check(ok == false and tostring(message):find('no property'), 'ImageRect rejects text')
     ok = Properties.set(scene, label, { key = 'imageMode', kind = 'string' }, 'Tiles')

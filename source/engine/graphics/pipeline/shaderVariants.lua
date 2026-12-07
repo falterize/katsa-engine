@@ -105,10 +105,12 @@ function Variants.get(renderer, object)
             end
         end
         shader = renderer.resources:own(
-            (require('source.engine.graphics.shaders.programs').compile(
-                'assets/shaders/engine/world.glsl',
-                { defines = defines, constants = constants }
-            ))
+            (
+                require('source.engine.graphics.shaders.programs').compile(
+                    'assets/shaders/engine/world.glsl',
+                    { defines = defines, constants = constants }
+                )
+            )
         )
         renderer.shaderVariants[key] = shader
         renderer.shaderVariantCount = (renderer.shaderVariantCount or 0) + 1

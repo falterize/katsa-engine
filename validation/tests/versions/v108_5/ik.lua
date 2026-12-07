@@ -76,10 +76,16 @@ function Module.run(self)
     skeleton:rotate('B1', Quat.axisAngle(0, 0, 1, math.pi / 2))
     px, py, pz = skeleton:getPosition('B3')
     self:check(near(px, 2) and near(py, 0), 'rotating a bone moves its descendants')
-    self:check(near(Quat.angle(skeleton:getRotation('B3')), math.pi / 2), 'global rotation inherits parents')
+    self:check(
+        near(Quat.angle(skeleton:getRotation('B3')), math.pi / 2),
+        'global rotation inherits parents'
+    )
     local wx, wy, wz = skeleton:toWorld(0.5, -1, 0.25)
     local mx, my, mz = skeleton:toModel(wx, wy, wz)
-    self:check(near(wx, 11) and near(mx, 0.5) and near(my, -1) and near(mz, 0.25), 'world/model mapping round-trips')
+    self:check(
+        near(wx, 11) and near(mx, 0.5) and near(my, -1) and near(mz, 0.25),
+        'world/model mapping round-trips'
+    )
 
     -- TwoBone.
     model = chain(3)
@@ -114,12 +120,16 @@ function Module.run(self)
     run(animator)
     skeleton = IK.Skeleton.new(model)
     cx, cy, cz = skeleton:getPosition('B3')
-    self:check(cy < -1.99 and near(cx, 0, 1e-3), 'TwoBone stretches straight toward an unreachable target')
+    self:check(
+        cy < -1.99 and near(cx, 0, 1e-3),
+        'TwoBone stretches straight toward an unreachable target'
+    )
 
     -- Influence blending halves the rotation of the root bone.
     model = chain(3)
     animator = fakeAnimator(model)
-    local full = IK.TwoBone.new({ root = 'B1', mid = 'B2', tip = 'B3', target = { worldOf(1.2, -0.9, 0) } })
+    local full =
+        IK.TwoBone.new({ root = 'B1', mid = 'B2', tip = 'B3', target = { worldOf(1.2, -0.9, 0) } })
     full:attach(animator)
     run(animator)
     local fullAngle = Quat.angle(model.nodes[1].rotation)
@@ -133,21 +143,35 @@ function Module.run(self)
     model.nodes[1].rotation, model.nodes[2].rotation = { 0, 0, 0, 1 }, { 0, 0, 0, 1 }
     full.influence = 0
     run(animator)
-    self:check(Quat.angle(model.nodes[1].rotation) == 0, 'influence 0 leaves the animated pose untouched')
+    self:check(
+        Quat.angle(model.nodes[1].rotation) == 0,
+        'influence 0 leaves the animated pose untouched'
+    )
 
     -- Animator registration and ordering.
     animator = fakeAnimator(model)
     local order = {}
     local function probe(name, priority)
-        return { priority = priority, process = function() order[#order + 1] = name end }
+        return {
+            priority = priority,
+            process = function()
+                order[#order + 1] = name
+            end,
+        }
     end
     local late, early = probe('late', 5), probe('early', -5)
     animator:addModifier(late)
     animator:addModifier(early)
     animator:addModifier(early)
     run(animator)
-    self:check(#animator.modifiers == 2 and order[1] == 'early' and order[2] == 'late', 'modifiers run by priority, once each')
-    self:check(animator:removeModifier(early) and early.animator == nil and #animator.modifiers == 1, 'modifiers can be removed')
+    self:check(
+        #animator.modifiers == 2 and order[1] == 'early' and order[2] == 'late',
+        'modifiers run by priority, once each'
+    )
+    self:check(
+        animator:removeModifier(early) and early.animator == nil and #animator.modifiers == 1,
+        'modifiers can be removed'
+    )
 
     -- LookAt: chain with weights and an angle limit.
     model = chain(3)
@@ -163,10 +187,18 @@ function Module.run(self)
     skeleton = IK.Skeleton.new(model)
     local rx, ry, rz = Quat.rotate(skeleton:getRotation('B2'), 0, 0, 1)
     local length = math.sqrt(rx * rx + rz * rz)
-    self:check(near(ry, 0, 1e-3) and near(rx / length, 0.7071, 1e-3), 'LookAt turns the chain toward the target')
+    self:check(
+        near(ry, 0, 1e-3) and near(rx / length, 0.7071, 1e-3),
+        'LookAt turns the chain toward the target'
+    )
     model = chain(3)
     animator = fakeAnimator(model)
-    look = IK.LookAt.new({ bone = 'B1', forward = { 0, 0, 1 }, maxAngle = 30, target = { worldOf(5, 0, 0) } })
+    look = IK.LookAt.new({
+        bone = 'B1',
+        forward = { 0, 0, 1 },
+        maxAngle = 30,
+        target = { worldOf(5, 0, 0) },
+    })
     look:attach(animator)
     run(animator)
     local angle = Quat.angle(model.nodes[1].rotation)
@@ -187,27 +219,37 @@ function Module.run(self)
         run(animator)
         skeleton = IK.Skeleton.new(model)
         local ex, ey, ez = skeleton:getPosition('B4')
-        self:check(distance(ex, ey, ez, goal[1], goal[2], goal[3]) < 0.01, solver .. ' reaches a reachable target')
+        self:check(
+            distance(ex, ey, ez, goal[1], goal[2], goal[3]) < 0.01,
+            solver .. ' reaches a reachable target'
+        )
         local ax, ay, az = skeleton:getPosition('B1')
         self:check(near(ax, 0) and near(ay, 0) and near(az, 0), solver .. ' keeps the root pinned')
         local b2x, b2y, b2z = skeleton:getPosition('B2')
-        self:check(near(distance(ax, ay, az, b2x, b2y, b2z), 1, 1e-3), solver .. ' preserves bone lengths')
+        self:check(
+            near(distance(ax, ay, az, b2x, b2y, b2z), 1, 1e-3),
+            solver .. ' preserves bone lengths'
+        )
     end
     model = chain(4)
     animator = fakeAnimator(model)
-    IK.Fabrik.new({ bones = { 'B1', 'B2', 'B3', 'B4' }, target = { worldOf(0, -20, 0) } }):attach(animator)
+    IK.Fabrik
+        .new({ bones = { 'B1', 'B2', 'B3', 'B4' }, target = { worldOf(0, -20, 0) } })
+        :attach(animator)
     run(animator)
     skeleton = IK.Skeleton.new(model)
     local _, farY = skeleton:getPosition('B4')
     self:check(near(farY, -3, 1e-3), 'Fabrik straightens toward an unreachable target')
     model = chain(4)
     animator = fakeAnimator(model)
-    IK.Ccd.new({
-        bones = { 'B1', 'B2', 'B3', 'B4' },
-        target = { worldOf(3, 0, 0) },
-        iterations = 30,
-        limits = { B1 = 10, B2 = 10, B3 = 10 },
-    }):attach(animator)
+    IK.Ccd
+        .new({
+            bones = { 'B1', 'B2', 'B3', 'B4' },
+            target = { worldOf(3, 0, 0) },
+            iterations = 30,
+            limits = { B1 = 10, B2 = 10, B3 = 10 },
+        })
+        :attach(animator)
     run(animator)
     local within = true
     for i = 1, 3 do

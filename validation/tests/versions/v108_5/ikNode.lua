@@ -55,40 +55,52 @@ function Module.run(self)
     -- Jacobian reaches a target and keeps the root pinned and the lengths intact.
     local model = chain(4)
     local animator = fakeAnimator(model)
-    IK.Jacobian.new({
-        bones = { 'B1', 'B2', 'B3', 'B4' },
-        target = { 0.9, -1.2, 1.1 },
-        iterations = 60,
-        tolerance = 1e-3,
-        maxStep = 15,
-    }):attach(animator)
+    IK.Jacobian
+        .new({
+            bones = { 'B1', 'B2', 'B3', 'B4' },
+            target = { 0.9, -1.2, 1.1 },
+            iterations = 60,
+            tolerance = 1e-3,
+            maxStep = 15,
+        })
+        :attach(animator)
     run(animator)
     local skeleton = IK.Skeleton.new(model)
     local x, y, z = skeleton:getPosition('B4')
     self:check(distance(x, y, z, 0.9, -1.2, 1.1) < 0.02, 'Jacobian reaches a reachable target')
     local rx, ry, rz = skeleton:getPosition('B1')
     local bx, by, bz = skeleton:getPosition('B2')
-    self:check(near(rx, 0) and near(ry, 0) and near(distance(rx, ry, rz, bx, by, bz), 1, 1e-3), 'Jacobian keeps root and lengths')
+    self:check(
+        near(rx, 0) and near(ry, 0) and near(distance(rx, ry, rz, bx, by, bz), 1, 1e-3),
+        'Jacobian keeps root and lengths'
+    )
 
     -- Spline: the chain lies on a straight curve along +X.
     model = chain(4)
     animator = fakeAnimator(model)
-    IK.Spline.new({
-        bones = { 'B1', 'B2', 'B3', 'B4' },
-        points = { { 0, 0, 0 }, { 1, 0, 0 }, { 2, 0, 0 }, { 5, 0, 0 } },
-    }):attach(animator)
+    IK.Spline
+        .new({
+            bones = { 'B1', 'B2', 'B3', 'B4' },
+            points = { { 0, 0, 0 }, { 1, 0, 0 }, { 2, 0, 0 }, { 5, 0, 0 } },
+        })
+        :attach(animator)
     run(animator)
     skeleton = IK.Skeleton.new(model)
     x, y, z = skeleton:getPosition('B4')
-    self:check(near(x, 3, 1e-3) and near(y, 0, 1e-3) and near(z, 0, 1e-3), 'Spline lays the chain along the curve')
+    self:check(
+        near(x, 3, 1e-3) and near(y, 0, 1e-3) and near(z, 0, 1e-3),
+        'Spline lays the chain along the curve'
+    )
     model = chain(3)
     animator = fakeAnimator(model)
-    IK.Spline.new({
-        bones = { 'B1', 'B2', 'B3' },
-        points = function()
-            return { { 0, 0, 0 }, { 0, -1, 1 }, { 0, -2, 3 }, { 0, -2, 6 } }
-        end,
-    }):attach(animator)
+    IK.Spline
+        .new({
+            bones = { 'B1', 'B2', 'B3' },
+            points = function()
+                return { { 0, 0, 0 }, { 0, -1, 1 }, { 0, -2, 3 }, { 0, -2, 6 } }
+            end,
+        })
+        :attach(animator)
     run(animator)
     skeleton = IK.Skeleton.new(model)
     x, y, z = skeleton:getPosition('B3')
@@ -110,22 +122,34 @@ function Module.run(self)
         'FK turns each bone by its share of the rotation'
     )
     run(animator)
-    self:check(Quat.angle(model.nodes[1].rotation) > math.rad(79), 'FK Additive stacks on the current pose')
+    self:check(
+        Quat.angle(model.nodes[1].rotation) > math.rad(79),
+        'FK Additive stacks on the current pose'
+    )
     model.nodes[1].rest.rotation = { 0, 0, 0, 1 }
     fk.mode = 'FromRest'
     run(animator)
-    self:check(near(Quat.angle(model.nodes[1].rotation), math.rad(40), 1e-4), 'FK FromRest ignores the animated pose')
+    self:check(
+        near(Quat.angle(model.nodes[1].rotation), math.rad(40), 1e-4),
+        'FK FromRest ignores the animated pose'
+    )
     model = chain(2)
     animator = fakeAnimator(model)
     IK.FK.new({ pose = { B2 = { 0, 90, 0 } } }):attach(animator)
     run(animator)
-    self:check(near(Quat.angle(model.nodes[2].rotation), math.pi / 2, 1e-4), 'FK pose table turns named bones')
+    self:check(
+        near(Quat.angle(model.nodes[2].rotation), math.pi / 2, 1e-4),
+        'FK pose table turns named bones'
+    )
 
     -- Skeleton.chain.
     model = chain(4)
     skeleton = IK.Skeleton.new(model)
     local names = skeleton:chain('B2', 'B4')
-    self:check(#names == 3 and names[1] == 'B2' and names[3] == 'B4', 'Skeleton:chain lists bones root to tip')
+    self:check(
+        #names == 3 and names[1] == 'B2' and names[3] == 'B4',
+        'Skeleton:chain lists bones root to tip'
+    )
 
     -- The node: registration, type dependent fields and solving through the real Animator.
     local Plugins = require('source.engine.plugins')
@@ -147,19 +171,37 @@ function Module.run(self)
         tipBone = 'mixamorig:RightHand',
         target = ball,
     }, root)
-    self:check(node:isA('Node') and not node:isA('Node3D') and node.type == 'TwoBone' and node.influence == 1, 'node defaults come from the property descriptors')
+    self:check(
+        node:isA('Node')
+            and not node:isA('Node3D')
+            and node.type == 'TwoBone'
+            and node.influence == 1,
+        'node defaults come from the property descriptors'
+    )
     local function visible(target, key)
         return Schema.visible(target, key)
     end
-    self:check(visible(node, 'pole') and visible(node, 'softness') and not visible(node, 'damping'), 'TwoBone shows pole and softness only')
+    self:check(
+        visible(node, 'pole') and visible(node, 'softness') and not visible(node, 'damping'),
+        'TwoBone shows pole and softness only'
+    )
     node.type = 'Jacobian'
-    self:check(visible(node, 'damping') and visible(node, 'maxStep') and not visible(node, 'pole'), 'Jacobian shows damping and step')
+    self:check(
+        visible(node, 'damping') and visible(node, 'maxStep') and not visible(node, 'pole'),
+        'Jacobian shows damping and step'
+    )
     node.type = 'LookAt'
-    self:check(visible(node, 'forward') and visible(node, 'maxAngle') and not visible(node, 'iterations'), 'LookAt shows forward and angle limit')
+    self:check(
+        visible(node, 'forward') and visible(node, 'maxAngle') and not visible(node, 'iterations'),
+        'LookAt shows forward and angle limit'
+    )
     node.type = 'FK'
     self:check(visible(node, 'rotation') and not visible(node, 'target'), 'FK hides the target')
     node.type = 'Spline'
-    self:check(visible(node, 'splineOffset') and not visible(node, 'target'), 'Spline shows the offset')
+    self:check(
+        visible(node, 'splineOffset') and not visible(node, 'target'),
+        'Spline shows the offset'
+    )
     local options = Schema.options(node, 'tipBone')
     self:check(options and #options > 20, 'bone fields list the bones of the model')
     self:check(Schema.options(node, 'type')[1] == 'TwoBone', 'type offers the solver list')
@@ -176,13 +218,19 @@ function Module.run(self)
     local ox, oy, oz = live:toWorld(0, 0, 0)
     local ux, uy, uz = live:toWorld(1, 0, 0)
     local scale = distance(ox, oy, oz, ux, uy, uz)
-    self:check(distance(hwx, hwy, hwz, wx, wy, wz) < 0.01 * reach * scale, 'the node drives the hand onto its target')
+    self:check(
+        distance(hwx, hwy, hwz, wx, wy, wz) < 0.01 * reach * scale,
+        'the node drives the hand onto its target'
+    )
     node.influence = 0
     xbot.animator:update(1 / 60)
     xbot.animator:update(1 / 60)
     live:refresh()
     local rx0, ry0, rz0 = live:getPosition('mixamorig:RightHand')
-    self:check(distance(rx0, ry0, rz0, hx0, hy0, hz0) < 1e-3 * reach, 'influence 0 restores the animation')
+    self:check(
+        distance(rx0, ry0, rz0, hx0, hy0, hz0) < 1e-3 * reach,
+        'influence 0 restores the animation'
+    )
     node:destroy()
     self:check(#xbot.animator.modifiers == 0, 'destroying the node unregisters it')
 end

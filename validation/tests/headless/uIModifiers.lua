@@ -102,10 +102,12 @@ local resources = {
 local UI = require('source.engine.ui')
 
 local ui = UI.new(400, 240, resources)
-local button = ui:labelButton(
-    { position = { 0, 20, 0, 30 }, size = { 0, 180, 0, 60 }, text = 'Gradient', backgroundColor = { 1, 1, 1 } },
-    ui.content
-)
+local button = ui:labelButton({
+    position = { 0, 20, 0, 30 },
+    size = { 0, 180, 0, 60 },
+    text = 'Gradient',
+    backgroundColor = { 1, 1, 1 },
+}, ui.content)
 local corner = ui:create('UICorner', { cornerRadius = 18 }, button)
 local background = ui:create('Ramp', { target = 'Background' }, button)
 local foreground = ui:create('Ramp', { target = 'Text' }, button)
@@ -166,11 +168,8 @@ check(
     'Modifiers cannot be nested under another modifier'
 )
 local group = ui:canvasGroup({ width = 240, height = 120, transparency = 0.5 })
-local child = ui:create(
-    'Label',
-    { width = 180, height = 50, text = 'Group', color = { 1, 1, 1 } },
-    group
-)
+local child =
+    ui:create('Label', { width = 180, height = 50, text = 'Group', color = { 1, 1, 1 } }, group)
 ui:create('Ramp', {}, child)
 ui:create('UIStroke', { target = 'Border' }, child)
 ui:draw()

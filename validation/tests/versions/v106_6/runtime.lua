@@ -61,16 +61,15 @@ function Tests:layout()
             'UI helpers are categorized: ' .. name
         )
     end
-    self:check(
-        markerFree('game/scenes'),
-        'All scene categories survive without marker files'
-    )
+    self:check(markerFree('game/scenes'), 'All scene categories survive without marker files')
 end
 
 function Tests:systems()
     Previous.systems(self)
-    local scene, message =
-        self.manager:switch(Application.new, 'validation/tests/fixtures/lifecycle/rootDirectory.tar')
+    local scene, message = self.manager:switch(
+        Application.new,
+        'validation/tests/fixtures/lifecycle/rootDirectory.tar'
+    )
     self:check(scene ~= nil, 'TAR root directory and empty categories load: ' .. tostring(message))
     self.manager:update(1 / 60)
     self:check(

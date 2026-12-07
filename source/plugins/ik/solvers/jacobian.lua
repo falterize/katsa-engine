@@ -38,16 +38,20 @@ end
 -- Solves the symmetric 3x3 system A y = e by Cramer's rule; nil when singular.
 local function solve3(a, e)
     local a11, a12, a13, a22, a23, a33 = a[1], a[2], a[3], a[4], a[5], a[6]
-    local det = a11 * (a22 * a33 - a23 * a23) - a12 * (a12 * a33 - a23 * a13)
+    local det = a11 * (a22 * a33 - a23 * a23)
+        - a12 * (a12 * a33 - a23 * a13)
         + a13 * (a12 * a23 - a22 * a13)
     if math.abs(det) < 1e-18 then
         return
     end
-    local x = e[1] * (a22 * a33 - a23 * a23) - a12 * (e[2] * a33 - a23 * e[3])
+    local x = e[1] * (a22 * a33 - a23 * a23)
+        - a12 * (e[2] * a33 - a23 * e[3])
         + a13 * (e[2] * a23 - a22 * e[3])
-    local y = a11 * (e[2] * a33 - a23 * e[3]) - e[1] * (a12 * a33 - a23 * a13)
+    local y = a11 * (e[2] * a33 - a23 * e[3])
+        - e[1] * (a12 * a33 - a23 * a13)
         + a13 * (a12 * e[3] - e[2] * a13)
-    local z = a11 * (a22 * e[3] - e[2] * a23) - a12 * (a12 * e[3] - e[2] * a13)
+    local z = a11 * (a22 * e[3] - e[2] * a23)
+        - a12 * (a12 * e[3] - e[2] * a13)
         + e[1] * (a12 * a23 - a22 * a13)
     return x / det, y / det, z / det
 end

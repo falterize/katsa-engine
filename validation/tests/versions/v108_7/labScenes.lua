@@ -16,8 +16,10 @@ function Module.run(self)
     for _ = 1, 6 do
         scene:step(0.05)
     end
-    self:check(lab.tree:get('grounded') == false and lab.tree.tree:state() == 'Air',
-        'The animationTreeLab jump button moves the AnimationTree into the Air state')
+    self:check(
+        lab.tree:get('grounded') == false and lab.tree.tree:state() == 'Air',
+        'The animationTreeLab jump button moves the AnimationTree into the Air state'
+    )
     for _ = 1, 40 do
         scene:step(0.05)
     end
@@ -80,22 +82,48 @@ function Module.run(self)
         end
         self:check(
             pressed > 0 and crossed >= pressed * 0.6,
-            'Walkers jump by pressing jump and land on the link end (' .. crossed .. ' landings of ' .. pressed .. ' jumps)'
+            'Walkers jump by pressing jump and land on the link end ('
+                .. crossed
+                .. ' landings of '
+                .. pressed
+                .. ' jumps)'
         )
         local curbJumps = 0
         for index = 1, lab.crowdCount do
             curbJumps = curbJumps + jumps[lab.agents[index].name]
         end
-        self:check(lab.jumpLinks > 20, 'The scene script generates jump links over curbs and platform edges')
+        self:check(
+            lab.jumpLinks > 20,
+            'The scene script generates jump links over curbs and platform edges'
+        )
         self:check(curbJumps > 0, 'Crowd agents jump the curbs when that is the shorter way')
-        self:check(jumps.Jumper > 0 and climbs.Jumper == 0, 'The jump-loving agent drops from the platform')
-        self:check(peak.Hiker > 1.9 and jumps.Hiker == 0, 'An agent that forbids jumping reaches the platform by stairs or ramp')
-        self:check(climbs.Climber > 0 and peak.Climber > 1.9, 'The climber uses the NavLink3D ladder to reach the platform')
-        local pond = { lab.map:getMesh():findPath({ 18, 0, 36 }, { 38, 0, 36 }, { areaCosts = { water = 50 } }),
-            lab.map:getMesh():findPath({ 18, 0, 36 }, { 38, 0, 36 }, { areaCosts = { water = 1 } }) }
-        self:check(#pond[1].points > 2 and #pond[2].points == 2, 'Pricing water decides between walking around the pond and wading')
+        self:check(
+            jumps.Jumper > 0 and climbs.Jumper == 0,
+            'The jump-loving agent drops from the platform'
+        )
+        self:check(
+            peak.Hiker > 1.9 and jumps.Hiker == 0,
+            'An agent that forbids jumping reaches the platform by stairs or ramp'
+        )
+        self:check(
+            climbs.Climber > 0 and peak.Climber > 1.9,
+            'The climber uses the NavLink3D ladder to reach the platform'
+        )
+        local pond = {
+            lab.map
+                :getMesh()
+                :findPath({ 18, 0, 36 }, { 38, 0, 36 }, { areaCosts = { water = 50 } }),
+            lab.map:getMesh():findPath({ 18, 0, 36 }, { 38, 0, 36 }, { areaCosts = { water = 1 } }),
+        }
+        self:check(
+            #pond[1].points > 2 and #pond[2].points == 2,
+            'Pricing water decides between walking around the pond and wading'
+        )
     end
-    self:check(fastest < 0.01, 'No navMeshLab agent ever exceeds its top speed (no sideways flings)')
+    self:check(
+        fastest < 0.01,
+        'No navMeshLab agent ever exceeds its top speed (no sideways flings)'
+    )
     window:close()
 
     -- Painting: a click on the TileMap puts the selected brush into the cell under the pointer.
@@ -103,7 +131,10 @@ function Module.run(self)
     lab = hosted.demo
     scene:step(0.05)
     scene:step(0.05)
-    self:check(hosted.world.activeCamera == nil, 'tileMapLab has no active 3D camera (no 3D render or joystick)')
+    self:check(
+        hosted.world.activeCamera == nil,
+        'tileMapLab has no active 3D camera (no 3D render or joystick)'
+    )
     local map = lab.map
     local x0, y0 = map._x, map._y
     local cell = 32
@@ -114,7 +145,10 @@ function Module.run(self)
     scene:handle('mousepressed', px, py, 1, false, 1)
     scene:handle('mousereleased', px, py, 1, false, 1)
     scene:step(0.05)
-    self:check(map:getCell(cellX, cellY, 'Ground') == 17, 'A click on the tileMapLab map paints the brush tile')
+    self:check(
+        map:getCell(cellX, cellY, 'Ground') == 17,
+        'A click on the tileMapLab map paints the brush tile'
+    )
     window:close()
 
     -- The node catalog lists plugin nodes in their own tab and filters by search text.
@@ -125,7 +159,8 @@ function Module.run(self)
     catalog:refill()
     local link = false
     for _, entry in ipairs(catalog.entries) do
-        link = link or (entry.name == 'NavLink3D' and entry.tab == 'Plugins' and entry.zone == 'navMeshLab')
+        link = link
+            or (entry.name == 'NavLink3D' and entry.tab == 'Plugins' and entry.zone == 'navMeshLab')
     end
     self:check(link, 'The node catalog lists NavLink3D under Plugins with its demo scene')
     catalog.tab, catalog.query = 'All', 'navlink'

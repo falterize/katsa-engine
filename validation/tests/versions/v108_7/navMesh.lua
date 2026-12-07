@@ -50,8 +50,10 @@ function Tests.run(tester)
     tester:check(
         around
             and #around.points == 4
-            and near(around.points[2][1], 7) and near(around.points[2][3], 12)
-            and near(around.points[3][1], 9) and near(around.points[3][3], 12),
+            and near(around.points[2][1], 7)
+            and near(around.points[2][3], 12)
+            and near(around.points[3][1], 9)
+            and near(around.points[3][3], 12),
         'A route around a wall hugs its two end corners'
     )
     tester:check(
@@ -80,10 +82,14 @@ function Tests.run(tester)
     for _ in pairs(open.polygons) do
         rebuilt = rebuilt + 1
     end
-    tester:check(rebuilt == open:polygonCount() and open:polygonCount() == 4, 'Tiles merge back after removal')
+    tester:check(
+        rebuilt == open:polygonCount() and open:polygonCount() == 4,
+        'Tiles merge back after removal'
+    )
 
     -- Two floors joined by a link.
-    local stairs = NavMesh.new({ width = 8, depth = 4, cellSize = 1, origin = { 0, 0 }, levels = 2, tile = 8 })
+    local stairs =
+        NavMesh.new({ width = 8, depth = 4, cellSize = 1, origin = { 0, 0 }, levels = 2, tile = 8 })
     local blockedLow, heightLow, blockedHigh, heightHigh = {}, {}, {}, {}
     for cz = 1, 4 do
         for cx = 1, 8 do
@@ -115,7 +121,10 @@ function Tests.run(tester)
     end
     tester:check(closest >= 0.9, 'Agents walking toward each other keep apart')
     tester:check(
-        a.state == 'arrived' and b.state == 'arrived' and near(a.x, 21.5, 0.6) and near(b.x, 2.5, 0.6),
+        a.state == 'arrived'
+            and b.state == 'arrived'
+            and near(a.x, 21.5, 0.6)
+            and near(b.x, 2.5, 0.6),
         'Agents reach opposite goals'
     )
     local lone = NavMesh.Crowd.new(floor(8, 8, {}))
@@ -124,7 +133,10 @@ function Tests.run(tester)
     for _ = 1, 5 do
         lone:update(0.1)
     end
-    tester:check(walker.state == 'failed' and walker.x < 8.1, 'A target off the mesh fails without leaving it')
+    tester:check(
+        walker.state == 'failed' and walker.x < 8.1,
+        'A target off the mesh fails without leaving it'
+    )
 end
 
 return Tests

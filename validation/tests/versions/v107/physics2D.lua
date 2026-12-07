@@ -93,7 +93,10 @@ function Tests:motion()
     )
     ball.physics:setMass(2)
     ball.physics:applyImpulse({ 20, 0 })
-    self:check(near(ball.physics:getVelocity()[1], 110), 'Impulse respects an explicit mass override')
+    self:check(
+        near(ball.physics:getVelocity()[1], 110),
+        'Impulse respects an explicit mass override'
+    )
     ball.physics:setAngularVelocity(90)
     self:check(
         near(ball.physics:getAngularVelocity(), 90),
@@ -192,7 +195,10 @@ function Tests:collidersAndQueries()
     self:check(#ball.physics.fixtures == 2, 'Multiple Collider2D children form a compound body')
     node.enabled, second.enabled = false, false
     physics:update(0)
-    self:check(#ball.physics.fixtures == 0, 'Disabling every explicit collider removes all fixtures')
+    self:check(
+        #ball.physics.fixtures == 0,
+        'Disabling every explicit collider removes all fixtures'
+    )
     node:destroy()
     second:destroy()
     physics:update(0)

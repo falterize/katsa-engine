@@ -13,10 +13,7 @@ function Registry.register(world, name, definition)
         'Registration requires a nonempty name and definition'
     )
     assert(not world._node.destroyed, 'Cannot register types in a released World3D')
-    assert(
-        not Node.classes[name],
-        'Custom types cannot replace global classes: ' .. name
-    )
+    assert(not Node.classes[name], 'Custom types cannot replace global classes: ' .. name)
     local properties = definition.properties or {}
     assert(Array.is(properties), 'Type properties must be descriptors')
     for key, descriptor in pairs(properties) do

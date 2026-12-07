@@ -220,8 +220,10 @@ function Class:stepMotion(ui, dt)
     local overY = y and moveAxis(self, 'Y', dy + keepY) or 0
     -- Hitting an end without elastic stretch kills the speed on that axis.
     if self.overscroll <= 0 then
-        local atX = self.scrollX <= 0 or self.scrollX >= math.max(0, self.absoluteCanvasSize[1] - self._windowWidth)
-        local atY = self.scrollY <= 0 or self.scrollY >= math.max(0, self.absoluteCanvasSize[2] - self._windowHeight)
+        local atX = self.scrollX <= 0
+            or self.scrollX >= math.max(0, self.absoluteCanvasSize[1] - self._windowWidth)
+        local atY = self.scrollY <= 0
+            or self.scrollY >= math.max(0, self.absoluteCanvasSize[2] - self._windowHeight)
         self._vx = atX and 0 or self._vx
         self._vy = atY and 0 or self._vy
     end

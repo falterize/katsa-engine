@@ -35,7 +35,10 @@ function Module.run(self)
             end
         end
     end
-    self:check(received >= 57, 'unreliable state packets are delivered on loopback (' .. received .. '/60)')
+    self:check(
+        received >= 57,
+        'unreliable state packets are delivered on loopback (' .. received .. '/60)'
+    )
     client:close()
     server:close()
 end

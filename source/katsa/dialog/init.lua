@@ -29,8 +29,9 @@ end
 
 local function supported()
     local system = name()
-    return system == 'Windows' or system == 'Linux' or system == 'OSX'
-        and require('source.katsa.core.native').os() ~= 'Android'
+    return system == 'Windows'
+        or system == 'Linux'
+        or system == 'OSX' and require('source.katsa.core.native').os() ~= 'Android'
 end
 
 -- Normalises the options table; `title` and the texts are always strings.

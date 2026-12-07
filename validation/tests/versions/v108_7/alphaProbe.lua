@@ -17,7 +17,13 @@ local function alphaAt(canvas)
     local data = canvas:newImageData()
     local w, h = data:getWidth(), data:getHeight()
     local out = {}
-    for _, p in ipairs({ { 4, h - 4 }, { w - 4, h - 4 }, { w - 4, h / 2 }, { w / 2, h - 60 }, { w / 2, 4 } }) do
+    for _, p in ipairs({
+        { 4, h - 4 },
+        { w - 4, h - 4 },
+        { w - 4, h / 2 },
+        { w / 2, h - 60 },
+        { w / 2, 4 },
+    }) do
         local _, _, _, a = data:getPixel(math.floor(p[1]), math.floor(p[2]))
         out[#out + 1] = string.format('%.2f', a)
     end
@@ -30,7 +36,8 @@ function Tests:draw()
     if frame == 1 then
         self.host = require('source.runtime.application').new(self.manager, 'windowsLab')
         self.host:load()
-        self.canvas = katsa.graphics.newCanvas(katsa.graphics.getWidth(), katsa.graphics.getHeight())
+        self.canvas =
+            katsa.graphics.newCanvas(katsa.graphics.getWidth(), katsa.graphics.getHeight())
         return
     end
     local lab = self.host.instance or self.host.demo

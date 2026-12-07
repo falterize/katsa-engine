@@ -14,7 +14,10 @@ end
 
 local function map(world)
     world:updateNodes(1 / 60)
-    local nav = world:create('NavMap3D', { areaSize = { 40, 40 }, cellSize = 1, agentRadius = 0, castTop = 10, castBottom = -5 })
+    local nav = world:create(
+        'NavMap3D',
+        { areaSize = { 40, 40 }, cellSize = 1, agentRadius = 0, castTop = 10, castBottom = -5 }
+    )
     nav:bake()
     return nav
 end
@@ -34,9 +37,15 @@ function Tests.run(tester)
     world:create('NavArea3D', { area = 'water', size = { 8, 3, 12 }, position = { 0, 0, 0 } })
     local nav = map(world)
     local from, to = { -10, 0, 0 }, { 10, 0, 0 }
-    tester:check(not detours(nav:findSmoothPath(from, to)), 'unpriced water is walked through (cost 1)')
+    tester:check(
+        not detours(nav:findSmoothPath(from, to)),
+        'unpriced water is walked through (cost 1)'
+    )
     local costs = { areaCosts = { water = 50 } }
-    tester:check(detours(nav:findSmoothPath(from, to, costs)), 'an agent that prices water at 50 walks around it')
+    tester:check(
+        detours(nav:findSmoothPath(from, to, costs)),
+        'an agent that prices water at 50 walks around it'
+    )
     tester:check(
         nav:findSmoothPath({ 0, 0, 0 }, { 10, 0, 0 }, { areaCosts = { water = false } }) ~= nil,
         'a forbidden area does not trap an agent standing in it'
@@ -59,7 +68,10 @@ function Tests.run(tester)
     for _, link in pairs(path and path.links or {}) do
         linked = linked or link.action == 'jump'
     end
-    tester:check(node.state == 'linked' and linked, 'a NavLink3D joins the two sides and routes use it')
+    tester:check(
+        node.state == 'linked' and linked,
+        'a NavLink3D joins the two sides and routes use it'
+    )
     tester:check(
         nav:findSmoothPath(from, to, { actionCosts = { jump = false } }) == nil,
         'an agent that forbids the action finds no route'
@@ -79,7 +91,9 @@ function Tests.run(tester)
     agent:setPosition({ -10, 0, 0 })
     world:updateNodes(1 / 60)
     tester:check(
-        agent._agent.areaCosts.water == 50 and agent._agent.actionCosts.jump == 3 and agent._agent.actionCosts.climb == false,
+        agent._agent.areaCosts.water == 50
+            and agent._agent.actionCosts.jump == 3
+            and agent._agent.actionCosts.climb == false,
         'agent cost texts are parsed per agent'
     )
     local reached, arrived = 0, false
@@ -114,7 +128,10 @@ function Tests.run(tester)
         end
         walk(1 / 20, false)
     end
-    tester:check(advised == 'jump' and landing and landing[1] > 0, 'the agent advises the jump before it reaches the link start')
+    tester:check(
+        advised == 'jump' and landing and landing[1] > 0,
+        'the agent advises the jump before it reaches the link start'
+    )
     local x = agent:getWorldPosition()[1]
     for _ = 1, 10 do
         world:updateNodes(1 / 20)
@@ -128,11 +145,17 @@ function Tests.run(tester)
         world:updateNodes(1 / 20)
         walk(1 / 20, true)
     end
-    tester:check(reached == 1 and arrived and agent:getWorldPosition()[1] > 5, 'after the script jumps the agent reports LinkReached and walks on to its goal')
+    tester:check(
+        reached == 1 and arrived and agent:getWorldPosition()[1] > 5,
+        'after the script jumps the agent reports LinkReached and walks on to its goal'
+    )
     tester:check(agent.fits, 'a small agent fits the baked mesh')
     agent.radius = 40
     world:updateNodes(1 / 20)
-    tester:check(not agent.fits and agent.fitProblem:find('agentRadius'), 'an agent wider than the baked clearance reports that it does not fit')
+    tester:check(
+        not agent.fits and agent.fitProblem:find('agentRadius'),
+        'an agent wider than the baked clearance reports that it does not fit'
+    )
     agent:destroy()
     nav:destroy()
 end

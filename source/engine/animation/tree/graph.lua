@@ -43,7 +43,8 @@ function Graph.build(definition)
         return definition
     end
     local kind = definition.type or (definition.clip ~= nil and 'Animation')
-    local constructor = assert(constructors[kind], 'Unknown animation graph node: ' .. tostring(kind))
+    local constructor =
+        assert(constructors[kind], 'Unknown animation graph node: ' .. tostring(kind))
     local node = constructor(definition, Graph.build)
     node.name = node.name or definition.name
     return node

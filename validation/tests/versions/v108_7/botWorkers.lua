@@ -34,24 +34,47 @@ function Module.run(self)
         got = path or false
     end)
     self:check(got == nil, 'A worker search answers later, not at once')
-    wait(function()
-        return got ~= nil
-    end, 5, function()
-        planner:update()
-    end)
-    local same = got and #got.points == #expected.points and math.abs(got.length - expected.length) < 1e-6
+    wait(
+        function()
+            return got ~= nil
+        end,
+        5,
+        function()
+            planner:update()
+        end
+    )
+    local same = got
+        and #got.points == #expected.points
+        and math.abs(got.length - expected.length) < 1e-6
     self:check(same, 'The worker finds the same route as the main thread')
 
     -- A bot keeps driving without a route until the worker answers, then follows it.
-    local car = { x = 5, y = 0.6, z = 5, heading = 0, speed = 0, nitro = 1, getDriver = function() return false end }
+    local car = {
+        x = 5,
+        y = 0.6,
+        z = 5,
+        heading = 0,
+        speed = 0,
+        nitro = 1,
+        getDriver = function()
+            return false
+        end,
+    }
     local bot = Bot.new(car, { nav = nav, planner = planner })
     bot:plan(75, 0.6, 5)
-    self:check(bot.path == nil and bot.searching == true, 'The bot plans without waiting for the worker')
-    wait(function()
-        return bot.path ~= nil
-    end, 5, function()
-        planner:update()
-    end)
+    self:check(
+        bot.path == nil and bot.searching == true,
+        'The bot plans without waiting for the worker'
+    )
+    wait(
+        function()
+            return bot.path ~= nil
+        end,
+        5,
+        function()
+            planner:update()
+        end
+    )
     self:check(bot.path ~= nil and not bot.searching, 'The worker route reaches the bot')
 
     -- A rebaked map is sent to the worker again.
@@ -64,12 +87,19 @@ function Module.run(self)
     planner:findPath(5, 0, 5, 75, 0, 5, function(path)
         open = path
     end)
-    wait(function()
-        return open ~= nil
-    end, 5, function()
-        planner:update()
-    end)
-    self:check(open and #open.points == 2, 'A changed map is resent: the straight route replaces the detour')
+    wait(
+        function()
+            return open ~= nil
+        end,
+        5,
+        function()
+            planner:update()
+        end
+    )
+    self:check(
+        open and #open.points == 2,
+        'A changed map is resent: the straight route replaces the detour'
+    )
 
     -- A planner that lost its worker answers inline.
     planner.failure = 'test'

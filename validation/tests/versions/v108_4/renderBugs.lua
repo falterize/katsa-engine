@@ -109,7 +109,10 @@ function Tests:draw()
             self:check(r.depthPrepassActive, 'objects scene runs the depth prepass without MSAA')
             self:check(
                 (self.luma.moving or 255) < 125,
-                string.format('moving camera keeps the cubes and floor visible (luma %.1f)', self.luma.moving or -1)
+                string.format(
+                    'moving camera keeps the cubes and floor visible (luma %.1f)',
+                    self.luma.moving or -1
+                )
             )
         end
     elseif step == 40 then

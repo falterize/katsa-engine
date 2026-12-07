@@ -11,11 +11,18 @@ end
 function Tests:update() end
 
 local STEPS = {
-    [30] = function(lab) lab:setSpeed(1) end,
+    [30] = function(lab)
+        lab:setSpeed(1)
+    end,
     [90] = 'walk',
-    [91] = function(lab) lab.tree:set('squat', 1) end,
+    [91] = function(lab)
+        lab.tree:set('squat', 1)
+    end,
     [150] = 'squat',
-    [151] = function(lab) lab.tree:set('squat', 0) lab:wave() end,
+    [151] = function(lab)
+        lab.tree:set('squat', 0)
+        lab:wave()
+    end,
     [166] = 'wave',
     [200] = 'end',
 }
@@ -35,7 +42,9 @@ function Tests:draw()
     elseif step == 'end' then
         katsa.event.quit()
     elseif step then
-        katsa.graphics.captureScreenshot((os.getenv('KATSA_SHOT') or 'tmp/tree') .. '/' .. step .. '.png')
+        katsa.graphics.captureScreenshot(
+            (os.getenv('KATSA_SHOT') or 'tmp/tree') .. '/' .. step .. '.png'
+        )
     end
 end
 

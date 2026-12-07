@@ -42,7 +42,10 @@ local function smoke(test)
     scene.workspace:toggle(false)
     scene.root:find('World3D/World2D'):layout()
     local j, c = scene.controls.joystick, scene.controls.camera
-    local scale, ox, oy = scene.root:find('World3D/World2D').scale, scene.root:find('World3D/World2D').offsetX, scene.root:find('World3D/World2D').offsetY
+    local scale, ox, oy =
+        scene.root:find('World3D/World2D').scale,
+        scene.root:find('World3D/World2D').offsetX,
+        scene.root:find('World3D/World2D').offsetY
     local jx, jy = ox + j.x * scale, oy + j.y * scale
     local cx, cy = ox + (c.x + c.width * 0.8) * scale, oy + (c.y + c.height * 0.7) * scale
     scene.input:press('move-finger', jx, jy)

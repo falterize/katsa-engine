@@ -92,8 +92,12 @@ local function fboFor(canvases, options)
         local point = depth._info.stencil and E.DEPTH_STENCIL_ATTACHMENT or E.DEPTH_ATTACHMENT
         depth:_attachTo(point)
     elseif first and (options.stencil or options.depth) then
-        gl.glFramebufferRenderbuffer(E.FRAMEBUFFER, E.DEPTH_STENCIL_ATTACHMENT, E.RENDERBUFFER,
-            sharedDepthStencil(first._pw, first._ph, first._msaa))
+        gl.glFramebufferRenderbuffer(
+            E.FRAMEBUFFER,
+            E.DEPTH_STENCIL_ATTACHMENT,
+            E.RENDERBUFFER,
+            sharedDepthStencil(first._pw, first._ph, first._msaa)
+        )
     end
     local status = gl.glCheckFramebufferStatus(E.FRAMEBUFFER)
     if status ~= E.FRAMEBUFFER_COMPLETE then
@@ -207,18 +211,26 @@ function G.setCanvasInternal(canvases, options)
         for _, c in ipairs(canvases) do
             assert(c._kind == 'canvas', 'setCanvas expects Canvas objects')
             assert(not c._depth, 'Depth canvases can only be used as the depthstencil target')
-            assert(c._pw == first._pw and c._ph == first._ph,
-                'All canvases must have the same pixel dimensions')
+            assert(
+                c._pw == first._pw and c._ph == first._ph,
+                'All canvases must have the same pixel dimensions'
+            )
             assert(c._msaa == first._msaa, 'All canvases must have the same MSAA value')
         end
-        assert(#canvases <= Core.limits.multicanvas,
-            'This system can\'t simultaneously render to that many canvases')
+        assert(
+            #canvases <= Core.limits.multicanvas,
+            "This system can't simultaneously render to that many canvases"
+        )
         local depth = options.depthstencil
         if depth and canvases[1] then
-            assert(depth._pw == first._pw and depth._ph == first._ph,
-                'The depthstencil canvas must match the canvas size')
-            assert(depth._msaa == first._msaa,
-                'The depthstencil canvas must have the same MSAA value as the color canvas')
+            assert(
+                depth._pw == first._pw and depth._ph == first._ph,
+                'The depthstencil canvas must match the canvas size'
+            )
+            assert(
+                depth._msaa == first._msaa,
+                'The depthstencil canvas must have the same MSAA value as the color canvas'
+            )
         end
         local fbo, status = fboFor(canvases, options)
         if not fbo then
@@ -284,8 +296,22 @@ local formatProbe = {}
 function G.getCanvasFormats(readable)
     State.requireReady()
     local names = {
-        'normal', 'rgba8', 'srgb', 'r8', 'rg8', 'rgba16f', 'rgba32f', 'r16f', 'r32f', 'rg16f',
-        'rgb10a2', 'depth16', 'depth24', 'depth32f', 'depth24stencil8', 'depth32fstencil8',
+        'normal',
+        'rgba8',
+        'srgb',
+        'r8',
+        'rg8',
+        'rgba16f',
+        'rgba32f',
+        'r16f',
+        'r32f',
+        'rg16f',
+        'rgb10a2',
+        'depth16',
+        'depth24',
+        'depth32f',
+        'depth24stencil8',
+        'depth32fstencil8',
         'stencil8',
     }
     local out = {}

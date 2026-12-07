@@ -19,7 +19,10 @@ function Module.run(self)
     self:check(layers:suppresses('Pixel', 'Default3D'), 'a higher non-interacting layer suppresses')
     self:check(not layers:suppresses('Default3D', 'Pixel'), 'a lower layer never suppresses upward')
     layers:rename('Pixel', 'Retro')
-    self:check(layers:priority('Retro') == 20 and not layers:interacts('Retro', 'Default3D'), 'rename keeps priority and links')
+    self:check(
+        layers:priority('Retro') == 20 and not layers:interacts('Retro', 'Default3D'),
+        'rename keeps priority and links'
+    )
     layers:remove('Retro')
     self:check(layers.priorities.Retro == nil, 'a layer can be removed')
 end

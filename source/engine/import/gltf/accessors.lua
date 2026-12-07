@@ -65,14 +65,19 @@ function Accessors.create(document, binary)
         if a.sparse then
             local sparse = a.sparse
             local indexType = types[sparse.indices.componentType]
-            local indexSize = assert(formats[sparse.indices.componentType], 'Bad sparse index type')[2]
+            local indexSize =
+                assert(formats[sparse.indices.componentType], 'Bad sparse index type')[2]
             local indexView = assert(document.bufferViews[sparse.indices.bufferView + 1])
             local valueView = assert(document.bufferViews[sparse.values.bufferView + 1])
             local indexStart = (indexView.byteOffset or 0) + (sparse.indices.byteOffset or 0)
             local valueStart = (valueView.byteOffset or 0) + (sparse.values.byteOffset or 0)
-            assert(indexStart + sparse.count * indexSize <= #binary, 'GLB sparse indices exceed buffer')
+            assert(
+                indexStart + sparse.count * indexSize <= #binary,
+                'GLB sparse indices exceed buffer'
+            )
             assert(valueStart + sparse.count * row <= #binary, 'GLB sparse values exceed buffer')
-            local indices = ffi.cast(indexType .. '*', ffi.cast('const uint8_t*', binary) + indexStart)
+            local indices =
+                ffi.cast(indexType .. '*', ffi.cast('const uint8_t*', binary) + indexStart)
             local values = ffi.cast('const uint8_t*', binary) + valueStart
             for i = 0, sparse.count - 1 do
                 local target = tonumber(indices[i])

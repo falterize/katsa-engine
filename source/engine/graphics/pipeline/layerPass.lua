@@ -72,7 +72,10 @@ function LayerPass.get(ui, main, mask)
         local world = main.world
         -- Drawing marks the world as drawn by this renderer and camera; the main renderer's frame
         -- cache and the interface still belong to the main pass.
-        local owner, revision, shadows = world._renderDependencyOwner, world._renderDependencyRevision, world._shadowDependencyRevision
+        local owner, revision, shadows =
+            world._renderDependencyOwner,
+            world._renderDependencyRevision,
+            world._shadowDependencyRevision
         local camera, active = world._materialCamera, world._activeRenderer
         pass.color = renderer:draw(world, pass.proxy, main.time, true)
         world._renderDependencyOwner, world._renderDependencyRevision = owner, revision

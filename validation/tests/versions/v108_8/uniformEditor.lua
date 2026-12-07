@@ -37,7 +37,10 @@ function Module.run(self)
     )
     local ok, message = amplitude.apply('3')
     self:check(not ok and message:find('0..2', 1, true), 'A value outside hint_range is rejected')
-    self:check(amplitude.apply('1.5') and node.uniforms.amplitude == 1.5, 'A value inside the range is stored')
+    self:check(
+        amplitude.apply('1.5') and node.uniforms.amplitude == 1.5,
+        'A value inside the range is stored'
+    )
     local red = popup.rows['glow r']
     self:check(not red.apply('2'), 'Colour channels stay within 0..1')
     self:check(
@@ -51,7 +54,8 @@ function Module.run(self)
         'spatial'
     )
     self:check(
-        enum.uniforms[1].hints.hint_enum[1] == 'Soft' and enum.uniforms[1].hints.hint_enum[2] == 'Hard',
+        enum.uniforms[1].hints.hint_enum[1] == 'Soft'
+            and enum.uniforms[1].hints.hint_enum[2] == 'Hard',
         'hint_enum keeps its option names'
     )
 end

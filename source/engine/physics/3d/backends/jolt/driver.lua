@@ -88,7 +88,11 @@ function World.new(physics, settings)
     Timing.stop('jolt world: layer tables', stage, 'world')
     stage = Timing.start()
     self.system = assert(C.JPH_PhysicsSystem_Create(config))
-    Timing.stop('jolt world: PhysicsSystem_Create', stage, ('maxBodies %d'):format(config.maxBodies))
+    Timing.stop(
+        'jolt world: PhysicsSystem_Create',
+        stage,
+        ('maxBodies %d'):format(config.maxBodies)
+    )
     stage = Timing.start()
     self.interface = C.JPH_PhysicsSystem_GetBodyInterface(self.system)
     self.narrow, self.broad =
@@ -98,7 +102,11 @@ function World.new(physics, settings)
     stage = Timing.start()
     self.jobs = Jobs.create(self, settings, callbacks)
     Timing.stop('jolt world: job system and threads', stage, 'world')
-    katsa.log.write('log', ('jolt world: %d worker threads'):format(settings.workerThreads or self.workerThreads or 0), 'load')
+    katsa.log.write(
+        'log',
+        ('jolt world: %d worker threads'):format(settings.workerThreads or self.workerThreads or 0),
+        'load'
+    )
     stage = Timing.start()
     worlds[self.token] = self
     self.listener =

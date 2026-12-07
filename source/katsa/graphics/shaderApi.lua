@@ -31,8 +31,11 @@ function G.validateShader(gles, code, vertex)
     local source = code or vertex
     if gles then
         local FS = require('source.katsa.core.filesystem')
-        if type(source) == 'string' and not source:find('\n', 1,
-            true) and FS.getInfo(source, 'file') then
+        if
+            type(source) == 'string'
+            and not source:find('\n', 1, true)
+            and FS.getInfo(source, 'file')
+        then
             source = FS.read(source)
         end
         local translated, message = Translator.translate(source, { target = 'es' })

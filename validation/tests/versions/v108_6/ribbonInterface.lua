@@ -18,8 +18,20 @@ function Module.run(self)
     ui.content = {}
     local state = {
         scene = { ui = ui, input = { reset = function() end } },
-        single = { width = 0.9, lifetime = 1.4, maxLength = 0, clear = function(node) node.cleared = true end },
-        dual = { faceCamera = false, clear = function(node) node.cleared = true end },
+        single = {
+            width = 0.9,
+            lifetime = 1.4,
+            maxLength = 0,
+            clear = function(node)
+                node.cleared = true
+            end,
+        },
+        dual = {
+            faceCamera = false,
+            clear = function(node)
+                node.cleared = true
+            end,
+        },
         beam = { textureMode = 'Wrap', lightEmission = 1 },
         shade = { castShadow = true, receiveShadow = true, lightInfluence = 1 },
     }
@@ -38,7 +50,10 @@ function Module.run(self)
     press('Beam texture')
     self:check(state.beam.textureMode == 'Stretch', 'the beam texture mode cycles')
     local shadow = press('Cast shadow')
-    self:check(state.shade.castShadow == false and shadow.text == 'Cast shadow: off', 'a boolean button toggles and relabels')
+    self:check(
+        state.shade.castShadow == false and shadow.text == 'Cast shadow: off',
+        'a boolean button toggles and relabels'
+    )
     press('Clear trails')
     self:check(state.single.cleared and state.dual.cleared, 'the clear button resets both trails')
 end

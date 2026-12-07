@@ -29,7 +29,17 @@ function Tests:draw()
         local w, h = katsa.window.getSize()
         local gw, gh = katsa.graphics.getDimensions()
         local layout = katsa.window.getContentLayout()
-        print('OVERSCAN window', w, h, 'game', gw, gh, 'rect', layout and layout.rx, layout and layout.rw)
+        print(
+            'OVERSCAN window',
+            w,
+            h,
+            'game',
+            gw,
+            gh,
+            'rect',
+            layout and layout.rx,
+            layout and layout.rw
+        )
     end
     if os.getenv('KATSA_RUN') then
         state:start()
@@ -48,8 +58,14 @@ function Tests:draw()
                 shots = shots + 1
                 katsa.graphics.captureScreenshot('tmp/pixels' .. shots .. '.png')
                 print('PIXELS', frame, katsa.graphics.getDimensions())
-                local ui = scene._ui or (scene.package and scene.package.instance and scene.package.instance._ui)
-                print('UI', ui and ui.width, ui and ui.scale, katsa.window.getContentLayout() and katsa.window.getContentLayout().layoutScale)
+                local ui = scene._ui
+                    or (scene.package and scene.package.instance and scene.package.instance._ui)
+                print(
+                    'UI',
+                    ui and ui.width,
+                    ui and ui.scale,
+                    katsa.window.getContentLayout() and katsa.window.getContentLayout().layoutScale
+                )
             end
             katsa.graphics.present()
         end

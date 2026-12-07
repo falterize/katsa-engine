@@ -66,7 +66,8 @@ function MorphTargets.part(data, shared, vertices, origin)
     }
     for i, v in ipairs(vertices) do
         local at = i * 3 - 3
-        part.basePosition[at], part.basePosition[at + 1], part.basePosition[at + 2] = v[1], v[2], v[3]
+        part.basePosition[at], part.basePosition[at + 1], part.basePosition[at + 2] =
+            v[1], v[2], v[3]
         part.baseNormal[at], part.baseNormal[at + 1], part.baseNormal[at + 2] = v[6], v[7], v[8]
     end
     for t = 1, shared.count do

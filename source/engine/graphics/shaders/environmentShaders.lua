@@ -41,7 +41,11 @@ end
 -- The first enabled Shader3D of the given type ('sky' or 'fog'), or nil.
 function EnvironmentShaders.find(world, kind)
     for _, node in ipairs(world.shaderNodes or {}) do
-        if node.enabled ~= false and node.shaderPath ~= '' and EnvironmentShaders.kind(world, node) == kind then
+        if
+            node.enabled ~= false
+            and node.shaderPath ~= ''
+            and EnvironmentShaders.kind(world, node) == kind
+        then
             return node
         end
     end
@@ -79,7 +83,8 @@ function EnvironmentShaders.send(shader, program, node)
         end
         if value ~= nil and shader:hasUniform(compiled) then
             if meta.info.sampler then
-                value = Samplers.resolve((node._world or node._sceneWorld).resources, value, meta.info)
+                value =
+                    Samplers.resolve((node._world or node._sceneWorld).resources, value, meta.info)
                 if value then
                     shader:send(compiled, value)
                 end

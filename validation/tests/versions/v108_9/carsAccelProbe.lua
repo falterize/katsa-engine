@@ -25,7 +25,10 @@ function Module.run(self)
     local scene = require('source.runtime.application').new(self.manager, 'multiplayerCars')
     scene:load()
     local Session = getmetatable(scene.demo).__index
-    local host = Session.ServerHost.new(scene.world.resources, { port = 47900 + math.floor(os.clock() * 1000) % 90, name = 'Probe', bot = false })
+    local host = Session.ServerHost.new(
+        scene.world.resources,
+        { port = 47900 + math.floor(os.clock() * 1000) % 90, name = 'Probe', bot = false }
+    )
     host:start()
     local game = host.game
     local model, netId = game:spawnCar({ x = 0, z = -40, heading = 0 })
@@ -34,7 +37,13 @@ function Module.run(self)
     end
     local body = game.bodies[netId]
     local config = model.config
-    print(('CONFIG acceleration=%s maxSpeed=%s brake=%s'):format(config.acceleration, config.maxSpeed, config.brake))
+    print(
+        ('CONFIG acceleration=%s maxSpeed=%s brake=%s'):format(
+            config.acceleration,
+            config.maxSpeed,
+            config.brake
+        )
+    )
     local elapsed, steps = 0, 0
     local marks = { [0.5] = true, [1] = true, [2] = true, [3] = true, [4] = true, [6] = true }
     local start = body.model.z
@@ -46,7 +55,15 @@ function Module.run(self)
         for mark in pairs(marks) do
             if elapsed >= mark and marks[mark] then
                 marks[mark] = nil
-                print(('ACCEL t=%.1fs speed=%.2f m/s (%.0f km/h) travelled=%.1f m physicsSteps=%d'):format(mark, model.speed, model.speed * 3.6, model.z - start, steps))
+                print(
+                    ('ACCEL t=%.1fs speed=%.2f m/s (%.0f km/h) travelled=%.1f m physicsSteps=%d'):format(
+                        mark,
+                        model.speed,
+                        model.speed * 3.6,
+                        model.z - start,
+                        steps
+                    )
+                )
             end
         end
     end
@@ -110,7 +127,13 @@ function Module.runClient(self, scene, keepScale)
         approach = math.max(approach, car.speed)
         if speedDummy > 0.5 and not hit then
             hit = true
-            print(('HIT t=%.2f playerSpeedBefore=%.2f dummySpeed=%.2f'):format(elapsed, approach, speedDummy))
+            print(
+                ('HIT t=%.2f playerSpeedBefore=%.2f dummySpeed=%.2f'):format(
+                    elapsed,
+                    approach,
+                    speedDummy
+                )
+            )
         end
         c0 = c0 + (clientPhysics.stats.steps or 0)
         s0 = s0 + (serverPhysics.stats.steps or 0)
@@ -118,7 +141,16 @@ function Module.runClient(self, scene, keepScale)
             if elapsed >= mark and marks[mark] then
                 marks[mark] = nil
                 print(('PEAK dummySpeed=%.2f playerTop=%.2f'):format(peak, approach))
-                print(('CLIENT t=%.1fs speed=%.2f m/s travelled=%.1f m clientSteps=%d serverSteps=%d frames=%d'):format(mark, car.speed, math.sqrt((car.z - z0) ^ 2 + (car.x - x0) ^ 2), c0, s0, math.floor(elapsed * 60 + 0.5)))
+                print(
+                    ('CLIENT t=%.1fs speed=%.2f m/s travelled=%.1f m clientSteps=%d serverSteps=%d frames=%d'):format(
+                        mark,
+                        car.speed,
+                        math.sqrt((car.z - z0) ^ 2 + (car.x - x0) ^ 2),
+                        c0,
+                        s0,
+                        math.floor(elapsed * 60 + 0.5)
+                    )
+                )
             end
         end
     end
@@ -133,7 +165,12 @@ function Module.runPush(self)
     Module.scale = 4
     local peak = Module.runClient(self, scene, true)
     Module.scale = 1
-    self:check(peak and peak < 12, 'A car hit by a stand-in car at time scale 4 is not launched (peak ' .. tostring(peak) .. ' m/s)')
+    self:check(
+        peak and peak < 12,
+        'A car hit by a stand-in car at time scale 4 is not launched (peak '
+            .. tostring(peak)
+            .. ' m/s)'
+    )
 end
 
 return Module

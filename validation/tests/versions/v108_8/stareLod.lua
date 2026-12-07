@@ -50,7 +50,10 @@ function Module.run(self)
         fade = fade + (group.fadeTime > 0 and 1 or 0)
         assert(group.billboardImage ~= '', 'every demo tree ends in a billboard')
     end
-    self:check(hard == 7 and fade == 7, 'The demo has a row with a hard switch and a row with a fade')
+    self:check(
+        hard == 7 and fade == 7,
+        'The demo has a row with a hard switch and a row with a fade'
+    )
     demo:setReach(40)
     local first = demo.groups[1]
     self:check(
@@ -73,11 +76,17 @@ function Module.run(self)
     end
     effect.enabled = true
     render(scene)
-    self:check(effect.enabled and render(scene) ~= nil, 'Switching Datamosh on renders without errors')
+    self:check(
+        effect.enabled and render(scene) ~= nil,
+        'Switching Datamosh on renders without errors'
+    )
     scene.input.keyHandler('f8')
     local pinned = effect.uniforms.pin
     scene.input.keyHandler('f8')
-    self:check(pinned == 1 and effect.uniforms.pin == 0, 'F8 pins the frame for the Datamosh and releases it')
+    self:check(
+        pinned == 1 and effect.uniforms.pin == 0,
+        'F8 pins the frame for the Datamosh and releases it'
+    )
     render(scene)
     scene:release()
 end

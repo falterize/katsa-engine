@@ -162,7 +162,11 @@ function Class:descriptor(body)
             self.status = tostring(parts)
             return self._descriptor, self._descriptorKey or signature .. ':invalid'
         end
-        signature = signature .. key .. self.collisionLevel .. self.maxTriangles .. self:decompositionKey()
+        signature = signature
+            .. key
+            .. self.collisionLevel
+            .. self.maxTriangles
+            .. self:decompositionKey()
         if signature ~= self._descriptorKey then
             local success, descriptor = pcall(builder.build, self, body, parts)
             if not success then

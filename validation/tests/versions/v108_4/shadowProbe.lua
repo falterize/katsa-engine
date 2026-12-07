@@ -15,7 +15,12 @@ function Tests:update()
         require('jit.p').start('Fl1i1', os.getenv('KATSA_PROF'))
     end
     if self.frame == 1 then
-        self.scene = assert(self.manager:switch(require('source.runtime.game').new, os.getenv('KATSA_SCENE') or 'animationPhysicsLab'))
+        self.scene = assert(
+            self.manager:switch(
+                require('source.runtime.game').new,
+                os.getenv('KATSA_SCENE') or 'animationPhysicsLab'
+            )
+        )
     end
 end
 
@@ -29,8 +34,16 @@ function Tests:draw()
     end
     if self.frame == 30 and scene and scene.world then
         local sh = scene.world.environment.shadows
-        for env, key in pairs({ KATSA_BIAS = 'bias', KATSA_NBIAS = 'normalBias', KATSA_RES = 'resolution', KATSA_DIST = 'distance', KATSA_SAMPLES = 'filterSamples' }) do
-            if os.getenv(env) then sh[key] = tonumber(os.getenv(env)) end
+        for env, key in pairs({
+            KATSA_BIAS = 'bias',
+            KATSA_NBIAS = 'normalBias',
+            KATSA_RES = 'resolution',
+            KATSA_DIST = 'distance',
+            KATSA_SAMPLES = 'filterSamples',
+        }) do
+            if os.getenv(env) then
+                sh[key] = tonumber(os.getenv(env))
+            end
         end
     end
     if self.frame == 40 and os.getenv('KATSA_NOSHADOW') and scene and scene.world then
@@ -41,13 +54,19 @@ function Tests:draw()
     end
     if self.frame >= 30 and os.getenv('KATSA_CAM') and scene and scene.camera then
         local c = {}
-        for v in os.getenv('KATSA_CAM'):gmatch('[^,]+') do c[#c + 1] = tonumber(v) end
+        for v in os.getenv('KATSA_CAM'):gmatch('[^,]+') do
+            c[#c + 1] = tonumber(v)
+        end
         scene.camera.position = { c[1], c[2], c[3] }
-        if c[4] then scene.camera.rotation = { c[4], c[5], 0 } end
+        if c[4] then
+            scene.camera.rotation = { c[4], c[5], 0 }
+        end
     end
     if self.frame == 32 and os.getenv('KATSA_KEYS') and scene then
         -- KATSA_KEYS="f3,f9": press scene hotkeys (tool windows) before the capture.
-        for key in os.getenv('KATSA_KEYS'):gmatch('[^,]+') do scene:keypressed(key) end
+        for key in os.getenv('KATSA_KEYS'):gmatch('[^,]+') do
+            scene:keypressed(key)
+        end
     end
     if self.frame == 33 and os.getenv('KATSA_EXEC') and scene then
         -- KATSA_EXEC="lua code": runs with `scene` in scope (state of a scene: scene.package.instance).
@@ -56,17 +75,31 @@ function Tests:draw()
     if self.frame == 30 and os.getenv('KATSA_DENSITY') and scene and scene.world then
         scene.world.environment.render.renderDensity = tonumber(os.getenv('KATSA_DENSITY'))
     end
-    if self.frame == 30 and os.getenv('KATSA_ADJUST2D') and scene and scene.root:find('World3D/World2D') then
+    if
+        self.frame == 30
+        and os.getenv('KATSA_ADJUST2D')
+        and scene
+        and scene.root:find('World3D/World2D')
+    then
         -- KATSA_ADJUST2D="brightness,contrast,saturation": World2D Adjustments for the capture.
         local v, adjust = {}, scene.root:find('World3D/World2D').environment.adjustments
-        for n in os.getenv('KATSA_ADJUST2D'):gmatch('[^,]+') do v[#v + 1] = tonumber(n) end
-        adjust.enabled, adjust.brightness, adjust.contrast, adjust.saturation = true, v[1], v[2], v[3]
+        for n in os.getenv('KATSA_ADJUST2D'):gmatch('[^,]+') do
+            v[#v + 1] = tonumber(n)
+        end
+        adjust.enabled, adjust.brightness, adjust.contrast, adjust.saturation =
+            true, v[1], v[2], v[3]
     end
     if self.frame == 30 and os.getenv('KATSA_POST') and scene and scene.world then
         -- KATSA_POST="glow,ssao,dof,adjust,vfog,fxaa": switch effects on for the capture.
         local e = scene.world.environment
         for name in os.getenv('KATSA_POST'):gmatch('[^,]+') do
-            local section = ({ glow = 'glow', ssao = 'ssao', dof = 'depthOfField', adjust = 'adjustments', vfog = 'fog' })[name]
+            local section = ({
+                glow = 'glow',
+                ssao = 'ssao',
+                dof = 'depthOfField',
+                adjust = 'adjustments',
+                vfog = 'fog',
+            })[name]
             if section then
                 e[section].enabled = true
                 if name == 'vfog' then
@@ -91,12 +124,16 @@ function Tests:draw()
     end
     if self.frame == 40 and os.getenv('KATSA_NOCAST') and scene and scene.world then
         for _, o in ipairs(scene.world.objects) do
-            if o.skin then o.castShadow = false end
+            if o.skin then
+                o.castShadow = false
+            end
         end
     end
     if self.frame == 40 and os.getenv('KATSA_NORECV') and scene and scene.world then
         for _, o in ipairs(scene.world.objects) do
-            if o.skin then o.receiveShadow = false end
+            if o.skin then
+                o.receiveShadow = false
+            end
         end
     end
     if self.frame == 40 and os.getenv('KATSA_FREEZE') and scene and scene.world then
@@ -109,11 +146,26 @@ function Tests:draw()
                 local parts = {}
                 if sa then
                     for k, v in pairs(sa) do
-                        parts[#parts + 1] = k .. '=' .. tostring(type(v) == 'table' and ('{' .. tostring(v[1]) .. ',' .. tostring(v[2]) .. '}') or v)
+                        parts[#parts + 1] = k
+                            .. '='
+                            .. tostring(
+                                type(v) == 'table'
+                                        and ('{' .. tostring(v[1]) .. ',' .. tostring(v[2]) .. '}')
+                                    or v
+                            )
                     end
                     table.sort(parts)
                 end
-                print(('SURF f%d %s shadows=%s pending=%s color=%s | %s'):format(self.frame, tostring(o.name), tostring(scene.world.environment.shadows.enabled), tostring(o._appearancePending), tostring(o.color and (o.color[1] .. ',' .. o.color[2] .. ',' .. o.color[3])), table.concat(parts, ' ')))
+                print(
+                    ('SURF f%d %s shadows=%s pending=%s color=%s | %s'):format(
+                        self.frame,
+                        tostring(o.name),
+                        tostring(scene.world.environment.shadows.enabled),
+                        tostring(o._appearancePending),
+                        tostring(o.color and (o.color[1] .. ',' .. o.color[2] .. ',' .. o.color[3])),
+                        table.concat(parts, ' ')
+                    )
+                )
             end
         end
     end
@@ -139,7 +191,13 @@ function Tests:draw()
         local files = katsa.filesystem.getDirectoryItems('stats-logs')
         print('EXPORT files', #files, files[#files], 'showStats', tostring(scene.showStats))
     end
-    if os.getenv('KATSA_DATA') and self.frame >= 60 and self.frame < 76 and scene and scene.world then
+    if
+        os.getenv('KATSA_DATA')
+        and self.frame >= 60
+        and self.frame < 76
+        and scene
+        and scene.world
+    then
         local r = scene.world._activeRenderer
         local sh = r and r.shadows
         if sh then
@@ -148,14 +206,28 @@ function Tests:draw()
                 local d = sh.lightData[i]
                 out[#out + 1] = ('%s/%s'):format(tostring(d[1]), tostring(d[3]))
             end
-            print(('DATA f%d gen=%s upd=%s pend=%s %s'):format(self.frame, tostring(sh.generation), tostring(sh.updatedFaces), tostring(sh.pendingFaces), table.concat(out, ' ')))
+            print(
+                ('DATA f%d gen=%s upd=%s pend=%s %s'):format(
+                    self.frame,
+                    tostring(sh.generation),
+                    tostring(sh.updatedFaces),
+                    tostring(sh.pendingFaces),
+                    table.concat(out, ' ')
+                )
+            )
         end
     end
-    if self.frame >= 60 and self.frame < 76 + (tonumber(os.getenv('KATSA_FRAMES')) or 0) and dir then
+    if
+        self.frame >= 60
+        and self.frame < 76 + (tonumber(os.getenv('KATSA_FRAMES')) or 0)
+        and dir
+    then
         katsa.graphics.captureScreenshot(('%s/f%02d.png'):format(dir, self.frame - 60))
     elseif self.frame == 70 and os.getenv('KATSA_LOADS') then
         local l = self.manager.profiler.loading
-        for _, ph in ipairs(l.phases) do print(('LOAD %-40s %7.1f ms'):format(ph.name, ph.ms)) end
+        for _, ph in ipairs(l.phases) do
+            print(('LOAD %-40s %7.1f ms'):format(ph.name, ph.ms))
+        end
         print(('LOAD total %.1f ms'):format(l.total or 0))
     elseif self.frame == 75 and os.getenv('KATSA_PROF') then
         require('jit.p').stop()
@@ -164,9 +236,17 @@ function Tests:draw()
         print(('UIMS stats=%s ui=%.2f'):format(tostring(sc.showStats), sc.uiMilliseconds or -1))
     elseif self.frame == 76 and COUNTS then
         local list = {}
-        for k, v in pairs(COUNTS) do list[#list + 1] = { k, v } end
-        table.sort(list, function(a, b) return a[2] > b[2] end)
-        for i = 1, 12 do if list[i] then print('COUNT', list[i][2], list[i][1]) end end
+        for k, v in pairs(COUNTS) do
+            list[#list + 1] = { k, v }
+        end
+        table.sort(list, function(a, b)
+            return a[2] > b[2]
+        end)
+        for i = 1, 12 do
+            if list[i] then
+                print('COUNT', list[i][2], list[i][1])
+            end
+        end
     elseif self.frame >= 80 + (tonumber(os.getenv('KATSA_FRAMES')) or 0) then
         print('PASSED probe')
         katsa.event.quit()

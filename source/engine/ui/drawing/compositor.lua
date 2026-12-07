@@ -92,9 +92,8 @@ end
 
 local function adjustShader(ui, values)
     if not ui._adjustShader then
-        ui._adjustShader = ui.resources:own(
-            (Programs.compile('assets/shaders/engine/post/adjust2D.glsl'))
-        )
+        ui._adjustShader =
+            ui.resources:own((Programs.compile('assets/shaders/engine/post/adjust2D.glsl')))
     end
     ui._adjustShader:send('adjust', { values.brightness, values.contrast, values.saturation })
     return ui._adjustShader

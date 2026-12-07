@@ -22,7 +22,7 @@ local MENU_KEYS = { 'id', 'category', 'tags', 'description' }
 -- its world (see docs/book/conf.md). Reporting them beats silently ignoring them.
 local REMOVED_KEYS = {
     layoutVersion = 'the layout is always the current one',
-    catalog = 'scenes are found in the project\'s scenes folder',
+    catalog = "scenes are found in the project's scenes folder",
     gravity = 'pass it to createPhysics2D / createPhysics3D',
     gravityDirection = 'pass it to createPhysics2D / createPhysics3D',
     physics = 'pass options (and `backend`) to scene:createPhysics3D',

@@ -152,8 +152,7 @@ function RenderPreparation.install(Renderer)
                     o._renderOpacity < 1
                     or o.blend
                     or o._surfaceBlend
-                    or o._resolvedMaterial
-                        and (o._resolvedMaterial.blend or o._resolvedMaterial.needsScene)
+                    or o._resolvedMaterial and (o._resolvedMaterial.blend or o._resolvedMaterial.needsScene)
                     or (readValue(o.color)[4] or 1) < 1
                 )
                         and self.transparent
@@ -234,7 +233,8 @@ function RenderPreparation.install(Renderer)
         if not wire and (world.particles or world.ribbons) then
             local objects = self.shadowObjects
             if world.particles then
-                objects = require('source.engine.particles.3d.shadows').prepare(world, camera, objects)
+                objects =
+                    require('source.engine.particles.3d.shadows').prepare(world, camera, objects)
             else
                 objects = objects or {}
                 for i = #objects, 1, -1 do

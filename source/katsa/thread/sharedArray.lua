@@ -39,9 +39,13 @@ local function wrap(library, handle, ctype, count)
     }, SharedArray)
     rawset(self, 'data', ffi.cast(ctype .. '*', library.kt_shared_data(handle)))
     -- The collector releases the reference when the Lua object goes away.
-    rawset(self, '_guard', ffi.gc(ffi.cast('void*', handle), function(pointer)
-        library.kt_shared_release(pointer)
-    end))
+    rawset(
+        self,
+        '_guard',
+        ffi.gc(ffi.cast('void*', handle), function(pointer)
+            library.kt_shared_release(pointer)
+        end)
+    )
     return self
 end
 

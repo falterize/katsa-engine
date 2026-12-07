@@ -104,14 +104,13 @@ function Editor.open(popup, property)
 
     local function refresh()
         local point = points[graph.selected]
-        selectedLabel.text =
-            string.format(
-                'Point %d / %d | time %s%s',
-                graph.selected,
-                #points,
-                timeText(point.time),
-                seconds and ' s' or ''
-            )
+        selectedLabel.text = string.format(
+            'Point %d / %d | time %s%s',
+            graph.selected,
+            #points,
+            timeText(point.time),
+            seconds and ' s' or ''
+        )
         if timeInput.text then
             timeInput.text = timeText(point.time)
         end
@@ -126,26 +125,31 @@ function Editor.open(popup, property)
         popup.ui:invalidate()
     end
     local change = graph:connect('changed', refresh)
-    timeInput = popup:input(seconds and 'Time (s)' or 'Time 0..1', timeText(points[1].time), 308, function(text)
-        local ok, err = commit(function()
-            local typed = tonumber(text)
-            assert(typed, 'Enter a number')
-            local time = seconds and Timeline.fromSeconds(target, typed) or typed
-            -- Typing a later time for the last point lengthens the animation.
-            if seconds and graph.selected == #points and time > 1 then
-                Timeline.setDuration(target, math.min(typed, Timeline.MAX_DURATION + 1))
-                time = 1
+    timeInput = popup:input(
+        seconds and 'Time (s)' or 'Time 0..1',
+        timeText(points[1].time),
+        308,
+        function(text)
+            local ok, err = commit(function()
+                local typed = tonumber(text)
+                assert(typed, 'Enter a number')
+                local time = seconds and Timeline.fromSeconds(target, typed) or typed
+                -- Typing a later time for the last point lengthens the animation.
+                if seconds and graph.selected == #points and time > 1 then
+                    Timeline.setDuration(target, math.min(typed, Timeline.MAX_DURATION + 1))
+                    time = 1
+                end
+                Model.time(points, graph.selected, time)
+                if seconds then
+                    Timeline.fit(target)
+                end
+            end)
+            if ok then
+                refresh()
             end
-            Model.time(points, graph.selected, time)
-            if seconds then
-                Timeline.fit(target)
-            end
-        end)
-        if ok then
-            refresh()
+            return ok, err
         end
-        return ok, err
-    end)
+    )
     local slider = popup.ui:slider({
         position = { 0, 8, 0, 350 },
         size = { 1, -16, 0, 30 },
@@ -158,10 +162,7 @@ function Editor.open(popup, property)
         if index == 1 or index == #points then
             return
         end
-        v = math.max(
-            points[index - 1].time + 0.0001,
-            math.min(points[index + 1].time - 0.0001, v)
-        )
+        v = math.max(points[index - 1].time + 0.0001, math.min(points[index + 1].time - 0.0001, v))
         commit(function()
             Model.time(points, index, v)
         end)

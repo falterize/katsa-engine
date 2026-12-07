@@ -37,7 +37,10 @@ function Attributes.set(self, name, value)
     check(self, name)
     local values = self._attributes
     if value == nil then
-        if values and values[name] ~= nil or self._attributeSlots and self._attributeSlots[name] then
+        if
+            values and values[name] ~= nil
+            or self._attributeSlots and self._attributeSlots[name]
+        then
             if values then
                 values[name] = nil
             end

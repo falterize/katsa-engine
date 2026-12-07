@@ -119,8 +119,16 @@ end
 
 function Fixture:rayCast(x1, y1, x2, y2, maxFraction, child)
     local index = (child or 1) - 1
-    local hit = B().kb2_fixture_raycast(self._h, down(x1), down(y1), down(x2), down(y2),
-        maxFraction, index, six)
+    local hit = B().kb2_fixture_raycast(
+        self._h,
+        down(x1),
+        down(y1),
+        down(x2),
+        down(y2),
+        maxFraction,
+        index,
+        six
+    )
     if hit == 0 then
         return nil
     end

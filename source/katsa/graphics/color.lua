@@ -23,7 +23,8 @@ function G.setColor(r, g, b, a)
 end
 
 function G.getColor()
-    local c = S.color return c[1], c[2], c[3], c[4]
+    local c = S.color
+    return c[1], c[2], c[3], c[4]
 end
 
 function G.setBackgroundColor(r, g, b, a)

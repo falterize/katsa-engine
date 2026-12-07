@@ -43,7 +43,10 @@ local function threeD(self)
     R:addTag('#shader-fx')
     self:check(reach(world, nodes) == 'RABCD', 'A tag with no depth reaches the whole subtree')
     R:setAttribute('shaderDepth.fx', 1)
-    self:check(reach(world, nodes) == 'RA---', 'shaderDepth.<group> limits the levels below the node')
+    self:check(
+        reach(world, nodes) == 'RA---',
+        'shaderDepth.<group> limits the levels below the node'
+    )
     R:setAttribute('shaderDepth.fx', 0)
     self:check(reach(world, nodes) == 'R----', 'Depth 0 is the tagged node only')
     R:setAttribute('shaderDepth.fx', nil)
@@ -60,7 +63,10 @@ local function threeD(self)
 
     A:addTag('#noshader-fx')
     C:addTag('#shader-fx')
-    self:check(reach(world, nodes) == 'R--CD', 'A tag further down includes again inside an exclusion')
+    self:check(
+        reach(world, nodes) == 'R--CD',
+        'A tag further down includes again inside an exclusion'
+    )
     A:removeTag('#noshader-fx')
     C:removeTag('#shader-fx')
 

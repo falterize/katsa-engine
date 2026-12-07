@@ -34,12 +34,17 @@ function Tests:draw()
     if self.frame == 1 then
         if os.getenv('KATSA_NO_THREADS') then
             local Binding = require('source.katsa.thread.binding')
-            Binding.load = function() return nil, 'forced for the test' end
+            Binding.load = function()
+                return nil, 'forced for the test'
+            end
         end
         self.host = require('source.runtime.application').new(self.manager, 'actorLab')
         self.host:load()
         self.lab = self.host.demo
-        self:check(self.lab and self.lab.actor and self.lab.actor:isRunning(), 'actorLab starts its Actor node')
+        self:check(
+            self.lab and self.lab.actor and self.lab.actor:isRunning(),
+            'actorLab starts its Actor node'
+        )
         self.lab:startWorkers()
         self.frames = 0
     elseif self.lab.job then
@@ -52,12 +57,18 @@ function Tests:draw()
         self.finished = true
         local expected = sieve(1800000)
         local result = self.lab.result or ''
-        self:check(result:find(tostring(expected), 1, true) ~= nil, 'the workers count ' .. expected .. ' primes: ' .. result)
+        self:check(
+            result:find(tostring(expected), 1, true) ~= nil,
+            'the workers count ' .. expected .. ' primes: ' .. result
+        )
         self:check(self.lab.longest < 5, 'no frame stalled for seconds while workers counted')
         self.lab:ping()
         self.pinged = self.frame
     elseif self.lab.lastPong or self.frame > (self.pinged or 0) + 600 then
-        self:check(self.lab.lastPong ~= nil, 'a worker answers a plain message with a message of its own')
+        self:check(
+            self.lab.lastPong ~= nil,
+            'a worker answers a plain message with a message of its own'
+        )
         print('PASSED ' .. self.count .. ' v108.7 actorLab checks')
         katsa.event.quit()
     end

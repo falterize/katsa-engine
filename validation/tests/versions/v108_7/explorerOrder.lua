@@ -30,7 +30,10 @@ function Module.run(self)
         table.concat(names, ',') == 'Env,Hud,Cube,Sun',
         'World children list Environment, World2D, then the rest in authored order'
     )
-    self:check(world.children[1].name == 'Cube', 'the authoritative children array is not reordered')
+    self:check(
+        world.children[1].name == 'Cube',
+        'the authoritative children array is not reordered'
+    )
 end
 
 return Module

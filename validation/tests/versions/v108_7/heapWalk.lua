@@ -14,7 +14,10 @@ function Walk.find(predicate)
     local kinds = {}
     local function push(value, from, name)
         local t = type(value)
-        if (t == 'table' or t == 'function' or t == 'userdata' or t == 'thread') and not seen[value] then
+        if
+            (t == 'table' or t == 'function' or t == 'userdata' or t == 'thread')
+            and not seen[value]
+        then
             seen[value] = true
             parent[value], label[value] = from, name
             queue[#queue + 1] = value
@@ -29,7 +32,8 @@ function Walk.find(predicate)
             if predicate(value) then
                 found = found + 1
                 first = first or value
-                local kind = type(rawget(value, 'name')) == 'string' and rawget(value, 'name') or '?'
+                local kind = type(rawget(value, 'name')) == 'string' and rawget(value, 'name')
+                    or '?'
                 kinds[kind] = (kinds[kind] or 0) + 1
             end
             local mt = debug.getmetatable(value)

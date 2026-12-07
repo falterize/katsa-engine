@@ -27,7 +27,8 @@ function Filters.parse(filters)
             end
         end
         if #patterns > 0 then
-            list[#list + 1] = { name = name ~= '' and name or table.concat(patterns, ', '), patterns = patterns }
+            list[#list + 1] =
+                { name = name ~= '' and name or table.concat(patterns, ', '), patterns = patterns }
         end
     end
     return list

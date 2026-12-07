@@ -14,7 +14,9 @@ end
 function Tests:update() end
 
 function Tests:shot(name)
-    katsa.graphics.captureScreenshot((os.getenv('KATSA_SHOT') or 'tmp/cars') .. '/' .. name .. '.png')
+    katsa.graphics.captureScreenshot(
+        (os.getenv('KATSA_SHOT') or 'tmp/cars') .. '/' .. name .. '.png'
+    )
 end
 
 -- Turns the chase camera: distance in metres, yaw in degrees, pitch in degrees.

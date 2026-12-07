@@ -28,7 +28,9 @@ function NodeChoices.list(scene, target, field)
         if valid then
             rows[#rows + 1] = {
                 node = node,
-                label = node.name .. ' [' .. node.className .. '] / ' .. Properties.parentPath(node),
+                label = node.name .. ' [' .. node.className .. '] / ' .. Properties.parentPath(
+                    node
+                ),
             }
         end
     end

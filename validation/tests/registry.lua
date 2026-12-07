@@ -4,52 +4,175 @@ local entries = {
     ['--test-v108.1'] = { module = 'validation.tests.versions.v108_1.focused', mode = 'default' },
     ['--test-v109'] = { module = 'validation.tests.versions.v109.focused', mode = 'default' },
     ['--test-v109.net'] = { module = 'validation.tests.versions.v109.netOnly', mode = 'default' },
-    ['--test-v109.content'] = { module = 'validation.tests.versions.v109.contentProbe', mode = 'default' },
-    ['--test-v109.showcase'] = { module = 'validation.tests.versions.v109.showcaseProbe', mode = 'default' },
-    ['--test-v109.pointer'] = { module = 'validation.tests.versions.v109.pointerProbe', mode = 'default' },
-    ['--test-v109.videoshots'] = { module = 'validation.tests.versions.v109.videoShots', mode = 'default' },
+    ['--test-v109.content'] = {
+        module = 'validation.tests.versions.v109.contentProbe',
+        mode = 'default',
+    },
+    ['--test-v109.showcase'] = {
+        module = 'validation.tests.versions.v109.showcaseProbe',
+        mode = 'default',
+    },
+    ['--test-v109.pointer'] = {
+        module = 'validation.tests.versions.v109.pointerProbe',
+        mode = 'default',
+    },
+    ['--test-v109.videoshots'] = {
+        module = 'validation.tests.versions.v109.videoShots',
+        mode = 'default',
+    },
     ['--test-v108.9'] = { module = 'validation.tests.versions.v108_9.focused', mode = 'default' },
-    ['--test-v108.8.shots'] = { module = 'validation.tests.versions.v108_8.treeShots', mode = 'default' },
+    ['--test-v108.8.shots'] = {
+        module = 'validation.tests.versions.v108_8.treeShots',
+        mode = 'default',
+    },
     ['--test-v108.8'] = { module = 'validation.tests.versions.v108_8.focused', mode = 'default' },
-    ['--test-v108.7.rev'] = { module = 'validation.tests.versions.v108_7.revProbe', mode = 'default' },
-    ['--test-v108.7.alpha'] = { module = 'validation.tests.versions.v108_7.alphaProbe', mode = 'default' },
-    ['--test-v108.7.tab'] = { module = 'validation.tests.versions.v108_7.tabProbe', mode = 'default' },
-    ['--test-v108.5.cars'] = { module = 'validation.tests.versions.v108_5.carsProbe', mode = 'default' },
-    ['--test-v108.5.menu'] = { module = 'validation.tests.versions.v108_5.menuProbe', mode = 'default' },
-    ['--test-v108.9.editor'] = { module = 'validation.tests.versions.v108_9.editorProbe', mode = 'default' },
-    ['--test-v108.7.seats'] = { module = 'validation.tests.versions.v108_7.seatShots', mode = 'default' },
-    ['--test-v108.7.carbounds'] = { module = 'validation.tests.versions.v108_7.carBounds', mode = 'default' },
-    ['--test-v108.7.styler'] = { module = 'validation.tests.versions.v108_7.uiStylerNode', mode = 'default' },
-    ['--test-v108.7.menushots'] = { module = 'validation.tests.versions.v108_7.menuShots', mode = 'default' },
-    ['--test-v108.7.actorlab'] = { module = 'validation.tests.versions.v108_7.actorLab', mode = 'default' },
-    ['--test-v108.9.cars.accel'] = { module = 'validation.tests.versions.v108_9.carsAccelProbe', mode = 'default' },
-    ['--test-v108.7.shapekeys'] = { module = 'validation.tests.versions.v108_7.shapeKeys', mode = 'default' },
-    ['--test-v108.7.menusearch'] = { module = 'validation.tests.versions.v108_7.menuSearch', mode = 'default' },
-    ['--test-v108.7.botmemory'] = { module = 'validation.tests.versions.v108_7.botMemoryProbe', mode = 'default' },
-    ['--test-v108.7.timescale'] = { module = 'validation.tests.versions.v108_7.timeScaleProbe', mode = 'default' },
-    ['--test-v108.7.hulltime'] = { module = 'validation.tests.versions.v108_7.carHullTime', mode = 'default' },
-    ['--test-v108.7.hood'] = { module = 'validation.tests.versions.v108_7.hoodShots', mode = 'default' },
-    ['--test-v108.7.wallclimb'] = { module = 'validation.tests.versions.v108_7.wallClimb', mode = 'default' },
-    ['--test-v108.7.shading'] = { module = 'validation.tests.versions.v108_7.shadingProbe', mode = 'default' },
-    ['--test-v108.7.overlays'] = { module = 'validation.tests.versions.v108_7.overlayProbe', mode = 'default' },
-    ['--test-v108.7.navprobe'] = { module = 'validation.tests.versions.v108_7.navWorkerProbe', mode = 'default' },
-    ['--test-v108.7.steering'] = { module = 'validation.tests.versions.v108_7.wheelSteering', mode = 'default' },
-    ['--test-v108.7.ramp'] = { module = 'validation.tests.versions.v108_7.rampShots', mode = 'default' },
-    ['--test-v108.7.tree'] = { module = 'validation.tests.versions.v108_7.treeDump', mode = 'default' },
-    ['--test-v108.7.profile'] = { module = 'validation.tests.versions.v108_7.sceneProfile', mode = 'default' },
-    ['--test-v108.7.debug'] = { module = 'validation.tests.versions.v108_7.debugCost', mode = 'default' },
-    ['--test-v108.7.hills'] = { module = 'validation.tests.versions.v108_7.hillShots', mode = 'default' },
-    ['--test-v108.7.resize'] = { module = 'validation.tests.versions.v108_7.resizeProbe', mode = 'default' },
-    ['--test-v108.7.net'] = { module = 'validation.tests.versions.v108_7.netFocused', mode = 'default' },
-    ['--test-v108.7.post'] = { module = 'validation.tests.versions.v108_7.postFocused', mode = 'default' },
+    ['--test-v108.7.rev'] = {
+        module = 'validation.tests.versions.v108_7.revProbe',
+        mode = 'default',
+    },
+    ['--test-v108.7.alpha'] = {
+        module = 'validation.tests.versions.v108_7.alphaProbe',
+        mode = 'default',
+    },
+    ['--test-v108.7.tab'] = {
+        module = 'validation.tests.versions.v108_7.tabProbe',
+        mode = 'default',
+    },
+    ['--test-v108.5.cars'] = {
+        module = 'validation.tests.versions.v108_5.carsProbe',
+        mode = 'default',
+    },
+    ['--test-v108.5.menu'] = {
+        module = 'validation.tests.versions.v108_5.menuProbe',
+        mode = 'default',
+    },
+    ['--test-v108.9.editor'] = {
+        module = 'validation.tests.versions.v108_9.editorProbe',
+        mode = 'default',
+    },
+    ['--test-v108.7.seats'] = {
+        module = 'validation.tests.versions.v108_7.seatShots',
+        mode = 'default',
+    },
+    ['--test-v108.7.carbounds'] = {
+        module = 'validation.tests.versions.v108_7.carBounds',
+        mode = 'default',
+    },
+    ['--test-v108.7.styler'] = {
+        module = 'validation.tests.versions.v108_7.uiStylerNode',
+        mode = 'default',
+    },
+    ['--test-v108.7.menushots'] = {
+        module = 'validation.tests.versions.v108_7.menuShots',
+        mode = 'default',
+    },
+    ['--test-v108.7.actorlab'] = {
+        module = 'validation.tests.versions.v108_7.actorLab',
+        mode = 'default',
+    },
+    ['--test-v108.9.cars.accel'] = {
+        module = 'validation.tests.versions.v108_9.carsAccelProbe',
+        mode = 'default',
+    },
+    ['--test-v108.7.shapekeys'] = {
+        module = 'validation.tests.versions.v108_7.shapeKeys',
+        mode = 'default',
+    },
+    ['--test-v108.7.menusearch'] = {
+        module = 'validation.tests.versions.v108_7.menuSearch',
+        mode = 'default',
+    },
+    ['--test-v108.7.botmemory'] = {
+        module = 'validation.tests.versions.v108_7.botMemoryProbe',
+        mode = 'default',
+    },
+    ['--test-v108.7.timescale'] = {
+        module = 'validation.tests.versions.v108_7.timeScaleProbe',
+        mode = 'default',
+    },
+    ['--test-v108.7.hulltime'] = {
+        module = 'validation.tests.versions.v108_7.carHullTime',
+        mode = 'default',
+    },
+    ['--test-v108.7.hood'] = {
+        module = 'validation.tests.versions.v108_7.hoodShots',
+        mode = 'default',
+    },
+    ['--test-v108.7.wallclimb'] = {
+        module = 'validation.tests.versions.v108_7.wallClimb',
+        mode = 'default',
+    },
+    ['--test-v108.7.shading'] = {
+        module = 'validation.tests.versions.v108_7.shadingProbe',
+        mode = 'default',
+    },
+    ['--test-v108.7.overlays'] = {
+        module = 'validation.tests.versions.v108_7.overlayProbe',
+        mode = 'default',
+    },
+    ['--test-v108.7.navprobe'] = {
+        module = 'validation.tests.versions.v108_7.navWorkerProbe',
+        mode = 'default',
+    },
+    ['--test-v108.7.steering'] = {
+        module = 'validation.tests.versions.v108_7.wheelSteering',
+        mode = 'default',
+    },
+    ['--test-v108.7.ramp'] = {
+        module = 'validation.tests.versions.v108_7.rampShots',
+        mode = 'default',
+    },
+    ['--test-v108.7.tree'] = {
+        module = 'validation.tests.versions.v108_7.treeDump',
+        mode = 'default',
+    },
+    ['--test-v108.7.profile'] = {
+        module = 'validation.tests.versions.v108_7.sceneProfile',
+        mode = 'default',
+    },
+    ['--test-v108.7.debug'] = {
+        module = 'validation.tests.versions.v108_7.debugCost',
+        mode = 'default',
+    },
+    ['--test-v108.7.hills'] = {
+        module = 'validation.tests.versions.v108_7.hillShots',
+        mode = 'default',
+    },
+    ['--test-v108.7.resize'] = {
+        module = 'validation.tests.versions.v108_7.resizeProbe',
+        mode = 'default',
+    },
+    ['--test-v108.7.net'] = {
+        module = 'validation.tests.versions.v108_7.netFocused',
+        mode = 'default',
+    },
+    ['--test-v108.7.post'] = {
+        module = 'validation.tests.versions.v108_7.postFocused',
+        mode = 'default',
+    },
     ['--test-v108.7'] = { module = 'validation.tests.versions.v108_7.focused', mode = 'default' },
-    ['--test-v108.6.shots'] = { module = 'validation.tests.versions.v108_6.carShots', mode = 'default' },
-    ['--test-v108.8.ragdoll'] = { module = 'validation.tests.versions.v108_8.ragdollProbe', mode = 'default' },
-    ['--test-v108.6.poses'] = { module = 'validation.tests.versions.v108_6.posesProbe', mode = 'default' },
+    ['--test-v108.6.shots'] = {
+        module = 'validation.tests.versions.v108_6.carShots',
+        mode = 'default',
+    },
+    ['--test-v108.8.ragdoll'] = {
+        module = 'validation.tests.versions.v108_8.ragdollProbe',
+        mode = 'default',
+    },
+    ['--test-v108.6.poses'] = {
+        module = 'validation.tests.versions.v108_6.posesProbe',
+        mode = 'default',
+    },
     ['--test-v108.6'] = { module = 'validation.tests.versions.v108_6.focused', mode = 'default' },
     ['--test-v108.5'] = { module = 'validation.tests.versions.v108_5.focused', mode = 'default' },
-    ['--test-v108.4.shadow'] = { module = 'validation.tests.versions.v108_4.shadowProbe', mode = 'default' },
-    ['--test-v108.4.render'] = { module = 'validation.tests.versions.v108_4.renderBugs', mode = 'default' },
+    ['--test-v108.4.shadow'] = {
+        module = 'validation.tests.versions.v108_4.shadowProbe',
+        mode = 'default',
+    },
+    ['--test-v108.4.render'] = {
+        module = 'validation.tests.versions.v108_4.renderBugs',
+        mode = 'default',
+    },
     ['--test-v108.4.cars'] = {
         module = 'validation.tests.versions.v108_4.carsScene',
         mode = 'default',

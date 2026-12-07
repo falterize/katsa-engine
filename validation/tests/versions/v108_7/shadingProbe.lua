@@ -53,8 +53,17 @@ function Tests:draw()
                 end
             end
         end
-        print(string.format('%-14s tris %5d  smooth@0.998 %5d  @0.9999 %5d  @0.999999 %5d  min cos %.5f',
-            part.node.name, tris, counts[0.998], counts[0.9999], counts[0.999999], minCos))
+        print(
+            string.format(
+                '%-14s tris %5d  smooth@0.998 %5d  @0.9999 %5d  @0.999999 %5d  min cos %.5f',
+                part.node.name,
+                tris,
+                counts[0.998],
+                counts[0.9999],
+                counts[0.999999],
+                minCos
+            )
+        )
     end
     katsa.event.quit()
 end

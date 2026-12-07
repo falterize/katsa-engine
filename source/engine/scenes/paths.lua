@@ -101,8 +101,7 @@ function Paths.resolve(path, roots)
     if scheme == 'shared' then
         return sharedPath(roots and roots.shared, Paths.normalize(relative))
     end
-    local root = scheme == 'scene' and roots and roots.scene
-        or named(roots, scheme)
+    local root = scheme == 'scene' and roots and roots.scene or named(roots, scheme)
     assert(root, 'Unknown or unavailable asset namespace: ' .. scheme)
     return Paths.normalize(root) .. '/' .. Paths.normalize(relative)
 end

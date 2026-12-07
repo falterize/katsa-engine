@@ -62,8 +62,10 @@ function Prefabs:load(source, options)
     local key = locate(source, paths)
     local packed = self.packed[key]
     if not packed then
-        local manager = assert(self.manager, 'Packed scenes need a scene manager (prefabs:setScene)')
-        packed = require('source.engine.scenes.packed').load(key, manager, paths and paths.shared, paths)
+        local manager =
+            assert(self.manager, 'Packed scenes need a scene manager (prefabs:setScene)')
+        packed =
+            require('source.engine.scenes.packed').load(key, manager, paths and paths.shared, paths)
         self.packed[key] = packed
     end
     -- Names live in the world's own roots: its resource scope reads every node's strings.

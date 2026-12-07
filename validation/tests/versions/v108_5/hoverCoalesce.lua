@@ -6,7 +6,9 @@ local Module = {}
 function Module.run(self)
     local hits, last = 0, nil
     local ui = {
-        blocksWorldClick = function() return false end,
+        blocksWorldClick = function()
+            return false
+        end,
         offsetX = 0,
         offsetY = 0,
         scale = 1,
@@ -15,14 +17,21 @@ function Module.run(self)
         end,
     }
     -- The input finds the screen UI through the scene's node tree.
-    local scene = { root = { find = function() return ui end } }
+    local scene = { root = {
+        find = function()
+            return ui
+        end,
+    } }
     local input = Input.new(scene, nil)
     for x = 1, 20 do
         input:move('mouse', x, 5, 1, 0)
     end
     self:check(hits == 0, 'mouse moves do not hit-test the UI immediately')
     input:update(1 / 60)
-    self:check(hits == 1 and last == 20, 'the frame update hit-tests the newest mouse position once')
+    self:check(
+        hits == 1 and last == 20,
+        'the frame update hit-tests the newest mouse position once'
+    )
     input:update(1 / 60)
     self:check(hits == 1, 'an idle frame does not hit-test again')
     input:move('mouse', 7, 5, 1, 0)

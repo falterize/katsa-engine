@@ -29,12 +29,18 @@ function Module.run(self)
         return select(2, panel.body.text:gsub('\n', '\n')) + 1
     end
     self:check(rows() < 30, 'a full log shows only the visible rows (' .. rows() .. ')')
-    self:check(panel.body.text:find('entry 150', 1, true) == nil, 'rows below the window are not laid out')
+    self:check(
+        panel.body.text:find('entry 150', 1, true) == nil,
+        'rows below the window are not laid out'
+    )
     self:check(panel.scroll.canvasSize[4] >= 150 * 15, 'the scroll range still covers every line')
 
     panel.scroll.scrollY = 1500
     panel:update()
-    self:check(panel.body.text:find('entry 100', 1, true) ~= nil, 'scrolling brings later rows into the text')
+    self:check(
+        panel.body.text:find('entry 100', 1, true) ~= nil,
+        'scrolling brings later rows into the text'
+    )
     self:check(panel.body.position[4] > 1000, 'the text moves down with the window')
     panel:release()
     katsa.log.clear()

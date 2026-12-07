@@ -28,7 +28,10 @@ end
 function Keyboard.isDown(...)
     for i = 1, select('#', ...) do
         local key = select(i, ...)
-        if synthetic[key] or platform and platform:isScancodeDown(Keyboard.getScancodeFromKey(key)) then
+        if
+            synthetic[key]
+            or platform and platform:isScancodeDown(Keyboard.getScancodeFromKey(key))
+        then
             return true
         end
     end

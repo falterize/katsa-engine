@@ -230,7 +230,8 @@ function S:update(dt)
         return
     end
     local start = katsa.timer.getTime()
-    self.accumulator = math.min(self.accumulator + dt, self.settings.fixedDelta * self.settings.maxSteps)
+    self.accumulator =
+        math.min(self.accumulator + dt, self.settings.fixedDelta * self.settings.maxSteps)
     self.stats.collisionQueries, self.stats.steps = 0, 0
     local camera
     if self.dimension == 2 then

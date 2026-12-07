@@ -76,8 +76,10 @@ return function(test, scene)
     )
     scene.debugOverlay.visible = true
     local bx, by = scene.root:find('World3D/World2D'):position(scene.debugButton)
-    bx = scene.root:find('World3D/World2D').offsetX + (bx + 20) * scene.root:find('World3D/World2D').scale
-    by = scene.root:find('World3D/World2D').offsetY + (by + 20) * scene.root:find('World3D/World2D').scale
+    bx = scene.root:find('World3D/World2D').offsetX
+        + (bx + 20) * scene.root:find('World3D/World2D').scale
+    by = scene.root:find('World3D/World2D').offsetY
+        + (by + 20) * scene.root:find('World3D/World2D').scale
     test:check(
         scene.root:find('World3D/World2D'):hit(bx, by) == scene.debugButton,
         'Debug toggle remains the topmost input target over the open menu'

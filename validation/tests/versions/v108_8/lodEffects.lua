@@ -31,7 +31,8 @@ local function checkBillboard(self)
     settings.debug.gizmos.enabled, settings.shadows.enabled = false, false
     local world = World3D.new(resources, settings)
     Plugins.activate(world, { 'lod' })
-    local camera = world:addCamera({ position = { 0, 2, -10 }, rotation = { 0, 0, 0 }, drawDistance = 800 })
+    local camera =
+        world:addCamera({ position = { 0, 2, -10 }, rotation = { 0, 0, 0 }, drawDistance = 800 })
     world:setCamera(camera)
     world.environment.sky.enabled = false
     local renderer = Renderer.new(resources)
@@ -63,7 +64,12 @@ local function checkBillboard(self)
     local r, g = front:getPixel(75, 45)
     local r2, g2 = front:getPixel(85, 45)
     self:check(
-        quad and quad.visible and group:getLevel() == 1 and r > g * 3 and g2 > r2 * 3 and r + g2 > 0.1,
+        quad
+            and quad.visible
+            and group:getLevel() == 1
+            and r > g * 3
+            and g2 > r2 * 3
+            and r + g2 > 0.1,
         'The billboard level is a quad with the image, shown upright and not mirrored'
     )
     local side = look(12, 0, -90)
@@ -83,7 +89,10 @@ local function checkBillboard(self)
     )
     group.billboardImage = ''
     group:update(0.1)
-    self:check(world.byName.FarBillboard == nil, 'Clearing billboardImage removes the billboard level')
+    self:check(
+        world.byName.FarBillboard == nil,
+        'Clearing billboardImage removes the billboard level'
+    )
 end
 
 function Module.run(self)
@@ -102,7 +111,9 @@ function Module.run(self)
     local lowered = levelAt(group, world, camera, -7)
     world.lighting:applyQualityProfile('High')
     self:check(
-        plain == 0 and lowered == 1 and Profiles.names[1] == 'Low'
+        plain == 0
+            and lowered == 1
+            and Profiles.names[1] == 'Low'
             and world.lighting.render.lodBias == 1,
         'Quality profiles set Environment.render.lodBias, which lowers detail sooner on Low'
     )
@@ -144,7 +155,9 @@ function Module.run(self)
     )
     fader:update(0.5)
     self:check(
-        not fades[1].visible and fades[2].visible and fades[2].transparency == 0
+        not fades[1].visible
+            and fades[2].visible
+            and fades[2].transparency == 0
             and fades[1].transparency == 0,
         'When the fade ends the old level is hidden and the transparencies are as authored'
     )

@@ -91,10 +91,10 @@ function Generator:setState(text)
     local half = ('%x'):rep(16)
     local a, b = text:match('^(' .. half .. ')(' .. half .. ')$')
     assert(a, 'Invalid random generator state')
-    self.s0 = ffi.cast('uint64_t',
-        tonumber('0x' .. a:sub(1, 8))) * 4294967296ULL + tonumber('0x' .. a:sub(9))
-    self.s1 = ffi.cast('uint64_t',
-        tonumber('0x' .. b:sub(1, 8))) * 4294967296ULL + tonumber('0x' .. b:sub(9))
+    self.s0 = ffi.cast('uint64_t', tonumber('0x' .. a:sub(1, 8))) * 4294967296ULL
+        + tonumber('0x' .. a:sub(9))
+    self.s1 = ffi.cast('uint64_t', tonumber('0x' .. b:sub(1, 8))) * 4294967296ULL
+        + tonumber('0x' .. b:sub(9))
 end
 
 function KMath.newRandomGenerator(low, high)

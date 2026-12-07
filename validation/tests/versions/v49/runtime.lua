@@ -105,7 +105,8 @@ function Runtime:update()
         ui:layout()
         ui:scrollBy(scene.demo.left, 100000)
         self:check(
-            scene.demo.left.scrollY == math.max(0, scene.demo.left.canvasSize[4] - scene.demo.left._height),
+            scene.demo.left.scrollY
+                == math.max(0, scene.demo.left.canvasSize[4] - scene.demo.left._height),
             'UDim2 scroll ends at resolved content limit'
         )
         self:check(

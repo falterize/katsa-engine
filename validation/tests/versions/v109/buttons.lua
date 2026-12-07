@@ -8,19 +8,34 @@ local Module = {}
 function Module.run(self)
     local ui = UI.new(100, 100, Resources.new(require('validation.tests.fixtures.manifest')))
     ui.parent = Node.new('World3D', {})
-    local label = ui:create('Label', { position = { 0, 10, 0, 10 }, size = { 0, 40, 0, 40 }, text = 'Go' }, ui.content)
-    local overflow = ui:create('Frame', { position = { 0, 50, 0, 0 }, size = { 0, 20, 0, 20 } }, label)
+    local label = ui:create(
+        'Label',
+        { position = { 0, 10, 0, 10 }, size = { 0, 40, 0, 40 }, text = 'Go' },
+        ui.content
+    )
+    local overflow =
+        ui:create('Frame', { position = { 0, 50, 0, 0 }, size = { 0, 20, 0, 20 } }, label)
     ui:layout()
     self:check(ui:hit(70, 15) == nil, 'a plain Label is not a pointer target')
     local button = ui:create('Button2D', { includeDescendants = false }, label)
     ui:layout()
     self:check(ui:hit(20, 20) == label, 'a Button2D makes its parent a pointer target')
-    self:check(ui:hit(65, 20) == nil, 'with includeDescendants off an overflowing child is not part of the button')
+    self:check(
+        ui:hit(65, 20) == nil,
+        'with includeDescendants off an overflowing child is not part of the button'
+    )
     button.includeDescendants = true
     ui:invalidate()
     ui:layout()
-    self:check(ui:hit(65, 20) == label, 'includeDescendants adds overflowing descendants; the hit is the button node')
-    local title = ui:create('Label', { position = { 0, 2, 0, 2 }, size = { 0, 20, 0, 10 }, text = 'T' }, label)
+    self:check(
+        ui:hit(65, 20) == label,
+        'includeDescendants adds overflowing descendants; the hit is the button node'
+    )
+    local title = ui:create(
+        'Label',
+        { position = { 0, 2, 0, 2 }, size = { 0, 20, 0, 10 }, text = 'T' },
+        label
+    )
     ui:layout()
     self:check(ui:hit(15, 15) == label, 'a title Label inside a button does not take the press')
     local seen = 0

@@ -68,23 +68,25 @@ function Window.getMode()
             borderless = not platform:isBordered(),
         }
     end
-    return w, h, {
-        fullscreen = f.fullscreen ~= nil,
-        fullscreentype = f.fullscreen == 'exclusive' and 'exclusive' or 'desktop',
-        vsync = platform.vsync or 0,
-        msaa = f.msaa or 0,
-        stencil = f.stencil ~= false,
-        depth = f.depth or 24,
-        resizable = f.resizable == true,
-        borderless = f.borderless == true,
-        centered = f.x == nil,
-        display = 1,
-        minwidth = f.minwidth or 1,
-        minheight = f.minheight or 1,
-        highdpi = f.highdpi ~= false,
-        x = f.x or 0,
-        y = f.y or 0,
-    }
+    return w,
+        h,
+        {
+            fullscreen = f.fullscreen ~= nil,
+            fullscreentype = f.fullscreen == 'exclusive' and 'exclusive' or 'desktop',
+            vsync = platform.vsync or 0,
+            msaa = f.msaa or 0,
+            stencil = f.stencil ~= false,
+            depth = f.depth or 24,
+            resizable = f.resizable == true,
+            borderless = f.borderless == true,
+            centered = f.x == nil,
+            display = 1,
+            minwidth = f.minwidth or 1,
+            minheight = f.minheight or 1,
+            highdpi = f.highdpi ~= false,
+            x = f.x or 0,
+            y = f.y or 0,
+        }
 end
 
 function Window.getDimensions()
@@ -158,7 +160,8 @@ function Window.setOwned(owned)
     if record == platform then
         return false
     end
-    record.owned = platform:setOwner(record.raw, owned and (platform.mainWindow or platform.window) or nil)
+    record.owned =
+        platform:setOwner(record.raw, owned and (platform.mainWindow or platform.window) or nil)
     return record.owned
 end
 
@@ -567,8 +570,14 @@ function Window.setOverscan(pixels)
         overscans[key] = { pixels = pixels, content = platform:getContentScale() }
         platform:setBounds(x - pixels / 2, y, width + pixels, height)
         platform:setContentScale({
-            width = width, height = height, mode = 'viewport', aspect = 'keep',
-            scaleMode = 'integer', filter = 'nearest', factor = 1, displayScale = true,
+            width = width,
+            height = height,
+            mode = 'viewport',
+            aspect = 'keep',
+            scaleMode = 'integer',
+            filter = 'nearest',
+            factor = 1,
+            displayScale = true,
         })
         platform:setRegion(pixels / 2, 0, width, height)
     end

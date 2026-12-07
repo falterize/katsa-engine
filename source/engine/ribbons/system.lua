@@ -84,7 +84,9 @@ function System:prepare(camera, list)
                     and camera:visible(center, radius)
                 then
                     node._count = n
-                    node.depth = dx * camera.forward[1] + dy * camera.forward[2] + dz * camera.forward[3]
+                    node.depth = dx * camera.forward[1]
+                        + dy * camera.forward[2]
+                        + dz * camera.forward[3]
                     node.depth = node.depth + node.zOffset
                     list[#list + 1] = node
                     added = added + 1

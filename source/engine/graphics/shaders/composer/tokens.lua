@@ -6,8 +6,27 @@
 local Tokens = {}
 
 local punctuation = {
-    '<<=', '>>=', '++', '--', '+=', '-=', '*=', '/=', '%=', '&=', '|=', '^=', '<<', '>>', '<=',
-    '>=', '==', '!=', '&&', '||', '^^',
+    '<<=',
+    '>>=',
+    '++',
+    '--',
+    '+=',
+    '-=',
+    '*=',
+    '/=',
+    '%=',
+    '&=',
+    '|=',
+    '^=',
+    '<<',
+    '>>',
+    '<=',
+    '>=',
+    '==',
+    '!=',
+    '&&',
+    '||',
+    '^^',
 }
 
 -- Returns an array of { kind, text, line } where kind is 'id', 'num', 'op', 'space', 'comment'
@@ -59,7 +78,9 @@ function Tokens.scan(source)
             local text = source:match('^[%w_]+', position)
             push('id', text)
             position, lineStart = position + #text, false
-        elseif char:match('%d') or (char == '.' and source:sub(position + 1, position + 1):match('%d')) then
+        elseif
+            char:match('%d') or (char == '.' and source:sub(position + 1, position + 1):match('%d'))
+        then
             local text = source:match('^0[xX]%x+[uU]?', position)
                 or source:match('^[%d%.]+[eE][%+%-]?%d+[fF]?', position)
                 or source:match('^[%d%.]+[fFuU]?', position)

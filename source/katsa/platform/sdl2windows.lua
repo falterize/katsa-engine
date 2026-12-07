@@ -187,7 +187,8 @@ return function(Platform, K)
 
     -- false, 'desktop' or 'exclusive'. SDL's desktop flag includes the exclusive bit.
     function Platform:getFullscreen()
-        local flags = require('bit').band(self.sdl.SDL_GetWindowFlags(self.window), K.FULLSCREEN_DESKTOP)
+        local flags =
+            require('bit').band(self.sdl.SDL_GetWindowFlags(self.window), K.FULLSCREEN_DESKTOP)
         if flags == K.FULLSCREEN_DESKTOP then
             return 'desktop'
         end
@@ -296,18 +297,26 @@ return function(Platform, K)
     -- flicker over the next one). Windows uses an owned window; X11 and Wayland a transient one.
     function Platform:setOwner(raw, owner)
         if ffi.os == 'Windows' then
-            return (pcall(function()
-                ffi.cdef('intptr_t SetWindowLongPtrW(void* window, int index, intptr_t value);')
-                local user = ffi.load('user32')
-                -- A nil owner frees the window again (owner handle 0).
-                local parent = owner and nativeHandle(self, owner) or ffi.cast('void*', 0)
-                assert(parent, 'no native handle')
-                user.SetWindowLongPtrW(nativeHandle(self, raw), -8, ffi.cast('intptr_t', parent))
-            end))
+            return (
+                pcall(function()
+                    ffi.cdef('intptr_t SetWindowLongPtrW(void* window, int index, intptr_t value);')
+                    local user = ffi.load('user32')
+                    -- A nil owner frees the window again (owner handle 0).
+                    local parent = owner and nativeHandle(self, owner) or ffi.cast('void*', 0)
+                    assert(parent, 'no native handle')
+                    user.SetWindowLongPtrW(
+                        nativeHandle(self, raw),
+                        -8,
+                        ffi.cast('intptr_t', parent)
+                    )
+                end)
+            )
         end
-        return (pcall(function()
-            return self.sdl.SDL_SetWindowModalFor(raw, owner) == 0
-        end))
+        return (
+            pcall(function()
+                return self.sdl.SDL_SetWindowModalFor(raw, owner) == 0
+            end)
+        )
     end
 
     -- user32's window style accessors (declared once; ffi.cdef raises on a repeated type).
@@ -330,17 +339,19 @@ return function(Platform, K)
         if ffi.os ~= 'Windows' then
             return true
         end
-        return (pcall(function()
-            local user = self:userStyles()
-            local handle = nativeHandle(self, raw)
-            assert(handle, 'no native handle')
-            local style = tonumber(user.GetWindowLongPtrW(handle, -20))
-            local bit = require('bit')
-            style = enabled and bit.bor(style, 0x40000) or bit.band(style, bit.bnot(0x40000))
-            self.sdl.SDL_HideWindow(raw)
-            user.SetWindowLongPtrW(handle, -20, ffi.cast('intptr_t', style))
-            self.sdl.SDL_ShowWindow(raw)
-        end))
+        return (
+            pcall(function()
+                local user = self:userStyles()
+                local handle = nativeHandle(self, raw)
+                assert(handle, 'no native handle')
+                local style = tonumber(user.GetWindowLongPtrW(handle, -20))
+                local bit = require('bit')
+                style = enabled and bit.bor(style, 0x40000) or bit.band(style, bit.bnot(0x40000))
+                self.sdl.SDL_HideWindow(raw)
+                user.SetWindowLongPtrW(handle, -20, ffi.cast('intptr_t', style))
+                self.sdl.SDL_ShowWindow(raw)
+            end)
+        )
     end
 
     -- Points the window calls (position, size, flags...) at `raw` without touching the GL context.
@@ -417,7 +428,11 @@ return function(Platform, K)
             local bit = require('bit')
             local style = tonumber(user.GetWindowLongPtrW(handle, -20))
             if enabled and bit.band(style, 0x80000) ~= 0 and self:getOpacity() >= 1 then
-                user.SetWindowLongPtrW(handle, -20, ffi.cast('intptr_t', bit.band(style, bit.bnot(0x80000))))
+                user.SetWindowLongPtrW(
+                    handle,
+                    -20,
+                    ffi.cast('intptr_t', bit.band(style, bit.bnot(0x80000)))
+                )
             end
             local dwm, gdi = ffi.load('dwmapi'), ffi.load('gdi32')
             -- An empty blur region switches per-pixel alpha on without blurring anything.
@@ -426,10 +441,12 @@ return function(Platform, K)
             local result = dwm.DwmEnableBlurBehindWindow(handle, behind)
             gdi.DeleteObject(region)
             -- Written to the log: this is the one place to look when the window stays opaque.
-            log(('transparent window %s: DwmEnableBlurBehindWindow = 0x%08x'):format(
-                enabled and 'on' or 'off',
-                bit.band(result, 0xffffffff)
-            ))
+            log(
+                ('transparent window %s: DwmEnableBlurBehindWindow = 0x%08x'):format(
+                    enabled and 'on' or 'off',
+                    bit.band(result, 0xffffffff)
+                )
+            )
         end)
         if not ok then
             io.stderr:write('Transparent window unavailable: ', tostring(message), '\n')
@@ -446,20 +463,22 @@ return function(Platform, K)
         if ffi.os ~= 'Windows' then
             return false
         end
-        return (pcall(function()
-            if not self.regionDeclared then
-                declareDwm() -- CreateRectRgn
-                ffi.cdef('int SetWindowRgn(void* window, void* region, int redraw);')
-                self.regionDeclared = true
-            end
-            local handle = nativeHandle(self, self.window)
-            assert(handle, 'no native handle')
-            local region = nil
-            if x ~= nil then
-                region = ffi.load('gdi32').CreateRectRgn(x, y, x + width, y + height)
-            end
-            ffi.load('user32').SetWindowRgn(handle, region, 1)
-        end))
+        return (
+            pcall(function()
+                if not self.regionDeclared then
+                    declareDwm() -- CreateRectRgn
+                    ffi.cdef('int SetWindowRgn(void* window, void* region, int redraw);')
+                    self.regionDeclared = true
+                end
+                local handle = nativeHandle(self, self.window)
+                assert(handle, 'no native handle')
+                local region = nil
+                if x ~= nil then
+                    region = ffi.load('gdi32').CreateRectRgn(x, y, x + width, y + height)
+                end
+                ffi.load('user32').SetWindowRgn(handle, region, 1)
+            end)
+        )
     end
 
     -- Creates another window on the main OpenGL context. flags: title, x, y, resizable,
@@ -492,7 +511,8 @@ return function(Platform, K)
             return nil, 'Could not create window: ' .. ffi.string(sdl.SDL_GetError())
         end
         -- focus / visible / mouseX / mouseY of the window are kept here (see Platform:state).
-        local record = { raw = raw, id = sdl.SDL_GetWindowID(raw), focus = false, visible = not flags.hidden }
+        local record =
+            { raw = raw, id = sdl.SDL_GetWindowID(raw), focus = false, visible = not flags.hidden }
         self.subWindows = self.subWindows or {}
         self.subWindows[record.id] = record
         -- Present without waiting: the main loop already paces the frame.
@@ -537,7 +557,6 @@ return function(Platform, K)
             self.sdl.SDL_GL_SetSwapInterval(wanted)
         end
     end
-
 
     -- Destroys an SDL window that no record owns any more. Each step is logged (silently, in the
     -- history and the log file): a freeze while closing windows shows which call it stopped in.

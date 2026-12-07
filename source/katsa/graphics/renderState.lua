@@ -21,8 +21,12 @@ local function applyScissor()
     local x, y, w, h = s[1] * dpi, s[2] * dpi, s[3] * dpi, s[4] * dpi
     local glY = target.isCanvas and y or (target.ph - (y + h))
     gl.glEnable(E.SCISSOR_TEST)
-    gl.glScissor(math.floor(x + 0.5), math.floor(glY + 0.5), math.max(0, math.floor(w + 0.5)),
-        math.max(0, math.floor(h + 0.5)))
+    gl.glScissor(
+        math.floor(x + 0.5),
+        math.floor(glY + 0.5),
+        math.max(0, math.floor(w + 0.5)),
+        math.max(0, math.floor(h + 0.5))
+    )
 end
 
 -- push('all')/pop() and nested UI drawing re-select the state that is already active thousands of
@@ -34,8 +38,14 @@ local scissorPW, scissorPH, scissorDPI, scissorCanvas
 function G.setScissor(x, y, w, h)
     State.requireReady()
     if x == nil then
-        if S.scissor == nil and scissorX == false and scissorPW == target.pw and scissorPH == target.ph
-            and scissorDPI == target.dpi and scissorCanvas == target.isCanvas then
+        if
+            S.scissor == nil
+            and scissorX == false
+            and scissorPW == target.pw
+            and scissorPH == target.ph
+            and scissorDPI == target.dpi
+            and scissorCanvas == target.isCanvas
+        then
             return
         end
         State.flush()
@@ -43,18 +53,29 @@ function G.setScissor(x, y, w, h)
         scissorX = false
     else
         assert(w >= 0 and h >= 0, 'Scissor width and height must be non-negative')
-        if scissorX == x and scissorY == y and scissorW == w and scissorH == h
-            and scissorPW == target.pw and scissorPH == target.ph and scissorDPI == target.dpi
-            and scissorCanvas == target.isCanvas and S.scissor
-            and S.scissor[1] == x and S.scissor[2] == y and S.scissor[3] == w
-            and S.scissor[4] == h then
+        if
+            scissorX == x
+            and scissorY == y
+            and scissorW == w
+            and scissorH == h
+            and scissorPW == target.pw
+            and scissorPH == target.ph
+            and scissorDPI == target.dpi
+            and scissorCanvas == target.isCanvas
+            and S.scissor
+            and S.scissor[1] == x
+            and S.scissor[2] == y
+            and S.scissor[3] == w
+            and S.scissor[4] == h
+        then
             return
         end
         State.flush()
         S.scissor = { x, y, w, h }
         scissorX, scissorY, scissorW, scissorH = x, y, w, h
     end
-    scissorPW, scissorPH, scissorDPI, scissorCanvas = target.pw, target.ph, target.dpi, target.isCanvas
+    scissorPW, scissorPH, scissorDPI, scissorCanvas =
+        target.pw, target.ph, target.dpi, target.isCanvas
     applyScissor()
 end
 
@@ -78,8 +99,14 @@ end
 local compareFunctions
 local function compareTable()
     return {
-        never = E.NEVER, less = E.LESS, equal = E.EQUAL, lequal = E.LEQUAL, greater = E.GREATER,
-        notequal = E.NOTEQUAL, gequal = E.GEQUAL, always = E.ALWAYS,
+        never = E.NEVER,
+        less = E.LESS,
+        equal = E.EQUAL,
+        lequal = E.LEQUAL,
+        greater = E.GREATER,
+        notequal = E.NOTEQUAL,
+        gequal = E.GEQUAL,
+        always = E.ALWAYS,
     }
 end
 -- The stencil test reads "pixel passes when stencil <compare> value", GL tests "value <func>
@@ -108,7 +135,11 @@ function G.setStencilTest(compare, value)
         assert(compareFunctions[compare], 'Invalid compare mode: ' .. tostring(compare))
         value = value or 0
     end
-    if stencilCompare == (compare or false) and stencilValue == value and (compare ~= nil) == (S.stencilTest ~= nil) then
+    if
+        stencilCompare == (compare or false)
+        and stencilValue == value
+        and (compare ~= nil) == (S.stencilTest ~= nil)
+    then
         return
     end
     State.flush()
@@ -135,8 +166,12 @@ function G.stencil(fn, action, value, keepvalues)
     action = action or 'replace'
     value = value or 1
     local ops = {
-        replace = E.REPLACE, increment = E.INCR, decrement = E.DECR,
-        incrementwrap = E.INCR_WRAP, decrementwrap = E.DECR_WRAP, invert = E.INVERT,
+        replace = E.REPLACE,
+        increment = E.INCR,
+        decrement = E.DECR,
+        incrementwrap = E.INCR_WRAP,
+        decrementwrap = E.DECR_WRAP,
+        invert = E.INVERT,
     }
     assert(ops[action], 'Invalid stencil action: ' .. tostring(action))
     if not keepvalues then
@@ -197,8 +232,10 @@ end
 
 function G.setMeshCullMode(mode)
     State.requireReady()
-    assert(mode == 'none' or mode == 'back' or mode == 'front',
-        'Invalid cull mode: ' .. tostring(mode))
+    assert(
+        mode == 'none' or mode == 'back' or mode == 'front',
+        'Invalid cull mode: ' .. tostring(mode)
+    )
     if S.cull == mode and cullApplied == mode .. S.winding .. tostring(target.isCanvas) then
         return
     end

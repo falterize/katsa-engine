@@ -71,7 +71,11 @@ function VolumetricFog.run(ctx, input, destination)
         local direction, color = lights.direction[slot], lights.color[slot]
         Fullscreen.send(shader, 'sunToward', { -direction[1], -direction[2], -direction[3] })
         local energy = color[4] * settings.lightEnergy
-        Fullscreen.send(shader, 'sunRadiance', { color[1] * energy, color[2] * energy, color[3] * energy })
+        Fullscreen.send(
+            shader,
+            'sunRadiance',
+            { color[1] * energy, color[2] * energy, color[3] * energy }
+        )
         Fullscreen.send(shader, 'sunIndex', shadowed and slot - 1 or -1)
     end
     if shadowed then

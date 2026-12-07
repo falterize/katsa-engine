@@ -158,7 +158,8 @@ function Statistics.new(scene, parent)
         { 'sleeping', '2D sleeping bodies' },
         { 'droppedTime', '2D dropped time', 's' },
     }, function(c)
-        return c.scene.root:find('World3D/World2D').physics2D and c.scene.root:find('World3D/World2D').physics2D.stats
+        return c.scene.root:find('World3D/World2D').physics2D
+            and c.scene.root:find('World3D/World2D').physics2D.stats
     end)
     fields(definitions, 'actors.', {
         { 'pools', 'Actors' },
@@ -223,10 +224,11 @@ function Statistics.new(scene, parent)
             or id == 'ui.cpu.previous'
             or id:sub(1, 5) == 'loop.'
     end
-    local self = setmetatable(
-        { scene = scene, graphics = {}, panel = Panel.new(scene.root:find('World3D/World2D'), parent, definitions) },
-        Statistics
-    )
+    local self = setmetatable({
+        scene = scene,
+        graphics = {},
+        panel = Panel.new(scene.root:find('World3D/World2D'), parent, definitions),
+    }, Statistics)
     self.context = { scene = scene, graphics = self.graphics }
     return self
 end
@@ -258,9 +260,7 @@ function Statistics:sample()
             scene.zone,
             (physics and physics.backendName or 'none')
                 .. (scene.root:find('World3D/World2D').physics2D and ' + Box2D (2D)' or ''),
-            scene.options.physicsBackend
-                or (scene.options.physics or {}).backend
-                or 'default',
+            scene.options.physicsBackend or (scene.options.physics or {}).backend or 'default',
             physics and physics.backendFallback and ' (auto fallback)' or '',
             jit and jit.version or _VERSION,
             jit and jit.status() and 'JIT ON' or 'JIT OFF',

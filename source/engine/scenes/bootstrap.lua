@@ -17,7 +17,11 @@ function Bootstrap.install(options)
     end
     Runtime.initialize()
     if jit then
-        katsa.log.write('log', 'JIT ' .. (jit.status() and 'on' or 'off') .. ', ' .. jit.arch, 'runtime')
+        katsa.log.write(
+            'log',
+            'JIT ' .. (jit.status() and 'on' or 'off') .. ', ' .. jit.arch,
+            'runtime'
+        )
     end
     -- `project.version` is the engine the project was made for; a mismatch only warns.
     require('source.engine.core.version').check(project.version, 'Project')
@@ -110,9 +114,8 @@ function Bootstrap.install(options)
         end
         local interrupted = false
         if not testing and not smoke then
-            interrupted = require('source.engine.debug.session').start(
-                Runtime.headless and 'server' or nil
-            )
+            interrupted =
+                require('source.engine.debug.session').start(Runtime.headless and 'server' or nil)
         end
         katsa.graphics.setDefaultFilter('linear', 'linear')
         manager = Manager.new(options.managerOptions)
@@ -200,8 +203,7 @@ function Bootstrap.install(options)
             end
             showFailure(
                 #names == 0
-                        and 'No scene to run. Start katsa with a scene or project folder/archive, '
-                            .. 'or drop one on the window: katsa <path>'
+                        and 'No scene to run. Start katsa with a scene or project folder/archive, ' .. 'or drop one on the window: katsa <path>'
                     or 'The project names no start scene: set `startScene` in its conf.lua. '
                         .. 'Scenes found: '
                         .. table.concat(names, ', ')
@@ -209,7 +211,9 @@ function Bootstrap.install(options)
         else
             local scene, message = manager:switch(createScene, source)
             if not scene then
-                showFailure('Could not start scene "' .. tostring(source) .. '": ' .. tostring(message))
+                showFailure(
+                    'Could not start scene "' .. tostring(source) .. '": ' .. tostring(message)
+                )
             end
         end
         if options.registry then
@@ -254,7 +258,13 @@ function Bootstrap.install(options)
         if smoke then
             frames = frames + 1
             if frames == 10 then
-                assert(#manager.journal.entries == 0, 'Scene reported runtime errors: ' .. tostring(manager.journal.entries[1] and manager.journal.entries[1].message))
+                assert(
+                    #manager.journal.entries == 0,
+                    'Scene reported runtime errors: '
+                        .. tostring(
+                            manager.journal.entries[1] and manager.journal.entries[1].message
+                        )
+                )
                 print('PASSED SMOKE: ten update/render frames')
                 katsa.event.quit()
             end
@@ -285,8 +295,18 @@ function Bootstrap.install(options)
 
     -- The window's events go to its host, the same code every other window uses.
     for _, name in ipairs({
-        'touchpressed', 'touchmoved', 'touchreleased', 'mousepressed', 'mousemoved',
-        'mousereleased', 'wheelmoved', 'textinput', 'keypressed', 'keyreleased', 'focus', 'visible',
+        'touchpressed',
+        'touchmoved',
+        'touchreleased',
+        'mousepressed',
+        'mousemoved',
+        'mousereleased',
+        'wheelmoved',
+        'textinput',
+        'keypressed',
+        'keyreleased',
+        'focus',
+        'visible',
     }) do
         katsa[name] = function(...)
             return host:handle(name, ...)
@@ -295,7 +315,11 @@ function Bootstrap.install(options)
 
     -- Controllers belong to no window: the focused window's scenes get them.
     for _, name in ipairs({
-        'gamepadadded', 'gamepadremoved', 'gamepadpressed', 'gamepadreleased', 'gamepadaxis',
+        'gamepadadded',
+        'gamepadremoved',
+        'gamepadpressed',
+        'gamepadreleased',
+        'gamepadaxis',
     }) do
         katsa[name] = function(...)
             return WindowHost.focused():handle(name, ...)

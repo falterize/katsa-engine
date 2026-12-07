@@ -33,12 +33,16 @@ function S.prepare(world, camera, output)
             local min = { math.huge, math.huge, math.huge }
             local max = { -math.huge, -math.huge, -math.huge }
             local ramp = emitter.lifetimeRamp
-            local image = Image.resolve(world.resources, emitter, emitter.texture, world.environment)
+            local image =
+                Image.resolve(world.resources, emitter, emitter.texture, world.environment)
             for i = 1, math.min(#emitter.particles, emitter.shadowMaxParticles) do
                 local p = emitter.particles[i]
                 local t = p.age / p.life
-                local alpha = 1 - Sequence.evaluate(ramp.bindings.transparency, t, ramp.interpolation)
-                local half = p.size * Sequence.evaluate(ramp.bindings.size, t, ramp.interpolation) * 0.5
+                local alpha = 1
+                    - Sequence.evaluate(ramp.bindings.transparency, t, ramp.interpolation)
+                local half = p.size
+                    * Sequence.evaluate(ramp.bindings.size, t, ramp.interpolation)
+                    * 0.5
                 local x, y, z = p.x, p.y, p.z
                 if p.space == 'Local' then
                     x, y, z = M.transform(matrix, x, y, z)
@@ -47,7 +51,12 @@ function S.prepare(world, camera, output)
                     local u0, v0, uw, vh =
                         require('source.engine.particles.image').uv(emitter, p, image, half * 2)
                     local bx, by, bz, upx, upy, upz =
-                        require('source.engine.particles.3d.basis').resolve(emitter, p, camera, matrix)
+                        require('source.engine.particles.3d.basis').resolve(
+                            emitter,
+                            p,
+                            camera,
+                            matrix
+                        )
                     local rotation = p.rotation
                         + math.rad(Sequence.evaluate(ramp.bindings.rotation, t, ramp.interpolation))
                     local cos, sin = math.cos(rotation), math.sin(rotation)

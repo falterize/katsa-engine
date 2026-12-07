@@ -12,7 +12,8 @@ function Module.run(self)
         quads = quads + 1
         -- The quad is local to the print position (10.3, 20.7); two physical pixels per unit.
         local x, y = (x0 + 10.3) * 2, (y0 + 20.7) * 2
-        whole = whole and math.abs(x - math.floor(x + 0.5)) < 1e-6
+        whole = whole
+            and math.abs(x - math.floor(x + 0.5)) < 1e-6
             and math.abs(y - math.floor(y + 0.5)) < 1e-6
     end
     local ok, message = pcall(katsa.graphics.print, 'Crisp text', 10.3, 20.7)

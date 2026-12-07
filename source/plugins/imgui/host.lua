@@ -78,7 +78,13 @@ function Host:build(ig)
     if self.menuVisible and ig.beginMainMenuBar() then
         if ig.beginMenu('Tools') then
             for _, tool in ipairs(Tools) do
-                if ig.menuItem(tool.title, tool.key and tool.key:upper() or nil, isOpen(self, tool)) then
+                if
+                    ig.menuItem(
+                        tool.title,
+                        tool.key and tool.key:upper() or nil,
+                        isOpen(self, tool)
+                    )
+                then
                     self:toggle(tool.id)
                 end
             end
@@ -151,7 +157,14 @@ function Host:keyreleased(key)
     self.backend:key(key, false)
 end
 
-for _, name in ipairs({ 'pointerpressed', 'pointermoved', 'pointerreleased', 'mousebutton', 'wheelmoved', 'textinput' }) do
+for _, name in ipairs({
+    'pointerpressed',
+    'pointermoved',
+    'pointerreleased',
+    'mousebutton',
+    'wheelmoved',
+    'textinput',
+}) do
     Host[name] = function(self, ...)
         return self.backend[name](self.backend, ...)
     end

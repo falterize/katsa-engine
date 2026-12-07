@@ -110,7 +110,9 @@ function Conditions.fromArguments(arguments)
         local value = tonumber(arguments[index + 1])
         if argument == '--sim-preset' then
             values = {}
-            for key, preset in pairs(assert(Conditions.presets[arguments[index + 1]], 'Unknown --sim-preset')) do
+            for key, preset in
+                pairs(assert(Conditions.presets[arguments[index + 1]], 'Unknown --sim-preset'))
+            do
                 values[key] = preset
             end
         elseif argument == '--sim-latency' and value then

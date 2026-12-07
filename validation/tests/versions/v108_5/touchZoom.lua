@@ -10,16 +10,31 @@ local function fake(blocked)
         client = {},
         touches = {},
         scene = {
-            input = { joystickId = 1, playing = function() return true end },
+            input = {
+                joystickId = 1,
+                playing = function()
+                    return true
+                end,
+            },
             root = {
                 find = function()
-                    return { blocksWorldClick = function() return blocked end }
+                    return {
+                        blocksWorldClick = function()
+                            return blocked
+                        end,
+                    }
                 end,
             },
         },
-        orbit = { zoom = function(_, amount) zoomed = zoomed + math.abs(amount) end },
+        orbit = {
+            zoom = function(_, amount)
+                zoomed = zoomed + math.abs(amount)
+            end,
+        },
     }, {})
-    return session, function() return zoomed end
+    return session, function()
+        return zoomed
+    end
 end
 
 function Module.run(self)

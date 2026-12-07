@@ -22,7 +22,10 @@ local function build()
     settings.ambient = { 90, 90, 90 }
     settings.shadows.enabled = false
     local world = World3D.new(resources, settings)
-    world:create('DirectionalLight3D', { name = 'Sun', direction = { 0.4, -1, 0.2 }, castShadow = false })
+    world:create(
+        'DirectionalLight3D',
+        { name = 'Sun', direction = { 0.4, -1, 0.2 }, castShadow = false }
+    )
     local camera = world:addCamera({
         position = { 0, 60, -60 },
         rotation = { -22, 0, 0 },
@@ -75,8 +78,7 @@ function Tests.run(tester)
     )
     e.glow.enabled, e.glow.hdrThreshold, e.glow.intensity = false, 0.8, 0.8
 
-    e.fog.enabled, e.fog.volumetric, e.fog.density, e.fog.volumetricDistance =
-        true, true, 0.01, 300
+    e.fog.enabled, e.fog.volumetric, e.fog.density, e.fog.volumetricDistance = true, true, 0.01, 300
     local fogged = shot()
     tester:check(
         math.abs(luma(fogged, WIDTH / 2, HEIGHT - 2) - luma(base, WIDTH / 2, HEIGHT - 2)) > 0.02
@@ -102,20 +104,27 @@ function Tests.run(tester)
     local bx, by = camera:project({ 0, 10, 40 })
     tester:check(
         bx ~= nil
-            and math.abs(luma(cleared, math.floor(bx), math.floor(by)) - luma(murky, math.floor(bx), math.floor(by)))
+            and math.abs(
+                    luma(cleared, math.floor(bx), math.floor(by))
+                        - luma(murky, math.floor(bx), math.floor(by))
+                )
                 > 0.01,
         'A light thins the volumetric fog it shines through'
     )
     lamp.fogClearing = 0
     local own = shot()
     tester:check(
-        math.abs(luma(own, math.floor(bx), math.floor(by)) - luma(murky, math.floor(bx), math.floor(by)))
-            < 0.005,
+        math.abs(
+            luma(own, math.floor(bx), math.floor(by)) - luma(murky, math.floor(bx), math.floor(by))
+        ) < 0.005,
         'A light with fogClearing 0 leaves the fog as thick as with clearing off'
     )
     lamp:destroy()
     e.fog.volumetric = false
-    tester:check(not Schema.visible(e.fog, 'anisotropy'), 'Fog hides volumetric settings when it is off')
+    tester:check(
+        not Schema.visible(e.fog, 'anisotropy'),
+        'Fog hides volumetric settings when it is off'
+    )
     e.fog.enabled = false
 
     e.adjustments.enabled, e.adjustments.saturation = true, 0
@@ -168,8 +177,7 @@ function Tests.run(tester)
         end
         return peak
     end
-    e.depthOfField.enabled, e.depthOfField.farDistance, e.depthOfField.farTransition =
-        true, 100, 50
+    e.depthOfField.enabled, e.depthOfField.farDistance, e.depthOfField.farTransition = true, 100, 50
     e.depthOfField.amount = 0.5
     local blurred = shot()
     tester:check(
@@ -177,7 +185,8 @@ function Tests.run(tester)
         'Far depth of field softens the distant wall edge'
     )
     tester:check(
-        math.abs(luma(blurred, WIDTH / 2, HEIGHT * 0.9) - luma(base, WIDTH / 2, HEIGHT * 0.9)) < 0.05,
+        math.abs(luma(blurred, WIDTH / 2, HEIGHT * 0.9) - luma(base, WIDTH / 2, HEIGHT * 0.9))
+            < 0.05,
         'Depth of field keeps near geometry sharp'
     )
     e.depthOfField.enabled = false

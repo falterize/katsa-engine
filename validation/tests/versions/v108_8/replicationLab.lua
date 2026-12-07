@@ -27,17 +27,22 @@ function Module.run(self)
         'Every player and bot has a Players node (nickname and score attributes)'
     )
     -- Unfocused: the hosted server and the connection keep ticking (the window is in the background).
-    local clockBefore, platformBefore0 = state.host.rounds.clock, session:node('Platform').position[1]
+    local clockBefore, platformBefore0 =
+        state.host.rounds.clock, session:node('Platform').position[1]
     for _ = 1, 120 do
         scene:updateInBackground(1 / 60, 1 / 60)
     end
     self:check(
-        state.host.rounds.clock < clockBefore and session:node('Platform').position[1] ~= platformBefore0,
+        state.host.rounds.clock < clockBefore
+            and session:node('Platform').position[1] ~= platformBefore0,
         'The server keeps running and the client keeps receiving while the window is unfocused'
     )
     local x0 = session:node('Platform').position[1]
     frames(scene, 60)
-    self:check(session:node('Platform').position[1] ~= x0, 'A property the server moves follows on the client')
+    self:check(
+        session:node('Platform').position[1] ~= x0,
+        'A property the server moves follows on the client'
+    )
 
     -- Standing on the platform carries the character along with it.
     local platform = session:node('Platform')
@@ -56,11 +61,16 @@ function Module.run(self)
     state.host.rounds.clock = 0
     frames(scene, 60)
     self:check(
-        round:getAttribute('State') == 'Playing' and session:node('Coins') and #session:node('Coins').children > 0,
+        round:getAttribute('State') == 'Playing'
+            and session:node('Coins')
+            and #session:node('Coins').children > 0,
         'A round starts: coins appear as replicated nodes'
     )
     local matrix = state.player.body.node:getRenderWorldMatrix()
-    self:check(math.abs(matrix[4] - 60) < 20, 'The server teleported the local character to the arena')
+    self:check(
+        math.abs(matrix[4] - 60) < 20,
+        'The server teleported the local character to the arena'
+    )
 
     local title = round:getAttribute('Map')
     self:check(
@@ -89,7 +99,8 @@ function Module.run(self)
     self:check(floating, 'Every coin floats 0.8 above the surface of the map it was placed on')
     local sample = state.host.rounds.coins[1].position
     self:check(
-        math.abs(state.host.maps:heightAt(sample[1], sample[3]) - surfaceAt(sample[1], sample[3])) < 0.01,
+        math.abs(state.host.maps:heightAt(sample[1], sample[3]) - surfaceAt(sample[1], sample[3]))
+            < 0.01,
         'Bots read the same ground height as the map geometry'
     )
     local HeroTree = require('game.characters.heroTree')
@@ -104,14 +115,20 @@ function Module.run(self)
         end,
     }
     HeroTree.setRate(fake, 0, 0)
-    self:check(set.stride == 1 and set.crouchRate == 0, 'Standing still: idle at 1x and the crouch pose holds (rate 0)')
+    self:check(
+        set.stride == 1 and set.crouchRate == 0,
+        'Standing still: idle at 1x and the crouch pose holds (rate 0)'
+    )
     HeroTree.setRate(fake, -1.5, 3.25)
     self:check(
         set.crouchRate == -1.5 and set.stride < 0,
         'Moving backward plays the walk and crouch clips with a negative multiplier'
     )
     HeroTree.setRate(fake, 2.5, 5)
-    self:check(set.stride == 2.5 and set.crouchRate == 2.5, 'Walking forward plays them at the controller rate')
+    self:check(
+        set.stride == 2.5 and set.crouchRate == 2.5,
+        'Walking forward plays them at the controller rate'
+    )
     -- The real tree: a negative rate reaches the tracks, and 0 freezes the crouch clip.
     local engineTree = state.tree.tree
     local function crouchSpeed()
@@ -154,7 +171,10 @@ function Module.run(self)
             end
         end
     end)
-    self:check(#marked == replicas and seen == replicas, 'The client has a replica, flagged replicated, for every server-marked node')
+    self:check(
+        #marked == replicas and seen == replicas,
+        'The client has a replica, flagged replicated, for every server-marked node'
+    )
     local bot = state.host.bots.list[1].avatar
     frames(scene, 30)
     local x, z = bot.x, bot.z
@@ -183,7 +203,10 @@ function Module.run(self)
             frames(scene, 20)
         end
     end
-    self:check(#session:node('Coins').children < count, 'Touching a coin makes the server delete it everywhere')
+    self:check(
+        #session:node('Coins').children < count,
+        'Touching a coin makes the server delete it everywhere'
+    )
 
     state.host.rounds.clock = 0
     frames(scene, 90)
@@ -195,7 +218,10 @@ function Module.run(self)
     end
     session:sendChat('hello')
     frames(scene, 30)
-    self:check(heard == state.nickname .. ':hello', 'Chat reaches everybody with the server-checked nickname')
+    self:check(
+        heard == state.nickname .. ':hello',
+        'Chat reaches everybody with the server-checked nickname'
+    )
     scene:release()
 end
 

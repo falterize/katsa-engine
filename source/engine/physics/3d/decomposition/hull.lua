@@ -254,7 +254,8 @@ function Hull.compute(points)
         local bx, by, bz = v2[1] - cx, v2[2] - cy, v2[3] - cz
         local qx, qy, qz = v3[1] - cx, v3[2] - cy, v3[3] - cz
         volume = volume
-            + (ax * (by * qz - bz * qy) + ay * (bz * qx - bx * qz) + az * (bx * qy - by * qx)) / 6
+            + (ax * (by * qz - bz * qy) + ay * (bz * qx - bx * qz) + az * (bx * qy - by * qx))
+                / 6
     end
     return { vertices = vertices, faces = result, volume = abs(volume) }
 end
@@ -286,10 +287,16 @@ function Hull.thicken(points, thickness)
     thickness = thickness or 0.03
     local result = {}
     for _, p in ipairs(points) do
-        result[#result + 1] =
-            { p[1] + normal[1] * thickness, p[2] + normal[2] * thickness, p[3] + normal[3] * thickness }
-        result[#result + 1] =
-            { p[1] - normal[1] * thickness, p[2] - normal[2] * thickness, p[3] - normal[3] * thickness }
+        result[#result + 1] = {
+            p[1] + normal[1] * thickness,
+            p[2] + normal[2] * thickness,
+            p[3] + normal[3] * thickness,
+        }
+        result[#result + 1] = {
+            p[1] - normal[1] * thickness,
+            p[2] - normal[2] * thickness,
+            p[3] - normal[3] * thickness,
+        }
     end
     return result
 end

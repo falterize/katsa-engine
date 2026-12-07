@@ -1,7 +1,9 @@
 local T = {}
 
 local function fixture(name)
-    return assert(loadstring(katsa.filesystem.read('validation/tests/fixtures/v100-' .. name .. '.lua')))()
+    return assert(
+        loadstring(katsa.filesystem.read('validation/tests/fixtures/v100-' .. name .. '.lua'))
+    )()
 end
 
 local function sampling(test)

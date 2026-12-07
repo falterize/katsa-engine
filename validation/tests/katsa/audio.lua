@@ -7,8 +7,10 @@ return function(T)
     local source = Audio.newSource(data, 'static')
     T.check(source:isStopped() and source:getType() == 'static', 'new source is stopped')
     source:play()
-    T.check(source:isPlaying() and Audio.getActiveSourceCount() == 1,
-        'play marks the source active')
+    T.check(
+        source:isPlaying() and Audio.getActiveSourceCount() == 1,
+        'play marks the source active'
+    )
     source:pause()
     T.check(source:isPaused() and not source:isPlaying(), 'pause')
     source:stop()

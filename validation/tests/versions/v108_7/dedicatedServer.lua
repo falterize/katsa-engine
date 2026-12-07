@@ -7,7 +7,8 @@ function Module.run(self)
     local scene = require('source.runtime.application').new(self.manager, 'multiplayerCars')
     scene:load()
     local Session = getmetatable(scene.demo).__index
-    local ServerHost, GameClient, ArenaStatics = Session.ServerHost, Session.GameClient, Session.ArenaStatics
+    local ServerHost, GameClient, ArenaStatics =
+        Session.ServerHost, Session.GameClient, Session.ArenaStatics
     local World3D = require('source.engine.world.world')
     local resources = scene.world.resources
     local port = 47200 + math.floor(os.clock() * 1000) % 500
@@ -44,7 +45,10 @@ function Module.run(self)
         cars = cars + 1
     end
     self:check(cars == 1, 'the server spawned the player car in its own physics world')
-    self:check(client:getCar() == nil or type(client:getCar()) == 'table', 'the client sees the replicated cars')
+    self:check(
+        client:getCar() == nil or type(client:getCar()) == 'table',
+        'the client sees the replicated cars'
+    )
     -- Simulated conditions show up in the measured ping on both ends.
     local player = server:getPlayers()[1]
     player.ping.interval, client.client.ping.interval = 0.2, 0.2

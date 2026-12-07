@@ -81,7 +81,8 @@ function Quat.fromTo(ax, ay, az, bx, by, bz, out)
         end
         return Quat.axisAngle(px, py, pz, math.pi, out)
     end
-    out[1], out[2], out[3], out[4] = ay * bz - az * by, az * bx - ax * bz, ax * by - ay * bx, 1 + dot
+    out[1], out[2], out[3], out[4] =
+        ay * bz - az * by, az * bx - ax * bz, ax * by - ay * bx, 1 + dot
     return Quat.normalize(out)
 end
 

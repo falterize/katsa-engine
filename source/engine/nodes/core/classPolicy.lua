@@ -12,10 +12,22 @@ end
 -- inspector row, no clone entry. A plugin class lists its own in `omit = { 'scale', ... }`.
 local omit = {
     NavMap3D = {
-        'rotation', 'scale', 'inheritScale', 'transparency', 'layerGroup', 'shadowGroup', 'visible',
+        'rotation',
+        'scale',
+        'inheritScale',
+        'transparency',
+        'layerGroup',
+        'shadowGroup',
+        'visible',
     },
     NavLink3D = {
-        'rotation', 'scale', 'inheritScale', 'transparency', 'layerGroup', 'shadowGroup', 'visible',
+        'rotation',
+        'scale',
+        'inheritScale',
+        'transparency',
+        'layerGroup',
+        'shadowGroup',
+        'visible',
     },
     NavArea3D = { 'transparency', 'layerGroup', 'shadowGroup', 'visible' },
     NavObstacle3D = { 'transparency', 'layerGroup', 'shadowGroup', 'visible' },

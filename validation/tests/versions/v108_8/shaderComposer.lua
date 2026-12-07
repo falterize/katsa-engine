@@ -53,7 +53,8 @@ function Module.run(self)
     })
     local text = program.source
     self:check(
-        text:find('const bool skinEnabled = true;', 1, true) and not text:find(': hint_range', 1, true),
+        text:find('const bool skinEnabled = true;', 1, true)
+            and not text:find(': hint_range', 1, true),
         'specialize becomes a constant and hints never reach GLSL'
     )
     self:check(
@@ -71,14 +72,15 @@ function Module.run(self)
         plain.source:find('uniform bool skinEnabled;', 1, true) ~= nil,
         'Without constants specialize stays a uniform'
     )
-    local ok, message = pcall(Composer.parseText, 'shader_type spatial;\nvoid light() {\n', 'bad.glsl')
+    local ok, message =
+        pcall(Composer.parseText, 'shader_type spatial;\nvoid light() {\n', 'bad.glsl')
     self:check(not ok and tostring(message):find('bad.glsl', 1, true), 'Parse errors name the file')
-    ok, message = pcall(
-        Composer.parseText,
-        'shader_type canvas_item;\nvoid light() {}\n',
-        'bad2.glsl'
+    ok, message =
+        pcall(Composer.parseText, 'shader_type canvas_item;\nvoid light() {}\n', 'bad2.glsl')
+    self:check(
+        not ok and tostring(message):find('light', 1, true),
+        'Unknown entry points are rejected'
     )
-    self:check(not ok and tostring(message):find('light', 1, true), 'Unknown entry points are rejected')
 end
 
 return Module

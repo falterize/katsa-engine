@@ -500,10 +500,7 @@ return function(test)
     input.scene.renderer.top = { visualBoard }
     input:press('touch', 320, 180)
     input:release('touch', 320, 180)
-    check(
-        count == 1,
-        'Decorative world UI blocks underlying Button3D without requiring a Button'
-    )
+    check(count == 1, 'Decorative world UI blocks underlying Button3D without requiring a Button')
     visualBoard:destroy()
     input.scene.renderer.top = {}
     detector.enabled = false

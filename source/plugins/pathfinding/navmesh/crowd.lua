@@ -145,7 +145,8 @@ end
 local function segmentDistance(px, pz, ax, az, bx, bz)
     local dx, dz = bx - ax, bz - az
     local length = dx * dx + dz * dz
-    local t = length > 1e-9 and math.max(0, math.min(1, ((px - ax) * dx + (pz - az) * dz) / length)) or 0
+    local t = length > 1e-9 and math.max(0, math.min(1, ((px - ax) * dx + (pz - az) * dz) / length))
+        or 0
     local qx, qz = ax + dx * t, az + dz * t
     return math.sqrt((px - qx) ^ 2 + (pz - qz) ^ 2)
 end
@@ -341,7 +342,12 @@ function Crowd:update(dt)
                 wants = false
             end
             -- Straying from the route (a missed jump, a fall) always asks for a new one.
-            if agent.external and path and agent.fresh and deviation(path, agent) > agent.pathMaxDistance then
+            if
+                agent.external
+                and path
+                and agent.fresh
+                and deviation(path, agent) > agent.pathMaxDistance
+            then
                 wants = true
             end
             if wants then
@@ -361,7 +367,8 @@ function Crowd:update(dt)
         agent.nextPoint, agent.link, agent.linkIndex = nil, nil, nil
         local path = agent.target and agent.path
         if path then
-            local point, isStart = nextCorner(path, agent, agent.pathDistance or math.max(agent.radius, 0.4))
+            local point, isStart =
+                nextCorner(path, agent, agent.pathDistance or math.max(agent.radius, 0.4))
             local last = path.points[#path.points]
             local toGoalX, toGoalZ = last[1] - agent.x, last[3] - agent.z
             local remaining = math.sqrt(toGoalX ^ 2 + toGoalZ ^ 2)

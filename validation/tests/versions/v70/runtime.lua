@@ -66,7 +66,10 @@ function T:update()
         )
         collider.collisionLevel = 'Single Convex'
         body:update(0)
-        self:check(#body.physics.shapes == 1, 'Single Convex geometry collision is one hull for the whole source')
+        self:check(
+            #body.physics.shapes == 1,
+            'Single Convex geometry collision is one hull for the whole source'
+        )
         collider.collisionLevel = 'Trimesh'
         body:update(0)
         self:check(
@@ -184,7 +187,8 @@ function T:update()
             keys.castShadow and keys.receiveShadow and keys.shadowGroup and not keys.quality,
             'Particle shadow and budget properties appear in Workspace'
         )
-        local source = katsa.audio.newSource('game/scenes/audioNodes/assets/audio/effectProbe.wav', 'static')
+        local source =
+            katsa.audio.newSource('game/scenes/audioNodes/assets/audio/effectProbe.wav', 'static')
         local filter = {
             enabled = true,
             effectType = 'filter',

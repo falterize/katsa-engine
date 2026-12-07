@@ -64,11 +64,30 @@ function Tests:draw()
             local h = ui:hit(x - dx, y)
             print('HITAT', dx, h and h.className)
         end
-        print('HIT', hit and hit.className, hit and hit.name, x, y, graph._x, graph._y, graph._width, graph._height)
+        print(
+            'HIT',
+            hit and hit.className,
+            hit and hit.name,
+            x,
+            y,
+            graph._x,
+            graph._y,
+            graph._width,
+            graph._height
+        )
         input:press('curve', x, y)
         input:move('curve', x + 70, y + 60, 70, 60)
         input:release('curve', x + 70, y + 60)
-        print('DRAG last point', range[2], '->', graph.points[2].value[1], 'time', graph.points[2].time, 'duration', self.popup.target.playbackTime)
+        print(
+            'DRAG last point',
+            range[2],
+            '->',
+            graph.points[2].value[1],
+            'time',
+            graph.points[2].time,
+            'duration',
+            self.popup.target.playbackTime
+        )
     elseif frame == 18 then
         katsa.event.quit()
     end

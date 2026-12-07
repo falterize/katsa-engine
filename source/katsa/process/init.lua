@@ -76,7 +76,8 @@ function Process.openScene(source, options)
     if not command then
         return nil, 'The command that started this program is not known'
     end
-    local child, reason = Process.spawn({ command = command, console = options.console, log = options.log })
+    local child, reason =
+        Process.spawn({ command = command, console = options.console, log = options.log })
     if channel then
         if child then
             child.channel = channel
@@ -254,7 +255,10 @@ end
 -- options: command (list of strings), console (Windows: own console window), log (POSIX: file that
 -- receives the output). Returns a child handle, or nil and a reason.
 function Process.spawn(options)
-    assert(type(options) == 'table' and type(options.command) == 'table', 'spawn needs a command list')
+    assert(
+        type(options) == 'table' and type(options.command) == 'table',
+        'spawn needs a command list'
+    )
     if not Process.isSupported() then
         return nil, 'Starting programs is not supported on this platform'
     end

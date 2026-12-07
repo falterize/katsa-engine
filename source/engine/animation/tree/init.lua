@@ -67,7 +67,8 @@ function Tree.new(animator, definition)
         leaf.track.additiveReference = leaf.additiveReference
         leaf.track:play(0, leaf.speed, 0)
     end
-    self.context = setmetatable({ tree = self, weights = {}, scales = {}, groups = {}, dt = 0 }, context)
+    self.context =
+        setmetatable({ tree = self, weights = {}, scales = {}, groups = {}, dt = 0 }, context)
     animator:addController(self)
     return self
 end

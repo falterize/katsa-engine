@@ -40,7 +40,13 @@ function Funnel.pull(portals)
             else
                 -- The right side crossed the left: the left corner becomes the new apex.
                 local corner = portals[leftIndex]
-                points[#points + 1] = { x = leftX, z = leftZ, level = corner.level, link = corner.link, role = corner.role }
+                points[#points + 1] = {
+                    x = leftX,
+                    z = leftZ,
+                    level = corner.level,
+                    link = corner.link,
+                    role = corner.role,
+                }
                 apexX, apexZ, apexLevel, apexIndex = leftX, leftZ, corner.level, leftIndex
                 leftX, leftZ, rightX, rightZ = apexX, apexZ, apexX, apexZ
                 leftIndex, rightIndex = apexIndex, apexIndex
@@ -57,7 +63,13 @@ function Funnel.pull(portals)
                     leftX, leftZ, leftIndex = portal.lx, portal.lz, i
                 else
                     local corner = portals[rightIndex]
-                    points[#points + 1] = { x = rightX, z = rightZ, level = corner.level, link = corner.link, role = corner.role }
+                    points[#points + 1] = {
+                        x = rightX,
+                        z = rightZ,
+                        level = corner.level,
+                        link = corner.link,
+                        role = corner.role,
+                    }
                     apexX, apexZ, apexLevel, apexIndex = rightX, rightZ, corner.level, rightIndex
                     leftX, leftZ, rightX, rightZ = apexX, apexZ, apexX, apexZ
                     leftIndex, rightIndex = apexIndex, apexIndex

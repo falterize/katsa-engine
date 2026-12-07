@@ -36,7 +36,10 @@ function ModelCollider.install(Physics, Body3D)
             return { shape = 'Convex', vertices = points }
         end
         -- Simplified and Multiple Convex are built by the collider builder (modelCollider.lua).
-        assert(kind == 'trimesh', 'Physics.modelCollider builds Bounding Box, Single Convex and Trimesh')
+        assert(
+            kind == 'trimesh',
+            'Physics.modelCollider builds Bounding Box, Single Convex and Trimesh'
+        )
         local children = {}
         local vertices = object.geometry.vertices
         -- Static surface collision: one thin convex triangular prism per render triangle.

@@ -25,10 +25,19 @@ local samplerTypes = {
     ArrayImage = 'array',
 }
 local componentCount = {
-    float = 1, int = 1, uint = 1, bool = 1,
-    vec2 = 2, vec3 = 3, vec4 = 4,
-    ivec2 = 2, ivec3 = 3, ivec4 = 4,
-    bvec2 = 2, bvec3 = 3, bvec4 = 4,
+    float = 1,
+    int = 1,
+    uint = 1,
+    bool = 1,
+    vec2 = 2,
+    vec3 = 3,
+    vec4 = 4,
+    ivec2 = 2,
+    ivec3 = 3,
+    ivec4 = 4,
+    bvec2 = 2,
+    bvec3 = 3,
+    bvec4 = 4,
 }
 
 local function fail(message, token)
@@ -46,7 +55,10 @@ local function evaluate(tokens, kind)
     for part in inner:gmatch('[^,]+') do
         local value = tonumber((part:gsub('[fFuU]$', '')))
         if value == nil then
-            fail('uniform default must be a number or a constructor of numbers: ' .. text, tokens[1])
+            fail(
+                'uniform default must be a number or a constructor of numbers: ' .. text,
+                tokens[1]
+            )
         end
         numbers[#numbers + 1] = value
     end
@@ -130,8 +142,9 @@ local function uniform(tokens, first, last)
         name = name,
         type = kind,
         sampler = samplerTypes[kind],
-        hints = hintStart and hints({ unpack(tokens, hintStart + 1, (defaultStart or last + 1) - 1) })
-            or {},
+        hints = hintStart and hints({
+            unpack(tokens, hintStart + 1, (defaultStart or last + 1) - 1),
+        }) or {},
     }
     if defaultStart then
         info.default = evaluate({ unpack(tokens, defaultStart + 1, last) }, kind)

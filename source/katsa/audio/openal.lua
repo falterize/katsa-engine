@@ -39,17 +39,38 @@ typedef void (*KSetFloat)(unsigned int, int, float);
 ]])
 
 local AL = {
-    SOURCE_RELATIVE = 0x202, CONE_INNER_ANGLE = 0x1001, CONE_OUTER_ANGLE = 0x1002, PITCH = 0x1003,
-    POSITION = 0x1004, DIRECTION = 0x1005, VELOCITY = 0x1006, LOOPING = 0x1007, BUFFER = 0x1009,
-    GAIN = 0x100A, MIN_GAIN = 0x100D, MAX_GAIN = 0x100E, ORIENTATION = 0x100F,
-    SOURCE_STATE = 0x1010, PLAYING = 0x1012, REFERENCE_DISTANCE = 0x1020, ROLLOFF_FACTOR = 0x1021,
-    CONE_OUTER_GAIN = 0x1022, MAX_DISTANCE = 0x1023, SEC_OFFSET = 0x1024,
-    FORMAT_MONO16 = 0x1101, FORMAT_STEREO16 = 0x1103,
+    SOURCE_RELATIVE = 0x202,
+    CONE_INNER_ANGLE = 0x1001,
+    CONE_OUTER_ANGLE = 0x1002,
+    PITCH = 0x1003,
+    POSITION = 0x1004,
+    DIRECTION = 0x1005,
+    VELOCITY = 0x1006,
+    LOOPING = 0x1007,
+    BUFFER = 0x1009,
+    GAIN = 0x100A,
+    MIN_GAIN = 0x100D,
+    MAX_GAIN = 0x100E,
+    ORIENTATION = 0x100F,
+    SOURCE_STATE = 0x1010,
+    PLAYING = 0x1012,
+    REFERENCE_DISTANCE = 0x1020,
+    ROLLOFF_FACTOR = 0x1021,
+    CONE_OUTER_GAIN = 0x1022,
+    MAX_DISTANCE = 0x1023,
+    SEC_OFFSET = 0x1024,
+    FORMAT_MONO16 = 0x1101,
+    FORMAT_STEREO16 = 0x1103,
 }
 
 local distanceModels = {
-    none = 0xD000, inverse = 0xD001, inverseclamped = 0xD002, linear = 0xD003,
-    linearclamped = 0xD004, exponent = 0xD005, exponentclamped = 0xD006,
+    none = 0xD000,
+    inverse = 0xD001,
+    inverseclamped = 0xD002,
+    linear = 0xD003,
+    linearclamped = 0xD004,
+    exponent = 0xD005,
+    exponentclamped = 0xD006,
 }
 
 local Driver = { name = 'openal', effectsSupported = false, maxSourceEffects = 0 }
@@ -58,9 +79,20 @@ local al, device, context
 -- EFX (OpenAL Soft): effects live in auxiliary slots; a source feeds a slot through one of its
 -- auxiliary sends. Filters attach directly to the dry path.
 local EFX = {
-    EFFECT_TYPE = 0x8001, REVERB = 0x0001, CHORUS = 0x0002, DISTORTION = 0x0003, ECHO = 0x0004,
-    SLOT_EFFECT = 0x0001, SLOT_GAIN = 0x0002, DIRECT_FILTER = 0x20005, SEND_FILTER = 0x20006,
-    FILTER_TYPE = 0x8001, LOWPASS = 1, HIGHPASS = 2, BANDPASS = 3, MAX_SENDS = 0x20003,
+    EFFECT_TYPE = 0x8001,
+    REVERB = 0x0001,
+    CHORUS = 0x0002,
+    DISTORTION = 0x0003,
+    ECHO = 0x0004,
+    SLOT_EFFECT = 0x0001,
+    SLOT_GAIN = 0x0002,
+    DIRECT_FILTER = 0x20005,
+    SEND_FILTER = 0x20006,
+    FILTER_TYPE = 0x8001,
+    LOWPASS = 1,
+    HIGHPASS = 2,
+    BANDPASS = 3,
+    MAX_SENDS = 0x20003,
 }
 local efx = {} -- loaded entry points
 local slots = {} -- effect name -> { effect = id, slot = id }
@@ -304,28 +336,45 @@ local WAVEFORMS = { sine = 0, triangle = 1 }
 -- [type] = { key, AL parameter, minimum, maximum } for each tunable float of an effect.
 local PARAMETERS = {
     reverb = {
-        { 'density', 0x0001, 0, 1 }, { 'diffusion', 0x0002, 0, 1 }, { 'gain', 0x0003, 0, 1 },
-        { 'gainhf', 0x0004, 0, 1 }, { 'decaytime', 0x0005, 0.1, 20 },
-        { 'decayhfratio', 0x0006, 0.1, 2 }, { 'reflectionsgain', 0x0007, 0, 3.16 },
-        { 'reflectionsdelay', 0x0008, 0, 0.3 }, { 'lategain', 0x0009, 0, 10 },
-        { 'latedelay', 0x000A, 0, 0.1 }, { 'airabsorptiongainhf', 0x000B, 0.892, 1 },
+        { 'density', 0x0001, 0, 1 },
+        { 'diffusion', 0x0002, 0, 1 },
+        { 'gain', 0x0003, 0, 1 },
+        { 'gainhf', 0x0004, 0, 1 },
+        { 'decaytime', 0x0005, 0.1, 20 },
+        { 'decayhfratio', 0x0006, 0.1, 2 },
+        { 'reflectionsgain', 0x0007, 0, 3.16 },
+        { 'reflectionsdelay', 0x0008, 0, 0.3 },
+        { 'lategain', 0x0009, 0, 10 },
+        { 'latedelay', 0x000A, 0, 0.1 },
+        { 'airabsorptiongainhf', 0x000B, 0.892, 1 },
         { 'roomrollofffactor', 0x000C, 0, 10 },
     },
     echo = {
-        { 'delay', 0x0001, 0, 0.207 }, { 'tapdelay', 0x0002, 0, 0.404 },
-        { 'damping', 0x0003, 0, 0.99 }, { 'feedback', 0x0004, 0, 1 }, { 'spread', 0x0005, -1, 1 },
+        { 'delay', 0x0001, 0, 0.207 },
+        { 'tapdelay', 0x0002, 0, 0.404 },
+        { 'damping', 0x0003, 0, 0.99 },
+        { 'feedback', 0x0004, 0, 1 },
+        { 'spread', 0x0005, -1, 1 },
     },
     chorus = {
-        { 'rate', 0x0003, 0, 10 }, { 'depth', 0x0004, 0, 1 }, { 'feedback', 0x0005, -1, 1 },
+        { 'rate', 0x0003, 0, 10 },
+        { 'depth', 0x0004, 0, 1 },
+        { 'feedback', 0x0005, -1, 1 },
         { 'delay', 0x0006, 0, 0.016 },
     },
     distortion = {
-        { 'edge', 0x0001, 0, 1 }, { 'gain', 0x0002, 0.01, 1 }, { 'lowcut', 0x0003, 80, 24000 },
-        { 'center', 0x0004, 80, 24000 }, { 'bandwidth', 0x0005, 80, 24000 },
+        { 'edge', 0x0001, 0, 1 },
+        { 'gain', 0x0002, 0.01, 1 },
+        { 'lowcut', 0x0003, 80, 24000 },
+        { 'center', 0x0004, 80, 24000 },
+        { 'bandwidth', 0x0005, 80, 24000 },
     },
 }
 local TYPES = {
-    reverb = EFX.REVERB, echo = EFX.ECHO, chorus = EFX.CHORUS, distortion = EFX.DISTORTION,
+    reverb = EFX.REVERB,
+    echo = EFX.ECHO,
+    chorus = EFX.CHORUS,
+    distortion = EFX.DISTORTION,
 }
 
 -- Defines (or updates) the named effect: `settings.type` picks the kind, `volume` is the wet gain.

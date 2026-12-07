@@ -13,8 +13,14 @@ local Definition = {
             nodeClass = 'NavMap3D',
             hint = 'NavMap3D this area belongs to. Empty = every NavMap3D of the world.',
         },
-        area = { default = 'water', hint = 'Name of the area. Agents price it with areaCosts; unset areas cost 1.' },
-        size = { default = { 6, 4, 6 }, hint = 'Width, height and depth (X, Y, Z) of the box, centered on the node.' },
+        area = {
+            default = 'water',
+            hint = 'Name of the area. Agents price it with areaCosts; unset areas cost 1.',
+        },
+        size = {
+            default = { 6, 4, 6 },
+            hint = 'Width, height and depth (X, Y, Z) of the box, centered on the node.',
+        },
         active = { default = true, hint = 'Turn the area on and off without removing the node.' },
     },
 }
@@ -37,7 +43,14 @@ local function signature(self)
     local m = self:getWorldMatrix()
     local size = self.size
     return table.concat({
-        m[4], m[8], m[12], size[1], size[2], size[3], tostring(self.area), tostring(self.active),
+        m[4],
+        m[8],
+        m[12],
+        size[1],
+        size[2],
+        size[3],
+        tostring(self.area),
+        tostring(self.active),
     }, ':')
 end
 

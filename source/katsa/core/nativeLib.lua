@@ -213,8 +213,8 @@ end
 -- Returns an 8-bit coverage buffer (copied, owned by Lua), width, height, xoffset, yoffset; or nil
 -- for blank glyphs.
 function Lib.fontBitmap(font, codepoint, scale)
-    local pointer = lib().katsa_font_bitmap(font, codepoint, scale, ints, ints + 1, ints + 2,
-        ints + 3)
+    local pointer =
+        lib().katsa_font_bitmap(font, codepoint, scale, ints, ints + 1, ints + 2, ints + 3)
     if pointer == nil then
         return nil
     end

@@ -72,7 +72,8 @@ function Editor.draw(ig, scene, host, dialog)
     for _, key in ipairs(keys) do
         -- A goal is a keyframe track; one made from code with only a destination gets its track.
         if not target.bindings[key] then
-            target.bindings[key] = Sequence.linear(Goals.value(target, key), Copy(target.goals[key]))
+            target.bindings[key] =
+                Sequence.linear(Goals.value(target, key), Copy(target.goals[key]))
         end
         ig.pushID(key)
         if ig.button(key .. '  (edit points)') then

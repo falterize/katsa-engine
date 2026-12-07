@@ -75,7 +75,9 @@ function Binding.load()
             settop = 'lua_settop',
             close = 'lua_close',
         }
-        pcall(ffi.cdef, [[
+        pcall(
+            ffi.cdef,
+            [[
         void* luaL_newstate(void);
         void luaL_openlibs(void*);
         int luaL_loadbuffer(void*, const char*, size_t, const char*);
@@ -83,7 +85,8 @@ function Binding.load()
         const char* lua_tolstring(void*, int, size_t*);
         void lua_settop(void*, int);
         void lua_close(void*);
-        ]])
+        ]]
+        )
         for field, name in pairs(names) do
             table[field] = C[name]
         end

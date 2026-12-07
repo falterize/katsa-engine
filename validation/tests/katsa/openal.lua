@@ -31,8 +31,10 @@ return function(T)
     Audio.setPosition(0, 0, 0)
     Audio.setDistanceModel('linear')
     Audio.setDopplerScale(2)
-    T.check(source:getVolume() == 0.5 and Audio.getDopplerScale() == 2,
-        'properties reach the driver')
+    T.check(
+        source:getVolume() == 0.5 and Audio.getDopplerScale() == 2,
+        'properties reach the driver'
+    )
 
     local copy = source:clone()
     copy:play()
@@ -52,7 +54,10 @@ return function(T)
         T.check(ok, name .. ' effect is accepted by OpenAL ' .. tostring(err))
         T.check(fx:setEffect(name, true), name .. ' attaches to a source')
     end
-    T.check(fx:setFilter({ type = 'lowpass', volume = 1, highgain = 0.1 }), 'low-pass filter applies')
+    T.check(
+        fx:setFilter({ type = 'lowpass', volume = 1, highgain = 0.1 }),
+        'low-pass filter applies'
+    )
     fx:setFilter(nil)
     for _, name in ipairs({ 'reverb', 'echo', 'chorus', 'distortion' }) do
         Audio.setEffect(name, false)

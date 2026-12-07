@@ -46,25 +46,56 @@ function Module.run(self)
     end
     local _, one = Mesher.build(chunkWith({ { 5, 5, 5 } }), {})
     local _, two = Mesher.build(chunkWith({ { 5, 5, 5 }, { 6, 5, 5 } }), {})
-    self:check(one == 6 and two == 6, 'Only faces next to air are meshed and equal neighbours merge (1 block: 6 faces, 2 touching blocks: still 6 rectangles)')
+    self:check(
+        one == 6 and two == 6,
+        'Only faces next to air are meshed and equal neighbours merge (1 block: 6 faces, 2 touching blocks: still 6 rectangles)'
+    )
     local _, hidden = Mesher.build(chunkWith({ { 0, 5, 5 } }), { nx = chunkWith({ { 15, 5, 5 } }) })
     self:check(hidden == 5, 'A face against a solid block of the neighbouring chunk is not drawn')
 
     local a, b = Terrain.generate(2, -3, 1337), Terrain.generate(2, -3, 1337)
-    self:check(a == b and #a == size and a ~= Terrain.generate(3, -3, 1337), 'Terrain is deterministic and differs per chunk')
+    self:check(
+        a == b and #a == size and a ~= Terrain.generate(3, -3, 1337),
+        'Terrain is deterministic and differs per chunk'
+    )
 
     local world = fakeWorld(false)
-    local hit = Raycast.cast(setmetatable({ getBlock = world.getBlock }, { __index = world }), 0.5, 8.5, 0.5, 0, -1, 0, 6)
-    self:check(hit and hit.y == 4 and hit.py == 5, 'A ray down hits the top block and names the empty block above it')
+    local hit = Raycast.cast(
+        setmetatable({ getBlock = world.getBlock }, { __index = world }),
+        0.5,
+        8.5,
+        0.5,
+        0,
+        -1,
+        0,
+        6
+    )
+    self:check(
+        hit and hit.y == 4 and hit.py == 5,
+        'A ray down hits the top block and names the empty block above it'
+    )
 
-    local walker = Walker.new(fakeWorld(true), { walkSpeed = 4.3, sprintSpeed = 6, flySpeed = 10, flySprintSpeed = 20, jumpSpeed = 9, gravity = 32 })
+    local walker = Walker.new(fakeWorld(true), {
+        walkSpeed = 4.3,
+        sprintSpeed = 6,
+        flySpeed = 10,
+        flySprintSpeed = 20,
+        jumpSpeed = 9,
+        gravity = 32,
+    })
     walker:teleport(0.5, 9, 0.5)
     for _ = 1, 90 do
         walker.forward, walker.yaw = 1, 90 -- yaw 90 walks along +X into the wall
         walker:update(1 / 60)
     end
-    self:check(walker.onGround and math.abs(walker.y - 5) < 0.01, 'The walker falls and stands on the ground')
-    self:check(walker.x < 3 - 0.29 and walker.x > 2, 'The walker stops at a wall instead of passing through')
+    self:check(
+        walker.onGround and math.abs(walker.y - 5) < 0.01,
+        'The walker falls and stands on the ground'
+    )
+    self:check(
+        walker.x < 3 - 0.29 and walker.x > 2,
+        'The walker stops at a wall instead of passing through'
+    )
 
     local scene = Application.new(self.manager, 'voxelWorld')
     scene:load()
@@ -76,12 +107,21 @@ function Module.run(self)
         katsa.timer.sleep(0.004)
         frames = frames + 1
     end
-    self:check(state.spawned and state.voxels.stats.faces > 0, 'The world generates and meshes on Actor workers, then the player spawns')
+    self:check(
+        state.spawned and state.voxels.stats.faces > 0,
+        'The world generates and meshes on Actor workers, then the player spawns'
+    )
     local voxels = state.voxels
     local x, z = math.floor(state.walker.x), math.floor(state.walker.z)
     local y = voxels:surface(x, z)
-    self:check(voxels:setBlock(x, y, z, 0) and voxels:getBlock(x, y, z) == 0, 'A block can be broken')
-    self:check(voxels:setBlock(x, y, z, 7) and voxels:getBlock(x, y, z) == 7, 'A block can be placed')
+    self:check(
+        voxels:setBlock(x, y, z, 0) and voxels:getBlock(x, y, z) == 0,
+        'A block can be broken'
+    )
+    self:check(
+        voxels:setBlock(x, y, z, 7) and voxels:getBlock(x, y, z) == 7,
+        'A block can be placed'
+    )
 end
 
 return Module

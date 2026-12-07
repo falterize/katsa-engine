@@ -59,7 +59,10 @@ function Module.run(self)
         end
         marks = math.max(marks, countMarks(host.world))
     end)
-    self:check(peak > 0.4, 'the handbrake makes the rear tires slide (drift ' .. ('%.2f'):format(peak) .. ')')
+    self:check(
+        peak > 0.4,
+        'the handbrake makes the rear tires slide (drift ' .. ('%.2f'):format(peak) .. ')'
+    )
     self:check(smoke > 0, 'smoke is emitted from the rear wheels while drifting')
     self:check(marks >= 1, 'a skid mark trail follows a sliding rear wheel')
     keys.space, keys.right, keys.up = nil, nil, nil
@@ -76,7 +79,10 @@ function Module.run(self)
         ok = ok and not body:needsReset(1 / 60)
     end)
     local up = body.axes.up
-    self:check(up[2] > 0.7, 'a car on its roof rights itself (up.y ' .. ('%.2f'):format(up[2]) .. ')')
+    self:check(
+        up[2] > 0.7,
+        'a car on its roof rights itself (up.y ' .. ('%.2f'):format(up[2]) .. ')'
+    )
     self:check(ok, 'a flipped car is not respawned')
     local ex, _, ez = body:pose()
     self:check(math.abs(ex - px) + math.abs(ez - pz) < 12, 'the flip happens in place')

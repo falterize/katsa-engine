@@ -8,10 +8,7 @@ local font
 -- Text the default font can draw: tabs and control bytes would print as "?".
 local function printable(text)
     return (
-        tostring(text)
-            :gsub('\r\n?', '\n')
-            :gsub('\t', '    ')
-            :gsub('[%z\1-\8\11\12\14-\31]', ' ')
+        tostring(text):gsub('\r\n?', '\n'):gsub('\t', '    '):gsub('[%z\1-\8\11\12\14-\31]', ' ')
     )
 end
 
@@ -27,7 +24,7 @@ function WindowFailure.draw(host)
     g.clear(0.07, 0.025, 0.035, 1)
     g.setColor(1, 0.8, 0.8, 1)
     g.printf(
-        'This window\'s scene stopped after an error. Close the window to dismiss it.\n'
+        "This window's scene stopped after an error. Close the window to dismiss it.\n"
             .. 'Ctrl+C or click: copy | Wheel: scroll\n\n'
             .. printable(host.failure),
         16,

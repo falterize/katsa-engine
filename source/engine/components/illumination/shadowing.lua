@@ -32,7 +32,8 @@ function Shadowing.describe(class, options)
     local schema = rawget(class, 'propertySchema') or {}
     class.propertySchema = schema
     for key in pairs(Shadowing.defaults) do
-        if (key ~= 'receiveShadow' or options.receive ~= false)
+        if
+            (key ~= 'receiveShadow' or options.receive ~= false)
             and (key ~= 'shadowAlphaCutoff' or options.cutoff ~= false)
         then
             schema[key] = schema[key] or {}

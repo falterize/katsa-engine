@@ -152,12 +152,14 @@ function Builder.build(node, body, parts)
     local descriptor
     if kind == 'multiple' then
         local children = {}
-        for _, hull in ipairs(Decomposition.decompose(soup, {
-            maxHulls = node.maxHulls,
-            hullPoints = node.hullPoints,
-            concavity = node.concavity,
-            resolution = node.resolution,
-        })) do
+        for _, hull in
+            ipairs(Decomposition.decompose(soup, {
+                maxHulls = node.maxHulls,
+                hullPoints = node.hullPoints,
+                concavity = node.concavity,
+                resolution = node.resolution,
+            }))
+        do
             children[#children + 1] = { shape = 'Convex', vertices = hull }
         end
         descriptor = { shape = 'Compound', children = children }

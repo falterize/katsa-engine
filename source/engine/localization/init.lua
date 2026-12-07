@@ -70,7 +70,8 @@ end
 -- Reads one locale file through the scene resources; the file name (en.lua) is the locale code
 -- unless `locale` is given.
 function Localization:loadFile(resources, path, locale)
-    local text = assert(katsa.filesystem.read(resources:canonical(path)), 'Missing locale file: ' .. path)
+    local text =
+        assert(katsa.filesystem.read(resources:canonical(path)), 'Missing locale file: ' .. path)
     local chunk = assert(loadstring(text, '@' .. path))
     local data = assert(chunk())
     locale = locale or assert(path:match('([^/\\]+)%.lua$'), 'Locale file must be named <code>.lua')
@@ -198,10 +199,12 @@ function Localization:exists(key, locale)
 end
 
 local function fill(text, params)
-    return (text:gsub('{([%w_]+)}', function(name)
-        local value = params[name]
-        return value ~= nil and tostring(value) or nil
-    end))
+    return (
+        text:gsub('{([%w_]+)}', function(name)
+            local value = params[name]
+            return value ~= nil and tostring(value) or nil
+        end)
+    )
 end
 
 -- Text for a key in the current locale. `params` fills {name} marks; `params.count` picks the

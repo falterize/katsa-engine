@@ -60,7 +60,16 @@ function Profiler:beginLoad(scene)
         gpuLogged = true
         local ok, name, version, vendor, device = pcall(katsa.graphics.getRendererInfo)
         if ok then
-            katsa.log.write('log', ('GPU: %s / %s (%s), %s'):format(tostring(device), tostring(name), tostring(vendor), tostring(version)), 'load')
+            katsa.log.write(
+                'log',
+                ('GPU: %s / %s (%s), %s'):format(
+                    tostring(device),
+                    tostring(name),
+                    tostring(vendor),
+                    tostring(version)
+                ),
+                'load'
+            )
         end
     end
     local loading = { scene = scene, phases = {}, notes = {}, started = katsa.timer.getTime() }

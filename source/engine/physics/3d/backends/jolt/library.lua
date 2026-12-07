@@ -22,7 +22,10 @@ end
 -- takes the full path below, which is the original verification.
 local stampPath = 'native-cache/joltc-' .. platform .. '-' .. architecture .. '.stamp'
 local info = FS.getInfo(relative, 'file')
-local stamp = info and info.modtime and info.modtime > 0 and ('%d:%d'):format(info.size, info.modtime)
+local stamp = info
+    and info.modtime
+    and info.modtime > 0
+    and ('%d:%d'):format(info.size, info.modtime)
 local hash, source
 local saved = stamp and FS.read(stampPath)
 if saved then
@@ -75,7 +78,9 @@ if platformName == 'Android' then
     end
 end
 lib = lib
-    or require('source.katsa.core.native').loadFile(katsa.filesystem.getSaveDirectory() .. '/' .. target)
+    or require('source.katsa.core.native').loadFile(
+        katsa.filesystem.getSaveDirectory() .. '/' .. target
+    )
 Timing.stop('jolt: load native library', stage, filename)
 stage = Timing.start()
 assert(lib.JPH_Init(), 'Jolt initialization failed')

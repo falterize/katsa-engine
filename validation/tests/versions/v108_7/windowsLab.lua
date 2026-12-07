@@ -27,7 +27,10 @@ function Module.run(self)
     scene:update(0.05, 0.05)
     scene:update(0.05, 0.05)
     local gx, gy = panel.window:getPosition()
-    self:check(gx == 321 and gy == 222 and panel.held, 'A panel moved by the user stays where it was put')
+    self:check(
+        gx == 321 and gy == 222 and panel.held,
+        'A panel moved by the user stays where it was put'
+    )
     for _ = 1, 12 do
         scene:update(0.1, 0.1)
     end

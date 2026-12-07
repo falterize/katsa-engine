@@ -29,9 +29,15 @@ function Tests.run(tester)
         'autotile picks tiles from the neighbour mask'
     )
     Terrain.paint(layer, set, 1, 1, nil)
-    tester:check(layer:get(1, 0) == 2 + 8 and layer.count == 3, 'erasing a cell fixes its neighbours')
+    tester:check(
+        layer:get(1, 0) == 2 + 8 and layer.count == 3,
+        'erasing a cell fixes its neighbours'
+    )
     local rects = Colliders.rects(layer, set)
-    tester:check(#rects == 1 and rects[1].w == 3 and rects[1].h == 1, 'a run of solid cells is one collider')
+    tester:check(
+        #rects == 1 and rects[1].w == 3 and rects[1].h == 1,
+        'a run of solid cells is one collider'
+    )
     for x = 0, 2 do
         Terrain.paint(layer, set, x, 1, 'ground')
     end
@@ -56,7 +62,10 @@ function Tests.run(tester)
     map:fillTerrain(0, 10, 9, 12, 'ground', nil, ui)
     map:setCell(12, 9, 18)
     tester:check(map:isSolid(3, 11) and not map:isSolid(3, 5), 'the node reports solid cells')
-    tester:check(map:tileProperty(12, 9, 'name') == 'crate', 'tile properties come from the tileset')
+    tester:check(
+        map:tileProperty(12, 9, 'name') == 'crate',
+        'tile properties come from the tileset'
+    )
     ui:layout()
     local cx, cy = map:cellAt(map._x + 50, map._y + 170)
     tester:check(cx == 3 and cy == 10, 'cellAt maps a point to its cell')
@@ -69,15 +78,32 @@ function Tests.run(tester)
     local body = ui:create('Body2D', { bodyType = 'Static', position = { 0, 0 } })
     local colliders = map:buildColliders(ui, body, { origin = { 0, 0 } })
     local rects = map:solidRects()
-    tester:check(#colliders == #rects and #colliders > 0, 'buildColliders makes one box per merged rectangle')
+    tester:check(
+        #colliders == #rects and #colliders > 0,
+        'buildColliders makes one box per merged rectangle'
+    )
     local again = map:buildColliders(ui, body, { origin = { 0, 0 } })
-    tester:check(#again == #colliders and colliders[1].destroyed, 'building again replaces the previous colliders')
+    tester:check(
+        #again == #colliders and colliders[1].destroyed,
+        'building again replaces the previous colliders'
+    )
     local data = map:toData()
     local copy = ui:create('TileMap', { cellSize = { 16, 16 } }, ui.content)
     copy:loadData(data)
-    tester:check(copy:getCell(9, 12) == map:getCell(9, 12) and copy:getCell(12, 9) == 18, 'saved cells load back')
+    tester:check(
+        copy:getCell(9, 12) == map:getCell(9, 12) and copy:getCell(12, 9) == 18,
+        'saved cells load back'
+    )
     map:setLayerVisible('Ground', false)
-    tester:check(select(1, pcall(function() ui:draw() end)), 'a hidden layer is skipped')
+    tester:check(
+        select(
+            1,
+            pcall(function()
+                ui:draw()
+            end)
+        ),
+        'a hidden layer is skipped'
+    )
     ui:destroy()
 end
 

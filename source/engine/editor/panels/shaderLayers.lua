@@ -117,17 +117,27 @@ function Editor.open(workspace)
                 maxTextSize = 14,
             }, popup.body)
             for i, name in ipairs(names) do
-                button(name .. ' (' .. registry:priority(name) .. ')', 0, 204 + (i - 1) * 38, 0.45, function()
-                    selected = name
-                    render()
-                end)
+                button(
+                    name .. ' (' .. registry:priority(name) .. ')',
+                    0,
+                    204 + (i - 1) * 38,
+                    0.45,
+                    function()
+                        selected = name
+                        render()
+                    end
+                )
                 button(
                     (registry:interacts(selected, name) and '[x] ' or '[ ] ') .. name,
                     0.45,
                     204 + (i - 1) * 38,
                     0.55,
                     function()
-                        registry:setInteracts(selected, name, not registry:interacts(selected, name))
+                        registry:setInteracts(
+                            selected,
+                            name,
+                            not registry:interacts(selected, name)
+                        )
                         render()
                     end,
                     selected ~= name

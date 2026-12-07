@@ -56,7 +56,8 @@ function Tests.run(tester)
         'Binary files keep their original bytes and extension'
     )
     tester:check(
-        Data.new('validation-files-v1068'):read('profiles/player.bin', { format = 'binary' }) == binary,
+        Data.new('validation-files-v1068'):read('profiles/player.bin', { format = 'binary' })
+            == binary,
         'File data is shared across independent service instances'
     )
     tester:check(

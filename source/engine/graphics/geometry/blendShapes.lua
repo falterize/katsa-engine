@@ -72,12 +72,21 @@ function BlendShapes.resplit(state, owner, batches, pieces)
     local MorphTargets = require('source.engine.import.gltf.morphTargets')
     local function add(object, geometry, morph)
         object.blendShapes = state
-        state.draws[#state.draws + 1] =
-            { object = object, owner = owner, geometry = geometry, morph = morph, rows = geometry.vertices }
+        state.draws[#state.draws + 1] = {
+            object = object,
+            owner = owner,
+            geometry = geometry,
+            morph = morph,
+            rows = geometry.vertices,
+        }
     end
     if batches then
         for i, batch in ipairs(batches) do
-            add(i == 1 and owner or pieces[i - 1], batch.geometry, MorphTargets.slice(owner._morph, batch.origin))
+            add(
+                i == 1 and owner or pieces[i - 1],
+                batch.geometry,
+                MorphTargets.slice(owner._morph, batch.origin)
+            )
         end
     else
         add(owner, owner._morphGeometry, owner._morph)

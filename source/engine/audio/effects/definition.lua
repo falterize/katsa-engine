@@ -90,5 +90,4 @@ function Definition.define(audio, node)
     return node._defined == true
 end
 
-
 return Definition

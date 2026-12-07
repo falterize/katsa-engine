@@ -108,7 +108,10 @@ function Module.run(self)
         'Shape key names reach the mesh with Godot-style lookup'
     )
     local list = face:getBlendShapes()
-    self:check(#list == 2 and list[1] == 'Smile' and list[2] == 'Wide', 'getBlendShapes lists index to name')
+    self:check(
+        #list == 2 and list[1] == 'Smile' and list[2] == 'Wide',
+        'getBlendShapes lists index to name'
+    )
     local markers = GLB.markers({
         fps = 30,
         markers = '[{"name":"A","time":0.5},{"name":"B","keyframe":15,"value":"x"}]',
@@ -132,7 +135,9 @@ function Module.run(self)
     face:setBlendShapeValue('Wide', 0)
     world:updateNodes(0)
     self:check(
-        vertex(face, 2)[2] == 0 and vertex(face, 1)[1] == 0 and face:getBlendShapeValue('Smile') == 0,
+        vertex(face, 2)[2] == 0
+            and vertex(face, 1)[1] == 0
+            and face:getBlendShapeValue('Smile') == 0,
         'Zero weights restore the base shape'
     )
     self:check(
@@ -146,7 +151,10 @@ function Module.run(self)
             row = item
         end
     end
-    self:check(row and row.kind == 'number' and row.container ~= nil, 'The inspector lists a row per blend shape')
+    self:check(
+        row and row.kind == 'number' and row.container ~= nil,
+        'The inspector lists a row per blend shape'
+    )
     row.container[row.storageKey] = 0.75
     self:check(face:getBlendShapeValue('Wide') == 0.75, 'Editing the row sets the blend shape')
     face:setBlendShapeValue('Wide', 0)

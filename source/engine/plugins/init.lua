@@ -186,7 +186,8 @@ function Plugins.activate(world, names)
                 end
             end
             for key, modulePath in pairs(info.importers or {}) do
-                state.importers[#state.importers + 1] = { key = key, module = load(name, modulePath) }
+                state.importers[#state.importers + 1] =
+                    { key = key, module = load(name, modulePath) }
             end
             for profile, values in pairs(info.quality or {}) do
                 local merged = state.quality[profile] or {}

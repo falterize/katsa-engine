@@ -29,10 +29,27 @@ InputMap.__index = InputMap
 local DEFAULT_DEADZONE = 0.2 -- same radial zone as katsa.gamepad sticks in Input
 local KINDS = { key = true, mouse = true, wheel = true, pad = true, axis = true }
 local BUTTONS = {
-    a = true, b = true, x = true, y = true, back = true, guide = true, start = true,
-    leftstick = true, rightstick = true, leftshoulder = true, rightshoulder = true,
-    dpup = true, dpdown = true, dpleft = true, dpright = true, misc1 = true,
-    paddle1 = true, paddle2 = true, paddle3 = true, paddle4 = true, touchpad = true,
+    a = true,
+    b = true,
+    x = true,
+    y = true,
+    back = true,
+    guide = true,
+    start = true,
+    leftstick = true,
+    rightstick = true,
+    leftshoulder = true,
+    rightshoulder = true,
+    dpup = true,
+    dpdown = true,
+    dpleft = true,
+    dpright = true,
+    misc1 = true,
+    paddle1 = true,
+    paddle2 = true,
+    paddle3 = true,
+    paddle4 = true,
+    touchpad = true,
 }
 -- axis -> { negative direction, positive direction }; false = a trigger (0..1, one direction)
 local AXES = {
@@ -123,21 +140,35 @@ local function parseAtom(text)
         local signed = value:match('^(%a+)[%+%-]$')
         if signed then
             error(
-                'Axis directions are words now: axis:' .. signed .. '.left / .right / .up / .down (got "'
-                    .. text .. '")'
+                'Axis directions are words now: axis:'
+                    .. signed
+                    .. '.left / .right / .up / .down (got "'
+                    .. text
+                    .. '")'
             )
         end
         local axis, direction = value:match('^(%a+)%.?(%a*)$')
         local directions = axis and AXES[axis]
         assert(
             AXES[axis] ~= nil,
-            'Unknown gamepad axis in "' .. text .. '" (leftx, lefty, rightx, righty, triggerleft, triggerright)'
+            'Unknown gamepad axis in "'
+                .. text
+                .. '" (leftx, lefty, rightx, righty, triggerleft, triggerright)'
         )
         if directions then
             assert(
                 direction == directions[1] or direction == directions[2],
-                'Write the direction of ' .. axis .. ': axis:' .. axis .. '.' .. directions[1]
-                    .. ' or .' .. directions[2] .. ' (got "' .. text .. '")'
+                'Write the direction of '
+                    .. axis
+                    .. ': axis:'
+                    .. axis
+                    .. '.'
+                    .. directions[1]
+                    .. ' or .'
+                    .. directions[2]
+                    .. ' (got "'
+                    .. text
+                    .. '")'
             )
             value = axis .. '.' .. direction
         else
@@ -464,8 +495,16 @@ function InputMap:setAxisValue(axis, value, pad)
     local directions = AXES[axis]
     assert(directions ~= nil, 'Unknown gamepad axis "' .. tostring(axis) .. '"')
     if directions then
-        self:setEventStrength('axis:' .. axis .. '.' .. directions[1], value < 0 and -value or 0, pad)
-        self:setEventStrength('axis:' .. axis .. '.' .. directions[2], value > 0 and value or 0, pad)
+        self:setEventStrength(
+            'axis:' .. axis .. '.' .. directions[1],
+            value < 0 and -value or 0,
+            pad
+        )
+        self:setEventStrength(
+            'axis:' .. axis .. '.' .. directions[2],
+            value > 0 and value or 0,
+            pad
+        )
     else
         self:setEventStrength('axis:' .. axis, value > 0 and value or 0, pad)
     end

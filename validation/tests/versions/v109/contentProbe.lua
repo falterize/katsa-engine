@@ -17,7 +17,13 @@ function Tests:draw()
     end
     self.done = true
     local window = assert(katsa.window.create(800, 600, { title = 'Probe', id = 'Probe' }))
-    window:setContentScale({ width = 256, height = 320, mode = 'viewport', aspect = 'keep', scaleMode = 'integer' })
+    window:setContentScale({
+        width = 256,
+        height = 320,
+        mode = 'viewport',
+        aspect = 'keep',
+        scaleMode = 'integer',
+    })
     local host = window:runScene(os.getenv('KATSA_SCENE') or 'menu', { fps = 60 })
     for _ = 1, 12 do
         host:step(0.05)

@@ -39,8 +39,14 @@ function Module.run(self)
     local renderY = body:getRenderMatrix()[8]
     local solver = O.Vec3.new()
     body.raw:getPositionTo(solver)
-    self:check(math.abs(entry.y * physics.units - renderY) < 1e-6, 'the debug pose is the render pose')
-    self:check(solver.y < entry.y - 1e-4, 'the solver pose is ahead of the render pose while falling')
+    self:check(
+        math.abs(entry.y * physics.units - renderY) < 1e-6,
+        'the debug pose is the render pose'
+    )
+    self:check(
+        solver.y < entry.y - 1e-4,
+        'the solver pose is ahead of the render pose while falling'
+    )
 
     physics.world:debugDraw(poses)
     local mirror = O.Vec3.new()
@@ -48,10 +54,17 @@ function Module.run(self)
     self:check(math.abs(mirror.y - entry.y) < 1e-6, 'the drawing mirror shows the render pose')
     physics.world:debugDraw()
     body.raw._nativeOriginal.getPositionTo(body.raw, mirror)
-    self:check(math.abs(mirror.y - solver.y) < 1e-6, 'the mirror returns to the solver pose afterwards')
+    self:check(
+        math.abs(mirror.y - solver.y) < 1e-6,
+        'the mirror returns to the solver pose afterwards'
+    )
 
     -- poseMode: Both draws the solver pass as well, tinted, so it makes about twice the lines.
-    local camera = { project = function(_, p) return p[1] + 100, p[2] + 100 end }
+    local camera = {
+        project = function(_, p)
+            return p[1] + 100, p[2] + 100
+        end,
+    }
     physics.debugEnabled = true
     physics:drawDebug(camera)
     local lines, tints = 0, {}
@@ -71,7 +84,10 @@ function Module.run(self)
     for _, flag in ipairs(tints) do
         tinted = tinted + (flag and 1 or 0)
     end
-    self:check(render > 0 and lines == render * 2 and tinted == render, 'Both draws the solver shapes tinted over the render shapes')
+    self:check(
+        render > 0 and lines == render * 2 and tinted == render,
+        'Both draws the solver shapes tinted over the render shapes'
+    )
     self:check(physics.debugTint == nil, 'the tint does not leak into later draws')
     world:release()
     resources:release()

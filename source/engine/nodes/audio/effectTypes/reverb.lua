@@ -4,9 +4,9 @@ return {
     effectType = 'reverb',
     category = 'space',
     defaults = {
-    gain = 0.35,
-    decaytime = 1.8,
-    density = 1,
-    diffusion = 1,
+        gain = 0.35,
+        decaytime = 1.8,
+        density = 1,
+        diffusion = 1,
     },
 }

@@ -39,11 +39,23 @@ function Tests:draw()
                     for x = 0, image:getWidth() - 1 do
                         local r, g, b = image:getPixel(x, y)
                         if r > 0.95 and g > 0.2 and g < 0.3 and b > 0.2 and b < 0.3 then
-                            x0, y0, x1, y1 = math.min(x0, x), math.min(y0, y), math.max(x1, x), math.max(y1, y)
+                            x0, y0, x1, y1 =
+                                math.min(x0, x), math.min(y0, y), math.max(x1, x), math.max(y1, y)
                         end
                     end
                 end
-                print(('PROBE drawn button box x %d..%d y %d..%d centre (%.1f,%.1f) image %dx%d'):format(x0, x1, y0, y1, (x0 + x1) / 2, (y0 + y1) / 2, image:getWidth(), image:getHeight()))
+                print(
+                    ('PROBE drawn button box x %d..%d y %d..%d centre (%.1f,%.1f) image %dx%d'):format(
+                        x0,
+                        x1,
+                        y0,
+                        y1,
+                        (x0 + x1) / 2,
+                        (y0 + y1) / 2,
+                        image:getWidth(),
+                        image:getHeight()
+                    )
+                )
                 image:encode('png', '/tmp/pointer-probe.png')
             end)
         end
@@ -55,8 +67,22 @@ function Tests:draw()
             local px, py = katsa.mouse.getPosition()
             local wx, wy = katsa.window.getPosition()
             local sw, sh = katsa.window.getSize()
-            print(('PROBE %s f%d centre(%.1f,%.1f) real(%.1f,%.1f) sdl(%.1f,%.1f) win(%d,%d %dx%d)')
-                :format(step, frame, cx + w / 2, cy + h / 2, rx, ry, px, py, wx, wy, sw, sh))
+            print(
+                ('PROBE %s f%d centre(%.1f,%.1f) real(%.1f,%.1f) sdl(%.1f,%.1f) win(%d,%d %dx%d)'):format(
+                    step,
+                    frame,
+                    cx + w / 2,
+                    cy + h / 2,
+                    rx,
+                    ry,
+                    px,
+                    py,
+                    wx,
+                    wy,
+                    sw,
+                    sh
+                )
+            )
         end
         katsa.graphics.present()
     end

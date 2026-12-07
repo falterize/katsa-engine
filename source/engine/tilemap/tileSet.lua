@@ -27,7 +27,10 @@ end
 
 function TileSet.new(definition)
     assert(type(definition) == 'table', 'A tileset must be a table')
-    assert(type(definition.image) == 'string' and definition.image ~= '', 'A tileset needs an image')
+    assert(
+        type(definition.image) == 'string' and definition.image ~= '',
+        'A tileset needs an image'
+    )
     local columns, rows = definition.columns or 1, definition.rows or 1
     assert(columns >= 1 and rows >= 1, 'A tileset needs at least one column and one row')
     local self = setmetatable({
@@ -55,7 +58,8 @@ end
 
 -- Reads a tileset file through the scene resources.
 function TileSet.load(resources, path)
-    local text = assert(katsa.filesystem.read(resources:canonical(path)), 'Missing tileset: ' .. path)
+    local text =
+        assert(katsa.filesystem.read(resources:canonical(path)), 'Missing tileset: ' .. path)
     local chunk = assert(loadstring(text, '@' .. path))
     return TileSet.new(chunk())
 end

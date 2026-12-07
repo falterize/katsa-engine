@@ -26,31 +26,50 @@ function Module.run(self)
     end
     katsa.log.write('warn', 'phone console probe', 'test')
     local count = Export.copy(katsa.log.entries())
-    self:check(count > 0 and copied:find('phone console probe', 1, true), 'Copy puts the log on the clipboard')
+    self:check(
+        count > 0 and copied:find('phone console probe', 1, true),
+        'Copy puts the log on the clipboard'
+    )
 
     copied = nil
     local empty = Empty.new({}, { reason = 'No scene to run.' })
     empty:pointerpressed('mouse')
     self:check(copied == nil, 'A mouse click does not copy on the failure screen')
     empty:pointerpressed(1)
-    self:check(copied and copied:find('No scene to run.', 1, true), 'A tap copies the log with the failure reason')
+    self:check(
+        copied and copied:find('No scene to run.', 1, true),
+        'A tap copies the log with the failure reason'
+    )
     katsa.system.setClipboardText = original
 
     local Session = require('source.engine.debug.session')
     katsa.filesystem.createDirectory('logs')
     Session.mark('probe', true)
-    self:check(katsa.filesystem.getInfo('logs/probe-running') ~= nil, 'A running session leaves a marker')
+    self:check(
+        katsa.filesystem.getInfo('logs/probe-running') ~= nil,
+        'A running session leaves a marker'
+    )
     Session.mark('probe', false)
-    self:check(katsa.filesystem.getInfo('logs/probe-running') == nil, 'A finished session removes it')
+    self:check(
+        katsa.filesystem.getInfo('logs/probe-running') == nil,
+        'A finished session removes it'
+    )
     Session.mark(nil, true)
     Session.hold(true)
-    self:check(katsa.filesystem.getInfo('logs/running') == nil, 'The crash report holds the marker off')
+    self:check(
+        katsa.filesystem.getInfo('logs/running') == nil,
+        'The crash report holds the marker off'
+    )
     Session.mark(nil, true)
-    self:check(katsa.filesystem.getInfo('logs/running') == nil, 'A visibility change cannot set it meanwhile')
+    self:check(
+        katsa.filesystem.getInfo('logs/running') == nil,
+        'A visibility change cannot set it meanwhile'
+    )
     katsa.filesystem.write('logs/unseen', '')
     Session.hold(false)
     self:check(
-        katsa.filesystem.getInfo('logs/running') ~= nil and katsa.filesystem.getInfo('logs/unseen') == nil,
+        katsa.filesystem.getInfo('logs/running') ~= nil
+            and katsa.filesystem.getInfo('logs/unseen') == nil,
         'Continue restores the marker and acknowledges the crash'
     )
     Session.mark(nil, false)

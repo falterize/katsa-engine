@@ -280,9 +280,18 @@ function PropertyRead.install(Properties)
                 }
                 if target:isAttributeReference(name) then
                     row.kind, row.value = 'node', value
-                elseif type(value) == 'boolean' or type(value) == 'number' or type(value) == 'string' then
+                elseif
+                    type(value) == 'boolean'
+                    or type(value) == 'number'
+                    or type(value) == 'string'
+                then
                     row.kind, row.value = type(value), value
-                elseif Array.is(value) and #value >= 2 and #value <= 4 and Properties.numeric(value) then
+                elseif
+                    Array.is(value)
+                    and #value >= 2
+                    and #value <= 4
+                    and Properties.numeric(value)
+                then
                     row.kind, row.value = 'vector', value
                 else
                     row.kind, row.value = 'string', tostring(value)

@@ -322,7 +322,12 @@ function ChangeTracking.install(UI)
     function UI:hasAnimatedMaterial()
         local animated = false
         walk(self.children, function(node)
-            if node:isA('UINode') and node.visible ~= false and node.material and node.material.animated then
+            if
+                node:isA('UINode')
+                and node.visible ~= false
+                and node.material
+                and node.material.animated
+            then
                 animated = true
             end
         end)

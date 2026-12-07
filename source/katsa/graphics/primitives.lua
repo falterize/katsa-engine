@@ -20,8 +20,14 @@ end
 local function fillPolygon(points)
     -- Triangle fan from the first vertex (convex shapes), like katsa's fill mode.
     for i = 3, #points / 2 do
-        triangle(points[1], points[2], points[2 * i - 3], points[2 * i - 2], points[2 * i - 1],
-            points[2 * i])
+        triangle(
+            points[1],
+            points[2],
+            points[2 * i - 3],
+            points[2 * i - 2],
+            points[2 * i - 1],
+            points[2 * i]
+        )
     end
 end
 
@@ -53,8 +59,14 @@ local function polyline(points, closed)
             if a and b then
                 local cross = (a[5] - a[3]) * (b[6] - b[4]) - (a[6] - a[4]) * (b[5] - b[3])
                 local sign = cross > 0 and -1 or 1
-                triangle(a[5], a[6], a[5] + sign * a[1], a[6] + sign * a[2], a[5] + sign * b[1],
-                    a[6] + sign * b[2])
+                triangle(
+                    a[5],
+                    a[6],
+                    a[5] + sign * a[1],
+                    a[6] + sign * a[2],
+                    a[5] + sign * b[1],
+                    a[6] + sign * b[2]
+                )
             end
         end
     end
@@ -122,8 +134,10 @@ function G.rectangle(mode, x, y, w, h, rx, ry, segments)
         segments = segments or math.max(4, math.floor(math.sqrt(math.max(rx, ry)) * 2))
         points = {}
         local corners = {
-            { x + w - rx, y + ry, -math.pi / 2 }, { x + w - rx, y + h - ry, 0 },
-            { x + rx, y + h - ry, math.pi / 2 }, { x + rx, y + ry, math.pi },
+            { x + w - rx, y + ry, -math.pi / 2 },
+            { x + w - rx, y + h - ry, 0 },
+            { x + rx, y + h - ry, math.pi / 2 },
+            { x + rx, y + ry, math.pi },
         }
         for _, corner in ipairs(corners) do
             for i = 0, segments do

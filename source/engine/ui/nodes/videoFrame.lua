@@ -16,7 +16,9 @@ Class.computed = {
     time = {
         get = function(self)
             local current = player(self)
-            return current and current.slots and current:getTime() or rawget(self, '_pendingTime') or 0
+            return current and current.slots and current:getTime()
+                or rawget(self, '_pendingTime')
+                or 0
         end,
         set = function(self, value)
             local current = player(self)
@@ -37,7 +39,8 @@ Class.computed = {
         get = function(self)
             local current = player(self)
             if current then
-                return current.state == 'error' and ('Error: ' .. tostring(current.error)) or current.state
+                return current.state == 'error' and ('Error: ' .. tostring(current.error))
+                    or current.state
             end
             return rawget(self, '_failure') and ('Error: ' .. rawget(self, '_failure'))
                 or (self.source == '' and 'Empty' or 'Loading')
@@ -313,7 +316,12 @@ function Class:tickVideo(ui)
         track:attach(sound)
         current:rebindAudio()
     end
-    if track and track.node and track.node._live and track.node._live.queue.epoch ~= track.epoch then
+    if
+        track
+        and track.node
+        and track.node._live
+        and track.node._live.queue.epoch ~= track.epoch
+    then
         -- Someone else cleared the queue (the Sound's voice was released by hand): the audio
         -- clock restarted, so restart the audio from the current picture time.
         current:rebindAudio()

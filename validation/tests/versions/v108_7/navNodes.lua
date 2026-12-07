@@ -19,14 +19,21 @@ function Tests.run(tester)
         castBottom = -5,
     })
     local free = map:bake()
-    tester:check(free > 1000 and map:getMesh():polygonCount() > 0, 'NavMap3D bake builds the NavMesh')
+    tester:check(
+        free > 1000 and map:getMesh():polygonCount() > 0,
+        'NavMap3D bake builds the NavMesh'
+    )
     local from, to = { -10, 0, 0 }, { 10, 0, 0 }
     local straight = map:findSmoothPath(from, to)
-    tester:check(straight ~= nil and #straight.points == 2, 'a straight route has only its end points')
+    tester:check(
+        straight ~= nil and #straight.points == 2,
+        'a straight route has only its end points'
+    )
     local around = map:findSmoothPath({ -10, 0, -8 }, { 10, 0, -8 })
     tester:check(around and #around.points > 2, 'the baked wall forces a route around it')
 
-    local obstacle = world:create('NavObstacle3D', { shape = 'Circle', radius = 3, position = { 0, 0, 0 } })
+    local obstacle =
+        world:create('NavObstacle3D', { shape = 'Circle', radius = 3, position = { 0, 0, 0 } })
     world:updateNodes(1 / 60)
     local blocked = map:findSmoothPath(from, to)
     local detour = false
@@ -36,7 +43,10 @@ function Tests.run(tester)
     tester:check(detour, 'a NavObstacle3D makes routes detour around it')
     obstacle.position = { 0, 0, 12 }
     world:updateNodes(1 / 60)
-    tester:check(#map:findSmoothPath(from, to).points == 2, 'moving the obstacle opens the way again')
+    tester:check(
+        #map:findSmoothPath(from, to).points == 2,
+        'moving the obstacle opens the way again'
+    )
     obstacle:destroy()
 
     local agent = world:create('NavAgent3D', { navMap = map, speed = 6 })
@@ -59,7 +69,9 @@ function Tests.run(tester)
         end
     end
     tester:check(
-        arrived == 1 and math.abs(agent:getWorldPosition()[1] - 10) < 0.6 and agent:isTargetReached(),
+        arrived == 1
+            and math.abs(agent:getWorldPosition()[1] - 10) < 0.6
+            and agent:isTargetReached(),
         'a NavAgent3D advises the way and reports Arrived while the script moves the body'
     )
     agent:destroy()

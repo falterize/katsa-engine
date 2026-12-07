@@ -175,7 +175,9 @@ local function inspector(self)
     local row = rowOf(mesh, 'tags')
     self:check(row ~= nil, 'The inspector lists the tags in one row')
     self:check(
-        Properties.set(nil, mesh, row, 'enemy, #shader-fx') and mesh:hasTag('#shader-fx') and mesh:hasTag('enemy'),
+        Properties.set(nil, mesh, row, 'enemy, #shader-fx')
+            and mesh:hasTag('#shader-fx')
+            and mesh:hasTag('enemy'),
         'Free and engine tags are edited together'
     )
     self:check(

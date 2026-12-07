@@ -53,7 +53,10 @@ C.propertySchema.faceCamera.visibleWhen = { key = 'trailMode', equals = 'Dual' }
 
 function C.initialize(self)
     Ribbon.initialize(self, 'Trail3D', C.defaults)
-    assert(self.trailMode == 'Single' or self.trailMode == 'Dual', 'Trail3D.trailMode must be Single or Dual')
+    assert(
+        self.trailMode == 'Single' or self.trailMode == 'Dual',
+        'Trail3D.trailMode must be Single or Dual'
+    )
     V.number(self.lifetime, 'Trail3D.lifetime', 0.01)
     V.number(self.minLength, 'Trail3D.minLength', 0)
     V.number(self.maxLength, 'Trail3D.maxLength', 0)

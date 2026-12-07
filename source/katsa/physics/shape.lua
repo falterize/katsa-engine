@@ -116,8 +116,19 @@ function Shape:testPoint(x, y, angle, px, py)
 end
 
 function Shape:rayCast(x1, y1, x2, y2, maxFraction, tx, ty, angle, child)
-    local hit = B().kb2_shape_raycast(self._h, down(x1), down(y1), down(x2), down(y2), maxFraction,
-        down(tx), down(ty), angle, (child or 1) - 1, six)
+    local hit = B().kb2_shape_raycast(
+        self._h,
+        down(x1),
+        down(y1),
+        down(x2),
+        down(y2),
+        maxFraction,
+        down(tx),
+        down(ty),
+        angle,
+        (child or 1) - 1,
+        six
+    )
     if hit == 0 then
         return nil
     end
@@ -137,8 +148,18 @@ end
 function M.getDistance(a, b)
     local ax, ay = a._body:getPosition()
     local bx, by = b._body:getPosition()
-    local distance = B().kb2_distance(a:getShape()._h, 0, down(ax), down(ay), a._body:getAngle(),
-        b:getShape()._h, 0, down(bx), down(by), b._body:getAngle())
+    local distance = B().kb2_distance(
+        a:getShape()._h,
+        0,
+        down(ax),
+        down(ay),
+        a._body:getAngle(),
+        b:getShape()._h,
+        0,
+        down(bx),
+        down(by),
+        b._body:getAngle()
+    )
     return up(distance), ax, ay, bx, by
 end
 

@@ -22,7 +22,8 @@ function Pointers.install(Input)
         if self.captures[id] then
             self:cancel(id)
         end
-        local node = scene.root:find('World3D/World2D') and scene.root:find('World3D/World2D'):hit(x, y)
+        local node = scene.root:find('World3D/World2D')
+            and scene.root:find('World3D/World2D'):hit(x, y)
         local focused = require('source.engine.ui.widgets.textFocus').current
         if focused and focused ~= node then
             focused:blur()
@@ -77,12 +78,20 @@ function Pointers.install(Input)
                 end
             end
         end
-        local covered = worldUICovered or scene.root:find('World3D/World2D') and scene.root:find('World3D/World2D'):blocksWorldClick(x, y)
+        local covered = worldUICovered
+            or scene.root:find('World3D/World2D')
+                and scene.root:find('World3D/World2D'):blocksWorldClick(x, y)
         local detectors = not covered
                 and hasWorldCamera(scene)
-                and require('source.engine.world.picking').detectors(scene.world, scene.camera, x, y)
+                and require('source.engine.world.picking').detectors(
+                    scene.world,
+                    scene.camera,
+                    x,
+                    y
+                )
             or nil
-        local pending = detectors and { detectors = detectors, startX = x, startY = y, moved = false }
+        local pending = detectors
+            and { detectors = detectors, startX = x, startY = y, moved = false }
         if not self.layout or not hasWorldCamera(scene) then
             if pending then
                 self.captures[id] = { kind = 'click', pendingClick = pending }
@@ -160,7 +169,10 @@ function Pointers.install(Input)
                 self.axisX, self.axisY = 0, 0
             end
         elseif c.kind == 'camera' then
-            self.actions:look(dx / self.scene.root:find('World3D/World2D').scale, dy / self.scene.root:find('World3D/World2D').scale)
+            self.actions:look(
+                dx / self.scene.root:find('World3D/World2D').scale,
+                dy / self.scene.root:find('World3D/World2D').scale
+            )
         end
     end
 
@@ -178,7 +190,11 @@ function Pointers.install(Input)
             and (x - pending.startX) ^ 2 + (y - pending.startY) ^ 2 <= 64
         then
             local scene = self.scene
-            local blocked = scene.root:find('World3D/World2D') and (scene.root:find('World3D/World2D'):hit(x, y) or scene.root:find('World3D/World2D'):blocksWorldClick(x, y))
+            local blocked = scene.root:find('World3D/World2D')
+                and (
+                    scene.root:find('World3D/World2D'):hit(x, y)
+                    or scene.root:find('World3D/World2D'):blocksWorldClick(x, y)
+                )
             for _, list in ipairs({
                 scene.renderer and scene.renderer.top or {},
                 scene.renderer and scene.renderer.transparent or {},
@@ -237,7 +253,8 @@ function Pointers.install(Input)
 
     function Input:hover(x, y)
         local scene = self.scene
-        local node = scene.root:find('World3D/World2D') and scene.root:find('World3D/World2D'):hit(x, y)
+        local node = scene.root:find('World3D/World2D')
+            and scene.root:find('World3D/World2D'):hit(x, y)
         local nx, ny = x, y
         if not node and hasWorldCamera(scene) and scene.renderer then
             for _, list in ipairs({ scene.renderer.top, scene.renderer.transparent }) do

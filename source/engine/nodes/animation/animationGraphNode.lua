@@ -98,11 +98,29 @@ Class.propertySchema = {
     },
     paramY = { visibleWhen = only('Blend2D') },
     value = { visibleWhen = only('Blend', 'Blend3', 'Add2', 'Add3', 'Sub2', 'TimeScale') },
-    blendMode = { options = { 'Interpolated', 'Discrete', 'Carry' }, visibleWhen = only('Blend1D', 'Blend2D') },
-    sync = { visibleWhen = only('Blend', 'Blend1D', 'Blend2D', 'Blend3', 'Add2', 'Add3', 'Sub2', 'OneShot', 'Transition') },
+    blendMode = {
+        options = { 'Interpolated', 'Discrete', 'Carry' },
+        visibleWhen = only('Blend1D', 'Blend2D'),
+    },
+    sync = {
+        visibleWhen = only(
+            'Blend',
+            'Blend1D',
+            'Blend2D',
+            'Blend3',
+            'Add2',
+            'Add3',
+            'Sub2',
+            'OneShot',
+            'Transition'
+        ),
+    },
     filter = { visibleWhen = only('Blend', 'Add2', 'Add3', 'Sub2', 'OneShot') },
     filterChildren = { visibleWhen = only('Blend', 'Add2', 'Add3', 'Sub2', 'OneShot') },
-    reference = { options = { 'firstFrame', 'rest' }, visibleWhen = only('Add2', 'Add3', 'Sub2', 'OneShot') },
+    reference = {
+        options = { 'firstFrame', 'rest' },
+        visibleWhen = only('Add2', 'Add3', 'Sub2', 'OneShot'),
+    },
     request = { visibleWhen = only('OneShot') },
     abort = { visibleWhen = only('OneShot') },
     fadeIn = { min = 0, visibleWhen = only('OneShot') },

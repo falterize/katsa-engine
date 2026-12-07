@@ -47,20 +47,65 @@ local Definition = {
             nodeClass = 'Node3D',
             hint = 'Node to walk to. The route is renewed when it moves.',
         },
-        speed = { default = 4, min = 0, hint = 'Top walking speed the avoidance plans with, units per second.' },
-        radius = { default = 0.5, min = 0.05, hint = 'Body radius: space taken when avoiding others, checked against the baked clearance.' },
-        feetOffset = { default = 0, hint = 'How far below the parent node the agent stands (half the body height for a centred body).' },
-        height = { default = 1.5, min = 0.1, hint = 'Body height, checked against the NavMap3D agentHeight.' },
-        pathDesiredDistance = { default = 0.5, min = 0.05, hint = 'A route corner counts as reached this close.' },
-        targetDesiredDistance = { default = 0.3, min = 0, hint = 'The target counts as reached this close.' },
-        pathMaxDistance = { default = 3, min = 0.1, hint = 'Farthest the body may stray from the route before a new route is planned.' },
+        speed = {
+            default = 4,
+            min = 0,
+            hint = 'Top walking speed the avoidance plans with, units per second.',
+        },
+        radius = {
+            default = 0.5,
+            min = 0.05,
+            hint = 'Body radius: space taken when avoiding others, checked against the baked clearance.',
+        },
+        feetOffset = {
+            default = 0,
+            hint = 'How far below the parent node the agent stands (half the body height for a centred body).',
+        },
+        height = {
+            default = 1.5,
+            min = 0.1,
+            hint = 'Body height, checked against the NavMap3D agentHeight.',
+        },
+        pathDesiredDistance = {
+            default = 0.5,
+            min = 0.05,
+            hint = 'A route corner counts as reached this close.',
+        },
+        targetDesiredDistance = {
+            default = 0.3,
+            min = 0,
+            hint = 'The target counts as reached this close.',
+        },
+        pathMaxDistance = {
+            default = 3,
+            min = 0.1,
+            hint = 'Farthest the body may stray from the route before a new route is planned.',
+        },
         avoidance = { default = true, hint = 'Steer around other agents of the same map.' },
-        areaCosts = { default = '', hint = "Cost of walking in areas, e.g. 'water = 50, mud = 3'. Empty = every area costs 1; 'off' forbids." },
-        actionCosts = { default = '', hint = "Cost of link actions, e.g. 'jump = 3, climb = off'. Defaults: jump 2, others 1; 'off' forbids." },
+        areaCosts = {
+            default = '',
+            hint = "Cost of walking in areas, e.g. 'water = 50, mud = 3'. Empty = every area costs 1; 'off' forbids.",
+        },
+        actionCosts = {
+            default = '',
+            hint = "Cost of link actions, e.g. 'jump = 3, climb = off'. Defaults: jump 2, others 1; 'off' forbids.",
+        },
         state = { default = 'idle', readOnly = true, hint = 'idle, moving, arrived or failed.' },
-        action = { default = '', readOnly = true, hint = 'Action ahead on the route (jump, climb ...), empty otherwise.' },
-        fits = { default = true, readOnly = true, hint = 'False when the baked mesh is too tight for radius / height.' },
-        fitProblem = { default = '', readOnly = true, hint = 'What to change when the agent does not fit.' },
+        action = {
+            default = '',
+            readOnly = true,
+            hint = 'Action ahead on the route (jump, climb ...), empty otherwise.',
+        },
+        fits = {
+            default = true,
+            readOnly = true,
+            hint = 'False when the baked mesh is too tight for radius / height.',
+        },
+        fitProblem = {
+            default = '',
+            readOnly = true,
+            hint = 'What to change when the agent does not fit.',
+        },
     },
 }
 
@@ -229,7 +274,12 @@ function Definition:getPath()
     for i = path and path.index or 1, path and #path.points or 0 do
         local point = path.points[i]
         local link = path.links[i]
-        list[#list + 1] = { point[1], point[2], point[3], action = path.roles[i] == 'start' and link and link.action or nil }
+        list[#list + 1] = {
+            point[1],
+            point[2],
+            point[3],
+            action = path.roles[i] == 'start' and link and link.action or nil,
+        }
     end
     return list
 end
@@ -271,7 +321,10 @@ local function checkFit(self, map)
             clearance
         )
     elseif self.height > height + 1e-6 then
-        problem = ('height %.2f is taller than NavMap3D.agentHeight %.2f'):format(self.height, height)
+        problem = ('height %.2f is taller than NavMap3D.agentHeight %.2f'):format(
+            self.height,
+            height
+        )
     end
     if problem ~= self.fitProblem then
         self.fitProblem, self.fits = problem, problem == ''
@@ -298,7 +351,8 @@ function Definition:update(dt)
     agent.stopDistance, agent.pathDistance = self.targetDesiredDistance, self.pathDesiredDistance
     agent.pathMaxDistance, agent.avoidance = self.pathMaxDistance, self.avoidance
     if self._areaText ~= self.areaCosts then
-        self._areaText, agent.areaCosts, agent.fresh = self.areaCosts, parseCosts(self.areaCosts), false
+        self._areaText, agent.areaCosts, agent.fresh =
+            self.areaCosts, parseCosts(self.areaCosts), false
     end
     if self._actionText ~= self.actionCosts then
         self._actionText, agent.actionCosts, agent.fresh =

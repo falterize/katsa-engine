@@ -25,8 +25,10 @@ function Module.run(self)
         'Uniform defaults come from the shader file'
     )
     self:check(
-        program.flags.KATSA_USER_VERTEX and program.flags.KATSA_USER_FRAGMENT
-            and program.flags.KATSA_USER_LIGHT and program.flags.KATSA_USER_PBR,
+        program.flags.KATSA_USER_VERTEX
+            and program.flags.KATSA_USER_FRAGMENT
+            and program.flags.KATSA_USER_LIGHT
+            and program.flags.KATSA_USER_PBR,
         'vertex(), fragment(), light() and ROUGHNESS use are detected'
     )
     local shadow = Programs.compile('assets/shaders/engine/shadow.glsl', {
@@ -76,18 +78,14 @@ function Module.run(self)
         'shadows_disabled builds no shadow program'
     )
 
-    local ok, message = pcall(
-        Programs.compile,
-        'assets/shaders/engine/world.glsl',
-        {
-            shaders = {
-                Programs.parseText(
-                    'shader_type spatial;\nvoid fragment() {\n    ALBEDO = nope;\n}\n',
-                    'broken.glsl'
-                ),
-            },
-        }
-    )
+    local ok, message = pcall(Programs.compile, 'assets/shaders/engine/world.glsl', {
+        shaders = {
+            Programs.parseText(
+                'shader_type spatial;\nvoid fragment() {\n    ALBEDO = nope;\n}\n',
+                'broken.glsl'
+            ),
+        },
+    })
     self:check(
         not ok and tostring(message):find('broken.glsl:3', 1, true),
         'A compile error names the user file and line'
@@ -102,10 +100,8 @@ function Module.run(self)
         uniforms = { amplitude = 0.5 },
     }, target)
     scene.renderer.world = scene.world
-    local resolved = require('source.engine.graphics.shaders.materialResolver').resolve(
-        scene.world,
-        target
-    )
+    local resolved =
+        require('source.engine.graphics.shaders.materialResolver').resolve(scene.world, target)
     self:check(
         resolved and resolved.uniforms.s1_amplitude == 0.5 and resolved.uniforms.s1_glow ~= nil,
         'Shader3D uniforms override the declared defaults'

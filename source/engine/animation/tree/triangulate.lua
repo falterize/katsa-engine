@@ -105,7 +105,8 @@ function Triangulate.solve(mesh, points, px, py, weights)
             local wb = ((c.y - a.y) * (px - c.x) + (a.x - c.x) * (py - c.y)) / d
             local wc = 1 - wa - wb
             if wa >= -1e-9 and wb >= -1e-9 and wc >= -1e-9 then
-                weights[t[1]], weights[t[2]], weights[t[3]] = math.max(0, wa), math.max(0, wb), math.max(0, wc)
+                weights[t[1]], weights[t[2]], weights[t[3]] =
+                    math.max(0, wa), math.max(0, wb), math.max(0, wc)
                 return weights
             end
         end
@@ -115,7 +116,9 @@ function Triangulate.solve(mesh, points, px, py, weights)
         local a, b = points[edge[1]], points[edge[2]]
         local vx, vy = b.x - a.x, b.y - a.y
         local square = vx * vx + vy * vy
-        local t = square > 1e-12 and math.max(0, math.min(1, ((px - a.x) * vx + (py - a.y) * vy) / square)) or 0
+        local t = square > 1e-12
+                and math.max(0, math.min(1, ((px - a.x) * vx + (py - a.y) * vy) / square))
+            or 0
         local dx, dy = px - (a.x + vx * t), py - (a.y + vy * t)
         local distance = dx * dx + dy * dy
         if distance < best then

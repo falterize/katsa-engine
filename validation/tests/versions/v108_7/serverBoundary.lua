@@ -1,9 +1,18 @@
 -- A scene's server/ and shared code must not reach client code (views, UI, input, cameras, walker
 -- visuals) or draw: a dedicated server has no window, and a client-only require would break it.
 local FORBIDDEN = {
-    'scripts%.view', 'scripts%.ui', 'scripts%.cameras', 'scripts%.controller', 'scripts%.walker',
-    'scripts%.content', 'scripts%.game%.gameClient', 'scripts%.game%.voice', 'katsa%.graphics',
-    'katsa%.window', 'katsa%.keyboard', 'katsa%.mouse',
+    'scripts%.view',
+    'scripts%.ui',
+    'scripts%.cameras',
+    'scripts%.controller',
+    'scripts%.walker',
+    'scripts%.content',
+    'scripts%.game%.gameClient',
+    'scripts%.game%.voice',
+    'katsa%.graphics',
+    'katsa%.window',
+    'katsa%.keyboard',
+    'katsa%.mouse',
 }
 
 local function scan(path, found)
@@ -35,7 +44,10 @@ function M.run(self)
     for _, folder in ipairs({ '/server', '/scripts/shared', '/nodes/vehicle' }) do
         scan(root .. folder, found)
     end
-    self:check(#found == 0, 'server and shared code stay free of client code' .. table.concat(found, '; '))
+    self:check(
+        #found == 0,
+        'server and shared code stay free of client code' .. table.concat(found, '; ')
+    )
 end
 
 return M

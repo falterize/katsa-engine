@@ -103,7 +103,9 @@ local function selectedBody(ig, state)
         return
     end
     for _, field in ipairs(BODY_FIELDS) do
-        local current = selected.settings and selected.settings[field[1]] or selected.node[field[1]] or 0
+        local current = selected.settings and selected.settings[field[1]]
+            or selected.node[field[1]]
+            or 0
         slider(ig, 'Body3D ' .. field[1], current, field[2], field[3], function(value)
             if selected.node:isA('Body3D') then
                 selected.node[field[1]] = value
@@ -133,7 +135,9 @@ end
 local function physics3D(ig, scene, state)
     local physics = scene.physics
     if not physics then
-        ig.textWrapped('This scene has no physics world. Open Physics Lab, Collision Models or Night Player.')
+        ig.textWrapped(
+            'This scene has no physics world. Open Physics Lab, Collision Models or Night Player.'
+        )
         return
     end
     local debug = scene.world.environment.debug.physics
@@ -284,7 +288,8 @@ local function rendering(ig, scene)
     end)
     local resolutions = { 256, 512, 1024 }
     local resolution = shadows.resolution == 512 and 2 or shadows.resolution == 1024 and 3 or 1
-    local resolutionChanged, newResolution = ig.combo('Shadow map size', resolution, { '256', '512', '1024' })
+    local resolutionChanged, newResolution =
+        ig.combo('Shadow map size', resolution, { '256', '512', '1024' })
     if resolutionChanged then
         shadows.resolution = resolutions[newResolution]
     end

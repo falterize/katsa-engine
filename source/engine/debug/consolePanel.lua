@@ -34,14 +34,54 @@ function Panel.new(ui, parent)
         backgroundTransparency = 0.05,
     }, parent)
     local buttons = {
-        { 'All', function() self:setFilter(nil) end },
-        { 'Warn+', function() self:setFilter('warn') end },
-        { 'Errors', function() self:setFilter('error') end },
-        { 'JSON', function() self:export('json') end },
-        { 'CSV', function() self:export('csv') end },
-        { 'Copy', function() self:copy() end },
-        { 'Window', function(node) self:toggleScope(node) end },
-        { 'Clear', function() katsa.log.clear() end },
+        {
+            'All',
+            function()
+                self:setFilter(nil)
+            end,
+        },
+        {
+            'Warn+',
+            function()
+                self:setFilter('warn')
+            end,
+        },
+        {
+            'Errors',
+            function()
+                self:setFilter('error')
+            end,
+        },
+        {
+            'JSON',
+            function()
+                self:export('json')
+            end,
+        },
+        {
+            'CSV',
+            function()
+                self:export('csv')
+            end,
+        },
+        {
+            'Copy',
+            function()
+                self:copy()
+            end,
+        },
+        {
+            'Window',
+            function(node)
+                self:toggleScope(node)
+            end,
+        },
+        {
+            'Clear',
+            function()
+                katsa.log.clear()
+            end,
+        },
     }
     for index, button in ipairs(buttons) do
         do
@@ -116,7 +156,9 @@ end
 
 -- The clipboard is the way off a phone: paste the log into a message or an issue.
 function Panel:copy()
-    self.message = 'Copied ' .. Export.copy(katsa.log.entries(self.filter, nil, self:windowKey())) .. ' entries'
+    self.message = 'Copied '
+        .. Export.copy(katsa.log.entries(self.filter, nil, self:windowKey()))
+        .. ' entries'
     self.dirty = true
 end
 

@@ -7,7 +7,10 @@ function Module.run(self)
         katsa.graphics.present()
     end
     local value = katsa.graphics.getStats().gpumilliseconds
-    self:check(value == nil or (type(value) == 'number' and value >= 0), 'The GPU frame time is a number or absent')
+    self:check(
+        value == nil or (type(value) == 'number' and value >= 0),
+        'The GPU frame time is a number or absent'
+    )
     print('GPUTIMER', value)
 end
 

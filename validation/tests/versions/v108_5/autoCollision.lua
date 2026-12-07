@@ -41,17 +41,33 @@ function Module.run(self)
                 end
             end
         end
-        self:check(bodyOf(crate) ~= nil, backend .. ': the -colonly collider attaches to its visual twin')
+        self:check(
+            bodyOf(crate) ~= nil,
+            backend .. ': the -colonly collider attaches to its visual twin'
+        )
         self:check(bodyOf(wall) ~= nil, backend .. ': -col attaches a collider to its own mesh')
-        self:check(bodyOf(colonly) == nil and bodyOf(zone) == nil,
-            backend .. ': hidden meshes do not own bodies')
+        self:check(
+            bodyOf(colonly) == nil and bodyOf(zone) == nil,
+            backend .. ': hidden meshes do not own bodies'
+        )
         for _, body in ipairs(bodies) do
             local collider = body.children[1]
-            self:check(collider.status == 'Ready' and #body.physics.shapes > 0,
-                backend .. ': ' .. body.name .. ' builds native shapes (' .. tostring(collider.status) .. ')')
+            self:check(
+                collider.status == 'Ready' and #body.physics.shapes > 0,
+                backend
+                    .. ': '
+                    .. body.name
+                    .. ' builds native shapes ('
+                    .. tostring(collider.status)
+                    .. ')'
+            )
         end
 
-        local plain = Models.instantiate(world, Models.load(path, resources), { name = 'Plain', autoCollision = false })
+        local plain = Models.instantiate(
+            world,
+            Models.load(path, resources),
+            { name = 'Plain', autoCollision = false }
+        )
         self:check(plain ~= nil, backend .. ': autoCollision = false skips bodies')
     end
 end

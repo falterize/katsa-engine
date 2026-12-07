@@ -12,7 +12,10 @@ C.defaults = defaults
 C.propertySchema = {
     pixelate = {
         get = function(node)
-            return require('source.engine.components.media.image').pixelate(node, node._world.environment)
+            return require('source.engine.components.media.image').pixelate(
+                node,
+                node._world.environment
+            )
         end,
     },
     adornee = {},

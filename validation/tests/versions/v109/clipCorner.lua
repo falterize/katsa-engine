@@ -9,18 +9,24 @@ local Module = {}
 local function render(clip, class)
     local ui = UI.new(64, 64, Resources.new(require('validation.tests.fixtures.manifest')))
     ui.parent = Node.new('World3D', {})
-    local frame = ui:create(
-        class or 'Frame',
-        { position = { 0, 20, 0, 20 }, size = { 0, 24, 0, 24 }, backgroundColor = { 1, 0, 0 }, clip = clip },
-        ui.content
-    )
+    local frame = ui:create(class or 'Frame', {
+        position = { 0, 20, 0, 20 },
+        size = { 0, 24, 0, 24 },
+        backgroundColor = { 1, 0, 0 },
+        clip = clip,
+    }, ui.content)
     -- The child covers the frame and overflows it by 14 px on every side.
-    local holder = ui:create('Frame', { size = { 0, 24, 0, 24 }, backgroundColor = { 0, 0, 0 }, backgroundTransparency = 1 }, frame)
-    ui:create(
-        'ImageRect',
-        { position = { 0, -14, 0, -14 }, size = { 0, 52, 0, 52 }, image = 'white', imageColor = { 0, 1, 0 } },
-        holder
+    local holder = ui:create(
+        'Frame',
+        { size = { 0, 24, 0, 24 }, backgroundColor = { 0, 0, 0 }, backgroundTransparency = 1 },
+        frame
     )
+    ui:create('ImageRect', {
+        position = { 0, -14, 0, -14 },
+        size = { 0, 52, 0, 52 },
+        image = 'white',
+        imageColor = { 0, 1, 0 },
+    }, holder)
     ui:create('UICorner', { cornerRadius = 10 }, frame)
     local canvas = katsa.graphics.newCanvas(64, 64)
     katsa.graphics.push('all')
@@ -68,11 +74,12 @@ local function renderPanel(class, clip)
         clip = clip,
     })
     local holder = panel.ui:create('Frame', { size = { 0, 64, 0, 64 } }, panel)
-    panel.ui:create(
-        'ImageRect',
-        { position = { 0, -14, 0, -14 }, size = { 0, 92, 0, 92 }, image = 'white', imageColor = { 0, 1, 0 } },
-        holder
-    )
+    panel.ui:create('ImageRect', {
+        position = { 0, -14, 0, -14 },
+        size = { 0, 92, 0, 92 },
+        image = 'white',
+        imageColor = { 0, 1, 0 },
+    }, holder)
     panel.ui:create('UICorner', { cornerRadius = 10 }, panel)
     panel:update(world, camera)
     panel:refresh()

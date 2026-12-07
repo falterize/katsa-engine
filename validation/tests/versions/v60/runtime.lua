@@ -98,8 +98,10 @@ function Test:update()
         local graph = curve(scene.workspace.popup.body) or scene.workspace.popup.body.children[1]
         self:check(graph:isA('CurveEditor2D'), 'Workspace builds interactive curve widget')
         scene.root:find('World3D/World2D'):layout()
-        local gx = (graph._x + graph._width * 0.5) * scene.root:find('World3D/World2D').scale + scene.root:find('World3D/World2D').offsetX
-        local gy = (graph._y + graph._height * 0.5) * scene.root:find('World3D/World2D').scale + scene.root:find('World3D/World2D').offsetY
+        local gx = (graph._x + graph._width * 0.5) * scene.root:find('World3D/World2D').scale
+            + scene.root:find('World3D/World2D').offsetX
+        local gy = (graph._y + graph._height * 0.5) * scene.root:find('World3D/World2D').scale
+            + scene.root:find('World3D/World2D').offsetY
         scene.input:press('curve', gx, gy)
         scene.input:release('curve', gx, gy)
         self:check(#ramp.points == 3, 'Pointer inserts a serializable point on the Bezier curve')
@@ -282,7 +284,8 @@ function Test:update()
         local scene, err = self.manager:switch(require('source.runtime.menu').new)
         assert(scene, err)
         self:check(
-            scene.root:find('World3D/World2D').parent == scene.root:find('World3D') and scene.world.activeCamera == nil,
+            scene.root:find('World3D/World2D').parent == scene.root:find('World3D')
+                and scene.world.activeCamera == nil,
             'Menu has camera-free World3D -> World2D'
         )
         self:check(

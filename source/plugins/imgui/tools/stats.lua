@@ -68,7 +68,10 @@ function Stats.draw(ig, scene, state)
             ig.tableHeadersRow()
             for _, definition in ipairs(statistics.panel.definitions) do
                 local value = state.values[definition.id]
-                if value ~= nil and (needle == '' or definition.label:lower():find(needle, 1, true)) then
+                if
+                    value ~= nil
+                    and (needle == '' or definition.label:lower():find(needle, 1, true))
+                then
                     ig.tableNextRow()
                     ig.tableNextColumn()
                     ig.pushID(definition.id)
@@ -77,7 +80,9 @@ function Stats.draw(ig, scene, state)
                     end
                     ig.popID()
                     ig.tableNextColumn()
-                    ig.text(type(value) == 'number' and format(definition, value) or tostring(value))
+                    ig.text(
+                        type(value) == 'number' and format(definition, value) or tostring(value)
+                    )
                 end
             end
             ig.endTable()
@@ -88,7 +93,15 @@ function Stats.draw(ig, scene, state)
             for _, value in ipairs(list) do
                 low, high = math.min(low, value), math.max(high, value)
             end
-            ig.plotLines('##history', list, ('%s: %.2f .. %.2f'):format(state.selected, low, high), low, high, -1, 200)
+            ig.plotLines(
+                '##history',
+                list,
+                ('%s: %.2f .. %.2f'):format(state.selected, low, high),
+                low,
+                high,
+                -1,
+                200
+            )
         end
     end
     ig.finish()

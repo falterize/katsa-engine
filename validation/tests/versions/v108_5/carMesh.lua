@@ -17,14 +17,22 @@ function Module.run(self)
     )
 
     local before = paintB.geometry.vertices[1][1]
-    local dents = { offsetAt = function() return 0.5, 0, 0 end }
+    local dents = {
+        offsetAt = function()
+            return 0.5, 0, 0
+        end,
+    }
     Body.deform(paintA.geometry, paintA.rest, dents)
     self:check(
-        paintB.geometry.vertices[1][1] == before and paintA.rest[1][1] ~= paintA.geometry.vertices[1][1],
+        paintB.geometry.vertices[1][1] == before
+            and paintA.rest[1][1] ~= paintA.geometry.vertices[1][1],
         'denting one car leaves the rest pose and other cars alone'
     )
     self:check(#glassA.rest > 0 and glassA.geometry.mesh ~= nil, 'glass part has a mesh')
-    self:check(elapsed < 0.03, 'creating another car body takes under 30 ms (' .. math.floor(elapsed * 1000) .. ' ms)')
+    self:check(
+        elapsed < 0.03,
+        'creating another car body takes under 30 ms (' .. math.floor(elapsed * 1000) .. ' ms)'
+    )
 end
 
 return Module

@@ -8,7 +8,8 @@ ClientReplication.__index = ClientReplication
 
 -- endpoint: the net Client; it owns the `nodeCreated` signal.
 function ClientReplication.new(endpoint, world)
-    local self = setmetatable({ endpoint = endpoint, world = world, records = {} }, ClientReplication)
+    local self =
+        setmetatable({ endpoint = endpoint, world = world, records = {} }, ClientReplication)
     self.replicatedStorage = Storage.install(world, false)
     self.records[Storage.REPLICATED_ID] = self.replicatedStorage
     return self
@@ -56,7 +57,9 @@ function ClientReplication:create(op)
     end
     local ok, node = pcall(self.world.create, self.world, op.class, properties, parent)
     if not ok then
-        katsa.log.warn('Replication could not create ' .. tostring(op.class) .. ': ' .. tostring(node))
+        katsa.log.warn(
+            'Replication could not create ' .. tostring(op.class) .. ': ' .. tostring(node)
+        )
         return
     end
     setAttributes(node, op.attrs)

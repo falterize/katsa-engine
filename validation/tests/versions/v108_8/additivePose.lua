@@ -23,7 +23,8 @@ local function track(nodes, channels, settings)
     for node, paths in pairs(channels) do
         lookup[node] = {}
         for path, values in pairs(paths) do
-            lookup[node][path] = { times = { { 0 }, { 1 } }, values = values, node = node, target = path }
+            lookup[node][path] =
+                { times = { { 0 }, { 1 } }, values = values, node = node, target = path }
         end
     end
     local result = {
@@ -64,16 +65,28 @@ function Module.run(tester)
     }, { additive = true, timePosition = 0.5, _blendWeight = 0.5 })
     animator.tracks = { base, lift }
     animator:update(1 / 60)
-    tester:check(near(spine.translation[2], 0.25) and near(arm.translation[2], 0.25), 'An additive track adds weight times its difference to the first frame')
-    tester:check(near(spine.rotation[3], math.sin(math.pi / 16), 0.01), 'An additive rotation composes by the weighted delta')
+    tester:check(
+        near(spine.translation[2], 0.25) and near(arm.translation[2], 0.25),
+        'An additive track adds weight times its difference to the first frame'
+    )
+    tester:check(
+        near(spine.rotation[3], math.sin(math.pi / 16), 0.01),
+        'An additive rotation composes by the weighted delta'
+    )
     lift.boneMask = { Arm = 1 }
     animator._poseWall = 1
     animator:update(1 / 60)
-    tester:check(near(spine.translation[2], 0) and near(arm.translation[2], 0.25), 'An additive bone mask limits the bones')
+    tester:check(
+        near(spine.translation[2], 0) and near(arm.translation[2], 0.25),
+        'An additive bone mask limits the bones'
+    )
     lift._blendWeight = 0
     animator._poseWall = 1
     animator:update(1 / 60)
-    tester:check(near(arm.translation[2], 0), 'An additive track with no weight leaves the base pose')
+    tester:check(
+        near(arm.translation[2], 0),
+        'An additive track with no weight leaves the base pose'
+    )
 end
 
 return Module

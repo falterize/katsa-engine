@@ -28,7 +28,8 @@ function Module.run(self)
         'A slash inside a name is written as it is'
     )
     self:check(
-        root:find('World3D/Map/Slashed//after') == after and root:find('World3D/Map/Slashed/') == trailing,
+        root:find('World3D/Map/Slashed//after') == after
+            and root:find('World3D/Map/Slashed/') == trailing,
         'The last of several slashes separates the steps (a name may end with a slash)'
     )
     self:check(
@@ -43,7 +44,9 @@ function Module.run(self)
         'findAncestor matches a name or a filter'
     )
     self:check(
-        inner:isDescendantOf(root) and not root:isDescendantOf(inner) and not inner:isDescendantOf(inner),
+        inner:isDescendantOf(root)
+            and not root:isDescendantOf(inner)
+            and not inner:isDescendantOf(inner),
         'isDescendantOf checks the ancestors'
     )
     local got
@@ -52,7 +55,10 @@ function Module.run(self)
     end)
     self:check(got == nil and not handle.done, 'waitFor waits while the path is missing')
     local late = make('Late', map)
-    self:check(got == late and handle.done, 'waitFor calls back when a descendant completes the path')
+    self:check(
+        got == late and handle.done,
+        'waitFor calls back when a descendant completes the path'
+    )
     local at
     root:waitFor('World3D/Map/Late', function(node)
         at = node

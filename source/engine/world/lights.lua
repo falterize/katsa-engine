@@ -36,7 +36,8 @@ local function inputsChanged(self, light, save)
         old[1], old[2], old[3] = p[1], p[2], p[3]
         old[4], old[5], old[6] = d[1], d[2], d[3]
         old[7], old[8], old[9] = c[1], c[2], c[3]
-        old[10], old[11], old[12], old[13], old[14], old[15] = light.range,
+        old[10], old[11], old[12], old[13], old[14], old[15] =
+            light.range,
             light.radius,
             light.brightness,
             light.type,

@@ -4,6 +4,6 @@ return {
     effectType = 'pitch',
     category = 'pitch',
     defaults = {
-    playbackSpeed = 1,
+        playbackSpeed = 1,
     },
 }

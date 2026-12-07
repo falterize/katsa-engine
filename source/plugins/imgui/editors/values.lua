@@ -37,7 +37,14 @@ function Editor.draw(ig, _, _, dialog)
         ig.pushID(tostring(name))
         if Array.is(value) then
             for index, component in ipairs(value) do
-                local changed, number = ig.dragFloat(('%s %d##c%d'):format(name, index, index), component, 0.01, 0, 0, '%.4g')
+                local changed, number = ig.dragFloat(
+                    ('%s %d##c%d'):format(name, index, index),
+                    component,
+                    0.01,
+                    0,
+                    0,
+                    '%.4g'
+                )
                 if changed then
                     value[index] = number
                 end

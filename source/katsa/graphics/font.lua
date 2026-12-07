@@ -74,11 +74,19 @@ local function build(data, size, hinting, dpiscale)
     local scale = nativeLib.fontScale(face, pixelSize)
     local ascent, descent, gap = nativeLib.fontVMetrics(face)
     local self = setmetatable({
-        _face = face, _data = data, _size = size, _dpi = dpiscale, _pixelSize = pixelSize,
+        _face = face,
+        _data = data,
+        _size = size,
+        _dpi = dpiscale,
+        _pixelSize = pixelSize,
         _scale = scale,
-        _ascent = math.ceil(ascent * scale - 0.001), _descent = math.floor(descent * scale + 0.001),
+        _ascent = math.ceil(ascent * scale - 0.001),
+        _descent = math.floor(descent * scale + 0.001),
         _height = math.floor((ascent - descent + gap) * scale + 0.5),
-        _lineHeight = 1, _glyphs = {}, _atlases = {}, _filter = { 'linear', 'linear', 1 },
+        _lineHeight = 1,
+        _glyphs = {},
+        _atlases = {},
+        _filter = { 'linear', 'linear', 1 },
         _kernCache = {},
     }, Methods)
     local res = { fontLifetime = true, counter = 'fonts', bytes = 0 }
@@ -434,7 +442,8 @@ function Methods:_lineQuads(line)
     local quads, count = { count = 0 }, 0
     self:_layout(decode(line), function(texture, x, y, w, h, u0, v0, u1, v1)
         local at = count * 9
-        quads[at + 1], quads[at + 2], quads[at + 3], quads[at + 4], quads[at + 5] = texture, x, y, w, h
+        quads[at + 1], quads[at + 2], quads[at + 3], quads[at + 4], quads[at + 5] =
+            texture, x, y, w, h
         quads[at + 6], quads[at + 7], quads[at + 8], quads[at + 9] = u0, v0, u1, v1
         count = count + 1
     end)
@@ -507,9 +516,12 @@ end
 function TextMethods:add(text, x, y, angle, sx, sy, ox, oy, kx, ky)
     local width, height = measure(self._font, text)
     self._entries[#self._entries + 1] = {
-        text = text, x = x or 0, y = y or 0,
+        text = text,
+        x = x or 0,
+        y = y or 0,
         args = { x or 0, y or 0, angle, sx, sy, ox, oy, kx, ky },
-        width = width, height = height,
+        width = width,
+        height = height,
     }
     recompute(self)
     return #self._entries
@@ -518,8 +530,14 @@ end
 function TextMethods:addf(text, limit, align, x, y, angle, sx, sy, ox, oy, kx, ky)
     local width, height = measure(self._font, text, limit)
     self._entries[#self._entries + 1] = {
-        text = text, x = x or 0, y = y or 0, limit = limit, align = align or 'left',
-        args = { x or 0, y or 0, angle, sx, sy, ox, oy, kx, ky }, width = limit, height = height,
+        text = text,
+        x = x or 0,
+        y = y or 0,
+        limit = limit,
+        align = align or 'left',
+        args = { x or 0, y or 0, angle, sx, sy, ox, oy, kx, ky },
+        width = limit,
+        height = height,
     }
     recompute(self)
     return #self._entries
@@ -577,8 +595,20 @@ function TextMethods:_draw2D(graphics, matrix)
     for _, e in ipairs(self._entries) do
         local a = e.args
         if e.limit then
-            graphics.printf(e.text, a[1], a[2], e.limit, e.align, a[3], a[4], a[5], a[6], a[7],
-                a[8], a[9])
+            graphics.printf(
+                e.text,
+                a[1],
+                a[2],
+                e.limit,
+                e.align,
+                a[3],
+                a[4],
+                a[5],
+                a[6],
+                a[7],
+                a[8],
+                a[9]
+            )
         else
             graphics.print(e.text, a[1], a[2], a[3], a[4], a[5], a[6], a[7], a[8], a[9])
         end

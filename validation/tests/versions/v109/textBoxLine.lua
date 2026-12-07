@@ -25,7 +25,10 @@ end
 
 function Module.run(self)
     self:check(scrollAfterFocus(false) == 0, 'A focused single-line TextBox does not lift its text')
-    self:check(scrollAfterFocus(true) >= 0, 'A focused multiline TextBox still keeps its caret in view')
+    self:check(
+        scrollAfterFocus(true) >= 0,
+        'A focused multiline TextBox still keeps its caret in view'
+    )
 end
 
 return Module

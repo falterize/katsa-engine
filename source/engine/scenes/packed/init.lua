@@ -29,11 +29,13 @@ function Packed.load(source, manager, shared, parent)
     end
     -- Keep the package (its modules and archive mount) alive for the template's lifetime.
     package:retain()
-    local template =
-        Describe.children(host.world._node, host.baseline, host.resources, package.id)
+    local template = Describe.children(host.world._node, host.baseline, host.resources, package.id)
     local lifecycle = package:require('main')
     local scripted = lifecycle.build ~= nil
-        and (lifecycle.scripted or katsa.filesystem.getInfo(package.root .. '/systems', 'directory') ~= nil)
+        and (
+            lifecycle.scripted
+            or katsa.filesystem.getInfo(package.root .. '/systems', 'directory') ~= nil
+        )
     host:release()
     return setmetatable(
         { package = package, template = template, source = source, scripted = scripted },

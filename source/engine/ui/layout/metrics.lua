@@ -25,18 +25,8 @@ function Layout.resolve(value, w, h, mode)
 end
 
 function Layout.rect(node, w, h)
-    local nw, nh = Layout.resolve(
-        node.size,
-        w,
-        h,
-        node.sizeRelativeTo or node.relativeTo
-    )
-    local x, y = Layout.resolve(
-        node.position,
-        w,
-        h,
-        node.positionRelativeTo or node.relativeTo
-    )
+    local nw, nh = Layout.resolve(node.size, w, h, node.sizeRelativeTo or node.relativeTo)
+    local x, y = Layout.resolve(node.position, w, h, node.positionRelativeTo or node.relativeTo)
     node._layoutCollapsed = nw < 0 or nh < 0
     node.layoutStatus = node._layoutCollapsed
             and 'Collapsed: parent is smaller than authored padding'

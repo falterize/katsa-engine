@@ -31,8 +31,10 @@ local function openCodec(lib, stream)
         return nil
     end
     local context = lib.codec.avcodec_alloc_context3(codec)
-    if lib.codec.avcodec_parameters_to_context(context, parameters) < 0
-        or lib.codec.avcodec_open2(context, codec, nil) < 0 then
+    if
+        lib.codec.avcodec_parameters_to_context(context, parameters) < 0
+        or lib.codec.avcodec_open2(context, codec, nil) < 0
+    then
         local holder = ffi.new('void*[1]', context)
         lib.codec.avcodec_free_context(holder)
         return nil
@@ -143,7 +145,16 @@ local function toRgba(self, frame, target)
             lib.scale.sws_freeContext(self.scaler)
         end
         self.scaler = lib.scale.sws_getContext(
-            width, height, format, self.width, self.height, Libav.PIX_FMT_RGBA, 2, nil, nil, nil
+            width,
+            height,
+            format,
+            self.width,
+            self.height,
+            Libav.PIX_FMT_RGBA,
+            2,
+            nil,
+            nil,
+            nil
         )
         self.scaleKey = key
     end
@@ -176,7 +187,15 @@ local function emitAudio(self, frame, sink)
         lib.util.av_channel_layout_default(output, channels)
         local holder = ffi.new('SwrContext*[1]')
         local code = lib.resample.swr_alloc_set_opts2(
-            holder, output, Libav.SAMPLE_FMT_S16, rate, input, frame.format, rate, 0, nil
+            holder,
+            output,
+            Libav.SAMPLE_FMT_S16,
+            rate,
+            input,
+            frame.format,
+            rate,
+            0,
+            nil
         )
         if code < 0 or lib.resample.swr_init(holder[0]) < 0 then
             self.audio = nil
@@ -189,7 +208,11 @@ local function emitAudio(self, frame, sink)
     local buffer = ffi.new('uint8_t[?]', capacity * channels * 2)
     local out = ffi.new('uint8_t*[1]', buffer)
     local count = lib.resample.swr_convert(
-        audio.resampler, out, capacity, ffi.cast('const uint8_t**', frame.extended_data), frame.nb_samples
+        audio.resampler,
+        out,
+        capacity,
+        ffi.cast('const uint8_t**', frame.extended_data),
+        frame.nb_samples
     )
     if count > 0 then
         local pts = frameTime(self, audio, frame.pts)

@@ -14,12 +14,34 @@ function Module.run(self)
         end,
         findPath = function()
             searches = searches + 1
-            return { length = 10, target = function() end, isFinished = function() return false end }
+            return {
+                length = 10,
+                target = function() end,
+                isFinished = function()
+                    return false
+                end,
+            }
         end,
-        isBlocked = function() return false end,
+        isBlocked = function()
+            return false
+        end,
     }
-    local me = { x = 0, y = 1, z = 0, getDriver = function() return false end }
-    local other = { x = 5, y = 6, z = 0, getDriver = function() return true end }
+    local me = {
+        x = 0,
+        y = 1,
+        z = 0,
+        getDriver = function()
+            return false
+        end,
+    }
+    local other = {
+        x = 5,
+        y = 6,
+        z = 0,
+        getDriver = function()
+            return true
+        end,
+    }
     local bot = Bot.new(me, { nav = nav, replan = 0.5 })
     for _ = 1, 20 do
         bot.clock = bot.clock + 0.01

@@ -18,7 +18,9 @@ function Module.run(self)
     self:check(solid.camera ~= other, 'A new Camera3D does not take over by itself')
     world.currentCamera = other
     self:check(solid.camera == other, 'World3D.currentCamera makes it the active camera')
-    self:check(not pcall(function() solid.camera = other end), 'scene.camera is read-only')
+    self:check(not pcall(function()
+        solid.camera = other
+    end), 'scene.camera is read-only')
     self.manager:switch(require('source.runtime.menu').new)
 end
 

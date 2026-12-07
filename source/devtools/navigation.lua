@@ -26,7 +26,6 @@ function Navigation:toggleMusic()
     self:syncButtons()
 end
 
-
 function Navigation:toggleBillboards()
     local scene = self.scene
     scene.billboardsVisible = not scene.billboardsVisible
@@ -35,7 +34,6 @@ function Navigation:toggleBillboards()
     end
     self:syncButtons()
 end
-
 
 function Navigation:syncButtons()
     local scene = self.scene
@@ -59,7 +57,8 @@ end
 function Navigation:layoutNavigation()
     local scene = self.scene
     local list = {}
-    local primary = { scene.buttons.menu, scene.buttons.pause, scene.buttons.stats, scene.toolsButton }
+    local primary =
+        { scene.buttons.menu, scene.buttons.pause, scene.buttons.stats, scene.toolsButton }
     for _, node in ipairs(primary) do
         if node and node.visible then
             list[#list + 1] = node
@@ -71,7 +70,6 @@ function Navigation:layoutNavigation()
         node.size = { width, -12, 0, 42 }
     end
 end
-
 
 function Navigation:buildMixer()
     local scene = self.scene
@@ -146,7 +144,6 @@ function Navigation:buildMixer()
     }, body)
 end
 
-
 function Navigation:playSound()
     local scene = self.scene
     scene.audio:play('assets/audio/effects/stereoChime.wav', {
@@ -160,8 +157,6 @@ function Navigation:playSound()
     })
 end
 
-
-
 function Navigation:build()
     local scene = self.scene
     scene.buttons = {}
@@ -170,7 +165,8 @@ function Navigation:build()
         _viewportAuthored = true,
         name = 'Navigation',
         zIndex = 80,
-        visible = not scene.settings.presentation or scene.settings.presentation.navigation ~= false,
+        visible = not scene.settings.presentation
+            or scene.settings.presentation.navigation ~= false,
         size = { 1, 0, 0, 54 },
         backgroundColor = { 0.025, 0.045, 0.075 },
         backgroundTransparency = 0.08,

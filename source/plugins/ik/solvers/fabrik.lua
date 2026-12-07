@@ -99,7 +99,8 @@ function Fabrik:solve(skeleton)
                 -- Only the part of the arc about the chain axis may be applied.
                 local dot = twist[1] * ax + twist[2] * ay + twist[3] * az
                 local axial = Quat.normalize({ ax * dot, ay * dot, az * dot, twist[4] }, {})
-                local rx, ry, rz = Quat.rotate(axial, p[1] - root[1], p[2] - root[2], p[3] - root[3])
+                local rx, ry, rz =
+                    Quat.rotate(axial, p[1] - root[1], p[2] - root[2], p[3] - root[3])
                 p[1], p[2], p[3] = root[1] + rx, root[2] + ry, root[3] + rz
             end
         end

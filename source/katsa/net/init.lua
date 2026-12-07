@@ -15,12 +15,8 @@ local DEFAULT_CHANNELS = 3
 function Net.listen(options)
     options = options or {}
     local channels = options.channels or DEFAULT_CHANNELS
-    local handle = Binding.lib().knet_host_create(
-        options.address,
-        options.port or 0,
-        options.maxPeers or 32,
-        channels
-    )
+    local handle = Binding.lib()
+        .knet_host_create(options.address, options.port or 0, options.maxPeers or 32, channels)
     assert(handle ~= nil, 'Could not open port ' .. tostring(options.port))
     return Host.new(handle, channels, true)
 end

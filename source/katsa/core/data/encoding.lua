@@ -22,9 +22,10 @@ local function base64encode(data)
         local c2 = math.floor(n / 4096) % 64
         local c3 = math.floor(n / 64) % 64
         local c4 = n % 64
-        out[#out + 1] = alphabet:sub(c1 + 1, c1 + 1) .. alphabet:sub(c2 + 1, c2 + 1)
-            .. (b and alphabet:sub(c3 + 1,
-                c3 + 1) or '=') .. (c and alphabet:sub(c4 + 1, c4 + 1) or '=')
+        out[#out + 1] = alphabet:sub(c1 + 1, c1 + 1)
+            .. alphabet:sub(c2 + 1, c2 + 1)
+            .. (b and alphabet:sub(c3 + 1, c3 + 1) or '=')
+            .. (c and alphabet:sub(c4 + 1, c4 + 1) or '=')
     end
     return table.concat(out)
 end
@@ -34,8 +35,10 @@ local function base64decode(text)
     local out = {}
     for i = 1, #text, 4 do
         local a, b, c, d = byte(text, i, i + 3)
-        local n = decodeMap[a] * 262144 + decodeMap[b] * 4096
-            + (c ~= 61 and decodeMap[c] or 0) * 64 + (d ~= 61 and decodeMap[d] or 0)
+        local n = decodeMap[a] * 262144
+            + decodeMap[b] * 4096
+            + (c ~= 61 and decodeMap[c] or 0) * 64
+            + (d ~= 61 and decodeMap[d] or 0)
         local piece = char(math.floor(n / 65536) % 256, math.floor(n / 256) % 256, n % 256)
         if d == 61 then
             piece = piece:sub(1, c == 61 and 1 or 2)
@@ -61,9 +64,11 @@ end
 function M.decode(format_, text)
     text = Input.toString(text)
     if format_ == 'hex' then
-        return (text:gsub('%x%x', function(pair)
-            return char(tonumber(pair, 16))
-        end))
+        return (
+            text:gsub('%x%x', function(pair)
+                return char(tonumber(pair, 16))
+            end)
+        )
     elseif format_ == 'base64' then
         return base64decode(text)
     end

@@ -207,12 +207,18 @@ function Mesh:setAreas(areas)
         for index, name in pairs(new) do
             copy[index] = name
             if old[index] ~= name then
-                self:markDirty((index - 1) % self.width + 1, math.floor((index - 1) / self.width) + 1)
+                self:markDirty(
+                    (index - 1) % self.width + 1,
+                    math.floor((index - 1) / self.width) + 1
+                )
             end
         end
         for index in pairs(old) do
             if copy[index] == nil then
-                self:markDirty((index - 1) % self.width + 1, math.floor((index - 1) / self.width) + 1)
+                self:markDirty(
+                    (index - 1) % self.width + 1,
+                    math.floor((index - 1) / self.width) + 1
+                )
             end
         end
         self.areas[level] = copy
@@ -221,7 +227,8 @@ end
 
 local function newPolygon(self, level, cx0, cz0, cx1, cz1, tile)
     self.nextId = self.nextId + 1
-    local x0, z0 = self.originX + (cx0 - 1) * self.cellSize, self.originZ + (cz0 - 1) * self.cellSize
+    local x0, z0 =
+        self.originX + (cx0 - 1) * self.cellSize, self.originZ + (cz0 - 1) * self.cellSize
     local x1, z1 = self.originX + cx1 * self.cellSize, self.originZ + cz1 * self.cellSize
     local polygon = {
         id = self.nextId,
@@ -249,8 +256,14 @@ local function newPolygon(self, level, cx0, cz0, cx1, cz1, tile)
             local list = self.cellLinks[level][index]
             if list then
                 for _, link in ipairs(list) do
-                    polygon.links[#polygon.links + 1] =
-                        { cx = cx, cz = cz, level = link.level, ocx = link.ocx, ocz = link.ocz, link = link.link }
+                    polygon.links[#polygon.links + 1] = {
+                        cx = cx,
+                        cz = cz,
+                        level = link.level,
+                        ocx = link.ocx,
+                        ocz = link.ocz,
+                        link = link.link,
+                    }
                 end
             end
         end
@@ -275,7 +288,8 @@ local function buildTile(self, key)
     dropTile(self, key)
     local tx, tz = (key - 1) % self.tilesX, math.floor((key - 1) / self.tilesX)
     local cx0, cz0 = tx * self.tile + 1, tz * self.tile + 1
-    local cx1, cz1 = math.min(self.width, cx0 + self.tile - 1), math.min(self.depth, cz0 + self.tile - 1)
+    local cx1, cz1 =
+        math.min(self.width, cx0 + self.tile - 1), math.min(self.depth, cz0 + self.tile - 1)
     local list = {}
     for level = 1, self.levels do
         local heights, areas = self.heights[level], self.areas[level]

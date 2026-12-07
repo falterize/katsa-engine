@@ -39,7 +39,12 @@ function Tests:draw()
                     sound:getQueueTime()
                 )
             end
-            parts[#parts + 1] = ('%s %.2f/%s%s'):format(video.name, video.time, video.status, detail)
+            parts[#parts + 1] = ('%s %.2f/%s%s'):format(
+                video.name,
+                video.time,
+                video.status,
+                detail
+            )
         end
         print('VIDEOS frame ' .. frame .. ': ' .. table.concat(parts, ' | '))
     end

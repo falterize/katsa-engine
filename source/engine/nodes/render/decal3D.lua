@@ -96,7 +96,8 @@ function Class:update(world, camera)
         )
         self._xmlPath, self._decalMode = self.xml, self.imageMode
         self._imagePath, self._imagePixel =
-            self.image, require('source.engine.components.media.image').pixelate(self, world.environment)
+            self.image,
+            require('source.engine.components.media.image').pixelate(self, world.environment)
     end
     assert(
         self.imageMode == 'Decal'

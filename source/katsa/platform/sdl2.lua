@@ -151,21 +151,54 @@ local WINDOW_ALWAYS_ON_TOP = 0x8000
 local CENTERED = 0x2FFF0000
 
 local ATTR = {
-    RED = 0, GREEN = 1, BLUE = 2, ALPHA = 3, DOUBLEBUFFER = 5, DEPTH = 6, STENCIL = 7,
-    MULTISAMPLEBUFFERS = 13, MULTISAMPLESAMPLES = 14,
-    MAJOR = 17, MINOR = 18, FLAGS = 20, PROFILE = 21, SHARE = 22, FRAMEBUFFER_SRGB = 23,
+    RED = 0,
+    GREEN = 1,
+    BLUE = 2,
+    ALPHA = 3,
+    DOUBLEBUFFER = 5,
+    DEPTH = 6,
+    STENCIL = 7,
+    MULTISAMPLEBUFFERS = 13,
+    MULTISAMPLESAMPLES = 14,
+    MAJOR = 17,
+    MINOR = 18,
+    FLAGS = 20,
+    PROFILE = 21,
+    SHARE = 22,
+    FRAMEBUFFER_SRGB = 23,
 }
 local PROFILE_CORE, PROFILE_ES = 1, 4
 
 local EVENT = {
-    QUIT = 0x100, WINDOW = 0x200, KEYDOWN = 0x300, KEYUP = 0x301, TEXTINPUT = 0x303,
-    MOUSEMOTION = 0x400, MOUSEBUTTONDOWN = 0x401, MOUSEBUTTONUP = 0x402, MOUSEWHEEL = 0x403,
-    FINGERDOWN = 0x700, FINGERUP = 0x701, FINGERMOTION = 0x702, DROPFILE = 0x1000,
+    QUIT = 0x100,
+    WINDOW = 0x200,
+    KEYDOWN = 0x300,
+    KEYUP = 0x301,
+    TEXTINPUT = 0x303,
+    MOUSEMOTION = 0x400,
+    MOUSEBUTTONDOWN = 0x401,
+    MOUSEBUTTONUP = 0x402,
+    MOUSEWHEEL = 0x403,
+    FINGERDOWN = 0x700,
+    FINGERUP = 0x701,
+    FINGERMOTION = 0x702,
+    DROPFILE = 0x1000,
     LOWMEMORY = 0x106,
 }
 local WINDOW_EVENT = {
-    SHOWN = 1, HIDDEN = 2, EXPOSED = 3, MOVED = 4, RESIZED = 5, SIZE_CHANGED = 6, MINIMIZED = 7,
-    MAXIMIZED = 8, RESTORED = 9, ENTER = 10, LEAVE = 11, FOCUS_GAINED = 12, FOCUS_LOST = 13,
+    SHOWN = 1,
+    HIDDEN = 2,
+    EXPOSED = 3,
+    MOVED = 4,
+    RESIZED = 5,
+    SIZE_CHANGED = 6,
+    MINIMIZED = 7,
+    MAXIMIZED = 8,
+    RESTORED = 9,
+    ENTER = 10,
+    LEAVE = 11,
+    FOCUS_GAINED = 12,
+    FOCUS_LOST = 13,
     CLOSE = 14,
 }
 
@@ -298,8 +331,14 @@ function Platform:setMode(width, height, flags)
     end
     local x = flags.x or CENTERED
     local y = flags.y or CENTERED
-    self.window = sdl.SDL_CreateWindow(flags.title or self.config.title or 'Katsa', x, y, width,
-        height, windowFlags)
+    self.window = sdl.SDL_CreateWindow(
+        flags.title or self.config.title or 'Katsa',
+        x,
+        y,
+        width,
+        height,
+        windowFlags
+    )
     if self.window == nil then
         self.window = nil
         return nil, 'Could not create window: ' .. sdlError(sdl)
@@ -589,7 +628,15 @@ function Platform:setIcon(pixels, width, height)
     end
     local sdl = self.sdl
     local surface = sdl.SDL_CreateRGBSurfaceFrom(
-        pixels, width, height, 32, width * 4, 0xff, 0xff00, 0xff0000, 0xff000000
+        pixels,
+        width,
+        height,
+        32,
+        width * 4,
+        0xff,
+        0xff00,
+        0xff0000,
+        0xff000000
     )
     if surface == nil then
         return false
@@ -669,7 +716,11 @@ end
 function Platform:setMousePosition(x, y)
     local scale = self:getUIScale(self:getShortSide())
     x, y = self:fromContent(x, y)
-    self.sdl.SDL_WarpMouseInWindow(self.window, math.floor(x * scale + 0.5), math.floor(y * scale + 0.5))
+    self.sdl.SDL_WarpMouseInWindow(
+        self.window,
+        math.floor(x * scale + 0.5),
+        math.floor(y * scale + 0.5)
+    )
 end
 
 function Platform:setMouseGrab(grabbed)
@@ -682,8 +733,18 @@ end
 
 -- SDL_SystemCursor ids by name.
 local SYSTEM_CURSORS = {
-    arrow = 0, ibeam = 1, wait = 2, crosshair = 3, waitarrow = 4, sizenwse = 5, sizenesw = 6,
-    sizewe = 7, sizens = 8, sizeall = 9, no = 10, hand = 11,
+    arrow = 0,
+    ibeam = 1,
+    wait = 2,
+    crosshair = 3,
+    waitarrow = 4,
+    sizenwse = 5,
+    sizenesw = 6,
+    sizewe = 7,
+    sizens = 8,
+    sizeall = 9,
+    no = 10,
+    hand = 11,
 }
 
 -- Returns an SDL cursor that is freed with the platform's other resources; nil for unknown names.
@@ -803,7 +864,11 @@ function Platform:translate(e)
     -- Whatever is left must belong to the main window. Events of a window that was just closed
     -- (its HIDDEN, FOCUS_LOST, CLOSE...) still arrive after its record is gone; taken as the main
     -- window's they turned the game "unfocused and hidden" (a frozen scene) or even quit it.
-    if owner and owner ~= 0 and owner ~= self.sdl.SDL_GetWindowID(self.mainWindow or self.window) then
+    if
+        owner
+        and owner ~= 0
+        and owner ~= self.sdl.SDL_GetWindowID(self.mainWindow or self.window)
+    then
         return nil
     end
     return self:translateEvent(e, self)
@@ -934,7 +999,11 @@ local function reportSlowPoll(self, spent)
     end
     require('source.katsa.core.log').write(
         'warn',
-        ('Slow SDL poll: %d ms in %d events (%s)'):format(spent, self.pollEvents, table.concat(parts, ', ')),
+        ('Slow SDL poll: %d ms in %d events (%s)'):format(
+            spent,
+            self.pollEvents,
+            table.concat(parts, ', ')
+        ),
         'window',
         true
     )

@@ -64,18 +64,27 @@ local function rootCanvas()
         end
         return nil
     end
-    if entry and entry.pw == layout.pw and entry.ph == layout.ph and entry.d == layout.d
-        and entry.filter == layout.filter then
+    if
+        entry
+        and entry.pw == layout.pw
+        and entry.ph == layout.ph
+        and entry.d == layout.d
+        and entry.filter == layout.filter
+    then
         return entry.canvas, layout
     end
     if entry then
         entry.canvas:release()
     end
-    local canvas = Texture.newCanvas(layout.pw / layout.d, layout.ph / layout.d,
-        { dpiscale = layout.d })
+    local canvas =
+        Texture.newCanvas(layout.pw / layout.d, layout.ph / layout.d, { dpiscale = layout.d })
     canvas:setFilter(layout.filter, layout.filter)
     rootCanvases[key] = {
-        canvas = canvas, pw = layout.pw, ph = layout.ph, d = layout.d, filter = layout.filter,
+        canvas = canvas,
+        pw = layout.pw,
+        ph = layout.ph,
+        d = layout.d,
+        filter = layout.filter,
     }
     return canvas, layout
 end
@@ -144,8 +153,9 @@ function G.setup(platform)
     batch.vertices = ffi.new('KatsaVertex[?]', State.VERTEX_CAPACITY)
     -- 1x1 white texture used when nothing is bound.
     local white = ffi.new('uint8_t[4]', 255, 255, 255, 255)
-    State.whiteTexture = Texture.newImage(require('source.katsa.image').newImageData(1, 1, 'rgba8',
-        string.char(255, 255, 255, 255)))
+    State.whiteTexture = Texture.newImage(
+        require('source.katsa.image').newImageData(1, 1, 'rgba8', string.char(255, 255, 255, 255))
+    )
     Core.defaultTextureId = State.whiteTexture._res.texture
     Core.defaultTextureObject = State.whiteTexture
     State.ready = true
@@ -217,9 +227,13 @@ function G.getSystemLimits()
     State.requireReady()
     local l = Core.limits
     return {
-        pointsize = 64, texturesize = l.texturesize, multicanvas = l.multicanvas,
+        pointsize = 64,
+        texturesize = l.texturesize,
+        multicanvas = l.multicanvas,
         canvasmsaa = l.canvasmsaa,
-        anisotropy = l.textureanisotropy, texturelayers = 256, volumetexturesize = 256,
+        anisotropy = l.textureanisotropy,
+        texturelayers = 256,
+        volumetexturesize = 256,
     }
 end
 
@@ -333,8 +347,14 @@ function M.presentRoot()
         G.setColor(1, 1, 1, 1)
         G.clear(0, 0, 0, 1)
         local k = layout.k
-        G.draw(canvas, layout.rx / k, layout.ry / k, 0,
-            layout.rw / k / (canvas._pw / canvas._dpi), layout.rh / k / (canvas._ph / canvas._dpi))
+        G.draw(
+            canvas,
+            layout.rx / k,
+            layout.ry / k,
+            0,
+            layout.rw / k / (canvas._pw / canvas._dpi),
+            layout.rh / k / (canvas._ph / canvas._dpi)
+        )
         State.flush()
     end)
     drawingToWindow = false

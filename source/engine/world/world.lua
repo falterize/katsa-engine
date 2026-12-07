@@ -53,21 +53,23 @@ function World3D.new(resources, lighting, options)
         layers = { default = 1, player = 2 },
     }, World3D)
     self.animations = require('source.engine.animation.scheduler').new()
-    self.shaderLayers = require('source.engine.graphics.shaders.layers').new(function(registry, info)
-        -- Renames and removals reach every shader node of this world, like layer groups.
-        if not info or not self._node then
-            return
-        end
-        for _, node in ipairs(self._node:getDescendants()) do
-            if node.shaderLayer and (node._world or node._sceneWorld) == self then
-                if info.renamed and node.shaderLayer == info.renamed[1] then
-                    node.shaderLayer = info.renamed[2]
-                elseif info.removed and node.shaderLayer == info.removed then
-                    node.shaderLayer = node:isA('Shader2D') and 'Default2D' or 'Default3D'
+    self.shaderLayers = require('source.engine.graphics.shaders.layers').new(
+        function(registry, info)
+            -- Renames and removals reach every shader node of this world, like layer groups.
+            if not info or not self._node then
+                return
+            end
+            for _, node in ipairs(self._node:getDescendants()) do
+                if node.shaderLayer and (node._world or node._sceneWorld) == self then
+                    if info.renamed and node.shaderLayer == info.renamed[1] then
+                        node.shaderLayer = info.renamed[2]
+                    elseif info.removed and node.shaderLayer == info.removed then
+                        node.shaderLayer = node:isA('Shader2D') and 'Default2D' or 'Default3D'
+                    end
                 end
             end
         end
-    end)
+    )
     self:initializeLayerGroups()
     self._node._world = self
     self._node._sceneWorld = self
@@ -179,8 +181,7 @@ function World3D:create(className, properties, parent)
         end
         c = c.base
     end
-    local node =
-        Node.create(className, properties, parent or self._node, context)
+    local node = Node.create(className, properties, parent or self._node, context)
     if node._class.registrationWorld and node._class.scriptUpdate then
         node:setProcess(true)
     end

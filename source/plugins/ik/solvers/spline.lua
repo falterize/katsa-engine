@@ -51,14 +51,16 @@ local function sample(points)
     local line, lengths = {}, { 0 }
     local count = #points
     for i = 1, count - 1 do
-        local p0, p1, p2, p3 = points[math.max(1, i - 1)], points[i], points[i + 1], points[math.min(count, i + 2)]
+        local p0, p1, p2, p3 =
+            points[math.max(1, i - 1)], points[i], points[i + 1], points[math.min(count, i + 2)]
         for step = 0, SAMPLES - (i == count - 1 and 0 or 1) do
             line[#line + 1] = catmull(p0, p1, p2, p3, step / SAMPLES)
         end
     end
     for i = 2, #line do
         local a, b = line[i - 1], line[i]
-        lengths[i] = lengths[i - 1] + math.sqrt((b[1] - a[1]) ^ 2 + (b[2] - a[2]) ^ 2 + (b[3] - a[3]) ^ 2)
+        lengths[i] = lengths[i - 1]
+            + math.sqrt((b[1] - a[1]) ^ 2 + (b[2] - a[2]) ^ 2 + (b[3] - a[3]) ^ 2)
     end
     return line, lengths
 end
@@ -96,7 +98,12 @@ local function nearest(line, lengths, x, y, z)
         local a, b = line[i], line[i + 1]
         local abx, aby, abz = b[1] - a[1], b[2] - a[2], b[3] - a[3]
         local lenSq = abx * abx + aby * aby + abz * abz
-        local t = lenSq > 0 and math.max(0, math.min(1, ((x - a[1]) * abx + (y - a[2]) * aby + (z - a[3]) * abz) / lenSq)) or 0
+        local t = lenSq > 0
+                and math.max(
+                    0,
+                    math.min(1, ((x - a[1]) * abx + (y - a[2]) * aby + (z - a[3]) * abz) / lenSq)
+                )
+            or 0
         local qx, qy, qz = a[1] + abx * t, a[2] + aby * t, a[3] + abz * t
         local dSq = (x - qx) ^ 2 + (y - qy) ^ 2 + (z - qz) ^ 2
         if dSq < bestSq then

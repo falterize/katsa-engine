@@ -30,7 +30,10 @@ function Tests:draw()
     host:keypressed('backspace')
     self:check(host.searchBox.text == 'car', 'Backspace edits the search box')
     host:keypressed('return')
-    self:check(host.searchBox.text == 'car' and not host.pending, 'Enter in the search box does not start a scene')
+    self:check(
+        host.searchBox.text == 'car' and not host.pending,
+        'Enter in the search box does not start a scene'
+    )
     print('PASSED ' .. self.count .. ' v108.7 menuSearch checks')
     katsa.event.quit()
 end

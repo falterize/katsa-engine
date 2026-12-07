@@ -54,7 +54,10 @@ local function zenity(kind, o)
             add('--filename=' .. quote(path))
         end
         for _, filter in ipairs(o.filters) do
-            add('--file-filter=' .. quote(filter.name .. ' | ' .. table.concat(filter.patterns, ' ')))
+            add(
+                '--file-filter='
+                    .. quote(filter.name .. ' | ' .. table.concat(filter.patterns, ' '))
+            )
         end
     end
     return table.concat(parts, ' ')
@@ -101,7 +104,9 @@ end
 
 local function osascript(kind, o)
     local script
-    local location = o.directory and (' default location (POSIX file ' .. appleString(o.directory) .. ')') or ''
+    local location = o.directory
+            and (' default location (POSIX file ' .. appleString(o.directory) .. ')')
+        or ''
     local prompt = ' with prompt ' .. appleString(o.title)
     if kind == 'input' then
         script = 'text returned of (display dialog '
@@ -115,8 +120,11 @@ local function osascript(kind, o)
     elseif kind == 'openDir' then
         script = 'POSIX path of (choose folder' .. prompt .. location .. ')'
     elseif kind == 'saveFile' then
-        script = 'POSIX path of (choose file name' .. prompt
-            .. (o.filename and (' default name ' .. appleString(o.filename)) or '') .. location .. ')'
+        script = 'POSIX path of (choose file name'
+            .. prompt
+            .. (o.filename and (' default name ' .. appleString(o.filename)) or '')
+            .. location
+            .. ')'
     else
         local types = Filters.extensions(o.filters)
         local typeList = ''
@@ -129,7 +137,9 @@ local function osascript(kind, o)
         end
         local choose = 'choose file' .. prompt .. typeList .. location
         if kind == 'openFiles' then
-            script = 'set chosen to (' .. choose .. ' with multiple selections allowed)\n'
+            script = 'set chosen to ('
+                .. choose
+                .. ' with multiple selections allowed)\n'
                 .. 'set out to ""\nrepeat with item_ in chosen\nset out to out & POSIX path of item_ & linefeed\nend repeat\nreturn out'
         else
             script = 'POSIX path of (' .. choose .. ')'
@@ -138,22 +148,39 @@ local function osascript(kind, o)
     return 'osascript -e ' .. quote(script)
 end
 
-local NOTIFY_ICONS = { info = 'dialog-information', warning = 'dialog-warning', error = 'dialog-error' }
+local NOTIFY_ICONS =
+    { info = 'dialog-information', warning = 'dialog-warning', error = 'dialog-error' }
 
 local function notification(os, o)
     if os == 'OSX' then
         return 'osascript -e '
-            .. quote('display notification ' .. appleString(o.message) .. ' with title ' .. appleString(o.title))
+            .. quote(
+                'display notification '
+                    .. appleString(o.message)
+                    .. ' with title '
+                    .. appleString(o.title)
+            )
     end
-    return 'notify-send -u ' .. (o.type == 'error' and 'critical' or 'normal') .. ' -i '
-        .. NOTIFY_ICONS[o.type] .. ' -- ' .. quote(o.title) .. ' ' .. quote(o.message)
+    return 'notify-send -u '
+        .. (o.type == 'error' and 'critical' or 'normal')
+        .. ' -i '
+        .. NOTIFY_ICONS[o.type]
+        .. ' -- '
+        .. quote(o.title)
+        .. ' '
+        .. quote(o.message)
 end
 
 -- The candidate command lines for `kind` ('openFile', 'openFiles', 'openDir', 'saveFile', 'input'
 -- or 'notify') on `os` ('Linux' or 'OSX'), as a list of { tool = name, command = line }.
 function Posix.commands(kind, options, os)
     if kind == 'notify' then
-        return { { tool = os == 'OSX' and 'osascript' or 'notify-send', command = notification(os, options) } }
+        return {
+            {
+                tool = os == 'OSX' and 'osascript' or 'notify-send',
+                command = notification(os, options),
+            },
+        }
     end
     if os == 'OSX' then
         return { { tool = 'osascript', command = osascript(kind, options) } }

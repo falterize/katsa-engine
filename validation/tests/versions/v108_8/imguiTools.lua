@@ -32,7 +32,10 @@ function Module.run(self)
     )
     host.state.console.filter = 'привет'
     host:frame(1 / 60)
-    self:check(#host.state.console.shown >= 1 and #host.state.console.shown <= 3, 'The Console text filter narrows the lines')
+    self:check(
+        #host.state.console.shown >= 1 and #host.state.console.shown <= 3,
+        'The Console text filter narrows the lines'
+    )
 
     -- A window that grows replaces the draw mesh while the previous one was the last bound: drawing
     -- the larger frame must not read a stale element buffer (it used to crash the process).
@@ -53,7 +56,10 @@ function Module.run(self)
     host:toggle('console')
     drawFrame()
     drawFrame()
-    self:check(host.backend.renderer.stats.vertices > 400, 'A growing ImGui frame draws after its mesh was replaced')
+    self:check(
+        host.backend.renderer.stats.vertices > 400,
+        'A growing ImGui frame draws after its mesh was replaced'
+    )
     host:close('console')
 
     -- Every Debug tab draws (a tab is built only while it is selected).

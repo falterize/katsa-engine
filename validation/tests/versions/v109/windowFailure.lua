@@ -29,7 +29,10 @@ function Module.run(self)
         error('window probe error', 0)
     end
     host:step(0.02)
-    self:check(window:isOpen() and host.failure and host.failure:find('window probe error', 1, true), 'A scene error keeps the window and keeps the report')
+    self:check(
+        window:isOpen() and host.failure and host.failure:find('window probe error', 1, true),
+        'A scene error keeps the window and keeps the report'
+    )
     host:step(0.02)
     host:handle('mousepressed', 5, 5, 1, false)
     self:check(window:isOpen(), 'The report does not close the window by itself')
@@ -37,7 +40,12 @@ function Module.run(self)
     self:check(not window:isOpen() and not host:isOpen(), 'Closing the window dismisses the report')
 
     local quiet = assert(katsa.window.create(300, 200, { title = 'Closing', id = 'closing' }))
-    local other = quiet:runScene('objects', { fps = 1000, onError = function() return false end })
+    local other = quiet:runScene('objects', {
+        fps = 1000,
+        onError = function()
+            return false
+        end,
+    })
     other:getScene().update = function()
         error('closing probe', 0)
     end

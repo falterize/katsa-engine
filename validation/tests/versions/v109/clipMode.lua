@@ -45,15 +45,23 @@ end
 local function roundedPixels(mode)
     local ui = UI.new(64, 64, Resources.new(require('validation.tests.fixtures.manifest')))
     ui.parent = Node.new('World3D', {})
-    local frame = ui:create(
-        'Frame',
-        { position = { 0, 20, 0, 20 }, size = { 0, 24, 0, 24 }, backgroundColor = { 1, 0, 0 }, clip = true },
-        ui.content
-    )
+    local frame = ui:create('Frame', {
+        position = { 0, 20, 0, 20 },
+        size = { 0, 24, 0, 24 },
+        backgroundColor = { 1, 0, 0 },
+        clip = true,
+    }, ui.content)
     ui:create('UICorner', { cornerRadius = 10 }, frame)
-    local holder = ui:create('Frame', { size = { 0, 24, 0, 24 }, backgroundColor = { 0, 0, 0 }, backgroundTransparency = 1 }, frame)
+    local holder = ui:create(
+        'Frame',
+        { size = { 0, 24, 0, 24 }, backgroundColor = { 0, 0, 0 }, backgroundTransparency = 1 },
+        frame
+    )
     ui:create('ImageRect', {
-        position = { 0, -14, 0, -14 }, size = { 0, 52, 0, 52 }, image = 'white', imageColor = { 0, 1, 0 },
+        position = { 0, -14, 0, -14 },
+        size = { 0, 52, 0, 52 },
+        image = 'white',
+        imageColor = { 0, 1, 0 },
         clipMode = mode,
     }, holder)
     local canvas = katsa.graphics.newCanvas(64, 64)
@@ -79,38 +87,65 @@ function Module.run(self)
     local ui, popup = build('ignore')
     ui:layout()
     local limit = popup._clip
-    self:check(limit == nil or limit[1] <= 0 and limit[3] >= 300, 'An ignoring node keeps no clip of its ancestors')
+    self:check(
+        limit == nil or limit[1] <= 0 and limit[3] >= 300,
+        'An ignoring node keeps no clip of its ancestors'
+    )
     self:check(red(ui, 200, 45) > 0.9, 'An ignoring node is drawn outside its clipping parent')
-    self:check(ui:hit(200, 45) == popup, 'An ignoring node receives input outside its clipping parent')
+    self:check(
+        ui:hit(200, 45) == popup,
+        'An ignoring node receives input outside its clipping parent'
+    )
 
     ui, popup = build('inherit')
     ui:layout()
-    self:check(popup._clip ~= nil and red(ui, 200, 45) < 0.1, 'The default mode keeps the ancestor clip')
+    self:check(
+        popup._clip ~= nil and red(ui, 200, 45) < 0.1,
+        'The default mode keeps the ancestor clip'
+    )
 
     -- A ScrollFrame window stays a hard limit.
     ui, popup = build('ignore', true)
     ui:layout()
-    self:check(popup._clip ~= nil and red(ui, 200, 45) < 0.1, 'An ignoring node cannot leave a ScrollFrame')
+    self:check(
+        popup._clip ~= nil and red(ui, 200, 45) < 0.1,
+        'An ignoring node cannot leave a ScrollFrame'
+    )
     self:check(red(ui, 60, 45) > 0.9, 'An ignoring node is still drawn inside the ScrollFrame')
 
     -- A CanvasGroup renders into a canvas of its own size: an ignoring descendant stays in it.
     ui = UI.new(300, 200, Resources.new(require('validation.tests.fixtures.manifest')))
     ui.parent = Node.new('World3D', {})
     local group = ui:create('CanvasGroup', {
-        position = { 0, 20, 0, 20 }, size = { 0, 100, 0, 100 }, transparency = 0.5, clip = true,
+        position = { 0, 20, 0, 20 },
+        size = { 0, 100, 0, 100 },
+        transparency = 0.5,
+        clip = true,
     }, ui.content)
     local inner = ui:create('Frame', {
-        position = { 0, 10, 0, 10 }, size = { 0, 200, 0, 30 }, backgroundColor = { 1, 0, 0 },
-        interactive = true, clipMode = 'ignore',
+        position = { 0, 10, 0, 10 },
+        size = { 0, 200, 0, 30 },
+        backgroundColor = { 1, 0, 0 },
+        interactive = true,
+        clipMode = 'ignore',
     }, group)
     ui:layout()
     local c = inner._clip
     self:check(c and c[1] == 20 and c[3] == 120, 'An ignoring node is limited to its CanvasGroup')
-    self:check(ui:hit(200, 45) ~= inner and ui:hit(60, 45) == inner, 'Input stops at the CanvasGroup edge too')
+    self:check(
+        ui:hit(200, 45) ~= inner and ui:hit(60, 45) == inner,
+        'Input stops at the CanvasGroup edge too'
+    )
 
     local masked, free = roundedPixels('inherit'), roundedPixels('ignore')
-    self:check(not masked.outside and not masked.corner and masked.center, 'A rounded clipping ancestor masks a child by default')
-    self:check(free.outside and free.corner and free.center, 'An ignoring child leaves the rounded mask and the clip of its ancestor')
+    self:check(
+        not masked.outside and not masked.corner and masked.center,
+        'A rounded clipping ancestor masks a child by default'
+    )
+    self:check(
+        free.outside and free.corner and free.center,
+        'An ignoring child leaves the rounded mask and the clip of its ancestor'
+    )
 end
 
 return Module

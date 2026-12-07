@@ -25,10 +25,7 @@ local function sceneRoot(mount)
             found = path
         end
     end
-    return assert(
-        found,
-        'Scene requires conf.lua and main.lua at its root or one enclosing folder'
-    )
+    return assert(found, 'Scene requires conf.lua and main.lua at its root or one enclosing folder')
 end
 
 local function mountArchive(source)
@@ -66,7 +63,8 @@ end
 -- A real folder outside the game source (`katsa <folder>`) is mounted once and used from there.
 local function mountFolder(source)
     -- A path that climbs out of the virtual tree is a real one; getInfo rejects it.
-    local inside, virtual = pcall(katsa.filesystem.getInfo, type(source) == 'string' and source, 'directory')
+    local inside, virtual =
+        pcall(katsa.filesystem.getInfo, type(source) == 'string' and source, 'directory')
     if type(source) ~= 'string' or inside and virtual then
         return source
     end
@@ -104,10 +102,8 @@ function Package.open(source)
         )
         Layout.validate(root, self.settings)
         -- `version` is the engine version the scene was made for; a mismatch is reported, not fatal.
-        local status, note = require('source.engine.core.version').check(
-            self.settings.version,
-            'Scene ' .. self.id
-        )
+        local status, note =
+            require('source.engine.core.version').check(self.settings.version, 'Scene ' .. self.id)
         self.compatibility = { status = status, message = note, declared = self.settings.version }
         self.paths = { scene = root .. '/assets', shared = 'assets', package = self }
     end)

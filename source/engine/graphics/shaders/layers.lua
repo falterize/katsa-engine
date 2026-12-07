@@ -127,7 +127,11 @@ function Layers:affects3D(name, shaderNodes)
         return true
     end
     for _, node in ipairs(shaderNodes or {}) do
-        if node.enabled ~= false and not node.destroyed and self:interacts(name, node.shaderLayer) then
+        if
+            node.enabled ~= false
+            and not node.destroyed
+            and self:interacts(name, node.shaderLayer)
+        then
             return true
         end
     end

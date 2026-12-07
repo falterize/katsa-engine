@@ -23,7 +23,10 @@ function Module.run(self)
     g.draw(next)
     g.flushBatch()
     g.setCanvas()
-    self:check(Core.boundElementBuffer ~= nil, 'A new mesh binds its own index buffer after the old one was released')
+    self:check(
+        Core.boundElementBuffer ~= nil,
+        'A new mesh binds its own index buffer after the old one was released'
+    )
     next:release()
     canvas:release()
 end

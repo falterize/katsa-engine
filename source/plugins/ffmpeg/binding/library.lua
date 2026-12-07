@@ -21,14 +21,39 @@ local SYSTEM = {
         resample = { 'libswresample.so.6', 'libswresample.so.5', 'libswresample.so.4' },
         codec = { 'libavcodec.so.62', 'libavcodec.so.61', 'libavcodec.so.60', 'libavcodec.so.59' },
         scale = { 'libswscale.so.9', 'libswscale.so.8', 'libswscale.so.7', 'libswscale.so.6' },
-        format = { 'libavformat.so.62', 'libavformat.so.61', 'libavformat.so.60', 'libavformat.so.59' },
+        format = {
+            'libavformat.so.62',
+            'libavformat.so.61',
+            'libavformat.so.60',
+            'libavformat.so.59',
+        },
     },
     ['OS X'] = {
-        util = { 'libavutil.60.dylib', 'libavutil.59.dylib', 'libavutil.58.dylib', 'libavutil.57.dylib' },
+        util = {
+            'libavutil.60.dylib',
+            'libavutil.59.dylib',
+            'libavutil.58.dylib',
+            'libavutil.57.dylib',
+        },
         resample = { 'libswresample.6.dylib', 'libswresample.5.dylib', 'libswresample.4.dylib' },
-        codec = { 'libavcodec.62.dylib', 'libavcodec.61.dylib', 'libavcodec.60.dylib', 'libavcodec.59.dylib' },
-        scale = { 'libswscale.9.dylib', 'libswscale.8.dylib', 'libswscale.7.dylib', 'libswscale.6.dylib' },
-        format = { 'libavformat.62.dylib', 'libavformat.61.dylib', 'libavformat.60.dylib', 'libavformat.59.dylib' },
+        codec = {
+            'libavcodec.62.dylib',
+            'libavcodec.61.dylib',
+            'libavcodec.60.dylib',
+            'libavcodec.59.dylib',
+        },
+        scale = {
+            'libswscale.9.dylib',
+            'libswscale.8.dylib',
+            'libswscale.7.dylib',
+            'libswscale.6.dylib',
+        },
+        format = {
+            'libavformat.62.dylib',
+            'libavformat.61.dylib',
+            'libavformat.60.dylib',
+            'libavformat.59.dylib',
+        },
     },
     Android = {
         util = { 'libavutil.so' },
@@ -52,7 +77,11 @@ local function probe(system)
             end
         end
         if not found then
-            return nil, ('FFmpeg is not installed (no lib%s found; tried %s)'):format(key, table.concat(names, ', '))
+            return nil,
+                ('FFmpeg is not installed (no lib%s found; tried %s)'):format(
+                    key,
+                    table.concat(names, ', ')
+                )
         end
     end
     return { system = system }

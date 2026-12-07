@@ -35,15 +35,24 @@ function Module.run(self)
     manager:freeze('hub', factory('mini'))
     local mini = manager.stack[1]
     self:check(#manager.stack == 1 and mini.name == 'mini', 'freeze shows the new scene alone')
-    self:check(manager:isFrozen('hub') and manager:getFrozen('hub') == hub, 'the old scene is kept under its key')
+    self:check(
+        manager:isFrozen('hub') and manager:getFrozen('hub') == hub,
+        'the old scene is kept under its key'
+    )
     manager:update(1 / 60)
     manager:draw()
     self:check(hub.updates == 1 and hub.draws == 0, 'a frozen scene is neither updated nor drawn')
     self:check(log[1] == 'hub suspend' and not log[2], 'a frozen scene is suspended, not released')
 
     manager:thaw('hub')
-    self:check(manager.stack[1] == hub and not manager:isFrozen('hub'), 'thaw brings the frozen scene back')
-    self:check(log[2] == 'mini release' and log[3] == 'hub resume', 'thaw releases the scene shown and resumes the old one')
+    self:check(
+        manager.stack[1] == hub and not manager:isFrozen('hub'),
+        'thaw brings the frozen scene back'
+    )
+    self:check(
+        log[2] == 'mini release' and log[3] == 'hub resume',
+        'thaw releases the scene shown and resumes the old one'
+    )
     manager:update(1 / 60)
     self:check(hub.updates == 2, 'the thawed scene runs again from where it was')
 
@@ -51,7 +60,10 @@ function Module.run(self)
     manager:freeze('hub', factory('menu'))
     local menu = manager.stack[1]
     manager:thaw('hub', { freeze = 'menu' })
-    self:check(manager.stack[1] == hub and manager:getFrozen('menu') == menu, 'thaw can freeze the scene it replaces')
+    self:check(
+        manager.stack[1] == hub and manager:getFrozen('menu') == menu,
+        'thaw can freeze the scene it replaces'
+    )
     manager:thaw('menu')
     self:check(manager.stack[1] == menu, 'the frozen menu comes back')
 
@@ -60,7 +72,10 @@ function Module.run(self)
         manager:freeze('menu', factory('late'))
     end
     manager:update(1 / 60)
-    self:check(manager:isFrozen('menu') and manager.stack[1].name == 'late', 'a transition requested during update runs after it')
+    self:check(
+        manager:isFrozen('menu') and manager.stack[1].name == 'late',
+        'a transition requested during update runs after it'
+    )
 
     -- drop and release dispose what is frozen.
     for index in pairs(log) do
@@ -73,7 +88,10 @@ function Module.run(self)
     for _, line in ipairs(log) do
         released[line] = true
     end
-    self:check(released['late release'] and released['other release'], 'releasing the manager releases frozen scenes too')
+    self:check(
+        released['late release'] and released['other release'],
+        'releasing the manager releases frozen scenes too'
+    )
 end
 
 return Module

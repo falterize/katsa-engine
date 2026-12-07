@@ -45,10 +45,12 @@ function ShadowDepthPass.install(Shadows)
         )
         if opaque and not self.opaqueShader then
             self.opaqueShader = self.resources:own(
-                (require('source.engine.graphics.shaders.programs').compile(
-                    'assets/shaders/engine/shadow.glsl',
-                    { defines = { KATSA_SHADOW_OPAQUE = true } }
-                ))
+                (
+                    require('source.engine.graphics.shaders.programs').compile(
+                        'assets/shaders/engine/shadow.glsl',
+                        { defines = { KATSA_SHADOW_OPAQUE = true } }
+                    )
+                )
             )
         end
         local shader = object._resolvedMaterial and object._resolvedMaterial.shadowShader

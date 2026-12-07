@@ -44,7 +44,11 @@ local function create(library)
     end
 
     function ig.setNextWindowPos(x, y, condition, pivotX, pivotY)
-        C.igSetNextWindowPos(vec2(x, y), condition or C.ImGuiCond_FirstUseEver, vec2(pivotX, pivotY))
+        C.igSetNextWindowPos(
+            vec2(x, y),
+            condition or C.ImGuiCond_FirstUseEver,
+            vec2(pivotX, pivotY)
+        )
     end
     function ig.setNextWindowSize(w, h, condition)
         C.igSetNextWindowSize(vec2(w, h), condition or C.ImGuiCond_FirstUseEver)
@@ -83,7 +87,11 @@ local function create(library)
         C.igTextWrapped('%s', select('#', ...) > 0 and format:format(...) or format)
     end
     function ig.textColored(r, g, b, a, format, ...)
-        C.igTextColored(vec4(r, g, b, a), '%s', select('#', ...) > 0 and format:format(...) or format)
+        C.igTextColored(
+            vec4(r, g, b, a),
+            '%s',
+            select('#', ...) > 0 and format:format(...) or format
+        )
     end
 
     -- Layout -----------------------------------------------------------------------------
@@ -137,7 +145,8 @@ local function create(library)
     end
     function ig.dragFloat(label, value, speed, min, max, format)
         number[0] = value
-        local changed = C.igDragFloat(label, number, speed or 1, min or 0, max or 0, format or '%.3f', 0)
+        local changed =
+            C.igDragFloat(label, number, speed or 1, min or 0, max or 0, format or '%.3f', 0)
         return changed, number[0]
     end
     -- combo(label, index (1-based), { 'A', 'B' }) -> changed, index
@@ -302,10 +311,25 @@ local function create(library)
         local list = C.igGetWindowDrawList()
         local canvas = {}
         function canvas.rect(x0, y0, x1, y1, color, thickness)
-            C.ImDrawList_AddRect(list, vec2(x0, y0), vec2(x1, y1), packed(color), 0, thickness or 1, 0)
+            C.ImDrawList_AddRect(
+                list,
+                vec2(x0, y0),
+                vec2(x1, y1),
+                packed(color),
+                0,
+                thickness or 1,
+                0
+            )
         end
         function canvas.fill(x0, y0, x1, y1, color, rounding)
-            C.ImDrawList_AddRectFilled(list, vec2(x0, y0), vec2(x1, y1), packed(color), rounding or 0, 0)
+            C.ImDrawList_AddRectFilled(
+                list,
+                vec2(x0, y0),
+                vec2(x1, y1),
+                packed(color),
+                rounding or 0,
+                0
+            )
         end
         function canvas.line(x0, y0, x1, y1, color, thickness)
             C.ImDrawList_AddLine(list, vec2(x0, y0), vec2(x1, y1), packed(color), thickness or 1, 0)

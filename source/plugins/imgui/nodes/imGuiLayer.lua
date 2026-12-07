@@ -45,7 +45,11 @@ function Definition:apply(gui)
     local C = gui.C
     if self._theme ~= self.theme then
         self._theme = self.theme
-        local style = ({ Dark = C.igStyleColorsDark, Light = C.igStyleColorsLight, Classic = C.igStyleColorsClassic })[self.theme]
+        local style = ({
+            Dark = C.igStyleColorsDark,
+            Light = C.igStyleColorsLight,
+            Classic = C.igStyleColorsClassic,
+        })[self.theme]
         style(nil)
     end
     gui.C.igGetStyle().FontScaleMain = self.scale

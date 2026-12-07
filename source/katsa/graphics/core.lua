@@ -40,7 +40,9 @@ end
 function Core.rendererInfo()
     local gl = Core.gl
     local version = ffi.string(gl.glGetString(gl.enum.VERSION))
-    return Core.es and 'OpenGL ES' or 'OpenGL', version, ffi.string(gl.glGetString(gl.enum.VENDOR)),
+    return Core.es and 'OpenGL ES' or 'OpenGL',
+        version,
+        ffi.string(gl.glGetString(gl.enum.VENDOR)),
         ffi.string(gl.glGetString(gl.enum.RENDERER))
 end
 

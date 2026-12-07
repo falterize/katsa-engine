@@ -10,7 +10,10 @@ Blend.__index = Blend
 function Blend.new(definition, build)
     local a, b = build(definition.a), build(definition.b)
     if definition.filter then
-        Layers.apply(b, { boost = 1, filter = definition.filter, children = definition.filterChildren })
+        Layers.apply(
+            b,
+            { boost = 1, filter = definition.filter, children = definition.filterChildren }
+        )
     end
     return setmetatable({
         kind = 'Blend',

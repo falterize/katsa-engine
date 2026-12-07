@@ -23,7 +23,10 @@ end
 
 -- role: 'host' (starts fresh files) or 'child'.
 function Channel.open(name, role)
-    assert(type(name) == 'string' and name:match('^[%w_%-]+$'), 'A channel name is letters, digits, _ or -')
+    assert(
+        type(name) == 'string' and name:match('^[%w_%-]+$'),
+        'A channel name is letters, digits, _ or -'
+    )
     assert(role == 'host' or role == 'child', 'The role is host or child')
     local other = role == 'host' and 'child' or 'host'
     local self = setmetatable({

@@ -56,10 +56,14 @@ function ContentScale.normalize(options, previous)
         out[key] = value
     end
     assert(MODES[out.mode], 'Content scale mode must be disabled, canvasItems or viewport')
-    assert(ASPECTS[out.aspect], 'Content scale aspect must be ignore, keep, keepWidth, keepHeight or expand')
+    assert(
+        ASPECTS[out.aspect],
+        'Content scale aspect must be ignore, keep, keepWidth, keepHeight or expand'
+    )
     assert(SCALE_MODES[out.scaleMode], 'Content scale mode must be fractional or integer')
     assert(FILTERS[out.filter], 'Content scale filter must be nearest or linear')
-    out.width, out.height = math.max(0, math.floor(out.width + 0.5)), math.max(0, math.floor(out.height + 0.5))
+    out.width, out.height =
+        math.max(0, math.floor(out.width + 0.5)), math.max(0, math.floor(out.height + 0.5))
     out.factor = math.max(0.1, tonumber(out.factor) or 1)
     out.layoutScale = math.max(0.01, tonumber(out.layoutScale) or 1)
     return out
@@ -99,9 +103,20 @@ function ContentScale.layout(config, rawW, rawH, drawW, drawH)
         lw, lh = rawW / factor, rawH / factor
         local pw, ph = math.max(1, math.floor(lw * d + 0.5)), math.max(1, math.floor(lh * d + 0.5))
         return {
-            lw = pw / d, lh = ph / d, pw = pw, ph = ph, d = d,
-            rx = 0, ry = 0, rw = drawW, rh = drawH, sx = d, sy = d, filter = config.filter,
-            displayScale = config.displayScale, layoutScale = config.layoutScale,
+            lw = pw / d,
+            lh = ph / d,
+            pw = pw,
+            ph = ph,
+            d = d,
+            rx = 0,
+            ry = 0,
+            rw = drawW,
+            rh = drawH,
+            sx = d,
+            sy = d,
+            filter = config.filter,
+            displayScale = config.displayScale,
+            layoutScale = config.layoutScale,
         }
     end
     local bw, bh = config.width, config.height
@@ -129,7 +144,8 @@ function ContentScale.layout(config, rawW, rawH, drawW, drawH)
         elseif aspect == 'keepHeight' then
             lw, lh = math.max(1, math.floor(drawW / s + 1e-9)), bh
         else
-            lw, lh = math.max(1, math.floor(drawW / s + 1e-9)), math.max(1, math.floor(drawH / s + 1e-9))
+            lw, lh =
+                math.max(1, math.floor(drawW / s + 1e-9)), math.max(1, math.floor(drawH / s + 1e-9))
         end
     end
     -- The picture's size on screen; it never exceeds the window unless the window is smaller than
@@ -151,7 +167,9 @@ function ContentScale.layout(config, rawW, rawH, drawW, drawH)
     -- The factor zooms: the game sees less, the picture stays where it is.
     if factor ~= 1 then
         if viewport then
-            lw, lh = math.max(1, math.floor(lw / factor + 0.5)), math.max(1, math.floor(lh / factor + 0.5))
+            lw, lh =
+                math.max(1, math.floor(lw / factor + 0.5)),
+                math.max(1, math.floor(lh / factor + 0.5))
             pw, ph = lw, lh
             sx, sy = rw / lw, rh / lh
         else
@@ -163,9 +181,20 @@ function ContentScale.layout(config, rawW, rawH, drawW, drawH)
     end
     local rx, ry = math.floor((drawW - rw) / 2 + 0.5), math.floor((drawH - rh) / 2 + 0.5)
     return {
-        lw = lw, lh = lh, pw = pw, ph = ph, d = d,
-        rx = rx, ry = ry, rw = rw, rh = rh, sx = rw / lw, sy = rh / lh, filter = config.filter,
-        displayScale = config.displayScale, layoutScale = config.layoutScale,
+        lw = lw,
+        lh = lh,
+        pw = pw,
+        ph = ph,
+        d = d,
+        rx = rx,
+        ry = ry,
+        rw = rw,
+        rh = rh,
+        sx = rw / lw,
+        sy = rh / lh,
+        filter = config.filter,
+        displayScale = config.displayScale,
+        layoutScale = config.layoutScale,
     }
 end
 

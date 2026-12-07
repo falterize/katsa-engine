@@ -26,7 +26,8 @@ function Level.kind(name)
     assert(
         kind,
         'Collision level must be Trimesh, Single Convex, Simplified Convex, Multiple Convex or '
-            .. 'Bounding Box, got ' .. tostring(name)
+            .. 'Bounding Box, got '
+            .. tostring(name)
     )
     return kind
 end

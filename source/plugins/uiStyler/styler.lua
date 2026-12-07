@@ -187,7 +187,10 @@ function Styler:resolve(value, node)
     if kind == 'string' and value:sub(1, 1) == '$' then
         local key = value:sub(2)
         local token = self.tokens[key]
-        assert(token ~= nil, ('Unknown theme token: %s (theme %s)'):format(value, tostring(self.themeName)))
+        assert(
+            token ~= nil,
+            ('Unknown theme token: %s (theme %s)'):format(value, tostring(self.themeName))
+        )
         return Tables.copy(token)
     elseif kind == 'function' then
         return value(self.tokens, node)

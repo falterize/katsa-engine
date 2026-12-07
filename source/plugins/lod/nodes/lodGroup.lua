@@ -373,8 +373,12 @@ local function updateBillboard(self, camera)
     local quad = self._billboard
     if quad and quad.visible and camera then
         local radius = self._radius or 1
-        local width, height =
-            LodBillboard.size(self.billboardWidth, self.billboardHeight, radius, self.billboardPivot)
+        local width, height = LodBillboard.size(
+            self.billboardWidth,
+            self.billboardHeight,
+            radius,
+            self.billboardPivot
+        )
         LodBillboard.place(quad, width, height, self.billboardPivot)
         local position = camera.worldPosition or camera.position
         LodBillboard.face(quad, self, position[1], position[3])

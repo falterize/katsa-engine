@@ -82,7 +82,9 @@ function Renderer:draw(drawData, zoom)
         local vertexCount, indexCount = list.VtxBuffer.Size, list.IdxBuffer.Size
         if vertexCount > 0 and indexCount > 0 then
             local mesh = meshFor(self, i + 1, vertexCount)
-            mesh:setVertices(point(self.vertexView, list.VtxBuffer.Data, vertexCount * VERTEX_BYTES))
+            mesh:setVertices(
+                point(self.vertexView, list.VtxBuffer.Data, vertexCount * VERTEX_BYTES)
+            )
             mesh:setVertexMap(point(self.indexView, list.IdxBuffer.Data, indexCount * INDEX_BYTES))
             for c = 0, list.CmdBuffer.Size - 1 do
                 local command = list.CmdBuffer.Data[c]

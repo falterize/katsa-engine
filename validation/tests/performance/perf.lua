@@ -124,7 +124,8 @@ function Tests:draw()
     local warmup = self.current.warmup or WARMUP
     if self.frame > warmup then
         local timing = self.timing
-        timing.update, timing.draw, timing.n = timing.update + (t1 - t0), timing.draw + (t2 - t1), timing.n + 1
+        timing.update, timing.draw, timing.n =
+            timing.update + (t1 - t0), timing.draw + (t2 - t1), timing.n + 1
     end
     if self.frame < warmup + (self.current.sample or SAMPLE) then
         return
@@ -163,7 +164,10 @@ local function loadBudgets()
 end
 
 local function writeBudgets(rows)
-    local lines = { '-- Written by `--perf-record`. Counters are machine independent; do not edit by hand.', 'return {' }
+    local lines = {
+        '-- Written by `--perf-record`. Counters are machine independent; do not edit by hand.',
+        'return {',
+    }
     for _, row in ipairs(rows) do
         local parts = {}
         for _, counter in ipairs(counters) do
@@ -190,7 +194,9 @@ local function report(rows, budgets, verdicts)
     local md = { '# Katsa performance counters', '' }
     for _, row in ipairs(rows) do
         local budget = budgets[row.name] or {}
-        html[#html + 1] = '<h2>' .. row.name .. ('</h2><table><tr><th>counter</th><th>budget</th><th>now</th><th></th><th>change</th></tr>')
+        html[#html + 1] = '<h2>'
+            .. row.name
+            .. '</h2><table><tr><th>counter</th><th>budget</th><th>now</th><th></th><th>change</th></tr>'
         md[#md + 1] = '## ' .. row.name
         md[#md + 1] = '| counter | budget | now | change |'
         md[#md + 1] = '| --- | ---: | ---: | ---: |'
@@ -201,11 +207,29 @@ local function report(rows, budgets, verdicts)
             local state = verdicts[row.name .. '/' .. key] or 'ok'
             local width = math.min(260, math.floor(now / math.max(now, was or 1, 1) * 260))
             html[#html + 1] = ('<tr><td>%s</td><td>%s</td><td class="%s">%d</td><td><span class="bar" style="width:%dpx"></span></td><td class="%s">%+.1f%%</td></tr>'):format(
-                key, was and tostring(was) or '-', state, now, width, state, change)
-            md[#md + 1] = ('| %s | %s | %d | %+.1f%% |'):format(key, was and tostring(was) or '-', now, change)
+                key,
+                was and tostring(was) or '-',
+                state,
+                now,
+                width,
+                state,
+                change
+            )
+            md[#md + 1] = ('| %s | %s | %d | %+.1f%% |'):format(
+                key,
+                was and tostring(was) or '-',
+                now,
+                change
+            )
         end
-        html[#html + 1] = ('</table><small>update %.2f ms, draw %.2f ms (this machine)</small>'):format(row.values.updateMs, row.values.drawMs)
-        md[#md + 1] = ('update %.2f ms, draw %.2f ms (this machine)'):format(row.values.updateMs, row.values.drawMs)
+        html[#html + 1] = ('</table><small>update %.2f ms, draw %.2f ms (this machine)</small>'):format(
+            row.values.updateMs,
+            row.values.drawMs
+        )
+        md[#md + 1] = ('update %.2f ms, draw %.2f ms (this machine)'):format(
+            row.values.updateMs,
+            row.values.drawMs
+        )
         md[#md + 1] = ''
     end
     local function save(path, lines)
@@ -234,20 +258,44 @@ function Tests:finish()
             if self.mode == 'check' and was then
                 if now > was * (1 + tolerance) + slack then
                     state, failures = 'grew', failures + 1
-                    self:check(false, ('%s: %s grew from %d to %d (+%.1f%%)'):format(row.name, key, was, now, change))
+                    self:check(
+                        false,
+                        ('%s: %s grew from %d to %d (+%.1f%%)'):format(
+                            row.name,
+                            key,
+                            was,
+                            now,
+                            change
+                        )
+                    )
                 elseif now < was * (1 - tolerance) - slack then
                     state = 'less'
                 end
             end
             verdicts[row.name .. '/' .. key] = state
             if was ~= now or state ~= 'ok' then
-                print(('%-26s %-24s %9s %9d %+7.1f%% %s'):format(row.name, key, was and tostring(was) or '-', now, change, state))
+                print(
+                    ('%-26s %-24s %9s %9d %+7.1f%% %s'):format(
+                        row.name,
+                        key,
+                        was and tostring(was) or '-',
+                        now,
+                        change,
+                        state
+                    )
+                )
             end
         end
         if not budget and self.mode == 'check' then
             self:check(false, row.name .. ' has no budget: run --perf-record')
         else
-            print(('PERF %-26s update %.2f ms  draw %.2f ms  (information only)'):format(row.name, row.values.updateMs, row.values.drawMs))
+            print(
+                ('PERF %-26s update %.2f ms  draw %.2f ms  (information only)'):format(
+                    row.name,
+                    row.values.updateMs,
+                    row.values.drawMs
+                )
+            )
         end
     end
     report(self.rows, budgets, verdicts)

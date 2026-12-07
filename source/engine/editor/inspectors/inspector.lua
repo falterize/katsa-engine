@@ -164,8 +164,10 @@ function Inspector.install(Workspace)
                             local blocker = field.key == 'interactable'
                                 and Inspector.interactableBlocker(node)
                             local blockedHint = blocker
-                                and ('Blocked: ancestor "%s" has Interactable off, so this node and its '
-                                    .. 'descendants take no input.'):format(tostring(blocker.name))
+                                and (
+                                    'Blocked: ancestor "%s" has Interactable off, so this node and its '
+                                    .. 'descendants take no input.'
+                                ):format(tostring(blocker.name))
                             do
                                 local node = self.ui:text({
                                     position = { 0, 8, 0, y },
@@ -261,8 +263,7 @@ function Inspector.install(Workspace)
                                             field,
                                             not self:value(field)
                                         )
-                                        self.status.text = ok and (field.key .. ' updated')
-                                            or err
+                                        self.status.text = ok and (field.key .. ' updated') or err
                                     elseif field.kind == 'vector' then
                                         self:openPopup(field)
                                     else

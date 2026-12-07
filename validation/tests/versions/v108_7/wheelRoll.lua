@@ -10,7 +10,10 @@ function Module.run(self)
     local topZ = m[10] -- row-major: column 2 holds the image of (0, 1, 0)
     self:check(topZ > 0.1, 'Forward speed rolls the top of a wheel toward the front')
     local steered = CarView.wheelRotation(0, 20)
-    self:check(steered[2] == -20 and steered[1] == 0, 'Steering turns the wheel opposite to engine yaw')
+    self:check(
+        steered[2] == -20 and steered[1] == 0,
+        'Steering turns the wheel opposite to engine yaw'
+    )
 end
 
 return Module

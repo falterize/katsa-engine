@@ -7,10 +7,12 @@ return function(test)
     local Renderer = require('source.engine.graphics.pipeline.renderer')
     local resources = Resources.new(require('validation.tests.fixtures.manifest'))
     local ui = UI.new(200, 200, resources)
-    local scroll = ui:scroll(
-        { position = { 0, 20, 0, 70 }, size = { 0, 150, 0, 100 }, canvasSize = { 0, 0, 0, 180 }, scrollY = 20 },
-        ui.content
-    )
+    local scroll = ui:scroll({
+        position = { 0, 20, 0, 70 },
+        size = { 0, 150, 0, 100 },
+        canvasSize = { 0, 0, 0, 180 },
+        scrollY = 20,
+    }, ui.content)
     local group = ui:canvasGroup({ position = { 0, 10, 0, 30 }, size = { 0, 120, 0, 120 } }, scroll)
     local button = ui:labelButton({
         position = { 0, 10, 0, 10 },
@@ -67,7 +69,10 @@ return function(test)
     )
     local a = ui:labelButton({ position = { 0, 0, 0, 100 }, size = { 0, 30, 0, 40 } }, auto)
     ui:layout()
-    test:check(auto.canvasSize[4] == 150, 'Automatic Length measures position, size and trailing padding')
+    test:check(
+        auto.canvasSize[4] == 150,
+        'Automatic Length measures position, size and trailing padding'
+    )
     local count = auto._lengthCalculations
     ui:layout()
     ui:layout()
@@ -224,7 +229,8 @@ return function(test)
         math.abs(decal.worldWidth - 12) < 1e-4,
         'Attachment3D surface dimensions use explicit local supportSize'
     )
-    local foreign = World3D.new(resources, require('source.engine.graphics.lighting.defaults').create())
+    local foreign =
+        World3D.new(resources, require('source.engine.graphics.lighting.defaults').create())
     local foreignSocket = foreign:create('Attachment3D', { name = 'Foreign' })
     test:check(
         not pcall(board.setAdornee, board, foreignSocket),

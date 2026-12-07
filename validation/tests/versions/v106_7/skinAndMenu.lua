@@ -235,19 +235,28 @@ function Tests.run(tester)
         )
         local button = input.menuButton
         local x, y, w, h =
-            button._x * scene.root:find('World3D/World2D').scale + scene.root:find('World3D/World2D').offsetX,
-            button._y * scene.root:find('World3D/World2D').scale + scene.root:find('World3D/World2D').offsetY,
+            button._x * scene.root:find('World3D/World2D').scale + scene.root:find(
+                'World3D/World2D'
+            ).offsetX,
+            button._y * scene.root:find('World3D/World2D').scale + scene.root:find(
+                'World3D/World2D'
+            ).offsetY,
             button._width * scene.root:find('World3D/World2D').scale,
             button._height * scene.root:find('World3D/World2D').scale
         scene:pointerpressed('phone-menu', x + w / 2, y + h / 2)
         scene:pointerreleased('phone-menu', x + w / 2, y + h / 2)
         tester:check(
-            not input.captureWanted and require('validation.tests.helpers.navigation').visible(scene),
+            not input.captureWanted
+                and require('validation.tests.helpers.navigation').visible(scene),
             'Touching the screen button opens the same engine navigation'
         )
         x, y, w, h =
-            button._x * scene.root:find('World3D/World2D').scale + scene.root:find('World3D/World2D').offsetX,
-            button._y * scene.root:find('World3D/World2D').scale + scene.root:find('World3D/World2D').offsetY,
+            button._x * scene.root:find('World3D/World2D').scale + scene.root:find(
+                'World3D/World2D'
+            ).offsetX,
+            button._y * scene.root:find('World3D/World2D').scale + scene.root:find(
+                'World3D/World2D'
+            ).offsetY,
             button._width * scene.root:find('World3D/World2D').scale,
             button._height * scene.root:find('World3D/World2D').scale
         scene:pointerpressed('phone-menu', x + w / 2, y + h / 2)
@@ -256,14 +265,16 @@ function Tests.run(tester)
             input.captureWanted and not scene.navigation.visible,
             'Touching Resume game returns to gameplay'
         )
-        local rootA, modelA = scene.world:loadModel('validation/tests/fixtures/models/skinRibbon.glb', {
-            name = 'FourWeightProbeA',
-            position = { 20, 0, 0 },
-        })
-        local rootB, modelB = scene.world:loadModel('validation/tests/fixtures/models/skinRibbon.glb', {
-            name = 'FourWeightProbeB',
-            position = { 24, 0, 0 },
-        })
+        local rootA, modelA =
+            scene.world:loadModel('validation/tests/fixtures/models/skinRibbon.glb', {
+                name = 'FourWeightProbeA',
+                position = { 20, 0, 0 },
+            })
+        local rootB, modelB =
+            scene.world:loadModel('validation/tests/fixtures/models/skinRibbon.glb', {
+                name = 'FourWeightProbeB',
+                position = { 24, 0, 0 },
+            })
         local ribbonA, ribbonB = modelA.objects[1], modelB.objects[1]
         local shared = ribbonA.geometry
         tester:check(

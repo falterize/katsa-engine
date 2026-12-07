@@ -35,9 +35,17 @@ function Tests:report(label)
     end
     local stats = katsa.graphics.getStats()
     local groups = #self.host.renderer.batches.groups
-    print(('MEM %-14s live %.1f MB  bots %d  cars %d  nodes %d  drawcalls %d  batchGroups %d'):format(
-        label, live(), bots, #server.order, #self.host.world._node:getDescendants(),
-        stats.drawcalls or -1, groups))
+    print(
+        ('MEM %-14s live %.1f MB  bots %d  cars %d  nodes %d  drawcalls %d  batchGroups %d'):format(
+            label,
+            live(),
+            bots,
+            #server.order,
+            #self.host.world._node:getDescendants(),
+            stats.drawcalls or -1,
+            groups
+        )
+    )
 end
 
 function Tests:finish()

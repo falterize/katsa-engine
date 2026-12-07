@@ -55,7 +55,12 @@ function Module.run(self)
         local v = dummy.node.physics:getVelocity({})
         peak = math.max(peak, math.sqrt(v[1] ^ 2 + v[3] ^ 2))
     end
-    self:check(peak > 3 and peak < 14, 'A car struck by a client-driven car leaves at the equal-mass speed (peak ' .. string.format('%.1f', peak) .. ' m/s)')
+    self:check(
+        peak > 3 and peak < 14,
+        'A car struck by a client-driven car leaves at the equal-mass speed (peak '
+            .. string.format('%.1f', peak)
+            .. ' m/s)'
+    )
     self:check(#session.server.game.cars[id].dents.dents > 0, 'The struck car shows a dent')
     finish(session)
 
@@ -66,8 +71,14 @@ function Module.run(self)
         frame()
     end
     local player = game.server:getAuthority(game.playerCars[session.client.client.playerId])
-    self:check(game.loans[id] ~= nil and game.server:getAuthority(id) == player, 'A server car near a driving player is lent to that player')
-    self:check(session.client.bodies[id] and session.client.bodies[id].mode == 'dynamic', 'The lent car is simulated by the driver client')
+    self:check(
+        game.loans[id] ~= nil and game.server:getAuthority(id) == player,
+        'A server car near a driving player is lent to that player'
+    )
+    self:check(
+        session.client.bodies[id] and session.client.bodies[id].mode == 'dynamic',
+        'The lent car is simulated by the driver client'
+    )
     -- Driving into it is a solver contact in the driver's world (both cars are dynamic bodies
     -- there): the lent car is pushed along but never flung faster than the car that hits it.
     session.client.input = function()
@@ -80,7 +91,13 @@ function Module.run(self)
         peakLent = math.max(peakLent, math.sqrt(v[1] ^ 2 + v[3] ^ 2))
         peakPlayer = math.max(peakPlayer, select(2, session.client:getCar()).speed)
     end
-    self:check(peakLent > 3 and peakLent < peakPlayer + 3, ('A lent car is pushed in the driver world (%.1f m/s from a car at %.1f m/s)'):format(peakLent, peakPlayer))
+    self:check(
+        peakLent > 3 and peakLent < peakPlayer + 3,
+        ('A lent car is pushed in the driver world (%.1f m/s from a car at %.1f m/s)'):format(
+            peakLent,
+            peakPlayer
+        )
+    )
     session.client.input = function()
         return {}
     end
@@ -89,8 +106,14 @@ function Module.run(self)
     for _ = 1, 150 do
         frame()
     end
-    self:check(game.loans[id] == nil and game.server:getAuthority(id) == nil, 'The lent car goes back to the server')
-    self:check(game.bodies[id].mode == 'dynamic', 'The returned car is simulated by the server again')
+    self:check(
+        game.loans[id] == nil and game.server:getAuthority(id) == nil,
+        'The lent car goes back to the server'
+    )
+    self:check(
+        game.bodies[id].mode == 'dynamic',
+        'The returned car is simulated by the server again'
+    )
     finish(session)
 end
 
@@ -105,7 +128,11 @@ function Module.fast(self)
         local game = session.server.game
         local carId, car = session.client:getCar()
         local heading = math.rad(car.heading)
-        session.client.bodies[carId].node.physics:setVelocity({ math.sin(heading) * 40, 0, math.cos(heading) * 40 })
+        session.client.bodies[carId].node.physics:setVelocity({
+            math.sin(heading) * 40,
+            0,
+            math.cos(heading) * 40,
+        })
         local peak, hitFrame, kept = 0, nil, 0
         for n = 1, 60 * 4 do
             frame()
@@ -126,7 +153,11 @@ function Module.fast(self)
             end
         end
         local label = mode .. ' (target peak %.1f, hitter %.1f m/s)'
-        self:check(peak > 12 and peak < 30, 'A 40 m/s ram sends the struck car off at the equal-mass speed in ' .. label:format(peak, kept))
+        self:check(
+            peak > 12 and peak < 30,
+            'A 40 m/s ram sends the struck car off at the equal-mass speed in '
+                .. label:format(peak, kept)
+        )
         self:check(#game.cars[id].dents.dents > 0, 'A 40 m/s ram dents the struck car in ' .. mode)
         self:check(kept > 5, 'The car that rams keeps going in ' .. mode)
         finish(session)

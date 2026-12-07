@@ -19,7 +19,8 @@ local function sendAudio(pts, pcm, count)
 end
 
 Actor.on('open', function(data)
-    local opened, message = Decoder.open(data.path, { maxHeight = data.maxHeight, plan = data.plan })
+    local opened, message =
+        Decoder.open(data.path, { maxHeight = data.maxHeight, plan = data.plan })
     if not opened then
         return { error = message }
     end

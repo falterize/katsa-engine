@@ -69,7 +69,10 @@ function Mouse.checkLanding(x, y)
         landingReported = true
         katsa.log.warn(
             ('The pointer was moved to %.0f, %.0f but the system placed it at %.0f, %.0f'):format(
-                x, y, rx, ry
+                x,
+                y,
+                rx,
+                ry
             ),
             'mouse'
         )

@@ -111,8 +111,7 @@ local function extra(test)
         true,
         'Managed constructor and property assignment stress preserves copies and aliases'
     )
-    local combined =
-        assert(test.manager:switch(require('source.runtime.game').new, 'combined'))
+    local combined = assert(test.manager:switch(require('source.runtime.game').new, 'combined'))
     local Managed = require('source.engine.math.managedValue')
     for _, object in ipairs(combined.world.objects) do
         for _, key in ipairs({ 'position', 'rotation', 'scale', 'size' }) do

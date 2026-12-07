@@ -28,7 +28,10 @@ function R.mapping(node, image, time, options)
     node._clock = fake
     fake.age = math.max(0, time - (node._born or 0))
     local length = math.max(1e-4, node._length or 1)
-    local width = math.max(1e-4, node.ribbonKind == 'Beam3D' and math.max(node.width0, node.width1) or node.width)
+    local width = math.max(
+        1e-4,
+        node.ribbonKind == 'Beam3D' and math.max(node.width0, node.width1) or node.width
+    )
     options.u0, options.v0, options.uw, options.vh =
         require('source.engine.particles.image').uv(node, fake, image, length, width)
     local textureMode = STRETCH_ONLY[mode] and 'Stretch' or node.textureMode
@@ -75,9 +78,8 @@ function R.draw(system, camera, node)
     local start = katsa.timer.getTime()
     local time = world.simulationTime or 0
     if not system.shader then
-        system.shader = world.resources:own(
-            (Programs.compile('assets/shaders/engine/particles/sprite.glsl'))
-        )
+        system.shader =
+            world.resources:own((Programs.compile('assets/shaders/engine/particles/sprite.glsl')))
     end
     local image = Image.resolve(world.resources, node, node.texture, world.environment)
     local options = R.options(node, camera, node._stripOptions)

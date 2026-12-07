@@ -42,9 +42,8 @@ function T:draw()
         read = function(path)
             local text = katsa.filesystem.read(path)
             if path == lighting then
-                text = assert(
-                    text:gsub('return dot%(surfaceNormal, toward%) > 0%.0;', 'return true;')
-                )
+                text =
+                    assert(text:gsub('return dot%(surfaceNormal, toward%) > 0%.0;', 'return true;'))
             end
             return text
         end,

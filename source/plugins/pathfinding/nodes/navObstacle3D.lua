@@ -13,11 +13,31 @@ local Definition = {
             nodeClass = 'NavMap3D',
             hint = 'NavMap3D to block. Empty = the first baked NavMap3D of the world.',
         },
-        shape = { default = 'Circle', options = { 'Circle', 'Box' }, hint = 'Footprint on the ground.' },
-        radius = { default = 1, min = 0.05, hint = 'Radius of the circle.', visibleWhen = { key = 'shape', equals = 'Circle' } },
-        size = { default = { 2, 2 }, hint = 'Width and depth (X, Z) of the box; it turns with the node around Y.', visibleWhen = { key = 'shape', equals = 'Box' } },
-        height = { default = 0, min = 0, hint = 'Only block floors whose surface is within this height of the node (0 = every floor).' },
-        blocking = { default = true, hint = 'Turn the obstacle on and off without removing the node.' },
+        shape = {
+            default = 'Circle',
+            options = { 'Circle', 'Box' },
+            hint = 'Footprint on the ground.',
+        },
+        radius = {
+            default = 1,
+            min = 0.05,
+            hint = 'Radius of the circle.',
+            visibleWhen = { key = 'shape', equals = 'Circle' },
+        },
+        size = {
+            default = { 2, 2 },
+            hint = 'Width and depth (X, Z) of the box; it turns with the node around Y.',
+            visibleWhen = { key = 'shape', equals = 'Box' },
+        },
+        height = {
+            default = 0,
+            min = 0,
+            hint = 'Only block floors whose surface is within this height of the node (0 = every floor).',
+        },
+        blocking = {
+            default = true,
+            hint = 'Turn the obstacle on and off without removing the node.',
+        },
     },
 }
 

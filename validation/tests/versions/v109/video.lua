@@ -99,10 +99,16 @@ function Module.underrun(self)
     lib.alSourcePlay = function()
         plays = plays + 1
     end
-    local source = setmetatable(
-        { lib = lib, id = 1, rate = 8000, channels = 1, free = { 7 }, sizes = {}, played = 0, autoplay = false },
-        require('source.katsa.audio.stream').Queue
-    )
+    local source = setmetatable({
+        lib = lib,
+        id = 1,
+        rate = 8000,
+        channels = 1,
+        free = { 7 },
+        sizes = {},
+        played = 0,
+        autoplay = false,
+    }, require('source.katsa.audio.stream').Queue)
     local pcm = require('ffi').new('int16_t[4]')
     source:queue(pcm, 4)
     self:check(plays == 0, 'A paused queue source stays silent when audio is queued')
@@ -124,7 +130,10 @@ function Module.windowSize(self)
     local otherWidth = platform:getRawMode() -- the extra window's own size
     platform:target(platform.mainWindow)
     self:check(otherWidth == 200, 'A call pointed at an extra window reads that window')
-    self:check(platform:getRawMode() == mainWidth, 'The main window size survives pointing calls at another window')
+    self:check(
+        platform:getRawMode() == mainWidth,
+        'The main window size survives pointing calls at another window'
+    )
     extra:close()
 end
 
@@ -141,10 +150,16 @@ function Module.clock(self)
         end,
     }
     local player = { audio = audio, audioRunning = true, audioBase = 0.5, wall = 9 }
-    self:check(Player.getTime(player) == 2.5, 'The audio clock is the master while the source plays')
+    self:check(
+        Player.getTime(player) == 2.5,
+        'The audio clock is the master while the source plays'
+    )
     playing = false
     player.wall = 3.1
-    self:check(Player.getTime(player) == 3.1, 'A source that is not playing hands the clock to the wall clock')
+    self:check(
+        Player.getTime(player) == 3.1,
+        'A source that is not playing hands the clock to the wall clock'
+    )
 end
 
 -- The sound is decoded on its own handle, so it runs ahead of the pictures (in the file the audio
@@ -153,7 +168,10 @@ function Module.audioAhead(self)
     local Theora = require('source.engine.video.decoders.theora')
     local decoder = Theora.open('validation/tests/fixtures/video/test.ogv')
     if not decoder or not decoder.audioHandle then
-        self:check(decoder ~= nil and not decoder.hasAudio, 'A file without sound has no audio handle')
+        self:check(
+            decoder ~= nil and not decoder.hasAudio,
+            'A file without sound has no audio handle'
+        )
         return
     end
     local frames, first = 0, nil
@@ -161,9 +179,13 @@ function Module.audioAhead(self)
         first = first or time
         frames = frames + count
     end
-    local pts = decoder:readFrame(require('ffi').new('uint8_t[?]', decoder.width * decoder.height * 4), nil)
+    local pts =
+        decoder:readFrame(require('ffi').new('uint8_t[?]', decoder.width * decoder.height * 4), nil)
     decoder:feedAudio(sink, pts + 1.5)
-    self:check(frames / decoder.sampleRate >= math.min(1.5, decoder.duration), 'Sound is decoded 1.5 s ahead of the first picture')
+    self:check(
+        frames / decoder.sampleRate >= math.min(1.5, decoder.duration),
+        'Sound is decoded 1.5 s ahead of the first picture'
+    )
     decoder:seek(1)
     frames, first = 0, nil
     decoder:feedAudio(sink, 2)
@@ -178,11 +200,18 @@ function Module.shownText(self)
     local Localization = require('source.engine.localization')
     local original = Localization.get
     Localization.get = function()
-        return { resolve = function(_, node) return 'T:' .. node.textKey end }
+        return {
+            resolve = function(_, node)
+                return 'T:' .. node.textKey
+            end,
+        }
     end
     local ok, keyed = pcall(shown, { textKey = 'lab.more', text = '' })
     Localization.get = original
-    self:check(ok and keyed == 'T:lab.more', 'A node with a textKey shows its resolved text in the Controls window')
+    self:check(
+        ok and keyed == 'T:lab.more',
+        'A node with a textKey shows its resolved text in the Controls window'
+    )
     self:check(shown({ text = 'Plain' }) == 'Plain', 'A node without a textKey shows its own text')
 end
 
@@ -296,7 +325,10 @@ function Module.sound(self)
     )
     sound.playbackSpeed = 1.5
     frame()
-    self:check(video.playbackSpeed == 1.5, 'Changing the Sound playbackSpeed changes the video speed')
+    self:check(
+        video.playbackSpeed == 1.5,
+        'Changing the Sound playbackSpeed changes the video speed'
+    )
     -- The video and its Sound are linked: playing, stopping, seeking and looping act on both.
     self:check(sound.source == video.source, 'The linked Sound shows the source of the video')
     sound.looped = true
@@ -308,13 +340,19 @@ function Module.sound(self)
     local queue = sound._live.queue
     sound:pause()
     frame()
-    self:check(video.playing == false and sound.playing == false, 'Pausing the Sound pauses the video')
+    self:check(
+        video.playing == false and sound.playing == false,
+        'Pausing the Sound pauses the video'
+    )
     sound:play()
     frame()
     self:check(video.playing == true and sound.playing == true, 'Playing the Sound plays the video')
     sound.time = 0.5
     frame()
-    self:check(math.abs(video.time - 0.5) < 0.2 and math.abs(sound.time - video.time) < 1e-6, 'Seeking the Sound seeks the video')
+    self:check(
+        math.abs(video.time - 0.5) < 0.2 and math.abs(sound.time - video.time) < 1e-6,
+        'Seeking the Sound seeks the video'
+    )
     sound:stop()
     frame()
     self:check(
@@ -322,9 +360,12 @@ function Module.sound(self)
         'Stopping the Sound stops the video and keeps the audio queue'
     )
     video:play()
-    self:check(settled(function()
-        return sound.playing == true
-    end), 'Playing the video plays the Sound')
+    self:check(
+        settled(function()
+            return sound.playing == true
+        end),
+        'Playing the video plays the Sound'
+    )
     -- A real audio device is needed to see the voice come back (the silent driver has no clock).
     if type(queue.epoch) == 'number' then
         local resumed = katsa.timer.getTime() + 3
@@ -352,7 +393,10 @@ function Module.sound(self)
     local plain = world:create('Sound', { source = '', time = 2, playbackSpeed = 1.25 })
     self:check(plain:isA('Node3D'), 'A Sound is a Node3D')
     self:check(plain.playbackSpeed == 1.25, 'A Sound keeps its authored playbackSpeed')
-    self:check(plain.time == 2 and plain.duration == 0, 'An unloaded Sound keeps its time and has no duration')
+    self:check(
+        plain.time == 2 and plain.duration == 0,
+        'An unloaded Sound keeps its time and has no duration'
+    )
     world:release()
 end
 
@@ -402,7 +446,6 @@ function Module.node(self)
     ui:release()
 end
 
-
 -- A video that cannot load shows the engine's diagnostic checker and keeps its Sound silent.
 function Module.failed(self)
     local World = require('source.engine.world.world')
@@ -426,15 +469,22 @@ function Module.failed(self)
     katsa.graphics.setCanvas()
     katsa.graphics.pop()
     self:check(rawget(video, '_failure') ~= nil, 'A missing video file reports a failure')
-    self:check(sound._live == nil and sound._voice == nil, 'A Sound linked to a failed video stays silent')
+    self:check(
+        sound._live == nil and sound._voice == nil,
+        'A Sound linked to a failed video stays silent'
+    )
     sound:play()
-    self:check(sound._voice == nil and video.playing == true, 'Sound:play drives the video, not its own source')
+    self:check(
+        sound._voice == nil and video.playing == true,
+        'Sound:play drives the video, not its own source'
+    )
     local data = canvas:newImageData()
     local seen = {}
     for y = 0, 63, 4 do
         for x = 0, 63, 4 do
             local r, g, b = data:getPixel(x, y)
-            seen[(r > 0.5 and 'r' or 'k') .. (g > 0.5 and 'g' or 'k') .. (b > 0.5 and 'b' or 'k')] = true
+            seen[(r > 0.5 and 'r' or 'k') .. (g > 0.5 and 'g' or 'k') .. (b > 0.5 and 'b' or 'k')] =
+                true
         end
     end
     self:check(not seen.kgk and not seen.krk, 'A failed video is covered by the checker texture')

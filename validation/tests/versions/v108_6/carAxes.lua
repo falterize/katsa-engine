@@ -15,14 +15,13 @@ function Module.run(self)
         local euler = orientation(pose[1], pose[2], pose[3], {})
         local m = Math.compose({ 0, 0, 0 }, euler, { 1, 1, 1 }, {})
         local up = CarAxes.up(pose[1], pose[2], pose[3])
-        worst = math.max(
-            worst,
-            math.abs(up[1] - m[2]),
-            math.abs(up[2] - m[6]),
-            math.abs(up[3] - m[10])
-        )
+        worst =
+            math.max(worst, math.abs(up[1] - m[2]), math.abs(up[2] - m[6]), math.abs(up[3] - m[10]))
     end
-    self:check(worst < 1e-6, ('the up axis matches the rendered orientation (error %.1e)'):format(worst))
+    self:check(
+        worst < 1e-6,
+        ('the up axis matches the rendered orientation (error %.1e)'):format(worst)
+    )
 end
 
 return Module

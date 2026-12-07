@@ -20,7 +20,10 @@ function Module.run(self)
     mouse.setCursor(nil)
     -- A warp needs pointer focus, which the virtual display of the test host never gives; the
     -- movement itself is verified on a real window.
-    self:check(pcall(mouse.setPosition, 120, 80) and pcall(mouse.setX, 10) and pcall(mouse.setY, 10), 'setPosition, setX and setY reach SDL')
+    self:check(
+        pcall(mouse.setPosition, 120, 80) and pcall(mouse.setX, 10) and pcall(mouse.setY, 10),
+        'setPosition, setX and setY reach SDL'
+    )
 end
 
 return Module

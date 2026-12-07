@@ -72,7 +72,10 @@ local function templates(kind, shaders)
         }
     end
     list[#list + 1] = { 'assets/shaders/engine/shadow.glsl', { entries = { vertex = true } } }
-    list[#list + 1] = { 'assets/shaders/engine/particles/sprite.glsl', { entries = { vertex = true, fragment = true } } }
+    list[#list + 1] = {
+        'assets/shaders/engine/particles/sprite.glsl',
+        { entries = { vertex = true, fragment = true } },
+    }
     return list
 end
 
@@ -87,7 +90,10 @@ local function check(T, checker, target, label, template, options)
     T.check(translated ~= nil, target .. ' translates ' .. label .. ' ' .. tostring(message))
     if translated then
         local linked, log = checker:link(translated)
-        T.check(linked, target .. ' compiles and links ' .. label .. ': ' .. Composer.explain(program, log))
+        T.check(
+            linked,
+            target .. ' compiles and links ' .. label .. ': ' .. Composer.explain(program, log)
+        )
     end
 end
 
@@ -138,7 +144,14 @@ return function(T)
                 for _, entry in ipairs(templates(parsed.type)) do
                     local options = entry[2]
                     options.shaders = { parsed }
-                    check(T, checker, target, path .. ' in ' .. entry[1] .. (entry[3] or ''), entry[1], options)
+                    check(
+                        T,
+                        checker,
+                        target,
+                        path .. ' in ' .. entry[1] .. (entry[3] or ''),
+                        entry[1],
+                        options
+                    )
                 end
             end
             -- Attribute locations the translator promises must be what the driver reports.

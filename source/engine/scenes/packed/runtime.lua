@@ -44,7 +44,8 @@ function Runtime.start(packed, world, node, host, ui)
         return scope.world2d()
     end
     scene.systems = Systems.new(scene)
-    local self = setmetatable({ scene = scene, lifecycle = lifecycle, resources = resources }, Runtime)
+    local self =
+        setmetatable({ scene = scene, lifecycle = lifecycle, resources = resources }, Runtime)
     self.state = lifecycle.create(scene, package) or {}
     Systems.discover(scene, package, self.state, lifecycle.systems)
     node:onDestroy(function()

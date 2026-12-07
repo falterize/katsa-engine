@@ -34,7 +34,8 @@ function HotReload.new(manager, options)
     options = options or {}
     local self = setmetatable({
         manager = manager,
-        roots = options.roots or { 'game', 'source/engine', 'source/katsa', 'source/plugins', 'assets' },
+        roots = options.roots
+            or { 'game', 'source/engine', 'source/katsa', 'source/plugins', 'assets' },
         interval = options.interval or 0.5,
         settle = options.settle or 0.3,
         budget = options.budget or 400,
@@ -188,7 +189,12 @@ function HotReload:_apply()
         if scene then
             local ok, message = pcall(self.restart, self.manager, scene)
             if not ok then
-                self.manager.journal:record('Hot reload', tostring(message), nil, 'hotReload.restart')
+                self.manager.journal:record(
+                    'Hot reload',
+                    tostring(message),
+                    nil,
+                    'hotReload.restart'
+                )
             end
         end
     end

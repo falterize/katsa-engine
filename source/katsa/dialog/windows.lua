@@ -51,7 +51,8 @@ local initialized = false
 
 local function libraries()
     if not comdlg then
-        comdlg, shell, user, ole = ffi.load('comdlg32'), ffi.load('shell32'), ffi.load('user32'), ffi.load('ole32')
+        comdlg, shell, user, ole =
+            ffi.load('comdlg32'), ffi.load('shell32'), ffi.load('user32'), ffi.load('ole32')
     end
     if not initialized then
         ole.OleInitialize(nil) -- the folder browser's modern style needs COM; S_FALSE when already set up
@@ -97,7 +98,11 @@ local function encode(code)
     elseif code < 0x800 then
         return string.char(0xC0 + math.floor(code / 0x40), 0x80 + code % 0x40)
     elseif code < 0x10000 then
-        return string.char(0xE0 + math.floor(code / 0x1000), 0x80 + math.floor(code / 0x40) % 0x40, 0x80 + code % 0x40)
+        return string.char(
+            0xE0 + math.floor(code / 0x1000),
+            0x80 + math.floor(code / 0x40) % 0x40,
+            0x80 + code % 0x40
+        )
     end
     return string.char(
         0xF0 + math.floor(code / 0x40000),
@@ -151,7 +156,8 @@ end
 
 local MAX_PATH_UNITS = 32768
 local OFN_OVERWRITEPROMPT, OFN_PATHMUSTEXIST, OFN_FILEMUSTEXIST = 0x2, 0x800, 0x1000
-local OFN_NOCHANGEDIR, OFN_ALLOWMULTISELECT, OFN_EXPLORER, OFN_FORCESHOWHIDDEN = 0x8, 0x200, 0x80000, 0x10000000
+local OFN_NOCHANGEDIR, OFN_ALLOWMULTISELECT, OFN_EXPLORER, OFN_FORCESHOWHIDDEN =
+    0x8, 0x200, 0x80000, 0x10000000
 
 local function pickFiles(owner, kind, options)
     local save = kind == 'saveFile'
@@ -330,7 +336,8 @@ function Windows.promptTemplate(options)
         w.text(text)
         w.word(0) -- no creation data
     end
-    local edit = bit.bor(WS_CHILD_VISIBLE, WS_TABSTOP, ES_AUTOHSCROLL, options.password and ES_PASSWORD or 0)
+    local edit =
+        bit.bor(WS_CHILD_VISIBLE, WS_TABSTOP, ES_AUTOHSCROLL, options.password and ES_PASSWORD or 0)
     item(WS_CHILD_VISIBLE, 0, 7, 7, 206, 30, ID_MESSAGE, 0x0082, options.description)
     item(edit, WS_EX_CLIENTEDGE, 7, 42, 206, 14, ID_EDIT, 0x0081, '')
     item(bit.bor(WS_CHILD_VISIBLE, WS_TABSTOP, 1), 0, 100, 74, 50, 14, ID_OK, 0x0080, 'OK')
@@ -412,7 +419,8 @@ function Windows.notify(owner, options)
     data.hWnd = owner
     data.uID = ICON_ID
     data.uFlags = NIF_ICON + NIF_TIP + NIF_INFO
-    local icon = owner ~= nil and ffi.cast('void*', user.SendMessageW(owner, WM_GETICON, 0, 0)) or nil
+    local icon = owner ~= nil and ffi.cast('void*', user.SendMessageW(owner, WM_GETICON, 0, 0))
+        or nil
     if icon == nil then
         icon = user.LoadIconW(nil, ffi.cast('const uint16_t*', IDI_APPLICATION))
     end

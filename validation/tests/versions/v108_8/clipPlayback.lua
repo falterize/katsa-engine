@@ -28,7 +28,10 @@ end
 function Module.run(tester)
     local ranged = track({ startTime = 0.5, endTime = 1.5, timePosition = 1.4 })
     ranged:advance(0.3)
-    tester:check(near(ranged.timePosition, 0.7), 'A looped track wraps inside its start and end time')
+    tester:check(
+        near(ranged.timePosition, 0.7),
+        'A looped track wraps inside its start and end time'
+    )
 
     local bouncing = track({ loopMode = 'PingPong', timePosition = 1.8 })
     bouncing:advance(0.4)
@@ -38,15 +41,33 @@ function Module.run(tester)
 
     local once = track({ looped = false, startTime = 0.5, endTime = 1, timePosition = 0.9 })
     once:advance(1)
-    tester:check(near(once.timePosition, 1) and once.state == 'Paused', 'A one-shot track stops at its end time')
+    tester:check(
+        near(once.timePosition, 1) and once.state == 'Paused',
+        'A one-shot track stops at its end time'
+    )
 
-    local leaf = Animation.new({ clip = 'Walk', playMode = 'Backward', stretch = 2, startTime = 0.5, endTime = 1.5 })
+    local leaf = Animation.new({
+        clip = 'Walk',
+        playMode = 'Backward',
+        stretch = 2,
+        startTime = 0.5,
+        endTime = 1.5,
+    })
     leaf.track = track({ speed = leaf.speed, startTime = 0.5, endTime = 1.5 })
-    tester:check(leaf.speed == -2, 'Animation playMode Backward with a stretch gives a negative speed')
+    tester:check(
+        leaf.speed == -2,
+        'Animation playMode Backward with a stretch gives a negative speed'
+    )
     leaf:restart()
-    tester:check(near(leaf.track.timePosition, 1.5) and near(leaf:phase(), 1), 'A backward clip starts at the end of its part')
+    tester:check(
+        near(leaf.track.timePosition, 1.5) and near(leaf:phase(), 1),
+        'A backward clip starts at the end of its part'
+    )
     leaf:setPhase(0.25)
-    tester:check(near(leaf.track.timePosition, 0.75) and near(leaf:remaining(), 0.125), 'Phase and remaining time follow the part and the direction')
+    tester:check(
+        near(leaf.track.timePosition, 0.75) and near(leaf:remaining(), 0.125),
+        'Phase and remaining time follow the part and the direction'
+    )
 end
 
 return Module

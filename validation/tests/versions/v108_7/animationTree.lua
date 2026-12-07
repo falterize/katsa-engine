@@ -23,10 +23,12 @@ local function fakeAnimator(durations)
             state = 'Stopped',
         }
         function track:range()
-            return self.startTime or 0, math.min(self.endTime or self.clip.duration, self.clip.duration)
+            return self.startTime or 0,
+                math.min(self.endTime or self.clip.duration, self.clip.duration)
         end
         function track:play(_, speed, weight)
-            self.speed, self.weight, self.state = speed or self.speed, weight or self.weight, 'Playing'
+            self.speed, self.weight, self.state =
+                speed or self.speed, weight or self.weight, 'Playing'
         end
         function track:resume()
             self.state = 'Playing'
@@ -107,7 +109,10 @@ function Tests.run(tester)
     )
     tree:set('speed', 3)
     tree:update(1 / 60)
-    tester:check(near(tracks.Run.weight, 1) and tracks.Idle.weight == 0, 'Blend1D clamps at its ends')
+    tester:check(
+        near(tracks.Run.weight, 1) and tracks.Idle.weight == 0,
+        'Blend1D clamps at its ends'
+    )
 
     tree:trigger('jump')
     tree:update(0.1)
@@ -132,7 +137,10 @@ function Tests.run(tester)
     tester:check(near(tracks.Fall.speed, 2), 'TimeScale multiplies the clip speed')
     tree:set('grounded', true)
     tree:update(0.01)
-    tester:check(tree:state() == 'Ground' and tracks.Jump.timePosition == 0, 'Entering a state restarts it')
+    tester:check(
+        tree:state() == 'Ground' and tracks.Jump.timePosition == 0,
+        'Entering a state restarts it'
+    )
 
     local plane = fakeAnimator(DURATIONS)
     local blend = Tree.new(plane, {
@@ -154,7 +162,10 @@ function Tests.run(tester)
     blend:update(1 / 60)
     tester:check(near(plane.tracks.Walk.weight, 1), 'Blend2D at a clip point plays that clip alone')
     blend:destroy()
-    tester:check(plane.tracks.Walk.destroyed and #plane.controllers == 0, 'Destroying a tree frees its tracks')
+    tester:check(
+        plane.tracks.Walk.destroyed and #plane.controllers == 0,
+        'Destroying a tree frees its tracks'
+    )
 
     -- Retargeting: names differ by prefix, rests and bone lengths differ.
     local source = skeleton({ 'mixamorig:Hips', 'mixamorig:Spine' }, zRotation(0), 1)
@@ -183,7 +194,8 @@ function Tests.run(tester)
     local expected = zRotation(120)
     tester:check(
         result.channels[1].node == target.nodes[2]
-            and near(q[3], expected[3]) and near(q[4], expected[4]),
+            and near(q[3], expected[3])
+            and near(q[4], expected[4]),
         'Retargeting moves rotations onto the target rest pose'
     )
     tester:check(
@@ -192,9 +204,15 @@ function Tests.run(tester)
     )
     local lonely = skeleton({ 'Tail', 'Fin' }, zRotation(0), 1)
     local refused, message = Retarget.clip(clip, lonely)
-    tester:check(refused == nil and message:find('boneMap'), 'A clip with no matching bones is refused')
+    tester:check(
+        refused == nil and message:find('boneMap'),
+        'A clip with no matching bones is refused'
+    )
     local mapped = Retarget.clip(clip, lonely, { boneMap = { ['mixamorig:Spine'] = 'Fin' } })
-    tester:check(mapped and mapped.channels[1].node == lonely.nodes[2], 'boneMap pairs bones by hand')
+    tester:check(
+        mapped and mapped.channels[1].node == lonely.nodes[2],
+        'boneMap pairs bones by hand'
+    )
 
     local Animator = require('source.engine.nodes').getClass('Animator')
     local host = setmetatable({ model = target }, { __index = Animator })
@@ -210,7 +228,8 @@ function Tests.run(tester)
     local World3D = require('source.engine.world.world')
     local Models = require('source.engine.import.models')
     local resources = Resources.new(require('validation.tests.fixtures.manifest'))
-    local world = World3D.new(resources, require('source.engine.graphics.lighting.defaults').create())
+    local world =
+        World3D.new(resources, require('source.engine.graphics.lighting.defaults').create())
     local asset = Models.load('assets/models/characters/player.glb', resources)
     local _, root = Models.instantiate(world, asset, { name = 'Hero' })
     local node = world:create('AnimationTree', {
@@ -232,9 +251,15 @@ function Tests.run(tester)
             walking = walking + 1
         end
     end
-    tester:check(walking == 1 and node:get('speed') == 1, 'AnimationTree drives the real tracks of a model')
+    tester:check(
+        walking == 1 and node:get('speed') == 1,
+        'AnimationTree drives the real tracks of a model'
+    )
     node:destroy()
-    tester:check(#heroAnimator.controllers == 0, 'Destroying the node detaches it from the Animator')
+    tester:check(
+        #heroAnimator.controllers == 0,
+        'Destroying the node detaches it from the Animator'
+    )
 
     tester:check(
         Schema.keys(require('source.engine.nodes').getClass('AnimationTree'), {}) ~= nil

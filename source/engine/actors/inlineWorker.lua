@@ -12,7 +12,7 @@ InlineWorker.__index = InlineWorker
 local SLICE_MS = 4
 
 local function copy(value)
-    return value == nil and nil or buffer.decode(buffer.encode({ value })) [1]
+    return value == nil and nil or buffer.decode(buffer.encode({ value }))[1]
 end
 
 -- options: script (Lua text), scriptName, name, args, modules ({ name = source }).

@@ -78,10 +78,7 @@ function Module.run(self)
             s.followCar and s.followCar.max < 1e-3,
             'the host stand-in of another driver sits where that car is drawn' .. label
         )
-        self:check(
-            s.speed and s.speed.max > 0.05,
-            'the car moves during the measurement'
-        )
+        self:check(s.speed and s.speed.max > 0.05, 'the car moves during the measurement')
     end
     host.input.actions.keys.up = nil
     self.remote.throttle = 0

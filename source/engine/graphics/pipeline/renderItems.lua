@@ -70,7 +70,9 @@ function RenderItems.install(Renderer)
         if o.ribbonKind then
             local before = self.world.ribbons.stats.rendered
             self.world.ribbons:draw(self.camera, o)
-            self.stats.mainTriangles = self.stats.mainTriangles + self.world.ribbons.stats.rendered - before
+            self.stats.mainTriangles = self.stats.mainTriangles
+                + self.world.ribbons.stats.rendered
+                - before
             return
         end
         local s, g = self:bindMaterial(o), katsa.graphics
@@ -183,7 +185,11 @@ function RenderItems.install(Renderer)
         if s:hasUniform('debugWireframe') then
             s:send('debugWireframe', false)
         end
-        require('source.engine.components.media.image').bindUV(s, o._surfaceAppearance or o, o.image)
+        require('source.engine.components.media.image').bindUV(
+            s,
+            o._surfaceAppearance or o,
+            o.image
+        )
         require('source.engine.graphics.shaders.systemLayers').bind(s, o)
         self:sendDecal(s)
         require('source.engine.animation.skeleton.skinning').bind(s, o)

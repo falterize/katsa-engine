@@ -31,7 +31,8 @@ function Systems.discover(scene, context, state, settings)
             filename:match('%.lua$')
             and katsa.filesystem.getInfo(folder .. '/' .. filename, 'file')
         then
-            local name = assert(filename:match('^([%w_]+)%.lua$'), 'Invalid system module: ' .. filename)
+            local name =
+                assert(filename:match('^([%w_]+)%.lua$'), 'Invalid system module: ' .. filename)
             local own = settings[name] or { order = 100, enabled = true }
             entries[#entries + 1] = { name = name, settings = own, order = own.order or 100 }
         end

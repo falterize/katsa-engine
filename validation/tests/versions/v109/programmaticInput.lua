@@ -16,7 +16,10 @@ function Module.run(self)
     katsa.keyboard.press('f9')
     local events = drain()
     self:check(katsa.keyboard.isDown('f9'), 'A pressed key reads as down')
-    self:check(events[1] and events[1][1] == 'keypressed' and events[1][2] == 'f9', 'press() queues keypressed')
+    self:check(
+        events[1] and events[1][1] == 'keypressed' and events[1][2] == 'f9',
+        'press() queues keypressed'
+    )
     katsa.keyboard.release('f9')
     events = drain()
     self:check(not katsa.keyboard.isDown('f9'), 'A released key reads as up')
@@ -25,7 +28,10 @@ function Module.run(self)
     katsa.keyboard.tap('f9')
     self:check(katsa.keyboard.isDown('f9'), 'A tapped key is down for the rest of the frame')
     events = drain()
-    self:check(not katsa.keyboard.isDown('f9') and events[#events][1] == 'keyreleased', 'and released at the next pump')
+    self:check(
+        not katsa.keyboard.isDown('f9') and events[#events][1] == 'keyreleased',
+        'and released at the next pump'
+    )
 
     katsa.mouse.click(100, 80)
     events = drain()
@@ -33,7 +39,10 @@ function Module.run(self)
     for _, event in ipairs(events) do
         names[#names + 1] = event[1]
     end
-    self:check(table.concat(names, ',') == 'mousemoved,mousepressed,mousereleased', 'click() moves, presses and releases: ' .. table.concat(names, ','))
+    self:check(
+        table.concat(names, ',') == 'mousemoved,mousepressed,mousereleased',
+        'click() moves, presses and releases: ' .. table.concat(names, ',')
+    )
     local pressed = events[2]
     self:check(pressed[2] == 100 and pressed[3] == 80, 'The press carries the given point')
     self:check(not katsa.mouse.isDown(1), 'The button is up after the click')

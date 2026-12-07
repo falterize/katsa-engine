@@ -93,7 +93,8 @@ local function createNode(world, entry, parent, automatic)
         end
         settings.parent = parent
         settings.name = importName(world, name)
-        local _, root = Models.instantiate(world, Models.load(entry.model.path, world.resources), settings)
+        local _, root =
+            Models.instantiate(world, Models.load(entry.model.path, world.resources), settings)
         node = root
         for key, value in pairs(properties) do
             node[key] = value

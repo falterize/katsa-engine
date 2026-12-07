@@ -66,10 +66,7 @@ function Module.run(self)
     ball.velocity = { 30, 0 }
     self:check(near(ball.velocity[1], 30), 'Body2D velocity reads and writes the solver')
     local hit2 = ui:raycast({ 100, 100 }, { 300, 100 })
-    self:check(
-        hit2 and hit2.node == wall,
-        'World2D raycast returns the hit node'
-    )
+    self:check(hit2 and hit2.node == wall, 'World2D raycast returns the hit node')
     release()
 end
 

@@ -4,9 +4,18 @@ local Module = {}
 function Module.run(self)
     local Voice = require('game.scenes.multiplayerCars.scripts.game.voice')
     local chain = {}
-    chain.unreliable = function() return chain end
-    chain.onClient = function() return chain end
-    local client = { client = { remote = function() return chain end } }
+    chain.unreliable = function()
+        return chain
+    end
+    chain.onClient = function()
+        return chain
+    end
+    local client =
+        { client = {
+            remote = function()
+                return chain
+            end,
+        } }
     local opened = 0
     local real = katsa.audio.openCapture
     katsa.audio.openCapture = function()

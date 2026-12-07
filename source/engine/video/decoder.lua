@@ -54,8 +54,8 @@ function Decoder.plan(path)
     end
     return nil,
         reason
-            and ('No decoder for this video format: ' .. reason .. ' (only Ogg Theora .ogv plays without it)')
-        or 'Only Ogg Theora .ogv plays without a video decoder plugin (see docs/guides/ui/video.md)'
+                and ('No decoder for this video format: ' .. reason .. ' (only Ogg Theora .ogv plays without it)')
+            or 'Only Ogg Theora .ogv plays without a video decoder plugin (see docs/guides/ui/video.md)'
 end
 
 function Decoder.open(path, options)

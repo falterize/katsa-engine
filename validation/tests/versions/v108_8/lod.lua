@@ -20,13 +20,19 @@ function Module.run(self)
     local distance = LodSelect.thresholds('Distance', 3, {}, 2)
     local screen = LodSelect.thresholds('ScreenSize', 3, {}, 2)
     self:check(
-        distance[1] == 12 and distance[2] == 30 and #distance == 2
-            and screen[1] == 0.3 and screen[2] == 0.12 and #screen == 2,
+        distance[1] == 12
+            and distance[2] == 30
+            and #distance == 2
+            and screen[1] == 0.3
+            and screen[2] == 0.12
+            and #screen == 2,
         'Default thresholds follow the radius (distance) or are fixed fractions (screen size)'
     )
     local given = LodSelect.thresholds('Distance', 3, LodSelect.parse('20, 0, 90'), 2)
     self:check(
-        given[1] == 20 and given[2] == 30 and given[3] == 90
+        given[1] == 20
+            and given[2] == 30
+            and given[3] == 90
             and LodSelect.format(LodSelect.parse({ 5, 10.5 })) == '5, 10.5',
         'Given thresholds win, a 0 falls back to the default, the last one hides; lists parse and print'
     )
@@ -87,7 +93,10 @@ function Module.run(self)
         'ScreenSize mode follows how big the group looks, not how far it is'
     )
     group.forceLevel = 1
-    self:check(levelAt(group, world, camera, -3) == 1, 'forceLevel pins a level for tests and tools')
+    self:check(
+        levelAt(group, world, camera, -3) == 1,
+        'forceLevel pins a level for tests and tools'
+    )
     group.forceLevel = -1
     group.bias = 4
     self:check(
@@ -103,34 +112,47 @@ function Module.run(self)
         return false
     end
     self:check(
-        shown(group, 'screenSizes') and not shown(group, 'distances') and shown(group, 'level')
+        shown(group, 'screenSizes')
+            and not shown(group, 'distances')
+            and shown(group, 'level')
             and shown(group, 'bias'),
         'The inspector lists the thresholds of the current mode, the bias and the level shown'
     )
     local clone = group:clone({ name = 'TreeCopy' })
     self:check(
-        clone.mode == 'ScreenSize' and clone.screenSizes == group.screenSizes and #clone.children == 3,
+        clone.mode == 'ScreenSize'
+            and clone.screenSizes == group.screenSizes
+            and #clone.children == 3,
         'A LODGroup clones with its settings and levels'
     )
 
     -- A model file whose node names carry -lodN becomes LODGroups on import.
     local base, level = AutoLod.parse('Rock-LOD2.001')
     self:check(
-        base == 'Rock' and level == 2 and AutoLod.parse('Rock') == nil and AutoLod.parse('-lod1') == nil,
+        base == 'Rock'
+            and level == 2
+            and AutoLod.parse('Rock') == nil
+            and AutoLod.parse('-lod1') == nil,
         'parse reads -lodN case-insensitively, ignores Blender copy suffixes and plain names'
     )
     local path = 'validation/tests/fixtures/models/lod.glb'
     local model = Models.load(path, world.resources)
-    local _, root = Models.instantiate(world, model, { name = 'Lab', lod = { distances = '8, 20' } })
+    local _, root =
+        Models.instantiate(world, model, { name = 'Lab', lod = { distances = '8, 20' } })
     local rockGroup, bodyGroup = root:find('RockLOD'), root:find('BodyLOD')
     self:check(
-        #model.lodGroups == 2 and rockGroup and bodyGroup and #rockGroup.children == 3
+        #model.lodGroups == 2
+            and rockGroup
+            and bodyGroup
+            and #rockGroup.children == 3
             and #bodyGroup.children == 2,
         'Nodes named <name>, <name>-lod1 ... are collected into one LODGroup per name'
     )
     self:check(
-        rockGroup.distances == '8, 20' and rockGroup.children[1].visible
-            and not rockGroup.children[2].visible and not rockGroup.children[3].visible,
+        rockGroup.distances == '8, 20'
+            and rockGroup.children[1].visible
+            and not rockGroup.children[2].visible
+            and not rockGroup.children[3].visible,
         'Import settings reach the group and only the most detailed level shows before a camera chooses'
     )
     rockGroup.forceLevel = 2
@@ -139,9 +161,15 @@ function Module.run(self)
         rockGroup.children[3].visible and not rockGroup.children[1].visible,
         'A model level can be shown on its own'
     )
-    local _, flat =
-        Models.instantiate(world, Models.load(path, world.resources), { name = 'Flat', lod = false })
-    self:check(flat:find('RockLOD') == nil and flat:find('Flat.Rock') ~= nil, 'lod = false skips the grouping')
+    local _, flat = Models.instantiate(
+        world,
+        Models.load(path, world.resources),
+        { name = 'Flat', lod = false }
+    )
+    self:check(
+        flat:find('RockLOD') == nil and flat:find('Flat.Rock') ~= nil,
+        'lod = false skips the grouping'
+    )
 
     -- Both skinned levels use the one skeleton: the clip bends the same joint whichever is shown.
     local tip
@@ -165,7 +193,9 @@ function Module.run(self)
     end
     local second = bend()
     self:check(
-        bodyGroup.children[2].visible and first ~= still and second ~= first
+        bodyGroup.children[2].visible
+            and first ~= still
+            and second ~= first
             and bodyGroup.children[1].skin.definition == bodyGroup.children[2].skin.definition,
         'Skinned levels share one skeleton: the animation keeps playing when the level changes'
     )

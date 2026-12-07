@@ -59,7 +59,8 @@ function Editor.draw(ig, scene, host, dialog)
         Dialog.touch(scene)
     end
 
-    local changed, picked = ig.combo('Interpolation', interpolation == 'Curve' and 2 or 1, { 'Linear', 'Curve' })
+    local changed, picked =
+        ig.combo('Interpolation', interpolation == 'Curve' and 2 or 1, { 'Linear', 'Curve' })
     if changed then
         points.interpolation = picked == 2 and 'Curve' or 'Linear'
         interpolation = points.interpolation
@@ -86,7 +87,12 @@ function Editor.draw(ig, scene, host, dialog)
             if channel > 1 then
                 ig.sameLine()
             end
-            if ig.radio(('Plot %s##c%d'):format(labels[channel], channel), dialog.channel == channel) then
+            if
+                ig.radio(
+                    ('Plot %s##c%d'):format(labels[channel], channel),
+                    dialog.channel == channel
+                )
+            then
                 dialog.channel = channel
             end
         end
@@ -94,7 +100,17 @@ function Editor.draw(ig, scene, host, dialog)
     dialog.channel = math.min(dialog.channel, dimensions)
 
     local width = ig.available()
-    local selected, edited = CurveGraph.draw(ig, dialog.graph, points, interpolation, dialog.channel, dialog.selected, width, 190, scale)
+    local selected, edited = CurveGraph.draw(
+        ig,
+        dialog.graph,
+        points,
+        interpolation,
+        dialog.channel,
+        dialog.selected,
+        width,
+        190,
+        scale
+    )
     dialog.selected = selected
     if edited then
         touched()
@@ -105,7 +121,8 @@ function Editor.draw(ig, scene, host, dialog)
     local point = points[dialog.selected]
     ig.text('Point %d / %d', dialog.selected, #points)
     local shown = point.time * scale
-    local moved, typed = ig.dragFloat(seconds and 'Time (s)' or 'Time 0..1', shown, 0.005 * scale, 0, 0, '%.4f')
+    local moved, typed =
+        ig.dragFloat(seconds and 'Time (s)' or 'Time 0..1', shown, 0.005 * scale, 0, 0, '%.4f')
     if moved then
         Dialog.attempt(dialog, function()
             local time = typed / scale
@@ -124,7 +141,8 @@ function Editor.draw(ig, scene, host, dialog)
     for channel = 1, dimensions do
         local current = Array.is(point.value) and point.value[channel] or point.value
         local label = dimensions == 1 and 'Value' or labels[channel]
-        local edit, number = ig.dragFloat(label .. '##value' .. channel, current, 0.01, 0, 0, '%.4f')
+        local edit, number =
+            ig.dragFloat(label .. '##value' .. channel, current, 0.01, 0, 0, '%.4f')
         if edit and number == number and math.abs(number) < math.huge then
             if dimensions == 1 then
                 point.value = number
@@ -137,15 +155,18 @@ function Editor.draw(ig, scene, host, dialog)
     ig.separator()
 
     ig.setNextItemWidth(120)
-    local timeEdit, newTime = ig.dragFloat('New point time', dialog.newTime * scale, 0.005 * scale, 0, 0, '%.3f')
+    local timeEdit, newTime =
+        ig.dragFloat('New point time', dialog.newTime * scale, 0.005 * scale, 0, 0, '%.3f')
     if timeEdit then
         dialog.newTime = newTime / scale
     end
     ig.sameLine()
     if ig.button('+ Add point') then
-        if Dialog.attempt(dialog, function()
-            dialog.selected = Model.insert(points, dialog.newTime, interpolation)
-        end) then
+        if
+            Dialog.attempt(dialog, function()
+                dialog.selected = Model.insert(points, dialog.newTime, interpolation)
+            end)
+        then
             -- The next point goes into the longest gap.
             local longest = -1
             for i = 1, #points - 1 do
@@ -161,21 +182,25 @@ function Editor.draw(ig, scene, host, dialog)
     if seconds then
         ig.sameLine()
         if ig.button('+ Add at end') then
-            if Dialog.attempt(dialog, function()
-                local step = math.max(0.5, target.playbackTime * 0.25)
-                Timeline.setDuration(target, target.playbackTime + step)
-                dialog.selected = Model.append(points)
-            end) then
+            if
+                Dialog.attempt(dialog, function()
+                    local step = math.max(0.5, target.playbackTime * 0.25)
+                    Timeline.setDuration(target, target.playbackTime + step)
+                    dialog.selected = Model.append(points)
+                end)
+            then
                 touched()
             end
         end
     end
     ig.sameLine()
     if ig.button('Delete selected') then
-        if Dialog.attempt(dialog, function()
-            Model.remove(points, dialog.selected)
-            dialog.selected = math.max(1, dialog.selected - 1)
-        end) then
+        if
+            Dialog.attempt(dialog, function()
+                Model.remove(points, dialog.selected)
+                dialog.selected = math.max(1, dialog.selected - 1)
+            end)
+        then
             touched()
         end
     end
@@ -183,7 +208,12 @@ function Editor.draw(ig, scene, host, dialog)
     ig.separator()
     for index, item in ipairs(points) do
         ig.pushID(index)
-        if ig.selectable(('Point %d   t = %.4f%s'):format(index, item.time * scale, seconds and ' s' or ''), index == dialog.selected) then
+        if
+            ig.selectable(
+                ('Point %d   t = %.4f%s'):format(index, item.time * scale, seconds and ' s' or ''),
+                index == dialog.selected
+            )
+        then
             dialog.selected = index
         end
         ig.popID()

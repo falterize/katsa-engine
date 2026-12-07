@@ -40,7 +40,12 @@ local function finishPoint(skeleton, segment, start)
         return lerp(boneWorld(skeleton, segment.bone), boneWorld(skeleton, bone), segment.reach)
     end
     local parent = segment.parent
-    local d = parent and { start[1] - parent.start[1], start[2] - parent.start[2], start[3] - parent.start[3] }
+    local d = parent
+            and {
+                start[1] - parent.start[1],
+                start[2] - parent.start[2],
+                start[3] - parent.start[3],
+            }
         or { 0, 0.2, 0 }
     return { start[1] + d[1] * 0.5, start[2] + d[2] * 0.5, start[3] + d[3] * 0.5 }
 end
@@ -122,8 +127,7 @@ function Rig.build(owner, skeleton, layout, settings)
             createJoint(owner, segment, settings)
         else
             local p, c = boneWorld(skeleton, segment.bone), segment.center
-            segment.offsetPosition =
-                { Quat.rotate(inverse, p[1] - c[1], p[2] - c[2], p[3] - c[3]) }
+            segment.offsetPosition = { Quat.rotate(inverse, p[1] - c[1], p[2] - c[2], p[3] - c[3]) }
         end
     end
     return setmetatable({ segments = segments, byName = layout.byName }, Rig)

@@ -26,7 +26,8 @@ function Tests.run(tester)
 
     local mp3 = load('tone.mp3')
     tester:check(
-        mp3:getSampleRate() == 44100 and mp3:getChannelCount() == 1
+        mp3:getSampleRate() == 44100
+            and mp3:getChannelCount() == 1
             and math.abs(mp3:getDuration() - 0.5) < 0.1,
         'MP3 decodes to mono 44.1 kHz of about the right length'
     )
@@ -43,8 +44,14 @@ function Tests.run(tester)
     )
 
     local ok, message = pcall(load, 'tone.opus')
-    tester:check(not ok and tostring(message):find('Opus'), 'Ogg Opus is refused with a clear message')
-    tester:check(not pcall(katsa.sound.newSoundData, 'not audio at all, just text'), 'Unknown data is refused')
+    tester:check(
+        not ok and tostring(message):find('Opus'),
+        'Ogg Opus is refused with a clear message'
+    )
+    tester:check(
+        not pcall(katsa.sound.newSoundData, 'not audio at all, just text'),
+        'Unknown data is refused'
+    )
 end
 
 return Tests

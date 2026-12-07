@@ -61,9 +61,13 @@ function Query.install(Mesh)
                 local heights = self.heights[level]
                 for dz = -ring, ring do
                     for dx = -ring, ring do
-                        if math.max(math.abs(dx), math.abs(dz)) == ring and self:isFree(level, cx + dx, cz + dz) then
+                        if
+                            math.max(math.abs(dx), math.abs(dz)) == ring
+                            and self:isFree(level, cx + dx, cz + dz)
+                        then
                             local id = self.owner[level][self:index(cx + dx, cz + dz)]
-                            local gap = y and math.abs(heights[self:index(cx + dx, cz + dz)] - y) or level
+                            local gap = y and math.abs(heights[self:index(cx + dx, cz + dz)] - y)
+                                or level
                             if id and (not bestGap or gap < bestGap) then
                                 best, bestGap = id, gap
                             end
@@ -118,12 +122,22 @@ function Query.install(Mesh)
                 local bx, bz = self:toWorld(link.ocx, link.ocz)
                 local action = link.link -- nil for a plain floor join
                 portals[#portals + 1] = {
-                    lx = ax, lz = az, rx = ax, rz = az, level = from.level,
-                    link = action, role = action and 'start' or nil,
+                    lx = ax,
+                    lz = az,
+                    rx = ax,
+                    rz = az,
+                    level = from.level,
+                    link = action,
+                    role = action and 'start' or nil,
                 }
                 portals[#portals + 1] = {
-                    lx = bx, lz = bz, rx = bx, rz = bz, level = link.level,
-                    link = action, role = action and 'end' or nil,
+                    lx = bx,
+                    lz = bz,
+                    rx = bx,
+                    rz = bz,
+                    level = link.level,
+                    link = action,
+                    role = action and 'end' or nil,
                 }
             end
         end
@@ -149,7 +163,8 @@ function Query.install(Mesh)
         if start == goal then
             chain = { { id = start.id } }
         else
-            local open, best, came, entry = Heap.new(), { [start.id] = 0 }, {}, { [start.id] = { sx, sz } }
+            local open, best, came, entry =
+                Heap.new(), { [start.id] = 0 }, {}, { [start.id] = { sx, sz } }
             open:push(start.id, distance(sx, sz, gx, gz))
             local closed, expanded = {}, 0
             local limit = options.limit or 4000
@@ -172,7 +187,8 @@ function Query.install(Mesh)
                         if not closed[next] and target then
                             local pay = costOf(areaCosts, target.area, 1)
                             local action = link and link.link and link.link.action or 'walk'
-                            local hop = costOf(actionCosts, action, Query.defaultActionCosts[action] or 1)
+                            local hop =
+                                costOf(actionCosts, action, Query.defaultActionCosts[action] or 1)
                             if pay and hop then
                                 local g = best[id] + distance(here[1], here[2], ax, az) * walk
                                 if link then

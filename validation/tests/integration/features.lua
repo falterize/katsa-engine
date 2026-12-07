@@ -15,8 +15,10 @@ return function(test, scene)
             scene.root:find('World3D/World2D'):layout()
         end
         local x, y = scene.root:find('World3D/World2D'):position(node)
-        x = scene.root:find('World3D/World2D').offsetX + (x + node._width / 2) * scene.root:find('World3D/World2D').scale
-        y = scene.root:find('World3D/World2D').offsetY + (y + node._height / 2) * scene.root:find('World3D/World2D').scale
+        x = scene.root:find('World3D/World2D').offsetX
+            + (x + node._width / 2) * scene.root:find('World3D/World2D').scale
+        y = scene.root:find('World3D/World2D').offsetY
+            + (y + node._height / 2) * scene.root:find('World3D/World2D').scale
         scene.input:press('feature-button', x, y)
         test:check(scene.input.cameraId == nil, name .. ' button captures input before camera')
         scene.input:release('feature-button')
@@ -60,9 +62,18 @@ return function(test, scene)
     local slider = scene.groupSliders.music
     local x, y = scene.root:find('World3D/World2D'):position(slider)
     local sx, sy =
-        scene.root:find('World3D/World2D').offsetX + (x + 12) * scene.root:find('World3D/World2D').scale, scene.root:find('World3D/World2D').offsetY + (y + 24) * scene.root:find('World3D/World2D').scale
+        scene.root:find('World3D/World2D').offsetX
+            + (x + 12) * scene.root:find('World3D/World2D').scale,
+        scene.root:find('World3D/World2D').offsetY
+            + (y + 24) * scene.root:find('World3D/World2D').scale
     scene.input:press('slider', sx, sy)
-    scene.input:move('slider', sx + (slider._width - 24) * 0.25 * scene.root:find('World3D/World2D').scale, sy, 10, 0)
+    scene.input:move(
+        'slider',
+        sx + (slider._width - 24) * 0.25 * scene.root:find('World3D/World2D').scale,
+        sy,
+        10,
+        0
+    )
     test:check(
         close(scene.audio:getGroupVolume('music'), 0.25) and scene.input.cameraId == nil,
         'Mixer slider drags with captured touch and adjusts only music group'

@@ -10,7 +10,10 @@ function Module.run(self)
     local chunk = read('assets/shaders/engine/chunks/depth.glsl')
     local trace = read('assets/shaders/engine/post/ssao.glsl')
     local blur = read('assets/shaders/engine/post/ssaoBlur.glsl')
-    self:check(chunk:find('snapToDepthTexel', 1, true) ~= nil, 'The depth chunk snaps to texel centres')
+    self:check(
+        chunk:find('snapToDepthTexel', 1, true) ~= nil,
+        'The depth chunk snaps to texel centres'
+    )
     self:check(
         trace:find('snapToDepthTexel(targetUV)', 1, true) ~= nil
             and trace:find('quv = snapToDepthTexel(quv)', 1, true) ~= nil,

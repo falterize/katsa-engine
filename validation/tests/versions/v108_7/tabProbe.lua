@@ -43,7 +43,13 @@ function Tests:draw()
     host:draw()
     local t2 = os.clock()
     if (frame >= 120 and frame <= 123) or (frame >= 200 and frame <= 202) then
-        print(('TAB frame %d update %.1f ms draw %.1f ms'):format(frame, (t1 - t0) * 1000, (t2 - t1) * 1000))
+        print(
+            ('TAB frame %d update %.1f ms draw %.1f ms'):format(
+                frame,
+                (t1 - t0) * 1000,
+                (t2 - t1) * 1000
+            )
+        )
     end
     if frame == 230 then
         katsa.event.quit()

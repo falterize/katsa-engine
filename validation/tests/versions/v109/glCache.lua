@@ -48,8 +48,12 @@ vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) {
         { 'VertexPosition', 'float', 2 },
         { 'VertexColor', 'byte', 4 },
     }, {
-        { 0, 0, 255, 0, 0, 255 }, { 4, 0, 255, 0, 0, 255 }, { 0, 8, 255, 0, 0, 255 },
-        { 4, 8, 0, 0, 255, 255 }, { 8, 0, 0, 0, 255, 255 }, { 8, 8, 0, 0, 255, 255 },
+        { 0, 0, 255, 0, 0, 255 },
+        { 4, 0, 255, 0, 0, 255 },
+        { 0, 8, 255, 0, 0, 255 },
+        { 4, 8, 0, 0, 255, 255 },
+        { 8, 0, 0, 0, 255, 255 },
+        { 8, 8, 0, 0, 255, 255 },
     }, 'triangles', 'dynamic')
     local function render()
         katsa.graphics.setCanvas(canvas)
@@ -60,10 +64,16 @@ vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) {
     end
     mesh:setVertexMap({ 1, 2, 3 })
     local image = render()
-    self:check(image:getPixel(1, 4) > 0.9 and image:getPixel(6, 4) < 0.1, 'A mesh draws its first vertex map')
+    self:check(
+        image:getPixel(1, 4) > 0.9 and image:getPixel(6, 4) < 0.1,
+        'A mesh draws its first vertex map'
+    )
     mesh:setVertexMap({ 4, 5, 6 })
     image = render()
-    self:check(image:getPixel(1, 4) < 0.1 and select(3, image:getPixel(6, 4)) > 0.9, 'A new vertex map is drawn after the first draw')
+    self:check(
+        image:getPixel(1, 4) < 0.1 and select(3, image:getPixel(6, 4)) > 0.9,
+        'A new vertex map is drawn after the first draw'
+    )
     mesh:setAttributeEnabled('VertexColor', false)
     image = render()
     self:check(image:getPixel(6, 4) > 0.9, 'A disabled colour attribute falls back to white')

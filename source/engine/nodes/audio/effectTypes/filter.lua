@@ -4,8 +4,8 @@ return {
     effectType = 'filter',
     category = 'tone',
     defaults = {
-    filterType = 'lowpass',
-    highgain = 0.15,
-    lowgain = 1,
+        filterType = 'lowpass',
+        highgain = 0.15,
+        lowgain = 1,
     },
 }

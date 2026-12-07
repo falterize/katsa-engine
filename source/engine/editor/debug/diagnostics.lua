@@ -101,7 +101,8 @@ function D.open(workspace)
     })
     local loading = profile.loading
     if loading and loading.phases and #loading.phases > 0 then
-        local lines = { string.format('Loading %s: %.0f ms', tostring(loading.scene), loading.total or 0) }
+        local lines =
+            { string.format('Loading %s: %.0f ms', tostring(loading.scene), loading.total or 0) }
         for _, phase in ipairs(loading.phases) do
             lines[#lines + 1] = string.format('  %-34s %.1f ms', phase.name, phase.ms)
         end

@@ -107,7 +107,11 @@ return function(T)
         local sane = path ~= nil
         for index = 2, path and #path.points or 0 do
             local a, b = path.points[index - 1], path.points[index]
-            if path.levels[index] == path.levels[index - 1] and math.abs(b[2] - a[2]) > 0.45 * math.max(1, math.sqrt((b[1] - a[1]) ^ 2 + (b[3] - a[3]) ^ 2)) then
+            if
+                path.levels[index] == path.levels[index - 1]
+                and math.abs(b[2] - a[2])
+                    > 0.45 * math.max(1, math.sqrt((b[1] - a[1]) ^ 2 + (b[3] - a[3]) ^ 2))
+            then
                 sane = false
             end
         end
@@ -145,7 +149,8 @@ return function(T)
 
     -- Dents: an impact reported to the server shows on every replica.
     T.check(
-        server:addDent(oneId, serverOne, { x = 0, z = 2.1, nx = 0, nz = -1, speed = 15 }, 1) ~= false,
+        server:addDent(oneId, serverOne, { x = 0, z = 2.1, nx = 0, nz = -1, speed = 15 }, 1)
+            ~= false,
         'carsGame: an impact dents the car'
     )
     run(30)
@@ -168,7 +173,10 @@ return function(T)
     end
     run(60)
     T.check(
-        heard[1] and heard[1].text == 'hello there' and heard[1].name == hostName and heard[1].host == true,
+        heard[1]
+            and heard[1].text == 'hello there'
+            and heard[1].name == hostName
+            and heard[1].host == true,
         'carsGame: a chat line is trimmed, tagged with the sender and [HOST]'
     )
     T.check(#heard <= 5, 'carsGame: chat is rate limited (' .. #heard .. ' lines)')
@@ -189,7 +197,10 @@ return function(T)
             one.client:remote('voice'):fireServer(MuLaw.encode(pcm, #pcm))
         end
         run(40)
-        T.check(listener.speakingSince[sender] ~= nil, 'carsGame: voice packets reach the other players')
+        T.check(
+            listener.speakingSince[sender] ~= nil,
+            'carsGame: voice packets reach the other players'
+        )
         T.check(next(echo.speakingSince) == nil, 'carsGame: the sender does not hear itself')
         one.client:remote('voice'):fireServer(string.rep('x', 5000))
         run(20)
@@ -204,11 +215,17 @@ return function(T)
         one.client:remote('voice'):fireServer(MuLaw.encode(pcm, #pcm))
         run(30)
         local meters = listener:getMeters()
-        T.check(#meters == 1 and meters[1].level > 0.1, 'carsGame: a speaker in range has a voice meter')
+        T.check(
+            #meters == 1 and meters[1].level > 0.1,
+            'carsGame: a speaker in range has a voice meter'
+        )
         listener.positionOf = function()
             return 500, 0, 0
         end
-        T.check(#listener:getMeters() == 0, 'carsGame: speakers beyond the hearing range show no meter')
+        T.check(
+            #listener:getMeters() == 0,
+            'carsGame: speakers beyond the hearing range show no meter'
+        )
     end
 
     -- Nicknames are unique, ignoring case.
@@ -255,7 +272,10 @@ return function(T)
         tool = ok
     end)
     run(30)
-    T.check(tool == true and #server.order == before + 1 and next(server.bots) ~= nil, 'carsGame: the host spawns a bot')
+    T.check(
+        tool == true and #server.order == before + 1 and next(server.bots) ~= nil,
+        'carsGame: the host spawns a bot'
+    )
     one:hostCommand('spawnCar')
     run(30)
     T.check(#server.order == before + 2, 'carsGame: the host spawns a car')
@@ -307,10 +327,7 @@ return function(T)
 
     one:hostCommand('clearCars')
     run(30)
-    T.check(
-        #server.order == 0 and next(server.cars) == nil,
-        'carsGame: the host clears every car'
-    )
+    T.check(#server.order == 0 and next(server.cars) == nil, 'carsGame: the host clears every car')
 
     one:disconnect()
     two:disconnect()

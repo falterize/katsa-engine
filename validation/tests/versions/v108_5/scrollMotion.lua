@@ -28,13 +28,19 @@ function Module.run(self)
     for _ = 1, 20 do
         ui:update(0.016)
     end
-    self:check(released > 90 and frame.scrollY > released + 20, 'touch swipe keeps gliding after release')
+    self:check(
+        released > 90 and frame.scrollY > released + 20,
+        'touch swipe keeps gliding after release'
+    )
 
     local ui2, top = make(self, { overscroll = 0.25, bounceSpeed = 14 })
     ui2:pointer(top, 'press', 100, 50, 'touch1')
     ui2.time = ui2.time + 0.016
     ui2:pointer(top, 'move', 100, 150, 'touch1')
-    self:check(top.scrollY == 0 and top._overY < 0 and top._overY > -50, 'dragging past the start stretches elastically')
+    self:check(
+        top.scrollY == 0 and top._overY < 0 and top._overY > -50,
+        'dragging past the start stretches elastically'
+    )
     ui2:pointer(top, 'release', 100, 150, 'touch1')
     for _ = 1, 120 do
         ui2:update(0.016)

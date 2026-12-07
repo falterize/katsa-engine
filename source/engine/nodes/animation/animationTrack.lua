@@ -150,7 +150,8 @@ function Track:advance(dt)
         self._unfolded = unfolded
         local phase = unfolded % (2 * duration)
         time = from + (phase < duration and phase or 2 * duration - phase)
-        loops = math.floor(unfolded / (2 * duration)) - math.floor((unfolded - dt * self.speed) / (2 * duration))
+        loops = math.floor(unfolded / (2 * duration))
+            - math.floor((unfolded - dt * self.speed) / (2 * duration))
     else
         time = from + (total - from) % duration
     end

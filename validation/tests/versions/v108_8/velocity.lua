@@ -14,7 +14,8 @@ local function build()
     local settings = require('source.engine.graphics.lighting.defaults').create()
     settings.debug.gizmos.enabled, settings.shadows.enabled = false, false
     local world = World3D.new(resources, settings)
-    local camera = world:addCamera({ position = { 0, 0, 0 }, rotation = { 0, 0, 0 }, drawDistance = 800 })
+    local camera =
+        world:addCamera({ position = { 0, 0, 0 }, rotation = { 0, 0, 0 }, drawDistance = 800 })
     world:setCamera(camera)
     world.environment.sky.enabled = false
     world:create('Mesh3D', {
@@ -66,8 +67,10 @@ function Module.run(self)
     local x2, y2 = camera:project(wall)
     vx, vy, mask = at(20, 20)
     self:check(
-        math.abs(vx - (x2 - x1) / WIDTH) < 0.0008 and math.abs(vy - (y2 - y1) / HEIGHT) < 0.0008
-            and vx < -0.005 and mask == 0,
+        math.abs(vx - (x2 - x1) / WIDTH) < 0.0008
+            and math.abs(vy - (y2 - y1) / HEIGHT) < 0.0008
+            and vx < -0.005
+            and mask == 0,
         ('Camera motion gives the velocity of the surfaces behind it (%.4f, expected %.4f)'):format(
             vx,
             (x2 - x1) / WIDTH
@@ -91,7 +94,10 @@ function Module.run(self)
         )
     )
     local wx, _, wm = at(5, 5)
-    self:check(math.abs(wx) < 1e-4 and wm == 0, 'Pixels outside the moving mesh keep the camera velocity')
+    self:check(
+        math.abs(wx) < 1e-4 and wm == 0,
+        'Pixels outside the moving mesh keep the camera velocity'
+    )
 
     -- Frames the cache replays have no motion.
     cube.position = { 0.5, 0, 10 }

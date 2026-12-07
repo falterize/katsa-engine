@@ -77,7 +77,8 @@ function Animator:fitClip(clip, settings)
     local key = options.boneMap or DEFAULT_MAP
     local cached = byClip[key]
     if not cached then
-        local result, message = require('source.engine.animation.retarget').clip(clip, model, options)
+        local result, message =
+            require('source.engine.animation.retarget').clip(clip, model, options)
         assert(result, 'Animation ' .. tostring(clip.name) .. ': ' .. tostring(message))
         cached = result
         byClip[key] = cached

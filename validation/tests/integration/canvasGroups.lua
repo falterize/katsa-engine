@@ -1,8 +1,14 @@
 local UI = require('source.engine.ui')
 return function(test, scene)
     local ui = UI.new(32, 32, scene.resources)
-    local a = ui:labelButton({ size = { 0, 32, 0, 32 }, backgroundColor = { 1, 0, 0 }, zIndex = 2 }, ui.content)
-    local b = ui:labelButton({ size = { 0, 32, 0, 32 }, backgroundColor = { 0, 1, 0 }, zIndex = 1 }, ui.content)
+    local a = ui:labelButton(
+        { size = { 0, 32, 0, 32 }, backgroundColor = { 1, 0, 0 }, zIndex = 2 },
+        ui.content
+    )
+    local b = ui:labelButton(
+        { size = { 0, 32, 0, 32 }, backgroundColor = { 0, 1, 0 }, zIndex = 1 },
+        ui.content
+    )
     test:check(ui:hit(8, 8) == a, 'CanvasGroup zIndex orders drawing and picking consistently')
     a.zIndex = 0
     test:check(ui:hit(8, 8) == b, 'Runtime zIndex edits reorder UI')

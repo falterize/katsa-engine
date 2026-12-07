@@ -36,7 +36,10 @@ function T:draw()
             print(
                 'PROFILE '
                     .. (all and 'Full' or 'Filtered')
-                    .. string.format(' %.3f ms synchronized draw', (katsa.timer.getTime() - t) * 100)
+                    .. string.format(
+                        ' %.3f ms synchronized draw',
+                        (katsa.timer.getTime() - t) * 100
+                    )
             )
             local image = s.renderer.canvas:newImageData()
             if all then

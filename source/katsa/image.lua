@@ -8,10 +8,18 @@ local Image = {}
 
 -- name -> { channels, bytes per channel, kind }
 local formats = {
-    r8 = { 1, 1, 'u8' }, rg8 = { 2, 1, 'u8' }, rgba8 = { 4, 1, 'u8' },
-    r16 = { 1, 2, 'u16' }, rg16 = { 2, 2, 'u16' }, rgba16 = { 4, 2, 'u16' },
-    r16f = { 1, 2, 'f16' }, rg16f = { 2, 2, 'f16' }, rgba16f = { 4, 2, 'f16' },
-    r32f = { 1, 4, 'f32' }, rg32f = { 2, 4, 'f32' }, rgba32f = { 4, 4, 'f32' },
+    r8 = { 1, 1, 'u8' },
+    rg8 = { 2, 1, 'u8' },
+    rgba8 = { 4, 1, 'u8' },
+    r16 = { 1, 2, 'u16' },
+    rg16 = { 2, 2, 'u16' },
+    rgba16 = { 4, 2, 'u16' },
+    r16f = { 1, 2, 'f16' },
+    rg16f = { 2, 2, 'f16' },
+    rgba16f = { 4, 2, 'f16' },
+    r32f = { 1, 4, 'f32' },
+    rg32f = { 2, 4, 'f32' },
+    rgba32f = { 4, 4, 'f32' },
 }
 Image.formats = formats
 
@@ -61,8 +69,13 @@ local function make(width, height, format, buffer)
     local info = formats[format]
     local pixelBytes = info[1] * info[2]
     return setmetatable({
-        _w = width, _h = height, _format = format, _info = info, _pixel = pixelBytes,
-        _bytes = width * height * pixelBytes, _buffer = buffer,
+        _w = width,
+        _h = height,
+        _format = format,
+        _info = info,
+        _pixel = pixelBytes,
+        _bytes = width * height * pixelBytes,
+        _buffer = buffer,
         _view = ffi.cast(viewTypes[info[3]], buffer),
     }, ImageData)
 end
@@ -176,7 +189,9 @@ function ImageData:getPixel(x, y)
             value = raw / 65535
         elseif kind == 'f16' then
             value = halfToFloat(raw)
-        else value = raw end
+        else
+            value = raw
+        end
         out[i] = value
     end
     if channels == 1 then
@@ -239,8 +254,11 @@ function ImageData:paste(source, dx, dy, sx, sy, sw, sh)
                 count = self._w - to
             end
             if count > 0 then
-                ffi.copy(self._buffer + (y * self._w + to) * rowBytes,
-                    source._buffer + ((sy + row) * source._w + from) * rowBytes, count * rowBytes)
+                ffi.copy(
+                    self._buffer + (y * self._w + to) * rowBytes,
+                    source._buffer + ((sy + row) * source._w + from) * rowBytes,
+                    count * rowBytes
+                )
             end
         end
     end

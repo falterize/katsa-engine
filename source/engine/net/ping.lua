@@ -13,7 +13,10 @@ local INTERVAL = 1
 local SMOOTHING = 0.3 -- weight of the newest sample
 
 function Ping.new(interval)
-    return setmetatable({ interval = interval or INTERVAL, timer = 0, value = nil, samples = 0 }, Ping)
+    return setmetatable(
+        { interval = interval or INTERVAL, timer = 0, value = nil, samples = 0 },
+        Ping
+    )
 end
 
 -- True once per interval of accumulated time.

@@ -17,12 +17,18 @@ function Module.run(self)
     for _, row in ipairs(rows) do
         names[#names + 1] = row.key
     end
-    self:check(table.concat(names, ',') == 'enabled,drawCells,drawLinks,drawPaths,drawDistance', 'The inspector lists the pathfinding debug settings: ' .. table.concat(names, ','))
+    self:check(
+        table.concat(names, ',') == 'enabled,drawCells,drawLinks,drawPaths,drawDistance',
+        'The inspector lists the pathfinding debug settings: ' .. table.concat(names, ',')
+    )
     local kinds = {}
     for _, row in ipairs(rows) do
         kinds[row.key] = row.kind
     end
-    self:check(kinds.drawCells == 'boolean' and kinds.drawDistance == 'number', 'Debug settings have editable kinds')
+    self:check(
+        kinds.drawCells == 'boolean' and kinds.drawDistance == 'number',
+        'Debug settings have editable kinds'
+    )
     local Debug = require('source.plugins.pathfinding').Debug
     Debug.setRoute(world, 'bot1', { points = { { 0, 0, 0 } } })
     Debug.setRoute(world, 'bot2', { points = { { 1, 0, 1 } } })

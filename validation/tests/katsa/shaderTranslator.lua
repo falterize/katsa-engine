@@ -24,8 +24,14 @@ vec4 effect(vec4 color, Image tex, vec2 texCoord, vec2 screenCoord) {
         local version = target == 'es' and '#version 300 es' or '#version 330 core'
         T.check(result.vertex:sub(1, #version) == version, target .. ' vertex version header')
         T.check(result.pixel:sub(1, #version) == version, target .. ' pixel version header')
-        T.check(result.vertex:find('#define STAGE_VERTEX 1', 1, true), target .. ' vertex stage define')
-        T.check(result.pixel:find('#define STAGE_PIXEL 1', 1, true), target .. ' pixel stage define')
+        T.check(
+            result.vertex:find('#define STAGE_VERTEX 1', 1, true),
+            target .. ' vertex stage define'
+        )
+        T.check(
+            result.pixel:find('#define STAGE_PIXEL 1', 1, true),
+            target .. ' pixel stage define'
+        )
         T.check(result.vertex:find('#define varying out', 1, true), target .. ' vertex varying')
         T.check(result.pixel:find('#define varying in', 1, true), target .. ' pixel varying')
         T.check(
@@ -46,8 +52,7 @@ vec4 effect(vec4 color, Image tex, vec2 texCoord, vec2 screenCoord) {
             target .. ' pixel keeps the guarded source untouched'
         )
         T.check(
-            result.pixel:find('void main()', 1,
-                true) and result.vertex:find('void main()', 1, true),
+            result.pixel:find('void main()', 1, true) and result.vertex:find('void main()', 1, true),
             target .. ' both stages get a main'
         )
     end

@@ -2,7 +2,8 @@
 local Module = {}
 
 function Module.run(self)
-    local window = katsa.window.create(200, 120, { title = 'Second', x = 50, y = 60, hidden = false })
+    local window =
+        katsa.window.create(200, 120, { title = 'Second', x = 50, y = 60, hidden = false })
     self:check(window ~= nil and window:isOpen(), 'A second window opens on the shared context')
     window:setPosition(80, 90)
     window:setSize(220, 140)
@@ -18,8 +19,16 @@ function Module.run(self)
     self:check(drawn, 'Drawing renders into the second window and returns')
     local mainWidth = katsa.window.getWidth()
     katsa.graphics.clear(0, 0, 0, 1)
-    self:check(katsa.window.getWidth() == mainWidth and katsa.graphics.getWidth() == mainWidth, 'The main window is current again after drawing elsewhere')
-    self:check(not pcall(window.draw, window, function() error('boom') end) and katsa.graphics.getWidth() == mainWidth, 'An error inside draw still restores the main window')
+    self:check(
+        katsa.window.getWidth() == mainWidth and katsa.graphics.getWidth() == mainWidth,
+        'The main window is current again after drawing elsewhere'
+    )
+    self:check(
+        not pcall(window.draw, window, function()
+                error('boom')
+            end) and katsa.graphics.getWidth() == mainWidth,
+        'An error inside draw still restores the main window'
+    )
     window:setOpacity(0.5)
     self:check(window:getOpacity() <= 1, 'Window opacity can be set')
     window:close()
@@ -33,9 +42,17 @@ function Module.run(self)
     self:check(win.isBorderless(), 'The title bar can be removed')
     win.setBorderless(false)
     self:check(not win.isBorderless(), 'The title bar can be restored')
-    self:check(win.isFullscreen() == false and win.getFullscreen() == false and type(win.toggleFullscreen) == 'function', 'Fullscreen is queryable and togglable')
+    self:check(
+        win.isFullscreen() == false
+            and win.getFullscreen() == false
+            and type(win.toggleFullscreen) == 'function',
+        'Fullscreen is queryable and togglable'
+    )
     self:check(win.setTransparent(true) ~= nil, 'Transparency can be requested')
-    self:check(not window:isOpen() and not pcall(window.draw, window, function() end), 'A closed window rejects drawing')
+    self:check(
+        not window:isOpen() and not pcall(window.draw, window, function() end),
+        'A closed window rejects drawing'
+    )
 end
 
 return Module

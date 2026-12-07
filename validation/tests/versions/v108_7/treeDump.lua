@@ -12,7 +12,10 @@ function Tests:update() end
 function Tests:draw()
     self.frame = (self.frame or 0) + 1
     if self.frame == 1 then
-        self.host = require('source.runtime.application').new(self.manager, os.getenv('KATSA_SCENE') or 'physics')
+        self.host = require('source.runtime.application').new(
+            self.manager,
+            os.getenv('KATSA_SCENE') or 'physics'
+        )
         self.host:load()
     end
     self.host:update(1 / 60, 1 / 60)
@@ -22,7 +25,13 @@ function Tests:draw()
         local Tree = require('source.engine.editor.tree.traversal')
         local rows = Tree.rows({ self.host.world._node }, {}, nil, '')
         for _, row in ipairs(rows) do
-            print(('ROW %s%s (%s)'):format(('  '):rep(row.depth), row.node.name or '?', row.node.className or '?'))
+            print(
+                ('ROW %s%s (%s)'):format(
+                    ('  '):rep(row.depth),
+                    row.node.name or '?',
+                    row.node.className or '?'
+                )
+            )
         end
         katsa.event.quit()
     end

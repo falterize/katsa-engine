@@ -40,11 +40,7 @@ local function sync(state, host)
     if not state.fields or now - state.checked > CHECK then
         -- The clock only advances when a check ran; moving it every frame would never let it expire.
         state.checked = now
-        if
-            not state.fields
-            or signature ~= state.signature
-            or parent ~= state.parent
-        then
+        if not state.fields or signature ~= state.signature or parent ~= state.parent then
             state.fields = Inspector.group(Properties.list(target))
             state.signature, state.parent = signature, parent
         end
@@ -140,10 +136,8 @@ local DEFAULT_LABELS = {
 local function vectorRow(ig, scene, state, target, field, value, label)
     if field.colorMaximum then
         local maximum = field.colorMaximum
-        local changed, color = ig.colorEdit3(
-            label,
-            { value[1] / maximum, value[2] / maximum, value[3] / maximum }
-        )
+        local changed, color =
+            ig.colorEdit3(label, { value[1] / maximum, value[2] / maximum, value[3] / maximum })
         if changed then
             for component = 1, 3 do
                 apply(scene, state, target, field, tostring(color[component] * maximum), component)
@@ -335,7 +329,8 @@ function PropertiesTool.draw(ig, scene, state, host)
                     if ig.collapsingHeader(group.name, true) then
                         for _, field in ipairs(group.fields) do
                             -- One broken row (a throwing getter) must not take the frame down.
-                            local ok, err = pcall(fieldRow, ig, scene, state, host, node, target, field)
+                            local ok, err =
+                                pcall(fieldRow, ig, scene, state, host, node, target, field)
                             if not ok then
                                 ig.textColored(1, 0.5, 0.4, 1, '%s: %s', field.key, tostring(err))
                             end

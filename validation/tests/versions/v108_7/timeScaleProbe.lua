@@ -42,15 +42,29 @@ function Tests:draw()
     elseif t == 360 then
         local summary = self.manager.profiler:summary()
         local f = summary.frame
-        print(('TIMESCALE %g  bots %d  frame mean %.1f  p95 %.1f  p99 %.1f  worst %.1f ms'):format(
-            SCALE, BOTS, f.meanMilliseconds, f.p95Milliseconds, f.p99Milliseconds, f.worstMilliseconds))
+        print(
+            ('TIMESCALE %g  bots %d  frame mean %.1f  p95 %.1f  p99 %.1f  worst %.1f ms'):format(
+                SCALE,
+                BOTS,
+                f.meanMilliseconds,
+                f.p95Milliseconds,
+                f.p99Milliseconds,
+                f.worstMilliseconds
+            )
+        )
         table.sort(summary.stages, function(a, b)
             return (a.peakMilliseconds or 0) > (b.peakMilliseconds or 0)
         end)
         for i = 1, math.min(8, #summary.stages) do
             local stage = summary.stages[i]
-            print(('STAGE %-30s mean %6.2f  p95 %6.2f  peak %7.2f ms'):format(stage.name,
-                stage.meanMilliseconds, stage.p95Milliseconds, stage.peakMilliseconds))
+            print(
+                ('STAGE %-30s mean %6.2f  p95 %6.2f  peak %7.2f ms'):format(
+                    stage.name,
+                    stage.meanMilliseconds,
+                    stage.p95Milliseconds,
+                    stage.peakMilliseconds
+                )
+            )
         end
         print('PASSED probe')
         katsa.event.quit()

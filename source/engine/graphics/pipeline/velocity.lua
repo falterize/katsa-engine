@@ -132,11 +132,8 @@ local function cameraPass(renderer, depth, canvas)
     renderer._velocityPost = post
     local camera = renderer.camera
     local shader = Fullscreen.shader(post, renderer, 'velocityCamera')
-    local reprojection = M.multiply(
-        renderer._previousViewProjection,
-        Affine.inverse(camera.view, {}),
-        {}
-    )
+    local reprojection =
+        M.multiply(renderer._previousViewProjection, Affine.inverse(camera.view, {}), {})
     Fullscreen.send(shader, 'reprojection', 'row', reprojection)
     Fullscreen.send(shader, 'projectionScale', { camera.projection[1], camera.projection[6] })
     Fullscreen.send(shader, 'depthRange', { camera.projection[11], camera.projection[12] })
@@ -149,9 +146,7 @@ end
 local function meshShader(renderer)
     local shader = renderer._velocityShader
     if not shader then
-        shader = renderer.resources:own(
-            (Programs.compile('assets/shaders/engine/velocity.glsl'))
-        )
+        shader = renderer.resources:own((Programs.compile('assets/shaders/engine/velocity.glsl')))
         renderer._velocityShader = shader
     end
     return shader

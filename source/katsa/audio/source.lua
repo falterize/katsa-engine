@@ -14,12 +14,25 @@ function Audio.newSource(a, kind)
         data = Sound.newSoundData(a)
     end
     local self = setmetatable({
-        _data = data, _type = kind or 'stream', _looping = false, _volume = 1, _pitch = 1,
-        _position = { 0, 0, 0 }, _velocity = { 0, 0, 0 }, _direction = { 0, 0, 0 },
+        _data = data,
+        _type = kind or 'stream',
+        _looping = false,
+        _volume = 1,
+        _pitch = 1,
+        _position = { 0, 0, 0 },
+        _velocity = { 0, 0, 0 },
+        _direction = { 0, 0, 0 },
         _cone = { 6.2831855, 6.2831855, 0 },
-        _relative = false, _rolloff = 1, _refDistance = 1, _maxDistance = 3.4028235e38,
+        _relative = false,
+        _rolloff = 1,
+        _refDistance = 1,
+        _maxDistance = 3.4028235e38,
         _airAbsorption = 0,
-        _minVolume = 0, _maxVolume = 1, _offset = 0, _state = 'stopped', _effects = {},
+        _minVolume = 0,
+        _maxVolume = 1,
+        _offset = 0,
+        _state = 'stopped',
+        _effects = {},
         _filter = nil,
     }, Methods)
     State.ensureDriver()

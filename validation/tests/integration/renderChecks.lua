@@ -71,7 +71,12 @@ return function(test)
     test:check(r > 0.95 and b < 0.02, 'Depth buffer keeps near object over later far geometry')
     local Material = require('source.engine.graphics.materials.material')
     near.material = Material.new(resources, {
-        shaders = { require('source.engine.graphics.shaders.programs').parse('validation/tests/fixtures/shaders/green.glsl', 'spatial') },
+        shaders = {
+            require('source.engine.graphics.shaders.programs').parse(
+                'validation/tests/fixtures/shaders/green.glsl',
+                'spatial'
+            ),
+        },
     })
     r, g, b = sample()
     test:check(
@@ -86,7 +91,12 @@ return function(test)
     )
     near.transparency = 0
     near.material = Material.new(resources, {
-        shaders = { require('source.engine.graphics.shaders.programs').parse('validation/tests/fixtures/shaders/shift.glsl', 'spatial') },
+        shaders = {
+            require('source.engine.graphics.shaders.programs').parse(
+                'validation/tests/fixtures/shaders/shift.glsl',
+                'spatial'
+            ),
+        },
         uniforms = { shift = 2 },
     })
     r, g, b = sample()
@@ -102,11 +112,7 @@ return function(test)
         world,
         { name = 'DepthTest', position = { 0, 0, 30 }, size = { 100, 100 }, onTop = false }
     )
-    board.ui:create(
-        'Frame',
-        { width = 240, height = 120, color = { 0, 1, 0 } },
-        board.ui.content
-    )
+    board.ui:create('Frame', { width = 240, height = 120, color = { 0, 1, 0 } }, board.ui.content)
     r, g, b = sample()
     test:check(r > 0.95 and g < 0.02, 'Non-OnTop billboard is rejected by depth buffer')
     board.onTop = true

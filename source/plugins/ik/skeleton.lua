@@ -160,7 +160,10 @@ function Skeleton:getLocalPosition(bone)
 end
 
 local function write(self, node, q)
-    assert(not node.matrix, 'IK cannot drive node ' .. tostring(node.name) .. ': authored as a matrix')
+    assert(
+        not node.matrix,
+        'IK cannot drive node ' .. tostring(node.name) .. ': authored as a matrix'
+    )
     local rotation = node.rotation
     rotation[1], rotation[2], rotation[3], rotation[4] = q[1], q[2], q[3], q[4]
     self.version = self.version + 1
@@ -170,7 +173,10 @@ end
 -- the children are edited).
 function Skeleton:setPosition(bone, x, y, z)
     local node = self:resolve(bone)
-    assert(not node.matrix, 'IK cannot drive node ' .. tostring(node.name) .. ': authored as a matrix')
+    assert(
+        not node.matrix,
+        'IK cannot drive node ' .. tostring(node.name) .. ': authored as a matrix'
+    )
     local parent = node.parent and global(self, node.parent)
     if parent then
         x, y, z = M.transform(invertAffine(parent.matrix, {}), x, y, z)

@@ -13,7 +13,8 @@ function Tests:draw()
     self.host = require('source.runtime.application').new(self.manager, 'multiplayerCars')
     self.host:load()
     local scene = self.host
-    local asset = require('source.engine.import.models').load('scene://models/duke69.glb', scene.resources)
+    local asset =
+        require('source.engine.import.models').load('scene://models/duke69.glb', scene.resources)
     for _, part in ipairs(asset.parts) do
         local lo, hi = { 1e9, 1e9, 1e9 }, { -1e9, -1e9, -1e9 }
         for _, v in ipairs(part.geometry.vertices) do
@@ -21,8 +22,17 @@ function Tests:draw()
                 lo[i], hi[i] = math.min(lo[i], v[i]), math.max(hi[i], v[i])
             end
         end
-        print(('PART %-18s x %6.2f..%6.2f  y %6.2f..%6.2f  z %6.2f..%6.2f'):format(
-            part.node.name, lo[1], hi[1], lo[2], hi[2], lo[3], hi[3]))
+        print(
+            ('PART %-18s x %6.2f..%6.2f  y %6.2f..%6.2f  z %6.2f..%6.2f'):format(
+                part.node.name,
+                lo[1],
+                hi[1],
+                lo[2],
+                hi[2],
+                lo[3],
+                hi[3]
+            )
+        )
     end
     katsa.event.quit()
 end

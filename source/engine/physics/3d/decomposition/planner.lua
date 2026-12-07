@@ -72,7 +72,8 @@ local function analyse(grid, region)
             for i = lo[1], hi[1] - 1 do
                 if grid:isFilled(i, j, k) then
                     total = total + 1
-                    local cx, cy, cz = ox + (i + 0.5) * size, oy + (j + 0.5) * size, oz + (k + 0.5) * size
+                    local cx, cy, cz =
+                        ox + (i + 0.5) * size, oy + (j + 0.5) * size, oz + (k + 0.5) * size
                     local a, b, c = sx[i - lo[1]], sy[j - lo[2]], sz[k - lo[3]]
                     counts[1][i - lo[1]] = counts[1][i - lo[1]] + 1
                     counts[2][j - lo[2]] = counts[2][j - lo[2]] + 1
@@ -171,7 +172,11 @@ function Planner.plan(grid, options)
     while #leaves < (options.maxHulls or 8) do
         local pick
         for _, leaf in ipairs(leaves) do
-            if not leaf.final and leaf.concavity > limit and (not pick or leaf.concavity > pick.concavity) then
+            if
+                not leaf.final
+                and leaf.concavity > limit
+                and (not pick or leaf.concavity > pick.concavity)
+            then
                 pick = leaf
             end
         end
@@ -182,8 +187,14 @@ function Planner.plan(grid, options)
         if not cut or cut.score >= pick.concavity * 0.98 then
             pick.final = true -- cutting does not help; keep it as one piece
         else
-            local a = { lo = { pick.lo[1], pick.lo[2], pick.lo[3] }, hi = { pick.hi[1], pick.hi[2], pick.hi[3] } }
-            local b = { lo = { pick.lo[1], pick.lo[2], pick.lo[3] }, hi = { pick.hi[1], pick.hi[2], pick.hi[3] } }
+            local a = {
+                lo = { pick.lo[1], pick.lo[2], pick.lo[3] },
+                hi = { pick.hi[1], pick.hi[2], pick.hi[3] },
+            }
+            local b = {
+                lo = { pick.lo[1], pick.lo[2], pick.lo[3] },
+                hi = { pick.hi[1], pick.hi[2], pick.hi[3] },
+            }
             a.hi[cut.axis], b.lo[cut.axis] = cut.at, cut.at
             a.count, a.concavity = cut.leftCount, cut.leftConcavity
             b.count, b.concavity = cut.rightCount, cut.rightConcavity
@@ -197,7 +208,8 @@ function Planner.plan(grid, options)
             splits = splits + 1
         end
     end
-    return leaves, { voxels = data.count, splits = splits, concavity = root.concavity / totalVolume }
+    return leaves,
+        { voxels = data.count, splits = splits, concavity = root.concavity / totalVolume }
 end
 
 return Planner

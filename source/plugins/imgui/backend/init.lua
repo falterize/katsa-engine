@@ -68,7 +68,14 @@ function Backend:loadFont(path)
     self.fontBytes = bytes
     local config = C.ImFontConfig_ImFontConfig()
     config.FontDataOwnedByAtlas = false
-    C.ImFontAtlas_AddFontFromMemoryTTF(self.io.Fonts, ffi.cast('void*', bytes), #bytes, FONT_SIZE, config, nil)
+    C.ImFontAtlas_AddFontFromMemoryTTF(
+        self.io.Fonts,
+        ffi.cast('void*', bytes),
+        #bytes,
+        FONT_SIZE,
+        config,
+        nil
+    )
     C.ImFontConfig_destroy(config)
 end
 
@@ -124,7 +131,15 @@ function Backend:wantsKeyboard()
     return self.io.WantCaptureKeyboard
 end
 
-for _, name in ipairs({ 'pointerpressed', 'pointermoved', 'pointerreleased', 'mousebutton', 'wheelmoved', 'key', 'textinput' }) do
+for _, name in ipairs({
+    'pointerpressed',
+    'pointermoved',
+    'pointerreleased',
+    'mousebutton',
+    'wheelmoved',
+    'key',
+    'textinput',
+}) do
     Backend[name] = function(self, ...)
         return self.input[name](self.input, ...)
     end

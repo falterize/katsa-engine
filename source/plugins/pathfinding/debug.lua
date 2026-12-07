@@ -55,7 +55,8 @@ local function layoutOf(map)
                 heights[i] = (map:heightAtCell(level, cx, cz) or 0) + 0.05
             end
         end
-        layout.levels[level] = { free = free, heights = heights, stamps = stamps, sx = sx, sy = sy, ys = {} }
+        layout.levels[level] =
+            { free = free, heights = heights, stamps = stamps, sx = sx, sy = sy, ys = {} }
     end
     layouts[map] = layout
     return layout
@@ -79,7 +80,18 @@ function Debug.drawMap(map, camera, settings)
     local orthographic, scale, focal = camera.orthographic, camera.pixelsPerUnit, camera.focal
     local g = katsa.graphics
     local v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12 =
-        view[1], view[2], view[3], view[4], view[5], view[6], view[7], view[8], view[9], view[10], view[11], view[12]
+        view[1],
+        view[2],
+        view[3],
+        view[4],
+        view[5],
+        view[6],
+        view[7],
+        view[8],
+        view[9],
+        view[10],
+        view[11],
+        view[12]
     frame = frame + 1
     for level, grid in ipairs(map.levels) do
         local color = FLOOR_COLORS[(level - 1) % #FLOOR_COLORS + 1]
@@ -205,7 +217,13 @@ function Debug.drawMap(map, camera, settings)
                 for _, target in ipairs(targets) do
                     local tl, tx, tz = map:decode(target[1])
                     local bx, bz = map.levels[tl]:toWorld(tx, tz)
-                    line(camera, a, { bx, (map:heightAtCell(tl, tx, tz) or 0) + 0.1, bz }, { 1, 1, 1 }, 0.9)
+                    line(
+                        camera,
+                        a,
+                        { bx, (map:heightAtCell(tl, tx, tz) or 0) + 0.1, bz },
+                        { 1, 1, 1 },
+                        0.9
+                    )
                 end
             end
         end
@@ -224,7 +242,13 @@ function Debug.drawPaths(node, camera)
             end
             local previous = path.points[index - 1]
             if previous then
-                line(camera, { previous[1], previous[2] + 0.4, previous[3] }, here, { 1, 0.9, 0.2 }, alpha)
+                line(
+                    camera,
+                    { previous[1], previous[2] + 0.4, previous[3] },
+                    here,
+                    { 1, 0.9, 0.2 },
+                    alpha
+                )
             end
         end
     end
@@ -285,7 +309,8 @@ function Debug.drawActionLinks(node, camera, settings)
         if (ax - eye[1]) ^ 2 + (az - eye[3]) ^ 2 < range2 then
             local ay = (mesh:heightAt(link.level, ax, az) or 0) + 0.15
             local by = (mesh:heightAt(link.toLevel, link.bx, link.bz) or 0) + 0.15
-            local color = link.enabled and (ACTION_COLORS[link.action] or OTHER_ACTION) or { 0.5, 0.5, 0.5 }
+            local color = link.enabled and (ACTION_COLORS[link.action] or OTHER_ACTION)
+                or { 0.5, 0.5, 0.5 }
             local lift = math.max(link.arcHeight or 0, 0.2)
             local previous = { ax, ay, az }
             for step = 1, 8 do
@@ -306,7 +331,11 @@ function Debug.drawActionLinks(node, camera, settings)
                 end
             end
             if not link.auto then
-                local x, y = camera:project({ (ax + link.bx) / 2, (ay + by) / 2 + lift + 0.4, (az + link.bz) / 2 })
+                local x, y = camera:project({
+                    (ax + link.bx) / 2,
+                    (ay + by) / 2 + lift + 0.4,
+                    (az + link.bz) / 2,
+                })
                 if x then
                     g.setColor(color[1], color[2], color[3], 1)
                     g.print(link.action, x - 12, y - 6)

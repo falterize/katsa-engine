@@ -132,8 +132,13 @@ function T:draw()
         not off._appearancePending and off._surfaceAppearance,
         'Returning mesh resolves its appearance immediately'
     )
-    local target = s.root:find('World3D/World2D'):scroll({ position = { 0, 0, 0, 0 }, size = { 0, 30, 0, 30 } }, s.root:find('World3D/World2D').content)
-    local nested = s.root:find('World3D/World2D'):scroll({ position = { 0, 0, 0, 100 }, size = { 0, 30, 0, 30 } }, target)
+    local target = s.root:find('World3D/World2D'):scroll(
+        { position = { 0, 0, 0, 0 }, size = { 0, 30, 0, 30 } },
+        s.root:find('World3D/World2D').content
+    )
+    local nested = s.root
+        :find('World3D/World2D')
+        :scroll({ position = { 0, 0, 0, 100 }, size = { 0, 30, 0, 30 } }, target)
     local drawn = 0
     nested.drawSelf = function()
         drawn = drawn + 1

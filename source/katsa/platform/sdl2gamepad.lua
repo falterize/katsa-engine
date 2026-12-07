@@ -34,9 +34,27 @@ local INIT_GAMECONTROLLER = 0x2000
 local EVENT = { AXIS = 0x650, BUTTONDOWN = 0x651, BUTTONUP = 0x652, ADDED = 0x653, REMOVED = 0x654 }
 
 local BUTTONS = {
-    [0] = 'a', 'b', 'x', 'y', 'back', 'guide', 'start', 'leftstick', 'rightstick',
-    'leftshoulder', 'rightshoulder', 'dpup', 'dpdown', 'dpleft', 'dpright', 'misc1',
-    'paddle1', 'paddle2', 'paddle3', 'paddle4', 'touchpad',
+    [0] = 'a',
+    'b',
+    'x',
+    'y',
+    'back',
+    'guide',
+    'start',
+    'leftstick',
+    'rightstick',
+    'leftshoulder',
+    'rightshoulder',
+    'dpup',
+    'dpdown',
+    'dpleft',
+    'dpright',
+    'misc1',
+    'paddle1',
+    'paddle2',
+    'paddle3',
+    'paddle4',
+    'touchpad',
 }
 local AXES = { [0] = 'leftx', 'lefty', 'rightx', 'righty', 'triggerleft', 'triggerright' }
 local SENSORS = { accel = 1, gyro = 2 }
@@ -120,7 +138,11 @@ return function(Platform)
             local event = ffi.cast('SDL_ControllerButtonEvent*', e)
             local name = BUTTONS[event.button]
             if name and self.pads[event.which] then
-                return { t == EVENT.BUTTONDOWN and 'gamepadpressed' or 'gamepadreleased', event.which, name }
+                return {
+                    t == EVENT.BUTTONDOWN and 'gamepadpressed' or 'gamepadreleased',
+                    event.which,
+                    name,
+                }
             end
         elseif t == EVENT.AXIS then
             local event = ffi.cast('SDL_ControllerAxisEvent*', e)

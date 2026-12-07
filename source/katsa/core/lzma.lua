@@ -283,8 +283,10 @@ function Lzma.decode2(input, unpackSize)
             pos = pos + size
             cursor = cursor + 3 + size
         else
-            local size = (band(control, 0x1F) * 65536) + input:byte(cursor + 1) * 256
-                + input:byte(cursor + 2) + 1
+            local size = (band(control, 0x1F) * 65536)
+                + input:byte(cursor + 1) * 256
+                + input:byte(cursor + 2)
+                + 1
             local packed = input:byte(cursor + 3) * 256 + input:byte(cursor + 4) + 1
             local mode = band(rshift(control, 5), 3)
             cursor = cursor + 5

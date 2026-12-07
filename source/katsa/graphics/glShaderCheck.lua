@@ -10,9 +10,20 @@ Check.__index = Check
 local VERTEX, FRAGMENT = 0x8B31, 0x8B30
 local COMPILE_STATUS, LINK_STATUS, INFO_LOG_LENGTH = 0x8B81, 0x8B82, 0x8B84
 local NAMES = {
-    'glCreateShader', 'glShaderSource', 'glCompileShader', 'glGetShaderiv', 'glGetShaderInfoLog',
-    'glDeleteShader', 'glCreateProgram', 'glAttachShader', 'glLinkProgram', 'glGetProgramiv',
-    'glGetProgramInfoLog', 'glDeleteProgram', 'glGetAttribLocation', 'glGetString',
+    'glCreateShader',
+    'glShaderSource',
+    'glCompileShader',
+    'glGetShaderiv',
+    'glGetShaderInfoLog',
+    'glDeleteShader',
+    'glCreateProgram',
+    'glAttachShader',
+    'glLinkProgram',
+    'glGetProgramiv',
+    'glGetProgramInfoLog',
+    'glDeleteProgram',
+    'glGetAttribLocation',
+    'glGetString',
 }
 
 function Check.new(platform)

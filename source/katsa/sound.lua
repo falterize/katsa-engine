@@ -9,7 +9,11 @@ SoundData.__index = SoundData
 
 local function make(samples, rate, bits, channels, frames)
     local self = setmetatable({
-        _buffer = samples, _rate = rate, _bits = bits, _channels = channels, _frames = frames,
+        _buffer = samples,
+        _rate = rate,
+        _bits = bits,
+        _channels = channels,
+        _frames = frames,
     }, SoundData)
     self._size = frames * channels * 2
     return self
@@ -35,8 +39,9 @@ local function decodeWav(data)
         local body = position + 8
         if id == 'fmt ' then
             format = {
-                tag = le16(data,
-                    body), channels = le16(data, body + 2), rate = le32(data, body + 4),
+                tag = le16(data, body),
+                channels = le16(data, body + 2),
+                rate = le32(data, body + 4),
                 bits = le16(data, body + 14),
             }
             if format.tag == 0xFFFE and size >= 26 then
@@ -162,7 +167,11 @@ function Sound.newSoundData(a, b, c, d)
         decoded, message = decodeCompressed(data)
     end
     if not decoded then
-        error(message or 'Could not decode sound data: only Ogg Vorbis, MP3, FLAC and WAV are supported', 2)
+        error(
+            message
+                or 'Could not decode sound data: only Ogg Vorbis, MP3, FLAC and WAV are supported',
+            2
+        )
     end
     return decoded
 end
@@ -212,8 +221,10 @@ end
 
 function SoundData:getSample(i, channel)
     local index = indexOf(self, i, channel)
-    assert(index >= 0 and index < self._frames * self._channels,
-        'Attempt to get out-of-range sample!')
+    assert(
+        index >= 0 and index < self._frames * self._channels,
+        'Attempt to get out-of-range sample!'
+    )
     return self._buffer[index] / 32768
 end
 
@@ -223,8 +234,10 @@ function SoundData:setSample(i, a, b)
         channel, value = a, b
     end
     local index = indexOf(self, i, channel)
-    assert(index >= 0 and index < self._frames * self._channels,
-        'Attempt to set out-of-range sample!')
+    assert(
+        index >= 0 and index < self._frames * self._channels,
+        'Attempt to set out-of-range sample!'
+    )
     self._buffer[index] = math.floor(math.max(-1, math.min(1, value)) * 32767 + 0.5)
 end
 

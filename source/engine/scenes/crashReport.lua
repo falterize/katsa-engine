@@ -7,7 +7,6 @@ local COPY_BYTES = 16384
 local CrashReport = {}
 CrashReport.__index = CrashReport
 
-
 function CrashReport.new(manager, continue)
     local text = katsa.filesystem.read('logs/crash.log')
         or katsa.filesystem.read('logs/previous.log')
@@ -31,7 +30,11 @@ function CrashReport:pointerpressed(id, x, y)
         local tail = #self.text > COPY_BYTES and self.text:sub(-COPY_BYTES) or self.text
         katsa.log.write('log', ('copying %d bytes to the clipboard'):format(#tail), 'crashReport')
         local ok, message = pcall(katsa.system.setClipboardText, tail)
-        katsa.log.write('log', ok and 'copied' or ('copy failed: ' .. tostring(message)), 'crashReport')
+        katsa.log.write(
+            'log',
+            ok and 'copied' or ('copy failed: ' .. tostring(message)),
+            'crashReport'
+        )
         self.copied = ok
     end
 end

@@ -38,10 +38,16 @@ function Tests:draw()
     local dark = button and button.textColor and button.textColor[1]
     node.theme = 'light'
     node:update()
-    self:check(button and button.textColor[1] ~= dark, 'A theme switch changes a styled button text colour')
+    self:check(
+        button and button.textColor[1] ~= dark,
+        'A theme switch changes a styled button text colour'
+    )
     self:check(styler:getTheme() == 'light', 'Editing the theme property switches the theme')
     node:setTheme('dark')
-    self:check(styler:getTheme() == 'dark' and node.theme == 'dark', 'setTheme keeps the property in step')
+    self:check(
+        styler:getTheme() == 'dark' and node.theme == 'dark',
+        'setTheme keeps the property in step'
+    )
     local options = require('source.engine.plugins').require('uiStyler').themeNames()
     self:check(#options == 2, 'The theme property offers the defined themes')
     print('PASSED ' .. self.count .. ' v108.7 UIStyler node checks')

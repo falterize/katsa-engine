@@ -15,10 +15,26 @@ WindowObject.__index = WindowObject
 
 -- Functions of katsa.window that are not about one window.
 local GLOBAL = {
-    setPlatform = true, onModeSet = true, setMode = true, isOpen = true, create = true, get = true,
-    getIds = true, with = true, current = true, deliver = true, close = true, moveWindows = true,
-    getDisplayCount = true, getDisplayBounds = true, getDesktopSize = true, install = true,
-    getWindows = true, broadcast = true, flushMessages = true, getCapabilities = true,
+    setPlatform = true,
+    onModeSet = true,
+    setMode = true,
+    isOpen = true,
+    create = true,
+    get = true,
+    getIds = true,
+    with = true,
+    current = true,
+    deliver = true,
+    close = true,
+    moveWindows = true,
+    getDisplayCount = true,
+    getDisplayBounds = true,
+    getDesktopSize = true,
+    install = true,
+    getWindows = true,
+    broadcast = true,
+    flushMessages = true,
+    getCapabilities = true,
 }
 
 -- Calls that change a window but are not named set*; they chain too.
@@ -159,7 +175,10 @@ function WindowObject:deliverMessages()
             local ok, failure = pcall(receive, self, message)
             if not ok then
                 katsa.log.warn(
-                    ('Window message "%s" failed: %s'):format(tostring(message.name), tostring(failure)),
+                    ('Window message "%s" failed: %s'):format(
+                        tostring(message.name),
+                        tostring(failure)
+                    ),
                     'window'
                 )
             end

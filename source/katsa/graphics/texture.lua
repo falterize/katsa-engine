@@ -11,21 +11,33 @@ local function formatTable()
     local E = Core.enum
     local ubyte, float = E.UNSIGNED_BYTE, E.FLOAT
     return {
-        rgba8 = { E.RGBA8, E.RGBA, ubyte }, normal = { E.RGBA8, E.RGBA, ubyte },
+        rgba8 = { E.RGBA8, E.RGBA, ubyte },
+        normal = { E.RGBA8, E.RGBA, ubyte },
         srgb = { E.SRGB8_ALPHA8, E.RGBA, ubyte },
-        r8 = { E.R8, E.RED, ubyte }, rg8 = { E.RG8, E.RG, ubyte },
-        rgba16f = { E.RGBA16F, E.RGBA, E.HALF_FLOAT }, rgba32f = { E.RGBA32F, E.RGBA, float },
-        r16f = { E.R16F, E.RED, E.HALF_FLOAT }, r32f = { E.R32F, E.RED, float },
+        r8 = { E.R8, E.RED, ubyte },
+        rg8 = { E.RG8, E.RG, ubyte },
+        rgba16f = { E.RGBA16F, E.RGBA, E.HALF_FLOAT },
+        rgba32f = { E.RGBA32F, E.RGBA, float },
+        r16f = { E.R16F, E.RED, E.HALF_FLOAT },
+        r32f = { E.R32F, E.RED, float },
         rg16f = { E.RG16F, E.RG, E.HALF_FLOAT },
         rgb10a2 = { E.RGB10_A2, E.RGBA, E.UNSIGNED_INT_2_10_10_10_REV },
         depth16 = { E.DEPTH_COMPONENT16, E.DEPTH_COMPONENT, E.UNSIGNED_SHORT, depth = true },
         depth24 = { E.DEPTH_COMPONENT24, E.DEPTH_COMPONENT, E.UNSIGNED_INT, depth = true },
         depth32f = { E.DEPTH_COMPONENT32F, E.DEPTH_COMPONENT, float, depth = true },
         depth24stencil8 = {
-            E.DEPTH24_STENCIL8, E.DEPTH_STENCIL, E.UNSIGNED_INT_24_8, depth = true, stencil = true,
+            E.DEPTH24_STENCIL8,
+            E.DEPTH_STENCIL,
+            E.UNSIGNED_INT_24_8,
+            depth = true,
+            stencil = true,
         },
         depth32fstencil8 = {
-            E.DEPTH32F_STENCIL8, E.DEPTH_STENCIL, 0x8DAD, depth = true, stencil = true,
+            E.DEPTH32F_STENCIL8,
+            E.DEPTH_STENCIL,
+            0x8DAD,
+            depth = true,
+            stencil = true,
         },
         stencil8 = { E.STENCIL_INDEX8, 0x1901, ubyte, stencil = true, renderbufferOnly = true },
     }
@@ -44,7 +56,14 @@ Methods.__index = Methods
 -- Texture statistics -------------------------------------------------------------------------
 
 local bytesPerPixel = {
-    r8 = 1, rg8 = 2, rgba16f = 8, rgba32f = 16, r16f = 2, r32f = 4, rg16f = 4, depth16 = 2,
+    r8 = 1,
+    rg8 = 2,
+    rgba16f = 8,
+    rgba32f = 16,
+    r16f = 2,
+    r32f = 4,
+    rg16f = 4,
+    depth16 = 2,
     stencil8 = 1,
 }
 
@@ -95,32 +114,52 @@ function Methods:_applySampler()
     Core.bindForEdit(self._res.texture)
     local filter = self._filter
     if self._depth then
-        gl.glTexParameteri(E.TEXTURE_2D, E.TEXTURE_MIN_FILTER,
-            filter.min == 'linear' and E.LINEAR or E.NEAREST)
-        gl.glTexParameteri(E.TEXTURE_2D, E.TEXTURE_MAG_FILTER,
-            filter.mag == 'linear' and E.LINEAR or E.NEAREST)
+        gl.glTexParameteri(
+            E.TEXTURE_2D,
+            E.TEXTURE_MIN_FILTER,
+            filter.min == 'linear' and E.LINEAR or E.NEAREST
+        )
+        gl.glTexParameteri(
+            E.TEXTURE_2D,
+            E.TEXTURE_MAG_FILTER,
+            filter.mag == 'linear' and E.LINEAR or E.NEAREST
+        )
     else
         gl.glTexParameteri(E.TEXTURE_2D, E.TEXTURE_MIN_FILTER, glMin(filter))
-        gl.glTexParameteri(E.TEXTURE_2D, E.TEXTURE_MAG_FILTER,
-            filter.mag == 'linear' and E.LINEAR or E.NEAREST)
+        gl.glTexParameteri(
+            E.TEXTURE_2D,
+            E.TEXTURE_MAG_FILTER,
+            filter.mag == 'linear' and E.LINEAR or E.NEAREST
+        )
     end
     gl.glTexParameteri(E.TEXTURE_2D, E.TEXTURE_WRAP_S, glWrap(self._wrap[1]))
     gl.glTexParameteri(E.TEXTURE_2D, E.TEXTURE_WRAP_T, glWrap(self._wrap[2]))
     if Core.limits.textureanisotropy > 1 and not self._depth then
-        gl.glTexParameterf(E.TEXTURE_2D, E.TEXTURE_MAX_ANISOTROPY,
-            math.min(filter.anisotropy or 1, Core.limits.textureanisotropy))
+        gl.glTexParameterf(
+            E.TEXTURE_2D,
+            E.TEXTURE_MAX_ANISOTROPY,
+            math.min(filter.anisotropy or 1, Core.limits.textureanisotropy)
+        )
     end
 end
 
 local function newTextureObject(kind, width, height, dpiscale, formatName, msaa)
     local info = assert(lookup(formatName), 'Invalid texture format: ' .. tostring(formatName))
     local self = setmetatable({
-        _kind = kind, _pw = width, _ph = height, _dpi = dpiscale, _formatName = formatName,
+        _kind = kind,
+        _pw = width,
+        _ph = height,
+        _dpi = dpiscale,
+        _formatName = formatName,
         _info = info,
-        _depth = info.depth or false, _msaa = msaa or 0, _mipmaps = 1,
+        _depth = info.depth or false,
+        _msaa = msaa or 0,
+        _mipmaps = 1,
         _filter = {
-            min = Texture.defaultFilter.min, mag = Texture.defaultFilter.mag,
-            anisotropy = Texture.defaultFilter.anisotropy, mipmap = nil,
+            min = Texture.defaultFilter.min,
+            mag = Texture.defaultFilter.mag,
+            anisotropy = Texture.defaultFilter.anisotropy,
+            mipmap = nil,
         },
         _wrap = { 'clamp', 'clamp' },
     }, Methods)
@@ -161,8 +200,14 @@ function Texture.newImage(source, settings)
     local data = dataFrom(source)
     local formatName = data:getFormat()
     assert(lookup(formatName), 'Unsupported image format: ' .. formatName)
-    local self = newTextureObject('image', data:getWidth(), data:getHeight(),
-        settings.dpiscale or 1, formatName, 0)
+    local self = newTextureObject(
+        'image',
+        data:getWidth(),
+        data:getHeight(),
+        settings.dpiscale or 1,
+        formatName,
+        0
+    )
     createStorage(self, data:getPointer())
     self._mipmapsEnabled = settings.mipmaps and true or false
     if settings.mipmaps then
@@ -212,8 +257,10 @@ function Texture.newCanvas(width, height, settings)
     end
     local limit = Core.limits.texturesize
     assert(pw >= 1 and ph >= 1, 'Canvas size must be positive')
-    assert(pw <= limit and ph <= limit,
-        ('Cannot create canvas: size exceeds the maximum texture size (%d)'):format(limit))
+    assert(
+        pw <= limit and ph <= limit,
+        ('Cannot create canvas: size exceeds the maximum texture size (%d)'):format(limit)
+    )
     local formatName = settings.format or 'normal'
     local msaa = math.min(settings.msaa or 0, Core.limits.canvasmsaa)
     if msaa < 2 then
@@ -225,8 +272,10 @@ function Texture.newCanvas(width, height, settings)
     if self._readable == nil then
         self._readable = not self._info.depth
     end
-    assert(not (self._info.depth and self._info.renderbufferOnly and self._readable),
-        'stencil8 canvases cannot be readable')
+    assert(
+        not (self._info.depth and self._info.renderbufferOnly and self._readable),
+        'stencil8 canvases cannot be readable'
+    )
     local gl, E = Core.gl, Core.enum
     local res = { renderbuffers = {}, fbos = {} }
     self._res = res
@@ -236,8 +285,17 @@ function Texture.newCanvas(width, height, settings)
         gl.glGenTextures(1, id)
         res.texture = id[0]
         Core.bindForEdit(res.texture)
-        gl.glTexImage2D(E.TEXTURE_2D, 0, self._info[1], pw, ph, 0, self._info[2], self._info[3],
-            nil)
+        gl.glTexImage2D(
+            E.TEXTURE_2D,
+            0,
+            self._info[1],
+            pw,
+            ph,
+            0,
+            self._info[2],
+            self._info[3],
+            nil
+        )
         if self._depth then
             gl.glTexParameteri(E.TEXTURE_2D, E.TEXTURE_COMPARE_MODE, 0)
         end
@@ -317,8 +375,9 @@ function Methods:_resolve()
     end
     gl.glBindFramebuffer(E.READ_FRAMEBUFFER, res.msaaFbo)
     gl.glBindFramebuffer(E.DRAW_FRAMEBUFFER, res.resolveFbo)
-    local mask = depth and (self._info.stencil and bit.bor(E.DEPTH_BUFFER_BIT,
-        E.STENCIL_BUFFER_BIT) or E.DEPTH_BUFFER_BIT) or E.COLOR_BUFFER_BIT
+    local mask = depth
+            and (self._info.stencil and bit.bor(E.DEPTH_BUFFER_BIT, E.STENCIL_BUFFER_BIT) or E.DEPTH_BUFFER_BIT)
+        or E.COLOR_BUFFER_BIT
     gl.glBlitFramebuffer(0, 0, self._pw, self._ph, 0, 0, self._pw, self._ph, mask, E.NEAREST)
     self._dirty = false
     Core.framebufferChanged()
@@ -345,8 +404,13 @@ function Methods:newImageData(slice, mip, x, y, w, h)
     local res = self._res
     if not res.readFbo then
         res.readFbo = makeFbo(self, function()
-            gl.glFramebufferTexture2D(E.FRAMEBUFFER, E.COLOR_ATTACHMENT0, E.TEXTURE_2D, res.texture,
-                0)
+            gl.glFramebufferTexture2D(
+                E.FRAMEBUFFER,
+                E.COLOR_ATTACHMENT0,
+                E.TEXTURE_2D,
+                res.texture,
+                0
+            )
         end)
         res.fbos[#res.fbos + 1] = res.readFbo
     end
@@ -433,8 +497,14 @@ function Methods:setDepthSampleMode(mode)
         gl.glTexParameteri(E.TEXTURE_2D, E.TEXTURE_COMPARE_MODE, mode and 0x884E or 0)
         if mode then
             local funcs = {
-                less = E.LESS, lequal = E.LEQUAL, greater = E.GREATER, gequal = E.GEQUAL,
-                equal = E.EQUAL, notequal = E.NOTEQUAL, always = E.ALWAYS, never = E.NEVER,
+                less = E.LESS,
+                lequal = E.LEQUAL,
+                greater = E.GREATER,
+                gequal = E.GEQUAL,
+                equal = E.EQUAL,
+                notequal = E.NOTEQUAL,
+                always = E.ALWAYS,
+                never = E.NEVER,
             }
             gl.glTexParameteri(E.TEXTURE_2D, 0x884D, funcs[mode] or E.LEQUAL)
         end

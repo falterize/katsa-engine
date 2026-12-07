@@ -193,7 +193,10 @@ function Curve:pointer(ui, phase, x, y, id)
         local low, high = range(self)
         -- Only the last point of a track that can lengthen (`onExtend`) may go past time 1.
         local extends = index == #self.points and self.onExtend
-        local t = math.max(0, math.min(extends and (self._width - 2 * PAD) / usable(self) or 1, xyTime(self, x)))
+        local t = math.max(
+            0,
+            math.min(extends and (self._width - 2 * PAD) / usable(self) or 1, xyTime(self, x))
+        )
         local v = low + (1 - (y - self._y) / self._height) * (high - low)
         if self.drag.kind then
             local a, b =

@@ -15,7 +15,10 @@ function Module.run(self)
             and LayerPass.mask(scene.world, '') == nil,
         'viewLayers names become the bit mask of those groups (a string or a table)'
     )
-    self:check(not pcall(LayerPass.mask, scene.world, 'NoSuchGroup'), 'An unknown layer group in viewLayers is an error')
+    self:check(
+        not pcall(LayerPass.mask, scene.world, 'NoSuchGroup'),
+        'An unknown layer group in viewLayers is an error'
+    )
 
     local effect = scene.demo.outline
     self:check(effect.viewLayers == 'Outlined', 'The outline shader sees the Outlined group')
@@ -28,10 +31,16 @@ function Module.run(self)
     local passes = scene._ui._layerPasses
     local pass = passes and passes[outlined]
     self:check(
-        pass and pass.color and pass.renderer.layerPass and pass.renderer.shadows == scene.renderer.shadows,
+        pass
+            and pass.color
+            and pass.renderer.layerPass
+            and pass.renderer.shadows == scene.renderer.shadows,
         'The layer pass renders once for the mask and shares the main shadow atlas'
     )
-    self:check(pass.renderer.density <= scene.renderer.density * 0.5 + 1e-6, 'The layer pass runs at half the main density')
+    self:check(
+        pass.renderer.density <= scene.renderer.density * 0.5 + 1e-6,
+        'The layer pass runs at half the main density'
+    )
     scene:release()
 end
 

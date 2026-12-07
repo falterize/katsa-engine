@@ -48,8 +48,10 @@ function Source.beam(node)
     p1[1], p1[2], p1[3] = m1[4], m1[8], m1[12]
     local x0, y0, z0 = normalize(m0[1], m0[5], m0[9])
     local x1, y1, z1 = normalize(m1[1], m1[5], m1[9])
-    c0[1], c0[2], c0[3] = p0[1] + x0 * node.curveSize0, p0[2] + y0 * node.curveSize0, p0[3] + z0 * node.curveSize0
-    c1[1], c1[2], c1[3] = p1[1] + x1 * node.curveSize1, p1[2] + y1 * node.curveSize1, p1[3] + z1 * node.curveSize1
+    c0[1], c0[2], c0[3] =
+        p0[1] + x0 * node.curveSize0, p0[2] + y0 * node.curveSize0, p0[3] + z0 * node.curveSize0
+    c1[1], c1[2], c1[3] =
+        p1[1] + x1 * node.curveSize1, p1[2] + y1 * node.curveSize1, p1[3] + z1 * node.curveSize1
     local segments = math.max(1, math.min(128, math.floor(node.segments * (node._detail or 1))))
     local points = node._points
     local length = Geometry.curve(points, p0, c0, c1, p1, segments, node.width0, node.width1)
@@ -123,7 +125,8 @@ local function readHead(node, live)
             return false
         end
         local m0, m1 = a0:getRenderWorldMatrix(), a1:getRenderWorldMatrix()
-        live.x, live.y, live.z = (m0[4] + m1[4]) * 0.5, (m0[8] + m1[8]) * 0.5, (m0[12] + m1[12]) * 0.5
+        live.x, live.y, live.z =
+            (m0[4] + m1[4]) * 0.5, (m0[8] + m1[8]) * 0.5, (m0[12] + m1[12]) * 0.5
         live.sx, live.sy, live.sz = m0[4] - m1[4], m0[8] - m1[8], m0[12] - m1[12]
         live.width = sqrt(live.sx ^ 2 + live.sy ^ 2 + live.sz ^ 2)
         live.paired = true
@@ -204,7 +207,8 @@ function Source.trail(node, time)
     local points = node._points
     local live = trail.live
     local n = 0
-    local travel = trail.size > 0 and (record(trail, trail.size).travel + distance(live, record(trail, trail.size)))
+    local travel = trail.size > 0
+            and (record(trail, trail.size).travel + distance(live, record(trail, trail.size)))
         or 0
     local distanceFromHead = 0
     local previous

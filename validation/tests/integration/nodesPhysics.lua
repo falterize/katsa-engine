@@ -39,8 +39,10 @@ return function(test)
         size = { 0, 200, 0, 100 },
         canvasSize = { 0, 0, 0, 400 },
     }, ui.content)
-    local button =
-        ui:labelButton({ position = { 0, 10, 0, 220 }, size = { 0, 100, 0, 40 }, text = 'Scroll' }, panel)
+    local button = ui:labelButton(
+        { position = { 0, 10, 0, 220 }, size = { 0, 100, 0, 40 }, text = 'Scroll' },
+        panel
+    )
     ui:create('UICorner', { cornerRadius = 18 }, button)
     ui:layout()
     test:check(
@@ -148,10 +150,7 @@ return function(test)
     body:set({ collisionGroup = 'default', canQuery = false })
     body:teleport({ 0, 60, 0 })
     hit = physics:raycast({ 0, 100, 0 }, { 0, -20, 0 })
-    test:check(
-        hit and hit.node == floor,
-        'canQuery excludes a body independently from rendering'
-    )
+    test:check(hit and hit.node == floor, 'canQuery excludes a body independently from rendering')
     local sphere = Node.new('Mesh3D', { position = { 40, 80, 0 }, size = { 20, 20, 20 } }, world)
     local capsule = Node.new('Mesh3D', { position = { -40, 80, 0 }, size = { 20, 20, 20 } }, world)
     physics:addBody(sphere, { collider = { shape = 'Sphere', radius = 10 }, restitution = 0.5 })

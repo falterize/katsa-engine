@@ -129,7 +129,10 @@ local function stages(ig, summary)
 end
 
 local function errors(ig, journal)
-    if #journal.entries == 0 or not ig.collapsingHeader('Error journal (' .. #journal.entries .. ')') then
+    if
+        #journal.entries == 0
+        or not ig.collapsingHeader('Error journal (' .. #journal.entries .. ')')
+    then
         return
     end
     for index = #journal.entries, 1, -1 do

@@ -34,7 +34,8 @@ end)
 -- options: size (workers, default 1), name.
 function RemotePlanner.new(nav, options)
     options = options or {}
-    local self = setmetatable({ nav = nav, version = nil, pending = 0, searches = 0 }, RemotePlanner)
+    local self =
+        setmetatable({ nav = nav, version = nil, pending = 0, searches = 0 }, RemotePlanner)
     if not nav.snapshot then
         return self
     end

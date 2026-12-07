@@ -74,7 +74,8 @@ local function chooseSource(host, FS, nativeLib)
             and not FS.getInfo('source/engine', 'directory')
         if project or scene then
             if nativeLib.stat('main.lua') ~= 'file' then
-                return nil, 'A project or scene needs the engine to run it: start katsa from the engine folder.'
+                return nil,
+                    'A project or scene needs the engine to run it: start katsa from the engine folder.'
             end
             FS.setSource('.', false)
             local mounts = project and { '_project', '' } or { '_scene' }
@@ -100,7 +101,8 @@ local function chooseSource(host, FS, nativeLib)
 end
 
 -- What a scene run on its own may take from its conf.lua for the application itself.
-local SCENE_APPLICATION_KEYS = { 'identity', 'title', 'window', 'audio', 'modules', 'console', 'externalStorage' }
+local SCENE_APPLICATION_KEYS =
+    { 'identity', 'title', 'window', 'audio', 'modules', 'console', 'externalStorage' }
 
 local function defaultConfig()
     return {
@@ -233,7 +235,9 @@ local function run(host)
         require('source.katsa.host.windowConfig').apply(config, conf)
     end
     katsa.projectConfig = conf
-    for _, flag in ipairs(require('source.katsa.host.windowArguments').apply(config.window, host.args)) do
+    for _, flag in
+        ipairs(require('source.katsa.host.windowArguments').apply(config.window, host.args))
+    do
         report('Ignored the window option ' .. flag .. ': it needs a value of the right form')
     end
     local base = source:match('([^/\\]+)%.[%w]+$') or source:match('([^/\\]+)$') or 'game'
@@ -356,7 +360,11 @@ function Boot.start(host)
     if status ~= 0 and status ~= INTERRUPTED then
         for _, value in ipairs(host.args or {}) do
             if value == '--server' then
-                io.stderr:write('\nThe server stopped (status ', tostring(status), '). Press Enter to close.\n')
+                io.stderr:write(
+                    '\nThe server stopped (status ',
+                    tostring(status),
+                    '). Press Enter to close.\n'
+                )
                 io.stderr:flush()
                 io.read()
                 break

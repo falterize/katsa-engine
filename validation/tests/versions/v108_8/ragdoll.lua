@@ -31,7 +31,10 @@ function Module.run(self)
             collider = child
         end
     end
-    self:check(ragdoll.node:getBody('HandR') and collider, 'Segments have Collider3D children, feet and hands too')
+    self:check(
+        ragdoll.node:getBody('HandR') and collider,
+        'Segments have Collider3D children, feet and hands too'
+    )
     ragdoll:toggle()
     body:update(0)
     self:check(not ragdoll:hips() and body.physics.canCollide, 'Toggling again removes the rig')
@@ -40,7 +43,10 @@ function Module.run(self)
     ragdoll:toggle()
     step(scene, 60 * 5)
     local v = ragdoll:hips().physics:getVelocity({})
-    self:check(math.sqrt(v[1] ^ 2 + v[2] ^ 2 + v[3] ^ 2) < 0.3, 'A ragdoll that fell while running stops sliding')
+    self:check(
+        math.sqrt(v[1] ^ 2 + v[2] ^ 2 + v[3] ^ 2) < 0.3,
+        'A ragdoll that fell while running stops sliding'
+    )
     ragdoll:toggle()
     scene:release()
 end

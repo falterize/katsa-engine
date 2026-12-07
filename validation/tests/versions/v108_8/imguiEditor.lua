@@ -35,7 +35,10 @@ function Module.run(self)
         'With ImGui the legacy header, Debug button and WS tab are hidden'
     )
     scene:emit('immersion', false)
-    self:check(scene.navigation.visible == false, 'Showing the navigation keeps the legacy header hidden')
+    self:check(
+        scene.navigation.visible == false,
+        'Showing the navigation keeps the legacy header hidden'
+    )
 
     host:toggle('explorer')
     host:toggle('properties')
@@ -45,11 +48,16 @@ function Module.run(self)
     self:check(#state.rows > 5, 'The Explorer lists the scene tree')
 
     -- Selecting a node shows its properties; editing goes through Properties.set.
-    local light = find(scene, 'Mesh3D') or find(scene, 'Part3D') or scene.world._node:getDescendants()[1]
+    local light = find(scene, 'Mesh3D')
+        or find(scene, 'Part3D')
+        or scene.world._node:getDescendants()[1]
     host.selection = light
     frames(host)
     local properties = host.state.properties
-    self:check(properties.node == light and #properties.fields > 0, 'Properties follows the selection')
+    self:check(
+        properties.node == light and #properties.fields > 0,
+        'Properties follows the selection'
+    )
     local before = light.name
     local ok = require('source.engine.editor.inspectors.properties').set(
         scene,
@@ -93,11 +101,17 @@ function Module.run(self)
     Properties.set(scene, body, { key = 'bodyType', kind = 'string' }, 'Kinematic')
     host.state.properties.checked = -math.huge
     frames(host, 1)
-    self:check(hadMass and not listed('mass'), 'Switching Body3D to Kinematic updates Properties at once')
+    self:check(
+        hadMass and not listed('mass'),
+        'Switching Body3D to Kinematic updates Properties at once'
+    )
     Properties.set(scene, body, { key = 'bodyType', kind = 'string' }, 'Dynamic')
 
     local text = require('source.plugins.imgui.tools.properties').readOnlyText
-    self:check(text({ 1, 2.5, 0 }, {}) == '1.000, 2.500, 0.000', 'Read-only vectors such as velocity show their numbers')
+    self:check(
+        text({ 1, 2.5, 0 }, {}) == '1.000, 2.500, 0.000',
+        'Read-only vectors such as velocity show their numbers'
+    )
 
     host.selection = light
     frames(host, 2)
@@ -144,7 +158,10 @@ function Module.run(self)
     frames(host, 1)
     local early = ran
     host:draw()
-    self:check(early == 0 and ran == 1, 'A deferred toolbar action runs after the ImGui frame is drawn')
+    self:check(
+        early == 0 and ran == 1,
+        'A deferred toolbar action runs after the ImGui frame is drawn'
+    )
 
     -- Presentation scenes hide the toolbar.
     scene:emit('immersion', true)
@@ -158,7 +175,10 @@ function Module.run(self)
     local labHost = lab:module('editor').imgui
     lab:update(1 / 60, 1 / 60)
     frames(labHost, 3)
-    self:check(labHost.backend.renderer ~= nil, 'The particles Controls window draws rows, checkboxes and sliders')
+    self:check(
+        labHost.backend.renderer ~= nil,
+        'The particles Controls window draws rows, checkboxes and sliders'
+    )
     lab:release()
 
     local physical = Application.new(self.manager, 'physics2D')
@@ -181,11 +201,17 @@ function Module.run(self)
     end)
     frames(physical:module('editor').imgui, 3)
     button:emit('press', button, 0, 0, 'imgui')
-    self:check(presses == 1 and physical:module('editor').imgui.backend.renderer ~= nil, 'The mirrored panel draws and its buttons keep their handlers')
+    self:check(
+        presses == 1 and physical:module('editor').imgui.backend.renderer ~= nil,
+        'The mirrored panel draws and its buttons keep their handlers'
+    )
     -- Tab must not start ImGui keyboard navigation, or the game would lose its keys.
     physical:module('editor').imgui:keypressed('tab')
     frames(physical:module('editor').imgui, 2)
-    self:check(not physical:module('editor').imgui:keypressed('w'), 'A Tab press does not make ImGui swallow later game keys')
+    self:check(
+        not physical:module('editor').imgui:keypressed('w'),
+        'A Tab press does not make ImGui swallow later game keys'
+    )
     physical:release()
     Module.dialogs(self)
 end
@@ -230,7 +256,10 @@ function Module.dialogs(self)
     host:openDialog('groups')
     host:openDialog('shaderLayers')
     frames(host, 3)
-    self:check(#host.dialogs == 4 and host.open ~= nil, 'Goals, groups and shader layers draw without errors')
+    self:check(
+        #host.dialogs == 4 and host.open ~= nil,
+        'Goals, groups and shader layers draw without errors'
+    )
 
     local stops = { { time = 0, color = { 1, 0, 0 } }, { time = 1, color = { 0, 0, 1 } } }
     local holder = { className = 'Ramp', colorStops = stops, destroyed = false }

@@ -11,17 +11,11 @@ local BodyMotion = {}
 
 function BodyMotion.install(Physics, Body3D)
     function Body3D:applyForceAt(value, position)
-        self.raw:applyForce(
-            vec(value, 1 / self.space.units),
-            vec(position, 1 / self.space.units)
-        )
+        self.raw:applyForce(vec(value, 1 / self.space.units), vec(position, 1 / self.space.units))
     end
 
     function Body3D:applyImpulseAt(value, position)
-        self.raw:applyImpulse(
-            vec(value, 1 / self.space.units),
-            vec(position, 1 / self.space.units)
-        )
+        self.raw:applyImpulse(vec(value, 1 / self.space.units), vec(position, 1 / self.space.units))
     end
 
     function Body3D:setAngularVelocity(value)

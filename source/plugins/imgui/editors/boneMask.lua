@@ -21,7 +21,9 @@ function Editor.draw(ig, _, _, dialog)
     if ig.button('Clear mask (all bones)') then
         target.boneMask = {}
     end
-    ig.textWrapped('Empty mask: all bones. A nonempty mask excludes unlisted bones. Set each included weight from 0 to 1.')
+    ig.textWrapped(
+        'Empty mask: all bones. A nonempty mask excludes unlisted bones. Set each included weight from 0 to 1.'
+    )
     ig.separator()
     for _, node in ipairs(target._animator.model.nodes) do
         if node.isBone then

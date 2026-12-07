@@ -13,11 +13,23 @@ local function build(ssao)
     local settings = require('source.engine.graphics.lighting.defaults').create()
     settings.debug.gizmos.enabled, settings.shadows.enabled = false, false
     local world = World3D.new(resources, settings)
-    local camera = world:addCamera({ position = { 0, 1.3, 0 }, rotation = { 0, 0, 0 }, drawDistance = 400 })
+    local camera =
+        world:addCamera({ position = { 0, 1.3, 0 }, rotation = { 0, 0, 0 }, drawDistance = 400 })
     world:setCamera(camera)
-    world:create('Mesh3D', { name = 'Floor', position = { 0, -2, 40 }, size = { 200, 4, 200 }, color = { 0.8, 0.8, 0.8 } })
-    world:create('Mesh3D', { name = 'Wall', position = { 0, 10, 14 }, size = { 60, 20, 2 }, color = { 0.8, 0.8, 0.8 } })
-    world:create('Mesh3D', { name = 'Near', position = { 6, 1.5, 8 }, size = { 3, 3, 3 }, color = { 0.8, 0.8, 0.8 } })
+    world:create('Mesh3D', {
+        name = 'Floor',
+        position = { 0, -2, 40 },
+        size = { 200, 4, 200 },
+        color = { 0.8, 0.8, 0.8 },
+    })
+    world:create(
+        'Mesh3D',
+        { name = 'Wall', position = { 0, 10, 14 }, size = { 60, 20, 2 }, color = { 0.8, 0.8, 0.8 } }
+    )
+    world:create(
+        'Mesh3D',
+        { name = 'Near', position = { 6, 1.5, 8 }, size = { 3, 3, 3 }, color = { 0.8, 0.8, 0.8 } }
+    )
     local environment = world.environment
     environment.sky.enabled, environment.fog.enabled = false, false
     environment.ambient = { 255, 255, 255 }
@@ -54,7 +66,8 @@ function Module.run(self)
     end
     local apply = assert(katsa.filesystem.read('assets/shaders/engine/post/ssaoApply.glsl'))
     self:check(
-        apply:find('snapToDepthTexel(tap)', 1, true) ~= nil and apply:find('smoothstep(0.0, tolerance, gap)', 1, true) ~= nil,
+        apply:find('snapToDepthTexel(tap)', 1, true) ~= nil
+            and apply:find('smoothstep(0.0, tolerance, gap)', 1, true) ~= nil,
         'The apply pass upsamples the half-resolution occlusion with depth-similarity weights'
     )
     camera.rotation = { 12, 0, 0 }
@@ -71,7 +84,10 @@ function Module.run(self)
             darkest = math.min(darkest, luminance(strong, x, y))
         end
     end
-    self:check(darkest > 0.02, ('A high intensity does not clip occlusion to black (darkest %.3f)'):format(darkest))
+    self:check(
+        darkest > 0.02,
+        ('A high intensity does not clip occlusion to black (darkest %.3f)'):format(darkest)
+    )
     environment.intensity = 1
     local weak = render(world, camera, renderer)
     environment.intensity = 2

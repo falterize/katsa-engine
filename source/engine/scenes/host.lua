@@ -62,10 +62,8 @@ function Host:load()
     require('source.engine.plugins').activateFor(self.world, self.settings.plugins)
     mark('Node types and plugins')
     -- A prefab runs the scene's own `main`, never the dedicated-server entry.
-    self.lifecycle = require('source.engine.scenes.layout').lifecycle(
-        self.package,
-        prefab and 'main' or nil
-    )
+    self.lifecycle =
+        require('source.engine.scenes.layout').lifecycle(self.package, prefab and 'main' or nil)
     if prefab then
         self.baseline = {}
         for _, node in ipairs(self.world._node:getDescendants()) do
@@ -76,7 +74,8 @@ function Host:load()
         -- A prefab scene with scripts keeps `create` for every copy and builds its content in `build`.
         self.state = self.lifecycle.build(self, self.package) or {}
     else
-        self.state = assert(self.lifecycle.create(self, self.package), 'Scene create must return state')
+        self.state =
+            assert(self.lifecycle.create(self, self.package), 'Scene create must return state')
     end
     mark('Scene create script')
     self:emit('created')

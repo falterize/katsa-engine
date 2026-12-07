@@ -63,19 +63,42 @@ Window.propertySchema = {
         visibleWhen = notMain,
     },
     title = { default = 'Window', hint = 'Text in the title bar and the taskbar.' },
-    width = { default = 640, min = 1, hint = 'Client width in window units. Follows the window when the player resizes it.' },
+    width = {
+        default = 640,
+        min = 1,
+        hint = 'Client width in window units. Follows the window when the player resizes it.',
+    },
     height = { default = 480, min = 1, hint = 'Client height in window units.' },
-    centered = { default = true, hint = 'Place the window in the middle of its display; off uses x and y.' },
-    x = { default = 0, hint = 'Left edge in desktop pixels.', visibleWhen = { key = 'centered', equals = false } },
-    y = { default = 0, hint = 'Top edge in desktop pixels.', visibleWhen = { key = 'centered', equals = false } },
+    centered = {
+        default = true,
+        hint = 'Place the window in the middle of its display; off uses x and y.',
+    },
+    x = {
+        default = 0,
+        hint = 'Left edge in desktop pixels.',
+        visibleWhen = { key = 'centered', equals = false },
+    },
+    y = {
+        default = 0,
+        hint = 'Top edge in desktop pixels.',
+        visibleWhen = { key = 'centered', equals = false },
+    },
     display = { default = 1, min = 1, hint = 'Display the window opens on (1 = first).' },
     resizable = { default = true, hint = 'The player can drag the edges.' },
     borderless = { default = false, hint = 'Hide the title bar and the frame.' },
     alwaysOnTop = { default = false, hint = 'Keep the window above the others.' },
     fullscreen = { default = false, hint = 'Desktop fullscreen for this window.' },
     opacity = { default = 1, min = 0, max = 1, hint = 'Whole-window opacity.' },
-    minWidth = { default = 0, min = 0, hint = 'Smallest width the player can resize to (0 = none).' },
-    minHeight = { default = 0, min = 0, hint = 'Smallest height the player can resize to (0 = none).' },
+    minWidth = {
+        default = 0,
+        min = 0,
+        hint = 'Smallest width the player can resize to (0 = none).',
+    },
+    minHeight = {
+        default = 0,
+        min = 0,
+        hint = 'Smallest height the player can resize to (0 = none).',
+    },
     parentWindow = {
         default = nil,
         kind = 'node',
@@ -83,13 +106,24 @@ Window.propertySchema = {
         visibleWhen = notMain,
         hint = 'Window that owns this one: it stays above it and closes with it. Empty = the main window.',
     },
-    modal = { default = false, hint = 'While open, blocks the input of the parent window.', visibleWhen = notMain },
+    modal = {
+        default = false,
+        hint = 'While open, blocks the input of the parent window.',
+        visibleWhen = notMain,
+    },
     quitOnClose = {
         default = false,
         hint = 'Closing this window ends the program (on by default for the main window; with it off, closing the main window only hides it).',
     },
-    windowId = { default = '', hint = 'Id for katsa.window.get(id) and messages. Empty = the node name.' },
-    scene = { default = '', hint = 'Scene id, folder or package to run in the window. Empty = the node draws it (draw signal).', visibleWhen = owned },
+    windowId = {
+        default = '',
+        hint = 'Id for katsa.window.get(id) and messages. Empty = the node name.',
+    },
+    scene = {
+        default = '',
+        hint = 'Scene id, folder or package to run in the window. Empty = the node draws it (draw signal).',
+        visibleWhen = owned,
+    },
     uiScale = {
         default = 1,
         min = 0.25,
@@ -133,20 +167,36 @@ Window.propertySchema = {
             .. 'an ordinary window does; off makes the units of the content its own.',
         visibleWhen = { key = 'contentMode', oneOf = { 'canvasItems', 'viewport' } },
     },
-    fps = { default = 60, min = 1, max = 1000, hint = 'Most frames per second this window draws (it has no vertical sync of its own).', visibleWhen = owned },
-    console = { default = false, hint = 'Open a system console for this window (see console = true in conf.lua).', visibleWhen = owned },
-    clearColor = { default = { 0.03, 0.04, 0.06, 1 }, hint = 'Background of a scene-less window, r g b a in 0..1.', visibleWhen = owned },
+    fps = {
+        default = 60,
+        min = 1,
+        max = 1000,
+        hint = 'Most frames per second this window draws (it has no vertical sync of its own).',
+        visibleWhen = owned,
+    },
+    console = {
+        default = false,
+        hint = 'Open a system console for this window (see console = true in conf.lua).',
+        visibleWhen = owned,
+    },
+    clearColor = {
+        default = { 0.03, 0.04, 0.06, 1 },
+        hint = 'Background of a scene-less window, r g b a in 0..1.',
+        visibleWhen = owned,
+    },
 }
 
 local STRETCHED = { key = 'contentMode', oneOf = { 'canvasItems', 'viewport' } }
-for key, descriptor in pairs(ContentScale.descriptors({
-    contentAspect = { visibleWhen = STRETCHED },
-    contentScaleMode = { visibleWhen = STRETCHED },
-    contentFactor = {
-        hint = 'Zooms the content: the game sees a size divided by it (disabled mode: one unit is '
-            .. 'this many pixels).',
-    },
-})) do
+for key, descriptor in
+    pairs(ContentScale.descriptors({
+        contentAspect = { visibleWhen = STRETCHED },
+        contentScaleMode = { visibleWhen = STRETCHED },
+        contentFactor = {
+            hint = 'Zooms the content: the game sees a size divided by it (disabled mode: one unit is '
+                .. 'this many pixels).',
+        },
+    }))
+do
     Window.propertySchema[key] = descriptor
 end
 
@@ -164,27 +214,102 @@ local DEFAULTS = Tables.copyAuthored
 
 local function contentOptions(n)
     return {
-        width = n.contentWidth, height = n.contentHeight, mode = n.contentMode,
-        aspect = n.contentAspect, scaleMode = n.contentScaleMode, factor = n.contentFactor,
-        filter = n.contentFilter, layoutScale = n.contentLayoutScale,
+        width = n.contentWidth,
+        height = n.contentHeight,
+        mode = n.contentMode,
+        aspect = n.contentAspect,
+        scaleMode = n.contentScaleMode,
+        factor = n.contentFactor,
+        filter = n.contentFilter,
+        layoutScale = n.contentLayoutScale,
         displayScale = n.contentDisplayScale,
     }
 end
 
 -- What each property does to a live window. `keys` are compared with what was applied last.
 local SYNC = {
-    { keys = { 'title' }, apply = function(w, n) w:setTitle(n.title) end, read = function(w) return { title = w:getTitle() } end },
-    { keys = { 'width', 'height' }, apply = function(w, n) w:setSize(n.width, n.height) end, read = function(w) local width, height = w:getSize() return { width = width, height = height } end },
-    { keys = { 'resizable' }, apply = function(w, n) w:setResizable(n.resizable) end, read = function(w) return { resizable = w:isResizable() } end },
-    { keys = { 'borderless' }, apply = function(w, n) w:setBorderless(n.borderless) end, read = function(w) return { borderless = w:isBorderless() } end },
-    { keys = { 'alwaysOnTop' }, apply = function(w, n) w:setAlwaysOnTop(n.alwaysOnTop) end },
-    { keys = { 'fullscreen' }, apply = function(w, n) w:setFullscreen(n.fullscreen) end, read = function(w) return { fullscreen = w:isFullscreen() } end },
-    { keys = { 'opacity' }, apply = function(w, n) w:setOpacity(n.opacity) end, read = function(w) return { opacity = w:getOpacity() } end },
-    { keys = { 'minWidth', 'minHeight' }, apply = function(w, n) w:setMinimumSize(n.minWidth, n.minHeight) end, read = function(w) local width, height = w:getMinimumSize() return { minWidth = width, minHeight = height } end },
+    {
+        keys = { 'title' },
+        apply = function(w, n)
+            w:setTitle(n.title)
+        end,
+        read = function(w)
+            return { title = w:getTitle() }
+        end,
+    },
+    {
+        keys = { 'width', 'height' },
+        apply = function(w, n)
+            w:setSize(n.width, n.height)
+        end,
+        read = function(w)
+            local width, height = w:getSize()
+            return { width = width, height = height }
+        end,
+    },
+    {
+        keys = { 'resizable' },
+        apply = function(w, n)
+            w:setResizable(n.resizable)
+        end,
+        read = function(w)
+            return { resizable = w:isResizable() }
+        end,
+    },
+    {
+        keys = { 'borderless' },
+        apply = function(w, n)
+            w:setBorderless(n.borderless)
+        end,
+        read = function(w)
+            return { borderless = w:isBorderless() }
+        end,
+    },
+    {
+        keys = { 'alwaysOnTop' },
+        apply = function(w, n)
+            w:setAlwaysOnTop(n.alwaysOnTop)
+        end,
+    },
+    {
+        keys = { 'fullscreen' },
+        apply = function(w, n)
+            w:setFullscreen(n.fullscreen)
+        end,
+        read = function(w)
+            return { fullscreen = w:isFullscreen() }
+        end,
+    },
+    {
+        keys = { 'opacity' },
+        apply = function(w, n)
+            w:setOpacity(n.opacity)
+        end,
+        read = function(w)
+            return { opacity = w:getOpacity() }
+        end,
+    },
+    {
+        keys = { 'minWidth', 'minHeight' },
+        apply = function(w, n)
+            w:setMinimumSize(n.minWidth, n.minHeight)
+        end,
+        read = function(w)
+            local width, height = w:getMinimumSize()
+            return { minWidth = width, minHeight = height }
+        end,
+    },
     {
         keys = {
-            'contentWidth', 'contentHeight', 'contentMode', 'contentAspect', 'contentScaleMode',
-            'contentFactor', 'contentFilter', 'contentLayoutScale', 'contentDisplayScale',
+            'contentWidth',
+            'contentHeight',
+            'contentMode',
+            'contentAspect',
+            'contentScaleMode',
+            'contentFactor',
+            'contentFilter',
+            'contentLayoutScale',
+            'contentDisplayScale',
         },
         apply = function(w, n)
             w:setContentScale(contentOptions(n))
@@ -192,14 +317,24 @@ local SYNC = {
         read = function(w)
             local c = w:getContentScale()
             return {
-                contentWidth = c.width, contentHeight = c.height, contentMode = c.mode,
-                contentAspect = c.aspect, contentScaleMode = c.scaleMode,
-                contentFactor = c.factor, contentFilter = c.filter,
-                contentLayoutScale = c.layoutScale, contentDisplayScale = c.displayScale,
+                contentWidth = c.width,
+                contentHeight = c.height,
+                contentMode = c.mode,
+                contentAspect = c.aspect,
+                contentScaleMode = c.scaleMode,
+                contentFactor = c.factor,
+                contentFilter = c.filter,
+                contentLayoutScale = c.layoutScale,
+                contentDisplayScale = c.displayScale,
             }
         end,
     },
-    { keys = { 'visible' }, apply = function(w, n) w:setVisible(n.visible ~= false) end },
+    {
+        keys = { 'visible' },
+        apply = function(w, n)
+            w:setVisible(n.visible ~= false)
+        end,
+    },
     {
         keys = { 'enabled' },
         apply = function(w, n)
@@ -209,8 +344,24 @@ local SYNC = {
             end
         end,
     },
-    { keys = { 'modal' }, apply = function(w, n) w:setModal(n.modal) end, read = function(w) return { modal = w:isModal() } end },
-    { keys = { 'quitOnClose' }, apply = function(w, n) w:setQuitOnClose(n.quitOnClose) end, read = function(w) return { quitOnClose = w:getQuitOnClose() } end },
+    {
+        keys = { 'modal' },
+        apply = function(w, n)
+            w:setModal(n.modal)
+        end,
+        read = function(w)
+            return { modal = w:isModal() }
+        end,
+    },
+    {
+        keys = { 'quitOnClose' },
+        apply = function(w, n)
+            w:setQuitOnClose(n.quitOnClose)
+        end,
+        read = function(w)
+            return { quitOnClose = w:getQuitOnClose() }
+        end,
+    },
     {
         keys = { 'centered', 'x', 'y' },
         apply = function(w, n)
@@ -226,7 +377,12 @@ local SYNC = {
             return { x = x, y = y }
         end,
     },
-    { keys = { 'display' }, apply = function(w, n) w:moveToDisplay(n.display) end },
+    {
+        keys = { 'display' },
+        apply = function(w, n)
+            w:moveToDisplay(n.display)
+        end,
+    },
     {
         keys = { 'parentWindow' },
         apply = function(w, n)
@@ -300,7 +456,10 @@ function Window:_create()
     flags.parent = parent and rawget(parent, '_window') or nil
     local window, message = katsa.window.create(self.width, self.height, flags)
     if not window then
-        katsa.log.warn('Window ' .. tostring(self.name) .. ' could not be opened: ' .. tostring(message), 'window')
+        katsa.log.warn(
+            'Window ' .. tostring(self.name) .. ' could not be opened: ' .. tostring(message),
+            'window'
+        )
         self.open = false
         return
     end
@@ -312,7 +471,10 @@ function Window:_create()
         end
     end
     -- Not creation flags: applied once now.
-    window:setModal(self.modal):setQuitOnClose(self.quitOnClose):setMinimumSize(self.minWidth, self.minHeight)
+    window
+        :setModal(self.modal)
+        :setQuitOnClose(self.quitOnClose)
+        :setMinimumSize(self.minWidth, self.minHeight)
     if self.opacity ~= 1 then
         window:setOpacity(self.opacity)
     end
@@ -331,7 +493,12 @@ function Window:_create()
     self._applied.display = self.display
     if self.scene ~= '' then
         self._scene = self.scene
-        local ok, host = pcall(window.runScene, window, self.scene, { fps = self.fps, console = self.console or nil })
+        local ok, host = pcall(
+            window.runScene,
+            window,
+            self.scene,
+            { fps = self.fps, console = self.console or nil }
+        )
         if not ok then
             katsa.log.warn('Window ' .. tostring(self.name) .. ': ' .. tostring(host), 'window')
             self._scene = nil
@@ -346,9 +513,16 @@ end
 
 -- Events that a modal window above this one holds back.
 local BLOCKED = {
-    mousepressed = true, mousemoved = true, mousereleased = true, wheelmoved = true,
-    touchpressed = true, touchmoved = true, touchreleased = true, keypressed = true,
-    keyreleased = true, textinput = true,
+    mousepressed = true,
+    mousemoved = true,
+    mousereleased = true,
+    wheelmoved = true,
+    touchpressed = true,
+    touchmoved = true,
+    touchreleased = true,
+    keypressed = true,
+    keyreleased = true,
+    textinput = true,
 }
 
 -- The UI takes the window's pointer, wheel and text events (positions are window units).
@@ -488,7 +662,8 @@ end
 -- A node for a window that already exists (the main window, one made from code): shows and edits
 -- it, never creates or closes it. Not part of any world; the editor's Explorer keeps these.
 function Window.view(window)
-    local node = Node.new('Window', { name = window:isMain() and 'Main window' or window:getTitle() })
+    local node =
+        Node.new('Window', { name = window:isMain() and 'Main window' or window:getTitle() })
     rawset(node, '_view', true)
     rawset(node, '_main', window:isMain() or nil)
     rawset(node, '_window', window)

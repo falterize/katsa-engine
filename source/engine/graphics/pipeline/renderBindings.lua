@@ -61,7 +61,11 @@ function RenderBindings.install(Renderer)
         send(shader, 'viewSize', self.skySize)
         -- The sky is infinitely far, so orthographic cameras still show it with their fov lens.
         send(shader, 'focal', camera.focal)
-        send(shader, 'panorama', s.layout == 'Panorama' or world.resources:isMissingImage(s.texture))
+        send(
+            shader,
+            'panorama',
+            s.layout == 'Panorama' or world.resources:isMissingImage(s.texture)
+        )
         self.skyInset[1] = (s.layout == 'Panorama' and 0.5 or 2) / image:getWidth()
         self.skyInset[2] = (s.layout == 'Panorama' and 0.5 or 1.5) / image:getHeight()
         send(shader, 'edgeInset', self.skyInset)

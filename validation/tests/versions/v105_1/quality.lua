@@ -25,7 +25,10 @@ function Tests:draw()
     local ui = require('source.engine.ui').new(800, 600, resources)
     ui:setDensity(0.75)
     local _, fontScale = ui:rasterFont(22)
-    assert(math.abs(fontScale * 0.75 - 1) < 1e-9, 'Shrunken UI must rasterize at its target density')
+    assert(
+        math.abs(fontScale * 0.75 - 1) < 1e-9,
+        'Shrunken UI must rasterize at its target density'
+    )
     local node = ui:text({ text = 'Sharp aligned text', size = { 0, 271, 0, 49 } }, ui.content)
     ui:layout()
     katsa.graphics.push('all')

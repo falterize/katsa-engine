@@ -102,7 +102,11 @@ end
 -- A tag or a depth attribute changed on `node`: the render resolves shader stacks again and the UI
 -- repaints.
 function Tags.changed(node, tag)
-    if not Tags.is(tag) and not prefixed(tag, INCLUDE_DEPTH) and not prefixed(tag, EXCLUDE_DEPTH) then
+    if
+        not Tags.is(tag)
+        and not prefixed(tag, INCLUDE_DEPTH)
+        and not prefixed(tag, EXCLUDE_DEPTH)
+    then
         return
     end
     local world = rawget(node, '_sceneWorld') or rawget(node, '_world')

@@ -15,9 +15,13 @@ local function build()
     local settings = require('source.engine.graphics.lighting.defaults').create()
     settings.debug.gizmos.enabled, settings.shadows.enabled = false, false
     local world = World3D.new(resources, settings)
-    local camera = world:addCamera({ position = { 0, 0, 0 }, rotation = { 0, 0, 0 }, drawDistance = 200 })
+    local camera =
+        world:addCamera({ position = { 0, 0, 0 }, rotation = { 0, 0, 0 }, drawDistance = 200 })
     world:setCamera(camera)
-    world:create('Mesh3D', { name = 'Wall', position = { 0, 0, 20 }, size = { 200, 100, 2 }, color = { 1, 1, 1 } })
+    world:create(
+        'Mesh3D',
+        { name = 'Wall', position = { 0, 0, 20 }, size = { 200, 100, 2 }, color = { 1, 1, 1 } }
+    )
     local renderer = Renderer.new(resources)
     renderer.targetWidth, renderer.targetHeight = WIDTH, HEIGHT
     world.environment.render.msaa, world.environment.render.renderDensity = 0, 1
@@ -58,12 +62,21 @@ function Module.run(self)
     }, ui.content)
     shot()
     local r, _, b = shot():getPixel(WIDTH / 2, HEIGHT / 2)
-    self:check(r > 0.95 and b < 0.05, 'A history shader created on a laid-out picture starts from that picture')
+    self:check(
+        r > 0.95 and b < 0.05,
+        'A history shader created on a laid-out picture starts from that picture'
+    )
     panel.backgroundColor = { 0, 0, 1 }
     r, _, b = shot():getPixel(WIDTH / 2, HEIGHT / 2)
-    self:check(math.abs(r - 0.5) < 0.05 and math.abs(b - 0.5) < 0.05, 'The next frame blends with the previous result')
+    self:check(
+        math.abs(r - 0.5) < 0.05 and math.abs(b - 0.5) < 0.05,
+        'The next frame blends with the previous result'
+    )
     r, _, b = shot():getPixel(WIDTH / 2, HEIGHT / 2)
-    self:check(math.abs(r - 0.25) < 0.05 and math.abs(b - 0.75) < 0.05, 'The blend feeds back frame after frame')
+    self:check(
+        math.abs(r - 0.25) < 0.05 and math.abs(b - 0.75) < 0.05,
+        'The blend feeds back frame after frame'
+    )
 
     effect:destroy()
     panel.visible = false
@@ -79,7 +92,10 @@ function Module.run(self)
     camera.position = { 2, 0, 0 }
     local moved = shot(true):getPixel(WIDTH / 2, HEIGHT / 2)
     self:check(math.abs(still - 0.5) < 0.02, 'A still camera gives zero velocity')
-    self:check(math.abs(moved - 0.5) > 0.05, 'A moving camera gives a non-zero velocity to the shader')
+    self:check(
+        math.abs(moved - 0.5) > 0.05,
+        'A moving camera gives a non-zero velocity to the shader'
+    )
     ui.backgroundRenderer, ui.backgroundCanvas = nil, nil
     local none = shot():getPixel(WIDTH / 2, HEIGHT / 2)
     self:check(math.abs(none - 0.5) < 0.02, 'Without a 3D render the velocity is zero')
@@ -92,7 +108,11 @@ function Module.run(self)
         size = { 80, 40, 1 },
         color = { 1, 1, 1 },
     })
-    world3:create('Shader3D', { name = 'MotionPane', shaderPath = fixtures .. 'velocity3D.glsl' }, pane)
+    world3:create(
+        'Shader3D',
+        { name = 'MotionPane', shaderPath = fixtures .. 'velocity3D.glsl' },
+        pane
+    )
     local clock = 0
     local function pixel()
         clock = clock + 1
@@ -104,10 +124,16 @@ function Module.run(self)
     local steady = pixel()
     camera3.position = { 2, 0, 0 }
     local panned = pixel()
-    self:check(math.abs(steady - 0.5) < 0.02, 'A spatial shader reads zero velocity while nothing moves')
+    self:check(
+        math.abs(steady - 0.5) < 0.02,
+        'A spatial shader reads zero velocity while nothing moves'
+    )
     self:check(
         math.abs(panned - 0.5) > 0.05,
-        ('A spatial shader reads the camera motion through hint_velocity_texture (%.2f -> %.2f)'):format(steady, panned)
+        ('A spatial shader reads the camera motion through hint_velocity_texture (%.2f -> %.2f)'):format(
+            steady,
+            panned
+        )
     )
     -- The Datamosh demo shader tears a pinned frame along the motion: after the camera pans for a
     -- few frames the picture differs from the live render of the same pose.
@@ -168,7 +194,9 @@ function Module.run(self)
     end
     self:check(
         changed > 20,
-        ('A pinned Datamosh pushes pixels along the camera motion (%d sampled pixels differ from live)'):format(changed)
+        ('A pinned Datamosh pushes pixels along the camera motion (%d sampled pixels differ from live)'):format(
+            changed
+        )
     )
 end
 

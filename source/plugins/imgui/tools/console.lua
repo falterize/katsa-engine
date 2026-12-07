@@ -9,7 +9,15 @@ local LEVELS = { { 'All', nil }, { 'Warn+', 'warn' }, { 'Errors', 'error' } }
 local COLORS = { log = { 0.85, 0.85, 0.85 }, warn = { 1, 0.82, 0.4 }, error = { 1, 0.45, 0.4 } }
 
 function Console.new()
-    return { level = nil, filter = '', message = nil, shown = {}, count = -1, key = nil, stick = true }
+    return {
+        level = nil,
+        filter = '',
+        message = nil,
+        shown = {},
+        count = -1,
+        key = nil,
+        stick = true,
+    }
 end
 
 -- Rebuilds the visible lines only when entries arrived or a filter changed.
@@ -25,7 +33,8 @@ local function refresh(state)
     for _, entry in ipairs(katsa.log.entries(state.level)) do
         local text = entry.message:gsub('\n.*', ' ...')
         if needle == '' or text:lower():find(needle, 1, true) then
-            lines[#lines + 1] = { level = entry.level, text = ('%8.2f  %s'):format(entry.time, text) }
+            lines[#lines + 1] =
+                { level = entry.level, text = ('%8.2f  %s'):format(entry.time, text) }
         end
     end
     local first = math.max(1, #lines - LINES + 1)

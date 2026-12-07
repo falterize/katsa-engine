@@ -17,7 +17,8 @@ function Module.run(self)
     local scene = require('source.runtime.application').new(self.manager, 'multiplayerCars')
     scene:load()
     local Session = getmetatable(scene.demo).__index
-    local ServerProcess, GameClient, ArenaStatics = Session.ServerProcess, Session.GameClient, Session.ArenaStatics
+    local ServerProcess, GameClient, ArenaStatics =
+        Session.ServerProcess, Session.GameClient, Session.ArenaStatics
     if not ServerProcess.isSupported() then
         self:check(true, 'serverProcess: skipped (this platform cannot start programs)')
         scene:release()
@@ -71,8 +72,14 @@ function Module.run(self)
     client:connect()
     run(client, 2)
     self:check(client.client:isConnected(), 'the host client connects to the server process')
-    self:check(client.hostId == client:getPlayerId(), 'the client that presents the token becomes the host')
-    self:check(intruder.hostId ~= intruder:getPlayerId(), 'a player without the token is not the host')
+    self:check(
+        client.hostId == client:getPlayerId(),
+        'the client that presents the token becomes the host'
+    )
+    self:check(
+        intruder.hostId ~= intruder:getPlayerId(),
+        'a player without the token is not the host'
+    )
     intruder:disconnect()
 
     -- When the host leaves, the process stops itself and removes its ready file.
@@ -91,7 +98,10 @@ function Module.run(self)
     -- The menu's Host button: the Session starts the process, joins it and ends it again.
     local session = scene.demo
     session:host('Ann', port + 1, { console = false })
-    self:check(session.mode == 'starting' and session.serverProcess ~= nil, 'hosting starts a server process')
+    self:check(
+        session.mode == 'starting' and session.serverProcess ~= nil,
+        'hosting starts a server process'
+    )
     local playing = waitFor(function()
         scene:update(1 / 60, 1 / 60)
         return session.mode == 'playing'

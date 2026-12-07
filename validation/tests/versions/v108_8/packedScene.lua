@@ -23,14 +23,17 @@ function Module.run(self)
         'A scene folder instantiates as a Node3D holding what its World3D built'
     )
     self:check(
-        a:find('Crate') ~= b:find('Crate') and b:find('Crate/Lid').size[1] == 2
+        a:find('Crate') ~= b:find('Crate')
+            and b:find('Crate/Lid').size[1] == 2
             and a:find('Crate/Lid').size[1] == 1,
         'Instances are independent and overrides reach nodes by path'
     )
     self:check(
         a:getAttribute('ScenePath') ~= nil
-            and not a:find('Environment') and a:find('World2D') ~= nil and a:find('Crate') ~= nil,
-        'The scene\'s own Environment is not copied; its World2D is, inside the copy'
+            and not a:find('Environment')
+            and a:find('World2D') ~= nil
+            and a:find('Crate') ~= nil,
+        "The scene's own Environment is not copied; its World2D is, inside the copy"
     )
     local crateNode = a:find('Crate')
     self:check(
@@ -42,7 +45,7 @@ function Module.run(self)
     self:check(
         a:find('Crate/Skin').colorMap == 'crate:stone'
             and world.resources.manifest['crate:stone'].filter == 'nearest',
-        'The scene\'s own resource names are registered in the importing world'
+        "The scene's own resource names are registered in the importing world"
     )
     self:check(
         crate:require('scripts.data').title == 'Crate'
@@ -58,7 +61,8 @@ function Module.run(self)
     local camera = world.activeCamera
     local copy = crate:instantiate({ name = 'D' })
     self:check(
-        copy:find('Crate/Cam') and copy:find('Crate/Cam').className == 'Camera3D'
+        copy:find('Crate/Cam')
+            and copy:find('Crate/Cam').className == 'Camera3D'
             and world.activeCamera == camera,
         'Cameras are copied and never become the current camera'
     )
@@ -85,7 +89,9 @@ function Module.run(self)
     end
     local marker = ownUi and ownUi:find('Marker')
     self:check(
-        marker and marker.className == 'Node2D' and marker.position[1] == 3
+        marker
+            and marker.className == 'Node2D'
+            and marker.position[1] == 3
             and ownUi.content:find('Hello') ~= nil,
         'The copied World2D keeps its Node2D children, and UI a script creates lands in it'
     )
@@ -108,11 +114,11 @@ function Module.run(self)
     local after = copies()
     self:check(
         before == 3 and after == 2 and names.A and names.B and names.D and own.destroyed,
-        'The scene\'s World2D is copied as a World2D inside each copy and leaves with it'
+        "The scene's World2D is copied as a World2D inside each copy and leaves with it"
     )
     self:check(
         a:getAttribute('Created') == true and a:find('Made') ~= nil,
-        'The prefab scene\'s create hook runs for each copy and builds into it'
+        "The prefab scene's create hook runs for each copy and builds into it"
     )
     world:updateNodes(0.1)
     world:updateNodes(0.1)
@@ -121,7 +127,8 @@ function Module.run(self)
         'update hooks and systems/ modules run for every living copy'
     )
     self:check(
-        a:find('Crate/Dot').colorMap == 'validation/tests/fixtures/prefabs/crate/assets/textures/dot.png',
+        a:find('Crate/Dot').colorMap
+            == 'validation/tests/fixtures/prefabs/crate/assets/textures/dot.png',
         'A "./scene://" path points at the prefab scene\'s own assets'
     )
     self:check(
@@ -131,7 +138,7 @@ function Module.run(self)
     local paths = world.resources.paths
     self:check(
         world.resources:canonical('crate://textures/dot.png')
-            == 'validation/tests/fixtures/prefabs/crate/assets/textures/dot.png'
+                == 'validation/tests/fixtures/prefabs/crate/assets/textures/dot.png'
             and Paths.parse('my-scene_2://x') == 'my-scene_2',
         'A loaded prefab answers to "<id>://" for its assets from anywhere in the world'
     )
@@ -141,8 +148,10 @@ function Module.run(self)
     local reserved = pcall(prefabs.load, prefabs, outerPath, { name = 'shared' })
         or pcall(prefabs.load, prefabs, outerPath, { name = 'scene' })
     self:check(
-        world.resources:canonical('box://textures/dot.png') == world.resources:canonical('crate://textures/dot.png')
-            and not clash and not reserved,
+        world.resources:canonical('box://textures/dot.png')
+                == world.resources:canonical('crate://textures/dot.png')
+            and not clash
+            and not reserved,
         'A prefab may take its own name; reserved names and one name for two scenes are errors'
     )
     local outer = prefabs:instantiate('validation/tests/fixtures/prefabs/outer', { name = 'Outer' })
@@ -153,10 +162,7 @@ function Module.run(self)
     )
     outer:destroy()
     local fromArchive = prefabs:instantiate(ARCHIVE, { name = 'C' })
-    self:check(
-        fromArchive:find('Crate/Lid') ~= nil,
-        'An archive works like a folder'
-    )
+    self:check(fromArchive:find('Crate/Lid') ~= nil, 'An archive works like a folder')
     local avatar = prefabs:instantiate('game/scenes/replicationLab/assets/prefabs/avatar')
     local character = avatar:find('Character')
     self:check(

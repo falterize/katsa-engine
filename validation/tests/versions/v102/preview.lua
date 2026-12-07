@@ -22,8 +22,7 @@ function T:update()
         if self.zone == 'menu' then
             self.manager:switch(require('source.runtime.menu').new)
         else
-            local scene =
-                assert(self.manager:switch(require('source.runtime.game').new, self.zone))
+            local scene = assert(self.manager:switch(require('source.runtime.game').new, self.zone))
             scene.showStats = false
         end
     end

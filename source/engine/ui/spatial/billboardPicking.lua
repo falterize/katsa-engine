@@ -5,7 +5,8 @@ local BillboardPicking = {}
 
 function BillboardPicking.install(BillboardUI)
     function BillboardUI:localPoint(x, y)
-        local bx, by, t = require('source.engine.world.surfaces.faces').point(self, self._camera, x, y)
+        local bx, by, t =
+            require('source.engine.world.surfaces.faces').point(self, self._camera, x, y)
         if not bx then
             return
         end

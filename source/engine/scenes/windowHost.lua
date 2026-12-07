@@ -288,9 +288,16 @@ end
 
 -- What a modal window above this one holds back: input, not focus or sizing.
 local INPUT = {
-    touchpressed = true, touchmoved = true, touchreleased = true, mousepressed = true,
-    mousemoved = true, mousereleased = true, wheelmoved = true, textinput = true,
-    keypressed = true, keyreleased = true,
+    touchpressed = true,
+    touchmoved = true,
+    touchreleased = true,
+    mousepressed = true,
+    mousemoved = true,
+    mousereleased = true,
+    wheelmoved = true,
+    textinput = true,
+    keypressed = true,
+    keyreleased = true,
 }
 
 -- Gives an event of the window to the scenes. The name is the katsa callback's.

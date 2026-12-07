@@ -25,7 +25,9 @@ function Animation.new(definition)
         definition = definition,
         loop = loop,
         loopMode = loop and loopMode == 'PingPong' and 'PingPong' or 'Linear',
-        speed = (definition.speed or 1) * (definition.stretch or 1) * (playMode == 'Backward' and -1 or 1),
+        speed = (definition.speed or 1)
+            * (definition.stretch or 1)
+            * (playMode == 'Backward' and -1 or 1),
         children = {},
     }, Animation)
 end

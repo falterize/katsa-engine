@@ -66,8 +66,10 @@ function R:update()
         scene.root:find('World3D/World2D'):pointer(ws.properties, 'cancel', 0, 0, 'body-finger')
         scene.root:find('World3D/World2D'):scrollBy(ws.properties, -100000)
         scene.root:find('World3D/World2D'):layout()
-        local x = (ws.properties._x + 10) * scene.root:find('World3D/World2D').scale + scene.root:find('World3D/World2D').offsetX
-        local y = (ws.properties._y + math.min(110, ws.properties._height - 10)) * scene.root:find('World3D/World2D').scale
+        local x = (ws.properties._x + 10) * scene.root:find('World3D/World2D').scale
+            + scene.root:find('World3D/World2D').offsetX
+        local y = (ws.properties._y + math.min(110, ws.properties._height - 10))
+                * scene.root:find('World3D/World2D').scale
             + scene.root:find('World3D/World2D').offsetY
         local initial = ws.properties.scrollY
         scene.input:press('actual-body', x, y)
@@ -242,8 +244,7 @@ function R:update()
             'Authored joystick placement survives resize'
         )
     elseif self.frame == 5 then
-        local scene, err =
-            self.manager:switch(require('source.runtime.game').new, 'nightPlayer')
+        local scene, err = self.manager:switch(require('source.runtime.game').new, 'nightPlayer')
         assert(scene, err)
         self.scene = scene
         local jumps = 0

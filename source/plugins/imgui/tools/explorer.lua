@@ -32,12 +32,7 @@ local function drawRow(ig, scene, state, host, row, index)
     local x = 6 + row.depth * INDENT
     ig.pushID(index)
     if
-        C.igSelectable_Bool(
-            '##row',
-            selected,
-            C.ImGuiSelectableFlags_AllowOverlap,
-            ig.vec2(0, 0)
-        )
+        C.igSelectable_Bool('##row', selected, C.ImGuiSelectableFlags_AllowOverlap, ig.vec2(0, 0))
     then
         host.selection = node
     end

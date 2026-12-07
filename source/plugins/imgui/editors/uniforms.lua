@@ -81,7 +81,14 @@ function Editor.draw(ig, _, _, dialog)
                 else
                     local low, high = bounds(uniform)
                     for channel = 1, count do
-                        local moved, number = ig.dragFloat(('%s %s##c%d'):format(name, ({ 'x', 'y', 'z', 'w' })[channel], channel), value[channel], 0.01, low, high, '%.4g')
+                        local moved, number = ig.dragFloat(
+                            ('%s %s##c%d'):format(name, ({ 'x', 'y', 'z', 'w' })[channel], channel),
+                            value[channel],
+                            0.01,
+                            low,
+                            high,
+                            '%.4g'
+                        )
                         if moved then
                             value[channel] = number
                             node.uniforms[name] = { unpack(value) }
@@ -97,14 +104,22 @@ function Editor.draw(ig, _, _, dialog)
                 local options = uniform.hints.hint_enum
                 local value = tonumber(current(node, uniform)) or 0
                 if options then
-                    local changed, picked = ig.combo(name, math.max(1, math.min(#options, value + 1)), options)
+                    local changed, picked =
+                        ig.combo(name, math.max(1, math.min(#options, value + 1)), options)
                     if changed then
                         node.uniforms[name] = picked - 1
                     end
                 else
                     local low, high = bounds(uniform)
                     local integer = kind == 'int'
-                    local moved, number = ig.dragFloat(name, value, integer and 1 or 0.01, low, high, integer and '%.0f' or '%.4g')
+                    local moved, number = ig.dragFloat(
+                        name,
+                        value,
+                        integer and 1 or 0.01,
+                        low,
+                        high,
+                        integer and '%.0f' or '%.4g'
+                    )
                     if moved then
                         node.uniforms[name] = integer and math.floor(number + 0.5) or number
                     end

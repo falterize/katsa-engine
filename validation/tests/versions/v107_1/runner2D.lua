@@ -101,7 +101,8 @@ function Tests.scenes(tester)
             name .. ': scene controls start inside the common collapsible panel'
         )
         tester:check(
-            scene.root:find('World3D/World2D').autoUpdatePhysics == false and scene.systems:isEnabled('simulation'),
+            scene.root:find('World3D/World2D').autoUpdatePhysics == false
+                and scene.systems:isEnabled('simulation'),
             name .. ': scene simulation system explicitly owns the 2D solver'
         )
         if name ~= 'physicsMixed' then
@@ -217,7 +218,10 @@ function Tests.scenes(tester)
     )
     local manifestPath = 'validation-v1071/player-variant.xml'
     local manifest = assert(katsa.filesystem.read(scene.resources:canonical(state.sprite.xml)))
-    katsa.filesystem.write(manifestPath, (manifest:gsub('scene://textures/player.png', variantPath)))
+    katsa.filesystem.write(
+        manifestPath,
+        (manifest:gsub('scene://textures/player.png', variantPath))
+    )
     local originalXml = state.sprite.xml
     state.sprite.xml = manifestPath
     Image.resolve(scene.resources, state.sprite)
@@ -245,15 +249,22 @@ function Tests.scenes(tester)
         'Missing XML images use the complete checker instead of failing atlas-size validation'
     )
     scene:draw()
-    local empty = scene.root:find('World3D/World2D'):create('ImageRect', { size = { 0, 32, 0, 32 } }, scene.root:find('World3D/World2D').content)
+    local empty = scene.root:find('World3D/World2D'):create(
+        'ImageRect',
+        { size = { 0, 32, 0, 32 } },
+        scene.root:find('World3D/World2D').content
+    )
     scene:draw()
     tester:check(empty._imageMissing, 'An ImageRect without image renders a diagnostic texture')
     empty.image = ''
     scene:draw()
     tester:check(empty._imageMissing, 'An empty ImageRect path renders without crashing')
     empty:destroy()
-    local emptyButton =
-        scene.root:find('World3D/World2D'):create('ImageRect', { image = '', size = { 0, 32, 0, 32 } }, scene.root:find('World3D/World2D').content)
+    local emptyButton = scene.root:find('World3D/World2D'):create(
+        'ImageRect',
+        { image = '', size = { 0, 32, 0, 32 } },
+        scene.root:find('World3D/World2D').content
+    )
     scene:draw()
     tester:check(
         emptyButton._imageMissing,
@@ -490,8 +501,7 @@ function Tests.scenes(tester)
         'World2D pause freezes player flipbook animation'
     )
     scene:release()
-    local package =
-        require('source.engine.scenes.package').open('game/scenes/abilityRunner2D')
+    local package = require('source.engine.scenes.package').open('game/scenes/abilityRunner2D')
     local host = require('source.engine.scenes.host').new(tester.manager, package, {})
     host:load()
     advance(host, 50)

@@ -71,7 +71,8 @@ function Matrix.draw(ig, dialog, state, ops)
     end
     if ops.priority then
         ig.setNextItemWidth(160)
-        local moved, priority = ig.dragFloat('Priority', ops.priority(state.selected), 0.1, 0, 0, '%.0f')
+        local moved, priority =
+            ig.dragFloat('Priority', ops.priority(state.selected), 0.1, 0, 0, '%.0f')
         if moved then
             Dialog.attempt(dialog, ops.setPriority, state.selected, priority)
         end

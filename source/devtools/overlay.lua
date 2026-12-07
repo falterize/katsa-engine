@@ -60,7 +60,8 @@ function Overlay:created()
         visible = false,
     })
     scene.statistics = Statistics.new(scene, scene.statsLayer)
-    scene.statsScroll, scene.statsPanel = scene.statistics.panel.scroll, scene.statistics.panel.header
+    scene.statsScroll, scene.statsPanel =
+        scene.statistics.panel.scroll, scene.statistics.panel.header
 end
 
 function Overlay:resize()

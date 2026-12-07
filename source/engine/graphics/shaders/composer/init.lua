@@ -81,7 +81,10 @@ function Composer.parseLines(lines, label, kind)
         error(('%s: unknown shader_type "%s"'):format(label, tostring(info.type)), 0)
     end
     if kind and info.type ~= kind then
-        error(('%s: shader_type %s cannot be used here (needs %s)'):format(label, info.type, kind), 0)
+        error(
+            ('%s: shader_type %s cannot be used here (needs %s)'):format(label, info.type, kind),
+            0
+        )
     end
     for mode in pairs(info.modes) do
         if not Builtins.modes[info.type][mode] then
@@ -204,7 +207,11 @@ local function emitUser(shaders, kind, want, result)
                 if want[block.entry] then
                     local params = table_[block.entry]
                     generated(out, '#ifdef ' .. stageOf[block.entry])
-                    local head = ('void %s%s(%s) {'):format(prefix, block.entry, parameterList(params))
+                    local head = ('void %s%s(%s) {'):format(
+                        prefix,
+                        block.entry,
+                        parameterList(params)
+                    )
                     pending.text, pending.line = head, list[entry.open].line
                     emitTokens(out, list, entry.open + 1, entry.close - 1, rename, origin, pending)
                     pending.text = (pending.text or '') .. '}'
@@ -245,8 +252,14 @@ local function emitUser(shaders, kind, want, result)
                 if overrides then
                     generated(out, '    highp vec4 katsa_unusedPosition;')
                 end
-                generated(out, ('    s%d_%s(%s);'):format(index, entry, argumentList(params, overrides)))
-                if entry == 'fragment' and mentions(info, 'fragment', { ALPHA = true, discard = true }) then
+                generated(
+                    out,
+                    ('    s%d_%s(%s);'):format(index, entry, argumentList(params, overrides))
+                )
+                if
+                    entry == 'fragment'
+                    and mentions(info, 'fragment', { ALPHA = true, discard = true })
+                then
                     flags.KATSA_USER_ALPHA = true
                 end
                 if entry == 'fragment' and mentions(info, 'fragment', pbrNames) then
@@ -309,7 +322,10 @@ function Composer.build(template, options)
     table.sort(flagNames)
     for _, name in ipairs(flagNames) do
         local value = flags[name]
-        generated(lines, value == true and defineLine(name, true) or ('#define %s %s'):format(name, value))
+        generated(
+            lines,
+            value == true and defineLine(name, true) or ('#define %s %s'):format(name, value)
+        )
     end
     local body = Source.load(template, options)
     local used = false

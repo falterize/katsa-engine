@@ -26,7 +26,11 @@ function Textures.create(document, binary, path, resources)
                 )
                 local started = Timing.start()
                 image = resources:loadImage(file, path .. '#image' .. tostring(definition.source))
-                Timing.stop('glb: texture decode and upload', started, path .. '#image' .. tostring(definition.source))
+                Timing.stop(
+                    'glb: texture decode and upload',
+                    started,
+                    path .. '#image' .. tostring(definition.source)
+                )
                 file:release()
             else
                 assert(

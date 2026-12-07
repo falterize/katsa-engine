@@ -144,8 +144,12 @@ function Tests:scenes()
         scene.root:find('World3D/World2D'):scrollBy(panel.scroll, 70)
         scene.root:find('World3D/World2D'):layout()
         local x, y =
-            scene.root:find('World3D/World2D').offsetX + (row._x + 30) * scene.root:find('World3D/World2D').scale,
-            scene.root:find('World3D/World2D').offsetY + (row._y + 12) * scene.root:find('World3D/World2D').scale
+            scene.root:find('World3D/World2D').offsetX + (row._x + 30) * scene.root:find(
+                'World3D/World2D'
+            ).scale,
+            scene.root:find('World3D/World2D').offsetY + (row._y + 12) * scene.root:find(
+                'World3D/World2D'
+            ).scale
         self:check(
             scene.root:find('World3D/World2D'):hit(x, y) == row,
             'Numeric row hit testing follows scrolled DPI layout: ' .. backend

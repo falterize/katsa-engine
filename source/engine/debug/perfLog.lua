@@ -67,7 +67,15 @@ function PerfLog:startProfile(length)
         states[vmstate] = (states[vmstate] or 0) + samples
         total = total + samples
     end)
-    self.profile = { endsAt = katsa.timer.getTime() + length, lines = lines, states = states, stop = profile.stop, total = function() return total end }
+    self.profile = {
+        endsAt = katsa.timer.getTime() + length,
+        lines = lines,
+        states = states,
+        stop = profile.stop,
+        total = function()
+            return total
+        end,
+    }
 end
 
 function PerfLog:finishProfile()
@@ -82,7 +90,11 @@ function PerfLog:finishProfile()
             parts[#parts + 1] = ('%s %.0f%%'):format(name, count / total * 100)
         end
     end
-    katsa.log.write('log', ('profile of %d samples: %s'):format(total, table.concat(parts, ', ')), 'perf')
+    katsa.log.write(
+        'log',
+        ('profile of %d samples: %s'):format(total, table.concat(parts, ', ')),
+        'perf'
+    )
     local rows = {}
     for line, count in pairs(run.lines) do
         rows[#rows + 1] = { line, count }
@@ -91,7 +103,11 @@ function PerfLog:finishProfile()
         return a[2] > b[2]
     end)
     for i = 1, math.min(PROFILE_ROWS, #rows) do
-        katsa.log.write('log', ('  %4.1f%% %s'):format(rows[i][2] / total * 100, rows[i][1]), 'perf')
+        katsa.log.write(
+            'log',
+            ('  %4.1f%% %s'):format(rows[i][2] / total * 100, rows[i][1]),
+            'perf'
+        )
     end
 end
 
@@ -112,7 +128,11 @@ function PerfLog:trackScene(now, averageFrame)
     end
     local age = now - self.sceneStarted
     -- A slow window is profiled where it happens (moving, a panel open), whatever the scene age.
-    if averageFrame and averageFrame > SLOW_FRAME and now - (self.lastSlow or -SLOW_COOLDOWN) > SLOW_COOLDOWN then
+    if
+        averageFrame
+        and averageFrame > SLOW_FRAME
+        and now - (self.lastSlow or -SLOW_COOLDOWN) > SLOW_COOLDOWN
+    then
         self.lastSlow = now
         katsa.log.write('log', 'slow frames, profiling', 'perf')
         self:startProfile(SLOW_LENGTH)
@@ -140,8 +160,10 @@ function PerfLog:sample(timings, frameMs)
     local stats = self.stats or {}
     katsa.log.write(
         'log',
-        ('perf: %.0f fps, frame %.1f ms (worst %.0f) | events %.1f update %.1f draw %.1f present %.1f '
-            .. 'sleep %.1f | drawcalls %s (batched %s) canvas switches %s shader switches %s'):format(
+        (
+            'perf: %.0f fps, frame %.1f ms (worst %.0f) | events %.1f update %.1f draw %.1f present %.1f '
+            .. 'sleep %.1f | drawcalls %s (batched %s) canvas switches %s shader switches %s'
+        ):format(
             n / (now - self.started),
             (now - self.started) / n * 1000,
             self.worst,

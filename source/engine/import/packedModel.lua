@@ -16,9 +16,8 @@ function Packed.write(model, source, destination)
         animations = {},
         parts = {},
     }
-    header.sourceFingerprint = require('source.engine.core.fingerprint').of(
-        assert(katsa.filesystem.read(source))
-    )
+    header.sourceFingerprint =
+        require('source.engine.core.fingerprint').of(assert(katsa.filesystem.read(source)))
     for i, n in ipairs(model.nodes) do
         header.nodes[i] = {
             name = n.name,

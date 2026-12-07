@@ -29,7 +29,10 @@ function Tests:draw()
         self:check(mesh:getBlendShapeValue('Stretch') == 1, 'a slider value sets the shape weight')
         self.lab.wave = true
     elseif self.frame == 4 then
-        self:check(self.lab.mesh:getBlendShapeValue('Twist') ~= 0, 'Wave drives the weights from code')
+        self:check(
+            self.lab.mesh:getBlendShapeValue('Twist') ~= 0,
+            'Wave drives the weights from code'
+        )
         print('PASSED ' .. self.count .. ' v108.7 shapeKeys checks')
         katsa.event.quit()
     end

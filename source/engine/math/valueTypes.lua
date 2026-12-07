@@ -77,11 +77,7 @@ function Types.kind(node, key)
     end
     if
         key == 'tileSize'
-        and (
-            node:isA('ImageRect')
-            or node:isA('Decal3D')
-            or node:isA('SurfaceAppearance3D')
-        )
+        and (node:isA('ImageRect') or node:isA('Decal3D') or node:isA('SurfaceAppearance3D'))
     then
         return 'udim2'
     end

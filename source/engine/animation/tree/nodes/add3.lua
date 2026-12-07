@@ -8,7 +8,8 @@ Add3.__index = Add3
 
 -- definition: { base = node, minus = node, plus = node, amount = 'lean', filter = {...} }
 function Add3.new(definition, build)
-    local base, minus, plus = build(definition.base), build(definition.minus), build(definition.plus)
+    local base, minus, plus =
+        build(definition.base), build(definition.minus), build(definition.plus)
     for _, child in ipairs({ minus, plus }) do
         Layers.apply(child, {
             additive = true,

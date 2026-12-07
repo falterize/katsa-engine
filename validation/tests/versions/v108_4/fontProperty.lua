@@ -21,11 +21,11 @@ function Module.run(self)
         ui:rasterFont(20, 'shared://fonts/missing-font') ~= nil,
         'a missing font falls back to the default font'
     )
-    local label = ui:create(
-        'Label',
-        { size = { 0, 200, 0, 40 }, text = 'Hello', font = 'validation/tests/fixtures/fonts/test-font' },
-        ui.content
-    )
+    local label = ui:create('Label', {
+        size = { 0, 200, 0, 40 },
+        text = 'Hello',
+        font = 'validation/tests/fixtures/fonts/test-font',
+    }, ui.content)
     ui:layout()
     require('source.engine.ui.drawing.text').prepare(ui, label)
     self:check(

@@ -636,7 +636,11 @@ function Server:logRate(dt)
     self.rateTimer, self.snapshotsSent = 0, 0
     if self.rateAge < 12 then
         katsa.log.log(
-            ('Server sent %d snapshot packets in %.1f s (rate %d Hz)'):format(count, seconds, self.snapshotRate),
+            ('Server sent %d snapshot packets in %.1f s (rate %d Hz)'):format(
+                count,
+                seconds,
+                self.snapshotRate
+            ),
             'Net'
         )
     end

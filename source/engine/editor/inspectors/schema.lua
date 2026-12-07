@@ -196,9 +196,7 @@ function Schema.options(target, key)
         return world and world.layerGroups.names
     end
     if key == 'collisionGroup' then
-        local body = bodyOf(target)
-            or target._body
-            or target.parent and bodyOf(target.parent)
+        local body = bodyOf(target) or target._body or target.parent and bodyOf(target.parent)
         local world = target._world or target._sceneWorld
         local physics = body and body.space or world and world.physics
         return physics and physics.collisionGroups.names
@@ -437,7 +435,11 @@ function Schema.signature(target)
     if target._node and target.getAttributeNames then
         -- Attributes appear, disappear or change type at run time.
         for _, name in ipairs(target:getAttributeNames()) do
-            text = text .. '|@' .. name .. ':' .. (target:isAttributeReference(name) and 'node' or type(target:getAttribute(name)))
+            text = text
+                .. '|@'
+                .. name
+                .. ':'
+                .. (target:isAttributeReference(name) and 'node' or type(target:getAttribute(name)))
         end
     end
     return text

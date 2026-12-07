@@ -74,8 +74,10 @@ function Test:update()
             fired = true
         end)
         scene.root:find('World3D/World2D'):layout()
-        local x = (button._x + 50) * scene.root:find('World3D/World2D').scale + scene.root:find('World3D/World2D').offsetX
-        local y = (button._y + 20) * scene.root:find('World3D/World2D').scale + scene.root:find('World3D/World2D').offsetY
+        local x = (button._x + 50) * scene.root:find('World3D/World2D').scale
+            + scene.root:find('World3D/World2D').offsetX
+        local y = (button._y + 20) * scene.root:find('World3D/World2D').scale
+            + scene.root:find('World3D/World2D').offsetY
         scene.input:press('ui', x, y)
         scene.input:release('ui', x, y)
         self:check(fired, 'Camera-free world still dispatches screen UI events')
@@ -136,8 +138,10 @@ function Test:update()
         scene.root:find('World3D/World2D'):layout()
 
         local function point(t, v)
-            return (graph._x + t * graph._width) * scene.root:find('World3D/World2D').scale + scene.root:find('World3D/World2D').offsetX,
-                (graph._y + (1 - v) * graph._height) * scene.root:find('World3D/World2D').scale + scene.root:find('World3D/World2D').offsetY
+            return (graph._x + t * graph._width) * scene.root:find('World3D/World2D').scale
+                + scene.root:find('World3D/World2D').offsetX,
+                (graph._y + (1 - v) * graph._height) * scene.root:find('World3D/World2D').scale
+                    + scene.root:find('World3D/World2D').offsetY
         end
         x, y = point(1 / 3, 1 / 3)
         graph:pointer(scene.root:find('World3D/World2D'), 'press', x, y, 'out')

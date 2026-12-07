@@ -177,7 +177,9 @@ function Runtime:update()
         scene:resize(katsa.graphics.getDimensions())
         scene.root:find('World3D/World2D'):layout()
         self:check(
-            scene.root:find('World3D/World2D').width == 1600 and scene.root:find('World3D/World2D').height == 900 and scene.root:find('World3D/World2D').scale == 1,
+            scene.root:find('World3D/World2D').width == 1600
+                and scene.root:find('World3D/World2D').height == 900
+                and scene.root:find('World3D/World2D').scale == 1,
             'Viewport UI follows full logical screen dimensions'
         )
         katsa.window.setMode(

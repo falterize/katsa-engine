@@ -29,16 +29,25 @@ function Module.run(self)
     local parsed = ModelNodes.parse('Tree-lod1-col')
     local swapped = ModelNodes.parse('Tree-COL-LOD1.001')
     self:check(
-        parsed.base == 'Tree' and parsed.level == 1 and parsed.collision == 'visible'
-            and swapped.base == 'Tree' and swapped.level == 1 and swapped.collision == 'visible'
+        parsed.base == 'Tree'
+            and parsed.level == 1
+            and parsed.collision == 'visible'
+            and swapped.base == 'Tree'
+            and swapped.level == 1
+            and swapped.collision == 'visible'
             and ModelNodes.parse('Tree-lod0-colonly').collision == 'only'
-            and ModelNodes.parse('Tree') == nil and ModelNodes.parse('column') == nil,
+            and ModelNodes.parse('Tree') == nil
+            and ModelNodes.parse('column') == nil,
         'Collision and LOD suffixes are read in either order, once each'
     )
     local base, level = AutoLod.parse('Tree-col-lod2')
     local colBase, kind, colLevel = AutoCollision.parse('Tree-col-lod2')
     self:check(
-        base == 'Tree' and level == 2 and colBase == 'Tree' and kind == 'visible' and colLevel == 2
+        base == 'Tree'
+            and level == 2
+            and colBase == 'Tree'
+            and kind == 'visible'
+            and colLevel == 2
             and AutoLod.parse('Tree-col') == nil,
         'The two importers agree on the base name and the level of a combined name'
     )
@@ -55,7 +64,9 @@ function Module.run(self)
         { name = 'Bush', position = { 0, 0, 0 } },
         { name = 'Bush-lod1', position = { 0, 0, 0 } },
     })
-    local settings = { lod = { distances = '10, 20', groups = { Tree = { distances = '5, 9', fadeTime = 0.3 } } } }
+    local settings = {
+        lod = { distances = '10, 20', groups = { Tree = { distances = '5, 9', fadeTime = 0.3 } } },
+    }
     local bodies = AutoCollision.apply(world, model, objects, settings)
     local groups = AutoLod.apply(world, model, objects, settings)
     local tree, bush = holder:find('TreeLOD'), model.root:find('BushLOD')
@@ -64,14 +75,17 @@ function Module.run(self)
         'Only the most detailed level and a -colonly proxy get colliders; the proxy is not a level'
     )
     self:check(
-        tree.distances == '5, 9' and tree.fadeTime == 0.3 and bush.distances == '10, 20'
+        tree.distances == '5, 9'
+            and tree.fadeTime == 0.3
+            and bush.distances == '10, 20'
             and bush.fadeTime == 0,
         'Settings by name override the shared lod settings of one group'
     )
     local lod1 = world.byName['Tree-col-lod1']
     local lod0 = world.byName['Tree-lod0-col']
     self:check(
-        tree.parent == holder and lod1.parent == tree
+        tree.parent == holder
+            and lod1.parent == tree
             and math.abs(lod1:getWorldMatrix()[4] - 3) < 1e-4
             and math.abs(lod0:getWorldMatrix()[4] - 11) < 1e-4,
         'Levels under different parents move into the group and keep their world position'

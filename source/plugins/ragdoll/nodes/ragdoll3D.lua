@@ -18,7 +18,11 @@ local Definition = {
             default = false,
             hint = 'On: the skeleton follows physical bodies. Off: the animation drives it.',
         },
-        rig = { default = 'Humanoid', options = { 'Humanoid' }, hint = 'How the bones are grouped into segments.' },
+        rig = {
+            default = 'Humanoid',
+            options = { 'Humanoid' },
+            hint = 'How the bones are grouped into segments.',
+        },
         source = {
             default = nil,
             kind = 'node',
@@ -27,11 +31,33 @@ local Definition = {
         },
         density = { default = 1, min = 0.01, hint = 'Mass per volume of every segment.' },
         friction = { default = 0.8, min = 0, max = 4, hint = 'Surface friction of the segments.' },
-        damping = { default = 0.15, min = 0, max = 10, hint = 'Linear and angular damping: higher settles sooner.' },
-        thickness = { default = 0.22, min = 0.05, max = 0.5, hint = 'Capsule radius as a fraction of the segment length.' },
-        jointLimit = { default = 55, min = 0, max = 180, hint = 'Swing and twist limit of the joints in degrees (scaled per joint).' },
-        priority = { default = 100, hint = 'Order among the modifiers of one model; lower runs first.' },
-        status = { default = '', readOnly = true, hint = 'Why the ragdoll could not start, if it could not.' },
+        damping = {
+            default = 0.15,
+            min = 0,
+            max = 10,
+            hint = 'Linear and angular damping: higher settles sooner.',
+        },
+        thickness = {
+            default = 0.22,
+            min = 0.05,
+            max = 0.5,
+            hint = 'Capsule radius as a fraction of the segment length.',
+        },
+        jointLimit = {
+            default = 55,
+            min = 0,
+            max = 180,
+            hint = 'Swing and twist limit of the joints in degrees (scaled per joint).',
+        },
+        priority = {
+            default = 100,
+            hint = 'Order among the modifiers of one model; lower runs first.',
+        },
+        status = {
+            default = '',
+            readOnly = true,
+            hint = 'Why the ragdoll could not start, if it could not.',
+        },
     },
 }
 

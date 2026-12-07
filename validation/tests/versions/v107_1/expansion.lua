@@ -42,7 +42,8 @@ function Tests.run(tester)
         offscreenBehavior = 'Simulate',
     })
     tester:check(
-        ui.particles.settings.maxParticles == 2048 and ui.particles.settings == ui.environment.particles,
+        ui.particles.settings.maxParticles == 2048
+            and ui.particles.settings == ui.environment.particles,
         'Particle system adopts the existing Environment settings table'
     )
     tester:check(

@@ -103,8 +103,10 @@ function Test:update()
             'Point time editing enforces the normalized timeline'
         )
         scene.root:find('World3D/World2D'):layout()
-        local x = (graph._x + graph._width * 0.35) * scene.root:find('World3D/World2D').scale + scene.root:find('World3D/World2D').offsetX
-        local y = (graph._y + graph._height * 0.5) * scene.root:find('World3D/World2D').scale + scene.root:find('World3D/World2D').offsetY
+        local x = (graph._x + graph._width * 0.35) * scene.root:find('World3D/World2D').scale
+            + scene.root:find('World3D/World2D').offsetX
+        local y = (graph._y + graph._height * 0.5) * scene.root:find('World3D/World2D').scale
+            + scene.root:find('World3D/World2D').offsetY
         local scroll = popup.body.scrollY
         scene.input:press('curve', x, y)
         self:check(
@@ -120,7 +122,10 @@ function Test:update()
         self.capture = 'points'
     elseif self.frame == 3 then
         local scene = self:load('uiGallery')
-        local node = scene.root:find('World3D/World2D'):container({ size = { 0, 100, 0, 50 } }, scene.root:find('World3D/World2D').content)
+        local node = scene.root:find('World3D/World2D'):container(
+            { size = { 0, 100, 0, 50 } },
+            scene.root:find('World3D/World2D').content
+        )
         local ramp = scene.root:find('World3D/World2D'):create(
             'Ramp',
             { goals = { backgroundColor = { 1, 0, 0 }, backgroundTransparency = 1 } },
@@ -136,9 +141,12 @@ function Test:update()
             stops[#stops].transparency == 1,
             'Transparency goal reaches its own alpha endpoint'
         )
-        local stroke =
-            scene.root:find('World3D/World2D'):create('UIStroke', { color = { 1, 1, 1 }, thickness = { 0, 2 } }, node)
-        local outline = scene.root:find('World3D/World2D'):create('Ramp', { goals = { color = { 0, 1, 0 } } }, stroke)
+        local stroke = scene.root
+            :find('World3D/World2D')
+            :create('UIStroke', { color = { 1, 1, 1 }, thickness = { 0, 2 } }, node)
+        local outline = scene.root
+            :find('World3D/World2D')
+            :create('Ramp', { goals = { color = { 0, 1, 0 } } }, stroke)
         scene.root:find('World3D/World2D'):layout()
         self:check(
             stroke._backgroundGradient and outline:isSpatialGradient(),

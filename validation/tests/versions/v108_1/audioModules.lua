@@ -164,24 +164,36 @@ function Module.run(self)
             'A spatial Sound emits from its own position'
         )
         local parent = create('Attachment3D', { position = { 0, 5, 0 } })
-        local child =
-            create('Sound', { source = 'probe.wav', spatial = true, position = { 1, 0, 0 } }, parent)
+        local child = create(
+            'Sound',
+            { source = 'probe.wav', spatial = true, position = { 1, 0, 0 } },
+            parent
+        )
         child:play()
         audio:update(nil)
-        self:check(child._voice.source.position[2] == 5, 'A spatial Sound follows its Node3D ancestor')
+        self:check(
+            child._voice.source.position[2] == 5,
+            'A spatial Sound follows its Node3D ancestor'
+        )
         local reverb = create('SoundReverb', { decaytime = 1 }, source)
         self:check(reverb.parent == source, 'Sound effects can be children of a Sound')
         self:check(manager:getVoiceCount() == 2, 'SoundManager counts voices')
         source.position = { 40, 0, 0 }
         audio:update(nil)
-        self:check(source._voice.source.position[1] == 40, 'A spatial Sound tracks position changes')
+        self:check(
+            source._voice.source.position[1] == 40,
+            'A spatial Sound tracks position changes'
+        )
         source:stop()
         self:check(source.status == 'Stopped', 'A Sound stops')
         local flat = create('Sound', { source = 'probe.wav' })
         self:check(flat.spatial == false, 'A Sound is not spatial by default')
         source:setWorldCFrame(require('source.engine.math.cframe').new(3, 4, 5))
         local world = source:getWorldPosition()
-        self:check(world[1] == 3 and world[2] == 4 and world[3] == 5, 'A Sound has the Node3D transform API')
+        self:check(
+            world[1] == 3 and world[2] == 4 and world[3] == 5,
+            'A Sound has the Node3D transform API'
+        )
         source:destroy()
         local registered = false
         for _, node in ipairs(audio.nodes) do

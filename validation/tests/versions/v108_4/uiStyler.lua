@@ -14,10 +14,16 @@ function Module.run(self)
 
     local styler = UIStyler.new(ui)
     styler:defineTheme('dark', { text = { 0.9, 0.9, 0.9 }, accent = { 0.2, 0.4, 0.9 }, corner = 6 })
-    styler:defineTheme('light', { text = { 0.1, 0.1, 0.1 }, accent = { 0.1, 0.3, 0.8 }, corner = 3 })
+    styler:defineTheme(
+        'light',
+        { text = { 0.1, 0.1, 0.1 }, accent = { 0.1, 0.3, 0.8 }, corner = 3 }
+    )
     styler:rule('Button2D', { textColor = '$text', corner = '$corner' })
     styler:rule('Label.primary', { textColor = '$accent' })
-    styler:rule('#Search', { textColor = { 0, 1, 0 }, stroke = { color = '$accent', thickness = 2 } })
+    styler:rule(
+        '#Search',
+        { textColor = { 0, 1, 0 }, stroke = { color = '$accent', thickness = 2 } }
+    )
     styler:setTheme('dark')
     styler:apply(panel)
     self:check(plain.textColor[1] == 0.9, 'class rule applies theme tokens')
@@ -37,7 +43,10 @@ function Module.run(self)
     self:check(stroke ~= nil and stroke.color[3] == 0.9, 'stroke pseudo property resolves tokens')
 
     styler:setTheme('light')
-    self:check(plain.textColor[1] == 0.1 and primary.textColor[3] == 0.8, 'theme switch restyles tracked roots')
+    self:check(
+        plain.textColor[1] == 0.1 and primary.textColor[3] == 0.8,
+        'theme switch restyles tracked roots'
+    )
     self:check(stroke.color[3] == 0.8, 'theme switch updates existing modifiers in place')
     local count = 0
     for _, child in ipairs(plain.children) do
@@ -47,7 +56,10 @@ function Module.run(self)
 
     primary:removeTag('primary')
     styler:apply(panel)
-    self:check(primary.textColor[1] == 0.1, 'removing a tag falls back to the lower-specificity rule')
+    self:check(
+        primary.textColor[1] == 0.1,
+        'removing a tag falls back to the lower-specificity rule'
+    )
     styler:rule('Button2D', {})
     styler:sheet({})
     styler:apply(panel)
@@ -55,13 +67,10 @@ function Module.run(self)
         plain.textColor[1] == 1 and plain.textColor[2] == 0,
         'properties no rule sets are restored to their authored values'
     )
-    self:check(
-        not pcall(styler.setTheme, styler, 'missing') and not pcall(function()
-            styler:rule('Button2D', { textColor = '$nope' })
-            styler:apply(panel)
-        end),
-        'unknown themes and tokens are rejected'
-    )
+    self:check(not pcall(styler.setTheme, styler, 'missing') and not pcall(function()
+        styler:rule('Button2D', { textColor = '$nope' })
+        styler:apply(panel)
+    end), 'unknown themes and tokens are rejected')
 end
 
 return Module

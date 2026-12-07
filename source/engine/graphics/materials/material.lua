@@ -78,8 +78,10 @@ function Material.new(resources, options)
         modes = modes,
         -- Draw state requested through render_mode (nil = the object's own setting).
         blend = modes.blend_add and 'add' or modes.blend_mul and 'multiply' or nil,
-        cull = modes.cull_back and 'back' or modes.cull_front and 'front'
-            or modes.cull_disabled and 'none' or nil,
+        cull = modes.cull_back and 'back'
+            or modes.cull_front and 'front'
+            or modes.cull_disabled and 'none'
+            or nil,
         depthWrite = not modes.depth_draw_never,
         castsShadow = not modes.shadows_disabled,
     }, Material)
@@ -111,7 +113,13 @@ local function send(self, shader)
             local info = meta and meta[name] and meta[name].info
             if info and info.sampler then
                 local hints = info.hints
-                if not (hints.hint_screen_texture or hints.hint_depth_texture or hints.hint_velocity_texture) then
+                if
+                    not (
+                        hints.hint_screen_texture
+                        or hints.hint_depth_texture
+                        or hints.hint_velocity_texture
+                    )
+                then
                     local texture = Samplers.resolve(self.resources, value, info)
                     if texture then
                         shader:send(name, texture)

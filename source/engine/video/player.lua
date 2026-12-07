@@ -108,13 +108,17 @@ function Player.new(options)
     self.thread:on('audio', function(chunk)
         self:onAudio(chunk)
     end)
-    self.thread:request('open', { path = file, maxHeight = options.maxHeight or 0, plan = plan }, function(good, info)
-        if not good or info.error then
-            self:fail(good and info.error or tostring(info))
-        else
-            self:onOpened(info)
+    self.thread:request(
+        'open',
+        { path = file, maxHeight = options.maxHeight or 0, plan = plan },
+        function(good, info)
+            if not good or info.error then
+                self:fail(good and info.error or tostring(info))
+            else
+                self:onOpened(info)
+            end
         end
-    end)
+    )
     if options.autoplay then
         self.wantPlay = true
     end
@@ -128,7 +132,8 @@ end
 
 function Player:onOpened(info)
     local SharedArray = katsa.thread.SharedArray
-    self.width, self.height, self.duration, self.fps = info.width, info.height, info.duration, info.fps
+    self.width, self.height, self.duration, self.fps =
+        info.width, info.height, info.duration, info.fps
     self.hasAudio, self.sampleRate, self.channels = info.hasAudio, info.sampleRate, info.channels
     local frameBytes = info.width * info.height * 4
     local slots = math.max(3, math.min(8, math.floor(MAX_RING_BYTES / frameBytes)))
@@ -314,7 +319,8 @@ local function present(self, now)
             break
         else
             self.target = nil
-            local newer = read + 1 < written and times.data[(read + 1) % self.slots] <= now + EPSILON
+            local newer = read + 1 < written
+                and times.data[(read + 1) % self.slots] <= now + EPSILON
             if not newer then
                 upload(self, slot)
                 self.shown = times.data[slot]
@@ -367,7 +373,11 @@ function Player:update(dt)
     if self.playing or self.needFrame then
         present(self, self:getTime())
     end
-    if self.playing and self.control:load(2) == 1 and self.control:load(0) == self.control:load(1) then
+    if
+        self.playing
+        and self.control:load(2) == 1
+        and self.control:load(0) == self.control:load(1)
+    then
         local last = (self.shown or 0) + 1 / math.max(self.fps, 1)
         if self:getTime() >= last then
             self:finished()

@@ -46,29 +46,38 @@ local function normalize(transition, index)
     )
     copy.switch = switch
     local advance = copy.advance or 'Auto'
-    assert(advance == 'Auto' or advance == 'Disabled', 'Transition advance must be Auto or Disabled')
+    assert(
+        advance == 'Auto' or advance == 'Disabled',
+        'Transition advance must be Auto or Disabled'
+    )
     copy.advance = advance
     copy.curveFunction = copy.curve ~= nil and Curves.get(copy.curve) or nil
     if copy.expression then
         local chunk, message = loadstring('return (' .. copy.expression .. ')', 'transition')
         assert(chunk, 'Bad transition expression: ' .. tostring(message))
         local scope = { params = {} }
-        setfenv(chunk, setmetatable({}, {
-            __index = function(_, key)
-                local value = scope.params[key]
-                if value == nil then
-                    return math[key]
-                end
-                return value
-            end,
-        }))
+        setfenv(
+            chunk,
+            setmetatable({}, {
+                __index = function(_, key)
+                    local value = scope.params[key]
+                    if value == nil then
+                        return math[key]
+                    end
+                    return value
+                end,
+            })
+        )
         copy.compiled, copy.scope = chunk, scope
     end
     return copy
 end
 
 function StateMachine.new(definition, build)
-    assert(type(definition.states) == 'table' and next(definition.states), 'A state machine needs states')
+    assert(
+        type(definition.states) == 'table' and next(definition.states),
+        'A state machine needs states'
+    )
     local states, names = {}, {}
     for name, state in pairs(definition.states) do
         assert(name ~= END, "'End' is a reserved state name")

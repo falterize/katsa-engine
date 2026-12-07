@@ -197,7 +197,8 @@ function ControlPanels.draw(ig, scene, host)
     if ig.begin('Controls##scenePanels', nil, AUTO_RESIZE) then
         for index, section in ipairs(sections) do
             ig.pushID(index)
-            local open = #sections == 1 or ig.collapsingHeader(section.entry.title, section.entry.startOpen)
+            local open = #sections == 1
+                or ig.collapsingHeader(section.entry.title, section.entry.startOpen)
             if open then
                 drawList(ig, section.list)
             end

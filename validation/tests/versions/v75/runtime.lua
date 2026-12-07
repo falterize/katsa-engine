@@ -116,8 +116,10 @@ function T:draw()
         'Another renderer cannot hide pending light input changes'
     )
     local ui = s.root:find('World3D/World2D')
-    local scroll =
-        ui:scroll({ position = { 0, 0, 0, 0 }, size = { 0, 100, 0, 50 }, canvasSize = { 0, 0, 0, 0 } }, ui.content)
+    local scroll = ui:scroll(
+        { position = { 0, 0, 0, 0 }, size = { 0, 100, 0, 50 }, canvasSize = { 0, 0, 0, 0 } },
+        ui.content
+    )
     local child =
         ui:text({ position = { 0, 0, 0, 80 }, size = { 0, 80, 0, 25 }, text = 'Last' }, scroll)
     ui:layout()

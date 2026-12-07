@@ -106,15 +106,27 @@ end
 function Body:applyForce(fx, fy, px, py)
     alive(self, 'Body')
     local point = px ~= nil
-    B().kb2_body_apply_force(self._h, down(fx), down(fy), down(px or 0), down(py or 0),
-        point and 1 or 0)
+    B().kb2_body_apply_force(
+        self._h,
+        down(fx),
+        down(fy),
+        down(px or 0),
+        down(py or 0),
+        point and 1 or 0
+    )
 end
 
 function Body:applyLinearImpulse(ix, iy, px, py)
     alive(self, 'Body')
     local point = px ~= nil
-    B().kb2_body_apply_impulse(self._h, down(ix), down(iy), down(px or 0), down(py or 0),
-        point and 1 or 0)
+    B().kb2_body_apply_impulse(
+        self._h,
+        down(ix),
+        down(iy),
+        down(px or 0),
+        down(py or 0),
+        point and 1 or 0
+    )
 end
 
 function Body:applyTorque(t)
@@ -257,7 +269,8 @@ function Body:getType()
 end
 
 function Body:setType(kind)
-    alive(self, 'Body') assert(typeCodes[kind], 'Invalid body type: ' .. tostring(kind))
+    alive(self, 'Body')
+    assert(typeCodes[kind], 'Invalid body type: ' .. tostring(kind))
     B().kb2_body_set_type(self._h, typeCodes[kind])
 end
 local flags = { bullet = 0, fixedRotation = 1, active = 2, awake = 3, sleepingAllowed = 4 }

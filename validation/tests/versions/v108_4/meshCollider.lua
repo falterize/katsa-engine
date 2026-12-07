@@ -39,7 +39,10 @@ function Module.run(self)
     local y = ball.position[2]
     -- The surface under x = ball.x is 0.25 * x; the ball rests about its radius above it.
     local surface = 0.25 * ball.position[1]
-    self:check(y > surface and y < surface + 2, string.format('ball rests on the mesh (y %.2f vs surface %.2f)', y, surface))
+    self:check(
+        y > surface and y < surface + 2,
+        string.format('ball rests on the mesh (y %.2f vs surface %.2f)', y, surface)
+    )
     world:release()
     resources:release()
 end

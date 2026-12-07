@@ -49,8 +49,7 @@ end
 function T:update()
     self.frame = self.frame + 1
     if self.frame == 1 then
-        local scene =
-            assert(self.manager:switch(require('source.runtime.game').new, 'combined'))
+        local scene = assert(self.manager:switch(require('source.runtime.game').new, 'combined'))
         self.scene = scene
         scene.world.environment.render.lightLoop = 'Masked'
         scene.world.environment.shadows.enabled = false
@@ -125,16 +124,19 @@ function T:update()
             mesh:isA('Node3D') and mesh:isA('Node') and not mesh:isA('Camera3D'),
             'Cached class membership preserves inheritance'
         )
-        local ui = scene.root:find('World3D/World2D'):create('Frame', { size = { 1, 5, 0, 20 } }, scene.root:find('World3D/World2D').content)
+        local ui = scene.root:find('World3D/World2D'):create(
+            'Frame',
+            { size = { 1, 5, 0, 20 } },
+            scene.root:find('World3D/World2D').content
+        )
         ui.size = { 0.5, 10, 0, 30 }
         self:check(
             ui.size[1] == 0.5 and ui.size[2] == 10 and ui.size.ScaleX == 0.5,
             'Typed property assignment retains conversion'
         )
     elseif self.frame == 2 then
-        local scene = assert(
-            self.manager:switch(require('source.runtime.game').new, 'animationPhysicsLab')
-        )
+        local scene =
+            assert(self.manager:switch(require('source.runtime.game').new, 'animationPhysicsLab'))
         self.scene = scene
         scene.world.environment.shadows.enabled = false
         scene.world.environment.debug.gizmos.enabled = false

@@ -17,13 +17,15 @@ end
 -- a list of { tool = program, command = argument list }. Only builds them.
 function WindowConsole.commands(os, title, path)
     if os == 'Windows' then
-        local script = ('[Console]::OutputEncoding = [Text.Encoding]::UTF8; $Host.UI.RawUI.WindowTitle = %s; '
-            .. 'Get-Content -LiteralPath %s -Wait -Encoding UTF8'):format(
-            powershellQuote(title),
-            powershellQuote(path)
-        )
+        local script = (
+            '[Console]::OutputEncoding = [Text.Encoding]::UTF8; $Host.UI.RawUI.WindowTitle = %s; '
+            .. 'Get-Content -LiteralPath %s -Wait -Encoding UTF8'
+        ):format(powershellQuote(title), powershellQuote(path))
         return {
-            { tool = 'powershell', command = { 'powershell', '-NoLogo', '-NoProfile', '-NoExit', '-Command', script } },
+            {
+                tool = 'powershell',
+                command = { 'powershell', '-NoLogo', '-NoProfile', '-NoExit', '-Command', script },
+            },
         }
     elseif os == 'Linux' then
         -- The terminal closes when the command ends: it follows the file until the file is removed.
@@ -33,9 +35,18 @@ function WindowConsole.commands(os, title, path)
             quoted
         )
         return {
-            { tool = 'x-terminal-emulator', command = { 'x-terminal-emulator', '-T', title, '-e', 'sh', '-c', follow } },
-            { tool = 'gnome-terminal', command = { 'gnome-terminal', '--title=' .. title, '--', 'sh', '-c', follow } },
-            { tool = 'konsole', command = { 'konsole', '-p', 'tabtitle=' .. title, '-e', 'sh', '-c', follow } },
+            {
+                tool = 'x-terminal-emulator',
+                command = { 'x-terminal-emulator', '-T', title, '-e', 'sh', '-c', follow },
+            },
+            {
+                tool = 'gnome-terminal',
+                command = { 'gnome-terminal', '--title=' .. title, '--', 'sh', '-c', follow },
+            },
+            {
+                tool = 'konsole',
+                command = { 'konsole', '-p', 'tabtitle=' .. title, '-e', 'sh', '-c', follow },
+            },
             { tool = 'xterm', command = { 'xterm', '-T', title, '-e', 'sh', '-c', follow } },
         }
     end

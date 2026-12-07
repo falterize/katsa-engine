@@ -94,10 +94,13 @@ local wideDeclared = false
 
 local function loadWindowsUnicode(path)
     if not wideDeclared then
-        pcall(ffi.cdef, [[
+        pcall(
+            ffi.cdef,
+            [[
         int MultiByteToWideChar(unsigned int, unsigned long, const char*, int, uint16_t*, int);
         void* LoadLibraryW(const uint16_t* name);
-        ]])
+        ]]
+        )
         wideDeclared = true
     end
     local kernel32 = ffi.load('kernel32')
@@ -125,8 +128,7 @@ function Native.load(name)
     if Native.cache[name] ~= nil then
         return Native.cache[name] or nil
     end
-    local names = assert(candidates[name],
-        'Unknown native library: ' .. tostring(name))[Native.os()]
+    local names = assert(candidates[name], 'Unknown native library: ' .. tostring(name))[Native.os()]
         or {}
     local tried, reasons = {}, {}
     local directories = {}

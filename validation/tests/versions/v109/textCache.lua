@@ -6,7 +6,10 @@ function Module.run(self)
     local fresh = katsa.graphics.newFont(14)
     local text = 'The quick brown fox jumps over the lazy dog'
     local first = cached:getWidth(text)
-    self:check(cached:getWidth(text) == first and first == fresh:getWidth(text), 'getWidth repeats exactly')
+    self:check(
+        cached:getWidth(text) == first and first == fresh:getWidth(text),
+        'getWidth repeats exactly'
+    )
     local widthA, linesA = cached:getWrap(text, 90)
     local widthB, linesB = cached:getWrap(text, 90)
     local widthC, linesC = fresh:getWrap(text, 90)
@@ -24,7 +27,10 @@ function Module.run(self)
     cached:_layout(require('source.katsa.graphics.font').decode('Hello'), function()
         reference = reference + 1
     end)
-    self:check(count == reference and quads == cached:_lineQuads('Hello'), 'Line quads match the layout and are reused')
+    self:check(
+        count == reference and quads == cached:_lineQuads('Hello'),
+        'Line quads match the layout and are reused'
+    )
 end
 
 return Module

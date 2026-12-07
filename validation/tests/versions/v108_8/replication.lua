@@ -68,7 +68,8 @@ function Module.run(self)
         'replicatedProperties shows as an editable list on the server'
     )
     self:check(
-        Properties.set(nil, watched, listed, 'position, size') and watched.replicatedProperties[2] == 'size'
+        Properties.set(nil, watched, listed, 'position, size')
+            and watched.replicatedProperties[2] == 'size'
             and not Properties.set(nil, watched, listed, 'nonsense'),
         'The list is parsed and unknown property names are rejected'
     )
@@ -104,7 +105,10 @@ function Module.run(self)
     local template = serverWorld:create('Mesh3D', { name = 'Template' }, storage)
     local copy = template:clone({ name = 'TemplateCopy' }, serverWorld._node)
     self:check(
-        template:isStored() and not template:isVisible() and copy:isVisible() and not copy:isStored(),
+        template:isStored()
+            and not template:isVisible()
+            and copy:isVisible()
+            and not copy:isStored(),
         'Stored templates are hidden and a clone placed in the world is visible'
     )
     local round = serverWorld:create('Folder', { name = 'Round', replicated = true })

@@ -13,7 +13,8 @@ local function build()
     local settings = require('source.engine.graphics.lighting.defaults').create()
     settings.debug.gizmos.enabled, settings.shadows.enabled = false, false
     local world = World3D.new(resources, settings)
-    local camera = world:addCamera({ position = { 0, 5, 0 }, rotation = { 0, 0, 0 }, drawDistance = 800 })
+    local camera =
+        world:addCamera({ position = { 0, 5, 0 }, rotation = { 0, 0, 0 }, drawDistance = 800 })
     world:setCamera(camera)
     world:create('Mesh3D', {
         name = 'Floor',
@@ -50,10 +51,17 @@ function Module.run(self)
     sky.enabled = false
     local plain = shot()
     local pr, pg, pb = plain:getPixel(WIDTH / 2, 40)
-    self:check(math.abs(pr - r) + math.abs(pg - g) + math.abs(pb - b) > 0.1, 'Disabling it restores the sky')
+    self:check(
+        math.abs(pr - r) + math.abs(pg - g) + math.abs(pb - b) > 0.1,
+        'Disabling it restores the sky'
+    )
     self:check(
         #(world.shaderNodes or {}) == 1
-            and require('source.engine.graphics.shaders.materialResolver').resolve(world, world.objects[1]) == nil,
+            and require('source.engine.graphics.shaders.materialResolver').resolve(
+                    world,
+                    world.objects[1]
+                )
+                == nil,
         'Mesh shaders ignore sky and fog shaders'
     )
 
@@ -106,8 +114,14 @@ function Module.run(self)
     local ar, ag, ab = after:getPixel(WIDTH / 2, 30)
     self:check(
         br - bb > 0.1 and math.abs(ar - bb) < 0.05 and math.abs(ab - br) < 0.05,
-        ('A hint_screen_texture sampler shows the scene behind the mesh (%.2f %.2f %.2f -> %.2f %.2f %.2f)')
-            :format(br, bg, bb, ar, ag, ab)
+        ('A hint_screen_texture sampler shows the scene behind the mesh (%.2f %.2f %.2f -> %.2f %.2f %.2f)'):format(
+            br,
+            bg,
+            bb,
+            ar,
+            ag,
+            ab
+        )
     )
 end
 

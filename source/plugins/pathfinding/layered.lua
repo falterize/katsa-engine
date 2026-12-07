@@ -168,7 +168,9 @@ local function space(self, goalCx, goalCz)
             end
             local step = (ax ~= bx and az ~= bz) and SQRT2 or 1
             -- Climbing is not free: prefer the flat way around when it is about as short.
-            local rise = math.abs((self:heightAtCell(lb, bx, bz) or 0) - (self:heightAtCell(la, ax, az) or 0))
+            local rise = math.abs(
+                (self:heightAtCell(lb, bx, bz) or 0) - (self:heightAtCell(la, ax, az) or 0)
+            )
             return step + rise / self.cellSize * 0.5
         end,
         heuristic = function(id)
@@ -304,7 +306,8 @@ function Layered:smooth(cells)
     local result, anchor = { cells[1] }, 1
     for candidate = 3, #cells do
         local a, b = cells[anchor], cells[candidate]
-        local keep = a[3] ~= b[3] or cells[candidate - 1][3] ~= a[3]
+        local keep = a[3] ~= b[3]
+            or cells[candidate - 1][3] ~= a[3]
             or not self.levels[a[3]]:lineOfSight(a[1], a[2], b[1], b[2])
         if keep then
             anchor = candidate - 1

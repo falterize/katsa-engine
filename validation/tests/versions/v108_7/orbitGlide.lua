@@ -22,7 +22,10 @@ function Module.run(self)
     orbit:setMode('car', 90) -- no change, no new glide
     orbit:follow(0.016, 90, 0)
     orbit:update(20, 1, 0)
-    self:check(orbit.transition == nil and math.abs(camera.position[1] - x) < 0.5, 'the glide ends at the car view')
+    self:check(
+        orbit.transition == nil and math.abs(camera.position[1] - x) < 0.5,
+        'the glide ends at the car view'
+    )
 end
 
 return Module

@@ -56,10 +56,18 @@ local FORMAT_MONO16 = 0x1101
 local FORMAT_STEREO16 = 0x1103
 local CAPTURE_SAMPLES = 0x312
 local AL = {
-    POSITION = 0x1004, GAIN = 0x100A, SOURCE_STATE = 0x1010, PLAYING = 0x1012,
-    REFERENCE_DISTANCE = 0x1020, ROLLOFF_FACTOR = 0x1021, MAX_DISTANCE = 0x1023,
-    BUFFERS_QUEUED = 0x1015, BUFFERS_PROCESSED = 0x1016, SOURCE_RELATIVE = 0x202,
-    SAMPLE_OFFSET = 0x1025, PAUSED = 0x1013,
+    POSITION = 0x1004,
+    GAIN = 0x100A,
+    SOURCE_STATE = 0x1010,
+    PLAYING = 0x1012,
+    REFERENCE_DISTANCE = 0x1020,
+    ROLLOFF_FACTOR = 0x1021,
+    MAX_DISTANCE = 0x1023,
+    BUFFERS_QUEUED = 0x1015,
+    BUFFERS_PROCESSED = 0x1016,
+    SOURCE_RELATIVE = 0x202,
+    SAMPLE_OFFSET = 0x1025,
+    PAUSED = 0x1013,
 }
 
 local function library()
@@ -106,9 +114,11 @@ function Audio.openCapture(sampleRate, deviceName)
     if #Audio.getCaptureDevices() == 0 then
         return nil, 'no microphone found'
     end
-    local ok, device = pcall(lib.alcCaptureOpenDevice, deviceName, sampleRate, FORMAT_MONO16, sampleRate)
+    local ok, device =
+        pcall(lib.alcCaptureOpenDevice, deviceName, sampleRate, FORMAT_MONO16, sampleRate)
     if not ok or device == nil then
-        return nil, 'the microphone could not be opened (is it in use, or blocked in the system privacy settings?)'
+        return nil,
+            'the microphone could not be opened (is it in use, or blocked in the system privacy settings?)'
     end
     return setmetatable({ lib = lib, device = device, rate = sampleRate, running = false }, Capture)
 end
@@ -182,11 +192,21 @@ function Audio.newQueueSource(sampleRate, channels)
         free = {},
         sizes = {}, -- frames in each buffer, by buffer id
         played = 0, -- frames of buffers that finished playing
-        _looping = false, _volume = 1, _pitch = 1,
-        _position = { 0, 0, 0 }, _velocity = { 0, 0, 0 }, _direction = { 0, 0, 0 },
+        _looping = false,
+        _volume = 1,
+        _pitch = 1,
+        _position = { 0, 0, 0 },
+        _velocity = { 0, 0, 0 },
+        _direction = { 0, 0, 0 },
         _cone = { 6.2831855, 6.2831855, 0 },
-        _relative = false, _rolloff = 1, _refDistance = 4, _maxDistance = 80,
-        _airAbsorption = 0, _minVolume = 0, _maxVolume = 1, _effects = {},
+        _relative = false,
+        _rolloff = 1,
+        _refDistance = 4,
+        _maxDistance = 80,
+        _airAbsorption = 0,
+        _minVolume = 0,
+        _maxVolume = 1,
+        _effects = {},
     }, Queue)
     State.driver.adopt(queue, id[0])
     return queue

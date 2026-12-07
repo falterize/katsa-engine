@@ -20,8 +20,14 @@ function Module.run(self)
     for _, child in ipairs(box.children) do
         radius = child.className == 'UICorner' and child.radius or radius
     end
-    self:check(radius and radius[1] == 0.25 and radius[2] == 10, 'one style sets corner and scale together')
-    self:check(box.backgroundTransparency == 0.5 and box.backgroundColor[3] == 0.3, 'bare tag style extends another style')
+    self:check(
+        radius and radius[1] == 0.25 and radius[2] == 10,
+        'one style sets corner and scale together'
+    )
+    self:check(
+        box.backgroundTransparency == 0.5 and box.backgroundColor[3] == 0.3,
+        'bare tag style extends another style'
+    )
     self:check(#styler.rules > 5, 'loadStyles reads every file of the styles directory')
 end
 

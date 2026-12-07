@@ -25,7 +25,16 @@ end
 function Module.run(self)
     -- Geometry on a straight ribbon facing the camera.
     local points = {}
-    local length = Geometry.curve(points, { 0, 0, 0 }, { 0, 0, 0 }, { 10, 0, 0 }, { 10, 0, 0 }, 4, 2, 4)
+    local length = Geometry.curve(
+        points,
+        { 0, 0, 0 },
+        { 0, 0, 0 },
+        { 10, 0, 0 },
+        { 10, 0, 0 },
+        4,
+        2,
+        4
+    )
     self:check(#points == 5 and math.abs(length - 10) < 1e-6, 'a straight curve keeps its length')
     self:check(math.abs(points[3].width - 3) < 1e-6, 'width interpolates between the two ends')
     for _, p in ipairs(points) do
@@ -35,10 +44,18 @@ function Module.run(self)
     local count = Geometry.strip(points, #points, {
         faceCamera = true,
         camera = { 5, 0, 10 },
-        u0 = 0, v0 = 0, uw = 1, vh = 1, uOffset = 0, uScale = 0.1,
+        u0 = 0,
+        v0 = 0,
+        uw = 1,
+        vh = 1,
+        uOffset = 0,
+        uScale = 0.1,
     }, vertices)
     self:check(count == 24, 'four segments make 24 vertices')
-    self:check(math.abs(math.abs(vertices[1][2] - vertices[2][2]) - 2) < 1e-6, 'the camera facing strip is as wide as the first point')
+    self:check(
+        math.abs(math.abs(vertices[1][2] - vertices[2][2]) - 2) < 1e-6,
+        'the camera facing strip is as wide as the first point'
+    )
 
     local resources = self.manager.resources:scope()
     local world = World.new(resources)
@@ -106,17 +123,38 @@ function Module.run(self)
         advance(world, 0.05)
         world.ribbons:prepare(camera(), {})
     end
-    self:check(dual._count >= 4 and math.abs(dual._points[1].width - 2) < 1e-4, 'Dual width is the distance between its nodes')
+    self:check(
+        dual._count >= 4 and math.abs(dual._points[1].width - 2) < 1e-4,
+        'Dual width is the distance between its nodes'
+    )
 
     -- Inspector: modes, references, image configuration.
-    self:check(Schema.visible(trail, 'width') and not Schema.visible(trail, 'attachment1'), 'Single shows width, hides the second node')
-    self:check(Schema.visible(dual, 'attachment1') and not Schema.visible(dual, 'width'), 'Dual shows the second node, hides width')
-    self:check(References.expected(trail, 'attachment0') == 'Node3D', 'ribbon ends accept any Node3D')
-    self:check(References.accepts(trail, 'attachment0', mover), 'a plain Node3D is a valid ribbon end')
+    self:check(
+        Schema.visible(trail, 'width') and not Schema.visible(trail, 'attachment1'),
+        'Single shows width, hides the second node'
+    )
+    self:check(
+        Schema.visible(dual, 'attachment1') and not Schema.visible(dual, 'width'),
+        'Dual shows the second node, hides width'
+    )
+    self:check(
+        References.expected(trail, 'attachment0') == 'Node3D',
+        'ribbon ends accept any Node3D'
+    )
+    self:check(
+        References.accepts(trail, 'attachment0', mover),
+        'a plain Node3D is a valid ribbon end'
+    )
     local options = Schema.descriptor(trail, 'imageMode').options
     self:check(options and #options == 5, 'ribbons use the shared image modes')
-    self:check(trail.texture ~= '' and trail.pixelate == false, 'ribbons carry the shared texture and pixelate settings')
-    self:check(trail.lifetimeRamp ~= nil and trail.lifetimeRamp.bindings.width ~= nil, 'ribbons own a RibbonRamp')
+    self:check(
+        trail.texture ~= '' and trail.pixelate == false,
+        'ribbons carry the shared texture and pixelate settings'
+    )
+    self:check(
+        trail.lifetimeRamp ~= nil and trail.lifetimeRamp.bindings.width ~= nil,
+        'ribbons own a RibbonRamp'
+    )
 
     -- Quality profiles thin ribbons instead of removing them.
     beam.attachment1 = a1
@@ -128,14 +166,23 @@ function Module.run(self)
 
     -- Shadows: one shared component for ribbons and particles.
     local Schema2 = Schema
-    self:check(Schema2.visible(beam, 'receiveShadow') and Schema2.visible(trail, 'receiveShadow'), 'receiveShadow is always listed, lit or not')
-    self:check(not Schema2.visible(beam, 'shadowAlphaCutoff'), 'shadowAlphaCutoff only shows while the node casts shadows')
+    self:check(
+        Schema2.visible(beam, 'receiveShadow') and Schema2.visible(trail, 'receiveShadow'),
+        'receiveShadow is always listed, lit or not'
+    )
+    self:check(
+        not Schema2.visible(beam, 'shadowAlphaCutoff'),
+        'shadowAlphaCutoff only shows while the node casts shadows'
+    )
     world.environment.shadows.enabled = true
     beam.attachment1 = a1
     beam.castShadow = true
     world.ribbons:prepare(camera(), {})
     local output = require('source.engine.ribbons.shadows').prepare(world, camera(), {})
-    self:check(#output == 1 and output[1]._particleCaster and output[1].castShadow, 'a casting beam adds a shadow proxy')
+    self:check(
+        #output == 1 and output[1]._particleCaster and output[1].castShadow,
+        'a casting beam adds a shadow proxy'
+    )
     beam.castShadow = false
     output = require('source.engine.ribbons.shadows').prepare(world, camera(), {})
     self:check(#output == 0, 'a beam that neither casts nor receives adds none')
@@ -144,9 +191,19 @@ function Module.run(self)
     self:check(#output == 1 and output[1].receiveShadow, 'a receiving beam is a receiver proxy')
 
     local emitter = world:create('ParticleEmitter3D', {})
-    self:check(emitter.shadowAlphaCutoff == beam.shadowAlphaCutoff, 'particles and ribbons share the shadow defaults')
-    self:check(Schema.descriptor(emitter, 'shadowAlphaCutoff').hint == Schema.descriptor(beam, 'shadowAlphaCutoff').hint, 'particles and ribbons share the shadow hints')
-    self:check(emitter.castShadow == false and emitter.receiveShadow == false, 'particles keep castShadow and receiveShadow options')
+    self:check(
+        emitter.shadowAlphaCutoff == beam.shadowAlphaCutoff,
+        'particles and ribbons share the shadow defaults'
+    )
+    self:check(
+        Schema.descriptor(emitter, 'shadowAlphaCutoff').hint
+            == Schema.descriptor(beam, 'shadowAlphaCutoff').hint,
+        'particles and ribbons share the shadow hints'
+    )
+    self:check(
+        emitter.castShadow == false and emitter.receiveShadow == false,
+        'particles keep castShadow and receiveShadow options'
+    )
     world:release()
 end
 

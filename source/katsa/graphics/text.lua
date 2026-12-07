@@ -67,7 +67,22 @@ local function emitLine(font, line, matrix, ox, oy)
         end
         local x0, y0 = px / dpi, py / dpi
         local x1, y1 = (px + w) / dpi, (py + h) / dpi
-        addQuad(quads[at + 1], x0, y0, x1, y0, x0, y1, x1, y1, quads[at + 6], quads[at + 7], quads[at + 8], quads[at + 9], matrix)
+        addQuad(
+            quads[at + 1],
+            x0,
+            y0,
+            x1,
+            y0,
+            x0,
+            y1,
+            x1,
+            y1,
+            quads[at + 6],
+            quads[at + 7],
+            quads[at + 8],
+            quads[at + 9],
+            matrix
+        )
     end
 end
 
@@ -159,7 +174,8 @@ function G.printf(text, x, y, limit, align, angle, sx, sy, ox, oy, kx, ky)
         local first
         for _, item in ipairs(text) do
             if type(item) == 'table' then
-                first = item break
+                first = item
+                break
             end
         end
         local saved = { unpack(S.color) }

@@ -27,7 +27,10 @@ return function(T)
     FS.setIdentity('demo')
     FS.setSaveDirectory('/data/Katsa/demo')
     FS.setIdentity('demo')
-    T.check(FS.getSaveDirectory() == '/data/Katsa/demo', 'save directory is not nested after setIdentity')
+    T.check(
+        FS.getSaveDirectory() == '/data/Katsa/demo',
+        'save directory is not nested after setIdentity'
+    )
     FS.setIdentity('other')
     T.check(FS.getSaveDirectory() == '/data/Katsa/other', 'another identity is a sibling directory')
     FS.setIdentity(oldIdentity)

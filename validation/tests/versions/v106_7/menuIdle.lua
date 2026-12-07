@@ -125,12 +125,12 @@ function Tests.run(tester)
     menu.tagChooser.visible = false
     menu.setTags({ physics = true })
     local shown = #menu.root:find('World3D/World2D'):find('LevelList', true).children
-    tester:check(
-        not menu:canReuseWindowFrame(),
-        'Tag changes rebuild and repaint the scene list'
-    )
+    tester:check(not menu:canReuseWindowFrame(), 'Tag changes rebuild and repaint the scene list')
     menu:draw()
-    tester:check(shown > 0 and shown < 20, 'Selecting the physics tag narrows the scene list (' .. shown .. ')')
+    tester:check(
+        shown > 0 and shown < 20,
+        'Selecting the physics tag narrows the scene list (' .. shown .. ')'
+    )
     menu.setTags({})
     menu:draw()
     local list = menu.root:find('World3D/World2D'):find('LevelList', true)

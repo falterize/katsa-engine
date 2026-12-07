@@ -97,8 +97,7 @@ function BodyExtensions.install(Body3D, Physics, O)
         if not self.node._independentBody then
             return self:teleport(position, rotation)
         end
-        local localMatrix =
-            Math.compose(position, rotation or self.node.rotation, self.node.scale)
+        local localMatrix = Math.compose(position, rotation or self.node.rotation, self.node.scale)
         local parent = Affine.parentMatrix(self.node, self.node.parent)
         local p, r = Affine.decompose(parent and Math.multiply(parent, localMatrix) or localMatrix)
         return self:teleport(p, r)
@@ -135,10 +134,7 @@ function BodyExtensions.install(Body3D, Physics, O)
         self.space.adapter:prepareCollider(candidate)
         if self.space._stepping or self.space._flushing or self.space._querying then
             self.space.pendingColliderChanges = self.space.pendingColliderChanges or {}
-            table.insert(
-                self.space.pendingColliderChanges,
-                { body = self, candidate = candidate }
-            )
+            table.insert(self.space.pendingColliderChanges, { body = self, candidate = candidate })
         else
             self:_applyCollider(candidate)
         end

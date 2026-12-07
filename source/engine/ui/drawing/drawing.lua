@@ -96,7 +96,11 @@ function Drawing.install(UI)
         for _, child in ipairs(list) do
             if child:isA('Folder') then
                 expandBounds(child.children, b)
-            elseif child:isA('UINode') and child.visible ~= false and not child._layoutCollapsed then
+            elseif
+                child:isA('UINode')
+                and child.visible ~= false
+                and not child._layoutCollapsed
+            then
                 local x1, y1 = child._x, child._y
                 local x2, y2 = x1 + child._width, y1 + child._height
                 local clip = child._clip

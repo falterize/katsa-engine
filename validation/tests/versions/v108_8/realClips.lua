@@ -19,7 +19,8 @@ function Module.run(self)
     local World3D = require('source.engine.world.world')
     local Models = require('source.engine.import.models')
     local resources = Resources.new(require('validation.tests.fixtures.manifest'))
-    local world = World3D.new(resources, require('source.engine.graphics.lighting.defaults').create())
+    local world =
+        World3D.new(resources, require('source.engine.graphics.lighting.defaults').create())
     local asset = Models.load('assets/models/characters/player.glb', resources)
     local _, root = Models.instantiate(world, asset, { name = 'Hero' })
     local animator = asset.animator
@@ -61,7 +62,10 @@ function Module.run(self)
             active = active + 1
         end
     end
-    self:check(math.abs(total - 1) < 1e-3 and active >= 2, 'Blend2D on real clips shares one unit of weight')
+    self:check(
+        math.abs(total - 1) < 1e-3 and active >= 2,
+        'Blend2D on real clips shares one unit of weight'
+    )
     node:destroy()
 
     local base = 'Player_Idle'
@@ -79,7 +83,8 @@ function Module.run(self)
             -- Adding and removing the same difference turns the bone in opposite directions.
             local middle = { 0, 0, 0, 0 }
             for k = 1, 4 do
-                middle[k] = added[i][k] + removed[i][k] * (dot(added[i], removed[i]) < 0 and -1 or 1)
+                middle[k] = added[i][k]
+                    + removed[i][k] * (dot(added[i], removed[i]) < 0 and -1 or 1)
             end
             local length = math.sqrt(dot(middle, middle))
             local mixed = 0

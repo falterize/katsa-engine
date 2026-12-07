@@ -84,51 +84,67 @@ function UniformEditor.open(popup)
                 end
                 for channel = 1, components[kind] do
                     local index = channel
-                    popup:input(label(uniform, channel), tostring(value[channel] or 0), row * ROW, function(text)
-                        local number_, message = number(text, uniform, index)
-                        if not number_ then
-                            return false, message
+                    popup:input(
+                        label(uniform, channel),
+                        tostring(value[channel] or 0),
+                        row * ROW,
+                        function(text)
+                            local number_, message = number(text, uniform, index)
+                            if not number_ then
+                                return false, message
+                            end
+                            value[index] = number_
+                            write({ unpack(value) })
+                            if swatch then
+                                swatch.backgroundColor =
+                                    { value[1] or 0, value[2] or 0, value[3] or 0 }
+                            end
+                            return true
                         end
-                        value[index] = number_
-                        write({ unpack(value) })
-                        if swatch then
-                            swatch.backgroundColor = { value[1] or 0, value[2] or 0, value[3] or 0 }
-                        end
-                        return true
-                    end)
+                    )
                     row = row + 1
                 end
             elseif kind == 'bool' then
-                popup:input(name, tostring(current(node, uniform) == true), row * ROW, function(text)
-                    if text ~= 'true' and text ~= 'false' then
-                        return false, 'Enter true or false'
+                popup:input(
+                    name,
+                    tostring(current(node, uniform) == true),
+                    row * ROW,
+                    function(text)
+                        if text ~= 'true' and text ~= 'false' then
+                            return false, 'Enter true or false'
+                        end
+                        write(text == 'true')
+                        return true
                     end
-                    write(text == 'true')
-                    return true
-                end)
+                )
                 row = row + 1
             else
                 local options = uniform.hints.hint_enum
                 local text = tostring(current(node, uniform) or 0)
-                popup:input(options and (name .. ' ' .. table.concat(options, '/')) or label(uniform), text, row * ROW, function(entry)
-                    if options then
-                        for index, option in ipairs(options) do
-                            if entry == option then
-                                write(index - 1)
-                                return true
+                popup:input(
+                    options and (name .. ' ' .. table.concat(options, '/')) or label(uniform),
+                    text,
+                    row * ROW,
+                    function(entry)
+                        if options then
+                            for index, option in ipairs(options) do
+                                if entry == option then
+                                    write(index - 1)
+                                    return true
+                                end
                             end
                         end
+                        local value, message = number(entry, uniform)
+                        if not value then
+                            return false, message
+                        end
+                        if options and (value < 0 or value >= #options) then
+                            return false, ('%s must be 0..%d or a name'):format(name, #options - 1)
+                        end
+                        write(value)
+                        return true
                     end
-                    local value, message = number(entry, uniform)
-                    if not value then
-                        return false, message
-                    end
-                    if options and (value < 0 or value >= #options) then
-                        return false, ('%s must be 0..%d or a name'):format(name, #options - 1)
-                    end
-                    write(value)
-                    return true
-                end)
+                )
                 row = row + 1
             end
         end

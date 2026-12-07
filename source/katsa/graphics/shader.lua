@@ -13,12 +13,20 @@ local iscratch = ffi.new('GLint[?]', 4096)
 local function typeInfo()
     local E = Core.enum
     return {
-        [E.FLOAT] = { 'float', 1 }, [E.FLOAT_VEC2] = { 'float', 2 },
+        [E.FLOAT] = { 'float', 1 },
+        [E.FLOAT_VEC2] = { 'float', 2 },
         [E.FLOAT_VEC3] = { 'float', 3 },
-        [E.FLOAT_VEC4] = { 'float', 4 }, [E.INT] = { 'int', 1 }, [E.INT_VEC2] = { 'int', 2 },
-        [E.INT_VEC3] = { 'int', 3 }, [E.INT_VEC4] = { 'int', 4 }, [E.BOOL] = { 'bool', 1 },
-        [0x8B57] = { 'bool', 2 }, [0x8B58] = { 'bool', 3 }, [0x8B59] = { 'bool', 4 },
-        [E.FLOAT_MAT2] = { 'matrix', 4, 2 }, [E.FLOAT_MAT3] = { 'matrix', 9, 3 },
+        [E.FLOAT_VEC4] = { 'float', 4 },
+        [E.INT] = { 'int', 1 },
+        [E.INT_VEC2] = { 'int', 2 },
+        [E.INT_VEC3] = { 'int', 3 },
+        [E.INT_VEC4] = { 'int', 4 },
+        [E.BOOL] = { 'bool', 1 },
+        [0x8B57] = { 'bool', 2 },
+        [0x8B58] = { 'bool', 3 },
+        [0x8B59] = { 'bool', 4 },
+        [E.FLOAT_MAT2] = { 'matrix', 4, 2 },
+        [E.FLOAT_MAT3] = { 'matrix', 9, 3 },
         [E.FLOAT_MAT4] = { 'matrix', 16, 4 },
         [E.SAMPLER_2D] = { 'sampler', 1 },
     }
@@ -121,7 +129,11 @@ local function build(source, renderTargets)
     local started = katsa and katsa.loadNote and katsa.timer.getTime()
     local program, translated = buildProgram(source, renderTargets)
     if started then
-        katsa.loadNote('shaders', (katsa.timer.getTime() - started) * 1000, (source:match('[^\r\n]+') or ''):sub(1, 40) .. ' (' .. #source .. ' chars)')
+        katsa.loadNote(
+            'shaders',
+            (katsa.timer.getTime() - started) * 1000,
+            (source:match('[^\r\n]+') or ''):sub(1, 40) .. ' (' .. #source .. ' chars)'
+        )
     end
     return program, translated
 end
@@ -148,10 +160,13 @@ function Shader.new(code, extra)
     end
     local gl, E = Core.gl, Core.enum
     local self = setmetatable({
-        _program = program, _uniforms = {}, _attributes = translated.attributes or {},
+        _program = program,
+        _uniforms = {},
+        _attributes = translated.attributes or {},
         _attributeOrder = translated.attributeOrder or {},
         _renderTargets = translated.renderTargets or 1,
-        _source = source, _samplers = {},
+        _source = source,
+        _samplers = {},
     }, Methods)
     local types = typeInfo()
     local count = ffi.new('GLint[1]')
@@ -196,8 +211,13 @@ function Shader.new(code, extra)
     end
     self._builtin = {}
     local builtins = {
-        'TransformMatrix', 'ProjectionMatrix', 'TransformProjectionMatrix', 'NormalMatrix',
-        'ConstantColor', 'katsa_PointSize', 'katsa_ScreenSize',
+        'TransformMatrix',
+        'ProjectionMatrix',
+        'TransformProjectionMatrix',
+        'NormalMatrix',
+        'ConstantColor',
+        'katsa_PointSize',
+        'katsa_ScreenSize',
     }
     for _, name in ipairs(builtins) do
         local entry = self._uniforms[name]
@@ -269,8 +289,13 @@ local function packComponents(entry, values, componentCount, buffer, transposeRo
             buffer[out] = toNumber(v, name)
             out = out + 1
         else
-            error(('Invalid value for uniform %s: expected a table with %d components'):format(name,
-                componentCount), 3)
+            error(
+                ('Invalid value for uniform %s: expected a table with %d components'):format(
+                    name,
+                    componentCount
+                ),
+                3
+            )
         end
     end
     return #values > limit and limit or #values
@@ -291,21 +316,43 @@ end
 local argv, argvLength = {}, 0
 -- Picks the GL entry by component count without building a lookup table per call.
 local floatUniform = {
-    function(gl) return gl.glUniform1fv end,
-    function(gl) return gl.glUniform2fv end,
-    function(gl) return gl.glUniform3fv end,
-    function(gl) return gl.glUniform4fv end,
+    function(gl)
+        return gl.glUniform1fv
+    end,
+    function(gl)
+        return gl.glUniform2fv
+    end,
+    function(gl)
+        return gl.glUniform3fv
+    end,
+    function(gl)
+        return gl.glUniform4fv
+    end,
 }
 local intUniform = {
-    function(gl) return gl.glUniform1iv end,
-    function(gl) return gl.glUniform2iv end,
-    function(gl) return gl.glUniform3iv end,
-    function(gl) return gl.glUniform4iv end,
+    function(gl)
+        return gl.glUniform1iv
+    end,
+    function(gl)
+        return gl.glUniform2iv
+    end,
+    function(gl)
+        return gl.glUniform3iv
+    end,
+    function(gl)
+        return gl.glUniform4iv
+    end,
 }
 local matrixUniform = {
-    [4] = function(gl) return gl.glUniformMatrix2fv end,
-    [9] = function(gl) return gl.glUniformMatrix3fv end,
-    [16] = function(gl) return gl.glUniformMatrix4fv end,
+    [4] = function(gl)
+        return gl.glUniformMatrix2fv
+    end,
+    [9] = function(gl)
+        return gl.glUniformMatrix3fv
+    end,
+    [16] = function(gl)
+        return gl.glUniformMatrix4fv
+    end,
 }
 
 -- Uniform values live in the program, so an identical upload is skipped (drivers charge for every
@@ -316,8 +363,12 @@ local function changed(entry, buffer, ctype, total, flag)
         return true
     end
     local cache = entry.cache
-    if cache == nil or entry.cacheCount ~= total or entry.cacheType ~= ctype
-        or entry.cacheFlag ~= flag then
+    if
+        cache == nil
+        or entry.cacheCount ~= total
+        or entry.cacheType ~= ctype
+        or entry.cacheFlag ~= flag
+    then
         cache = ffi.new(ctype .. '[?]', math.max(total, 1))
         entry.cache, entry.cacheCount, entry.cacheType, entry.cacheFlag = cache, total, ctype, flag
     else
@@ -460,8 +511,11 @@ function Methods:_bindSamplers()
     for _, entry in ipairs(self._samplers) do
         for i = 0, entry.count - 1 do
             local texture = entry.textures[i + 1]
-            Core.bindTexture(entry.unit + i,
-                texture and texture:_sampleId() or Core.defaultTextureId, true)
+            Core.bindTexture(
+                entry.unit + i,
+                texture and texture:_sampleId() or Core.defaultTextureId,
+                true
+            )
         end
     end
 end

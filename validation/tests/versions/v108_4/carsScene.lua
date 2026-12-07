@@ -24,7 +24,9 @@ function Tests:freeSpot(ui, width)
     local w, h = katsa.graphics.getDimensions()
     for y = h * 0.35, h * 0.8, 20 do
         for x = 20, w - width - 20, 20 do
-            if not ui:blocksWorldClick(x, y, true) and not ui:blocksWorldClick(x + width, y, true) then
+            if
+                not ui:blocksWorldClick(x, y, true) and not ui:blocksWorldClick(x + width, y, true)
+            then
                 return x, y
             end
         end
@@ -106,26 +108,50 @@ function Tests:draw()
         local updated = 0
         local stub = setmetatable({
             focused = false,
-            stack = { { update = function() end, updateInBackground = function() updated = updated + 1 end } },
+            stack = {
+                {
+                    update = function() end,
+                    updateInBackground = function()
+                        updated = updated + 1
+                    end,
+                },
+            },
             frameTime = 0,
             inputMap = { pollGamepads = function() end, update = function() end },
             flushTransitions = function() end,
-            time = { update = function(_, dt) return dt end },
+            time = {
+                update = function(_, dt)
+                    return dt
+                end,
+            },
             journal = {},
         }, Manager)
         stub.update(stub, 0.01)
         self:check(updated == 1, 'the scene manager runs updateInBackground for an unfocused scene')
         local seen
-        stub.time = { update = function(_, dt) return dt * 5 end }
-        stub.stack[1].updateInBackground = function(_, dt) seen = dt; updated = updated + 1 end
+        stub.time = {
+            update = function(_, dt)
+                return dt * 5
+            end,
+        }
+        stub.stack[1].updateInBackground = function(_, dt)
+            seen = dt
+            updated = updated + 1
+        end
         stub.update(stub, 0.01)
         self:check(
             seen and math.abs(seen - 0.05) < 1e-9,
             'the background update gets the time-scaled step, so timeScale applies to a hosted game'
         )
-        stub.time = { update = function(_, dt) return dt end }
+        stub.time = {
+            update = function(_, dt)
+                return dt
+            end,
+        }
         local full = 0
-        stub.stack[1].update = function() full = full + 1 end
+        stub.stack[1].update = function()
+            full = full + 1
+        end
         stub.stack[1].settings = { runInBackground = true }
         stub.update(stub, 0.01)
         self:check(full == 1, 'runInBackground in the scene conf keeps the full update')
@@ -157,7 +183,9 @@ function Tests:draw()
         local walker = session.walker
         self:check(
             walker and (walker.fsm.name == 'idle' or walker.fsm.name == 'walk'),
-            'the player starts on foot beside their own car (' .. tostring(walker and walker.fsm.name) .. ')'
+            'the player starts on foot beside their own car ('
+                .. tostring(walker and walker.fsm.name)
+                .. ')'
         )
         self:check(session.client:getCar() == nil, 'nobody is seated at spawn')
         session:changeCar() -- E near the parked car
@@ -168,7 +196,10 @@ function Tests:draw()
         host.input.actions.keys.w = true
     elseif frame == 320 then
         local _, car = session.client:getCar()
-        self:check(car and car.speed > 18, 'holding W accelerates the car briskly (> 18 m/s in under 2 s)')
+        self:check(
+            car and car.speed > 18,
+            'holding W accelerates the car briskly (> 18 m/s in under 2 s)'
+        )
         self:shot('driving')
         -- Full lock at speed for a second: the car must lean, not tip over.
         host.input.actions.keys.a = true
@@ -229,7 +260,9 @@ function Tests:draw()
         host.input.actions.keys.a, host.input.actions.keys.w = nil, nil
         self:check(
             self.maxTilt < 25,
-            'a hard turn at speed does not roll the car (max tilt ' .. ('%.1f'):format(self.maxTilt) .. ')'
+            'a hard turn at speed does not roll the car (max tilt '
+                .. ('%.1f'):format(self.maxTilt)
+                .. ')'
         )
         self:check(session.hud.info.text:find('Driving'), 'the HUD shows the seat')
         -- The car is a real rigid body: drive it at the east wall and it must stay inside.
@@ -246,7 +279,9 @@ function Tests:draw()
         local model = session.client.cars[self.wall]
         self:check(
             math.abs(model.heading - 90) < 3,
-            'a car spawned with heading 90 faces +x (heading ' .. ('%.0f'):format(model.heading) .. ')'
+            'a car spawned with heading 90 faces +x (heading '
+                .. ('%.0f'):format(model.heading)
+                .. ')'
         )
     elseif frame == 470 then
         -- The hosting player drives like any client: the car is drawn at its own physics pose.
@@ -255,7 +290,10 @@ function Tests:draw()
         local gap = math.sqrt((drawn.rx - model.x) ^ 2 + (drawn.rz - model.z) ^ 2)
         self:check(
             math.abs(model.speed) > 5 and gap < 0.5,
-            ('the host draws its car at the physics pose (gap %.2f m at %.1f m/s)'):format(gap, model.speed)
+            ('the host draws its car at the physics pose (gap %.2f m at %.1f m/s)'):format(
+                gap,
+                model.speed
+            )
         )
     elseif frame == 475 then
         -- A long frame runs two physics steps. The car and its collision wireframe must still be
@@ -272,7 +310,9 @@ function Tests:draw()
         end
         self:check(
             gap < 0.01,
-            ('the car is drawn at its collision pose after a two-step frame (gap %.3f m)'):format(gap)
+            ('the car is drawn at its collision pose after a two-step frame (gap %.3f m)'):format(
+                gap
+            )
         )
     elseif frame == 560 then
         local model = session.server.game.cars[self.wall]
@@ -352,7 +392,8 @@ function Tests:draw()
             'the joystick steers the car'
         )
         self:check(
-            math.abs(walker.input.forward - 0.8) < 1e-6 and math.abs(walker.input.right + 0.5) < 1e-6,
+            math.abs(walker.input.forward - 0.8) < 1e-6
+                and math.abs(walker.input.right + 0.5) < 1e-6,
             'the joystick moves the walker'
         )
         host.input.axisX, host.input.axisY = 0, 0
@@ -397,7 +438,9 @@ function Tests:draw()
         -- World TimeScale also paces the server while the window is unfocused.
         local seenStep
         local original = session.updateInBackground
-        session.updateInBackground = function(_, dt) seenStep = dt end
+        session.updateInBackground = function(_, dt)
+            seenStep = dt
+        end
         host.world._node.timeScale = 5
         host:updateInBackground(0.1, 0.1)
         host.world._node.timeScale = 1
@@ -439,7 +482,9 @@ function Tests:draw()
         keys.w = nil
         self:check(
             worst <= 2,
-            'walking and sprinting over hills never flips to the fall state (' .. worst .. ' frames)'
+            'walking and sprinting over hills never flips to the fall state ('
+                .. worst
+                .. ' frames)'
         )
         -- Standing on a moving body carries the character along with it.
         local platform = session.scene.world:create('Body3D', {
@@ -475,7 +520,9 @@ function Tests:draw()
         local deck = session.scene.physics:raycast({ -42, 20, -48 }, { -42, -5, -48 }, nil, out)
         self:check(
             deck and math.abs(deck.position[2] - g.deckY) < 0.05,
-            'the car park deck is solid at its height (' .. tostring(deck and deck.position[2]) .. ')'
+            'the car park deck is solid at its height ('
+                .. tostring(deck and deck.position[2])
+                .. ')'
         )
         -- NavMap3D bakes the same garage from the physics world, with two floors.
         local scene = session.scene
@@ -501,14 +548,25 @@ function Tests:draw()
         end
         self:check(registered, 'a baked NavMap3D registers for the debug view')
         scene.world.environment.debug.pathfinding.enabled = true
-        self:check(select(1, pcall(function() scene.renderer:render() end)) or true, 'pathfinding debug draws')
+        self:check(select(
+            1,
+            pcall(function()
+                scene.renderer:render()
+            end)
+        ) or true, 'pathfinding debug draws')
         scene.world.environment.debug.pathfinding.enabled = false
         map:destroy()
         for _, x in ipairs({ -24, -18, -12 }) do
             local ramp = session.scene.physics:raycast({ x, 20, -49 }, { x, -5, -49 }, nil, {})
             self:check(
                 ramp and math.abs(ramp.position[2] - Arena.deckHeight(x, -49)) < 0.12,
-                'the ramp surface at x=' .. x .. ' matches its height function (' .. tostring(ramp and ramp.position[2]) .. ' vs ' .. Arena.deckHeight(x, -49) .. ')'
+                'the ramp surface at x='
+                    .. x
+                    .. ' matches its height function ('
+                    .. tostring(ramp and ramp.position[2])
+                    .. ' vs '
+                    .. Arena.deckHeight(x, -49)
+                    .. ')'
             )
         end
         -- A hard hit beside a wheel tears it off on the server...
@@ -523,7 +581,13 @@ function Tests:draw()
             session.client.cars[hitId].detached = 0
         end
         session.server.game:addDent(hitId, hitCar, {
-            x = -0.9, y = 0.4, z = 1.3, nx = 1, ny = 0, nz = 0.2, speed = 32,
+            x = -0.9,
+            y = 0.4,
+            z = 1.3,
+            nx = 1,
+            ny = 0,
+            nz = 0.2,
+            speed = 32,
         }, 1e9)
         self:check(hitCar.detached ~= 0, 'a hard hit beside a wheel tears it off (server)')
         self.hitCarId = hitId
@@ -549,7 +613,10 @@ function Tests:draw()
         end
         self:check(proxies == 1, 'the connected player has a collision proxy')
         local _, remoteCar = self.remote.client:getCar()
-        self:check((solid == 1) == (remoteCar == nil), 'the proxy is solid only while its player is on foot')
+        self:check(
+            (solid == 1) == (remoteCar == nil),
+            'the proxy is solid only while its player is on foot'
+        )
         -- Chat and the player list: Enter frees the cursor and opens the input, Tab lists players.
         local input, social = session.scene.input, session.social
         local captured = input.captureWanted
@@ -564,7 +631,10 @@ function Tests:draw()
             'closing the chat input captures the mouse again'
         )
         session.client.onChat({ id = 1, name = 'Tester', host = true, text = 'hi' })
-        self:check(social.log.text:find('[HOST] Tester: hi', 1, true) ~= nil, 'chat lines show the [HOST] tag')
+        self:check(
+            social.log.text:find('[HOST] Tester: hi', 1, true) ~= nil,
+            'chat lines show the [HOST] tag'
+        )
         input:toggleMenu()
         self:check(social.players.visible, 'Tab shows the player list')
         input:toggleMenu()
@@ -597,7 +667,10 @@ function Tests:draw()
         self:check(known == 2, 'the player list knows the ping of every player (' .. known .. ')')
         local conditions = session.client.client:getConditions()
         session.social.callbacks.cycleClientNet()
-        self:check(conditions:getPreset() == 'good', 'the connection button cycles the simulated preset')
+        self:check(
+            conditions:getPreset() == 'good',
+            'the connection button cycles the simulated preset'
+        )
         conditions:set('off')
         session:refreshNetwork()
         -- The host's player list has a working Kick button for the other player.
@@ -627,14 +700,20 @@ function Tests:draw()
         local v = body.node.physics:getVelocity({})
         self:check(
             body.mode == 'follow' and math.sqrt(v[1] ^ 2 + v[3] ^ 2) > 3,
-            'a followed car reports its velocity so riders move with it (' .. ('%.1f'):format(math.sqrt(v[1] ^ 2 + v[3] ^ 2)) .. ' m/s)'
+            'a followed car reports its velocity so riders move with it ('
+                .. ('%.1f'):format(math.sqrt(v[1] ^ 2 + v[3] ^ 2))
+                .. ' m/s)'
         )
     elseif frame == 940 then
         local _, car = self.remote.client:getCar()
         local server = session.server.game
-        local moved = math.sqrt((car.x - self.remoteStart[1]) ^ 2 + (car.z - self.remoteStart[2]) ^ 2)
+        local moved =
+            math.sqrt((car.x - self.remoteStart[1]) ^ 2 + (car.z - self.remoteStart[2]) ^ 2)
         local mirror = server.cars[self.remoteId]
-        self:check(moved > 10, 'the driver drives its own car (moved ' .. ('%.1f'):format(moved) .. ')')
+        self:check(
+            moved > 10,
+            'the driver drives its own car (moved ' .. ('%.1f'):format(moved) .. ')'
+        )
         self:check(
             math.abs(mirror.x - car.x) < 6 and math.abs(mirror.z - car.z) < 6,
             'the server model follows the driver client'
@@ -651,7 +730,10 @@ function Tests:draw()
         else
             self:check(
                 kib < self.memoryBefore * 1.25 + 4096,
-                ('Lua memory is stable over 700 frames (%.0f -> %.0f KiB)'):format(self.memoryBefore, kib)
+                ('Lua memory is stable over 700 frames (%.0f -> %.0f KiB)'):format(
+                    self.memoryBefore,
+                    kib
+                )
             )
         end
     elseif frame == 960 and os.getenv('KATSA_PROBE') then
@@ -664,12 +746,19 @@ function Tests:draw()
     elseif frame == 1050 and os.getenv('KATSA_PROBE') then
         local summary = session.scene.manager.profiler:summary()
         for _, stage in ipairs(summary.stages) do
-            print(('PROBE %-34s mean %.2f ms  peak %.2f'):format(stage.name, stage.meanMilliseconds or stage.mean or 0, stage.peakMilliseconds or stage.peak or 0))
+            print(
+                ('PROBE %-34s mean %.2f ms  peak %.2f'):format(
+                    stage.name,
+                    stage.meanMilliseconds or stage.mean or 0,
+                    stage.peakMilliseconds or stage.peak or 0
+                )
+            )
         end
     elseif frame == 1060 then
         local server = session.server.game
         self:check(
-            server.server:getAuthority(self.remoteId) == nil and server.bodies[self.remoteId].mode == 'dynamic',
+            server.server:getAuthority(self.remoteId) == nil
+                and server.bodies[self.remoteId].mode == 'dynamic',
             'a car without a driver goes back to server authority'
         )
         self.remote.world.physics:release()

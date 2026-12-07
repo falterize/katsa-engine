@@ -13,7 +13,9 @@ end
 function Tests:update() end
 
 function Tests:shot(name)
-    katsa.graphics.captureScreenshot((os.getenv('KATSA_SHOT') or 'tmp/hood') .. '/' .. name .. '.png')
+    katsa.graphics.captureScreenshot(
+        (os.getenv('KATSA_SHOT') or 'tmp/hood') .. '/' .. name .. '.png'
+    )
 end
 
 function Tests:view(distance, yaw, pitch)
@@ -36,7 +38,16 @@ function Tests:draw()
         self.session:changeCar()
     elseif frame == 240 then
         local _, car = self.session.client:getCar()
-        car.dents:add({ x = 0.2, y = 1.05, z = 1.7, dx = 0, dy = -1, dz = 0, depth = 0.12, radius = 0.6 })
+        car.dents:add({
+            x = 0.2,
+            y = 1.05,
+            z = 1.7,
+            dx = 0,
+            dy = -1,
+            dz = 0,
+            depth = 0.12,
+            radius = 0.6,
+        })
         self.session.views[self.session.client:getCar()]:markDirty()
         self:view(3.2, 20, -62)
     elseif frame == 250 then

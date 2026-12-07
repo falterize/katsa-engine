@@ -100,7 +100,8 @@ function Colliders:makeShape(body)
                     triangles[t].materialIndex = 0
                     triangles[t].userData = 0
                 end
-                local settings = C.JPH_MeshShapeSettings_Create2(points, #source, triangles, triangleCount)
+                local settings =
+                    C.JPH_MeshShapeSettings_Create2(points, #source, triangles, triangleCount)
                 shape = C.JPH_MeshShapeSettings_CreateShape(settings)
                 C.JPH_ShapeSettings_Destroy(cast('ShapeSettings', settings))
             else

@@ -16,8 +16,21 @@ function Module.run(self)
     window:setMinimumSize(200, 100)
     local mw = window:getMinimumSize()
     self:check(mw == 200, 'A window has its own minimum size')
-    self:check(window:getFullscreen() == false and window:isFullscreen() == false, 'A window starts windowed')
-    for _, name in ipairs({ 'setFullscreen', 'toggleFullscreen', 'setAlwaysOnTop', 'center', 'minimize', 'maximize', 'restore', 'focus', 'getDisplay' }) do
+    self:check(
+        window:getFullscreen() == false and window:isFullscreen() == false,
+        'A window starts windowed'
+    )
+    for _, name in ipairs({
+        'setFullscreen',
+        'toggleFullscreen',
+        'setAlwaysOnTop',
+        'center',
+        'minimize',
+        'maximize',
+        'restore',
+        'focus',
+        'getDisplay',
+    }) do
         self:check(type(window[name]) == 'function', 'Window method ' .. name)
     end
     window:close()
@@ -36,7 +49,10 @@ function Module.run(self)
     second:setSize(520, 340)
     scene:step(0.02)
     scene:step(0.02)
-    self:check(scene.width == 520 and scene.height == 340, 'The scene is re-fitted when its window is resized')
+    self:check(
+        scene.width == 520 and scene.height == 340,
+        'The scene is re-fitted when its window is resized'
+    )
     scene:handle('mousemoved', 10, 10, 1, 1)
     scene:handle('keypressed', 'a', 'a', false)
     scene:handle('keyreleased', 'a', 'a')

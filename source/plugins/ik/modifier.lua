@@ -68,7 +68,10 @@ function Modifier.point(value)
         local p = value:getWorldPosition()
         return p[1], p[2], p[3]
     end
-    assert(type(value) == 'table' and #value >= 3, 'IK points must be {x, y, z}, a node or a function')
+    assert(
+        type(value) == 'table' and #value >= 3,
+        'IK points must be {x, y, z}, a node or a function'
+    )
     return value[1], value[2], value[3]
 end
 

@@ -36,7 +36,8 @@ local function capture(command)
 end
 
 local function newestWindowsInstall()
-    local roots = { 'C:\\Program Files\\Blender Foundation', 'C:\\Program Files (x86)\\Blender Foundation' }
+    local roots =
+        { 'C:\\Program Files\\Blender Foundation', 'C:\\Program Files (x86)\\Blender Foundation' }
     local best
     for _, root in ipairs(roots) do
         local listing = capture('dir /b /ad "' .. root .. '" 2>nul') or ''
@@ -83,7 +84,8 @@ function Blend.find()
             end
         end
     end
-    return nil, 'Blender was not found. Install Blender 3.6+ or set KATSA_BLENDER to its executable.'
+    return nil,
+        'Blender was not found. Install Blender 3.6+ or set KATSA_BLENDER to its executable.'
 end
 
 local function quote(value)
@@ -138,9 +140,14 @@ function Blend.convert(path)
     assert(katsa.filesystem.write(CACHE .. '/export.py', assert(katsa.filesystem.read(SCRIPT))))
     local save = katsa.filesystem.getSaveDirectory()
     print('Converting ' .. path .. ' with Blender (first import only)...')
-    local ok = run(blender, absolute .. '.blend', save .. '/' .. CACHE .. '/export.py', absolute .. '.glb')
-    assert(ok and katsa.filesystem.getInfo(virtual, 'file'),
-        'Blender could not convert ' .. path .. '; run it by hand with tools/import/blendToGlb.py to see why')
+    local ok =
+        run(blender, absolute .. '.blend', save .. '/' .. CACHE .. '/export.py', absolute .. '.glb')
+    assert(
+        ok and katsa.filesystem.getInfo(virtual, 'file'),
+        'Blender could not convert '
+            .. path
+            .. '; run it by hand with tools/import/blendToGlb.py to see why'
+    )
     return virtual
 end
 

@@ -58,8 +58,14 @@ function Tests:draw()
     elseif offset == LENGTH - 1 then
         local summary = self.manager.profiler:summary()
         local mean, p95 = stage(summary, 'Screen UI')
-        print(('OVERLAY %-26s Screen UI mean %6.2f p95 %6.2f ms   frame %6.2f ms'):format(
-            phase[1], mean, p95, summary.frame.meanMilliseconds))
+        print(
+            ('OVERLAY %-26s Screen UI mean %6.2f p95 %6.2f ms   frame %6.2f ms'):format(
+                phase[1],
+                mean,
+                p95,
+                summary.frame.meanMilliseconds
+            )
+        )
     end
 end
 

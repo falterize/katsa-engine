@@ -66,8 +66,7 @@ function Character:step()
             local x, z = p[1] + probe[1] * self.radius, p[3] + probe[2] * self.radius
             self.rayStart[1], self.rayStart[2], self.rayStart[3] = x, foot + self.radius, z
             self.rayEnd[1], self.rayEnd[2], self.rayEnd[3] = x, foot - self.groundTolerance, z
-            local hit =
-                body.space:raycast(self.rayStart, self.rayEnd, self.rayFilter, self.rayHit)
+            local hit = body.space:raycast(self.rayStart, self.rayEnd, self.rayFilter, self.rayHit)
             if hit and hit.normal[2] >= minNormal then
                 self.grounded = true
                 for i = 1, 3 do

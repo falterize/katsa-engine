@@ -15,7 +15,8 @@ function Node3D.initialize(self)
         self.transparency = self.transparency or 0
     end
     if not omitted.shadowGroup then
-        self.shadowGroup = self.shadowGroup or (self.shadowLayers == 1 and 'SceneCamera' or 'Default')
+        self.shadowGroup = self.shadowGroup
+            or (self.shadowLayers == 1 and 'SceneCamera' or 'Default')
     end
     if not omitted.position then
         self.position = self.position or { 0, 0, 0 }

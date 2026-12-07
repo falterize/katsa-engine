@@ -19,13 +19,12 @@ function Popup.new(workspace, field)
     if self.target.isA and self.target:isA('Ramp') then
         self.rampSnapshot = self.target:exportData()
     end
-    self.group =
-        self.ui:canvasGroup({
-            name = 'PropertyPopup',
-            size = { 1, 0, 1, 0 },
-            zIndex = 1000,
-            _noOffscreen = true,
-        })
+    self.group = self.ui:canvasGroup({
+        name = 'PropertyPopup',
+        size = { 1, 0, 1, 0 },
+        zIndex = 1000,
+        _noOffscreen = true,
+    })
     do
         local node = self.ui:labelButton({
             size = { 1, 0, 1, 0 },

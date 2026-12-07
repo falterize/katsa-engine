@@ -97,7 +97,10 @@ function PointCollider.build(node, body)
     -- (Unrolling it into a triangle soup and welding it again costs minutes on a height field.)
     if kind == 'trimesh' and node.indices then
         assert(#node.indices % 3 == 0, 'Triangle indices require triples')
-        assert(#node.indices / 3 <= node.maxTriangles, 'Collider geometry exceeds MaxTriangles; select a simpler source or raise the explicit limit')
+        assert(
+            #node.indices / 3 <= node.maxTriangles,
+            'Collider geometry exceeds MaxTriangles; select a simpler source or raise the explicit limit'
+        )
         local indices = {}
         for i, index in Array.ipairs(node.indices) do
             assert(

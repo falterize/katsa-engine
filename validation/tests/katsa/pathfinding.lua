@@ -167,12 +167,22 @@ local function layeredChecks(T)
         climbs = climbs + (point[2] > y + 0.5 and 1 or 0)
         y = point[2]
     end
-    T.check(path and path.points[#path.points][2] == 5, 'pathfinding: the route ends at deck height')
-    T.check(path and #path.levels >= 2 and path.levels[1] == 1 and path.levels[#path.levels] == 2,
-        'pathfinding: the route switches floors')
-    T.check(nav:levelAt(8.5, 5, 5.5) == 2 and nav:levelAt(8.5, 0, 5.5) == 1,
-        'pathfinding: the floor is chosen by height')
-    T.check(nav:findPath(1.5, 0, 5.5, 8.5, 5, 9.5) == nil, 'pathfinding: a blocked deck goal has no route')
+    T.check(
+        path and path.points[#path.points][2] == 5,
+        'pathfinding: the route ends at deck height'
+    )
+    T.check(
+        path and #path.levels >= 2 and path.levels[1] == 1 and path.levels[#path.levels] == 2,
+        'pathfinding: the route switches floors'
+    )
+    T.check(
+        nav:levelAt(8.5, 5, 5.5) == 2 and nav:levelAt(8.5, 0, 5.5) == 1,
+        'pathfinding: the floor is chosen by height'
+    )
+    T.check(
+        nav:findPath(1.5, 0, 5.5, 8.5, 5, 9.5) == nil,
+        'pathfinding: a blocked deck goal has no route'
+    )
 end
 
 return function(T)

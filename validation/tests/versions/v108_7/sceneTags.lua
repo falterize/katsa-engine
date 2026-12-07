@@ -7,7 +7,10 @@ function Module.run(self)
         table.concat(Tags.of({ tags = { 'Physics', '2D', 'physics' } }), ',') == 'physics,2d',
         'Tags are lowercase and unique'
     )
-    self:check(Tags.of({ category = 'Games' })[1] == 'games', 'A scene without tags falls back to its category')
+    self:check(
+        Tags.of({ category = 'Games' })[1] == 'games',
+        'A scene without tags falls back to its category'
+    )
     local entries = {
         { title = 'Physics 2D', id = 'physics2D', tags = { 'physics', '2d' } },
         { title = 'Cars', id = 'multiplayerCars', tags = { 'game', 'physics', '3d' } },
@@ -23,12 +26,21 @@ function Module.run(self)
         return table.concat(found, ',')
     end
     self:check(ids({}, '') == 'physics2D,multiplayerCars,audioNodes', 'No filter lists every scene')
-    self:check(ids({ physics = true }, '') == 'physics2D,multiplayerCars', 'A tag keeps the scenes that have it')
-    self:check(ids({ physics = true, ['3d'] = true }, '') == 'multiplayerCars', 'Several tags must all match')
+    self:check(
+        ids({ physics = true }, '') == 'physics2D,multiplayerCars',
+        'A tag keeps the scenes that have it'
+    )
+    self:check(
+        ids({ physics = true, ['3d'] = true }, '') == 'multiplayerCars',
+        'Several tags must all match'
+    )
     self:check(ids({}, 'CARS') == 'multiplayerCars', 'Search words match titles, ignoring case')
     self:check(ids({}, 'game 3d') == 'multiplayerCars', 'Search words also match tags')
     local collected = Tags.collect(entries)
-    self:check(collected[1].tag == 'physics' and collected[1].count == 2, 'Tags are listed most used first')
+    self:check(
+        collected[1].tag == 'physics' and collected[1].count == 2,
+        'Tags are listed most used first'
+    )
 
     -- Every shipped scene lists tags, and the menu shows them.
     local Catalog = require('game.sceneCatalog')
@@ -41,7 +53,11 @@ function Module.run(self)
         end
         package:release()
     end
-    self:check(#missing == 0, 'Every catalog scene lists tags' .. (#missing > 0 and (': ' .. table.concat(missing, ',')) or ''))
+    self:check(
+        #missing == 0,
+        'Every catalog scene lists tags'
+            .. (#missing > 0 and (': ' .. table.concat(missing, ',')) or '')
+    )
     -- Launcher metadata lives in menu-settings.lua, never in conf.lua.
     local Layout = require('source.engine.scenes.layout')
     self:check(
@@ -50,7 +66,9 @@ function Module.run(self)
     )
     local package = Loader.open('multiplayerCars', Catalog)
     self:check(
-        package.id == 'multiplayerCars' and package.menu.title ~= nil and package.settings.title == nil,
+        package.id == 'multiplayerCars'
+            and package.menu.title ~= nil
+            and package.settings.title == nil,
         'a scene package exposes id and menu metadata separately from settings'
     )
     package:release()

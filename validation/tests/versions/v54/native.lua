@@ -20,13 +20,19 @@ return function(test)
         'Cached models share GPU geometry and isolate animation state'
     )
     -- Playback needs a mounted model: instantiate both copies in a world first.
-    local playWorld = require('source.engine.world.world').new(r, require('source.engine.graphics.lighting.defaults').create())
+    local playWorld = require('source.engine.world.world').new(
+        r,
+        require('source.engine.graphics.lighting.defaults').create()
+    )
     models.instantiate(playWorld, a, { name = 'A' })
     models.instantiate(playWorld, b, { name = 'B' })
     local track = (a.animator or a.controller):load(1)
     track:play()
     a:update(0.1)
-    check((a.animator or a.controller) ~= (b.animator or b.controller) and track ~= nil, 'Model animation playback state is independent')
+    check(
+        (a.animator or a.controller) ~= (b.animator or b.controller) and track ~= nil,
+        'Model animation playback state is independent'
+    )
     local count = 0
     for _ in pairs(r.store.entries) do
         count = count + 1
@@ -45,10 +51,8 @@ return function(test)
     local World3D = require('source.engine.world.world')
     local settings = require('source.engine.graphics.lighting.defaults').create()
     local world = World3D.new(r, settings)
-    local obj = world:create(
-        'Mesh3D',
-        { name = 'CacheTest', size = { 2, 2, 2 }, position = { 0, 0, 20 } }
-    )
+    local obj =
+        world:create('Mesh3D', { name = 'CacheTest', size = { 2, 2, 2 }, position = { 0, 0, 20 } })
     world:updateObject(obj)
     local normal = obj.normal
     local m = require('source.engine.math.math3d')
@@ -120,7 +124,8 @@ return function(test)
     check(body.collisionGroup == 'Sensors', 'Collision group rename updates body properties')
     local UI = require('source.engine.ui')
     local ui = UI.new(320, 240, r)
-    local scroll = ui:scroll({ size = { 0, 200, 0, 150 }, canvasSize = { 0, 0, 0, 500 } }, ui.content)
+    local scroll =
+        ui:scroll({ size = { 0, 200, 0, 150 }, canvasSize = { 0, 0, 0, 500 } }, ui.content)
     ui:layout()
     ui:pointer(scroll, 'press', 50, 100, 'finger')
     ui:pointer(scroll, 'hover', 50, 100, 'mouse')

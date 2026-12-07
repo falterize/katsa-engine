@@ -210,7 +210,10 @@ function Class:buildColliders(ui, body, options)
     for _, rect in ipairs(self:solidRects(options.layer)) do
         colliders[#colliders + 1] = ui:create('Collider2D', {
             name = 'TileCollider',
-            position = { origin[1] + (rect.x + rect.w / 2) * cw, origin[2] - (rect.y + rect.h / 2) * ch },
+            position = {
+                origin[1] + (rect.x + rect.w / 2) * cw,
+                origin[2] - (rect.y + rect.h / 2) * ch,
+            },
             size = { rect.w * cw, rect.h * ch },
             friction = options.friction,
         }, body)
@@ -235,7 +238,8 @@ function Class:toData()
             end
             return a[1] < b[1]
         end)
-        data.layers[#data.layers + 1] = { name = layer.name, visible = layer.visible, cells = cells }
+        data.layers[#data.layers + 1] =
+            { name = layer.name, visible = layer.visible, cells = cells }
     end
     return data
 end
@@ -327,7 +331,14 @@ function Class:drawSelf(ui)
         local fy0 = math.max(0, (self._y - dy) / ch)
         local fx1 = math.min(1, (self._x + w - dx) / cw)
         local fy1 = math.min(1, (self._y + h - dy) / ch)
-        quad:setViewport(sx + sw2 * fx0, sy + sh2 * fy0, sw2 * (fx1 - fx0), sh2 * (fy1 - fy0), iw, ih)
+        quad:setViewport(
+            sx + sw2 * fx0,
+            sy + sh2 * fy0,
+            sw2 * (fx1 - fx0),
+            sh2 * (fy1 - fy0),
+            iw,
+            ih
+        )
         g.draw(image, quad, dx + cw * fx0, dy + ch * fy0, 0, cw / sw2, ch / sh2)
     end
     for _, layer in ipairs(self._order) do

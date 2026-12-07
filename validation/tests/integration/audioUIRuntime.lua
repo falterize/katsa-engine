@@ -7,12 +7,11 @@ return function(test)
     local world = { audio = audio, root = root }
     root._world = world
     local group = Node.create('SoundGroup', { volume = 0.5 }, root, world)
-    local sound = Node.create(
-        'Sound',
-        { source = 'game/scenes/audioNodes/assets/audio/effectProbe.wav', looped = true, volume = 0.6 },
-        group,
-        world
-    )
+    local sound = Node.create('Sound', {
+        source = 'game/scenes/audioNodes/assets/audio/effectProbe.wav',
+        looped = true,
+        volume = 0.6,
+    }, group, world)
     local effect = Node.create('SoundReverb', { decaytime = 2 }, sound, world)
     sound:play()
     sound:pause()
@@ -59,7 +58,11 @@ return function(test)
             { time = 1, color = { 0, 0, 1 } },
         },
     }, label)
-    ui:create('UIStroke', { target = 'Border', thickness = 2, backgroundColor = { 1, 1, 1 } }, label)
+    ui:create(
+        'UIStroke',
+        { target = 'Border', thickness = 2, backgroundColor = { 1, 1, 1 } },
+        label
+    )
     local code = katsa.filesystem.read('assets/shaders/engine/uiGradient.glsl')
     local valid, message = katsa.graphics.validateShader(true, code, code)
     test:check(valid, 'Native GLES gradient shader validation: ' .. tostring(message))

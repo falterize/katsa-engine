@@ -86,11 +86,7 @@ function UI:validateParent(node, parent)
         assert(
             parent == self
                 or parent == self.owner
-                or (
-                    parent.ui == self
-                    and parent:isA('UINode')
-                    and not parent.modifier
-                ),
+                or (parent.ui == self and parent:isA('UINode') and not parent.modifier),
             'CanvasGroup requires its World2D owner or another CanvasGroup'
         )
     else
