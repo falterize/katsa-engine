@@ -3,7 +3,7 @@
 Per-version notes. Test results and logs for each release live in Git history and tags.
 
 ## v109.1
-- Fewer per-frame Lua allocations in the 2D graphics layer: `rectangle`/`circle` reuse scratch point tables, `drawInstanced` reuses its matrix, single-line `print` skips the line split. In multiplayerCars the draw phase dropped from about 309 to 165 KB per frame. New diagnostic `--test-v109.cars.alloc`.
+- Fewer per-frame Lua allocations in the 2D graphics layer: `rectangle`/`circle` reuse scratch point tables, `drawInstanced` reuses its matrix, single-line `print` skips the line split. In multiplayerCars the draw phase dropped from about 309 to 165 KB per frame. New diagnostic `--test-v109.cars.alloc`. New `--test-v109.draw` renders 25 primitive, text and instancing cases and compares their pixels with checksums recorded before the change.
 - Documentation pass: stale paths, release wording and compatibility mentions removed from the guides, `architecture.md`, `AGENTS.md`, `AGENTS-compacted.md` and the vendor readmes; ScrollFrame inertia/overscroll and levelEditor undo no longer listed as missing.
 - New `docs/reference/nodes/` (every node class, grouped by area, with property tables, defaults, ranges, inspector visibility rules, methods and source examples) and `docs/reference/api/` (every public `katsa.*` function by module). Both are chapters of the book.
 - New `docs/aliases.md`: every compatibility alias and legacy fallback in the code, as a to-do list for removing them. The guides no longer mention aliases.
