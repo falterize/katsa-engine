@@ -52,6 +52,7 @@ value-type API used by scenes and both backends) and the field names of `math/ve
 | `model:play(index)` and `legacyTrack` | `model.animator:load(index)` and `track:play()` |
 | `Game.new(manager, zone, sampleType, options)` sample type and `prepareSample` | `Game.new(manager, zone, options)` |
 | Ramp stop RGBA colours | `colorStops` with an RGB `color` and `transparency` |
+| `ui:font(size)` (logical-unit font) | `ui:rasterFont(size)` and its returned scale; the orientation overlay uses it |
 | `katsa.data.encode/decode/decompress/pack` `container` argument | `katsa.data.encode('hex', data)` |
 | Particle system `wind`, `maxParticles`, `collisionBudget`, `fixedDelta`, `maxSteps` accessors | `system.settings.<name>` (the shared `environment.particles` table) |
 | `persistence/data.lua` `save/load/remove` | `write/read/delete` |
@@ -68,7 +69,6 @@ of them should go anyway.
 | `physics/3d/valueTypes.lua` | public value-type API | used by scenes and both backends |
 | `layers` bit masks on cameras, lights and nodes (`components/rendering/layering.lua`, `world/layerGroups.lua`) | compiled form of `layerGroup`; rendering and shadows test the bits | `layerGroup` is the authored setting, the mask is derived from it |
 | `scrollX`, `scrollY` of ScrollFrame next to `canvasPosition` | the scroll offset | `scrollX/scrollY` are the scroll API (`ui:scrollBy`, inertia, scrollbars) |
-| `ui:font(size)` (`ui/init.lua`) | a font sized in logical units | used by the orientation debug overlay and native-graphics drawing; text nodes use `ui:rasterFont` |
 | `Ramp.interpolation` | default curve mode for the goals of a Ramp that have no `points.interpolation` | evaluation default, hidden in the inspector |
 | `persistence/data.lua` | `settings(...)` wrapper (dirty-tracking preferences object), `directory()` | a real feature with its own module, not a duplicate of `read/write` |
 | `ui/init.lua` | world-space UI keeps a flattened visual hierarchy | design decision |

@@ -19,9 +19,8 @@ wrap slightly differently from older releases because it now measures the actual
 physical glyphs rather than rounded logical metrics.
 
 This avoids fractional-DPI metric/quad rounding in the legacy path.
-`ui:font(size)` remains available with its legacy native Font/DPI semantics for
-existing callers. New custom text rendering should use `ui:rasterFont(size)` and
-its returned scale, or delegate to Label.
+Custom text rendering should use `ui:rasterFont(size)` and its returned scale (draw with
+`g.print(text, x, y, 0, scale)`), or delegate to Label.
 
 `pixelGrid.lua` snaps paint origins without changing authored rectangles or input
 coordinates. Translucent CanvasGroup renders into a physical-pixel target and

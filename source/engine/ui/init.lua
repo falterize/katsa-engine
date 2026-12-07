@@ -303,18 +303,6 @@ function UI:createPhysics(options)
     return self.physics2D
 end
 
-function UI:font(size)
-    size = size or 22
-    local density = self.density
-    local key = size .. ':' .. density
-    if not self.fonts[key] then
-        local font = self.resources:own(katsa.graphics.newFont(size, 'normal', density))
-        font:setFilter('linear', 'linear')
-        self.fonts[key] = font
-    end
-    return self.fonts[key]
-end
-
 -- Resolves a font property such as 'shared://fonts/name' (extension optional) to file data.
 function UI:fontData(path)
     local resources = self.resources

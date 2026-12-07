@@ -2,6 +2,9 @@ local Orientation = {}
 local labels = { 'X', 'Y', 'Z' }
 local colors = { { 1, 0.3, 0.3 }, { 0.3, 1, 0.45 }, { 0.35, 0.65, 1 } }
 
+-- Scale that maps the overlay font (rasterized in physical pixels) to logical units.
+local fontScale = 1
+
 local function axis(x, y, dx, dy, index, depth, length)
     local g, color = katsa.graphics, colors[index]
     g.setColor(color)
@@ -16,7 +19,7 @@ local function axis(x, y, dx, dy, index, depth, length)
     else
         g.circle('fill', tx, ty, 3)
     end
-    g.print(labels[index], tx + 5, ty - 7)
+    g.print(labels[index], tx + 5, ty - 7, 0, fontScale)
 end
 
 function Orientation.draw(scene)
@@ -36,7 +39,11 @@ function Orientation.draw(scene)
     g.setScissor()
     g.setStencilTest()
     g.setLineWidth(2 * scale)
-    g.setFont(scene.root:find('World3D/World2D'):font(14))
+    -- rasterFont rasterizes in physical pixels; the returned scale brings it back to the
+    -- logical units this overlay draws in.
+    local font
+    font, fontScale = scene.root:find('World3D/World2D'):rasterFont(14)
+    g.setFont(font)
     if orientation2D then
         local x = w / 2 - (settings.orientation3D and gap or 0)
         local angle = scene.root:find('World3D/World2D').currentCamera and math.rad(scene.root:find('World3D/World2D').currentCamera.rotation) or 0
@@ -47,7 +54,7 @@ function Orientation.draw(scene)
         axis(x, h / 2, math.cos(angle), math.sin(angle), 1, nil, length)
         axis(x, h / 2, math.sin(angle), -math.cos(angle), 2, nil, length)
         g.setColor(1, 1, 1)
-        g.print('2D', x - 10, h / 2 + length + 12)
+        g.print('2D', x - 10, h / 2 + length + 12, 0, fontScale)
     end
     if settings.orientation3D then
         local x = w / 2 + (orientation2D and gap or 0)
@@ -59,7 +66,7 @@ function Orientation.draw(scene)
             axis(x, h / 2, dx, dy, i, depth, length)
         end
         g.setColor(1, 1, 1)
-        g.print(camera and '3D' or '3D (no camera)', x - 10, h / 2 + length + 12)
+        g.print(camera and '3D' or '3D (no camera)', x - 10, h / 2 + length + 12, 0, fontScale)
     end
     g.pop()
 end

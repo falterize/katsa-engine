@@ -3,6 +3,18 @@ local Rich = require('source.engine.ui.drawing.richText')
 local Style = require('source.engine.ui.style')
 local Text = {}
 local utf8 = require('utf8')
+
+-- Logical-unit font of the historical renderer this fixture reproduces.
+local function logicalFont(ui, size)
+    local key = 'logical:' .. size .. ':' .. ui.density
+    if not ui.fonts[key] then
+        local font = ui.resources:own(katsa.graphics.newFont(size or 22, 'normal', ui.density))
+        font:setFilter('linear', 'linear')
+        ui.fonts[key] = font
+    end
+    return ui.fonts[key]
+end
+
 local function drawables(node, mode)
     local cache = node._textDrawables
     if not cache then
@@ -28,7 +40,8 @@ end
 local function layout(ui, runs, size, width)
     local lines = { { width = 0, height = 0, runs = {} } }
     for _, run in ipairs(runs) do
-        local font = ui:font(
+        local font = logicalFont(
+            ui,
             run.size and math.max(1, math.floor(run.size * size / (runs.baseSize or size) + 0.5))
                 or size
         )
@@ -185,7 +198,7 @@ function Text.drawLabel(ui, node)
     -- Retain glyph geometry; rebuild only when wrapping, font, text or alignment changes.
     if not node.textScaled and not node.richText then
         local glyphs = drawables(node, 'fixed')
-        local font = ui:font(node.fontSize)
+        local font = logicalFont(ui, node.fontSize)
         g.setFont(font)
         local padding = node.padding or 6
         local width = math.max(1, node._width - 2 * padding)

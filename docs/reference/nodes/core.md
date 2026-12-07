@@ -203,7 +203,6 @@ Methods:
 - `World2D:drawRaw(layoutReady)`
 - `World2D:drawText(n)`
 - `World2D:fit(width, height)`
-- `World2D:font(size)`
 - `World2D:fontData(path)` — Resolves a font property such as 'shared://fonts/name' (extension optional) to file data.
 - `World2D:groupBounds(n)`
 - `World2D:hasAnimatedMaterial()`

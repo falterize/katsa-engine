@@ -6,7 +6,7 @@ local function extra(test)
     for _, density in ipairs({ 1, 1.25, 1.5, 1.75, 2 }) do
         ui:setDensity(density)
         test:check(
-            ui.density == density and ui:font(18):getDPIScale() == density,
+            ui.density == density and math.abs(select(2, ui:rasterFont(18)) * density - 1) < 1e-9,
             'Fonts retain exact target DPI ' .. density
         )
     end
