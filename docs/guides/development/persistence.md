@@ -134,8 +134,8 @@ or native objects. Defaults do not replace application-specific validation.
 | `listFiles(path, recursive)` | Sorted relative file paths, hiding temporary/redundant backups |
 | `openFile(filename, mode)` | Streaming File handle; `r`, `w` or `a`; caller closes it |
 | `scopeDirectory()` | Absolute device path of this scope under `saves` |
-| `directory()` | Absolute application save directory, retained for compatibility |
-| `filePath(filename)` | Virtual path for other katsa APIs; resolves an existing legacy file if needed |
+| `directory()` | Absolute application save directory |
+| `filePath(filename)` | Virtual path for other katsa APIs |
 
 ```lua
 assert(shooter:createDirectory('profiles/empty'))
@@ -176,9 +176,8 @@ Old extensionless slots remain supported: `read('progress')` / `write('progress'
 table)` use the previous `progress.a.json` / `progress.b.json` convention. Prefer
 explicit filenames in new code. `save/load/remove`, `writeFile/readFile/removeFile`
 and `fileExists` remain compatibility entry points. The latter file methods always
-handle original bytes, regardless of extension. Old raw files under `files/<scope>`
-remain readable; new raw writes go under `saves/<scope>`. Listings merge both roots,
-new files take priority and explicit raw deletion clears both copies.
+handle original bytes, regardless of extension. Raw files live under `saves/<scope>`
+only; the former `files/<scope>` root is no longer read.
 
 The old `settings` wrapper is optional compatibility support for dirty tracking:
 `data:settings('settings.json', options)` or `data:settings({ file = 'settings.json',

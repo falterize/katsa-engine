@@ -111,7 +111,6 @@ function Cache:scan(objects, assignments, layers, dependencies)
                 and not (object._resolvedMaterial and not object._resolvedMaterial.castsShadow)
                 and not object.onTop
                 and (object._renderOpacity or object:getEffectiveOpacity()) > 0
-                and (object.color[4] or 1) > 0
             local material = object._resolvedMaterial
             local changed = capture(record.values, 'matrix', object.combined or object.matrix)
             for _, key in ipairs(vectorFields) do
@@ -134,7 +133,6 @@ function Cache:scan(objects, assignments, layers, dependencies)
                 'animated',
                 material and material.vertexAnimated or false
             ) or changed
-            changed = capture(record.values, 'alpha', object.color[4] or 1) or changed
             changed = capture(record.values, 'uniforms', material and material.uniforms or empty)
                 or changed
             changed = capture(record.values, 'geometryRevision', object.geometry.revision)

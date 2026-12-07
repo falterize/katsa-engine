@@ -227,7 +227,7 @@ function Text.draw(ui, node, dx, dy, outline, exactOffsets)
             g.setFont(run.font)
             if not outline then
                 local c = run.style.color or color
-                g.setColor(c[1], c[2], c[3], Style.alpha(node, 'text', color))
+                g.setColor(c[1], c[2], c[3], Style.alpha(node, 'text'))
             end
             g.push()
             local tx, ty = pixelOrigin(g, x + run.x, top + line.y)
@@ -317,7 +317,7 @@ function Text.drawLabel(ui, node)
         g.setShader(shader)
         require('source.engine.ui.drawing.modifiers').bindGradient(ui, node, 'Text')
         local c = Style.color(node, 'text')
-        g.setColor(c[1], c[2], c[3], Style.alpha(node, 'text', c))
+        g.setColor(c[1], c[2], c[3], Style.alpha(node, 'text'))
         drawPlain(node, font, glyphs, y, width, exactOffsets, 0, 0)
         g.pop()
     else

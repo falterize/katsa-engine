@@ -33,11 +33,15 @@ function T:update()
         self:check(demo.blur.zIndex < 0 and demo.status.zIndex > 0, 'Speed Shader2D is below HUD')
         local mesh = scene.world:create(
             'Mesh3D',
-            { name = 'LegacyAlpha', color = { 1, 0, 0, 0.4 }, transparency = 0.5 }
+            { name = 'AlphaMesh', color = { 1, 0, 0 }, transparency = 0.5 }
         )
         self:check(
-            math.abs(mesh.transparency - 0.8) < 1e-6 and mesh.color[4] == nil and #mesh.color == 3,
-            'Legacy alpha folds into Transparency'
+            math.abs(mesh.transparency - 0.5) < 1e-6 and #mesh.color == 3,
+            'Mesh3D keeps a three-channel colour and its Transparency'
+        )
+        self:check(
+            not pcall(scene.world.create, scene.world, 'Mesh3D', { color = { 1, 0, 0, 0.4 } }),
+            'A four-channel colour is rejected'
         )
         local fields = require('source.engine.editor.inspectors.properties').list(mesh)
         for _, field in ipairs(fields) do

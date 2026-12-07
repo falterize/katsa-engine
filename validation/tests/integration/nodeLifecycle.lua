@@ -316,7 +316,7 @@ return function(test)
     local UI = require('source.engine.ui')
     local uiA, uiB = UI.new(100, 100, {}), UI.new(100, 100, {})
     local container = Node.new('Folder', {}, uiA.content)
-    local widget = uiA:create('Frame', { width = 10, height = 10 }, container)
+    local widget = uiA:create('Frame', { size = { 0, 10, 0, 10 } }, container)
     check(
         not pcall(container.setParent, container, uiB.content) and widget.parent == container,
         'Folder transfers cannot bypass nested UI-service ownership'

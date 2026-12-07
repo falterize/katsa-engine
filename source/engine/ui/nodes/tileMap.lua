@@ -312,7 +312,7 @@ function Class:drawSelf(ui)
     local style = require('source.engine.ui.style')
     local c = style.color(self, 'image') or { 1, 1, 1 }
     g.push('all')
-    g.setColor(c[1], c[2], c[3], style.alpha(self, 'image', c))
+    g.setColor(c[1], c[2], c[3], style.alpha(self, 'image'))
     self._quad = self._quad or self:own(g.newQuad(0, 0, iw, ih, iw, ih))
     local quad = self._quad
     local span = (cx1 - cx0 + 1) * (cy1 - cy0 + 1)

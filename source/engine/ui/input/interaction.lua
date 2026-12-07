@@ -134,11 +134,11 @@ function Interaction.install(UI)
                         if UI.contains(n, x, y) then
                             local background = Style.color(n, 'background')
                             if
-                                background and Style.alpha(n, 'background', background) > 0
-                                or n.image and Style.alpha(n, 'image', Style.color(n, 'image')) > 0
+                                background and Style.alpha(n, 'background') > 0
+                                or n.image and Style.alpha(n, 'image') > 0
                                 or n.text
                                     and n.text ~= ''
-                                    and Style.alpha(n, 'text', Style.color(n, 'text')) > 0
+                                    and Style.alpha(n, 'text') > 0
                             then
                                 return true
                             end

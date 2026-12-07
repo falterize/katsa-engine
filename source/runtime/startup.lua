@@ -20,11 +20,11 @@ function Startup.beforeLoad(arguments)
     end
     for _, argument in ipairs(arguments) do
         if argument == '--physics-oimo' then
-            require('source.engine.physics').setDefaultBackend('oimo')
+            require('source.engine.physics.3d').setDefaultBackend('oimo')
         elseif argument == '--hot-reload' then
             Startup.managerOptions.hotReload = { restart = restartScene }
         elseif argument == '--physics-jolt' then
-            require('source.engine.physics').setDefaultBackend('jolt')
+            require('source.engine.physics.3d').setDefaultBackend('jolt')
         end
     end
 end

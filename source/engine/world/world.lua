@@ -103,7 +103,7 @@ function World3D:createPhysics3D(settings)
     assert(not self.physics, 'World physics is already configured')
     local Timing = require('source.engine.import.timing')
     local started = Timing.start()
-    local Physics = require('source.engine.physics')
+    local Physics = require('source.engine.physics.3d')
     Timing.stop('physics: load modules (read, compile, run)', started, 'source.engine.physics')
     started = Timing.start()
     self.physics = Physics.new(settings)
@@ -342,7 +342,6 @@ function World3D:occluded(camera, x, y, distance)
         if
             o:isVisible()
             and o.transparency < 1
-            and (o.color[4] or 1) > 0
             and camera:visible(o.worldPosition or o.position, o.radius)
         then
             local m = o.combined or o.matrix

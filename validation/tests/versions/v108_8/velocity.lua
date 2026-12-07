@@ -21,7 +21,7 @@ local function build()
         name = 'Wall',
         position = { 0, 0, 20 },
         size = { 200, 100, 1 },
-        color = { 0.5, 0.6, 0.7, 1 },
+        color = { 0.5, 0.6, 0.7 },
     })
     local renderer = Renderer.new(resources)
     renderer.targetWidth, renderer.targetHeight = WIDTH, HEIGHT
@@ -35,7 +35,7 @@ function Module.run(self)
         name = 'Cube',
         position = { 0, 0, 10 },
         size = { 2, 2, 2 },
-        color = { 1, 0.2, 0.2, 1 },
+        color = { 1, 0.2, 0.2 },
     })
     local clock = 0
     -- Draws a frame and reads the velocity back: { rg, b } at the pixel (x, y).

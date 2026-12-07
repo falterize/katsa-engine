@@ -259,7 +259,7 @@ return function(test)
         name = 'Wall',
         position = { 0, 0, 25 },
         size = { 20, 20, 2 },
-        color = { 0.2, 0.2, 0.2, 1 },
+        color = { 0.2, 0.2, 0.2 },
         texture = 'white',
         lightInfluence = 0,
     })
@@ -267,7 +267,7 @@ return function(test)
         name = 'Hidden',
         position = { 0, 0, 50 },
         size = { 5, 5, 5 },
-        color = { 1, 0, 0, 1 },
+        color = { 1, 0, 0 },
         texture = 'white',
         lightInfluence = 0,
     })

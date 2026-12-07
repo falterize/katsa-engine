@@ -15,9 +15,9 @@ local function build(ssao)
     local world = World3D.new(resources, settings)
     local camera = world:addCamera({ position = { 0, 1.3, 0 }, rotation = { 0, 0, 0 }, drawDistance = 400 })
     world:setCamera(camera)
-    world:create('Mesh3D', { name = 'Floor', position = { 0, -2, 40 }, size = { 200, 4, 200 }, color = { 0.8, 0.8, 0.8, 1 } })
-    world:create('Mesh3D', { name = 'Wall', position = { 0, 10, 14 }, size = { 60, 20, 2 }, color = { 0.8, 0.8, 0.8, 1 } })
-    world:create('Mesh3D', { name = 'Near', position = { 6, 1.5, 8 }, size = { 3, 3, 3 }, color = { 0.8, 0.8, 0.8, 1 } })
+    world:create('Mesh3D', { name = 'Floor', position = { 0, -2, 40 }, size = { 200, 4, 200 }, color = { 0.8, 0.8, 0.8 } })
+    world:create('Mesh3D', { name = 'Wall', position = { 0, 10, 14 }, size = { 60, 20, 2 }, color = { 0.8, 0.8, 0.8 } })
+    world:create('Mesh3D', { name = 'Near', position = { 6, 1.5, 8 }, size = { 3, 3, 3 }, color = { 0.8, 0.8, 0.8 } })
     local environment = world.environment
     environment.sky.enabled, environment.fog.enabled = false, false
     environment.ambient = { 255, 255, 255 }

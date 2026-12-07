@@ -1,4 +1,4 @@
-local Physics = require('source.engine.physics')
+local Physics = require('source.engine.physics.3d')
 
 local Tests = {}
 Tests.__index = Tests

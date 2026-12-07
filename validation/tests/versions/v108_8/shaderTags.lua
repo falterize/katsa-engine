@@ -92,7 +92,7 @@ local function twoD(self)
     local ui = UI.new(width, height, resources):bindWorld(world)
     ui.parent = world._node
     ui.layoutMode = 'Fit'
-    local red = { 1, 0, 0, 1 }
+    local red = { 1, 0, 0 }
     local target = ui:container({
         position = { 0, 0, 0, 0 },
         size = { 0, 40, 0, 40 },

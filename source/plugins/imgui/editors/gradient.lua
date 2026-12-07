@@ -54,7 +54,7 @@ function Editor.draw(ig, scene, _, dialog)
         end
         ig.sameLine()
         ig.setNextItemWidth(120)
-        local fade, transparency = ig.sliderFloat('alpha##transparency', 1 - (stop.transparency ~= nil and stop.transparency or (1 - (stop.color[4] or 1))), 0, 1)
+        local fade, transparency = ig.sliderFloat('alpha##transparency', 1 - (stop.transparency or 0), 0, 1)
         if fade then
             stop.transparency = 1 - transparency
             touched()

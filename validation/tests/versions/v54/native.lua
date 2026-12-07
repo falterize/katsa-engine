@@ -81,7 +81,7 @@ return function(test)
     check(obj.layerGroup == 'Secret', 'Group rename updates member names')
     world.layerGroups:remove('Secret')
     check(obj.layerGroup == 'Default', 'Group deletion reassigns members safely')
-    local Physics = require('source.engine.physics')
+    local Physics = require('source.engine.physics.3d')
     local physics = Physics.new({ gravity = { 0, 0, 0 } })
     world.physics = physics
     physics:addGroup('Ghost')

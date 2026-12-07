@@ -11,7 +11,7 @@ function Methods:buildUI()
             size = { 0, 130, 0, 62 },
 
             backgroundColor = { 0.1, 0.2, 0.3 },
-            backgroundTransparency = 1 - 0.8,
+            backgroundTransparency = 0.2,
             text = label,
             visible = not self.character
                 and self.settings.cameraButtons ~= false

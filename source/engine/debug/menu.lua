@@ -11,12 +11,8 @@ function Debug.new(scene)
 
         capture = true,
         visible = false,
-        backgroundColor = {
-            0,
-            0,
-            0,
-            0.7,
-        },
+        backgroundColor = { 0, 0, 0 },
+        backgroundTransparency = 0.3,
     }, ui.overlays)
     local panel = ui:create('ScrollFrame', {
         position = { 0, 270, 0, 145 },
@@ -24,7 +20,7 @@ function Debug.new(scene)
 
         length = 1700,
         backgroundColor = { 0.035, 0.075, 0.12 },
-        backgroundTransparency = 1 - 1,
+        backgroundTransparency = 0,
     }, overlay)
     local heading = ui:create('Label', {
         position = { 0, 20, 0, 15 },
@@ -41,7 +37,7 @@ function Debug.new(scene)
             text = 'Close',
             fontSize = 21,
             backgroundColor = { 0.2, 0.3, 0.4 },
-            backgroundTransparency = 1 - 1,
+            backgroundTransparency = 0,
         }, panel)
         node:connect('press', function()
             overlay.visible = false
@@ -61,7 +57,7 @@ function Debug.new(scene)
             text = text,
             fontSize = 21,
             backgroundColor = { 0.09, 0.18, 0.26 },
-            backgroundTransparency = 1 - 1,
+            backgroundTransparency = 0,
         }, panel)
         if callback then
             button:connect('press', callback)

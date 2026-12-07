@@ -79,7 +79,7 @@ function T:draw()
         rows[1].name == 'Physics3D' and rows[2].name == 'Gizmos' and rows[1].parent == rows[2].parent,
         'Physics and gizmos share the Debug parent'
     )
-    world.physics = require('source.engine.physics').new()
+    world.physics = require('source.engine.physics.3d').new()
     world.environment.debug.physics.enabled = true
     self:check(world.physics.debugEnabled, 'Physics debug uses the shared enabled setting')
     world.physics.debugEnabled = false

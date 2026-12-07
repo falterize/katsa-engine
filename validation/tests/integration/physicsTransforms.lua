@@ -1,6 +1,6 @@
 return function(test)
     local Node = require('source.engine.nodes')
-    local Physics = require('source.engine.physics')
+    local Physics = require('source.engine.physics.3d')
     local Math = require('source.engine.math.math3d')
 
     local function close(a, b)

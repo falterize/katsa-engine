@@ -1,5 +1,5 @@
 -- CPU-only solver benchmark: identical scene, fixed steps, no quality changes.
-local Physics = require('source.engine.physics')
+local Physics = require('source.engine.physics.3d')
 local World = require('source.engine.world.world')
 
 local Benchmark = {}

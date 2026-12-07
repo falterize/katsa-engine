@@ -47,13 +47,13 @@ local function roundedPixels(mode)
     ui.parent = Node.new('World3D', {})
     local frame = ui:create(
         'Frame',
-        { x = 20, y = 20, width = 24, height = 24, color = { 1, 0, 0, 1 }, clip = true },
+        { position = { 0, 20, 0, 20 }, size = { 0, 24, 0, 24 }, backgroundColor = { 1, 0, 0 }, clip = true },
         ui.content
     )
     ui:create('UICorner', { cornerRadius = 10 }, frame)
-    local holder = ui:create('Frame', { width = 24, height = 24, color = { 0, 0, 0, 0 } }, frame)
+    local holder = ui:create('Frame', { size = { 0, 24, 0, 24 }, backgroundColor = { 0, 0, 0 }, backgroundTransparency = 1 }, frame)
     ui:create('ImageRect', {
-        x = -14, y = -14, width = 52, height = 52, image = 'white', tint = { 0, 1, 0, 1 },
+        position = { 0, -14, 0, -14 }, size = { 0, 52, 0, 52 }, image = 'white', imageColor = { 0, 1, 0 },
         clipMode = mode,
     }, holder)
     local canvas = katsa.graphics.newCanvas(64, 64)
@@ -97,10 +97,10 @@ function Module.run(self)
     ui = UI.new(300, 200, Resources.new(require('validation.tests.fixtures.manifest')))
     ui.parent = Node.new('World3D', {})
     local group = ui:create('CanvasGroup', {
-        x = 20, y = 20, width = 100, height = 100, transparency = 0.5, clip = true,
+        position = { 0, 20, 0, 20 }, size = { 0, 100, 0, 100 }, transparency = 0.5, clip = true,
     }, ui.content)
     local inner = ui:create('Frame', {
-        x = 10, y = 10, width = 200, height = 30, color = { 1, 0, 0, 1 },
+        position = { 0, 10, 0, 10 }, size = { 0, 200, 0, 30 }, backgroundColor = { 1, 0, 0 },
         interactive = true, clipMode = 'ignore',
     }, group)
     ui:layout()

@@ -11,14 +11,14 @@ local function render(clip, class)
     ui.parent = Node.new('World3D', {})
     local frame = ui:create(
         class or 'Frame',
-        { x = 20, y = 20, width = 24, height = 24, color = { 1, 0, 0, 1 }, clip = clip },
+        { position = { 0, 20, 0, 20 }, size = { 0, 24, 0, 24 }, backgroundColor = { 1, 0, 0 }, clip = clip },
         ui.content
     )
     -- The child covers the frame and overflows it by 14 px on every side.
-    local holder = ui:create('Frame', { width = 24, height = 24, color = { 0, 0, 0, 0 } }, frame)
+    local holder = ui:create('Frame', { size = { 0, 24, 0, 24 }, backgroundColor = { 0, 0, 0 }, backgroundTransparency = 1 }, frame)
     ui:create(
         'ImageRect',
-        { x = -14, y = -14, width = 52, height = 52, image = 'white', tint = { 0, 1, 0, 1 } },
+        { position = { 0, -14, 0, -14 }, size = { 0, 52, 0, 52 }, image = 'white', imageColor = { 0, 1, 0 } },
         holder
     )
     ui:create('UICorner', { cornerRadius = 10 }, frame)
@@ -67,10 +67,10 @@ local function renderPanel(class, clip)
         canvasSize = { 0, 64, 0, 64 },
         clip = clip,
     })
-    local holder = panel.ui:create('Frame', { width = 64, height = 64 }, panel)
+    local holder = panel.ui:create('Frame', { size = { 0, 64, 0, 64 } }, panel)
     panel.ui:create(
         'ImageRect',
-        { x = -14, y = -14, width = 92, height = 92, image = 'white', tint = { 0, 1, 0, 1 } },
+        { position = { 0, -14, 0, -14 }, size = { 0, 92, 0, 92 }, image = 'white', imageColor = { 0, 1, 0 } },
         holder
     )
     panel.ui:create('UICorner', { cornerRadius = 10 }, panel)

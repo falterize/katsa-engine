@@ -20,7 +20,6 @@ function Picking.raycast(world, camera, x, y)
             and o:isVisible()
             and o.canQuery ~= false
             and o:getEffectiveOpacity() > 0
-            and (o.color[4] or 1) > 0
             and Layering.sees(camera, o)
         then
             local vertices, m = o.geometry.vertices, o.combined or o.matrix

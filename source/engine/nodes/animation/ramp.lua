@@ -3,6 +3,7 @@ local ipairs = require('../../math.array').ipairs
 local pairs = require('../../math.array').pairs
 local Node = require('../core.baseNode')
 local Sequence = require('../../animation.sequence')
+local Tint = require('../../components.rendering.tint')
 
 local Ramp = Node.define('Ramp', 'Node')
 Ramp.propertySchema = {
@@ -91,13 +92,14 @@ function Ramp.initialize(self)
     if self.colorStops then
         self.points = {}
         for _, stop in ipairs(self.colorStops) do
+            Tint.requireRgb(stop.color, 'Ramp colour stop')
             self.points[#self.points + 1] = {
                 time = stop.time,
                 value = {
                     stop.color[1],
                     stop.color[2],
                     stop.color[3],
-                    stop.transparency ~= nil and 1 - stop.transparency or stop.color[4] or 1,
+                    1 - (stop.transparency or 0),
                 },
             }
         end

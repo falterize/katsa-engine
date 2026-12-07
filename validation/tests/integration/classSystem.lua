@@ -50,7 +50,7 @@ return function(test)
         self.drawCount = (self.drawCount or 0) + 1
         Label.base.drawSelf(self, owner)
     end
-    local node = ui:create('TestStatusLabel', { width = 100, height = 60, text = 'OK' }, ui.content)
+    local node = ui:create('TestStatusLabel', { size = { 0, 100, 0, 60 }, text = 'OK' }, ui.content)
     local canvas = katsa.graphics.newCanvas(100, 100)
     katsa.graphics.push('all')
     katsa.graphics.setCanvas(canvas)

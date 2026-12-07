@@ -103,7 +103,7 @@ local UI = require('source.engine.ui')
 
 local ui = UI.new(400, 240, resources)
 local button = ui:labelButton(
-    { x = 20, y = 30, width = 180, height = 60, text = 'Gradient', color = { 1, 1, 1, 1 } },
+    { position = { 0, 20, 0, 30 }, size = { 0, 180, 0, 60 }, text = 'Gradient', backgroundColor = { 1, 1, 1 } },
     ui.content
 )
 local corner = ui:create('UICorner', { cornerRadius = 18 }, button)
@@ -168,7 +168,7 @@ check(
 local group = ui:canvasGroup({ width = 240, height = 120, transparency = 0.5 })
 local child = ui:create(
     'Label',
-    { width = 180, height = 50, text = 'Group', color = { 1, 1, 1, 1 } },
+    { width = 180, height = 50, text = 'Group', color = { 1, 1, 1 } },
     group
 )
 ui:create('Ramp', {}, child)

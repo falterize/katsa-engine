@@ -8,8 +8,8 @@ local Module = {}
 function Module.run(self)
     local ui = UI.new(100, 100, Resources.new(require('validation.tests.fixtures.manifest')))
     ui.parent = Node.new('World3D', {})
-    local label = ui:create('Label', { x = 10, y = 10, width = 40, height = 40, text = 'Go' }, ui.content)
-    local overflow = ui:create('Frame', { x = 50, y = 0, width = 20, height = 20 }, label)
+    local label = ui:create('Label', { position = { 0, 10, 0, 10 }, size = { 0, 40, 0, 40 }, text = 'Go' }, ui.content)
+    local overflow = ui:create('Frame', { position = { 0, 50, 0, 0 }, size = { 0, 20, 0, 20 } }, label)
     ui:layout()
     self:check(ui:hit(70, 15) == nil, 'a plain Label is not a pointer target')
     local button = ui:create('Button2D', { includeDescendants = false }, label)
@@ -20,7 +20,7 @@ function Module.run(self)
     ui:invalidate()
     ui:layout()
     self:check(ui:hit(65, 20) == label, 'includeDescendants adds overflowing descendants; the hit is the button node')
-    local title = ui:create('Label', { x = 2, y = 2, width = 20, height = 10, text = 'T' }, label)
+    local title = ui:create('Label', { position = { 0, 2, 0, 2 }, size = { 0, 20, 0, 10 }, text = 'T' }, label)
     ui:layout()
     self:check(ui:hit(15, 15) == label, 'a title Label inside a button does not take the press')
     local seen = 0
@@ -35,7 +35,7 @@ function Module.run(self)
     self:check(ui:hit(20, 20) == nil, 'a disabled Button2D stops making the parent clickable')
     -- A Node2D target: its UI children are the hit area (a physics body's picture works alike).
     local group = ui:create('Node2D', { position = { 60, 60 }, size = { 30, 30 } })
-    local picture = ui:create('Frame', { width = 30, height = 30 }, group)
+    local picture = ui:create('Frame', { size = { 0, 30, 0, 30 } }, group)
     ui:layout()
     self:check(ui:hit(75, 25) == nil, 'a Node2D without a Button2D is not a pointer target')
     local groupButton = ui:create('Button2D', {}, group)
@@ -66,7 +66,7 @@ function Module.physics(self)
         bodyType = 'Dynamic',
         collider = { shape = 'Box', size = { 40, 40 } },
     })
-    local picture = ui:create('Frame', { width = 40, height = 40 }, body)
+    local picture = ui:create('Frame', { size = { 0, 40, 0, 40 } }, body)
     local clicks = 0
     ui:create('Button2D', {}, body):connect('click', function()
         clicks = clicks + 1

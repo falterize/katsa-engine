@@ -152,35 +152,13 @@ function Tests.run(tester)
         'Unified JSON deletion removes primary, backup and abandoned temporary files'
     )
 
-    local legacyRoot = 'files/' .. extra.name
-    assert(katsa.filesystem.createDirectory(legacyRoot))
-    assert(katsa.filesystem.write(legacyRoot .. '/legacy.txt', 'old'))
-    tester:check(
-        extra:read('legacy.txt') == 'old'
-            and extra:filePath('legacy.txt') == legacyRoot .. '/legacy.txt',
-        'Earlier raw files remain readable through their legacy storage location'
-    )
-    assert(extra:write('legacy.txt', 'new'))
-    tester:check(
-        extra:read('legacy.txt') == 'new'
-            and katsa.filesystem.read(legacyRoot .. '/legacy.txt') == 'old',
-        'New writes use saves without deleting or shadowing the latest data with legacy bytes'
-    )
-    local large = string.rep('x', 70000)
-    assert(katsa.filesystem.write(legacyRoot .. '/append.txt', large))
+    assert(extra:write('append.txt', 'ab'))
     local stream = assert(extra:openFile('append.txt', 'a'))
     assert(stream:write('!'))
     assert(stream:close())
-    tester:check(
-        extra:read('append.txt') == large .. '!'
-            and katsa.filesystem.read(legacyRoot .. '/append.txt') == large,
-        'Appending imports a legacy file in bounded chunks and preserves its original'
-    )
-    assert(extra:delete('legacy.txt'))
-    tester:check(
-        not extra:exists('legacy.txt') and not katsa.filesystem.getInfo(legacyRoot .. '/legacy.txt'),
-        'Deletion clears both locations so an old raw file cannot reappear'
-    )
+    tester:check(extra:read('append.txt') == 'ab!', 'Appending keeps the existing bytes')
+    assert(extra:delete('append.txt'))
+    tester:check(not extra:exists('append.txt'), 'Deletion removes the file')
     assert(root:createDirectory('empty/category'))
     local directories = assert(root:listDirectories())
     tester:check(

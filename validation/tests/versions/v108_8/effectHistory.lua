@@ -17,7 +17,7 @@ local function build()
     local world = World3D.new(resources, settings)
     local camera = world:addCamera({ position = { 0, 0, 0 }, rotation = { 0, 0, 0 }, drawDistance = 200 })
     world:setCamera(camera)
-    world:create('Mesh3D', { name = 'Wall', position = { 0, 0, 20 }, size = { 200, 100, 2 }, color = { 1, 1, 1, 1 } })
+    world:create('Mesh3D', { name = 'Wall', position = { 0, 0, 20 }, size = { 200, 100, 2 }, color = { 1, 1, 1 } })
     local renderer = Renderer.new(resources)
     renderer.targetWidth, renderer.targetHeight = WIDTH, HEIGHT
     world.environment.render.msaa, world.environment.render.renderDensity = 0, 1
@@ -32,7 +32,7 @@ function Module.run(self)
     local panel = ui:container({
         position = { 0, 0, 0, 0 },
         size = { 1, 0, 1, 0 },
-        backgroundColor = { 1, 0, 0, 1 },
+        backgroundColor = { 1, 0, 0 },
     }, ui.content)
     local canvas = katsa.graphics.newCanvas(WIDTH, HEIGHT)
     local frame = 0
@@ -59,7 +59,7 @@ function Module.run(self)
     shot()
     local r, _, b = shot():getPixel(WIDTH / 2, HEIGHT / 2)
     self:check(r > 0.95 and b < 0.05, 'A history shader created on a laid-out picture starts from that picture')
-    panel.backgroundColor = { 0, 0, 1, 1 }
+    panel.backgroundColor = { 0, 0, 1 }
     r, _, b = shot():getPixel(WIDTH / 2, HEIGHT / 2)
     self:check(math.abs(r - 0.5) < 0.05 and math.abs(b - 0.5) < 0.05, 'The next frame blends with the previous result')
     r, _, b = shot():getPixel(WIDTH / 2, HEIGHT / 2)
@@ -90,7 +90,7 @@ function Module.run(self)
         name = 'Pane',
         position = { 0, 0, 10 },
         size = { 80, 40, 1 },
-        color = { 1, 1, 1, 1 },
+        color = { 1, 1, 1 },
     })
     world3:create('Shader3D', { name = 'MotionPane', shaderPath = fixtures .. 'velocity3D.glsl' }, pane)
     local clock = 0
@@ -117,7 +117,7 @@ function Module.run(self)
             name = 'Block' .. i,
             position = { -12 + i * 5, 0, 18 },
             size = { 3, 20, 1 },
-            color = { i % 2, 1 - i % 2, 0.3 * i % 1, 1 },
+            color = { i % 2, 1 - i % 2, 0.3 * i % 1 },
         })
     end
     world4.shaderLayers:setInteracts('Default2D', 'Default3D', true)

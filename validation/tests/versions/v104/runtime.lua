@@ -1,5 +1,5 @@
 local Baseline = require('validation.tests.versions.v103.runtime')
-local Physics = require('source.engine.physics')
+local Physics = require('source.engine.physics.3d')
 local World = require('source.engine.world.world')
 
 local Tests = setmetatable({}, { __index = Baseline })

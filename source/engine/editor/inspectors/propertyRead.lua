@@ -134,14 +134,7 @@ function PropertyRead.install(Properties)
                     or key:match('^(image)Transparency$')
                     or key:match('^(text)Transparency$')
                 if alphaChannel and value == nil then
-                    local color = require('source.engine.ui.style').color(target, alphaChannel)
-                    value = 1 - (color and color[4] or 1)
-                end
-                if key == 'position' and not value then
-                    value = { 0, target.x, 0, target.y }
-                end
-                if key == 'size' and not value then
-                    value = { 0, target.width, 0, target.height }
+                    value = 0
                 end
                 if key == 'anchorPoint' and not value then
                     value = { 0, 0 }

@@ -35,15 +35,15 @@ local function materials(path, resources)
     for line in text:gmatch('[^\r\n]+') do
         local key, value = line:match('^%s*(%S+)%s+(.-)%s*$')
         if key == 'newmtl' then
-            current = { color = { 1, 1, 1, 1 } }
+            current = { color = { 1, 1, 1 }, transparency = 0 }
             result[value] = current
         elseif current and key == 'Kd' then
             local c = numberList(value)
             current.color[1], current.color[2], current.color[3] = c[1], c[2], c[3]
         elseif current and key == 'd' then
-            current.color[4] = assert(tonumber(value))
+            current.transparency = 1 - assert(tonumber(value))
         elseif current and key == 'Tr' then
-            current.color[4] = 1 - assert(tonumber(value))
+            current.transparency = assert(tonumber(value))
         elseif current and key == 'map_Kd' then
             assert(value:sub(1, 1) ~= '-', 'MTL texture options require conversion')
             current.image = resources:image(dir .. value)
@@ -59,7 +59,7 @@ function OBJ.load(path, resources)
     local groups, group, mtl = {}, nil, {}
 
     local function newGroup(name)
-        group = { name = name, vertices = {}, material = { color = { 1, 1, 1, 1 } } }
+        group = { name = name, vertices = {}, material = { color = { 1, 1, 1 }, transparency = 0 } }
         groups[#groups + 1] = group
     end
     newGroup('default')

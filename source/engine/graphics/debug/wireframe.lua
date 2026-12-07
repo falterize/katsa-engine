@@ -150,11 +150,7 @@ function Wireframe.draw(renderer, object)
         renderer.shaderFrames[shader] = renderer.frame
     end
     shader:send('model', 'row', object.canvas and object.matrix or object.combined or object.matrix)
-    shader:send(
-        'opacity',
-        (object.color and object.color[4] or 1)
-            * (object._renderOpacity or object:getEffectiveOpacity())
-    )
+    shader:send('opacity', object._renderOpacity or object:getEffectiveOpacity())
     require('source.engine.animation.skeleton.skinning').bind(shader, object)
     local mesh = Wireframe.mesh(renderer, object.geometry or renderer.quad)
     g.setMeshCullMode('none')

@@ -23,7 +23,7 @@ function Module.run(self)
     )
     local label = ui:create(
         'Label',
-        { x = 0, y = 0, width = 200, height = 40, text = 'Hello', font = 'validation/tests/fixtures/fonts/test-font' },
+        { size = { 0, 200, 0, 40 }, text = 'Hello', font = 'validation/tests/fixtures/fonts/test-font' },
         ui.content
     )
     ui:layout()

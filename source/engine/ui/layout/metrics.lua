@@ -6,10 +6,7 @@ local readValue = require('../../math.managedValue').read
 local zeroAnchor = { 0, 0 }
 local Layout = {}
 
-function Layout.resolve(value, w, h, mode, x, y)
-    if not value then
-        return x, y
-    end
+function Layout.resolve(value, w, h, mode)
     value = readValue(value)
     assert(#value == 4, 'UDim2 requires {scaleX, offsetX, scaleY, offsetY}')
     mode = mode or 'XY'
@@ -32,17 +29,13 @@ function Layout.rect(node, w, h)
         node.size,
         w,
         h,
-        node.sizeRelativeTo or node.relativeTo,
-        node.width,
-        node.height
+        node.sizeRelativeTo or node.relativeTo
     )
     local x, y = Layout.resolve(
         node.position,
         w,
         h,
-        node.positionRelativeTo or node.relativeTo,
-        node.x,
-        node.y
+        node.positionRelativeTo or node.relativeTo
     )
     node._layoutCollapsed = nw < 0 or nh < 0
     node.layoutStatus = node._layoutCollapsed

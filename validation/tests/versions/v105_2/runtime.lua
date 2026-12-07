@@ -1,5 +1,5 @@
 local UI = require('source.engine.ui')
-local Physics = require('source.engine.physics')
+local Physics = require('source.engine.physics.3d')
 local World = require('source.engine.world.world')
 local Display = require('source.engine.core.displayDpi')
 local O = require('source.engine.physics.3d.valueTypes')

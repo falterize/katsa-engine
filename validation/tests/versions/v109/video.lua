@@ -235,16 +235,14 @@ function Module.sound(self)
     local ui = world:create('World2D', { width = 160, height = 90 })
     local sound = world:create('Sound', { volume = 0.5 })
     local video = ui:video({
-        width = 160,
-        height = 90,
+        size = { 0, 160, 0, 90 },
         source = 'validation/tests/fixtures/video/test.ogv',
         playing = true,
         looped = true, -- the 1.5 s clip must not end while a slow machine runs the checks
         sound = sound,
     }, ui.content)
     local quiet = ui:video({
-        width = 160,
-        height = 90,
+        size = { 0, 160, 0, 90 },
         source = 'validation/tests/fixtures/video/test.ogv',
         playing = true,
         looped = true,
@@ -367,8 +365,7 @@ function Module.node(self)
     ui.parent = Node.new('World3D', {})
     local finished = 0
     local video = ui:video({
-        width = 160,
-        height = 90,
+        size = { 0, 160, 0, 90 },
         source = 'validation/tests/fixtures/video/test.ogv',
         playing = true,
         fitMode = 'Stretch',
@@ -414,8 +411,7 @@ function Module.failed(self)
     local ui = world:create('World2D', { width = 64, height = 64 })
     local sound = world:create('Sound', {})
     local video = ui:video({
-        width = 64,
-        height = 64,
+        size = { 0, 64, 0, 64 },
         source = 'validation/tests/fixtures/video/missing.ogv',
         playing = true,
         sound = sound,

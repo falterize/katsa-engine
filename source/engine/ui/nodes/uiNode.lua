@@ -8,10 +8,8 @@ UINode.propertySchema = { layerGroup = {} }
 
 function UINode.initialize(self)
     self.layerGroup = self.layerGroup or 'Default'
-    -- Legacy coordinates are decoded once on creation, never a live API.
-    self.position = self.position or { 0, self.x or 0, 0, self.y or 0 }
-    self.size = self.size or { 0, self.width or 0, 0, self.height or 0 }
-    self.x, self.y, self.width, self.height, self.scale = nil, nil, nil, nil
+    self.position = self.position or { 0, 0, 0, 0 }
+    self.size = self.size or { 0, 0, 0, 0 }
     self.anchorPoint = self.anchorPoint or { 0, 0 }
     self.enabled = self.enabled ~= false
 end

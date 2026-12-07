@@ -27,7 +27,7 @@ function Module.run(self)
     local box = ui:container({
         position = { 0, 100, 0, 100 },
         size = { 0, 40, 0, 40 },
-        backgroundColor = { 1, 0, 0, 1 },
+        backgroundColor = { 1, 0, 0 },
     }, ui.content)
     local pixels = render(ui)
     local r, g, b, a = pixels:getPixel(120, 120)

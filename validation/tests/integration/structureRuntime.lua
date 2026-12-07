@@ -1,4 +1,4 @@
-local Physics = require('source.engine.physics')
+local Physics = require('source.engine.physics.3d')
 local Game = require('source.runtime.game')
 local Catalog = require('game.examples.catalog')
 local GLB = require('source.engine.import.glb')

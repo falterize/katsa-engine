@@ -10,7 +10,6 @@ function Files.new(namespace, options)
     namespace = Paths.namespace(namespace)
     return setmetatable({
         root = 'saves/' .. namespace,
-        legacyRoot = 'files/' .. namespace,
         fs = options.filesystem or katsa.filesystem,
         maxBytes = options.maxFileBytes or 64 * 1024 * 1024,
     }, Files)
@@ -22,14 +21,12 @@ end
 
 function Files:readPath(relative)
     relative = Paths.relative(relative)
-    for _, root in ipairs({ self.root, self.legacyRoot }) do
-        local path = root .. '/' .. relative
-        if self.fs.getInfo(path, 'file') then
-            return path, false
-        end
-        if self.fs.getInfo(path .. '.bak', 'file') then
-            return path .. '.bak', true
-        end
+    local path = self.root .. '/' .. relative
+    if self.fs.getInfo(path, 'file') then
+        return path, false
+    end
+    if self.fs.getInfo(path .. '.bak', 'file') then
+        return path .. '.bak', true
     end
 end
 
@@ -72,12 +69,10 @@ end
 function Files:remove(relative)
     local ok, failure = pcall(function()
         relative = Paths.relative(relative)
-        for _, root in ipairs({ self.root, self.legacyRoot }) do
-            local path = root .. '/' .. relative
-            for _, name in ipairs({ path, path .. '.bak', path .. '.tmp' }) do
-                if self.fs.getInfo(name) then
-                    assert(self.fs.remove(name), 'Cannot remove data file')
-                end
+        local path = self.root .. '/' .. relative
+        for _, name in ipairs({ path, path .. '.bak', path .. '.tmp' }) do
+            if self.fs.getInfo(name) then
+                assert(self.fs.remove(name), 'Cannot remove data file')
             end
         end
     end)
@@ -108,7 +103,6 @@ function Files:list(directory, recursive)
             end
         end
         visit(self.root, directory)
-        visit(self.legacyRoot, directory)
         table.sort(found)
         return found
     end)
@@ -130,8 +124,8 @@ function Files:open(relative, mode)
             if mode == 'a' and not self.fs.getInfo(path, 'file') then
                 local previous = self:readPath(relative)
                 if previous then
-                    -- Preserve old bytes when appending to a legacy/recovered
-                    -- file. Copy in chunks so large streams stay bounded.
+                    -- Preserve old bytes when appending to a file recovered from its
+                    -- backup. Copy in chunks so large streams stay bounded.
                     local temporary = path .. '.tmp'
                     FileIO.copy(self.fs, previous, temporary)
                     assert(FileIO.rename(self.fs, temporary, path), 'Cannot import append source')
@@ -160,13 +154,11 @@ function Files:listDirectories(directory)
     local ok, result = pcall(function()
         directory = Paths.relative(directory or '', true)
         local found, seen = {}, {}
-        for _, root in ipairs({ self.root, self.legacyRoot }) do
-            local path = root .. (directory == '' and '' or '/' .. directory)
-            if self.fs.getInfo(path, 'directory') then
-                for _, name in ipairs(self.fs.getDirectoryItems(path)) do
-                    if self.fs.getInfo(path .. '/' .. name, 'directory') and not seen[name] then
-                        found[#found + 1], seen[name] = name, true
-                    end
+        local path = self.root .. (directory == '' and '' or '/' .. directory)
+        if self.fs.getInfo(path, 'directory') then
+            for _, name in ipairs(self.fs.getDirectoryItems(path)) do
+                if self.fs.getInfo(path .. '/' .. name, 'directory') and not seen[name] then
+                    found[#found + 1], seen[name] = name, true
                 end
             end
         end

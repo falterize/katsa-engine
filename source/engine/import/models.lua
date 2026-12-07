@@ -137,6 +137,7 @@ function Models.instantiate(world, model, settings)
             maxBoneInfluences = settings.maxBoneInfluences,
             bonePaletteLimit = settings.bonePaletteLimit,
             color = material.color,
+            transparency = material.transparency,
             blend = material.blend,
             alphaCutoff = material.alphaCutoff,
             doubleSided = material.doubleSided,

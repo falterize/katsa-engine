@@ -33,19 +33,19 @@ local function build()
         name = 'Floor',
         position = { 0, -2, 150 },
         size = { 600, 4, 600 },
-        color = { 0.7, 0.7, 0.7, 1 },
+        color = { 0.7, 0.7, 0.7 },
     })
     world:create('Mesh3D', {
         name = 'Box',
         position = { 0, 10, 40 },
         size = { 20, 20, 20 },
-        color = { 0.8, 0.3, 0.2, 1 },
+        color = { 0.8, 0.3, 0.2 },
     })
     world:create('Mesh3D', {
         name = 'Wall',
         position = { 0, 30, 380 },
         size = { 40, 60, 4 },
-        color = { 1, 1, 1, 1 },
+        color = { 1, 1, 1 },
     })
     local renderer = Renderer.new(resources)
     renderer.targetWidth, renderer.targetHeight = WIDTH, HEIGHT

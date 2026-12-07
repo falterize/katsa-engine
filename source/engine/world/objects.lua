@@ -35,6 +35,9 @@ function Objects.install(World3D)
         Validate.vector(o.position, 'Object.position', 3)
         Validate.vector(o.rotation, 'Object.rotation', 3)
         Validate.vector(o.size, 'Object.size', 3)
+        if o.color then
+            require('source.engine.components.rendering.tint').requireRgb(o.color, 'Mesh3D.color')
+        end
         o.doubleSided = o.doubleSided == true
         require('source.engine.components.illumination.lighting').normalize(o, 1)
         require('source.engine.components.illumination.shadowing').normalize(
@@ -88,7 +91,6 @@ function Objects.install(World3D)
 
     function World3D:updateObject(o, renderPose, geometryOnly)
         o._batchRevision = (o._batchRevision or 0) + 1
-        require('source.engine.components.rendering.tint').stripAlpha(o)
         o._renderVisible, o._renderOpacity = o:getVisibilityState()
         if not geometryOnly then
             self:updateAppearance(o)

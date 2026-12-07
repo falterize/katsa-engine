@@ -59,18 +59,13 @@ return function(test)
     local dark = sample()
     test:check(dark < 0.02, 'Disabling light removes its illumination')
     settings.ambient = { 255, 255, 255 }
-    near.color = { 1, 0, 0, 1 }
+    near.color = { 1, 0, 0 }
     world:addObject({
         name = 'Far',
         position = { 0, 0, 40 },
         size = { 20, 20, 20 },
         texture = 'white',
-        color = {
-            0,
-            0,
-            1,
-            1,
-        },
+        color = { 0, 0, 1 },
     })
     local r, g, b = sample()
     test:check(r > 0.95 and b < 0.02, 'Depth buffer keeps near object over later far geometry')
@@ -109,7 +104,7 @@ return function(test)
     )
     board.ui:create(
         'Frame',
-        { width = 240, height = 120, color = { 0, 1, 0, 1 } },
+        { width = 240, height = 120, color = { 0, 1, 0 } },
         board.ui.content
     )
     r, g, b = sample()
@@ -132,7 +127,7 @@ return function(test)
     board.ui.children[1].material = nil
     local ui = require('source.engine.ui').new(32, 32, resources)
     ui:container(
-        { width = 32, height = 32, color = { 0, 1, 0, 1 }, material = uiMaterial },
+        { width = 32, height = 32, color = { 0, 1, 0 }, material = uiMaterial },
         ui.content
     )
     local canvas = resources:own(katsa.graphics.newCanvas(32, 32, { dpiscale = 1 }))

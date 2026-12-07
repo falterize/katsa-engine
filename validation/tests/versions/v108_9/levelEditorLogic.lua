@@ -59,7 +59,7 @@ end
 function Module.format(self)
     local tree = {
         { class = 'Node3D', name = 'Group', properties = { position = { 1, 2.5, -3 } }, children = {
-            { class = 'Mesh3D', name = 'Floor', properties = { kind = 'cube', color = { 1, 0.5, 0.25, 1 }, visible = true }, children = {} },
+            { class = 'Mesh3D', name = 'Floor', properties = { kind = 'cube', color = { 1, 0.5, 0.25 }, visible = true }, children = {} },
         } },
     }
     local adapter = {

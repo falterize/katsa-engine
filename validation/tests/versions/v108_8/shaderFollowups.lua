@@ -30,12 +30,12 @@ local function threeD(self)
         clock = clock + 1
         return renderer:draw(world, camera, clock, true):newImageData()
     end
-    world:create('Mesh3D', { name = 'Wall', position = { 0, 5, 40 }, size = { 200, 100, 2 }, color = { 1, 1, 1, 1 } })
+    world:create('Mesh3D', { name = 'Wall', position = { 0, 5, 40 }, size = { 200, 100, 2 }, color = { 1, 1, 1 } })
     local pane = world:create('Mesh3D', {
         name = 'Pane',
         position = { 0, 5, 10 },
         size = { 80, 40, 1 },
-        color = { 1, 1, 1, 1 },
+        color = { 1, 1, 1 },
     })
     local shader = world:create('Shader3D', {
         name = 'Depth',
@@ -105,7 +105,7 @@ local function twoD(self)
     local ui = UI.new(WIDTH, HEIGHT, resources):bindWorld(world)
     ui.parent = world._node
     ui.layoutMode = 'Fit'
-    ui:container({ position = { 0, 0, 0, 0 }, size = { 1, 0, 1, 0 }, backgroundColor = { 1, 0, 0, 1 } }, ui.content)
+    ui:container({ position = { 0, 0, 0, 0 }, size = { 1, 0, 1, 0 }, backgroundColor = { 1, 0, 0 } }, ui.content)
     ui:create('Shader2D', {
         name = 'Swap',
         shaderPath = fixtures .. 'screen2D.glsl',
@@ -127,7 +127,7 @@ end
 
 local function depth2D(self)
     local world, camera, renderer, resources = newWorld()
-    world:create('Mesh3D', { name = 'Wall', position = { 0, 5, 40 }, size = { 200, 100, 2 }, color = { 1, 1, 1, 1 } })
+    world:create('Mesh3D', { name = 'Wall', position = { 0, 5, 40 }, size = { 200, 100, 2 }, color = { 1, 1, 1 } })
     local ui = UI.new(WIDTH, HEIGHT, resources):bindWorld(world)
     ui.parent = world._node
     ui.layoutMode = 'Fit'

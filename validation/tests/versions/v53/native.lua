@@ -1,5 +1,5 @@
 return function(test)
-    local Physics = require('source.engine.physics')
+    local Physics = require('source.engine.physics.3d')
     local World3D = require('source.engine.world.world')
     local Resources = require('source.engine.core.resources')
     local Math = require('source.engine.math.math3d')

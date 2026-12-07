@@ -1,6 +1,6 @@
 return function(test)
     local Node = require('source.engine.nodes')
-    local Physics = require('source.engine.physics')
+    local Physics = require('source.engine.physics.3d')
     local physics = Physics.new({ gravity = { 0, 0, 0 } })
     local root = Node.new('World3D', {})
 

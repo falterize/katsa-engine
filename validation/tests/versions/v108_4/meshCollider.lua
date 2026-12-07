@@ -2,7 +2,7 @@
 local Module = {}
 
 function Module.run(self)
-    local Physics = require('source.engine.physics')
+    local Physics = require('source.engine.physics.3d')
     local World = require('source.engine.world.world')
     local resources = self.manager.resources:scope()
     local world = World.new(resources)

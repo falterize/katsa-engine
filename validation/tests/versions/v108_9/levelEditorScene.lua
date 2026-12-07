@@ -296,7 +296,7 @@ function Module.run(self)
     self:check(not picker:isOpen(), 'The colour picker closes')
 
     local group = state.ops:create('Node3D', { name = 'RoundTrip', position = { 4, 0, 4 }, rotation = { 0, 30, 0 } }, state.level)
-    state.ops:create('Mesh3D', { name = 'RoundInner', kind = 'cube', position = { 1, 1, 1 }, size = { 1, 2, 3 }, color = { 0.1, 0.2, 0.3, 1 } }, group)
+    state.ops:create('Mesh3D', { name = 'RoundInner', kind = 'cube', position = { 1, 1, 1 }, size = { 1, 2, 3 }, color = { 0.1, 0.2, 0.3 } }, group)
     local ok, bytes, warnings = pcall(LocationIO.export, state)
     self:check(ok and #warnings == 0, 'Saving drops no values')
     self:check(state:saveLocation('roundTrip') and state:openLocation(LocationIO.pathFor('roundTrip')), 'A saved location opens again')

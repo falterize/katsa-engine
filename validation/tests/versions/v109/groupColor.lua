@@ -10,11 +10,11 @@ local Module = {}
 local function render(settings)
     local ui = UI.new(64, 64, Resources.new(require('validation.tests.fixtures.manifest')))
     ui.parent = Node.new('World3D', {})
-    settings.x, settings.y, settings.width, settings.height = 20, 20, 24, 24
+    settings.position, settings.size = { 0, 20, 0, 20 }, { 0, 24, 0, 24 }
     local group = ui:create('CanvasGroup', settings, ui.content)
     ui:create(
         'ImageRect',
-        { x = -14, y = -14, width = 52, height = 52, image = 'white', tint = { 1, 1, 1, 1 } },
+        { position = { 0, -14, 0, -14 }, size = { 0, 52, 0, 52 }, image = 'white', imageColor = { 1, 1, 1 } },
         group
     )
     local canvas = katsa.graphics.newCanvas(64, 64)

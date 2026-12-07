@@ -369,7 +369,7 @@ function Class:drawSelf(ui)
     local style = require('source.engine.ui.style')
     local color = style.color(self, 'image')
     g.push('all')
-    g.setColor(color[1], color[2], color[3], style.alpha(self, 'image', color))
+    g.setColor(color[1], color[2], color[3], style.alpha(self, 'image'))
     local mode = self.fitMode
     if mode == 'Crop' then
         local _, _, dw, dh = ImageDraw.rect(mode, w, h, iw, ih)

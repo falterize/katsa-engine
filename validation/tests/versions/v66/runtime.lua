@@ -72,7 +72,7 @@ function T:update()
             self.manager.journal.entries = {}
         elseif zone == 'original' then
             local mesh =
-                scene.world:create('Mesh3D', { name = 'SolidColorTest', color = { 1, 0, 0, 1 } })
+                scene.world:create('Mesh3D', { name = 'SolidColorTest', color = { 1, 0, 0 } })
             self:check(mesh._surfaceAppearance == nil, 'Untextured mesh remains solid color')
             self:check(
                 not pcall(

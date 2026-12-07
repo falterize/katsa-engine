@@ -26,7 +26,7 @@ function Image.draw(ui, node)
     require('source.engine.ui.drawing.modifiers').bindGradient(ui, node, 'Image')
     local style = require('source.engine.ui.style')
     local c = style.color(node, 'image')
-    g.setColor(c[1], c[2], c[3], style.alpha(node, 'image', c))
+    g.setColor(c[1], c[2], c[3], style.alpha(node, 'image'))
     local mode = node.fitMode or 'Stretch'
     if node.imageMode == 'Tiles' or node.imageMode == 'Texture' then
         mode = 'Tile'

@@ -1,6 +1,6 @@
 return function(test)
     local Node = require('source.engine.nodes')
-    local Physics = require('source.engine.physics')
+    local Physics = require('source.engine.physics.3d')
     local Resources = require('source.engine.core.resources')
     local UI = require('source.engine.ui')
     local parent = Node.new(
@@ -36,12 +36,11 @@ return function(test)
     local panel = ui:create('ScrollFrame', {
         position = UI.udim2(1, -20, 0.5, 0),
         anchorPoint = { 1, 0.5 },
-        width = 200,
-        height = 100,
+        size = { 0, 200, 0, 100 },
         length = 400,
     }, ui.content)
     local button =
-        ui:labelButton({ x = 10, y = 220, width = 100, height = 40, text = 'Scroll' }, panel)
+        ui:labelButton({ position = { 0, 10, 0, 220 }, size = { 0, 100, 0, 40 }, text = 'Scroll' }, panel)
     ui:create('UICorner', { cornerRadius = 18 }, button)
     ui:layout()
     test:check(
@@ -58,12 +57,12 @@ return function(test)
     local cornerUI = UI.new(64, 64, resources)
     local rounded = cornerUI:create(
         'Frame',
-        { x = 8, y = 8, width = 48, height = 48, color = { 1, 0, 0, 1 } },
+        { position = { 0, 8, 0, 8 }, size = { 0, 48, 0, 48 }, backgroundColor = { 1, 0, 0 } },
         cornerUI.content
     )
     cornerUI:create(
         'ImageRect',
-        { width = 48, height = 48, image = 'white', tint = { 0, 1, 0, 1 } },
+        { size = { 0, 48, 0, 48 }, image = 'white', imageColor = { 0, 1, 0 } },
         rounded
     )
     cornerUI:create('UICorner', { cornerRadius = 18 }, rounded)

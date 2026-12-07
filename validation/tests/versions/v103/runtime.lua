@@ -21,7 +21,7 @@ function T:update() end
 local function fixture(manager, backend)
     local resources = manager.resources:scope()
     local world = require('source.engine.world.world').new(resources)
-    world.physics = require('source.engine.physics').new({ backend = backend, interpolate = true })
+    world.physics = require('source.engine.physics.3d').new({ backend = backend, interpolate = true })
     return world, resources
 end
 
@@ -245,7 +245,7 @@ function T:draw()
         return
     end
     self.done = true
-    local Physics = require('source.engine.physics')
+    local Physics = require('source.engine.physics.3d')
     local default = Physics.backends.default
     for _, name in ipairs({ 'oimo', 'jolt' }) do
         self:backend(name)

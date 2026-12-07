@@ -30,9 +30,6 @@ check(
     not pcall(Layout.resolve, { 0, 0, 0, 0 }, 100, 100, 'ZZ'),
     'Invalid relative mode fails clearly'
 )
-local old = { x = 10, y = 20, width = 30, height = 40 }
-x, y, w, h = Layout.rect(old, 200, 100)
-check(x == 10 and y == 20 and w == 30 and h == 40, 'Legacy pixel coordinates remain compatible')
 local runs = Rich.parse(
     '<b>Bold <i>both</i></b> plain <font color="#FF8000" size="30">orange</font><br/><u>under</u>',
     true

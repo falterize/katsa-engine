@@ -143,7 +143,7 @@ local object = {
     geometry = {},
     image = {},
     transparency = 0,
-    color = { 1, 1, 1, 1 },
+    color = { 1, 1, 1 },
     isVisible = function(self)
         return self.visible ~= false
     end,

@@ -1,4 +1,4 @@
-local Physics = require('source.engine.physics')
+local Physics = require('source.engine.physics.3d')
 local World = require('source.engine.world.world')
 local UI = require('source.engine.ui')
 local Jobs = require('source.engine.physics.3d.backends.jolt.native.jobs')

@@ -5,15 +5,15 @@ local Node = require('../../nodes')
 local Class = Node.define('Frame', 'UINode')
 
 function Class.initialize(self)
-    self._backgroundAuthored = self.backgroundColor ~= nil or self.color ~= nil
+    assert(self.color == nil, 'Frame.color was removed; use backgroundColor')
+    assert(self.tint == nil, 'Frame.tint was removed; use imageColor')
+    self._backgroundAuthored = self.backgroundColor ~= nil
     self._backgroundTransparencyAuthored = self.backgroundTransparency ~= nil
     for _, channel in ipairs({ 'background', 'image', 'text' }) do
         local key = channel .. 'Color'
-        local color = self[key] or (channel == 'background' and self.color)
+        local color = self[key]
         if color then
-            if self[channel .. 'Transparency'] == nil then
-                self[channel .. 'Transparency'] = 1 - (color[4] or 1)
-            end
+            require('source.engine.components.rendering.tint').requireRgb(color, 'Frame.' .. key)
             self[key] = { color[1], color[2], color[3] }
         end
     end
@@ -32,7 +32,7 @@ function Class:drawSelf(ui)
     local c = style.color(self, 'background')
     -- Zero-alpha built-in backgrounds cannot contribute color. Custom materials
     -- may ignore vertex alpha, so preserve their draw and the paint component.
-    local alpha = c and style.alpha(self, 'background', c)
+    local alpha = c and style.alpha(self, 'background')
     if c and (alpha > 0 or self.material or katsa.graphics.getShader()) then
         katsa.graphics.push('all')
         require('source.engine.ui.drawing.modifiers').bindGradient(ui, self, 'Background')

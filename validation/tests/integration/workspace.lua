@@ -58,7 +58,7 @@ return function(test, scene)
         'Light and BillboardUI offsets inherit Attachment3D rotation and translation'
     )
     test:check(not pcall(function()
-        scene.root:find('World3D/World2D'):labelButton({ width = 8, height = 8 }, child)
+        scene.root:find('World3D/World2D'):labelButton({ size = { 0, 8, 0, 8 } }, child)
     end), 'Screen widgets cannot be parented to Attachment3D')
     parent.position[1] = parent.position[1] + 7
     camera:update(katsa.graphics.getDimensions())

@@ -49,17 +49,17 @@ return function(test)
     local ui = UI.new(64, 64, resources)
     local label = ui:create(
         'Frame',
-        { x = 8, y = 8, width = 48, height = 48, color = { 1, 1, 1, 1 } },
+        { position = { 0, 8, 0, 8 }, size = { 0, 48, 0, 48 }, backgroundColor = { 1, 1, 1 } },
         ui.content
     )
     ui:create('UICorner', { cornerRadius = 12 }, label)
     ui:create('Ramp', {
         colorStops = {
-            { time = 0, color = { 1, 0, 0, 1 } },
-            { time = 1, color = { 0, 0, 1, 1 } },
+            { time = 0, color = { 1, 0, 0 } },
+            { time = 1, color = { 0, 0, 1 } },
         },
     }, label)
-    ui:create('UIStroke', { target = 'Border', thickness = 2, color = { 1, 1, 1, 1 } }, label)
+    ui:create('UIStroke', { target = 'Border', thickness = 2, backgroundColor = { 1, 1, 1 } }, label)
     local code = katsa.filesystem.read('assets/shaders/engine/uiGradient.glsl')
     local valid, message = katsa.graphics.validateShader(true, code, code)
     test:check(valid, 'Native GLES gradient shader validation: ' .. tostring(message))

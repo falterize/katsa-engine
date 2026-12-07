@@ -6,7 +6,7 @@ Oimo remains a Lua solver on the main thread. Linux is cross-compiled, not teste
 a Linux device; Android currently uses the original synchronous Jolt callback path.
 
 ```lua
-local physics = require('source.engine.physics').new({
+local physics = require('source.engine.physics.3d').new({
     backend = 'jolt',
     workerThreads = 4,
     parallelThreshold = 64,

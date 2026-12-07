@@ -19,7 +19,7 @@ local function build()
         name = 'Floor',
         position = { 0, -2, 200 },
         size = { 600, 4, 600 },
-        color = { 0.7, 0.7, 0.7, 1 },
+        color = { 0.7, 0.7, 0.7 },
     })
     local renderer = Renderer.new(resources)
     renderer.targetWidth, renderer.targetHeight = WIDTH, HEIGHT
@@ -88,14 +88,14 @@ function Module.run(self)
         name = 'RedWall',
         position = { 0, 20, 60 },
         size = { 80, 20, 2 },
-        color = { 0.9, 0.1, 0.1, 1 },
+        color = { 0.9, 0.1, 0.1 },
     })
     local before = shot()
     local pane = world:create('Mesh3D', {
         name = 'Glass',
         position = { 0, 5, 10 },
         size = { 80, 40, 1 },
-        color = { 1, 1, 1, 1 },
+        color = { 1, 1, 1 },
     })
     world:create('Shader3D', {
         name = 'GlassShader',

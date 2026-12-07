@@ -137,7 +137,7 @@ end
 -- hull / one box / one set of pieces, not one per mesh. (Select a part, or give each part its own
 -- Collider3D, for per-part shapes.)
 function Builder.build(node, body, parts)
-    local Physics = require('source.engine.physics')
+    local Physics = require('source.engine.physics.3d')
     local kind = Level.kind(node.collisionLevel)
     assert(
         kind ~= 'trimesh' or body.bodyType == 'Static',

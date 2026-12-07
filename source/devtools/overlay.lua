@@ -46,7 +46,7 @@ function Overlay:created()
         text = 'Debug / F4',
         fontSize = 22,
         backgroundColor = { 0.08, 0.16, 0.25 },
-        backgroundTransparency = 1 - 0.95,
+        backgroundTransparency = 0.05,
     }, controls)
     scene.debugButton:connect('press', function()
         if not scene:consume('toggleDebug') then

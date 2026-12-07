@@ -53,13 +53,14 @@ for the full conversion table and explicit panel/anchor shift composition.
 - imageColor/imageTransparency control ImageRect content independently.
 - textColor/textTransparency control text independently.
 
-New colors are normalized RGB triples; transparency is 0..1 (1 is invisible).
-Legacy RGBA color/tint/textColor and x/y/width/height still work. Explicit new
-channels override their legacy counterparts. `transparency` remains an optional
-legacy whole-element multiplier; CanvasGroup transparency composites its subtree
-once. New channels do not change hit-testing. Use visible/enabled and capture to
-control interaction. Ramp stop transparency can be supplied separately from
-RGB, while legacy RGBA stops remain supported.
+Colors are normalized RGB triples; a fourth channel is rejected with an error.
+Transparency is 0..1 (1 is invisible) and is always a separate property.
+Position and size are `position` / `size` UDim2 values only; `x`, `y`, `width`
+and `height` are not properties of UI nodes. `transparency` is the whole-element
+multiplier; CanvasGroup transparency composites its subtree once. Transparency
+channels do not change hit-testing. Use visible/enabled and capture to
+control interaction. Ramp color stops are `{ time, color = {r, g, b},
+transparency = 0 }`.
 
 ## Text
 

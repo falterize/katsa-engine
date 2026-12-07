@@ -74,10 +74,7 @@ function ShadowDepthPass.install(Shadows)
             if shader:hasUniform('particleCaster') then
                 shader:send('particleCaster', object._particleCaster == true)
             end
-            shader:send(
-                'opacity',
-                (object._renderOpacity or object:getEffectiveOpacity()) * (object.color[4] or 1)
-            )
+            shader:send('opacity', object._renderOpacity or object:getEffectiveOpacity())
         end
         if object._resolvedMaterial then
             object._resolvedMaterial:bindShadow(self.currentTime)

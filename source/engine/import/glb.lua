@@ -165,13 +165,15 @@ function GLB.decode(document, binary, path, resources)
                 if not joints then
                     resources:own(batch.geometry.mesh)
                 end
+                local factor = pbr.baseColorFactor
                 parts[#parts + 1] = {
                     geometry = batch.geometry,
                     palette = batch.palette,
                     morph = morph
                         and MorphTargets.part(morph, shared, batch.geometry.vertices, batch.origin),
                     material = {
-                        color = pbr.baseColorFactor or { 1, 1, 1, 1 },
+                        color = factor and { factor[1], factor[2], factor[3] } or { 1, 1, 1 },
+                        transparency = factor and 1 - (factor[4] or 1) or 0,
                         image = base and texture(base.index),
                         blend = material.alphaMode == 'BLEND',
                         alphaCutoff = material.alphaMode == 'MASK'

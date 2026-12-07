@@ -98,7 +98,6 @@ end
 function Opacity.object(object)
     local surface = object._surfaceAppearance
     return object._renderOpacity == 1
-        and (object.color[4] or 1) == 1
         and not object.blend
         and not object._surfaceBlend
         and (object._effectiveCutoff or object.alphaCutoff or 0) < 1

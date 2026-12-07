@@ -7,7 +7,8 @@ LifetimeRamp samples particle age, and other targets use property progress.
 Values are numbers or equal-length numeric arrays using the existing Vector2,
 Vector3 and UDim2-compatible representations. Units are those of the target field:
 world units for position/size, degrees for Euler rotation, seconds for playback,
-0..1 for transparency, normalized RGB/RGBA for UI/particle color.
+0..1 for transparency, normalized RGBA for the colour value a ramp animates
+(`colorStops` take an RGB `color` and a separate `transparency`).
 
 ```lua
 local ramp = world:create('Ramp', {
