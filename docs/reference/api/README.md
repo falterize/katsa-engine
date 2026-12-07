@@ -12,7 +12,7 @@ Modules load lazily: `katsa.graphics` is required the first time you touch it.
 - [katsa.window](window.md) — Window creation, size, mode and display information. (98 functions)
 - [katsa.event](event.md) — Event queue. (8 functions)
 - [katsa.timer](timer.md) — Monotonic clock, frame delta and FPS. (6 functions)
-- [katsa.log](log.md) — In-memory log with levels and windows. (12 functions)
+- [katsa.log](log.md) — In-memory log with levels and windows. (15 functions)
 - [katsa.math](math.md) — Random numbers and math helpers. (10 functions)
 - [katsa.data](data.md) — Binary data: byte buffers, encoding, hashing and packing. (15 functions)
 

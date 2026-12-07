@@ -38,9 +38,9 @@ Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uin
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `image` | nil | — | — | Optional image override. An empty path uses the XML manifest image in XML mode. |
-| `imageColor` | nil | — | — | Tint multiplied with the image. |
-| `imageTransparency` | nil | — | — | Transparency of the image. |
+| `image` | string | — | — | Optional image override. An empty path uses the XML manifest image in XML mode. |
+| `imageColor` | color | — | — | Tint multiplied with the image. |
+| `imageTransparency` | number | — | — | Transparency of the image. |
 | `fitMode` | string | `Stretch` | `Fit`, `Crop`, `Stretch` | How the image is fitted to the node (for example stretch or tile). *Shown when `imageMode` is one of `Decal`, `Atlas`, `XML`.* |
 | `pixelate` | boolean | `false` | — | Draw with nearest-neighbour sampling instead of smoothing. |
 | `tileSize` | udim2 | `{0, 32, 0, 32}` | — | UDim2 tile size relative to the selected area plus logical pixels. Decal3D Tiles converts world area using canvasPixelsPerUnit. *Shown when `imageMode` = `Tiles`.* |
@@ -64,18 +64,18 @@ Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uin
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `text` | nil | — | — | Text shown. |
-| `textKey` | nil | — | — | Localization key. When set, the text follows the current language (Localization.get():setLocale) and `text` is filled from the key. |
-| `fontSize` | nil | — | — | Font size in pixels. |
-| `textColor` | nil | — | — | Text colour. |
-| `textTransparency` | nil | — | — | Text transparency, 0 opaque to 1 invisible. |
-| `textScaled` | nil | — | — | Scale the text to fit the node. |
-| `richText` | nil | — | — | Interpret markup in `text`. |
-| `minTextSize` | nil | — | — | Smallest size when `textScaled` is on. |
-| `maxTextSize` | nil | — | — | Largest size when `textScaled` is on. |
-| `align` | nil | — | `left`, `center`, `right` | Horizontal text alignment. |
-| `verticalAlign` | nil | — | `top`, `center`, `bottom` | Vertical text alignment. |
-| `padding` | nil | — | — | Space between the node edge and its content. |
+| `text` | string | — | — | Text shown. |
+| `textKey` | string | — | — | Localization key. When set, the text follows the current language (Localization.get():setLocale) and `text` is filled from the key. |
+| `fontSize` | number | — | — | Font size in pixels. |
+| `textColor` | color | — | — | Text colour. |
+| `textTransparency` | number | — | — | Text transparency, 0 opaque to 1 invisible. |
+| `textScaled` | boolean | — | — | Scale the text to fit the node. |
+| `richText` | boolean | — | — | Interpret markup in `text`. |
+| `minTextSize` | number | — | — | Smallest size when `textScaled` is on. |
+| `maxTextSize` | number | — | — | Largest size when `textScaled` is on. |
+| `align` | string | — | `left`, `center`, `right` | Horizontal text alignment. |
+| `verticalAlign` | string | — | `top`, `center`, `bottom` | Vertical text alignment. |
+| `padding` | number | `6` | — | Space between the node edge and its content. |
 
 Methods:
 
@@ -207,8 +207,8 @@ Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uin
 | `mapFile` | string | `''` | — | Lua file with saved cells (TileMap:toData). Loaded when it changes. |
 | `cellSize` | table | `{16, 16}` | — | Size of one cell on screen, in UI pixels. |
 | `pixelate` | boolean | `true` | — | Sharp pixels instead of smoothing; right for pixel art. |
-| `imageColor` | nil | — | — | Tint multiplied with the image. |
-| `imageTransparency` | nil | — | — | Transparency of the image. |
+| `imageColor` | color | — | — | Tint multiplied with the image. |
+| `imageTransparency` | number | — | — | Transparency of the image. |
 
 Methods:
 
@@ -257,19 +257,19 @@ Base class and inherited properties: [Node](core.md#node).
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `interactable` | nil | — | — | Allow mouse/touch input in this branch. False cancels captures without stopping visual material updates or modifier work. |
+| `interactable` | boolean | — | — | Allow mouse/touch input in this branch. False cancels captures without stopping visual material updates or modifier work. |
 | `position` | udim2 | `{0, 0, 0, 0}` | — | Position in the parent space (Y up). For UI nodes see the UDim2 position of the layout. |
 | `size` | udim2 | `{0, 0, 0, 0}` | — | Size of the node. UI nodes use a UDim2 (scale and pixels). |
 | `anchorPoint` | vector2 | `{0, 0}` | — | Point of the node, in 0..1 of its own size, that `position` refers to. |
-| `relativeTo` | nil | — | `XY`, `XX`, `YY` | Layout space the position and size are measured in. |
-| `positionRelativeTo` | nil | — | `XY`, `XX`, `YY` | Overrides the layout space of `position`. |
-| `sizeRelativeTo` | nil | — | `XY`, `XX`, `YY` | Overrides the layout space of `size`. |
+| `relativeTo` | string | — | `XY`, `XX`, `YY` | Layout space the position and size are measured in. |
+| `positionRelativeTo` | string | — | `XY`, `XX`, `YY` | Overrides the layout space of `position`. |
+| `sizeRelativeTo` | string | — | `XY`, `XX`, `YY` | Overrides the layout space of `size`. |
 | `zIndex` | number | `0` | — | Draw order among siblings; larger draws on top. |
-| `backgroundColor` | nil | — | — | Background colour. |
-| `backgroundTransparency` | nil | — | — | Background transparency, 0 opaque to 1 invisible. |
-| `clip` | nil | — | — | Clip descendant UI to this container rectangle. False allows descendants outside its bounds; ancestor clips still apply. |
-| `clipMode` | nil | — | `inherit`, `ignore` | inherit keeps the clips of the ancestors; ignore drops them (a popup that may leave its containers) but never leaves a ScrollFrame window. The node can still clip its own descendants with clip. |
-| `layoutStatus` | nil | — | — | Read-only layout diagnostics. |
+| `backgroundColor` | color | — | — | Background colour. |
+| `backgroundTransparency` | number | — | — | Background transparency, 0 opaque to 1 invisible. |
+| `clip` | boolean | — | — | Clip descendant UI to this container rectangle. False allows descendants outside its bounds; ancestor clips still apply. |
+| `clipMode` | string | — | `inherit`, `ignore` | inherit keeps the clips of the ancestors; ignore drops them (a popup that may leave its containers) but never leaves a ScrollFrame window. The node can still clip its own descendants with clip. |
+| `layoutStatus` | string | — | — | Read-only layout diagnostics. |
 | `layerGroup` | string | `Default` | `Default`, `Player`, `SceneCamera` | Named visibility group chosen from the scene matrix. Legacy internal mask: camera.layers and shadow masks test shared bits. Not a physics collision group. Example: 1, 2 or 3 (both). |
 
 Methods:
@@ -314,7 +314,7 @@ Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uin
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
 | `source` | string | `''` | — | Video file: Ogg Theora .ogv plays everywhere; MP4, MOV, MKV, WebM, AVI and other formats need a video decoder plugin. Paths like image paths: scene://clip.webm or shared://. |
-| `sound` | nil | — | — | Sound node played with the video. |
+| `sound` | node | — | — | Sound node played with the video. |
 | `playing` | boolean | `false` | — | Plays when true; turns false by itself when a non-looping video ends. Playback also holds still while the node is not drawn. |
 | `looped` | boolean | `false` | — | Start again from the first frame at the end. |
 | `volume` | number | `1` | 0…1 | Sound volume, 0 to 1. |
@@ -324,8 +324,8 @@ Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uin
 | `status` | string | `Empty` | — | Loading, ready, playing, paused, finished, or the error message. |
 | `fitMode` | string | `Fit` | `Fit`, `Crop`, `Stretch` | Fit keeps the whole picture inside the node, Crop fills it and cuts the overflow, Stretch ignores the aspect ratio. |
 | `pixelate` | boolean | `false` | — | Draw with nearest-neighbour sampling instead of smoothing. |
-| `imageColor` | nil | — | — | Tint multiplied with the image. |
-| `imageTransparency` | nil | — | 0…1 | Transparency of the image. |
+| `imageColor` | color | — | — | Tint multiplied with the image. |
+| `imageTransparency` | number | — | 0…1 | Transparency of the image. |
 | `maxResolution` | number | `0` | 0…4320 | Decode at most this many pixels of height (0 = native). Lowers the cost of 4K files on weak devices. |
 
 Methods:
@@ -349,7 +349,7 @@ Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uin
 | `contentAspect` | string | `ignore` | `ignore`, `keep`, `keepWidth`, `keepHeight`, `expand` | What happens when the shape of the area differs from the base size: ignore distorts, keep adds bars, keepWidth/keepHeight keep one side and show more of the other, expand grows both. |
 | `contentFactor` | number | `1` | 0.1…16 | Zooms the content: it sees a size divided by this value. |
 | `contentScaleMode` | string | `fractional` | `fractional`, `integer` | integer rounds the scale down so every pixel is the same size. |
-| `pixelate` | nil | — | — | Draw with nearest-neighbour sampling instead of smoothing. |
+| `pixelate` | boolean | — | — | Draw with nearest-neighbour sampling instead of smoothing. |
 
 Methods:
 

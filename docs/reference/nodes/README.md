@@ -2,6 +2,8 @@
 
 Every node class of the engine and its bundled plugins, grouped by area. Property tables list the inspector properties of the class (including inherited ones); defaults are the values of a node created with no arguments (— when the engine applies the default elsewhere). `world:create('Class', { property = value }, parent)` creates a node.
 
+Types: `boolean`, `number`, `string`, `color`, `vector`, `table` and `node` (a reference to another node; empty until set). A `—` default means the property has no fixed value: it is unset until authored or computed from the node's state.
+
 Properties without an in-editor hint were described for this reference from the engine code; the pages are maintained by hand: when you add or change a node property, update its table.
 
 ## [Core nodes](core.md)

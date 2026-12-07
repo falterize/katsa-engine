@@ -13,7 +13,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `adornee` | nil | — | — | Independent spatial support in this World3D. Parent still owns the node. Removed support hides it until a new reference or explicit None is chosen. |
+| `adornee` | node | — | — | Independent spatial support in this World3D. Parent still owns the node. Removed support hides it until a new reference or explicit None is chosen. |
 | `supportStatus` | string | `Ready` | — | Read-only text telling whether the current hardware can do this. |
 | `brightness` | number | `1` | — | Nonnegative RGB multiplier. 1 preserves content brightness. Does not change alpha, emit light or generate bloom. |
 | `supportSize` | table | `{1, 1, 1}` | — | Local bounding dimensions for non-Mesh3D support (including Attachment3D), default 1 x 1 x 1 world unit before support scale. |
@@ -25,8 +25,8 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `size` | udim2 | `{0, 240, 0, 120}` | — | Size of the node. UI nodes use a UDim2 (scale and pixels). |
 | `anchorPoint` | vector2 | `{0.5, 0.5}` | — | Point of the node, in 0..1 of its own size, that `position` refers to. |
 | `relativeTo` | string | `XY` | `XY`, `XX`, `YY` | Layout space the position and size are measured in. |
-| `positionRelativeTo` | nil | — | `XY`, `XX`, `YY` | Overrides the layout space of `position`. |
-| `sizeRelativeTo` | nil | — | `XY`, `XX`, `YY` | Overrides the layout space of `size`. |
+| `positionRelativeTo` | string | — | `XY`, `XX`, `YY` | Overrides the layout space of `position`. |
+| `sizeRelativeTo` | string | — | `XY`, `XX`, `YY` | Overrides the layout space of `size`. |
 | `canvasSize` | udim2 | `{0, 240, 0, 120}` | — | UDim2 relative to resolved Size. Screen base uses logical pixels; World3D base uses world dimensions times canvasPixelsPerUnit. GPU limits may proportionally reduce the canvas. |
 | `canvasPixelsPerUnit` | number | `16` | — | Logical canvas pixels per world unit in World3D mode and Tiles. Screen mode uses logical Size pixels directly. |
 | `sizeMode` | string | `Screen` | `Screen`, `World3D` | Whether `size` is in world units or screen pixels. |
@@ -35,10 +35,10 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `maxDistance` | number | `500` | — | Beyond this distance from the camera the node is hidden. 0 means no limit. |
 | `interactable` | boolean | `true` | — | Allow mouse/touch input in this branch. False cancels captures without stopping visual material updates or modifier work. |
 | `clip` | boolean | `false` | — | Clip descendant UI to this container rectangle. False allows descendants outside its bounds; ancestor clips still apply. |
-| `clipMode` | nil | — | `inherit`, `ignore` | inherit keeps the clips of the ancestors; ignore drops them (a popup that may leave its containers) but never leaves a ScrollFrame window. The node can still clip its own descendants with clip. |
+| `clipMode` | string | — | `inherit`, `ignore` | inherit keeps the clips of the ancestors; ignore drops them (a popup that may leave its containers) but never leaves a ScrollFrame window. The node can still clip its own descendants with clip. |
 | `zIndex` | number | `0` | — | Draw order among siblings; larger draws on top. |
-| `doubleSided` | nil | — | — | Draw both faces of every triangle. |
-| `pixelate` | nil | — | — | Draw with nearest-neighbour sampling instead of smoothing. |
+| `doubleSided` | boolean | — | — | Draw both faces of every triangle. |
+| `pixelate` | boolean | — | — | Draw with nearest-neighbour sampling instead of smoothing. |
 
 Methods:
 
@@ -60,7 +60,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `adornee` | nil | — | — | Independent spatial support in this World3D. Parent still owns the node. Removed support hides it until a new reference or explicit None is chosen. |
+| `adornee` | node | — | — | Independent spatial support in this World3D. Parent still owns the node. Removed support hides it until a new reference or explicit None is chosen. |
 | `supportStatus` | string | `Ready` | — | Read-only text telling whether the current hardware can do this. |
 | `brightness` | number | `1` | 0… | Colour multiplier applied after lighting. 1 keeps the colour, 0 is black, values above 1 brighten. |
 | `supportSize` | table | `{1, 1, 1}` | — | Local bounding dimensions for non-Mesh3D support (including Attachment3D), default 1 x 1 x 1 world unit before support scale. |
@@ -68,10 +68,10 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `size` | udim2 | `{1, 0, 1, 0}` | — | Size of the node. UI nodes use a UDim2 (scale and pixels). |
 | `anchorPoint` | vector2 | `{0.5, 0.5}` | — | Point of the node, in 0..1 of its own size, that `position` refers to. |
 | `relativeTo` | string | `XY` | `XY`, `XX`, `YY` | Layout space the position and size are measured in. |
-| `positionRelativeTo` | nil | — | `XY`, `XX`, `YY` | Overrides the layout space of `position`. |
-| `sizeRelativeTo` | nil | — | `XY`, `XX`, `YY` | Overrides the layout space of `size`. |
+| `positionRelativeTo` | string | — | `XY`, `XX`, `YY` | Overrides the layout space of `position`. |
+| `sizeRelativeTo` | string | — | `XY`, `XX`, `YY` | Overrides the layout space of `size`. |
 | `face` | string | `Front` | `Front`, `Back`, `Left`, `Right`, `Top`, `Bottom` | Face of the target surface the decal is projected onto. |
-| `surfaceOffset` | nil | — | — | Distance from the surface. |
+| `surfaceOffset` | number | — | — | Distance from the surface. |
 | `image` | string | `''` | — | Path of the image. |
 | `mode` | string | `Decal` | `Decal`, `Texture`, `Tiles`, `Atlas` | Operating mode. *Shown when the node state allows it.* |
 | `fitMode` | string | `Tile` | `Fit`, `Crop`, `Stretch` | How the image is fitted to the node (for example stretch or tile). *Shown when `imageMode` is one of `Decal`, `Atlas`, `XML`.* |
@@ -86,7 +86,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `color` | color | `{1, 1, 1}` | — | Colour of the node. |
 | `onTop` | boolean | `false` | — | Draw above the rest of the scene. |
 | `lightInfluence` | number | `0` | 0…1 | 0: unlit, the node shows its own colour and ignores lights, shadows, fog and tone mapping. 1: fully lit by the scene. Values in between blend the two. |
-| `receiveShadow` | nil | — | — | Shadows from other objects darken this node. It only shows when the node is lit (see its light settings). |
+| `receiveShadow` | boolean | — | — | Shadows from other objects darken this node. It only shows when the node is lit (see its light settings). |
 | `maxDistance` | number | `500` | 0… | Render cutoff distance from the camera in world units; 0 disables it. |
 | `zIndex` | number | `0` | — | Draw order among siblings; larger draws on top. |
 | `doubleSided` | boolean | `false` | — | Draw both faces of every triangle. |
@@ -117,10 +117,10 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `receiveShadow` | boolean | `true` | — | Shadows from other objects darken this node. It only shows when the node is lit (see its light settings). |
 | `shadowGroup` | string | `Default` | `Default`, `Player`, `SceneCamera` | Layer group that decides which lights this node casts into and receives from. *Shown when the node state allows it.* |
 | `doubleSided` | boolean | `false` | — | Draw both faces of every triangle. |
-| `alphaCutoff` | nil | — | — | Pixels with alpha below this value are discarded. |
-| `onTop` | nil | — | — | Draw above the rest of the scene. |
-| `zIndex` | nil | — | — | Draw order among siblings; larger draws on top. |
-| `shadowBoundsPadding` | nil | — | — | Extra space added around the shadow bounds. |
+| `alphaCutoff` | number | — | — | Pixels with alpha below this value are discarded. |
+| `onTop` | boolean | — | — | Draw above the rest of the scene. |
+| `zIndex` | number | — | — | Draw order among siblings; larger draws on top. |
+| `shadowBoundsPadding` | number | — | — | Extra space added around the shadow bounds. |
 | `bonePaletteLimit` | number | `32` | 1…32 | Requested bones per draw (1..32). Triangles keep all required joints; smaller palettes may add draws. |
 | `effectiveBonePaletteLimit` | number | `0` | — | Largest palette used; may exceed the request to preserve an indivisible triangle. |
 | `maxBoneInfluences` | number | `8` | 1…8 | Strongest weights retained per vertex (1..8), then normalized. Imported data stays intact. |
@@ -197,7 +197,7 @@ Base class and inherited properties: [BillboardUI](rendering.md#billboardui) →
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
 | `face` | string | `Front` | `Front`, `Back`, `Left`, `Right`, `Top`, `Bottom` | Face of the target surface the decal is projected onto. |
-| `surfaceOffset` | nil | — | — | Distance from the surface. |
+| `surfaceOffset` | number | — | — | Distance from the surface. |
 | `spatialPosition` | table | `{0, 0, 0}` | — | Position in world space. |
 
 Methods:

@@ -27,10 +27,10 @@ Base class and inherited properties: [Node](core.md#node).
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `ambient` | — | — | — | Ambient light colour. |
-| `toneMapping` | — | — | — | Tone-mapping operator. |
-| `exposure` | — | — | — | Exposure of tone mapping. |
-| `systemLayers` | — | — | — | Engine layers drawn by this environment. |
+| `ambient` | table | `{255, 255, 255}` | — | Ambient light colour. |
+| `toneMapping` | string | `Default3D` | — | Tone-mapping operator. |
+| `exposure` | number | — | — | Exposure of tone mapping. |
+| `systemLayers` | table | — | — | Engine layers drawn by this environment. |
 
 Methods:
 
@@ -51,7 +51,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `radius` | number | `5` | — | UICorner: Vector2 Scale/Offset relative to the shorter side, clamped to half that side. Button3D: world-unit distance from interaction source to Mesh3D origin. |
 | `castShadow` | boolean | `true` | — | Writes this node into the shadow maps as alpha tested geometry. |
 | `shadowGroup` | string | `Default` | `Default`, `Player`, `SceneCamera` | Layer group that decides which lights this node casts into and receives from. *Shown when the node state allows it.* |
-| `rainbow` | nil | — | — | Cycles the light colour over time. |
+| `rainbow` | boolean | — | — | Cycles the light colour over time. |
 | `fogClearing` | number | `0.5` | — | How much of the scene's volumetric fog this light burns away where it shines, like a fog lamp (0..1). Needs Fog > volumetric and lightClearing. |
 
 ### SpotLight3D
@@ -68,7 +68,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `radius` | number | `5` | — | UICorner: Vector2 Scale/Offset relative to the shorter side, clamped to half that side. Button3D: world-unit distance from interaction source to Mesh3D origin. |
 | `castShadow` | boolean | `true` | — | Writes this node into the shadow maps as alpha tested geometry. |
 | `shadowGroup` | string | `Default` | `Default`, `Player`, `SceneCamera` | Layer group that decides which lights this node casts into and receives from. *Shown when the node state allows it.* |
-| `rainbow` | nil | — | — | Cycles the light colour over time. |
+| `rainbow` | boolean | — | — | Cycles the light colour over time. |
 | `fogClearing` | number | `0.5` | — | How much of the scene's volumetric fog this light burns away where it shines, like a fog lamp (0..1). Needs Fog > volumetric and lightClearing. |
 
 <!-- book:nav -->

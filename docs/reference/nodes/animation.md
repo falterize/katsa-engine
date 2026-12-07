@@ -60,19 +60,19 @@ Base class and inherited properties: [Node](core.md#node).
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `additive` | nil | — | — | Adds the track on top of other tracks. |
-| `additiveReference` | nil | — | `firstFrame`, `rest` | Reference pose used by additive tracks. |
+| `additive` | boolean | — | — | Adds the track on top of other tracks. |
+| `additiveReference` | string | — | `firstFrame`, `rest` | Reference pose used by additive tracks. |
 | `boneMask` | table | `{}` | — | Bones the track affects. Empty means all. |
-| `endTime` | nil | — | 0… | End of the played part of the clip, in seconds. |
+| `endTime` | number | — | 0… | End of the played part of the clip, in seconds. |
 | `fadeIn` | number | `0` | 0… | Seconds to fade the track in. |
 | `fadeOut` | number | `0` | 0… | Seconds to fade the track out. |
-| `loopMode` | nil | — | `Linear`, `PingPong` | How the track loops. |
+| `loopMode` | string | — | `Linear`, `PingPong` | How the track loops. |
 | `looped` | boolean | `true` | — | Restart at the end. |
 | `order` | number | `0` | — | Sort order of the track; larger is applied later. |
 | `playing` | boolean | `false` | — | Whether it is playing. |
 | `speed` | number | `1` | — | Speed. |
-| `startTime` | nil | — | 0… | Start of the played part of the clip, in seconds. |
-| `subtract` | nil | — | — | Subtracts the reference pose from the track. |
+| `startTime` | number | — | 0… | Start of the played part of the clip, in seconds. |
+| `subtract` | boolean | — | — | Subtracts the reference pose from the track. |
 | `timePosition` | number | `0` | 0… | Playback position in seconds. |
 | `weight` | number | `1` | 0…1 | Blend weight of the track. |
 
@@ -126,10 +126,10 @@ Base class and inherited properties: [Node](core.md#node).
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
 | `active` | boolean | `true` | — | Drives the Animator when on. Turn off to freeze the blend weights. |
-| `animator` | nil | — | — | The Animator of the model to drive. Empty uses the model this node sits under. |
-| `definitionFile` | nil | — | — | File that defines the graph. |
+| `animator` | node | — | — | The Animator of the model to drive. Empty uses the model this node sits under. |
+| `definitionFile` | string | — | — | File that defines the graph. |
 | `liveEdit` | boolean | `true` | — | When the graph is built from AnimationGraphNode children, rebuild it as soon as they are edited. |
-| `state` | nil | — | — | Active state of the first state machine in the graph. |
+| `state` | string | — | — | Active state of the first state machine in the graph. |
 
 Methods:
 
@@ -149,9 +149,9 @@ Base class and inherited properties: [Node](core.md#node).
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `debugEnabled` | — | — | — | Draw debug information. |
+| `debugEnabled` | boolean | — | — | Draw debug information. |
 | `poseRate` | number | — | 1…240 | Pose evaluations per second. |
-| `rootMotionEnabled` | — | — | — | — |
+| `rootMotionEnabled` | boolean | — | — | — |
 
 Methods:
 
@@ -173,9 +173,9 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `restPosition` | nil | — | — | Rest-pose position. |
-| `restRotation` | nil | — | — | Rest-pose rotation. |
-| `restScale` | nil | — | — | Rest-pose scale. |
+| `restPosition` | vector | — | — | Rest-pose position. |
+| `restRotation` | table | — | — | Rest-pose rotation. |
+| `restScale` | vector | — | — | Rest-pose scale. |
 
 ### Ramp
 
@@ -185,7 +185,7 @@ Base class and inherited properties: [Node](core.md#node).
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `adornee` | nil | — | — | Independent spatial support in this World3D. Parent still owns the node. Removed support hides it until a new reference or explicit None is chosen. |
+| `adornee` | node | — | — | Independent spatial support in this World3D. Parent still owns the node. Removed support hides it until a new reference or explicit None is chosen. |
 | `bindings` | table | `{}` | — | Properties the ramp drives. *Shown when the node state allows it.* |
 | `goals` | table | `{}` | — | Property values to reach. |
 | `interpolation` | string | `Linear` | — | Easing between start and goal. *Shown when the node state allows it.* |

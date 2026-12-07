@@ -19,8 +19,8 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `atlasFrame` | number | `0` | — | Index of the atlas cell shown. *Shown when `imageMode` is one of `Atlas`, `XML`.* |
 | `atlasGrid` | vector2 | `{1, 1}` | — | Columns and rows of the atlas image. *Shown when the node state allows it.* |
 | `atlasLoop` | boolean | `true` | — | Whether the atlas animation restarts at the end. *Shown when `atlasEnabled` = `true`.* |
-| `attachment0` | nil | — | — | Start of the beam: any Node3D (an Attachment3D is not required). The curve leaves along its X axis. |
-| `attachment1` | nil | — | — | End of the beam: any Node3D. |
+| `attachment0` | node | — | — | Start of the beam: any Node3D (an Attachment3D is not required). The curve leaves along its X axis. |
+| `attachment1` | node | — | — | End of the beam: any Node3D. |
 | `brightness` | number | `1` | 0… | Colour multiplier applied after lighting. 1 keeps the colour, 0 is black, values above 1 brighten. |
 | `castShadow` | boolean | `false` | — | Writes this node into the shadow maps as alpha tested geometry. |
 | `color` | color | `{1, 1, 1}` | — | Colour of the node. |
@@ -60,7 +60,7 @@ Base class and inherited properties: [Node2D](spatial.md#node2d) → [Node](core
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
 | `acceleration` | table | `{0, 0}` | — | Constant acceleration of particles. |
-| `adornee` | nil | — | — | Optional emission support in the same World2D; ownership follows Parent. |
+| `adornee` | node | — | — | Optional emission support in the same World2D; ownership follows Parent. |
 | `angularSpeed` | table | `{-45, 45}` | — | Minimum and maximum rotation speed in degrees per second. |
 | `atlasAnimation` | string | `''` | — | Name of the clip to play from the XML manifest. *Shown when `imageMode` = `XML`.* |
 | `atlasEnabled` | boolean | `false` | — | Plays the atlas animation. |
@@ -129,7 +129,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
 | `acceleration` | table | `{0, 0, 0}` | — | Constant acceleration of particles. |
-| `adornee` | nil | — | — | Independent emission support. None uses spatial Parent. Ownership and cleanup still follow Parent. |
+| `adornee` | node | — | — | Independent emission support. None uses spatial Parent. Ownership and cleanup still follow Parent. |
 | `angularSpeed` | table | `{-45, 45}` | — | Minimum and maximum rotation speed in degrees per second. |
 | `atlasAnimation` | string | `''` | — | Name of the clip to play from the XML manifest. *Shown when `imageMode` = `XML`.* |
 | `atlasEnabled` | boolean | `false` | — | Plays the atlas animation. |
@@ -223,8 +223,8 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `atlasFrame` | number | `0` | — | Index of the atlas cell shown. *Shown when `imageMode` is one of `Atlas`, `XML`.* |
 | `atlasGrid` | vector2 | `{1, 1}` | — | Columns and rows of the atlas image. *Shown when the node state allows it.* |
 | `atlasLoop` | boolean | `true` | — | Whether the atlas animation restarts at the end. *Shown when `atlasEnabled` = `true`.* |
-| `attachment0` | nil | — | — | Single: the node the trail follows (empty = this Trail3D). Dual: top edge. Any Node3D works, an Attachment3D is not required. |
-| `attachment1` | nil | — | — | Dual mode only: bottom edge of the trail. *Shown when `trailMode` = `Dual`.* |
+| `attachment0` | node | — | — | Single: the node the trail follows (empty = this Trail3D). Dual: top edge. Any Node3D works, an Attachment3D is not required. |
+| `attachment1` | node | — | — | Dual mode only: bottom edge of the trail. *Shown when `trailMode` = `Dual`.* |
 | `breakDistance` | number | `10` | 0… | A jump longer than this (teleport) clears the trail instead of stretching it. 0 disables. |
 | `brightness` | number | `1` | 0… | Colour multiplier applied after lighting. 1 keeps the colour, 0 is black, values above 1 brighten. |
 | `castShadow` | boolean | `false` | — | Writes this node into the shadow maps as alpha tested geometry. |

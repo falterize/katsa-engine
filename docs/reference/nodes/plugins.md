@@ -26,7 +26,7 @@ Base class and inherited properties: [Node](core.md#node).
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
 | `scale` | number | — | 0.5…3 | Size of text and widgets (1 = normal; 2 for high-density screens). |
-| `showDemo` | — | — | — | Open the Dear ImGui demo window: every widget with its code in the ImGui sources. |
+| `showDemo` | boolean | `false` | — | Open the Dear ImGui demo window: every widget with its code in the ImGui sources. |
 | `theme` | string | — | `Dark`, `Light`, `Classic` | Colour set of every ImGui window in this scene. |
 
 Methods:
@@ -53,24 +53,24 @@ Base class and inherited properties: [Node](core.md#node).
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
 | `damping` | number | — | 0… | Jacobian damping relative to the chain length; higher is steadier but slower. *Shown when `type` is one of `Jacobian`.* |
-| `debug` | — | — | — | Draw the chain, target and pole over the 3D view. |
-| `falloff` | — | — | — | Scale of the rotation per joint along the chain (0.8 curls a finger). *Shown when `type` is one of `FK`.* |
+| `debug` | boolean | `false` | — | Draw the chain, target and pole over the 3D view. |
+| `falloff` | number | `1` | — | Scale of the rotation per joint along the chain (0.8 curls a finger). *Shown when `type` is one of `FK`.* |
 | `fkMode` | string | — | `Additive`, `FromRest` | Additive turns the animated pose; FromRest ignores the animation. *Shown when `type` is one of `FK`.* |
-| `forward` | — | — | — | Bone-local axis that should face the target. *Shown when `type` is one of `LookAt`.* |
+| `forward` | table | `{0, 0, 1}` | — | Bone-local axis that should face the target. *Shown when `type` is one of `LookAt`.* |
 | `influence` | number | — | 0…1 | Blend between the animation (0) and the solved pose (1). |
 | `iterations` | number | — | 1…64 | Solver passes per pose evaluation. *Shown when `type` is one of `CCD`, `FABRIK`, `Jacobian`.* |
 | `jointLimit` | number | — | 0…180 | How far a joint may leave the animated pose, in degrees (0 = unlimited). *Shown when `type` is one of `CCD`, `Jacobian`.* |
 | `maxAngle` | number | — | 0…180 | Largest turn away from the animated facing, in degrees (0 = unlimited). *Shown when `type` is one of `LookAt`.* |
 | `maxStep` | number | — | 0… | Largest rotation of one joint per iteration, in degrees (0 = unlimited for CCD). *Shown when `type` is one of `CCD`, `Jacobian`.* |
 | `midBone` | string | — | — | Middle bone (elbow, knee). Empty = the parent of the tip bone. *Shown when `type` is one of `TwoBone`.* |
-| `pole` | — | — | — | Node the elbow / knee bends toward. *Shown when `type` is one of `TwoBone`, `FABRIK`.* |
-| `priority` | — | — | — | Order among the modifiers of one model; lower runs first. |
+| `pole` | node | — | — | Node the elbow / knee bends toward. *Shown when `type` is one of `TwoBone`, `FABRIK`.* |
+| `priority` | number | `0` | — | Order among the modifiers of one model; lower runs first. |
 | `rootBone` | string | — | — | First bone of the chain (TwoBone: the upper arm or thigh). |
-| `rotation` | — | — | — | Euler degrees (Z * Y * X) applied to every bone of the chain. *Shown when `type` is one of `FK`.* |
+| `rotation` | table | `{0, 0, 0}` | — | Euler degrees (Z * Y * X) applied to every bone of the chain. *Shown when `type` is one of `FK`.* |
 | `smoothing` | number | — | 0… | Follow speed in 1/second; 0 turns instantly. *Shown when `type` is one of `LookAt`.* |
 | `softness` | number | — | 0… | Model units over which the limb eases into full extension. *Shown when `type` is one of `TwoBone`.* |
-| `splineOffset` | — | — | — | Slides the chain along the curve (model units). The curve goes through the Node3D children of this node, in order. *Shown when `type` is one of `Spline`.* |
-| `target` | — | — | — | Node the end of the chain reaches for or looks at. *Shown when `type` is one of `TwoBone`, `CCD`, `FABRIK`, `Jacobian`, `LookAt`.* |
+| `splineOffset` | number | `0` | — | Slides the chain along the curve (model units). The curve goes through the Node3D children of this node, in order. *Shown when `type` is one of `Spline`.* |
+| `target` | node | — | — | Node the end of the chain reaches for or looks at. *Shown when `type` is one of `TwoBone`, `CCD`, `FABRIK`, `Jacobian`, `LookAt`.* |
 | `tipBone` | string | — | — | Last bone of the chain: the hand, foot, head or end effector. |
 | `tolerance` | number | — | 0… | Stop when the tip is this close to the target (model units). *Shown when `type` is one of `CCD`, `FABRIK`, `Jacobian`.* |
 | `type` | string | — | `TwoBone`, `CCD`, `FABRIK`, `Jacobian`, `Spline`, `LookAt`, `FK` | TwoBone: arm or leg. CCD / FABRIK / Jacobian: chains. Spline: chain follows a curve. LookAt: aim bones at a target. FK: pose bones by angles. |
@@ -90,21 +90,21 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `animationRates` | — | — | — | Animator pose rate (per second) for each level, comma separated (for example 60, 30, 10). Empty leaves the animation rate alone. |
+| `animationRates` | string | `''` | — | Animator pose rate (per second) for each level, comma separated (for example 60, 30, 10). Empty leaves the animation rate alone. |
 | `bias` | number | — | 0.1…10 | Above 1 lowers the detail sooner (weak devices), below 1 keeps it longer. |
 | `billboardHeight` | number | — | 0… | Billboard height in world units; 0 uses the group radius. *Shown when `billboardImage` is set.* |
-| `billboardImage` | — | — | — | An image (with transparency) that becomes a last, flat level which turns to face the camera. |
+| `billboardImage` | string | `''` | — | An image (with transparency) that becomes a last, flat level which turns to face the camera. |
 | `billboardPivot` | string | — | `Bottom`, `Center` | Bottom puts the group position at the lower edge (trees), Center in the middle. *Shown when `billboardImage` is set.* |
 | `billboardWidth` | number | — | 0… | Billboard width in world units; 0 uses the group radius. *Shown when `billboardImage` is set.* |
-| `distances` | — | — | — | Where each next level starts, comma separated (for example 25, 60, 150): level 1 from 25, level 2 from 60, hidden beyond 150. Empty or 0 entries use defaults from the group radius. *Shown when `mode` = `Distance`.* |
+| `distances` | string | `''` | — | Where each next level starts, comma separated (for example 25, 60, 150): level 1 from 25, level 2 from 60, hidden beyond 150. Empty or 0 entries use defaults from the group radius. *Shown when `mode` = `Distance`.* |
 | `fadeTime` | number | — | 0…5 | Seconds the old and the new level cross-fade; 0 switches at once. |
 | `forceLevel` | number | — | -1… | Pins one level (0 = most detailed); -1 chooses by the camera. |
 | `hysteresis` | number | — | 0…0.5 | A finer level returns only after passing its switch point by this fraction, so a group on the border does not flicker. |
-| `level` | — | — | — | The level shown now; -1 when the group is hidden. |
+| `level` | number | — | — | The level shown now; -1 when the group is hidden. |
 | `mode` | string | — | `Distance`, `ScreenSize` | Distance switches by camera distance in world units; ScreenSize by how tall the group looks (fraction of the screen height). |
 | `radius` | number | — | 0… | Size of the group for the defaults and for ScreenSize; 0 measures level 0. |
 | `referenceFov` | number | — | 0…179 | The field of view the distances were set for. A zoomed-in camera counts as nearer, so zoom keeps its detail. 0 turns this off. *Shown when `mode` = `Distance`.* |
-| `screenSizes` | — | — | — | Screen height fraction below which each next level starts, comma separated, falling (for example 0.3, 0.1, 0.02); one more entry hides the group below it. Empty or 0 entries use defaults. *Shown when `mode` = `ScreenSize`.* |
+| `screenSizes` | string | `''` | — | Screen height fraction below which each next level starts, comma separated, falling (for example 0.3, 0.1, 0.02); one more entry hides the group below it. Empty or 0 entries use defaults. *Shown when `mode` = `ScreenSize`.* |
 | `shadowLevel` | number | — | -1… | The last level that casts shadows; -1 keeps every level as authored. |
 
 Methods:
@@ -136,22 +136,22 @@ Base class and inherited properties: [Node](core.md#node).
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `action` | — | — | — | Action ahead on the route (jump, climb ...), empty otherwise. |
-| `actionCosts` | — | — | — | Cost of link actions, e.g. 'jump = 3, climb = off'. Defaults: jump 2, others 1; 'off' forbids. |
-| `areaCosts` | — | — | — | Cost of walking in areas, e.g. 'water = 50, mud = 3'. Empty = every area costs 1; 'off' forbids. |
-| `avoidance` | — | — | — | Steer around other agents of the same map. |
-| `feetOffset` | — | — | — | How far below the parent node the agent stands (half the body height for a centred body). |
-| `fitProblem` | — | — | — | What to change when the agent does not fit. |
-| `fits` | — | — | — | False when the baked mesh is too tight for radius / height. |
+| `action` | string | `''` | — | Action ahead on the route (jump, climb ...), empty otherwise. |
+| `actionCosts` | string | `''` | — | Cost of link actions, e.g. 'jump = 3, climb = off'. Defaults: jump 2, others 1; 'off' forbids. |
+| `areaCosts` | string | `''` | — | Cost of walking in areas, e.g. 'water = 50, mud = 3'. Empty = every area costs 1; 'off' forbids. |
+| `avoidance` | boolean | `true` | — | Steer around other agents of the same map. |
+| `feetOffset` | number | `0` | — | How far below the parent node the agent stands (half the body height for a centred body). |
+| `fitProblem` | string | `''` | — | What to change when the agent does not fit. |
+| `fits` | boolean | `true` | — | False when the baked mesh is too tight for radius / height. |
 | `height` | number | — | 0.1… | Body height, checked against the NavMap3D agentHeight. |
-| `navMap` | — | — | — | NavMap3D to walk on. Empty = the first baked NavMap3D of the world. |
+| `navMap` | node | — | — | NavMap3D to walk on. Empty = the first baked NavMap3D of the world. |
 | `pathDesiredDistance` | number | — | 0.05… | A route corner counts as reached this close. |
 | `pathMaxDistance` | number | — | 0.1… | Farthest the body may stray from the route before a new route is planned. |
 | `radius` | number | — | 0.05… | Body radius: space taken when avoiding others, checked against the baked clearance. |
 | `speed` | number | — | 0… | Top walking speed the avoidance plans with, units per second. |
-| `state` | — | — | — | idle, moving, arrived or failed. |
+| `state` | string | `idle` | — | idle, moving, arrived or failed. |
 | `targetDesiredDistance` | number | — | 0… | The target counts as reached this close. |
-| `targetNode` | — | — | — | Node to walk to. The route is renewed when it moves. |
+| `targetNode` | node | — | — | Node to walk to. The route is renewed when it moves. |
 
 Methods:
 
@@ -188,10 +188,10 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `active` | — | — | — | Turn the area on and off without removing the node. |
-| `area` | — | — | — | Name of the area. Agents price it with areaCosts; unset areas cost 1. |
-| `navMap` | — | — | — | NavMap3D this area belongs to. Empty = every NavMap3D of the world. |
-| `size` | — | — | — | Width, height and depth (X, Y, Z) of the box, centered on the node. |
+| `active` | boolean | `true` | — | Turn the area on and off without removing the node. |
+| `area` | string | `water` | — | Name of the area. Agents price it with areaCosts; unset areas cost 1. |
+| `navMap` | node | — | — | NavMap3D this area belongs to. Empty = every NavMap3D of the world. |
+| `size` | table | `{6, 4, 6}` | — | Width, height and depth (X, Y, Z) of the box, centered on the node. |
 
 Methods:
 
@@ -212,15 +212,15 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `action` | — | — | — | Name of the action that crosses the link. Agents price it with actionCosts. |
-| `active` | — | — | — | Turn the link on and off (a door, a bridge). Routes are renewed. |
+| `action` | string | `jump` | — | Name of the action that crosses the link. Agents price it with actionCosts. |
+| `active` | boolean | `true` | — | Turn the link on and off (a door, a bridge). Routes are renewed. |
 | `arcHeight` | number | — | 0… | Height of the arc a jump script draws (the plugin only stores it). |
-| `bidirectional` | — | — | — | Agents may cross both ways. Off: from this node to the far end only. |
+| `bidirectional` | boolean | `true` | — | Agents may cross both ways. Off: from this node to the far end only. |
 | `duration` | number | — | 0… | Seconds the action should take for scripts that honour it (0 = their choice). |
-| `endNode` | — | — | — | Node at the far end. Empty = the node position plus endOffset. |
-| `endOffset` | — | — | — | Far end relative to this node (world axes), used when endNode is empty. |
-| `navMap` | — | — | — | NavMap3D to join. Empty = the first baked NavMap3D of the world. |
-| `state` | — | — | — | linked once a NavMap3D has accepted the link. |
+| `endNode` | node | — | — | Node at the far end. Empty = the node position plus endOffset. |
+| `endOffset` | table | `{0, 0, 4}` | — | Far end relative to this node (world axes), used when endNode is empty. |
+| `navMap` | node | — | — | NavMap3D to join. Empty = the first baked NavMap3D of the world. |
+| `state` | string | `unlinked` | — | linked once a NavMap3D has accepted the link. |
 
 Methods:
 
@@ -246,9 +246,9 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | --- | --- | --- | --- | --- |
 | `agentHeight` | number | — | 0… | Free height a cell needs above its surface. |
 | `agentRadius` | number | — | 0… | Blocked cells grow by whole cells of this radius (radius / cellSize, rounded down) so routes keep clear of walls. |
-| `areaSize` | — | — | — | Width and depth (X, Z) of the baked region, centered on the node. |
-| `castBottom` | — | — | — | Height below the node where baking rays stop. |
-| `castTop` | — | — | — | Height above the node where baking rays start. |
+| `areaSize` | table | `{100, 100}` | — | Width and depth (X, Z) of the baked region, centered on the node. |
+| `castBottom` | number | `-50` | — | Height below the node where baking rays stop. |
+| `castTop` | number | `50` | — | Height above the node where baking rays start. |
 | `cellSize` | number | — | 0.05… | Edge of one navigation cell, in world units. Smaller is more exact and slower to bake. |
 | `floors` | number | — | 1… | Number of storeys (car park, bridge). A collider belongs to a floor through its navFloor setting. |
 | `maxSlope` | number | — | 0…89 | Steepest walkable surface, in degrees. |
@@ -291,12 +291,12 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `blocking` | — | — | — | Turn the obstacle on and off without removing the node. |
+| `blocking` | boolean | `true` | — | Turn the obstacle on and off without removing the node. |
 | `height` | number | — | 0… | Only block floors whose surface is within this height of the node (0 = every floor). |
-| `navMap` | — | — | — | NavMap3D to block. Empty = the first baked NavMap3D of the world. |
+| `navMap` | node | — | — | NavMap3D to block. Empty = the first baked NavMap3D of the world. |
 | `radius` | number | — | 0.05… | Radius of the circle. *Shown when `shape` = `Circle`.* |
 | `shape` | string | — | `Circle`, `Box` | Footprint on the ground. |
-| `size` | — | — | — | Width and depth (X, Z) of the box; it turns with the node around Y. *Shown when `shape` = `Box`.* |
+| `size` | table | `{2, 2}` | — | Width and depth (X, Z) of the box; it turns with the node around Y. *Shown when `shape` = `Box`.* |
 
 Methods:
 
@@ -320,15 +320,15 @@ Base class and inherited properties: [Node](core.md#node).
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `active` | — | — | — | On: the skeleton follows physical bodies. Off: the animation drives it. |
+| `active` | boolean | `false` | — | On: the skeleton follows physical bodies. Off: the animation drives it. |
 | `damping` | number | — | 0…10 | Linear and angular damping: higher settles sooner. |
 | `density` | number | — | 0.01… | Mass per volume of every segment. |
 | `friction` | number | — | 0…4 | Surface friction of the segments. |
 | `jointLimit` | number | — | 0…180 | Swing and twist limit of the joints in degrees (scaled per joint). |
-| `priority` | — | — | — | Order among the modifiers of one model; lower runs first. |
+| `priority` | number | `100` | — | Order among the modifiers of one model; lower runs first. |
 | `rig` | string | — | `Humanoid` | How the bones are grouped into segments. |
-| `source` | — | — | — | Body whose velocity the ragdoll starts with (the character body). |
-| `status` | — | — | — | Why the ragdoll could not start, if it could not. |
+| `source` | node | — | — | Body whose velocity the ragdoll starts with (the character body). |
+| `status` | string | `''` | — | Why the ragdoll could not start, if it could not. |
 | `thickness` | number | — | 0.05…0.5 | Capsule radius as a fraction of the segment length. |
 
 Methods:
@@ -354,7 +354,7 @@ Base class and inherited properties: [Node](core.md#node).
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `stylesFolder` | — | — | — | Folder of style files (scene://styles). A file returns { selector = { property = value } }. |
+| `stylesFolder` | string | `''` | — | Folder of style files (scene://styles). A file returns { selector = { property = value } }. |
 | `theme` | string | — | `dark`, `light` | Token set the style rules read through $name values. Changing it restyles the UI. |
 
 Methods:

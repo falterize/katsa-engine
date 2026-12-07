@@ -26,7 +26,7 @@ Base class and inherited properties: [Node2D](spatial.md#node2d) → [Node](core
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
 | `drawDistance` | number | `100000` | 0… | Largest distance from the camera that is drawn. |
-| `followTarget` | nil | — | — | Node the camera follows. |
+| `followTarget` | node | — | — | Node the camera follows. |
 | `fov` | number | `60` | 1…179 | Field of view in degrees. |
 | `layerGroup` | string | `Default` | `Default`, `Player`, `SceneCamera` | Named visibility group chosen from the scene matrix. Legacy internal mask: camera.layers and shadow masks test shared bits. Not a physics collision group. Example: 1, 2 or 3 (both). |
 | `offset` | table | `{0, 0}` | — | BillboardUI anchor translation on support-local X/Y/Z axes, in world units. Ramp instead uses UDim2: Scale relative to the content area plus pixels. |
@@ -58,7 +58,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `fov` | number | `83.974424991633` | 1…179 | Vertical field of view in degrees. Linked to focalLength. *Shown when `projectionMode` = `Perspective`.* |
 | `orthoSize` | number | `10` | 0.001… | Visible height in orthographic mode (before zoom). *Shown when `projectionMode` = `Orthographic`.* |
 | `zoom` | number | `1` | 0.01… | Zoom factor, 1 is no zoom. *Shown when `projectionMode` = `Orthographic`.* |
-| `orthoNear` | nil | — | — | Near clip plane in orthographic mode. Defaults to `-far`. *Shown when `projectionMode` = `Orthographic`.* |
+| `orthoNear` | number | — | — | Near clip plane in orthographic mode. Defaults to `-far`. *Shown when `projectionMode` = `Orthographic`.* |
 | `near` | number | `1` | 0.001… | Perspective near clip distance; must be below far. *Shown when `projectionMode` = `Perspective`.* |
 | `far` | number | `5000` | 0.002… | Far clip distance; must be above near. |
 | `drawDistance` | number | `244.94897427832` | — | Largest distance from the camera that is drawn. |
@@ -120,8 +120,8 @@ Base class and inherited properties: [Node](core.md#node).
 | `position` | vector3 | `{0, 0, 0}` | — | Position in the parent space (Y up). For UI nodes see the UDim2 position of the layout. |
 | `rotation` | vector3 | `{0, 0, 0}` | — | Rotation in degrees. |
 | `scale` | vector3 | `{1, 1, 1}` | — | Scale along each axis. |
-| `inheritScale` | nil | — | — | Include spatial parent scale in this node frame and local translation. False strips parent scale; descendants inherit the resulting frame according to their own setting. Attachment3D defaults false. |
-| `layerGroup` | nil | — | `Default`, `Player`, `SceneCamera` | Named visibility group chosen from the scene matrix. Legacy internal mask: camera.layers and shadow masks test shared bits. Not a physics collision group. Example: 1, 2 or 3 (both). |
+| `inheritScale` | boolean | — | — | Include spatial parent scale in this node frame and local translation. False strips parent scale; descendants inherit the resulting frame according to their own setting. Attachment3D defaults false. |
+| `layerGroup` | string | — | `Default`, `Player`, `SceneCamera` | Named visibility group chosen from the scene matrix. Legacy internal mask: camera.layers and shadow masks test shared bits. Not a physics collision group. Example: 1, 2 or 3 (both). |
 
 Methods:
 
@@ -156,10 +156,10 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `currentCamera` | — | — | — | The camera that renders this world. |
-| `timeScale` | — | — | — | Speed of this world clock, 1 is real time, 0 pauses (range 0..100). |
+| `currentCamera` | node | — | — | The camera that renders this world. |
+| `timeScale` | number | `1` | — | Speed of this world clock, 1 is real time, 0 pauses (range 0..100). |
 | `gravity` | number | — | 0… | Acceleration magnitude in world units per second squared. |
-| `gravityDirection` | — | — | — | World-space direction; normalized by the solver. Zero disables gravity. |
+| `gravityDirection` | vector | — | — | World-space direction; normalized by the solver. Zero disables gravity. |
 
 Methods:
 

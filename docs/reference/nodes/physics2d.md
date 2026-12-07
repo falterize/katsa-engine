@@ -22,23 +22,23 @@ Base class and inherited properties: [Node2D](spatial.md#node2d) → [Node](core
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
 | `angularDamping` | number | — | 0… | Angular velocity decay in 1/second (>=0). 0 preserves spin; 2 makes rotation settle quickly. Independent of friction. |
-| `angularVelocity` | — | — | — | Angular velocity. |
-| `autoSleep` | — | — | — | Allow the solver to put the body to sleep when it rests. |
+| `angularVelocity` | number | — | — | Angular velocity. |
+| `autoSleep` | boolean | `true` | — | Allow the solver to put the body to sleep when it rests. |
 | `bodyType` | string | — | `Static`, `Dynamic`, `Kinematic` | Static, Kinematic or Dynamic. |
-| `bullet` | — | — | — | Continuous collision detection against fast-moving bodies. |
-| `canCollide` | — | — | — | Whether the body takes part in collisions. |
-| `canQuery` | — | — | — | Whether ray casts and overlap queries can hit it. |
-| `collisionGroup` | — | — | — | Collision group name; groups decide which bodies collide. |
+| `bullet` | boolean | — | — | Continuous collision detection against fast-moving bodies. |
+| `canCollide` | boolean | `true` | — | Whether the body takes part in collisions. |
+| `canQuery` | boolean | `true` | — | Whether ray casts and overlap queries can hit it. |
+| `collisionGroup` | string | `Default` | — | Collision group name; groups decide which bodies collide. |
 | `density` | number | — | 0… | Mass per area (2D) or volume (3D). |
-| `fixedRotation` | — | — | — | Prevents the body from rotating. |
+| `fixedRotation` | boolean | — | — | Prevents the body from rotating. |
 | `friction` | number | — | 0… | Friction coefficient. |
-| `gravityScale` | — | — | — | Multiplier of the world gravity for this body. |
-| `isSleeping` | — | — | — | Read-only: the solver has put the body to sleep. |
-| `isTrigger` | — | — | — | Reports overlaps but does not collide. |
+| `gravityScale` | number | `1` | — | Multiplier of the world gravity for this body. |
+| `isSleeping` | boolean | — | — | Read-only: the solver has put the body to sleep. |
+| `isTrigger` | boolean | — | — | Reports overlaps but does not collide. |
 | `linearDamping` | number | — | 0… | Linear velocity decay in 1/second (>=0). 0 has no drag; 1 slows free movement to about 37% in one second. Gravity still applies. |
 | `mass` | number | — | 0.001… | Mass of the body. |
 | `restitution` | number | — | 0… | Bounce coefficient (dimensionless, >=0). Usually 0..1; >1 adds energy. Example: 0.7 for a bouncing ball. Contact uses both materials. |
-| `velocity` | — | — | — | Linear velocity. |
+| `velocity` | vector | — | — | Linear velocity. |
 
 ### Collider2D
 
@@ -52,16 +52,16 @@ Base class and inherited properties: [Node2D](spatial.md#node2d) → [Node](core
 | `collisionLevel` | string | — | `Simple`, `Convex`, `Detailed` | — |
 | `density` | number | — | 0… | Mass per area (2D) or volume (3D). |
 | `friction` | number | — | 0… | Friction coefficient. |
-| `image` | — | — | — | Path of the image. |
+| `image` | string | — | — | Path of the image. |
 | `imageResolution` | number | — | 1…2048 | — |
-| `isTrigger` | — | — | — | Reports overlaps but does not collide. |
-| `loop` | — | — | — | — |
+| `isTrigger` | boolean | — | — | Reports overlaps but does not collide. |
+| `loop` | boolean | — | — | — |
 | `maxFixtures` | number | — | 1…16384 | — |
-| `points` | — | — | — | Polygon points in local coordinates. |
+| `points` | table | — | — | Polygon points in local coordinates. |
 | `radius` | number | — | 0.001… | UICorner: Vector2 Scale/Offset relative to the shorter side, clamped to half that side. Button3D: world-unit distance from interaction source to Mesh3D origin. |
 | `restitution` | number | — | 0… | Bounce coefficient (dimensionless, >=0). Usually 0..1; >1 adds energy. Example: 0.7 for a bouncing ball. Contact uses both materials. |
 | `shape` | string | — | `Box`, `Circle`, `Polygon`, `Image`, `Edge`, `Chain` | Shape of the collider or emitter. |
-| `vertices` | — | — | — | — |
+| `vertices` | table | — | — | — |
 
 Methods:
 
@@ -76,33 +76,33 @@ Base class and inherited properties: [Node](core.md#node).
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `allowCollision` | — | — | — | Whether the two connected bodies may still collide with each other. |
-| `angularOffset` | — | — | — | Target angular offset between the bodies in degrees. |
-| `attachment0` | — | — | — | First endpoint attachment. |
-| `attachment1` | — | — | — | Second endpoint attachment. |
+| `allowCollision` | boolean | — | — | Whether the two connected bodies may still collide with each other. |
+| `angularOffset` | number | — | — | Target angular offset between the bodies in degrees. |
+| `attachment0` | node | — | — | First endpoint attachment. |
+| `attachment1` | node | — | — | Second endpoint attachment. |
 | `breakForce` | number | — | 0… | Force above which the constraint breaks. 0 never breaks. |
 | `breakTorque` | number | — | 0… | Torque above which the constraint breaks. 0 never breaks. |
 | `correctionFactor` | number | — | 0…1 | How quickly the position error is corrected, 0..1. |
 | `dampingRatio` | number | — | 0…1 | Damping of a soft constraint, 0 = undamped, 1 = critically damped. |
 | `frequency` | number | — | 0… | Stiffness of a soft constraint in hertz. 0 makes it rigid. |
-| `groundAnchor0` | — | — | — | Fixed anchor above the first body. |
-| `groundAnchor1` | — | — | — | Fixed anchor above the second body. |
-| `joint0` | — | — | — | First joint of the coupling. |
-| `joint1` | — | — | — | Second joint of the coupling. |
+| `groundAnchor0` | vector | — | — | Fixed anchor above the first body. |
+| `groundAnchor1` | vector | — | — | Fixed anchor above the second body. |
+| `joint0` | node | — | — | First joint of the coupling. |
+| `joint1` | node | — | — | Second joint of the coupling. |
 | `length` | number | — | 0… | Rest length in world units. |
-| `limitsEnabled` | — | — | — | Turns the lower/upper limits on. |
-| `linearOffset` | — | — | — | Target linear offset between the bodies. |
-| `lowerLimit` | — | — | — | Lower limit of the constraint motion (degrees for rotation, units for translation). |
+| `limitsEnabled` | boolean | — | — | Turns the lower/upper limits on. |
+| `linearOffset` | vector | — | — | Target linear offset between the bodies. |
+| `lowerLimit` | number | `-45` | — | Lower limit of the constraint motion (degrees for rotation, units for translation). |
 | `maxForce` | number | — | 0… | Largest force the constraint applies. |
 | `maxLength` | number | — | 0… | Largest allowed length in world units. |
 | `maxTorque` | number | — | 0… | Largest torque the constraint applies. |
-| `motorEnabled` | — | — | — | Turns the motor on. |
+| `motorEnabled` | boolean | — | — | Turns the motor on. |
 | `motorForce` | number | — | 0… | Maximum force or torque the motor may apply. |
-| `motorSpeed` | — | — | — | Target speed of the motor. |
-| `ratio` | — | — | — | Coupling ratio. |
-| `status` | — | — | — | Read-only text describing the current state of the node (for example why it is not working). |
-| `target` | — | — | — | Node the property points at, or the part of the node being styled. |
-| `upperLimit` | — | — | — | Upper limit of the constraint motion (degrees for rotation, units for translation). |
+| `motorSpeed` | number | — | — | Target speed of the motor. |
+| `ratio` | number | `1` | — | Coupling ratio. |
+| `status` | string | `Waiting for attachments` | — | Read-only text describing the current state of the node (for example why it is not working). |
+| `target` | vector | — | — | Node the property points at, or the part of the node being styled. |
+| `upperLimit` | number | `45` | — | Upper limit of the constraint motion (degrees for rotation, units for translation). |
 
 Methods:
 

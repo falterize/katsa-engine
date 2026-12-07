@@ -23,14 +23,14 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | --- | --- | --- | --- | --- |
 | `bodyType` | string | `Dynamic` | `Static`, `Dynamic`, `Kinematic` | Static, Kinematic or Dynamic. |
 | `autoSleep` | boolean | `true` | — | Allow the solver to put the body to sleep when it rests. |
-| `mass` | nil | — | 1e-05… | Mass in kg. Shows density-derived mass until an explicit override is authored; effective only for dynamic bodies. |
+| `mass` | number | — | 1e-05… | Mass in kg. Shows density-derived mass until an explicit override is authored; effective only for dynamic bodies. |
 | `density` | number | `1` | 1e-05… | Mass per area (2D) or volume (3D). |
 | `friction` | number | `0.5` | — | Friction coefficient. |
 | `restitution` | number | `0` | — | Bounce coefficient (dimensionless, >=0). Usually 0..1; >1 adds energy. Example: 0.7 for a bouncing ball. Contact uses both materials. |
 | `gravityScale` | number | `1` | — | Multiplier of the world gravity for this body. |
 | `linearDamping` | number | `0.05` | — | Linear velocity decay in 1/second (>=0). 0 has no drag; 1 slows free movement to about 37% in one second. Gravity still applies. |
 | `angularDamping` | number | `0.05` | — | Angular velocity decay in 1/second (>=0). 0 preserves spin; 2 makes rotation settle quickly. Independent of friction. |
-| `rotationFactor` | nil | — | — | Per-axis factor on the rotation the solver may apply. |
+| `rotationFactor` | vector | — | — | Per-axis factor on the rotation the solver may apply. |
 | `velocity` | table | `{0, 0, 0}` | — | Linear velocity. |
 | `angularVelocity` | table | `{0, 0, 0}` | — | Angular velocity. |
 | `isSleeping` | boolean | `false` | — | Read-only: the solver has put the body to sleep. |
@@ -64,12 +64,12 @@ Base class and inherited properties: [Node](core.md#node).
 | `collisionGroup` | string | `Default` | `Default` | Collision group name; groups decide which bodies collide. |
 | `collisionLevel` | string | `Bounding Box` | `Trimesh`, `Single Convex`, `Simplified Convex`, `Multiple Convex`, `Bounding Box` | Trimesh: exact triangles (static bodies). Single Convex: one hull for the whole source. Simplified Convex: one hull with few vertices. Multiple Convex: several hulls that follow a concave model (cars, rooms, arches). Bounding Box: one box. *Shown when `shape` is one of `Geometry`, `Points`.* |
 | `concavity` | number | `0.02` | 0…1 | How much of the model volume a piece may leave empty inside its hull before it is cut again (0.02 = 2%). Lower values fit tighter and make more pieces. |
-| `geometrySource` | nil | — | — | Select a Node3D / Mesh3D or enter an OBJ, GLB or glTF model path. File sources use Size as local scale. *Shown when `shape` = `Geometry`.* |
+| `geometrySource` | node | — | — | Select a Node3D / Mesh3D or enter an OBJ, GLB or glTF model path. File sources use Size as local scale. *Shown when `shape` = `Geometry`.* |
 | `hullPoints` | number | `32` | 4…128 | Most vertices of each convex hull. |
-| `indices` | nil | — | — | Triangle indices into `points`. *Shown when `shape` = `Points`.* |
+| `indices` | table | — | — | Triangle indices into `points`. *Shown when `shape` = `Points`.* |
 | `maxHulls` | number | `8` | 1…64 | Most convex pieces the model is cut into. |
 | `maxTriangles` | number | `4096` | 1…100000 | Most triangles an extracted mesh collider may keep. *Shown when `shape` is one of `Geometry`, `Points`.* |
-| `points` | nil | — | — | Polygon points in local coordinates. *Shown when `shape` = `Points`.* |
+| `points` | table | — | — | Polygon points in local coordinates. *Shown when `shape` = `Points`.* |
 | `resolution` | number | `32` | 8…96 | Voxels along the longest side used to find concave regions. Higher is slower. |
 | `status` | string | `Ready` | — | Read-only text describing the current state of the node (for example why it is not working). |
 
@@ -92,9 +92,9 @@ Base class and inherited properties: [Node](core.md#node).
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `allowCollision` | nil | — | — | Whether the two connected bodies may still collide with each other. |
-| `attachment0` | nil | — | — | First endpoint attachment. |
-| `attachment1` | nil | — | — | Second endpoint attachment. |
+| `allowCollision` | boolean | — | — | Whether the two connected bodies may still collide with each other. |
+| `attachment0` | node | — | — | First endpoint attachment. |
+| `attachment1` | node | — | — | Second endpoint attachment. |
 | `breakForce` | number | `0` | 0… | Force above which the constraint breaks. 0 never breaks. |
 | `breakTorque` | number | `0` | 0… | Torque above which the constraint breaks. 0 never breaks. |
 | `damping` | number | `2` | 0… | Damping of the soft constraint. *Shown when the node state allows it.* |

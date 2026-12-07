@@ -13,7 +13,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `status` | — | — | — | Read-only text describing the current state of the node (for example why it is not working). |
+| `status` | string | `Idle` | — | Read-only text describing the current state of the node (for example why it is not working). |
 
 Methods:
 
@@ -27,20 +27,20 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `source` | — | — | — | File or object the node reads from. |
-| `playing` | — | — | — | Whether it is playing. |
-| `looped` | — | — | — | Restart at the end. |
-| `volume` | — | — | — | Loudness, 1 is the source level. |
-| `playbackSpeed` | — | — | — | Playback speed multiplier, 1 is normal. |
-| `time` | — | — | — | Playback position in seconds. |
-| `duration` | — | — | — | Read-only length in seconds. |
-| `spatial` | — | — | — | Position the sound in 3D. |
-| `stream` | — | — | — | Stream from disk instead of loading it whole. |
-| `minDistance` | — | — | — | Distance within which the sound plays at full volume. |
-| `maxDistance` | — | — | — | Beyond this distance from the camera the node is hidden. 0 means no limit. |
+| `source` | string | `''` | — | File or object the node reads from. |
+| `playing` | boolean | — | — | Whether it is playing. |
+| `looped` | boolean | — | — | Restart at the end. |
+| `volume` | number | `1` | — | Loudness, 1 is the source level. |
+| `playbackSpeed` | number | `1` | — | Playback speed multiplier, 1 is normal. |
+| `time` | number | — | — | Playback position in seconds. |
+| `duration` | number | — | — | Read-only length in seconds. |
+| `spatial` | boolean | — | — | Position the sound in 3D. |
+| `stream` | boolean | — | — | Stream from disk instead of loading it whole. |
+| `minDistance` | number | `20` | — | Distance within which the sound plays at full volume. |
+| `maxDistance` | number | `300` | — | Beyond this distance from the camera the node is hidden. 0 means no limit. |
 | `rolloff` | string | — | `Linear`, `LinearSquare`, `Inverse` | How fast volume falls with distance. |
-| `stereoWidth` | — | — | — | Stereo width of the sound. |
-| `status` | — | — | — | Read-only text describing the current state of the node (for example why it is not working). |
+| `stereoWidth` | number | `4` | — | Stereo width of the sound. |
+| `status` | string | `Stopped` | — | Read-only text describing the current state of the node (for example why it is not working). |
 
 Methods:
 
@@ -74,10 +74,10 @@ Base class and inherited properties: [SoundEffect](audio.md#soundeffect) → [No
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
 | `waveform` | string | — | `sine`, `triangle` | Waveform of the modulation. |
-| `rate` | — | — | — | Particles emitted per second. |
-| `depth` | — | — | — | Depth of the effect. |
-| `feedback` | — | — | — | Amount fed back into the effect. |
-| `delay` | — | — | — | Delay in seconds. |
+| `rate` | number | `1.1` | — | Particles emitted per second. |
+| `depth` | number | `0.3` | — | Depth of the effect. |
+| `feedback` | number | `0.2` | — | Amount fed back into the effect. |
+| `delay` | number | `0.016` | — | Delay in seconds. |
 
 ### SoundDistortion
 
@@ -87,8 +87,8 @@ Base class and inherited properties: [SoundEffect](audio.md#soundeffect) → [No
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `gain` | — | — | — | Gain of the effect. |
-| `edge` | — | — | — | Edge of the distortion. |
+| `gain` | number | `0.1` | — | Gain of the effect. |
+| `edge` | number | `0.2` | — | Edge of the distortion. |
 
 ### SoundEcho
 
@@ -98,11 +98,11 @@ Base class and inherited properties: [SoundEffect](audio.md#soundeffect) → [No
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `delay` | — | — | — | Delay in seconds. |
-| `tapdelay` | — | — | — | Delay of the second echo tap in seconds. |
-| `damping` | — | — | — | Damping of the soft constraint. |
-| `feedback` | — | — | — | Amount fed back into the effect. |
-| `spread` | — | — | — | Cone angle of the emission in degrees. |
+| `delay` | number | `0.15` | — | Delay in seconds. |
+| `tapdelay` | number | `0.1` | — | Delay of the second echo tap in seconds. |
+| `damping` | number | `0.5` | — | Damping of the soft constraint. |
+| `feedback` | number | `0.4` | — | Amount fed back into the effect. |
+| `spread` | number | `-1` | — | Cone angle of the emission in degrees. |
 
 ### SoundEffect
 
@@ -112,9 +112,9 @@ Base class and inherited properties: [Node](core.md#node).
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `volume` | — | — | — | Loudness, 1 is the source level. |
-| `effectType` | — | — | — | Kind of the effect. |
-| `status` | — | — | — | Read-only text describing the current state of the node (for example why it is not working). |
+| `volume` | number | `1` | — | Loudness, 1 is the source level. |
+| `effectType` | string | — | — | Kind of the effect. |
+| `status` | string | `Not applied` | — | Read-only text describing the current state of the node (for example why it is not working). |
 
 ### SoundFilter
 
@@ -125,9 +125,9 @@ Base class and inherited properties: [SoundEffect](audio.md#soundeffect) → [No
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
 | `filterType` | string | — | `lowpass`, `highpass`, `bandpass` | Low-pass, high-pass or band-pass. |
-| `gain` | — | — | — | Gain of the effect. |
-| `highgain` | — | — | — | Gain of the high frequencies. |
-| `lowgain` | — | — | — | Gain of the low frequencies. |
+| `gain` | number | — | — | Gain of the effect. |
+| `highgain` | number | `0.15` | — | Gain of the high frequencies. |
+| `lowgain` | number | `1` | — | Gain of the low frequencies. |
 
 ### SoundGroup
 
@@ -148,7 +148,7 @@ Base class and inherited properties: [SoundEffect](audio.md#soundeffect) → [No
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `playbackSpeed` | — | — | — | Playback speed multiplier, 1 is normal. |
+| `playbackSpeed` | number | `1` | — | Playback speed multiplier, 1 is normal. |
 
 ### SoundReverb
 
@@ -158,10 +158,10 @@ Base class and inherited properties: [SoundEffect](audio.md#soundeffect) → [No
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `gain` | — | — | — | Gain of the effect. |
-| `density` | — | — | — | Mass per area (2D) or volume (3D). |
-| `diffusion` | — | — | — | Echo density of the reverb. |
-| `decaytime` | — | — | — | Reverb decay time in seconds. |
+| `gain` | number | `0.35` | — | Gain of the effect. |
+| `density` | number | `1` | — | Mass per area (2D) or volume (3D). |
+| `diffusion` | number | `1` | — | Echo density of the reverb. |
+| `decaytime` | number | `1.8` | — | Reverb decay time in seconds. |
 
 <!-- book:nav -->
 ---

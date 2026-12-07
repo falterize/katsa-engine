@@ -54,8 +54,8 @@ Base class of everything in the tree: a name, a parent, ordered children, signal
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
 | `name` | string | `Node` | — | Name of the node. Used by `FindFirstChild`-style lookups and paths; need not be unique. |
-| `visible` | nil | — | — | Hide this node and descendants; hidden branches do not receive input or contribute to automatic scroll length. |
-| `enabled` | nil | — | — | Suspend input and material time in this UI branch; modifiers stop applying. BillboardUI retains its last canvas. Visible content remains displayed. |
+| `visible` | boolean | — | — | Hide this node and descendants; hidden branches do not receive input or contribute to automatic scroll length. |
+| `enabled` | boolean | — | — | Suspend input and material time in this UI branch; modifiers stop applying. BillboardUI retains its last canvas. Visible content remains displayed. |
 | `replicated` | boolean | `false` | — | Whether the node is sent to clients by `katsa.net` replication. |
 
 Methods:
@@ -148,7 +148,7 @@ Base class and inherited properties: [Node](core.md#node).
 | `modal` | boolean | `false` | — | While open, blocks the input of the parent window. *Shown when the node state allows it.* |
 | `opacity` | number | `1` | 0…1 | Whole-window opacity. |
 | `open` | boolean | `true` | — | The window exists while this is on; turn it off to close it. Closing the window with its title bar turns it off. *Shown when the node state allows it.* |
-| `parentWindow` | nil | — | — | Window that owns this one: it stays above it and closes with it. Empty = the main window. *Shown when the node state allows it.* |
+| `parentWindow` | node | — | — | Window that owns this one: it stays above it and closes with it. Empty = the main window. *Shown when the node state allows it.* |
 | `quitOnClose` | boolean | `false` | — | Closing this window ends the program (on by default for the main window; with it off, closing the main window only hides it). |
 | `resizable` | boolean | `true` | — | The player can drag the edges. |
 | `scene` | string | `''` | — | Scene id, folder or package to run in the window. Empty = the node draws it (draw signal). *Shown when the node state allows it.* |
@@ -175,7 +175,7 @@ Base class and inherited properties: [Node](core.md#node).
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `currentCamera` | nil | — | — | The camera that renders this world. |
+| `currentCamera` | node | — | — | The camera that renders this world. |
 | `gravity` | number | `627.84` | 0… | Acceleration magnitude in world units per second squared. |
 | `gravityDirection` | vector2 | `{0, -1}` | — | World-space direction; normalized by the solver. Zero disables gravity. |
 | `layerGroup` | string | `Default` | `Default`, `Player`, `SceneCamera` | Named visibility group chosen from the scene matrix. Legacy internal mask: camera.layers and shadow masks test shared bits. Not a physics collision group. Example: 1, 2 or 3 (both). |
