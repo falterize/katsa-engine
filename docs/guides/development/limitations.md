@@ -1,6 +1,6 @@
 # Current limitations
 
-- Workspace is a runtime inspector/editor, not a scene serialization or Undo/Redo system. Scenes are authored in Lua.
+- Workspace is a runtime inspector/editor. The engine has no scene serialization or Undo/Redo service; the `levelEditor` example scene implements its own (see [level editor](levelEditor.md)). Scenes are authored in Lua.
 - Rendering quality, shadows, resolution and large dynamic scenes can produce long frames. Disabled VSync does not guarantee stable 60 FPS or override OS/driver limits.
 - Body colliders require an explicit rebuild after relevant size/scale changes. Supported rigid bodies use positive uniform scale at creation.
 - Jolt and Oimo trajectories and constraint softness differ. Cone uses a 24-segment convex hull in Jolt; several constraint families map to SixDOF. Raw/private solver APIs are not interchangeable.
@@ -11,7 +11,7 @@
 
 See the [physics contract](../physics/backends.md), [model import guide](../import/modelImport.md) and [native packaging notes](../../../vendor/joltPhysics/README.md).
 
-ScrollFrame supports both axes, canvas sizing and scrollbar insets. It does not implement Roblox network/Content objects, elastic overscroll or inertial scrolling. Disabled axes clamp to zero; wheel and drag input stop when scrollingEnabled is false.
+ScrollFrame supports both axes, canvas sizing, scrollbar insets, inertia and elastic overscroll (see [scrolling](../ui/scrolling.md)). It does not implement Roblox network/Content objects. Disabled axes clamp to zero; wheel and drag input stop when scrollingEnabled is false.
 
 ## Persistence and standalone projects
 

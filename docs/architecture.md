@@ -1,22 +1,25 @@
 # Project architecture
 
-The dependency direction is game → engine → vendor. Engine services do not depend on examples. Third-party source and binaries stay in `vendor`; project adapters stay in the engine. Entry points are `conf.lua` and `main.lua`.
+The dependency direction is project → engine → katsa → vendor. The engine ships no scenes; scenes and example projects live in the separate `falterize/katsa-engine-examples` repository (same branch name as the engine version). Engine services never depend on a project, and the core never requires a plugin. Third-party source and binaries stay in `vendor`; project adapters stay in the engine. Entry points are `conf.lua` and `main.lua`.
 
 ## Runtime categories
 
 | Area | Responsibilities |
 | --- | --- |
+| `katsa` | The platform runtime: SDL2 window, OpenGL graphics, audio, filesystem, threads, processes, networking and dialogs behind the `katsa.*` API (see the [API reference](reference/api/README.md)) |
 | `engine/core` | Scene stack, time, resource scopes, groups, snapshots and class assembly |
 | `engine/nodes`, `engine/world` | Node types, hierarchy, lifetime, transforms and scene collections |
 | `engine/graphics`, `lighting`, `materials`, `shaders` | Render preparation, batching, quality, lighting, shadows and shader composition |
 | `engine/physics` | Common body API, fixed steps, queries, sensors, constraints and separate backend adapters |
 | `engine/animation`, `engine/import` | Animation, skeletal pose/skinning and asset loading |
-| `engine/ui`, `input`, `audio`, `particles` | Layout/drawing, routing, sound and effects |
+| `engine/ui`, `input`, `audio`, `particles`, `ribbons`, `video`, `tilemap`, `localization` | Layout/drawing, routing, sound, effects, video playback, tile maps and translated text |
+| `engine/actors`, `engine/net`, `engine/persistence` | Worker threads, replication and networking services, save data |
 | `engine/editor` | Runtime Workspace tree, inspectors, curves and panels |
 | `engine/scenes` | Package loading, archive mounts, resource namespaces and named systems |
-| `game/scenes` | Scene packages with settings, main entry points and private assets/scripts |
-| `source/runtime` | Common gameplay host, update/draw phases, input and overlays |
-| `game/ui`, `game/data` | Common Stats adapter, startup scene and defaults |
+| `source/runtime` | The collection host (`Game`), startup adapter, scene catalog, pause menu and the module list for debug and editor tools |
+| `source/devtools` | Optional debug and editor modules (`overlay`, `navigation`, `editor`), installed through `source/runtime/modules.lua` |
+| `source/plugins` | Optional features with a `plugin.lua` manifest (`ads`, `ffmpeg`, `ik`, `imgui`, `lod`, `pathfinding`, `ragdoll`, `uiStyler`) |
+| Project (`game/` in a project) | Scene packages with `conf.lua`, `main.lua` and private assets/scripts; they come from the project, not from this repository |
 
 Named Lua modules use the same shape: imports, local bindings, a module table, private helpers, named functions, and the final table export. Factories expose `create`/`new`; example builders expose `build`; class installers expose `install`; node registration uses `register`. Stateful methods use `:` and stateless helpers use `.`. These roles share the same source layout.
 
@@ -28,9 +31,9 @@ The renderer, UI and other multi-part classes use explicit named `install` metho
 
 SceneManager owns scene lifetime and safe transitions. Resource scopes release Canvas/Mesh/Shader/audio objects. Worlds own node collections and their physics services. Fixed-step simulation is independent of rendering frequency. Public mutable values remain observable through snapshots and revisions; cache optimizations must preserve in-place edits.
 
-Scene packages use `conf.lua` for engine configuration (physics, world, plugins, nodes, frame rate), `menu-settings.lua` for what only launchers read (id, title, category, tags) and `main.lua` for
-creation, general/3D/2D updates and destruction only. Private builders and nodes
-live inside each scene; all category folders are present. System discovery,
+Scene packages use `conf.lua` for engine configuration (plugins, node types, frame rate, window keys, see [conf.lua](book/conf.md)), `menu-settings.lua` for what only launchers read (id, title, category, tags) and `main.lua` for
+creation, general/3D/2D updates and destruction only. Physics, gravity, sky and asset aliases are code (`createPhysics3D`, `world:configure`, `resources:define`). Private builders and nodes
+live inside each scene; category folders are a convention and are created only when used. System discovery,
 ordering and startup are explicit loops inside that scene's `main.lua`. Systems are
 released before world teardown. Asset scopes retain archive mounts until all
 leases finish; normalized final paths preserve shared-resource deduplication.
@@ -38,7 +41,7 @@ See the [scene authoring guide](guides/development/scenes.md).
 
 Rendering prepares visibility, appearance, lights and shadows, then draws opaque/transparent/debug passes and screen UI. ViewportFrame has an independent world and renderer. Physics defers mutation during queries/contact traversal and releases bodies before native world handles. See [physics details](guides/physics/backends.md).
 
-Current guides are grouped by feature under `docs/guides`. The release README, validation reports and migration notes stay beside `source` in the version directory, so the `.katsa` archive contains current project documentation rather than historical release notes.
+Current guides are grouped by feature under `docs/guides`; the book order is `docs/book/book.json`. Per-version notes go to `docs/changelog.md`. Validation reports and logs live under `validation/` and are not committed; archives omit `validation/` unless packaged with `--with-validation`.
 
 ## Scene implementation layout
 
@@ -52,39 +55,35 @@ startup ordering and settings visible in `main.lua`.
 Both packers preserve empty directories explicitly. TAR-to-ZIP conversion also
 retains directory records, including marker-free scene asset categories.
 
-Scene layout version 3 places the complete scene UI code category in scripts/ui.
-Version 2 packages keep their previous root ui directory and remain supported.
-The UI library in engine/ui and the common game Stats adapter remain shared
-services. scripts modules run when imported/called; systems modules are registered
+The scene UI code lives in `scripts/ui`. The UI library in `engine/ui` is a shared
+service. `scripts` modules run when imported/called; `systems` modules are registered
 with scene lifecycle dispatch. Node lifecycle hooks are a separate instance API.
 
 ## Application startup and persistent data
 
-The root main file installs `engine/scenes/bootstrap.lua`, which owns the katsa
+The root `main.lua` installs `engine/scenes/bootstrap.lua`, which owns the katsa
 callbacks once. Collection-specific startup is an adapter in `source/runtime/startup.lua`;
-standalone games use the default scene host. Both project types share
-`engine/core/windowConfig.lua` through a minimal conf wrapper. Project metadata
-lives in `conf.lua`. Generator resources belong under tools/project.
+standalone games use the default scene host. Both share
+`engine/core/windowConfig.lua`. Project metadata lives in `conf.lua`, which is one
+format (`source/katsa/core/conf.lua` merges the engine's base with the project's table). With no
+start scene the engine shows a window message and logs the reason. Generator resources belong under `tools/project`.
 
 `engine/persistence/data.lua` is the scene-facing read/write facade. Hierarchical
 scopes select saves directories. `formats.lua` selects JSON or original-byte
 handling, `store.lua` handles schema/checksummed documents, `files.lua` handles raw
-files/streaming and legacy raw locations, and `fileIO.lua` shares publication and
-bounded copying. The optional settings wrapper is kept for compatibility; game
-preferences can be ordinary tables. No persistence work runs automatically per frame.
+files/streaming, and `fileIO.lua` shares publication and bounded copying. `settings.lua`
+is an optional wrapper for preferences; game preferences can also be ordinary tables.
+No persistence work runs automatically per frame.
 
 ## Physics dimensions
 
 `source/engine/physics/2d` owns Box2D bodies, fixtures, queries, contacts, joints,
 geometry builders, fixed stepping and debug drawing. `source/engine/physics/3d`
 owns the existing 3D facade with sibling `backends/oimo` and `backends/jolt`.
-`physics/init.lua` preserves the public 3D entry point. New code can explicitly
-require `source.engine.physics.2d` or `source.engine.physics.3d`.
+New code requires `source.engine.physics.2d` or `source.engine.physics.3d` explicitly.
 
 Physical nodes are categorized under `nodes/physics/2d` and `nodes/physics/3d`.
-Dimension-specific class names retain their `2D`/`3D` suffix. The scene module
-boundary redirects archived scenes' earlier 3D import paths, without duplicating
-implementation files in the root physics folder.
+Dimension-specific class names carry their `2D`/`3D` suffix.
 
 World2D retains its screen-UI role and optionally owns a Physics2D and Camera2D.
 Spatial 2D nodes use rigid transforms in logical world units, separately from
@@ -122,7 +121,7 @@ The 2D authoring path is World2D -> Node2D -> Body2D -> Collider2D -> UI visual.
 renderer draws debug geometry only. `ui/layout/order.lua` stores presentation order
 without sorting the public hierarchy. World2D opacity is composed once through the
 existing UI compositor. Both world types use `world/gravity.lua` for independent scalar
-magnitude/direction controls and compatibility with legacy solver vector settings.
+magnitude/direction controls.
 
 Spatial 2D uses Y up, with projection and local UI conversion at the rendering/input
 boundary. `world/visibilityLayers.lua` shares named visual-layer policy across HUD,

@@ -58,7 +58,7 @@ Scenes opt in with `plugins = { imgui = true }`, or take the host that `Game` at
 
 <details><summary>Adding an engine tool window</summary><br>
 
-A tool is a file in `source/plugins/imgui/tools/` listed in `tools/init.lua`:
+A tool is a file in `source/plugins/imgui/tools/` listed in `source/plugins/imgui/tools/init.lua`:
 `{ id, title, key?, new(), draw(ig, scene, state, host) }`. `new` returns the tool's private
 state, `key` is the hotkey, `draw` runs every frame while the tool is open (`host:close(id)` closes
 it). `stats.lua` and `debug.lua` are the references. Tools read the scene through its public

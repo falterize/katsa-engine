@@ -48,7 +48,7 @@ There are two decoders, chosen by the file:
 > systems has to use `.ogv`. The Windows DLL and the `.ogv` path are tested on Linux in CI and by
 > hand on Windows; macOS and Android playback has not been run.
 
-**Use `.ogv` for video that must play everywhere** (this is what Godot and LÖVE do). Encode with
+**Use `.ogv` for video that must play everywhere** (it is also the only format Godot's built-in player reads). Encode with
 `ffmpeg -i in.mp4 -c:v libtheora -q:v 7 -c:a libvorbis -q:a 4 out.ogv`. Theora and Vorbis are
 royalty-free. Pictures are decoded at their own size (`maxHeight` is ignored), and seeking restarts
 the file and skips to the time, which is instant for short clips.

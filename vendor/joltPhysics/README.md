@@ -4,7 +4,7 @@ This dependency lives in `vendor/joltPhysics` as of v104.1. Platform binaries ar
 under `native/`; `include/joltc.h` is the upstream C API, and
 `include/joltc.ffi.h` contains its generated LuaJIT declarations. Project adapters
 remain in `source/engine/physics/3d/backends/jolt`. Run the commands below from the
-project source root, not from this dependency directory.
+repository root, not from this dependency directory.
 
 The release uses upstream **single-precision** joltc libraries published in
 JoltPhysicsSharp, pinned to commit `e468f1f30ef74726a799ceef1f8427fa39867e93`.
@@ -13,7 +13,7 @@ These are native libraries; no .NET runtime or C# execution is involved.
 
 The C header is pinned to joltc commit
 `2bbcf73b1bec261e0351814662922f1b4784454c`. Its CMake dependency is Jolt v5.6.0.
-Windows x64 ABI and all used calls were exercised in LÖVE 11.5. Other supplied
+Windows x64 ABI and all used calls were exercised on the engine's LuaJIT runtime. Other supplied
 binaries (Linux x64, Android ARM/ARM64) were integrity-checked, not executed here.
 macOS and Windows ARM64 binaries are not included; auto mode uses Oimo there.
 
@@ -25,16 +25,14 @@ python tools/build/jolt/generateBindings.py --check
 `prepareNative.py --download` restores exactly the pinned artifacts and verifies
 the downloaded bytes before replacing a library. Normal game startup needs no
 network. Desktop startup extracts its bundled library into a hash-specific
-LÖVE save-directory cache and verifies its contents before loading.
+save-directory cache (`Katsa/katsa-engine`) and verifies its contents before loading.
 
 For Android, include the supplied matching `libjoltc.so` in the APK's native
 library directory (`lib/arm64-v8a/` or `lib/armeabi-v7a/`). The loader first tries
 the application-packaged library. Recent Android versions may reject dlopen
-from writable save storage. A stock Android LÖVE launcher is therefore **not**
-guaranteed to load Jolt from a standalone .love. Auto fallback is observable in
-Stats; explicit `--physics-jolt` reports failure instead of silently using Oimo.
-LÖVE's rendering/runtime code does not need changes; packaging a matching ABI
-library is separate from replacing LÖVE.
+from writable save storage, so an Android build must package the library inside the
+APK (see `docs/guides/katsa/building.md`). Auto fallback is observable in Stats; explicit
+`--physics-jolt` reports failure instead of silently using Oimo.
 
 To build from source, obtain joltc at the pinned commit and use its upstream
 CMake project with `JPH_BUILD_SHARED=ON`, `JPH_SAMPLES=OFF`, `JPH_TESTS=OFF`,

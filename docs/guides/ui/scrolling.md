@@ -73,8 +73,8 @@ layout; use `ui:layout()` before reading resolved values after an edit.
 `ui:wheel(pointerX, pointerY, wheelY, wheelX)` accepts an optional horizontal delta.
 The shared inspector exposes all new properties and direction/inset options.
 
-This API does not implement elastic overscroll, inertia, network replication or
-Roblox Content objects; these are not exposed as nonfunctional settings.
+This API does not implement network replication or Roblox Content objects; these are not exposed
+as nonfunctional settings. Inertia and elastic overscroll are described in the next section.
 
 ## Swipe feel: inertia, elastic ends, mouse swipe
 

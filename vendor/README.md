@@ -44,7 +44,7 @@ vendor/
     UPSTREAM.md, README.md, licenses
 ```
 
-From the project source root:
+From the repository root:
 
 ```text
 python tools/build/oimo/build.py --haxe /path/to/haxe
@@ -52,13 +52,14 @@ python tools/build/jolt/prepareNative.py
 python tools/build/jolt/generateBindings.py --check
 ```
 
-Haxe 4.3.7 is an external build tool. The legacy `tools/build/buildPhysics.py` command forwards to the categorized Oimo tool. `prepareNative.py --download` restores pinned Jolt libraries and verifies their hashes before replacing them; ordinary startup is offline.
+Haxe 4.3.7 is an external build tool. `prepareNative.py --download` restores pinned Jolt libraries and verifies their hashes before replacing them; ordinary startup is offline.
 
 Keep dependency upgrades separate from style-only edits. Do not reformat generated Lua, upstream Haxe, dependency headers or licenses with the first-party formatters.
 
 ## Built-in 2D solver
 
-2D physics uses Box2D from the installed LÖVE 11.5 `love.physics` module. No
-additional Box2D library or duplicate upstream source tree is distributed here.
-First-party adaptation lives in `source/engine/physics/2d`. The existing Jolt and
-Oimo artifacts remain pinned and live in their existing vendor categories.
+2D physics uses Box2D 2.3.1 from `vendor/box2d`. `tools/native/build.py` compiles it, together
+with the project's C++ bridge in `native/source/box2d`, into the `katsa_box2d` library; the Lua
+binding is `source/katsa/physics` and the engine adapter is `source/engine/physics/2d`. No second
+copy of the upstream tree exists. The Jolt and Oimo artifacts stay pinned in their own vendor
+folders.

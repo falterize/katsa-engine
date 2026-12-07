@@ -5,9 +5,9 @@ Read this first after a context reset; read `AGENTS.md` for anything it does not
 
 ## Now
 
-- Branch `v108.8` (line continues `v108.7`; `v108.4` is the last known-good release, never touch it). No push to `main`.
-- Just done: debug/editor UI is a removable module (`source/devtools/{overlay,navigation,editor}.lua`, list in `source/runtime/modules.lua`, hooks in `source/engine/scenes/modules.lua`); scenes use `scene:module('editor')` nil-checked; no tool UI left in `Game`/`Host`. Before: the ImGui main toolbar plus separate movable Explorer and Properties windows (`plugins/imgui/toolbar.lua`, `tools/explorer.lua`, `tools/properties.lua`; legacy header/WS tab hidden when ImGui exists; sequence/goals/gradient/uniforms/groups/shader layers are ImGui dialogs in `plugins/imgui/editors/`). Before: `hint_history_texture` / `hint_velocity_texture` for canvas_item shaders (lazy velocity pass `graphics/pipeline/velocity.lua`, `ui/drawing/effectHistory.lua`), real Datamosh in stareShooter. Before: stareShooter LOD demo (rows, slider, billboard) and an off-by-default `Datamosh` Shader2D (F7). Before: `lod` plugin (`source/plugins/lod`; scenes need `plugins = { 'lod' }`; hooks `importers` / `quality` in manifests) with `LODGroup` (distance / screen size, defaults, `-lodN` import, names in any order, per-group settings, quality `lodBias`, zoom compensation, `fadeTime`, `animationRates`, `shadowLevel`, billboard level; `docs/guides/rendering/lod.md`). Before that: prefab scenes (`source/engine/scenes/packed/`, `world.prefabs:load/instantiate`): scripts per copy, cameras copied but never current, the scene's World2D copied into each copy (a World2D may sit in any node), `scene://` / `../scene://` paths, `<name>://` for a loaded prefab's assets, prefabs inside a ViewportFrame world. Dev tooling: `tools/dev/testChanged.lua`, `v108_8/uiFrames.lua` (pixel test).
-- Next (owner's call): car lag while seated, then the items in `docs/TODO.md`.
+- Branch `v109.1` (documentation pass on top of `v109`; `v108.4` is the last known-good release, never touch it). No push to `main`.
+- Just done: reference pages for every node class (`docs/reference/nodes/`) and for the `katsa.*` API (`docs/reference/api/`); every compatibility alias is listed in `docs/aliases.md` for later removal; stale documentation fixed.
+- Next (owner's call): remove the aliases listed in `docs/aliases.md`, then the items in `docs/TODO.md`.
 
 ## The owner
 
@@ -19,20 +19,20 @@ Read this first after a context reset; read `AGENTS.md` for anything it does not
 - No mention of LÖVE except the one historical README line. Launcher UI is the last stage.
 - Explain things to the owner in plain words with a tiny concrete example; they ask "why" until it is clear.
 
-## Daily commands (repo root `/home/claude/katsa`)
+## Daily commands (repo root)
 
 - `conf.lua` returns a table everywhere (game/project/scene, `docs/book/conf.md`); scenes set physics/environment/assets in code. Examples live in the separate repo `falterize/katsa-engine-examples` (same branch name as the engine); the engine has no `game/`. Run projects with `luajit tools/dev/katsa.lua <scene|project>`; `runTests.sh` mounts `../katsa-engine-examples`. Docs are a book: edit `docs/book/book.json`, run `python tools/docs/buildBook.py`.
-- One suite: `tools/dev/runTests.sh --test-v108.8 [timeoutSeconds]` (about 10 s). Full regressions: `--test-v106.8` (1137 checks) and `--test` (1508, about 95 s) must pass.
+- One suite: `tools/dev/runTests.sh --test-v109 [timeoutSeconds]`. Full regressions: `--test-v106.8` (1137 checks) and `--test` (1508, about 95 s) must pass.
 - Which suites a change needs: `luajit tools/dev/testChanged.lua [--since REF] [--run]` (map: `tools/dev/testMap.lua`).
 - Visual probe: `KATSA_SHOT=tmp/<dir> KATSA_SCENE=<scene> KATSA_FRAMES=<n> xvfb-run -a luajit tools/dev/katsa.lua . --test-v108.4.shadow`, PNGs in `~/.local/share/Katsa/katsa-engine/tmp/<dir>/`, look at them with Read.
 - Format: `stylua --syntax LuaJIT` (4 spaces, ~100 columns, single quotes); shaders keep CRLF where the file has it.
-- Every feature: a short test in `validation/tests/versions/v108_8/` wired into `focused.lua`, docs, a `docs/changelog.md` line, an `AGENTS.md` note if it changes how to work. `--test-perf` only after big renderer/shader/scene changes (background, monitor).
+- Every feature: a short test in `validation/tests/versions/v109/` wired into `focused.lua`, docs, a `docs/changelog.md` line, an `AGENTS.md` note if it changes how to work. `--test-perf` only after big renderer/shader/scene changes (background, monitor).
 - No network for installs (pip/npm refused); work with what is installed.
 
 ## Code rules that bit before
 
 - Relative `require('./x')` / `'../x.y'` only at **file top level**; inside functions use the absolute `source.*` name; never tail-call a relative require.
-- Core never requires a plugin. Game features in `source/game`, engine services in `source/engine`, third-party in `vendor`.
+- Core never requires a plugin. Game features in the project (`game/`), engine services in `source/engine`, third-party in `vendor`.
 - Property writes: fields set once live in the node table (assigning again does not reach `__newindex`); observed fields (`propertyChanges.lua`) are Node3D/material keys only. Do not build features on intercepting assignments.
 - GL state cache must never claim state the driver lacks (suspect it first for intermittent render bugs).
 - Spatial 2D/3D are Y up, screen UDim2 Y down. Advance each simulation exactly once. Never sort authoritative `children`.
@@ -49,4 +49,4 @@ Read this first after a context reset; read `AGENTS.md` for anything it does not
 
 ## Where things are
 
-`source/engine` (services, nodes, ui, graphics, physics, scenes) · `source/katsa` (runtime on GL/SDL2) · `source/runtime` (game, host and module lists) · `source/plugins/{ads,ik,pathfinding,uiStyler,ragdoll}` · `validation/tests/{registry.lua,versions/vNNN_N}` · `tools/{dev,build,project,import}` · `docs/{guides,architecture.md,changelog.md,AGENTS.md,TODO.md}`.
+`source/engine` (services, nodes, ui, graphics, physics, scenes) · `source/katsa` (runtime on GL/SDL2) · `source/runtime` (game, host and module lists) · `source/plugins/{ads,ffmpeg,ik,imgui,lod,pathfinding,ragdoll,uiStyler}` · `source/devtools` (debug/editor modules) · `validation/tests/{registry.lua,versions/vNNN_N}` · `tools/{dev,build,project,import}` · `docs/{guides,reference,architecture.md,aliases.md,changelog.md,AGENTS.md,TODO.md}`.
