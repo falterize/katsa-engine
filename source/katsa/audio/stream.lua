@@ -1,6 +1,6 @@
 -- Live audio: microphone capture and queue-fed playback, the pieces voice chat is built from.
 --
---   local mic = katsa.audio.openCapture(12000)     -- mono, 16-bit; nil, reason when there is no device
+--   local mic = katsa.audio.openCapture(12000)     -- mono, 16-bit; nil, reason without a device
 --   mic:start()
 --   local pcm, count = mic:read()                  -- int16 cdata and sample count (nil when empty)
 --   mic:stop(); mic:close()
@@ -26,7 +26,8 @@ local function declare()
     declared = true
     for _, line in ipairs({
         'typedef struct ALCdevice ALCdevice;',
-        'ALCdevice* alcCaptureOpenDevice(const char* name, unsigned int frequency, int format, int size);',
+        'ALCdevice* alcCaptureOpenDevice(const char* name, unsigned int frequency, '
+            .. 'int format, int size);',
         'int alcCaptureCloseDevice(ALCdevice* device);',
         'void alcCaptureStart(ALCdevice* device);',
         'void alcCaptureStop(ALCdevice* device);',
@@ -37,7 +38,8 @@ local function declare()
         'void alDeleteSources(int count, const unsigned int* sources);',
         'void alGenBuffers(int count, unsigned int* buffers);',
         'void alDeleteBuffers(int count, const unsigned int* buffers);',
-        'void alBufferData(unsigned int buffer, int format, const void* data, int size, int frequency);',
+        'void alBufferData(unsigned int buffer, int format, const void* data, int size, '
+            .. 'int frequency);',
         'void alSourcei(unsigned int source, int parameter, int value);',
         'void alSourcef(unsigned int source, int parameter, float value);',
         'void alSource3f(unsigned int source, int parameter, float x, float y, float z);',
@@ -118,7 +120,8 @@ function Audio.openCapture(sampleRate, deviceName)
         pcall(lib.alcCaptureOpenDevice, deviceName, sampleRate, FORMAT_MONO16, sampleRate)
     if not ok or device == nil then
         return nil,
-            'the microphone could not be opened (is it in use, or blocked in the system privacy settings?)'
+            'the microphone could not be opened '
+                .. '(is it in use, or blocked in the system privacy settings?)'
     end
     return setmetatable({ lib = lib, device = device, rate = sampleRate, running = false }, Capture)
 end
@@ -184,30 +187,20 @@ function Audio.newQueueSource(sampleRate, channels)
     lib.alGenSources(1, id)
     -- The Source-style fields below are applied by the driver (State.driver.update), so a queue
     -- source has the same properties, filter and effects as a loaded Source.
-    local queue = setmetatable({
-        lib = lib,
-        id = id[0],
-        rate = sampleRate or 12000,
-        channels = channels == 2 and 2 or 1,
-        free = {},
-        sizes = {}, -- frames in each buffer, by buffer id
-        played = 0, -- frames of buffers that finished playing
-        _looping = false,
-        _volume = 1,
-        _pitch = 1,
-        _position = { 0, 0, 0 },
-        _velocity = { 0, 0, 0 },
-        _direction = { 0, 0, 0 },
-        _cone = { 6.2831855, 6.2831855, 0 },
-        _relative = false,
-        _rolloff = 1,
-        _refDistance = 4,
-        _maxDistance = 80,
-        _airAbsorption = 0,
-        _minVolume = 0,
-        _maxVolume = 1,
-        _effects = {},
-    }, Queue)
+    local queue = setmetatable(
+        State.newVoiceFields({
+            lib = lib,
+            id = id[0],
+            rate = sampleRate or 12000,
+            channels = channels == 2 and 2 or 1,
+            free = {},
+            sizes = {}, -- frames in each buffer, by buffer id
+            played = 0, -- frames of buffers that finished playing
+            _refDistance = 4,
+            _maxDistance = 80,
+        }),
+        Queue
+    )
     State.driver.adopt(queue, id[0])
     return queue
 end

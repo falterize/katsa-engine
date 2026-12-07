@@ -2,33 +2,11 @@ local ipairs = require('../../math.array').ipairs
 local pairs = require('../../math.array').pairs
 local Goals = require('../../animation.rampGoals')
 local Copy = require('../../animation.bindings').copy
+local PopupBody = require('./popupBody')
 
 local Editor = {}
 
-local function clear(popup)
-    popup.workspace:cancelEdit()
-    popup.focusNode, popup.inputCallback = nil, nil
-    while #popup.body.children > 0 do
-        popup.body.children[#popup.body.children]:destroy()
-    end
-end
-
-local function button(popup, text, x, y, w, callback)
-    local node = popup.ui:labelButton({
-        position = { x, 4, 0, y },
-        size = { w, -8, 0, 34 },
-        text = text,
-        fontSize = 13,
-        backgroundColor = { 0.085, 0.135, 0.19 },
-    }, popup.body)
-    node:connect('press', function()
-        if popup.workspace.editing and not popup:commitInput() then
-            return
-        end
-        callback()
-    end)
-    return node
-end
+local clear, button = PopupBody.clear, PopupBody.button
 
 function Editor.choose(popup)
     clear(popup)

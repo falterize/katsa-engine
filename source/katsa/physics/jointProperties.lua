@@ -11,7 +11,8 @@ local squareDown = Scale.squareDown
 local pair = Binding.pair
 local alive = Object.alive
 
--- Scalar property codes are shared with native/source/box2d/bridge.h (JointProperty, kb2_joint_get/set).
+-- Scalar property codes are shared with native/source/box2d/bridge.h (JointProperty,
+-- kb2_joint_get/set).
 local function install(Joint)
     local function prop(name, what, convert, restore, setter)
         Joint['get' .. name] = function(self)

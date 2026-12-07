@@ -128,8 +128,8 @@ function Native.load(name)
     if Native.cache[name] ~= nil then
         return Native.cache[name] or nil
     end
-    local names = assert(candidates[name], 'Unknown native library: ' .. tostring(name))[Native.os()]
-        or {}
+    local known = assert(candidates[name], 'Unknown native library: ' .. tostring(name))
+    local names = known[Native.os()] or {}
     local tried, reasons = {}, {}
     local directories = {}
     local override = os.getenv('KATSA_LIB_DIR')

@@ -123,15 +123,7 @@ function S:validate(e)
         e.lifetime[1] > 0 and e.startSize[1] >= 0 and e.speed[1] >= 0,
         'Lifetime must be positive; size/speed nonnegative'
     )
-    for _, key in ipairs({
-        'direction',
-        'shapeSize',
-        'acceleration',
-        'gravity',
-        'attractionPoint',
-        'axisRight',
-        'axisUp',
-    }) do
+    for _, key in ipairs(Settings.vectorKeys) do
         V.vector(e[key], e.className .. '.' .. key, self.dimension)
     end
     for i = 1, self.dimension do

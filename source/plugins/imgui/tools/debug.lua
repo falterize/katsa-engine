@@ -7,17 +7,7 @@ local Profiles = require('source.engine.graphics.quality.profiles')
 local Debug = { id = 'debug', title = 'Debug', key = 'f4' }
 
 local PHYSICS_2D = { 'enabled', 'shapes', 'joints', 'centers', 'velocities', 'contacts' }
-local PHYSICS_3D = {
-    'drawShapes',
-    'drawAabbs',
-    'drawBases',
-    'drawContacts',
-    'drawContactBases',
-    'drawPairs',
-    'drawJoints',
-    'drawJointLimits',
-    'drawBvh',
-}
+local PHYSICS_3D = require('source.engine.debug.physicsFields')
 local BODY_FIELDS = {
     { 'density', 0, 10 },
     { 'friction', 0, 1 },

@@ -1,7 +1,7 @@
 -- katsa.gamepad: game controllers.
 --
 --   for _, pad in ipairs(katsa.gamepad.getGamepads()) do print(pad:getName()) end
---   pad:isDown('a'), pad:getAxis('leftx')            -- sticks -1..1 (up/left negative), triggers 0..1
+--   pad:isDown('a'), pad:getAxis('leftx')            -- sticks -1..1 (up/left < 0), triggers 0..1
 --   pad:setVibration(0.5, 1, 0.3)                    -- low motor, high motor, seconds
 --   pad:setSensorEnabled('gyro', true); pad:getSensor('gyro')   -- rad/s around x, y, z
 --

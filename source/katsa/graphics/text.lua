@@ -45,7 +45,8 @@ local function eachSegment(text, fn)
 end
 
 -- Glyph bitmaps are rasterized for physical pixels; drawn at a fractional pixel the linear filter
--- smears them ("soft" text). With a plain translation the quads are placed on whole physical pixels.
+-- smears them ("soft" text). With a plain translation the quads are placed on whole physical
+-- pixels.
 local function snapsToPixels(matrix)
     return matrix[1] == 1 and matrix[2] == 0 and matrix[3] == 0 and matrix[4] == 1
 end

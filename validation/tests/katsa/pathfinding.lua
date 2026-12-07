@@ -146,7 +146,8 @@ local function graphChecks(T)
 end
 
 local function layeredChecks(T)
-    -- Two floors of 20x10 cells; floor 2 is a deck at height 5, reached by one ramp at the east end.
+    -- Two floors of 20x10 cells; floor 2 is a deck at height 5, reached by one ramp at the east
+    -- end.
     local nav = P.Layered.new(20, 10, { levels = 2, cellSize = 1, origin = { 0, 0 } })
     nav:bake(function(level, x, z)
         if level == 1 then

@@ -48,7 +48,8 @@ end
 
 -- Game source choice: first non-option argument, else the fused archive, else the working
 -- directory.
--- Returns the source and its kind: 'game' (own main.lua), 'project' or 'scene' (both run on the engine).
+-- Returns the source and its kind: 'game' (own main.lua), 'project' or 'scene' (both run on the
+-- engine).
 local function chooseSource(host, FS, nativeLib)
     local args = host.args or {}
     local positional
@@ -75,7 +76,8 @@ local function chooseSource(host, FS, nativeLib)
         if project or scene then
             if nativeLib.stat('main.lua') ~= 'file' then
                 return nil,
-                    'A project or scene needs the engine to run it: start katsa from the engine folder.'
+                    'A project or scene needs the engine to run it: '
+                        .. 'start katsa from the engine folder.'
             end
             FS.setSource('.', false)
             local mounts = project and { '_project', '' } or { '_scene' }

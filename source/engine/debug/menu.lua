@@ -1,4 +1,5 @@
 local ipairs = require('../math.array').ipairs
+local PhysicsFields = require('./physicsFields')
 
 local Debug = {}
 
@@ -371,17 +372,7 @@ function Debug.new(scene)
             physics:update(physics.fixedDelta)
             physics.paused = paused
         end)
-        for _, field in ipairs({
-            'drawShapes',
-            'drawAabbs',
-            'drawBases',
-            'drawContacts',
-            'drawContactBases',
-            'drawPairs',
-            'drawJoints',
-            'drawJointLimits',
-            'drawBvh',
-        }) do
+        for _, field in ipairs(PhysicsFields) do
             toggle(field, function()
                 return physicsDebug[field] == true
             end, function()

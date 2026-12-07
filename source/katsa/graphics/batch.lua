@@ -42,7 +42,8 @@ end
 -- Scratch buffers reused by every call: GL copies uniform data when the call is made, and
 -- ffi.new for each matrix was the main allocation of every flush and mesh draw.
 local projBuffer = ffi.new('float[16]')
-local modelBuffer = ffi.new('float[16]') -- only slots 0, 1, 4, 5, 10, 12, 13 and 15 are ever written
+-- Only slots 0, 1, 4, 5, 10, 12, 13 and 15 are ever written.
+local modelBuffer = ffi.new('float[16]')
 local productBuffer = ffi.new('float[16]')
 local onesBuffer = ffi.new('float[4]', 1, 1, 1, 1)
 local pointSizeBuffer = ffi.new('float[1]')

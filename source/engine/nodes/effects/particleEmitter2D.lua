@@ -1,6 +1,7 @@
 local Node = require('../core.baseNode')
 local Source = require('./particleEmitter3D')
 local Array = require('../../math.array')
+local Settings = require('../../particles.settings')
 local Class = Node.define('ParticleEmitter2D', 'Node2D')
 Class.defaults, Class.propertySchema = {}, {}
 local excluded = {
@@ -20,15 +21,7 @@ for key, value in pairs(Source.defaults) do
         Class.propertySchema[key] = schema
     end
 end
-for _, key in ipairs({
-    'direction',
-    'shapeSize',
-    'acceleration',
-    'gravity',
-    'attractionPoint',
-    'axisRight',
-    'axisUp',
-}) do
+for _, key in ipairs(Settings.vectorKeys) do
     Class.defaults[key] = { Source.defaults[key][1], Source.defaults[key][2] }
 end
 Class.defaults.speed, Class.defaults.startSize = { 40, 100 }, { 8, 16 }

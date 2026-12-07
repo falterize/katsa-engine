@@ -7,7 +7,8 @@
 --
 --   host:    local child = katsa.process.openScene('viewer', { channel = 'viewer' })
 --            child.channel:send('load', 'level1.xml')
---   child:   local channel = katsa.process.getChannel()          -- from --channel on its command line
+--   child:   local channel = katsa.process.getChannel()          -- from --channel on its command
+--            line
 --            channel:on('load', function(path) ... end); channel:send('ready')
 local Json = require('vendor.json')
 

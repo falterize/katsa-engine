@@ -94,10 +94,6 @@ The probe was generated for this release; no third-party library/audio was added
 
 Primary API: `katsa.audio.setEffect`, `katsa.audio.isEffectsSupported`, `katsa.audio.getMaxSourceEffects`, `Source:setEffect`, `Source:setFilter`, `Source:setPitch`.
 
-
-
-
-
 <!-- book:nav -->
 ---
 **Katsa book** · chapter 7, Particles and audio · page 4 of 5

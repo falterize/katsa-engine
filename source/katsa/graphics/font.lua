@@ -430,9 +430,9 @@ function Methods:_layout(cps, emit)
     return x
 end
 
--- The glyph quads of one line as a flat array (9 numbers per glyph: texture, x, y, w, h, u0, v0, u1,
--- v1; pixel offsets from the line origin) and the glyph count. Glyph records are final once made
--- (fixed atlas cells), so the list stays valid for the life of the font.
+-- The glyph quads of one line as a flat array (9 numbers per glyph: texture, x, y, w, h, u0, v0,
+-- u1, v1; pixel offsets from the line origin) and the glyph count. Glyph records are final once
+-- made (fixed atlas cells), so the list stays valid for the life of the font.
 function Methods:_lineQuads(line)
     local cache = self._lineCache
     local cached = cache and cache[line]

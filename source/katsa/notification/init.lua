@@ -1,7 +1,7 @@
 -- katsa.notification: a message from the program to the person that stays outside the window.
 --
 --   if katsa.notification.requestPermission() then
---       katsa.notification.show('Download finished', 'level3.zip is ready', { type = 'info', id = 7 })
+--       katsa.notification.show('Download finished', 'level3.zip is ready', { id = 7 })
 --   end
 --
 -- Windows shows a balloon in the notification area, Linux uses notify-send, macOS the notification

@@ -9,7 +9,8 @@ return function(T)
 
     p.enabled = true
     p.textureBytes, p.luaKiB = 0, 0
-    -- Fake clock: 100 frames of 10 ms, one of 100 ms; stage "A" is 4 ms, "B" appears every other frame.
+    -- Fake clock: 100 frames of 10 ms, one of 100 ms; stage "A" is 4 ms, "B" appears every other
+    -- frame.
     local clock = 0
     p:frame(clock)
     for frame = 1, 100 do

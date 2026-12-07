@@ -140,7 +140,8 @@ local function osascript(kind, o)
             script = 'set chosen to ('
                 .. choose
                 .. ' with multiple selections allowed)\n'
-                .. 'set out to ""\nrepeat with item_ in chosen\nset out to out & POSIX path of item_ & linefeed\nend repeat\nreturn out'
+                .. 'set out to ""\nrepeat with item_ in chosen\n'
+                .. 'set out to out & POSIX path of item_ & linefeed\nend repeat\nreturn out'
         else
             script = 'POSIX path of (' .. choose .. ')'
         end

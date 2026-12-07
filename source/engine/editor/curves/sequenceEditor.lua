@@ -3,16 +3,11 @@ local ipairs = require('../../math.array').ipairs
 local pairs = require('../../math.array').pairs
 local Model = require('./sequenceModel')
 local Timeline = require('../../animation.rampTimeline')
+local PopupBody = require('./popupBody')
 
 local Editor = {}
 
-local function clear(popup)
-    popup.workspace:cancelEdit()
-    popup.focusNode, popup.inputCallback = nil, nil
-    while #popup.body.children > 0 do
-        popup.body.children[#popup.body.children]:destroy()
-    end
-end
+local clear = PopupBody.clear
 
 function Editor.open(popup, property)
     require('source.engine.editor.curves.curveEditor')
@@ -41,20 +36,7 @@ function Editor.open(popup, property)
     end
 
     local function button(text, x, y, width, callback)
-        local node = popup.ui:labelButton({
-            position = { x, 4, 0, y },
-            size = { width, -8, 0, 34 },
-            text = text,
-            fontSize = 13,
-            backgroundColor = { 0.085, 0.135, 0.19 },
-        }, popup.body)
-        node:connect('press', function()
-            if popup.workspace.editing and not popup:commitInput() then
-                return
-            end
-            callback()
-        end)
-        return node
+        return PopupBody.button(popup, text, x, y, width, callback)
     end
     local mode = button('Interpolation: ' .. interpolation, 0, 0, 0.62, function()
         points.interpolation = interpolation == 'Curve' and 'Linear' or 'Curve'

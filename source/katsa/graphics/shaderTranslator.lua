@@ -4,8 +4,8 @@
 --   'desktop' -> #version 330 core
 --   'es'      -> #version 300 es
 --
--- One source holds both stages behind `#ifdef STAGE_VERTEX` / `#ifdef STAGE_PIXEL`, exactly like a katsa
--- shader. The translator adds the stage entry point, built-in uniforms and varyings, rewrites
+-- One source holds both stages behind `#ifdef STAGE_VERTEX` / `#ifdef STAGE_PIXEL`, exactly like a
+-- katsa shader. The translator adds the stage entry point, built-in uniforms and varyings, rewrites
 -- `varying` / `attribute` / `extern`, and assigns explicit attribute locations so the native
 -- vertex layout is known without querying the driver.
 --

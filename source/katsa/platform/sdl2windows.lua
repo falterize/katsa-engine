@@ -32,8 +32,8 @@ return function(Platform, K)
         self.sdl.SDL_SetWindowPosition(self.window, x, y)
     end
 
-    -- Places the window (main, or the one a window object aimed the platform at) by its client area in
-    -- one operation. SDL's setSize and setPosition
+    -- Places the window (main, or the one a window object aimed the platform at) by its client
+    -- area in one operation. SDL's setSize and setPosition
     -- each call SetWindowPos on Windows without SWP_NOZORDER (the z-order is applied again each
     -- time) and leave the window half-changed in between, which the shell and the compositor
     -- both see: a window animated through two calls per frame flickers and makes the taskbar
@@ -362,7 +362,8 @@ return function(Platform, K)
     end
 
     -- Runs `fn(...)` with the window calls aimed at `raw`, then aims them back, also when `fn`
-    -- fails. The one place that does this (the methods of a window object and katsa.window.with use it).
+    -- fails. The one place that does this (the methods of a window object and katsa.window.with
+    -- use it).
     function Platform:aimed(raw, fn, ...)
         local previous = self.window
         self:target(raw)

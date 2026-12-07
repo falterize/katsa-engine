@@ -34,4 +34,30 @@ function State.ensureDriver()
     end
 end
 
+-- The Source-style fields the driver reads (State.driver.update), with fresh tables on every call.
+-- `fields` adds or overrides entries; a Source and a live queue both start from this.
+function State.newVoiceFields(fields)
+    local voice = {
+        _looping = false,
+        _volume = 1,
+        _pitch = 1,
+        _position = { 0, 0, 0 },
+        _velocity = { 0, 0, 0 },
+        _direction = { 0, 0, 0 },
+        _cone = { 6.2831855, 6.2831855, 0 },
+        _relative = false,
+        _rolloff = 1,
+        _refDistance = 1,
+        _maxDistance = 3.4028235e38,
+        _airAbsorption = 0,
+        _minVolume = 0,
+        _maxVolume = 1,
+        _effects = {},
+    }
+    for key, value in pairs(fields) do
+        voice[key] = value
+    end
+    return voice
+end
+
 return State

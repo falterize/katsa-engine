@@ -51,10 +51,9 @@ vec4 effect(vec4 color, Image tex, vec2 texCoord, vec2 screenCoord) {
             result.pixel:find('attribute highp vec4 skinJoints', 1, true),
             target .. ' pixel keeps the guarded source untouched'
         )
-        T.check(
-            result.pixel:find('void main()', 1, true) and result.vertex:find('void main()', 1, true),
-            target .. ' both stages get a main'
-        )
+        local pixelMain = result.pixel:find('void main()', 1, true)
+        local vertexMain = result.vertex:find('void main()', 1, true)
+        T.check(pixelMain and vertexMain, target .. ' both stages get a main')
     end
     local es = assert(Translator.translate(source, { target = 'es' }))
     T.check(es.pixel:find('precision highp float;', 1, true), 'ES declares float precision')

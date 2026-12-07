@@ -7,7 +7,7 @@ License: MIT
 Generated Lua: Haxe 4.3.7, LuaJIT target, analyzer optimization, standard-library DCE.
 No native physics library, luv, UTF-8 or regex module is required at runtime.
 The module isolates generated symbols in a private Lua environment and adapts the profiling clock to `katsa.timer.getTime`.
-Rebuild: python3 tools/build/buildPhysics.py --haxe /path/to/haxe
+Rebuild: python3 tools/build/oimo/build.py --haxe /path/to/haxe
 The Haxe compiler is an external build tool and is not bundled. Its embedded standard-library helpers are MIT licensed.
 
 Local v45 fix: BVH collectPairs processes a one-proxy world instead of returning

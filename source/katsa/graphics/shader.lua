@@ -356,7 +356,8 @@ local matrixUniform = {
 }
 
 -- Uniform values live in the program, so an identical upload is skipped (drivers charge for every
--- call). `entry.cache` holds what the program has; it is per Shader and a relink makes a new Shader.
+-- call). `entry.cache` holds what the program has; it is per Shader and a relink makes a new
+-- Shader.
 -- Entries the 2D batch writes behind send() (`nocache`) always upload.
 local function changed(entry, buffer, ctype, total, flag)
     if entry.nocache then

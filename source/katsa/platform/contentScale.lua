@@ -20,7 +20,8 @@
 --              layout, as in a window without content scaling; false (default): the game's units
 --              are its own and the display scale is ignored (a 256x320 pixel game)
 --   layoutScale    multiplies the scale of the game's UI layout (default 1): the UI is laid out in
---              size / layoutScale units, so a pixelated picture of a full-size layout uses 1 / pixelation
+--              size / layoutScale units, so a pixelated picture of a full-size layout uses
+--              1 / pixelation
 local ContentScale = {}
 
 local MODES = { disabled = true, canvasItems = true, viewport = true }

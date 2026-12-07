@@ -1,4 +1,16 @@
 local Settings = {}
+
+-- Emitter properties that hold one vector of the system's dimension (2 or 3 numbers).
+Settings.vectorKeys = {
+    'direction',
+    'shapeSize',
+    'acceleration',
+    'gravity',
+    'attractionPoint',
+    'axisRight',
+    'axisUp',
+}
+
 function Settings.create(dimension)
     return {
         _settingsKind = 'Particles',

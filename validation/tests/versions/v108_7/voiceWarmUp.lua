@@ -10,12 +10,13 @@ function Module.run(self)
     chain.onClient = function()
         return chain
     end
-    local client =
-        { client = {
+    local client = {
+        client = {
             remote = function()
                 return chain
             end,
-        } }
+        },
+    }
     local opened = 0
     local real = katsa.audio.openCapture
     katsa.audio.openCapture = function()

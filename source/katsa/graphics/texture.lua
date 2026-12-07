@@ -375,9 +375,9 @@ function Methods:_resolve()
     end
     gl.glBindFramebuffer(E.READ_FRAMEBUFFER, res.msaaFbo)
     gl.glBindFramebuffer(E.DRAW_FRAMEBUFFER, res.resolveFbo)
-    local mask = depth
-            and (self._info.stencil and bit.bor(E.DEPTH_BUFFER_BIT, E.STENCIL_BUFFER_BIT) or E.DEPTH_BUFFER_BIT)
-        or E.COLOR_BUFFER_BIT
+    local depthMask = self._info.stencil and bit.bor(E.DEPTH_BUFFER_BIT, E.STENCIL_BUFFER_BIT)
+        or E.DEPTH_BUFFER_BIT
+    local mask = depth and depthMask or E.COLOR_BUFFER_BIT
     gl.glBlitFramebuffer(0, 0, self._pw, self._ph, 0, 0, self._pw, self._ph, mask, E.NEAREST)
     self._dirty = false
     Core.framebufferChanged()

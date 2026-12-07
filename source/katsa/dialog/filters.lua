@@ -1,5 +1,6 @@
 -- File filters in Godot's notation: 'Name' is optional and follows a semicolon, patterns are
--- separated by commas: '*.png, *.jpg ; Images', '*.txt', '*'. A third part (a MIME type) is ignored.
+-- separated by commas: '*.png, *.jpg ; Images', '*.txt', '*'. A third part (a MIME type) is
+-- ignored.
 local Filters = {}
 
 local function trim(text)

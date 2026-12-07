@@ -3,6 +3,7 @@
 -- (user32) and a balloon in the notification area (Shell_NotifyIconW).
 local ffi = require('ffi')
 local Filters = require('./filters')
+local utf8 = require('../core.utf8')
 
 local Windows = {}
 
@@ -55,7 +56,8 @@ local function libraries()
             ffi.load('comdlg32'), ffi.load('shell32'), ffi.load('user32'), ffi.load('ole32')
     end
     if not initialized then
-        ole.OleInitialize(nil) -- the folder browser's modern style needs COM; S_FALSE when already set up
+        -- The folder browser's modern style needs COM; S_FALSE when already set up.
+        ole.OleInitialize(nil)
         initialized = true
     end
 end
@@ -92,26 +94,6 @@ function Windows.toWide(text)
     return buffer, #units
 end
 
-local function encode(code)
-    if code < 0x80 then
-        return string.char(code)
-    elseif code < 0x800 then
-        return string.char(0xC0 + math.floor(code / 0x40), 0x80 + code % 0x40)
-    elseif code < 0x10000 then
-        return string.char(
-            0xE0 + math.floor(code / 0x1000),
-            0x80 + math.floor(code / 0x40) % 0x40,
-            0x80 + code % 0x40
-        )
-    end
-    return string.char(
-        0xF0 + math.floor(code / 0x40000),
-        0x80 + math.floor(code / 0x1000) % 0x40,
-        0x80 + math.floor(code / 0x40) % 0x40,
-        0x80 + code % 0x40
-    )
-end
-
 -- UTF-8 text of `count` units (or up to the terminator when count is nil), and the next index.
 function Windows.fromWide(buffer, offset, count)
     offset = offset or 0
@@ -126,7 +108,7 @@ function Windows.fromWide(buffer, offset, count)
             unit = 0x10000 + (unit - 0xD800) * 0x400 + (buffer[index + 1] - 0xDC00)
             index = index + 1
         end
-        parts[#parts + 1] = encode(unit)
+        parts[#parts + 1] = utf8.char(unit)
         index = index + 1
     end
     return table.concat(parts), finish + 1
