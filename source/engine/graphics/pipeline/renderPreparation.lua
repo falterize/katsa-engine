@@ -211,7 +211,7 @@ function RenderPreparation.install(Renderer)
                 stats.meshBytes = stats.meshBytes + (emitter._meshCapacity or 0) * 6 * 9 * 4
                 if
                     #emitter.particles > 0
-                    and require('source.engine.particles.visibility').relevant(
+                    and require('source.engine.particles.3d.visibility').relevant(
                         emitter,
                         camera,
                         true
@@ -234,7 +234,7 @@ function RenderPreparation.install(Renderer)
         if not wire and (world.particles or world.ribbons) then
             local objects = self.shadowObjects
             if world.particles then
-                objects = require('source.engine.particles.shadows').prepare(world, camera, objects)
+                objects = require('source.engine.particles.3d.shadows').prepare(world, camera, objects)
             else
                 objects = objects or {}
                 for i = #objects, 1, -1 do

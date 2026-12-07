@@ -149,10 +149,10 @@ function Tests:physics()
         { bodyType = 'Static', isTrigger = true, position = { 120, 50, 0 }, size = { 30, 30, 30 } }
     )
     local entered, exited = 0, 0
-    sensor:connect('triggerEntered', function()
+    sensor:connect('triggerEnter', function()
         entered = entered + 1
     end)
-    sensor:connect('triggerExited', function()
+    sensor:connect('triggerExit', function()
         exited = exited + 1
     end)
     body:setVelocity({ 600, 0, 0 })

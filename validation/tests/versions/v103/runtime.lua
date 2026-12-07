@@ -99,10 +99,10 @@ function T:backend(name)
     sensor.physics:set({ isTrigger = true })
     local target = body(w, 'Target', { 70, 30, 0 }, 'Static')
     local enters, exits = 0, 0
-    sensor:connect('triggerEntered', function()
+    sensor:connect('triggerEnter', function()
         enters = enters + 1
     end)
-    sensor:connect('triggerExited', function()
+    sensor:connect('triggerExit', function()
         exits = exits + 1
     end)
     step(w, 1)
@@ -159,7 +159,6 @@ function T:backend(name)
     for _, class in ipairs({
         'BallSocketConstraint3D',
         'HingeConstraint3D',
-        'PrismaticConstraint3D',
         'SliderConstraint3D',
         'CylindricalConstraint3D',
         'UniversalConstraint3D',
@@ -188,7 +187,6 @@ function T:backend(name)
         self:check(joint.joint == handle, name .. ': ' .. class .. ' retains unchanged joint')
         if
             class == 'HingeConstraint3D'
-            or class == 'PrismaticConstraint3D'
             or class == 'SliderConstraint3D'
             or class == 'CylindricalConstraint3D'
             or class == 'UniversalConstraint3D'
@@ -197,7 +195,7 @@ function T:backend(name)
             b.physics:set({ gravityScale = 0 })
             joint.motorSpeed, joint.motorForce = 30, 100
             step(w, 12)
-            local linear = class == 'PrismaticConstraint3D' or class == 'SliderConstraint3D'
+            local linear = class == 'SliderConstraint3D'
             local v = linear and b.physics:getVelocity() or b.physics.raw:getAngularVelocity()
             local magnitude = linear and math.abs(v[1]) + math.abs(v[2]) + math.abs(v[3])
                 or math.abs(v.x) + math.abs(v.y) + math.abs(v.z)

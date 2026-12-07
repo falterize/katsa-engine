@@ -40,7 +40,7 @@ return function(test)
     }, group)
     local corner = ui:create('UICorner', { radius = { 0.1, 4 } }, frame)
     local stroke = ui:create('UIStroke', { thickness = { 0.025, 2 }, color = { 0, 1, 0 } }, frame)
-    local gradient = ui:create('UIGradient', {
+    local gradient = ui:create('Ramp', {
         offset = { 0.2, 3, 0.1, -2 },
         colorStops = {
             { time = 0, color = { 1, 0, 0 }, transparency = 0.5 },
@@ -86,7 +86,7 @@ return function(test)
         'Gradient leaves authored parent/group transparency unchanged'
     )
     data:release()
-    local sg = ui:create('UIGradient', {
+    local sg = ui:create('Ramp', {
         colorStops = {
             { time = 0, color = { 1, 1, 1 }, transparency = 0.5 },
             { time = 1, color = { 1, 1, 1 }, transparency = 0.5 },
@@ -173,7 +173,7 @@ return function(test)
         textColor = { 1, 1, 1 },
         textTransparency = 0.5,
     }, ui.content)
-    ui:create('UIGradient', {
+    ui:create('Ramp', {
         target = 'Text',
         colorStops = {
             { time = 0, color = { 1, 0, 0 }, transparency = 0.5 },
@@ -255,7 +255,7 @@ return function(test)
         ix == -50 and iy == 0 and iw == 200 and ih == 100,
         'Crop fills the region with symmetric excess'
     )
-    local settings = require('source.runtime.settings').create()
+    local settings = require('source.engine.graphics.lighting.defaults').create()
     settings.sun.enabled = false
     settings.shadows.enabled = false
     settings.sky.enabled = false

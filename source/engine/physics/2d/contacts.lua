@@ -76,15 +76,6 @@ local function emit(body, name, other, event)
     end
     if body.node.emit then
         body.node:emit(name, other.node, event)
-        local alias = ({
-            triggerEnter = 'triggerEntered',
-            triggerExit = 'triggerExited',
-            collisionEnter = 'collisionEntered',
-            collisionExit = 'collisionExited',
-        })[name]
-        if alias then
-            body.node:emit(alias, other.node, event)
-        end
     end
     local callback = body[name]
     if callback then

@@ -27,7 +27,7 @@ end
 function R.draw(system, camera, emitter)
     if
         emitter
-        and not require('source.engine.particles.visibility').relevant(emitter, camera, true)
+        and not require('source.engine.particles.3d.visibility').relevant(emitter, camera, true)
     then
         return
     end
@@ -57,7 +57,7 @@ function R.draw(system, camera, emitter)
         local material = require('source.engine.graphics.shaders.materialResolver').resolve(world, emitter)
         local shader = material and material.shader or system.shader
         g.setShader(shader)
-        require('source.engine.particles.lighting').bind(shader, world, camera, emitter)
+        require('source.engine.particles.3d.lighting').bind(shader, world, camera, emitter)
         CameraUniforms.send(shader, camera, camera.width or 0, camera.height or 0)
         if shader:hasUniform('time') then
             shader:send('time', world.simulationTime or 0)
@@ -129,7 +129,7 @@ function R.draw(system, camera, emitter)
                 local alpha = math.max(0, math.min(1, 1 - sample(emitter, 'transparency', t)))
                     * emitter:getEffectiveOpacity()
                 local rx, ry, rz, ux, uy, uz =
-                    require('source.engine.particles.basis').resolve(emitter, p, camera, matrix)
+                    require('source.engine.particles.3d.basis').resolve(emitter, p, camera, matrix)
                 local u0, v0, uw, vh =
                     require('source.engine.particles.image').uv(emitter, p, image, p.renderSize)
                 local cos, sin =

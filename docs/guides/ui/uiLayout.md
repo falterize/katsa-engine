@@ -58,7 +58,7 @@ Legacy RGBA color/tint/textColor and x/y/width/height still work. Explicit new
 channels override their legacy counterparts. `transparency` remains an optional
 legacy whole-element multiplier; CanvasGroup transparency composites its subtree
 once. New channels do not change hit-testing. Use visible/enabled and capture to
-control interaction. UIGradient stop transparency can be supplied separately from
+control interaction. Ramp stop transparency can be supplied separately from
 RGB, while legacy RGBA stops remain supported.
 
 ## Text

@@ -1,7 +1,7 @@
 # UI modifiers
 
 The shared screen, BillboardUI and SurfaceUI renderer supports UICorner, UIStroke
-and UIGradient. All use normal node lifetime and the owning UI hierarchy.
+and Ramp. All use normal node lifetime and the owning UI hierarchy.
 
 ```lua
 local label = ui:text(
@@ -19,7 +19,7 @@ local stroke = ui:create(
     label
 )
 ui:create(
-    'UIGradient',
+    'Ramp',
     {
         offset = { 0.1, 4, 0, 0 },
         colorStops = {
@@ -33,7 +33,7 @@ ui:create(
 
 Thickness and Radius are Vector2 Scale/Offset against the smaller visual parent
 side. Radius clamps to half that side. Border thickness clamps to 64 pixels;
-Text to 8, with bounded glyph draws. UIGradient Offset is UDim2 against the content
+Text to 8, with bounded glyph draws. Ramp Offset is UDim2 against the content
 area plus logical pixels. Alpha multiplies source/parent/group opacity and never
 rewrites parent transparency. A parent gradient leaves its separate strokes alone;
 a gradient under a UIStroke colors only that stroke, using the parent's rectangle.

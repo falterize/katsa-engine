@@ -233,7 +233,7 @@ function Module.dialogs(self)
     self:check(#host.dialogs == 4 and host.open ~= nil, 'Goals, groups and shader layers draw without errors')
 
     local stops = { { time = 0, color = { 1, 0, 0 } }, { time = 1, color = { 0, 0, 1 } } }
-    local holder = { className = 'UIGradient', colorStops = stops, destroyed = false }
+    local holder = { className = 'Ramp', colorStops = stops, destroyed = false }
     host:openDialog('gradient', { target = holder, field = { key = 'colorStops' } })
     frames(host, 3)
     self:check(#stops == 2 and #host.dialogs == 5, 'The gradient dialog draws stops')

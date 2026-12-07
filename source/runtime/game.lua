@@ -69,7 +69,7 @@ function Game:load()
     self.resources = self.manager.resources:scope({}, self.package.paths)
     self.audio = self.manager.audio:scope(self.resources:scope())
     profiler:markLoad('Open package, resources and audio')
-    self.world = World3D.new(self.resources, require('source.runtime.settings').create())
+    self.world = World3D.new(self.resources, require('source.engine.graphics.lighting.defaults').create())
     self.world.prefabs:setScene(self)
     -- The top node: the main World3D (World2D inside it) and the storage containers hang from it.
     self.root = require('source.engine.scenes.rootNode').create(self.world)

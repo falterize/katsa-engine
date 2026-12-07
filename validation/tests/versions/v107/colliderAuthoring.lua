@@ -109,7 +109,7 @@ function Tests.run(tester)
     solid:destroy()
     local camera = ui:create('Camera2D', { position = { 640, 360 } })
     local _, h0 = camera:getVisibleSize(1280, 720)
-    camera.fieldOfView = 90
+    camera.fov = 90
     local _, h1 = camera:getVisibleSize(1280, 720)
     tester:check(h1 > h0, 'A wider Camera2D field of view shows a larger world area')
     local fov = camera.fieldOfView

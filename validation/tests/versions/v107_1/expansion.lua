@@ -99,8 +99,8 @@ function Tests.run(tester)
     tester:check(
         ui.environment.className == 'Environment'
             and world.environment.className == 'Environment'
-            and world.environment:isA('EnvironmentLighting'),
-        'Both dimensions create a canonical Environment with legacy class compatibility'
+            and world.environment:isA('Environment'),
+        'Both dimensions create a canonical Environment'
     )
     tester:check(not pcall(function()
         ui.environment:destroy()
@@ -110,7 +110,7 @@ function Tests.run(tester)
     end), 'World2D rejects duplicate Environment nodes')
     local camera = ui:create('Camera2D', {})
     tester:check(
-        ui.currentCamera == camera and ui.camera2D == camera,
+        ui.currentCamera == camera,
         'World2D currentCamera preserves the legacy camera2D alias'
     )
     camera:destroy()

@@ -63,17 +63,6 @@ end
 
 function C.initialize(self)
     require('source.engine.components.illumination.lighting').normalize(self, 0)
-    local legacyQuality = self.quality
-    if legacyQuality then
-        local limit = ({ Low = 128, Medium = 512, High = 2048 })[legacyQuality]
-        if limit then
-            self.maxParticles = math.min(self.maxParticles or 512, limit)
-        end
-        if legacyQuality == 'Low' then
-            self.rate = (self.rate or 30) * 0.5
-        end
-    end
-    self.quality = nil
     self.enabled = self.enabled ~= false
     self.visible = self.visible ~= false
     for key, value in pairs(defaults) do

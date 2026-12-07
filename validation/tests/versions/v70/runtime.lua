@@ -149,8 +149,8 @@ function T:update()
         self:check(sources == 1, 'GeometrySource uses one selectable node field')
         local shader = scene.world:create('Shader3D', { name = 'OrderingTest', zIndex = 7 })
         self:check(
-            shader.ZIndex == 7 and shader.order == nil,
-            'Shader3D uses ZIndex without a duplicate Order'
+            shader.zIndex == 7 and shader.order == nil,
+            'Shader3D uses zIndex without a duplicate order'
         )
     elseif self.frame == 2 then
         local physicsScene = self.scene
@@ -227,7 +227,7 @@ function T:update()
         local proxy = scene.demo.emitter._shadowProxy
         scene.demo.emitter.castShadow = false
         scene.demo.emitter.receiveShadow = false
-        require('source.engine.particles.shadows').prepare(scene.world, scene.camera)
+        require('source.engine.particles.3d.shadows').prepare(scene.world, scene.camera)
         self:check(not proxy.geometry.mesh, 'Disabling particle shadows releases caster buffers')
         local shadows = scene.renderer.shadows
         local oldUpdate = shadows.update

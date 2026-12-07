@@ -304,9 +304,7 @@ Fixture contacts are counted separately for trigger and solid channels, emitting
 one enter/exit per body pair/channel. User callbacks run after native stepping
 unlocks; destruction and queued changes are then flushed safely.
 
-The 3D-style aliases triggerEntered/triggerExited and
-collisionEntered/collisionExited pass the other body wrapper. Low-level wrapper
-callbacks use the shorter names and receive `(self, otherWrapper, event)`.
+Low-level wrapper callbacks use the same names and receive `(self, otherWrapper, event)`.
 `physics.collisionGroups` exposes the shared group registry, including add,
 set, rename and remove. `canCollide = false` suppresses contacts unless the body
 or fixture explicitly acts as a trigger. Querying remains independently enabled.

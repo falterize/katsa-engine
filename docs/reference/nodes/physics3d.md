@@ -3,7 +3,7 @@
 Bodies, colliders and the 3D constraint family (Oimo/Jolt).
 
 
-Node index: [BallSocketConstraint3D](#ballsocketconstraint3d), [Body3D](#body3d), [Collider3D](#collider3d), [Constraint3D](#constraint3d), [CylindricalConstraint3D](#cylindricalconstraint3d), [GenericConstraint3D](#genericconstraint3d), [HingeConstraint3D](#hingeconstraint3d), [PrismaticConstraint3D](#prismaticconstraint3d), [RagdollConstraint3D](#ragdollconstraint3d), [RopeConstraint3D](#ropeconstraint3d), [SliderConstraint3D](#sliderconstraint3d), [SpringConstraint3D](#springconstraint3d), [UniversalConstraint3D](#universalconstraint3d), [WeldConstraint3D](#weldconstraint3d)
+Node index: [BallSocketConstraint3D](#ballsocketconstraint3d), [Body3D](#body3d), [Collider3D](#collider3d), [Constraint3D](#constraint3d), [CylindricalConstraint3D](#cylindricalconstraint3d), [GenericConstraint3D](#genericconstraint3d), [HingeConstraint3D](#hingeconstraint3d), [RagdollConstraint3D](#ragdollconstraint3d), [RopeConstraint3D](#ropeconstraint3d), [SliderConstraint3D](#sliderconstraint3d), [SpringConstraint3D](#springconstraint3d), [UniversalConstraint3D](#universalconstraint3d), [WeldConstraint3D](#weldconstraint3d)
 
 ### BallSocketConstraint3D
 
@@ -141,13 +141,6 @@ Base class and inherited properties: [Constraint3D](physics3d.md#constraint3d) â
 
 Properties: see [Constraint3D](#constraint3d); the inspector shows the ones that apply to this type.
 
-### PrismaticConstraint3D
-
-Slider: motion along one axis, with limits and a motor.
-
-Base class and inherited properties: [Constraint3D](physics3d.md#constraint3d) â†’ [Node](core.md#node).
-
-Properties: see [Constraint3D](#constraint3d); the inspector shows the ones that apply to this type.
 
 ### RagdollConstraint3D
 

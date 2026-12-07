@@ -32,17 +32,10 @@ function C.mount(context, properties, parent)
         world.prefabs.manager, world.prefabs.scene = hostScene.manager, hostScene.scene
     end
     world._node.name = properties.name or 'ViewportWorld'
-    world._node.timeScale = properties.timeScale or properties.TimeScale or 1
-    if
-        properties.gravity ~= nil
-        or properties.Gravity ~= nil
-        or properties.gravityDirection
-        or properties.GravityDirection
-    then
-        world._node.gravity = properties.gravity or properties.Gravity or world._node.gravity
-        world._node.gravityDirection = properties.gravityDirection
-            or properties.GravityDirection
-            or world._node.gravityDirection
+    world._node.timeScale = properties.timeScale or 1
+    if properties.gravity ~= nil or properties.gravityDirection then
+        world._node.gravity = properties.gravity or world._node.gravity
+        world._node.gravityDirection = properties.gravityDirection or world._node.gravityDirection
         world._node._gravityConfigured = true
     end
     world._node._worldBoundary = true

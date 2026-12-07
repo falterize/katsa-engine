@@ -10,32 +10,12 @@ local Attributes = require('./attributes')
 
 local Node = {
     classes = {},
-    aliases = {
-        EnvironmentLighting = 'Environment',
-        EnviromentLighting = 'Environment',
-        ['UIGradient'] = 'Ramp',
-        ['RigidBody'] = 'Body3D',
-        ['Body'] = 'Body3D',
-        ['Collider'] = 'Collider3D',
-        ['Camera'] = 'Camera3D',
-        ['Attachment'] = 'Attachment3D',
-        ['Mesh'] = 'Mesh3D',
-        ['World'] = 'World3D',
-        ['PointLight'] = 'PointLight3D',
-        ['SpotLight'] = 'SpotLight3D',
-        ['DirectionalLight'] = 'DirectionalLight3D',
-        ['Billboard'] = 'BillboardUI',
-        ['SurfaceUI3D'] = 'SurfaceUI',
-        ['Billboard3D'] = 'BillboardUI',
-        ['Decal'] = 'Decal3D',
-    },
 }
 local ClassPolicy = require('./classPolicy')
-local inheritInitializers, propertyAliases = ClassPolicy.initialize, ClassPolicy.propertyAliases
+local inheritInitializers = ClassPolicy.initialize
 require('./classDefinition').install(Node)
 
 function Node.getClass(name, context)
-    name = Node.aliases[name] or name
     return assert(
         context and context.nodeTypes and context.nodeTypes[name] or Node.classes[name],
         'Unknown node class: ' .. tostring(name) .. '. Define the class before creating instances.'
@@ -98,13 +78,6 @@ end
 function Node.adopt(node, className)
     if rawget(node, '_node') then
         return node
-    end
-    for alias, key in pairs(propertyAliases) do
-        local value = rawget(node, alias)
-        if value ~= nil then
-            rawset(node, key, value)
-            rawset(node, alias, nil)
-        end
     end
     node._zIndexAuthored = rawget(node, 'zIndex') ~= nil
     local parent = rawget(node, 'parent')
@@ -180,7 +153,6 @@ function Node:setParent(parent)
 end
 
 function Node:isA(className)
-    className = Node.aliases[className] or className
     return self._class._types[className] == true
 end
 Node.onDestroy, Node.destroy = Lifecycle.onDestroy, Lifecycle.destroy

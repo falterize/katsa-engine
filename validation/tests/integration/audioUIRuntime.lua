@@ -53,7 +53,7 @@ return function(test)
         ui.content
     )
     ui:create('UICorner', { cornerRadius = 12 }, label)
-    ui:create('UIGradient', {
+    ui:create('Ramp', {
         colorStops = {
             { time = 0, color = { 1, 0, 0, 1 } },
             { time = 1, color = { 0, 0, 1, 1 } },

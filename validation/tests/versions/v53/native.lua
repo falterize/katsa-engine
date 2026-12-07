@@ -12,7 +12,7 @@ return function(test)
         return math.abs(a - b) < 0.001
     end
     local resources = Resources.new(require('validation.tests.fixtures.manifest'))
-    local settings = require('source.runtime.settings').create()
+    local settings = require('source.engine.graphics.lighting.defaults').create()
     settings.sky.enabled = false
     settings.gizmos.enabled = false
     settings.fog.enabled = false
@@ -176,12 +176,12 @@ return function(test)
     end
     local entered, exited = 0, 0
     local nearbyBody = nearby
-    sensor:connect('triggerEntered', function(other)
+    sensor:connect('triggerEnter', function(other)
         if other == nearbyBody then
             entered = entered + 1
         end
     end)
-    sensor:connect('triggerExited', function(other)
+    sensor:connect('triggerExit', function(other)
         if other == nearbyBody then
             exited = exited + 1
         end

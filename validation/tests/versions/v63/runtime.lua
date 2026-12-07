@@ -31,40 +31,40 @@ function Test:update()
         katsa.window.setMode(960, 540, { vsync = 0, stencil = 8, depth = 24 })
         local scene = self:load('animationLab')
         local ramp = scene.demo.ramp
-        ramp.Playing = true
+        ramp.playing = true
         scene.world:updateNodes(0.25)
         local pose = scene.demo.body.position[1]
-        ramp.Enabled = false
+        ramp.enabled = false
         scene.world:updateNodes(0.25)
         self:check(
-            ramp.Playing and scene.demo.body.position[1] == pose and ramp.track.elapsed > 0.25,
+            ramp.playing and scene.demo.body.position[1] == pose and ramp.track.elapsed > 0.25,
             'Disabled Ramp advances time without applying target properties'
         )
-        ramp.Enabled = true
+        ramp.enabled = true
         self:check(
             scene.demo.body.position[1] ~= pose,
             'Re-enabling Ramp applies current timeline value immediately'
         )
-        ramp.Playing = false
+        ramp.playing = false
         local elapsed = ramp.track.elapsed
         scene.world:updateNodes(0.2)
         self:check(ramp.track.elapsed == elapsed, 'Playing false holds Ramp playback')
-        ramp.Playing = true
+        ramp.playing = true
         self:check(ramp.track.elapsed == 0, 'Playing true restarts Ramp from the beginning')
         local sound = scene.world:create(
             'Sound',
             { source = 'validation/tests/fixtures/audio/ambient.wav', looped = true, playing = true }
         )
-        sound.Enabled = false
+        sound.enabled = false
         self:check(
-            sound.Playing and sound._voice.volume == 0 and sound._voice.source:isPlaying(),
+            sound.playing and sound._voice.volume == 0 and sound._voice.source:isPlaying(),
             'Sound Enabled mutes its running source without stopping'
         )
-        sound.Enabled = true
+        sound.enabled = true
         self:check(sound._voice.volume > 0, 'Sound Enabled restores gain immediately')
-        sound.Playing = false
+        sound.playing = false
         self:check(
-            sound.status == 'Paused' and not sound.Playing,
+            sound.status == 'Paused' and not sound.playing,
             'Sound Playing controls playback separately'
         )
         local scene = self:load('particles')
@@ -262,7 +262,7 @@ function Test:update()
         local scene = self:load('models')
         scene:update(0.1, 0.1)
         self:check(
-            scene.model.legacyTrack.Playing,
+            scene.model.legacyTrack.playing,
             'Legacy rigid-node GLB example still plays through Animator'
         )
     elseif self.frame == 5 then

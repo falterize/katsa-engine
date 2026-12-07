@@ -36,20 +36,13 @@ function C.mount(world, properties, parent)
     local ui = require('source.engine.ui')
         .new(properties.width or 640, properties.height or 360, world.resources)
         :bindWorld(world)
-    ui.transparency = properties.transparency or properties.Transparency or 0
-    ui.layerGroup = properties.layerGroup or properties.LayerGroup or 'Default'
+    ui.transparency = properties.transparency or 0
+    ui.layerGroup = properties.layerGroup or 'Default'
     ui.name = properties.name or 'World2D'
-    ui.timeScale = properties.timeScale or properties.TimeScale or 1
-    if
-        properties.gravity ~= nil
-        or properties.Gravity ~= nil
-        or properties.gravityDirection
-        or properties.GravityDirection
-    then
-        ui.gravity = properties.gravity or properties.Gravity or ui.gravity
-        ui.gravityDirection = properties.gravityDirection
-            or properties.GravityDirection
-            or ui.gravityDirection
+    ui.timeScale = properties.timeScale or 1
+    if properties.gravity ~= nil or properties.gravityDirection then
+        ui.gravity = properties.gravity or ui.gravity
+        ui.gravityDirection = properties.gravityDirection or ui.gravityDirection
         ui._gravityConfigured = true
     end
     ui.parent = parent

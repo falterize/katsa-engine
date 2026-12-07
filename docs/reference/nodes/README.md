@@ -62,7 +62,7 @@ Bodies, colliders and the 2D constraint family (Box2D).
 
 Bodies, colliders and the 3D constraint family (Oimo/Jolt).
 
-`BallSocketConstraint3D`, `Body3D`, `Collider3D`, `Constraint3D`, `CylindricalConstraint3D`, `GenericConstraint3D`, `HingeConstraint3D`, `PrismaticConstraint3D`, `RagdollConstraint3D`, `RopeConstraint3D`, `SliderConstraint3D`, `SpringConstraint3D`, `UniversalConstraint3D`, `WeldConstraint3D`
+`BallSocketConstraint3D`, `Body3D`, `Collider3D`, `Constraint3D`, `CylindricalConstraint3D`, `GenericConstraint3D`, `HingeConstraint3D`, `RagdollConstraint3D`, `RopeConstraint3D`, `SliderConstraint3D`, `SpringConstraint3D`, `UniversalConstraint3D`, `WeldConstraint3D`
 
 ## [UI nodes](ui.md)
 

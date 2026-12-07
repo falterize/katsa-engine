@@ -17,7 +17,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `supportStatus` | string | `Ready` | — | Read-only text telling whether the current hardware can do this. |
 | `brightness` | number | `1` | — | Nonnegative RGB multiplier. 1 preserves content brightness. Does not change alpha, emit light or generate bloom. |
 | `supportSize` | table | `{1, 1, 1}` | — | Local bounding dimensions for non-Mesh3D support (including Attachment3D), default 1 x 1 x 1 world unit before support scale. |
-| `offset` | vector | `{0, 0, 0}` | — | BillboardUI anchor translation on support-local X/Y/Z axes, in world units. UIGradient instead uses UDim2: Scale relative to the content area plus pixels. |
+| `offset` | vector | `{0, 0, 0}` | — | BillboardUI anchor translation on support-local X/Y/Z axes, in world units. Ramp instead uses UDim2: Scale relative to the content area plus pixels. |
 | `offsetWorldSpace` | vector | `{0, 0, 0}` | — | BillboardUI anchor translation on world X/Y/Z axes, in world units. |
 | `extentsOffset` | vector | `{0, 0, 0}` | — | Panel displacement along camera Right/Up/Forward, in half dimensions of the camera-aligned support bounds. Does not move the anchor. |
 | `extentsOffsetWorldSpace` | vector | `{0, 0, 0}` | — | Panel displacement along world X/Y/Z, in half dimensions of world-aligned support bounds. Does not move the anchor. |

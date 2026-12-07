@@ -53,8 +53,7 @@ Create a constraint node in the same world and set attachment0 and attachment1 t
 those attachments. Their positions and orientations define the joint frames.
 Available classes: BallSocketConstraint3D, HingeConstraint3D, SliderConstraint3D,
 CylindricalConstraint3D, UniversalConstraint3D, RagdollConstraint3D, WeldConstraint3D,
-GenericConstraint3D, RopeConstraint3D and SpringConstraint3D. PrismaticConstraint3D is the earlier
-name of SliderConstraint3D and remains an identical class. Each family lives in its own module under
+GenericConstraint3D, RopeConstraint3D and SpringConstraint3D. Each family lives in its own module under
 `nodes/physics/3d/constraintTypes/` (hinge, slider, spring, ...) and registers through
 `constraintTypes/init.lua`; add a family by adding a module and listing it there. Constraint3D is the configurable base. The inspector provides
 reference pickers and applicable limits, motors and spring settings. Generic exposes

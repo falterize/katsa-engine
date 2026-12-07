@@ -68,7 +68,7 @@ local keys = {
     occlusionTriangleBudget = 'Maximum actual occluder triangles inspected for coverage per '
         .. 'rendered frame. No GPU depth readback or previous-frame visibility.',
     offset = 'BillboardUI anchor translation on support-local X/Y/Z axes, in world units. '
-        .. 'UIGradient instead uses UDim2: Scale relative to the content area plus pixels.',
+        .. 'Ramp instead uses UDim2: Scale relative to the content area plus pixels.',
     offsetWorldSpace = 'BillboardUI anchor translation on world X/Y/Z axes, in world units.',
     poseMode = 'Collision debug pose. Render: where the visuals are drawn (interpolated between '
         .. 'physics steps). Solver: the newest physics step, which contacts and queries use. Both: '

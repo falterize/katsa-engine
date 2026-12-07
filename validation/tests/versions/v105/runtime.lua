@@ -46,7 +46,7 @@ function Tests:scrolling()
         frame.canvasPosition[1] == 50 and frame.canvasPosition[2] == 35,
         'CanvasPosition follows input'
     )
-    frame.ScrollingDirection = 'X'
+    frame.scrollingDirection = 'X'
     ui:layout()
     self:check(
         frame.scrollY == 0 and frame.scrollX == 50 and not frame._verticalBar,

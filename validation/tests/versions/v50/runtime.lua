@@ -33,7 +33,7 @@ function Runtime:update(dt)
                     #ws.fields >= (node:isA('UICorner') and 4 or 5),
                     'Modifier properties available for ' .. node.className
                 )
-                if node:isA('UIGradient') then
+                if node:isA('Ramp') then
                     for _, field in ipairs(ws.fields) do
                         if field.key == 'colorStops' then
                             ws:openPopup(field)

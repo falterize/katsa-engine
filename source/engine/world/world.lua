@@ -158,7 +158,6 @@ function World3D:updateCameras(dt)
 end
 
 function World3D:create(className, properties, parent)
-    className = Node.aliases[className] or className
     properties = properties or {}
     if className == 'World2D' or className == 'Environment' or className == 'Shader3D' then
         parent = parent or self._node

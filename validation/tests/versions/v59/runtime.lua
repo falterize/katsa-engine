@@ -28,7 +28,7 @@ function R:update()
             'Main World2D belongs to World3D'
         )
         self:check(
-            a.world.environment:isA('EnvironmentLighting')
+            a.world.environment:isA('Environment')
                 and a.world.lighting == a.world.environment
                 and a.world.environment ~= b.world.environment,
             'Each World3D has its own EnvironmentLighting settings node'

@@ -3,7 +3,6 @@ local PropertyChanges = require('./propertyChanges')
 
 local spatialKeys =
     { position = true, rotation = true, scale = true, size = true, spatialPosition = true }
-local propertyAliases = require('./classPolicy').propertyAliases
 local ClassDefinition = {}
 
 -- Live runtime state (`class.computed[key] = {get, set}`), looked up through the base classes: a
@@ -23,12 +22,9 @@ function ClassDefinition.install(Node)
     function Node.define(name, base, registry)
         local classes = registry or Node.classes
         assert(
-            type(name) == 'string' and not classes[name] and not Node.aliases[name],
+            type(name) == 'string' and not classes[name],
             'Duplicate or invalid node class: ' .. tostring(name)
         )
-        if type(base) == 'string' then
-            base = Node.aliases[base] or base
-        end
         base = type(base) == 'string'
                 and assert(classes[base] or Node.classes[base], 'Unknown base class: ' .. base)
             or base
@@ -62,9 +58,6 @@ function ClassDefinition.install(Node)
                 end
                 if class.name == 'AnimationTrack' and key == 'priority' then
                     return instance.order
-                end
-                if propertyAliases[key] then
-                    return instance[propertyAliases[key]]
                 end
                 local observed = trackable and rawget(instance, '_observedValues')
                 if observed and observed[key] ~= nil then
@@ -124,7 +117,6 @@ function ClassDefinition.install(Node)
                 if class.name == 'AnimationTrack' and key == 'priority' then
                     key = 'order'
                 end
-                key = propertyAliases[key] or key
                 local entry = computedEntry(class, key)
                 if entry then
                     assert(entry.set, 'Property is read-only: ' .. tostring(key))

@@ -441,7 +441,7 @@ function Tests:cameraAndMixed()
     ui:draw()
     camera:destroy()
     self:check(
-        ui.camera2D == nil,
+        ui.currentCamera == nil,
         'Destroying the current Camera2D clears the active camera reference'
     )
     release()

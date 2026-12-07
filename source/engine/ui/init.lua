@@ -70,11 +70,7 @@ function UI:validateParent(node, parent)
         or Node.getClass(node.className or 'Frame', self)
     if class.modifier then
         assert(
-            (parent:isA('UINode') or parent == self.owner)
-                and (
-                    not parent.modifier
-                    or node.className == 'UIGradient' and parent:isA('UIStroke')
-                ),
+            (parent:isA('UINode') or parent == self.owner) and not parent.modifier,
             'UI modifiers require a visual UI element parent'
         )
     end
@@ -93,10 +89,7 @@ function UI:validateParent(node, parent)
                 or (
                     parent.ui == self
                     and parent:isA('UINode')
-                    and (
-                        not parent.modifier
-                        or node.className == 'UIGradient' and parent:isA('UIStroke')
-                    )
+                    and not parent.modifier
                 ),
             'CanvasGroup requires its World2D owner or another CanvasGroup'
         )

@@ -9,7 +9,7 @@ function Joints.install(Physics, Body3D)
         local classes = {
             Spherical = 'BallSocketConstraint3D',
             Revolute = 'HingeConstraint3D',
-            Prismatic = 'PrismaticConstraint3D',
+            Prismatic = 'SliderConstraint3D',
             Cylindrical = 'CylindricalConstraint3D',
             Universal = 'UniversalConstraint3D',
             Ragdoll = 'RagdollConstraint3D',

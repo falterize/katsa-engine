@@ -23,8 +23,8 @@ function R:update()
         local system = world.particles
         self:check(
             world._node.className == 'World3D'
-                and require('source.engine.nodes').getClass('RigidBody').name == 'Body3D',
-            'Canonical 3D node names and migration aliases resolve'
+                and require('source.engine.nodes').getClass('Body3D').name == 'Body3D',
+            'Canonical 3D node names resolve'
         )
         e:clear()
         e.rate = 0

@@ -1,5 +1,5 @@
 return function(test)
-    local Inputs = require('source.engine.physics.3d.constraintInputs')
+    local Inputs = require('source.engine.physics.3d.constraints.inputs')
     local owner, a, b = {}, {}, {}
     local s = Inputs.begin(owner, a, b, 'test')
     s:number(1)

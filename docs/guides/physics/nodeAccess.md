@@ -121,7 +121,7 @@ end
 
 `filter(physics, collider)` receives the physics object (`physics.node` is the node) and returns `false` to skip it. Pass an `out` table to reuse it between
 frames. The same call exists on the space (`node.physics.space:raycast(...)`); 2D also has
-`raycastAll`. The contact signals of 2D (`collisionEnter`, `collisionExit`, `collisionHit`, `triggerEnter`, `triggerExit`) and of 3D (`contactBegin`, `contactEnd`, `triggerEntered`, `triggerExited`) pass the other **node**; the 2D `event` table has `node0` / `node1`.
+`raycastAll`. The contact signals of 2D (`collisionEnter`, `collisionExit`, `collisionHit`, `triggerEnter`, `triggerExit`) and of 3D (`contactBegin`, `contactEnd`, `triggerEnter`, `triggerExit`) pass the other **node**; the 2D `event` table has `node0` / `node1`.
 
 ## The raw body
 
@@ -143,7 +143,7 @@ updates, unit conversion and interpolation. Prefer `node.physics`.
 | `node.body.raw` | `node.physics.raw` |
 | `hit.body` | `hit.node` (and `hit.node.physics`) |
 | 2D event `body0` / `body1` | `node0` / `node1` |
-| 3D `contactBegin(other)` / `triggerEntered(other)` with a physics object | `other` is the node: `other.physics` |
+| 3D `contactBegin(other)` / `triggerEnter(other)` with a physics object | `other` is the node: `other.physics` |
 
 <!-- book:nav -->
 ---

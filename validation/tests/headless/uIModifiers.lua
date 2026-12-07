@@ -107,8 +107,8 @@ local button = ui:labelButton(
     ui.content
 )
 local corner = ui:create('UICorner', { cornerRadius = 18 }, button)
-local background = ui:create('UIGradient', { target = 'Background' }, button)
-local foreground = ui:create('UIGradient', { target = 'Text' }, button)
+local background = ui:create('Ramp', { target = 'Background' }, button)
+local foreground = ui:create('Ramp', { target = 'Text' }, button)
 local border = ui:create('UIStroke', { target = 'Border', thickness = 2 }, button)
 local text = ui:create('UIStroke', { target = 'Text', thickness = 1 }, button)
 ui:layout()
@@ -152,7 +152,7 @@ check(texts == 1, 'Disabled text stroke leaves only the normal text pass')
 background.enabled = false
 ui:layout()
 check(button._backgroundGradient == nil, 'Disabled gradient clears prior layout effect')
-local replacement = ui:create('UIGradient', { target = 'Background' }, button)
+local replacement = ui:create('Ramp', { target = 'Background' }, button)
 ui:layout()
 check(
     button._backgroundGradient == replacement,
@@ -171,7 +171,7 @@ local child = ui:create(
     { width = 180, height = 50, text = 'Group', color = { 1, 1, 1, 1 } },
     group
 )
-ui:create('UIGradient', {}, child)
+ui:create('Ramp', {}, child)
 ui:create('UIStroke', { target = 'Border' }, child)
 ui:draw()
 check(group._groupCanvas ~= nil, 'Modifiers share the CanvasGroup render path')

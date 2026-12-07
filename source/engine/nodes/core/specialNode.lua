@@ -14,7 +14,7 @@ function Registry.register(world, name, definition)
     )
     assert(not world._node.destroyed, 'Cannot register types in a released World3D')
     assert(
-        not Node.classes[name] and not Node.aliases[name],
+        not Node.classes[name],
         'Custom types cannot replace global classes: ' .. name
     )
     local properties = definition.properties or {}

@@ -6,7 +6,7 @@ return function(test)
     local Tree = require('source.engine.editor.tree.traversal')
     local Renderer = require('source.engine.graphics.pipeline.renderer')
     local resources = Resources.new(require('validation.tests.fixtures.manifest'))
-    local settings = require('source.runtime.settings').create()
+    local settings = require('source.engine.graphics.lighting.defaults').create()
     settings.sky.enabled = false
     settings.fog.enabled = false
     settings.gizmos.enabled = false
@@ -122,12 +122,12 @@ return function(test)
         isTrigger = true,
     })
     local entered, exited = 0, 0
-    sensor:connect('triggerEntered', function(other)
+    sensor:connect('triggerEnter', function(other)
         if other == body then
             entered = entered + 1
         end
     end)
-    sensor:connect('triggerExited', function(other)
+    sensor:connect('triggerExit', function(other)
         if other == body then
             exited = exited + 1
         end
@@ -152,7 +152,7 @@ return function(test)
     world:updateNodes(0.01)
     world.physics:update(1 / 60)
     check(entered == 3, 'Re-enabled colliders may enter trigger volumes again')
-    sensor:connect('triggerEntered', function(other)
+    sensor:connect('triggerEnter', function(other)
         if other == nested then
             other.physics:set({ type = 'Kinematic' })
             other.physics:setCollider({ shape = 'Sphere', radius = 1 })
@@ -167,7 +167,7 @@ return function(test)
             and close(nested:getWorldPosition()[3], 80),
         'Contact-time mode/shape/teleport changes are deferred safely'
     )
-    sensor:connect('triggerEntered', function(other)
+    sensor:connect('triggerEnter', function(other)
         if other.name == 'DeleteInTrigger' then
             other:destroy()
         end
@@ -296,7 +296,7 @@ return function(test)
     ui:layout()
     check(frame._width == 140, 'Growing canvas restores original authored size')
     local fields = require('source.engine.editor.inspectors.properties')
-    for _, kind in ipairs({ 'UICorner', 'UIStroke', 'UIGradient' }) do
+    for _, kind in ipairs({ 'UICorner', 'UIStroke', 'Ramp' }) do
         local modifier = ui:create(kind, {}, frame)
         local found = false
         for _, field in ipairs(fields.list(modifier)) do
@@ -353,7 +353,7 @@ return function(test)
     data:release()
     stroke.enabled = true
     label.textTransparency = 1
-    ui:create('UIGradient', {
+    ui:create('Ramp', {
         target = 'Text',
         colorStops = {
             { time = 0, color = { 1, 1, 1 }, transparency = 1 },

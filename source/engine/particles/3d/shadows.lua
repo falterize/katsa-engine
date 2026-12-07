@@ -47,7 +47,7 @@ function S.prepare(world, camera, output)
                     local u0, v0, uw, vh =
                         require('source.engine.particles.image').uv(emitter, p, image, half * 2)
                     local bx, by, bz, upx, upy, upz =
-                        require('source.engine.particles.basis').resolve(emitter, p, camera, matrix)
+                        require('source.engine.particles.3d.basis').resolve(emitter, p, camera, matrix)
                     local rotation = p.rotation
                         + math.rad(Sequence.evaluate(ramp.bindings.rotation, t, ramp.interpolation))
                     local cos, sin = math.cos(rotation), math.sin(rotation)

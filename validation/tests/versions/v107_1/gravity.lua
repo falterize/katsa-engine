@@ -13,7 +13,7 @@ function Tests.run(tester)
     )
     local item = body(100, 100)
     item.physics:sleep()
-    ui.Gravity, ui.GravityDirection = 120, { 2, 0 }
+    ui.gravity, ui.gravityDirection = 120, { 2, 0 }
     ui:update(1 / 60)
     local x, y = physics:getGravity()
     local vx = item.physics:getLinearVelocity()
@@ -57,7 +57,7 @@ function Tests.run(tester)
         )
         local object = world:create('Body3D', { position = { 0, 10, 0 }, linearDamping = 0 })
         object.physics.raw:sleep()
-        world._node.Gravity, world._node.GravityDirection = 120, { 2, 0, 0 }
+        world._node.gravity, world._node.gravityDirection = 120, { 2, 0, 0 }
         solver:update(1 / 60)
         x, y = solver:getGravity()
         local velocity = object.physics:getVelocity()

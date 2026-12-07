@@ -80,7 +80,7 @@ function Tests.run(tester)
         end
         local geometry, skin, objectCount = owner.geometry, owner.skin, #scene.world.objects
         tester:check(
-            owner.MaxBoneInfluences == 8 and owner.BonePaletteLimit == 32,
+            owner.maxBoneInfluences == 8 and owner.bonePaletteLimit == 32,
             backend .. ': mesh limits preserve the full imported rig by default'
         )
         tester:check(
@@ -91,12 +91,12 @@ function Tests.run(tester)
         local ok =
             Properties.set(scene, owner, { key = 'maxBoneInfluences', kind = 'number' }, '1.5')
         tester:check(
-            not ok and owner.MaxBoneInfluences == 8,
+            not ok and owner.maxBoneInfluences == 8,
             'Fractional influence limits are rejected'
         )
         scene.demo.hud.visible = false
         capture(scene, backend .. '-skin-full')
-        owner.MaxBoneInfluences, owner.BonePaletteLimit = 1, 8
+        owner.maxBoneInfluences, owner.bonePaletteLimit = 1, 8
         scene:draw()
         tester:check(
             owner.geometry ~= geometry and owner.skinDrawCount > 1,
@@ -128,7 +128,7 @@ function Tests.run(tester)
         scene.world.debug.wireframe = false
         capture(scene, backend .. '-skin-one')
         local oldBatch = owner._skinLimits.batches[1].geometry
-        owner.MaxBoneInfluences, owner.BonePaletteLimit = 8, 1
+        owner.maxBoneInfluences, owner.bonePaletteLimit = 8, 1
         Limits.prepare(scene.world)
         tester:check(
             owner.effectiveBonePaletteLimit > 1 and owner.effectiveBonePaletteLimit <= 32,
@@ -140,7 +140,7 @@ function Tests.run(tester)
             leased = leased or item == oldBatch.mesh
         end
         tester:check(not leased, 'Replacing a skin variant releases its previous GPU geometry')
-        owner.MaxBoneInfluences, owner.BonePaletteLimit = 8, 32
+        owner.maxBoneInfluences, owner.bonePaletteLimit = 8, 32
         scene:draw()
         tester:check(
             owner.geometry == geometry
@@ -183,13 +183,13 @@ function Tests.run(tester)
             'Moving light projections refresh without waiting for the maintenance clock'
         )
         if backend == 'jolt' then
-            owner.MaxBoneInfluences, owner.BonePaletteLimit = 1, 8
+            owner.maxBoneInfluences, owner.bonePaletteLimit = 1, 8
             require('validation.tests.versions.v106_6.stareShooter').extendedDepth(tester, scene)
             tester:check(
                 owner.skinDrawCount > 1 and scene.renderer.depthPrepassActive,
                 'Reduced split skins render through an active depth prepass'
             )
-            owner.MaxBoneInfluences, owner.BonePaletteLimit = 8, 32
+            owner.maxBoneInfluences, owner.bonePaletteLimit = 8, 32
             scene:draw()
         end
         scene.demo.hud.visible = true

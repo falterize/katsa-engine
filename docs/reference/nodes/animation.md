@@ -191,7 +191,7 @@ Base class and inherited properties: [Node](core.md#node).
 | `interpolation` | string | `Linear` | — | Easing between start and goal. *Shown when the node state allows it.* |
 | `layerGroup` | string | `Default` | `Default`, `Player`, `SceneCamera` | Named visibility group chosen from the scene matrix. Legacy internal mask: camera.layers and shadow masks test shared bits. Not a physics collision group. Example: 1, 2 or 3 (both). *Shown when the node state allows it.* |
 | `mode` | string | `Static` | `Static`, `Animated` | Operating mode. |
-| `offset` | udim2 | `{0, 0, 0, 0}` | — | BillboardUI anchor translation on support-local X/Y/Z axes, in world units. UIGradient instead uses UDim2: Scale relative to the content area plus pixels. *Shown when the node state allows it.* |
+| `offset` | udim2 | `{0, 0, 0, 0}` | — | BillboardUI anchor translation on support-local X/Y/Z axes, in world units. Ramp instead uses UDim2: Scale relative to the content area plus pixels. *Shown when the node state allows it.* |
 | `playbackTime` | number | `1` | 0.0001… | Duration of one pass in seconds. *Shown when `mode` = `Animated`.* |
 | `playing` | boolean | `false` | — | Whether it is playing. *Shown when `mode` = `Animated`.* |
 | `points` | table | `{<table>, <table>}` | — | Polygon points in local coordinates. |

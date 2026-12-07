@@ -5,18 +5,9 @@ local V = require('../../core.validate')
 
 local Lighting = {}
 
--- Accepts the legacy boolean `unlit` that scenes used to author. It is converted once, when the
--- node is created, and never stored: renderers read lightInfluence only.
+-- Fills `lightInfluence` with the class default when the node does not author it.
 -- `default` is the class default (1 for meshes, 0 for decals, particles and ribbons).
 function Lighting.normalize(node, default)
-    -- Plain reads: tracked nodes keep authored values outside rawget.
-    local legacy = node.unlit
-    if legacy ~= nil then
-        if node.lightInfluence == nil then
-            node.lightInfluence = legacy and 0 or 1
-        end
-        node.unlit = nil
-    end
     if node.lightInfluence == nil then
         node.lightInfluence = default
     end

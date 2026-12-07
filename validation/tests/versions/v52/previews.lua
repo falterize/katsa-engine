@@ -32,7 +32,7 @@ function Preview:update()
             self.scene.demo.directionalShadow.enabled = true
         elseif stage[1] == 'uiGallery' then
             for _, node in ipairs(self.scene.demo.root:getDescendants()) do
-                if node:isA('UIGradient') and node.target == 'Text' then
+                if node:isA('Ramp') and node.target == 'Text' then
                     for _, stop in ipairs(node.colorStops) do
                         stop.transparency = 1
                     end

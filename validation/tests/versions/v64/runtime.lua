@@ -89,8 +89,8 @@ function T:update()
             'Rig scene uses cached palettes/envelopes without CPU geometry expansion'
         )
         local mesh = multi.objects[1]
-        multi.root.Transparency = 0.5
-        mesh.Transparency = 0.4
+        multi.root.transparency = 0.5
+        mesh.transparency = 0.4
         scene.world:updateObject(mesh)
         self:check(
             math.abs(mesh._renderOpacity - 0.3) < 1e-6 and mesh.transparency == 0.4,
@@ -117,15 +117,15 @@ function T:update()
             mesh._surfaceAppearance == appearance,
             'Mesh resolves its child surface material'
         )
-        appearance.Enabled = false
+        appearance.enabled = false
         scene.world:updateObject(mesh)
         self:check(
             mesh._surfaceAppearance == nil,
             'Disabled surface restores the previous mesh material'
         )
-        appearance.Enabled = true
-        multi.root.Transparency = 0
-        mesh.Transparency = 0
+        appearance.enabled = true
+        multi.root.transparency = 0
+        mesh.transparency = 0
         scene:update(0.02, 0.02)
         self.capture = 'surface'
     elseif self.frame == 2 then
@@ -134,7 +134,7 @@ function T:update()
             mesh._surfaceAppearance.normalMap ~= '' and self.scene.renderer.stats.objects > 0,
             'Surface normal/roughness/metal/emission shaders render'
         )
-        self.scene.demo.multi.root.Transparency = 1
+        self.scene.demo.multi.root.transparency = 1
         self.scene:update(0.02, 0.02)
         self.scene.world:updateObject(self.scene.demo.multi.objects[1])
         self:check(
@@ -146,7 +146,7 @@ function T:update()
         self:check(
             scene.model.animator == nil
                 and scene.model.controller
-                and scene.model.legacyTrack.Playing,
+                and scene.model.legacyTrack.playing,
             'Rigid animation still plays without an Animator node'
         )
     elseif self.frame == 4 then

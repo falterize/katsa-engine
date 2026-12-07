@@ -38,7 +38,7 @@ function Preview:update()
             ws:toggle(true)
             ws:update(0.3)
             for _, node in ipairs(self.scene.demo.root:getDescendants()) do
-                if node:isA(entry[1] == 'gradient' and 'UIGradient' or 'UICorner') then
+                if node:isA(entry[1] == 'gradient' and 'Ramp' or 'UICorner') then
                     ws:select(node)
                     if entry[1] == 'gradient' then
                         for _, field in ipairs(ws.fields) do

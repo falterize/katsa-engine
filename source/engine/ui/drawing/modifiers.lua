@@ -20,13 +20,13 @@ function Modifiers.bindGradient(ui, node, target, override)
     if not gradient then
         return
     end
-    assert(not node.material, 'UIGradient and custom material cannot target the same element')
+    assert(not node.material, 'Ramp and custom material cannot target the same element')
     local g = katsa.graphics
     ui.gradientShader = ui.gradientShader
         or ui.resources:own((Programs.compile('assets/shaders/engine/uiGradient.glsl')))
     local shader = ui.gradientShader
     local stops = gradient:gradientStops()
-    assert(Array.is(stops) and #stops >= 2 and #stops <= 16, 'UIGradient requires 2..16 colorStops')
+    assert(Array.is(stops) and #stops >= 2 and #stops <= 16, 'Ramp requires 2..16 colorStops')
     local colors, times = gradient._colors or {}, gradient._times or {}
     gradient._colors, gradient._times = colors, times
     local previous = -1

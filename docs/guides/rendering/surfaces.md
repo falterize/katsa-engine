@@ -59,7 +59,7 @@ Size UDim2 defaults to filling the selected face. Match CanvasSize aspect ratio
 to physical Size to avoid stretched glyphs. CanvasSize is UDim2 relative to
 physical Size times canvasPixelsPerUnit, with pixel offsets. Pixel-only CanvasSize
 keeps authored layout stable. UI coordinates stay logical canvas pixels. UDim2, anchors,
-relative modes, rich/scaled text, CanvasGroup, UICorner, UIGradient and both
+relative modes, rich/scaled text, CanvasGroup, UICorner, Ramp and both
 UIStroke targets use the shared UI path. The plane clips canvas overflow rather
 than silently resizing the physical surface. Canvas resolution/density is capped
 by the device/maximum texture size and refreshes only for UI changes or density.
@@ -89,7 +89,7 @@ local tile = world:create('Mesh3D', {
     size = { 30, 1, 30 },
     texture = 'white',
 })
-world:create('Decal', {
+world:create('Decal3D', {
     name = 'Litter',
     face = 'Top',
     image = 'assets/textures/ui/litter.png',
@@ -109,7 +109,7 @@ imageRotation is degrees; color is normalized RGB; transparency is 0..1.
 Transparent texels reveal the parent. See the UI layout guide for units, transform
 order and the physical repetition versus region-grid resize examples.
 
-lightInfluence defaults to 0 (unlit; the old boolean `unlit` is still accepted when a node is created). With lightInfluence above 0 the existing lights, ambient and shadow
+lightInfluence defaults to 0 (unlit). With lightInfluence above 0 the existing lights, ambient and shadow
 receiver shader apply; lit decals contribute receiver bounds/light relevance even
 if the parent does not receive shadows. Decals do not cast separate shadows.
 onTop, visible, maxDistance, zIndex, doubleSided and local transforms follow the

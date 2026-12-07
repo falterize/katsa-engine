@@ -1,6 +1,5 @@
--- One module per constraint family. Each module returns { name, kind, category, aliases? }.
--- `kind` selects the solver joint; extra class names in `aliases` behave identically and exist
--- so earlier scenes keep loading.
+-- One module per constraint family. Each module returns { name, kind, category }.
+-- `kind` selects the solver joint.
 local Node = require('source.engine.nodes.core.baseNode')
 
 local modules = {
@@ -33,9 +32,6 @@ function Types.register(base)
         local definition = require('source.engine.nodes.physics.3d.constraintTypes.' .. module)
         define(definition.name, definition.kind, definition)
         Types.list[#Types.list + 1] = definition.name
-        for _, alias in ipairs(definition.aliases or {}) do
-            define(alias, definition.kind, definition)
-        end
     end
 end
 

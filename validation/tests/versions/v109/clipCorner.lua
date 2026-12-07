@@ -49,7 +49,7 @@ end
 -- a UICorner child rounds that cut. Reads the canvas after `refresh`.
 local function renderPanel(class, clip)
     local World3D = require('source.engine.world.world')
-    local settings = require('source.runtime.settings').create()
+    local settings = require('source.engine.graphics.lighting.defaults').create()
     local resources = Resources.new(require('validation.tests.fixtures.manifest'))
     local world = World3D.new(resources, settings)
     local camera = world:addCamera()
