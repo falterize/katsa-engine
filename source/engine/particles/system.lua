@@ -8,19 +8,7 @@ local Brightness = require('../components.rendering.brightness')
 local Settings = require('./settings')
 
 local S = {}
-S.__index = function(self, key)
-    if Settings.keys[key] then
-        return self.settings[key]
-    end
-    return S[key]
-end
-S.__newindex = function(self, key, value)
-    if Settings.keys[key] then
-        self.settings[key] = value
-    else
-        rawset(self, key, value)
-    end
-end
+S.__index = S
 
 function S.new(world, dimension)
     return setmetatable({
@@ -216,7 +204,7 @@ function S:emit(e, count)
     local allowed = math.min(
         count,
         math.max(0, math.floor(e.maxParticles) - #e.particles),
-        math.max(0, self.maxParticles - total)
+        math.max(0, self.settings.maxParticles - total)
     )
     if e._seed ~= e.seed then
         e:setSeed(e.seed)
@@ -230,19 +218,19 @@ function S:emit(e, count)
 end
 
 function S:update(dt)
-    V.number(self.maxParticles, 'Particles.maxParticles', 0, 16384)
-    V.number(self.collisionBudget, 'Particles.collisionBudget', 0, 1024)
-    V.number(self.maxSteps, 'Particles.maxSteps', 1, 8)
+    V.number(self.settings.maxParticles, 'Particles.maxParticles', 0, 16384)
+    V.number(self.settings.collisionBudget, 'Particles.collisionBudget', 0, 1024)
+    V.number(self.settings.maxSteps, 'Particles.maxSteps', 1, 8)
     assert(
-        self.maxSteps % 1 == 0 and self.collisionBudget % 1 == 0,
+        self.settings.maxSteps % 1 == 0 and self.settings.collisionBudget % 1 == 0,
         'Particle budgets require integer values'
     )
-    V.vector(self.wind, 'Particles.wind', self.dimension)
+    V.vector(self.settings.wind, 'Particles.wind', self.dimension)
     if dt <= 0 then
         return
     end
     local start = katsa.timer.getTime()
-    self.accumulator = math.min(self.accumulator + dt, self.fixedDelta * self.maxSteps)
+    self.accumulator = math.min(self.accumulator + dt, self.settings.fixedDelta * self.settings.maxSteps)
     self.stats.collisionQueries, self.stats.steps = 0, 0
     local camera
     if self.dimension == 2 then
@@ -269,14 +257,14 @@ function S:update(dt)
             self.stats.pausedEmitters = self.stats.pausedEmitters + 1
         end
     end
-    while self.accumulator >= self.fixedDelta do
-        self.accumulator = self.accumulator - self.fixedDelta
+    while self.accumulator >= self.settings.fixedDelta do
+        self.accumulator = self.accumulator - self.settings.fixedDelta
         self.stats.steps = self.stats.steps + 1
         -- Rotate emitter order so the shared collision budget does not always favor emitter #1.
         local n = #self.emitters
         self.cursor = n > 0 and ((self.cursor or 0) % n) + 1 or 1
         for j = 0, n - 1 do
-            Sim.step(self, self.emitters[(self.cursor + j - 1) % n + 1], self.fixedDelta)
+            Sim.step(self, self.emitters[(self.cursor + j - 1) % n + 1], self.settings.fixedDelta)
         end
     end
     self.stats.live = 0

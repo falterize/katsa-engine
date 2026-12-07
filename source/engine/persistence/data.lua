@@ -95,18 +95,6 @@ function Data:exists(filename)
     return self.files:exists(filename)
 end
 
-function Data:load(slot)
-    return self.store:read(slot)
-end
-
-function Data:save(slot, value)
-    return self.store:write(slot, value)
-end
-
-function Data:remove(slot)
-    return self.store:remove(slot)
-end
-
 function Data:settings(file, options)
     if type(file) == 'table' or file == nil then
         assert(options == nil, 'Use settings(options) or settings(filename, options)')
@@ -136,25 +124,8 @@ function Data:listDirectories(path)
     return self.files:listDirectories(path)
 end
 
--- Compatibility entry points preserve raw bytes regardless of the extension.
-function Data:readFile(path)
-    return self.files:read(path)
-end
-
-function Data:writeFile(path, bytes)
-    return self.files:write(path, bytes)
-end
-
-function Data:fileExists(path)
-    return self.files:exists(path)
-end
-
 function Data:listFiles(directory, recursive)
     return self.files:list(directory, recursive)
-end
-
-function Data:removeFile(path)
-    return self.files:remove(path)
 end
 
 function Data:openFile(path, mode)

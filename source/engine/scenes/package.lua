@@ -37,7 +37,7 @@ local function mountArchive(source)
         data and data.typeOf and data:typeOf('FileData'),
         'Scene source must be a directory, archive path or FileData'
     )
-    local hash = katsa.data.encode('string', 'hex', katsa.data.hash('sha256', data))
+    local hash = katsa.data.encode('hex', katsa.data.hash('sha256', data))
     local entry = mounts[hash]
     if not entry then
         local mount = '_scenePackages/' .. hash

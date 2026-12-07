@@ -52,7 +52,7 @@ function T:draw()
         scene.renderer.shadows.nextUpdate = -1
         scene.renderer:draw(scene.world, scene.camera, 10, true)
         local data = scene.renderer.canvas:newImageData()
-        local digest = katsa.data.encode('string', 'hex', katsa.data.hash('sha256', data:getString()))
+        local digest = katsa.data.encode('hex', katsa.data.hash('sha256', data:getString()))
         data:release()
         print('FRAME ' .. zone .. ' ' .. digest)
     end

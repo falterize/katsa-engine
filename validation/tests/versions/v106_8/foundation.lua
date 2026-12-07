@@ -239,14 +239,14 @@ function Tests.starter(tester)
     local retired = setmetatable({ scene }, { __mode = 'v' })
     local resources = scene.resources
     local shared = scene.data:scope('validation-scene-transfer-v1068')
-    assert(shared:save('transfer', { value = 73 }))
+    assert(shared:write('transfer', { value = 73 }))
     local menu = assert(tester.manager:switch(Application.new, 'menu'))
     tester:check(
         menu.data == tester.manager.data
-            and menu.data:scope('validation-scene-transfer-v1068'):load('transfer').value == 73,
+            and menu.data:scope('validation-scene-transfer-v1068'):read('transfer').value == 73,
         'A different interface scene reads data saved by the standalone gameplay scene'
     )
-    assert(shared:remove('transfer'))
+    assert(shared:delete('transfer'))
     tester:check(resources.released, 'Standalone scene teardown releases its resource scope')
     tester:check(
         #tester.manager.journal.entries == journalCount,

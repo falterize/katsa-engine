@@ -80,10 +80,10 @@ function Test:update()
         e.gravityScale = 0
         e.drag = 0
         e.collisionEnabled = true
-        system.collisionBudget = 0
+        system.settings.collisionBudget = 0
         system:update(0.06)
         self:check(p.y < 0, 'Particle crosses floor during an intentionally deferred query')
-        system.collisionBudget = 1
+        system.settings.collisionBudget = 1
         system:update(0.02)
         self:check(
             p.y >= 0 and p.vy > 0,
@@ -262,7 +262,7 @@ function Test:update()
         local scene = self:load('models')
         scene:update(0.1, 0.1)
         self:check(
-            scene.model.legacyTrack.playing,
+            scene.modelTrack.playing,
             'Legacy rigid-node GLB example still plays through Animator'
         )
     elseif self.frame == 5 then

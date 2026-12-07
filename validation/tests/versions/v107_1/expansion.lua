@@ -42,7 +42,7 @@ function Tests.run(tester)
         offscreenBehavior = 'Simulate',
     })
     tester:check(
-        ui.particles.maxParticles == 2048 and ui.particles.settings == ui.environment.particles,
+        ui.particles.settings.maxParticles == 2048 and ui.particles.settings == ui.environment.particles,
         'Particle system adopts the existing Environment settings table'
     )
     tester:check(
@@ -55,7 +55,7 @@ function Tests.run(tester)
     tester:check(
         e.liveCount == 3
             and e.particles[1].y >= 5
-            and ui.particles.stats.collisionQueries <= ui.particles.collisionBudget,
+            and ui.particles.stats.collisionQueries <= ui.particles.settings.collisionBudget,
         '2D particles sweep against Box2D geometry with the shared query budget'
     )
     local age = e.particles[1].age

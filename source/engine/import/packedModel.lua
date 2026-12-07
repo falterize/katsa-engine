@@ -58,7 +58,7 @@ function Packed.write(model, source, destination)
         local format = '< ' .. string.rep('f', vertexFloats)
         local rows, envelopes = {}, {}
         for j, v in ipairs(vertices) do
-            rows[j] = katsa.data.pack('string', format, unpack(v))
+            rows[j] = katsa.data.pack(format, unpack(v))
             if part.palette then
                 for k = 1, part.geometry.eightWeights and 8 or 4 do
                     local influenceOffset = k > 4 and 4 or 0
@@ -93,7 +93,7 @@ function Packed.write(model, source, destination)
     end
     local data = JSON.encode(header)
     local file = assert(io.open(destination, 'wb'))
-    file:write('KMC1', katsa.data.pack('string', '<I4', #data), data, table.concat(payload))
+    file:write('KMC1', katsa.data.pack('<I4', #data), data, table.concat(payload))
     file:close()
 end
 

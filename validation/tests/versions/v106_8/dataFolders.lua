@@ -10,7 +10,7 @@ function Tests.run(tester)
     local extra = shooter:scope('extra')
     local direct = root:scope('shooter/extra')
     for _, path in ipairs(root:listFiles('', true)) do
-        assert(root:removeFile(path))
+        assert(root:delete(path, { format = 'binary' }))
     end
     tester:check(
         extra.name == direct.name and extra.store.root == direct.store.root,
@@ -173,12 +173,12 @@ function Tests.run(tester)
         'The optional old settings wrapper interoperates with the unified document API'
     )
     local Saves = require('game.scenes.starterGame.scripts.data.saves')
-    assert(extra:save('legacy-progress', { score = 55 }))
+    assert(extra:write('legacy-progress', { score = 55 }))
     local imported = assert(Saves.read(extra, 'imported.json', 'legacy-progress'))
     tester:check(
         imported.score == 55
             and extra:read('imported.json').score == 55
-            and extra:load('legacy-progress').score == 55,
+            and extra:read('legacy-progress').score == 55,
         'Starter migration copies an old slot to a named document without deleting its source'
     )
     assert(extra:write('imported.json', { score = 80 }))
@@ -187,7 +187,7 @@ function Tests.run(tester)
         'An existing named document is never replaced by an older Starter slot'
     )
     for _, path in ipairs(root:listFiles('', true)) do
-        assert(root:removeFile(path))
+        assert(root:delete(path, { format = 'binary' }))
     end
     tester:check(
         #root:listFiles('', true) == 0,

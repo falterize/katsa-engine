@@ -58,7 +58,7 @@ end
 
 local float4, float8 = ffi.new('float[1]'), ffi.new('double[1]')
 
-function M.pack(container, fmt, ...)
+function M.pack(fmt, ...)
     local out, args = {}, { ... }
     local index = 1
     for _, item in ipairs(parse(fmt)) do
@@ -93,7 +93,7 @@ function M.pack(container, fmt, ...)
         elseif kind == 'string' then
             local value = args[index]
             index = index + 1
-            local header = M.pack('string', (little and '<' or '>') .. 'I' .. size, #value)
+            local header = M.pack((little and '<' or '>') .. 'I' .. size, #value)
             out[#out + 1] = header .. value
         elseif kind == 'zero' then
             out[#out + 1] = args[index] .. '\0'

@@ -174,12 +174,11 @@ simultaneous writers and filesystem power-loss durability are outside this API.
 
 Old extensionless slots remain supported: `read('progress')` / `write('progress',
 table)` use the previous `progress.a.json` / `progress.b.json` convention. Prefer
-explicit filenames in new code. `save/load/remove`, `writeFile/readFile/removeFile`
-and `fileExists` remain compatibility entry points. The latter file methods always
-handle original bytes, regardless of extension. Raw files live under `saves/<scope>`
-only; the former `files/<scope>` root is no longer read.
+explicit filenames in new code. To handle the original bytes of a file regardless of its
+extension, pass `{ format = 'binary' }` to `read`, `write` and `delete`. Raw files live under
+`saves/<scope>` only; the former `files/<scope>` root is no longer read.
 
-The old `settings` wrapper is optional compatibility support for dirty tracking:
+The `settings` wrapper is optional support for dirty tracking:
 `data:settings('settings.json', options)` or `data:settings({ file = 'settings.json',
 defaults = {...} })`. It offers get/set/save, but is not needed for preferences.
 The Starter uses ordinary tables and the common read/write API. Its scene-owned

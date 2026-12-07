@@ -52,6 +52,10 @@ value-type API used by scenes and both backends) and the field names of `math/ve
 | `model:play(index)` and `legacyTrack` | `model.animator:load(index)` and `track:play()` |
 | `Game.new(manager, zone, sampleType, options)` sample type and `prepareSample` | `Game.new(manager, zone, options)` |
 | Ramp stop RGBA colours | `colorStops` with an RGB `color` and `transparency` |
+| `katsa.data.encode/decode/decompress/pack` `container` argument | `katsa.data.encode('hex', data)` |
+| Particle system `wind`, `maxParticles`, `collisionBudget`, `fixedDelta`, `maxSteps` accessors | `system.settings.<name>` (the shared `environment.particles` table) |
+| `persistence/data.lua` `save/load/remove` | `write/read/delete` |
+| `persistence/data.lua` `readFile/writeFile/fileExists/removeFile` | `read/write/delete` with `{ format = 'binary' }`, and `exists` |
 
 ## Still present, kept on purpose
 
@@ -66,11 +70,9 @@ of them should go anyway.
 | `scrollX`, `scrollY` of ScrollFrame next to `canvasPosition` | the scroll offset | `scrollX/scrollY` are the scroll API (`ui:scrollBy`, inertia, scrollbars) |
 | `ui:font(size)` (`ui/init.lua`) | a font sized in logical units | used by the orientation debug overlay and native-graphics drawing; text nodes use `ui:rasterFont` |
 | `Ramp.interpolation` | default curve mode for the goals of a Ramp that have no `points.interpolation` | evaluation default, hidden in the inspector |
-| particle system `maxParticles`, `wind`, ... | direct accessors of the shared `environment.particles` table | internal write-through to one table |
-| `katsa.data.encode/decode/compress/decompress(container, format, data)` | the `container` argument (`'string'`) | the signature of the data API |
-| `persistence/data.lua` | `save/load/remove` (versioned slots), `readFile/writeFile/fileExists/removeFile` (raw bytes, errors raise), `settings(...)` wrapper, `directory()` | different semantics from `read/write/exists/delete` (which return `nil, error`) and used by tests and tools |
+| `persistence/data.lua` | `settings(...)` wrapper (dirty-tracking preferences object), `directory()` | a real feature with its own module, not a duplicate of `read/write` |
 | `ui/init.lua` | world-space UI keeps a flattened visual hierarchy | design decision |
-| `runtime/startup.lua` | collection-only adapters (demo scene factory, migration hook, test registry) | by design, not copied into a new game |
+| `runtime/startup.lua` | the dev host / collection entry: test registry, `--physics-oimo`, `--physics-jolt`, `--hot-reload` | not an alias, startup flags of the collection |
 | `scenes/sceneCamera.lua` | read-only `scene.camera` | the documented way to read the current camera |
 | `animation/rampLayout.lua` | the key `'points'` for the primary stop set (was `'legacy'`) | an internal cache key |
 

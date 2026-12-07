@@ -7,10 +7,10 @@ function Tests.run(tester)
     local shared = tester.manager.data:scope('validation-shared-v1068', {
         defaults = { score = 0 },
     })
-    assert(shared:remove('progress'))
-    assert(shared:save('progress', { score = 42, flags = { unlocked = true } }))
+    assert(shared:delete('progress'))
+    assert(shared:write('progress', { score = 42, flags = { unlocked = true } }))
     local restarted = Data.new('validation-shared-v1068')
-    local loaded = assert(restarted:load('progress'))
+    local loaded = assert(restarted:read('progress'))
     tester:check(
         loaded.score == 42 and loaded.flags.unlocked,
         'A fresh data service reads committed data from another scene or application session'
@@ -29,17 +29,17 @@ function Tests.run(tester)
             end,
         },
     })
-    local migrated, metadata = updated:load('progress')
+    local migrated, metadata = updated:read('progress')
     tester:check(
         migrated.score == 42 and migrated.level == 1 and metadata.migrated,
         'Updated game code can migrate the same persistent slot without changing its identity'
     )
     local isolated = Data.new('validation-isolated-v1068', { defaults = { score = -1 } })
     tester:check(
-        isolated:load('progress').score == -1,
+        isolated:read('progress').score == -1,
         'Different named data scopes never share a progress slot'
     )
-    assert(shared:remove('progress'))
+    assert(shared:delete('progress'))
 
     local files = Data.new('validation-files-v1068', { maxFileBytes = 128 })
     for _, path in ipairs({
@@ -48,42 +48,42 @@ function Tests.run(tester)
         'stream/log.txt',
         '.metadata',
     }) do
-        assert(files:removeFile(path))
+        assert(files:delete(path, { format = 'binary' }))
     end
     local binary = '\0\255\1saved\0bytes\n'
     tester:check(
-        files:writeFile('profiles/player.bin', binary),
+        files:write('profiles/player.bin', binary, { format = 'binary' }),
         'Binary files keep their original bytes and extension'
     )
     tester:check(
-        Data.new('validation-files-v1068'):readFile('profiles/player.bin') == binary,
+        Data.new('validation-files-v1068'):read('profiles/player.bin', { format = 'binary' }) == binary,
         'File data is shared across independent service instances'
     )
     tester:check(
-        files:writeFile('text/config.ini', 'volume=0.5\n')
-            and files:readFile('text/config.ini') == 'volume=0.5\n',
+        files:write('text/config.ini', 'volume=0.5\n', { format = 'binary' })
+            and files:read('text/config.ini', { format = 'binary' }) == 'volume=0.5\n',
         'Text files round-trip without JSON wrapping'
     )
     local bytes = katsa.data.newByteData('revision-2\0')
-    assert(files:writeFile('profiles/player.bin', bytes))
+    assert(files:write('profiles/player.bin', bytes, { format = 'binary' }))
     bytes:release()
     tester:check(
-        files:readFile('profiles/player.bin') == 'revision-2\0',
+        files:read('profiles/player.bin', { format = 'binary' }) == 'revision-2\0',
         'katsa Data objects can be written as raw files'
     )
     local primary = files:filePath('profiles/player.bin')
     tester:check(
-        not files:writeFile('profiles', 'not a directory')
-            and files:fileExists('profiles/player.bin'),
+        not files:write('profiles', 'not a directory', { format = 'binary' })
+            and files:exists('profiles/player.bin'),
         'File writes cannot replace a data directory'
     )
     assert(katsa.filesystem.remove(primary))
-    local recovered, recovery = files:readFile('profiles/player.bin')
+    local recovered, recovery = files:read('profiles/player.bin', { format = 'binary' })
     tester:check(
-        recovered == binary and recovery.recovered and files:fileExists('profiles/player.bin'),
+        recovered == binary and recovery.recovered and files:exists('profiles/player.bin'),
         'An interrupted raw-file publication can read the retained backup'
     )
-    assert(files:writeFile('profiles/player.bin', 'committed'))
+    assert(files:write('profiles/player.bin', 'committed', { format = 'binary' }))
     local fs = {}
     for key, value in pairs(katsa.filesystem) do
         fs[key] = value
@@ -96,8 +96,8 @@ function Tests.run(tester)
     end
     local failing = Data.new('validation-files-v1068', { filesystem = fs })
     tester:check(
-        not failing:writeFile('profiles/player.bin', 'uncommitted')
-            and files:readFile('profiles/player.bin') == 'committed',
+        not failing:write('profiles/player.bin', 'uncommitted', { format = 'binary' })
+            and files:read('profiles/player.bin', { format = 'binary' }) == 'committed',
         'A failed raw-file commit restores the existing published file'
     )
     local stream = assert(files:openFile('stream/log.txt', 'w'))
@@ -108,31 +108,31 @@ function Tests.run(tester)
     assert(stream:flush())
     assert(stream:close())
     tester:check(
-        files:readFile('stream/log.txt') == 'first\nsecond\n',
+        files:read('stream/log.txt', { format = 'binary' }) == 'first\nsecond\n',
         'Streaming handles support explicit write, append, flush and close'
     )
-    assert(files:writeFile('.metadata', 'ok'))
+    assert(files:write('.metadata', 'ok', { format = 'binary' }))
     local listing = assert(files:listFiles('', true))
     tester:check(
         #listing == 4 and listing[1] == '.metadata',
         'Sorted recursive listings hide temporary files and deduplicate backup generations'
     )
     tester:check(
-        not files:writeFile('../escape.bin', 'x')
-            and not files:writeFile('C:/escape.bin', 'x')
-            and not files:writeFile('CON.txt', 'x')
-            and not files:writeFile('file.BAK', 'x'),
+        not files:write('../escape.bin', 'x', { format = 'binary' })
+            and not files:write('C:/escape.bin', 'x', { format = 'binary' })
+            and not files:write('CON.txt', 'x', { format = 'binary' })
+            and not files:write('file.BAK', 'x', { format = 'binary' }),
         'File paths reject traversal, absolute paths, reserved devices and recovery names'
     )
     tester:check(
-        not files:writeFile('oversized.bin', string.rep('x', 129)),
+        not files:write('oversized.bin', string.rep('x', 129), { format = 'binary' }),
         'Whole-file operations enforce their configured memory limit'
     )
     for _, path in ipairs(listing) do
-        assert(files:removeFile(path))
+        assert(files:delete(path, { format = 'binary' }))
     end
     tester:check(
-        #files:listFiles('', true) == 0 and not files:fileExists('profiles/player.bin'),
+        #files:listFiles('', true) == 0 and not files:exists('profiles/player.bin'),
         'Explicit removal clears raw data and companion recovery files'
     )
 end

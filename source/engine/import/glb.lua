@@ -17,7 +17,7 @@ function GLB.load(path, resources)
         local dir = path:match('^(.*[/])') or ''
         local uri = assert(document.buffers[1].uri, 'glTF buffer URI is required')
         local binary = uri:match('^data:')
-                and katsa.data.decode('string', 'base64', uri:match(',([%s%S]+)$'))
+                and katsa.data.decode('base64', uri:match(',([%s%S]+)$'))
             or assert(katsa.filesystem.read(dir .. uri), 'Missing glTF binary buffer')
         assert(#document.buffers == 1, 'Combine glTF buffers before import')
         return GLB.decode(document, binary, path, resources)

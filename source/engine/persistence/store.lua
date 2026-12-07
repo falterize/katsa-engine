@@ -21,7 +21,7 @@ local function defaults(data, fallback)
 end
 
 local function checksum(payload)
-    return katsa.data.encode('string', 'hex', katsa.data.hash('sha256', payload))
+    return katsa.data.encode('hex', katsa.data.hash('sha256', payload))
 end
 
 function Store.new(namespace, options)

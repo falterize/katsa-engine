@@ -121,7 +121,7 @@ function Archive.read(source)
     )
     local name = data:getFilename():lower()
     if name:match('%.tar%.gz$') or name:match('%.tgz$') then
-        return tarToZip(katsa.data.decompress('string', 'gzip', data))
+        return tarToZip(katsa.data.decompress('gzip', data))
     elseif name:match('%.tar$') then
         return tarToZip(data:getString())
     end

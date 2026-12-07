@@ -64,7 +64,7 @@ function T:draw()
                     encoded:release()
                 end
                 local digest =
-                    katsa.data.encode('string', 'hex', katsa.data.hash('sha256', image:getString()))
+                    katsa.data.encode('hex', katsa.data.hash('sha256', image:getString()))
                 image:release()
                 print('FRAME ' .. zone .. ' ' .. frame .. ' ' .. digest)
                 if zone == 'animationPhysicsLab' then
@@ -110,9 +110,7 @@ function T:draw()
                     print(
                         'PHYSICS',
                         frame,
-                        katsa.data.encode(
-                            'string',
-                            'hex',
+                        katsa.data.encode('hex',
                             katsa.data.hash('sha256', table.concat(numbers, ','))
                         )
                     )
@@ -125,9 +123,7 @@ function T:draw()
                     print(
                         'SKELETON',
                         frame,
-                        katsa.data.encode(
-                            'string',
-                            'hex',
+                        katsa.data.encode('hex',
                             katsa.data.hash('sha256', table.concat(numbers, ','))
                         )
                     )
@@ -140,9 +136,7 @@ function T:draw()
                     print(
                         'MESHES',
                         frame,
-                        katsa.data.encode(
-                            'string',
-                            'hex',
+                        katsa.data.encode('hex',
                             katsa.data.hash('sha256', table.concat(numbers, ','))
                         )
                     )
@@ -153,9 +147,7 @@ function T:draw()
                             local canvas = kind == 'world' and view.world.renderer.canvas
                                 or view.world.overlayCanvas
                             local image = canvas:newImageData()
-                            local hash = katsa.data.encode(
-                                'string',
-                                'hex',
+                            local hash = katsa.data.encode('hex',
                                 katsa.data.hash('sha256', image:getString())
                             )
                             image:release()

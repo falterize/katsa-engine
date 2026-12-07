@@ -45,10 +45,9 @@ local function base64decode(text)
     return table.concat(out)
 end
 
--- container is accepted for API compatibility; only 'string' is produced.
-function M.encode(container, format_, data)
+-- Encodes data (hex or base64) to a string.
+function M.encode(format_, data)
     data = Input.toString(data)
-    assert(container == 'string' or container == 'data', 'Unknown container')
     if format_ == 'hex' then
         return (data:gsub('.', function(c)
             return format('%02x', byte(c))
@@ -59,9 +58,8 @@ function M.encode(container, format_, data)
     error('Unknown encoding format: ' .. tostring(format_))
 end
 
-function M.decode(container, format_, text)
+function M.decode(format_, text)
     text = Input.toString(text)
-    assert(container == 'string' or container == 'data', 'Unknown container')
     if format_ == 'hex' then
         return (text:gsub('%x%x', function(pair)
             return char(tonumber(pair, 16))
@@ -72,7 +70,7 @@ function M.decode(container, format_, text)
     error('Unknown encoding format: ' .. tostring(format_))
 end
 
-function M.decompress(container, format_, data)
+function M.decompress(format_, data)
     data = Input.toString(data)
     if format_ == 'zlib' then
         return Inflate.zlib(data)

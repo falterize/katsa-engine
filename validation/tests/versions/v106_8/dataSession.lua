@@ -23,23 +23,23 @@ function Tests:draw()
         },
     })
     if phase == 'write' then
-        assert(data:remove('profile'))
-        assert(data:save('profile', { marker = 1068, score = 17 }))
-        assert(data:writeFile('payload.bin', 'persistent\0bytes'))
+        assert(data:delete('profile'))
+        assert(data:write('profile', { marker = 1068, score = 17 }))
+        assert(data:write('payload.bin', 'persistent\0bytes', { format = 'binary' }))
     else
         assert(phase == 'read', 'Select write/read data session phase')
-        local profile, metadata = data:load('profile')
+        local profile, metadata = data:read('profile')
         assert(
             profile and profile.marker == 1068 and profile.score == 17 and profile.upgraded,
             'Persistent progress did not survive process/source replacement'
         )
         assert(metadata.migrated and metadata.version == 2, 'Updated schema migration did not run')
         assert(
-            data:readFile('payload.bin') == 'persistent\0bytes',
+            data:read('payload.bin', { format = 'binary' }) == 'persistent\0bytes',
             'Persistent binary file changed'
         )
-        assert(data:remove('profile'))
-        assert(data:removeFile('payload.bin'))
+        assert(data:delete('profile'))
+        assert(data:delete('payload.bin', { format = 'binary' }))
     end
     print('PASSED DATA SESSION ' .. phase .. ' ' .. data:directory())
     katsa.event.quit()

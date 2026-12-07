@@ -105,7 +105,7 @@ function R:update()
             e:emit(1)
             self:check(e.particles[1].x == e.particles[1].x, 'Finite spawn for ' .. shape)
         end
-        system.collisionBudget = 2
+        system.settings.collisionBudget = 2
         for _, emitter in ipairs(scene.demo.emitters) do
             emitter.collisionEnabled = true
             emitter:emit(10)
@@ -115,7 +115,7 @@ function R:update()
             system.stats.collisionQueries <= 2,
             'Collision query cost stays within the shared update budget'
         )
-        system.collisionBudget = 64
+        system.settings.collisionBudget = 64
         local temp = world:create('ParticleEmitter3D', { name = 'CleanupEmitter' }, e.parent)
         temp:emit(2)
         local n = #system.emitters

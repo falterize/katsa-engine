@@ -92,7 +92,7 @@ function Sim.step(system, e, dt)
     local gravity = e.useWorldGravity and system:physics() and system:physics().gravity or e.gravity
     local gx, gy, gz =
         gravity[1] * e.gravityScale, gravity[2] * e.gravityScale, (gravity[3] or 0) * e.gravityScale
-    local wind = system.wind
+    local wind = system.settings.wind
     local ax, ay, az = e.acceleration[1] + gx, e.acceleration[2] + gy, (e.acceleration[3] or 0) + gz
     local wx, wy, wz =
         wind[1] * e.windInfluence, wind[2] * e.windInfluence, (wind[3] or 0) * e.windInfluence
@@ -169,8 +169,8 @@ function Sim.step(system, e, dt)
                 e.collisionEnabled
                 and queryVisible
                 and system:physics()
-                and system.stats.collisionQueries < system.collisionBudget
-                and (i - cursor) % math.max(1, count) < system.collisionBudget
+                and system.stats.collisionQueries < system.settings.collisionBudget
+                and (i - cursor) % math.max(1, count) < system.settings.collisionBudget
             then
                 -- Sweep from the last tested position, not just this frame's
                 -- start: particles may skip queries when the shared budget runs out.

@@ -146,7 +146,7 @@ function T:update()
         self:check(
             scene.model.animator == nil
                 and scene.model.controller
-                and scene.model.legacyTrack.playing,
+                and scene.modelTrack.playing,
             'Rigid animation still plays without an Animator node'
         )
     elseif self.frame == 4 then

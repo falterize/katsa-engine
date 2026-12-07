@@ -1,6 +1,4 @@
 local Settings = {}
-Settings.keys =
-    { wind = true, maxParticles = true, collisionBudget = true, fixedDelta = true, maxSteps = true }
 function Settings.create(dimension)
     return {
         _settingsKind = 'Particles',
