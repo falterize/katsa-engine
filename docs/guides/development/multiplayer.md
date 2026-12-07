@@ -67,14 +67,16 @@ client:remote('Buy'):request(function(success, status) end, 'nitro')
 Arguments may be nil, booleans, numbers, strings and tables with string keys or arrays. Never trust
 client arguments: validate them in the server handler.
 
-A message that cannot be decoded (truncated, a value nested deeper than 32 levels, an unknown tag) is
-logged as a warning and dropped; the server keeps running. Every invalid message adds to
-the player's fault score, which falls by one per two seconds; reaching 8 disconnects the player with
-`Too many invalid messages` (valid traffic does not reset the score). A handler
-(`onServer`, `onRequest`, a `validate` function) that raises is logged as an error with its
-traceback; a failed request still answers, with no values, and a failed `validate` rejects the
-state. There is no login password or encryption: a public server should check names and arguments
-itself.
+Both ends read untrusted bytes, so both run every message through `net/guard.lua`. Data that
+breaks the wire format (truncated, a value nested deeper than 32 levels, an unknown tag) is logged
+as a warning and dropped; the receiver keeps running. Every such message adds to the sender's fault
+score, which falls by one per two seconds. Reaching 8 disconnects the player with `Too many
+invalid messages` (the client leaves the server with `Too many invalid messages from the server`);
+valid traffic does not reset the score. A bug in game code is not the sender's fault: a handler
+(`onServer`, `onClient`, `onRequest`, a `validate` function) that raises is logged as an error with
+its traceback and never counted. A failed request still answers, with no values, and a failed
+`validate` rejects the state. There is no login password or encryption: a public server should
+check names and arguments itself.
 
 ## Joining, leaving and lists
 

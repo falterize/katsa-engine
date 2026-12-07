@@ -6,6 +6,22 @@ local bit = require('bit')
 
 local Codec = {}
 
+-- What a reader raises for data that does not follow the wire format. A receiver tells it apart
+-- from a bug in game code (see guard.lua): only the former is the sender's fault.
+local ProtocolError = {}
+ProtocolError.__index = ProtocolError
+ProtocolError.__tostring = function(self)
+    return self.message
+end
+
+function Codec.protocolError(message)
+    error(setmetatable({ message = message }, ProtocolError), 0)
+end
+
+function Codec.isProtocolError(value)
+    return getmetatable(value) == ProtocolError
+end
+
 local scratch = ffi.new('uint8_t[8]')
 local f32 = ffi.cast('float*', scratch)
 local f64 = ffi.cast('double*', scratch)
@@ -142,7 +158,9 @@ end
 
 local function take(self, size)
     local position = self.position
-    assert(position + size - 1 <= #self.data, 'Network message is truncated')
+    if position + size - 1 > #self.data then
+        Codec.protocolError('Network message is truncated')
+    end
     self.position = position + size
     return position
 end
@@ -199,7 +217,9 @@ local MAX_DEPTH = 32
 
 function Reader:value(depth)
     depth = (depth or 0) + 1
-    assert(depth <= MAX_DEPTH, 'Network value is nested too deeply')
+    if depth > MAX_DEPTH then
+        Codec.protocolError('Network value is nested too deeply')
+    end
     local tag = self:u8()
     if tag == TAGS.nil_ then
         return nil
@@ -225,7 +245,7 @@ function Reader:value(depth)
         end
         return map
     end
-    error('Unknown network value tag ' .. tostring(tag))
+    Codec.protocolError('Unknown network value tag ' .. tostring(tag))
 end
 
 function Reader:values()

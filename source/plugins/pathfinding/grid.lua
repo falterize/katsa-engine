@@ -111,7 +111,7 @@ function Grid:lineOfSight(x0, y0, x1, y1)
     end
 end
 
-local DIRECTIONS = {
+Grid.DIRECTIONS = {
     { 1, 0, 1 },
     { -1, 0, 1 },
     { 0, 1, 1 },
@@ -131,7 +131,7 @@ local function space(self, goalX, goalY)
         neighbors = function(node)
             local x, y = (node - 1) % width + 1, math.floor((node - 1) / width) + 1
             local result = {}
-            for _, direction in ipairs(DIRECTIONS) do
+            for _, direction in ipairs(Grid.DIRECTIONS) do
                 local nx, ny = x + direction[1], y + direction[2]
                 if direction[3] == 1 or self.diagonal then
                     local free = not self:isBlocked(nx, ny)

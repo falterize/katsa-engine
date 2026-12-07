@@ -18,16 +18,7 @@ local Layered = {}
 Layered.__index = Layered
 
 local SQRT2 = math.sqrt(2)
-local DIRECTIONS = {
-    { 1, 0, 1 },
-    { -1, 0, 1 },
-    { 0, 1, 1 },
-    { 0, -1, 1 },
-    { 1, 1, SQRT2 },
-    { -1, 1, SQRT2 },
-    { 1, -1, SQRT2 },
-    { -1, -1, SQRT2 },
-}
+local DIRECTIONS = Grid.DIRECTIONS
 
 -- options: levels (default 1), cellSize, origin = { x, z }.
 function Layered.new(width, height, options)

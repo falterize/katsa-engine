@@ -5,6 +5,34 @@ local Dialog = require('./dialog')
 -- canRemove(name), canToggle(a, b), priority?(name), setPriority?(name, value), limit }.
 local Matrix = {}
 
+-- The `ops` of a registry that offers names, interacts, set, add, rename and remove under those
+-- names; `extra` adds the rest (canRemove, canToggle, priority ...) and replaces any of them.
+function Matrix.operations(registry, extra)
+    local ops = {
+        names = registry.names,
+        limit = 30,
+        interacts = function(a, b)
+            return registry:interacts(a, b)
+        end,
+        set = function(a, b, value)
+            registry:set(a, b, value)
+        end,
+        add = function(name)
+            registry:add(name)
+        end,
+        rename = function(from, to)
+            registry:rename(from, to)
+        end,
+        remove = function(name)
+            registry:remove(name)
+        end,
+    }
+    for key, value in pairs(extra) do
+        ops[key] = value
+    end
+    return ops
+end
+
 -- `state` = { selected, table, page, add, rename } kept by the dialog.
 function Matrix.draw(ig, dialog, state, ops)
     local names = ops.names

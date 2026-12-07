@@ -52,31 +52,19 @@ function Editor.draw(ig, scene, host, dialog)
         return
     end
     ig.separator()
-    Matrix.draw(ig, dialog, dialog.states[dialog.mode], {
-        names = r.names,
-        limit = 30,
-        interacts = function(a, b)
-            return r:interacts(a, b)
-        end,
-        set = function(a, b, value)
-            r:set(a, b, value)
-        end,
-        add = function(name)
-            r:add(name)
-        end,
-        rename = function(from, to)
-            r:rename(from, to)
-        end,
-        remove = function(name)
-            r:remove(name)
-        end,
-        canRemove = function(name)
-            return name ~= 'Default'
-        end,
-        canToggle = function()
-            return true
-        end,
-    })
+    Matrix.draw(
+        ig,
+        dialog,
+        dialog.states[dialog.mode],
+        Matrix.operations(r, {
+            canRemove = function(name)
+                return name ~= 'Default'
+            end,
+            canToggle = function()
+                return true
+            end,
+        })
+    )
 end
 
 return Editor

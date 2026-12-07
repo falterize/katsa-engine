@@ -103,6 +103,7 @@ GL.signatures = {
     glDeleteProgram = 'void (*)(GLuint)',
     glUseProgram = 'void (*)(GLuint)',
     glGetUniformLocation = 'GLint (*)(GLuint, const GLchar*)',
+    glGetAttribLocation = 'GLint (*)(GLuint, const GLchar*)',
     glGetActiveUniform = 'void (*)(GLuint, GLuint, GLsizei, GLsizei*, GLint*, GLenum*, GLchar*)',
     glUniform1i = 'void (*)(GLint, GLint)',
     glUniform1fv = 'void (*)(GLint, GLsizei, const GLfloat*)',

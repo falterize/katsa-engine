@@ -75,8 +75,8 @@ controller, atlas, UI and systems. A/D or touch buttons move; Space double-jumps
 dashes, C slides and R respawns. Gold trigger volumes save checkpoints, red lava is a
 kill-zone, and the green finish trigger completes the course.
 
-`assets/textures/player.png` is a 64x8 atlas with eight hand-authored 8x8 frames.
-`assets/animations/player.xml` defines Idle/Run/Jump/Dash/Slide clips, frame indices,
+`assets/textures/player.png` of the `abilityRunner2D` scene is a 64x8 atlas with eight hand-authored 8x8 frames.
+Its `assets/animations/player.xml` defines Idle/Run/Jump/Dash/Slide clips, frame indices,
 rates, looping and atlas properties; `scripts/animation/player.lua` creates playback
 from the sprite's manifest.
 `systems/animation.lua`

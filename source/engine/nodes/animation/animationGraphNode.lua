@@ -13,24 +13,11 @@
 -- AnimationTransition children. The tree reads the nodes when it connects (`AnimationTree:rebuild`
 -- reads them again).
 local Node = require('../core.baseNode')
+local Graph = require('../../animation.tree.graph')
 
 local Class = Node.define('AnimationGraphNode', 'Node')
 
-local KINDS = {
-    'Animation',
-    'Blend',
-    'Blend1D',
-    'Blend2D',
-    'Blend3',
-    'Add2',
-    'Add3',
-    'Sub2',
-    'OneShot',
-    'Transition',
-    'TimeScale',
-    'TimeSeek',
-    'StateMachine',
-}
+local KINDS = Graph.types
 local CURVES = { 'Default', 'linear', 'smooth', 'easeIn', 'easeOut' }
 
 local function only(...)

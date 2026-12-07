@@ -122,6 +122,66 @@ function Module.run(self)
         'A player that keeps sending invalid messages is disconnected with a reason'
     )
     client:disconnect()
+
+    -- The same protection on the client: the server is the sender here.
+    local second = Net.Client.new({}, { address = '127.0.0.1', port = port, name = 'Listener' })
+    local heard = 0
+    second:remote('boom'):onClient(function()
+        error('client handler bug')
+    end)
+    second:remote('hear'):onClient(function()
+        heard = heard + 1
+    end)
+    server:remote('boom')
+    server:remote('hear')
+    second:connect()
+    local function runBoth(frames)
+        for _ = 1, frames do
+            server:update(1 / 60)
+            if second.host then
+                second:update(1 / 60)
+            end
+        end
+    end
+    runBoth(90)
+    local player = next(server.players) and select(2, next(server.players))
+    self:check(second:isConnected() and player ~= nil, 'The second client connects')
+    local function sendBad()
+        player.link:send(string.char(P.SPAWN), P.RELIABLE)
+        runBoth(8)
+    end
+    server:remote('boom'):fireAll()
+    runBoth(8)
+    server:remote('hear'):fireAll()
+    runBoth(8)
+    self:check(
+        second:isConnected() and heard == 1,
+        'A client handler that raises is logged and the client keeps running'
+    )
+    -- A bug in game code is not the sender's fault: it is never counted against the server.
+    for _ = 1, 12 do
+        server:remote('boom'):fireAll()
+        runBoth(2)
+    end
+    sendBad()
+    server:remote('hear'):fireAll()
+    runBoth(8)
+    self:check(
+        second:isConnected() and heard == 2,
+        'A truncated message from the server is dropped and the client keeps running'
+    )
+    local clientReason
+    second.disconnected:connect(function(text)
+        clientReason = text
+    end)
+    for _ = 1, 12 do
+        sendBad()
+    end
+    self:check(
+        not second:isConnected() and clientReason == 'Too many invalid messages from the server',
+        'A client leaves a server that keeps sending invalid messages'
+    )
+    second:disconnect()
     server:stop()
 end
 

@@ -15,6 +15,7 @@ local Ping = require('./ping')
 local Registry = require('./registry')
 local Remote = require('./remote')
 local Replication = require('./replication')
+local Guard = require('./guard')
 local Signal = require('./signal')
 
 local Server = {}
@@ -33,17 +34,8 @@ function Player:kick(reason)
     self.server:kick(self, reason)
 end
 
-local function pack(...)
-    return { ... }, select('#', ...)
-end
-
 local MAX_PACKET = 900
 local MAX_QUEUED_INPUTS = 12
--- Messages that fail to decode add to a player's fault score, which falls by FAULT_DECAY per second
--- of server time; reaching FAULT_LIMIT disconnects the player. Valid traffic does not reset it, or a
--- client could interleave good messages with bad ones forever.
-local FAULT_LIMIT = 8
-local FAULT_DECAY = 0.5
 
 function Server.new(context, options)
     options = options or {}
@@ -410,17 +402,6 @@ local function handleInput(player, reader)
     end
 end
 
--- Runs game code (a remote handler, a state validator) on behalf of a message. A failure is logged
--- with its traceback and does not stop the server; it returns nothing then.
-local function callGame(handler, ...)
-    local results, count = pack(xpcall(handler, debug.traceback, ...))
-    if not results[1] then
-        katsa.log.write('error', 'Server handler failed: ' .. tostring(results[2]), 'Net')
-        return {}, 0, false
-    end
-    return { unpack(results, 2, count) }, count - 1, true
-end
-
 local function handleClientState(self, player, reader)
     for _ = 1, reader:u16() do
         local entity = self.entities[reader:u32()]
@@ -430,7 +411,7 @@ local function handleClientState(self, player, reader)
             local ok, reason = true, nil
             if definition.validate then
                 -- Seconds since the last accepted state: the longest a legal move could take.
-                local results, _, called = callGame(
+                local results, _, called = Guard.call(
                     definition.validate,
                     entity.object,
                     state,
@@ -475,7 +456,7 @@ local function handleMessage(self, player, data)
         local remote = self.remotes[reader:string()]
         local args, count = reader:values()
         if remote and remote.serverHandler then
-            callGame(remote.serverHandler, player, unpack(args, 1, count))
+            remote.serverHandler(player, unpack(args, 1, count))
         end
     elseif kind == P.REQUEST then
         local id = reader:u32()
@@ -484,7 +465,7 @@ local function handleMessage(self, player, data)
         local results, resultCount = {}, 0
         if remote and remote.requestHandler then
             -- A failing handler still answers (with nothing) so the asking client is not left waiting.
-            results, resultCount = callGame(remote.requestHandler, player, unpack(args, 1, count))
+            results, resultCount = Guard.call(remote.requestHandler, player, unpack(args, 1, count))
         end
         local writer = Codec.writer()
         writer:u8(P.RESPONSE)
@@ -494,23 +475,12 @@ local function handleMessage(self, player, data)
     end
 end
 
--- Decodes and handles one message from a player. The bytes come from the network, so a message
--- that fails to decode must not take the server down: it is logged, and a player that keeps
--- sending them is disconnected.
+-- Handles one message from a player. The bytes come from the network, so a message that fails to
+-- decode must not take the server down (see guard.lua); a player that keeps sending them is
+-- disconnected.
 local function receiveMessage(self, player, data)
-    local ok, problem = pcall(handleMessage, self, player, data)
-    if ok then
-        return
-    end
-    local now = self.time
-    local score = (player.faultScore or 0) - (now - (player.faultTime or now)) * FAULT_DECAY
-    player.faultScore, player.faultTime = math.max(0, score) + 1, now
-    katsa.log.warn(
-        ('Invalid network message from %s: %s'):format(player.name, tostring(problem)),
-        'Net',
-        false
-    )
-    if player.faultScore >= FAULT_LIMIT and self.players[player.id] == player then
+    local _, drop = Guard.receive(player, player.name, self.time, handleMessage, self, player, data)
+    if drop and self.players[player.id] == player then
         self:kick(player, 'Too many invalid messages')
     end
 end
@@ -521,10 +491,16 @@ function Server:poll()
             local player = self.peerPlayers[event.peer.id]
             if event.channel == P.RELIABLE and event.data:byte(1) == P.HELLO then
                 if not player then
-                    local ok, problem =
-                        pcall(handleHello, self, event.peer, Codec.reader(event.data:sub(2)))
+                    local ok = Guard.receive(
+                        {},
+                        'a new peer',
+                        self.time,
+                        handleHello,
+                        self,
+                        event.peer,
+                        Codec.reader(event.data:sub(2))
+                    )
                     if not ok then
-                        katsa.log.warn('Invalid hello: ' .. tostring(problem), 'Net', false)
                         event.peer:disconnect(1, 'later')
                     end
                 end

@@ -16,6 +16,7 @@ local Ping = require('./ping')
 local Registry = require('./registry')
 local Remote = require('./remote')
 local Replication = require('./replication')
+local Guard = require('./guard')
 local Signal = require('./signal')
 
 local Client = {}
@@ -353,6 +354,16 @@ local function handleMessage(self, data)
     end
 end
 
+-- Handles one message from the server. A message that cannot be decoded is dropped (see
+-- guard.lua); a server that keeps sending them is left.
+local function receiveMessage(self, data)
+    local _, drop = Guard.receive(self, 'the server', self.clock, handleMessage, self, data)
+    if drop and self.host then
+        self.rejection = 'Too many invalid messages from the server'
+        self:disconnect()
+    end
+end
+
 local function finish(self, reason)
     if self.state == 'disconnected' then
         return
@@ -562,7 +573,7 @@ function Client:update(dt)
         elseif event.type == 'receive' then
             self.link:receive(event.data, event.channel, function(data)
                 if self.host == host then
-                    handleMessage(self, data)
+                    receiveMessage(self, data)
                 end
             end)
         elseif event.type == 'disconnect' then

@@ -34,7 +34,7 @@ See `nodeAccess.md` for `node.physics`, `.space`, `.raw`, `.node`, the method li
 
 ## v44 lifecycle
 
-All World3D-owned nodes retain scene identity across detach. `docs/nodeLifecycle.md` specifies queries, tags, processing and destruction ordering. Body insertion/removal inside contact callbacks is queued until the solver step completes; hierarchy destruction is immediate. Other physical edits still use the documented API restrictions.
+All World3D-owned nodes retain scene identity across detach. `docs/guides/development/nodeLifecycle.md` specifies queries, tags, processing and destruction ordering. Body insertion/removal inside contact callbacks is queued until the solver step completes; hierarchy destruction is immediate. Other physical edits still use the documented API restrictions.
 
 ## v45 spatial poses
 

@@ -2,37 +2,23 @@
 -- `katsa --validate-shaders`; the runtime graphics layer uses the same entry points.
 local ffi = require('ffi')
 
-ffi.cdef([[
-typedef unsigned int GLenum; typedef unsigned int GLuint; typedef int GLint; typedef int GLsizei;
-typedef char GLchar; typedef unsigned char GLubyte;
-const GLubyte* glGetString(GLenum);
-]])
+local GL = require('./gl')
 
 local Check = {}
 Check.__index = Check
 
 local VERTEX, FRAGMENT = 0x8B31, 0x8B30
 local COMPILE_STATUS, LINK_STATUS, INFO_LOG_LENGTH = 0x8B81, 0x8B82, 0x8B84
-local functions = {
-    glCreateShader = 'GLuint (*)(GLenum)',
-    glShaderSource = 'void (*)(GLuint, GLsizei, const GLchar* const*, const GLint*)',
-    glCompileShader = 'void (*)(GLuint)',
-    glGetShaderiv = 'void (*)(GLuint, GLenum, GLint*)',
-    glGetShaderInfoLog = 'void (*)(GLuint, GLsizei, GLsizei*, GLchar*)',
-    glDeleteShader = 'void (*)(GLuint)',
-    glCreateProgram = 'GLuint (*)(void)',
-    glAttachShader = 'void (*)(GLuint, GLuint)',
-    glLinkProgram = 'void (*)(GLuint)',
-    glGetProgramiv = 'void (*)(GLuint, GLenum, GLint*)',
-    glGetProgramInfoLog = 'void (*)(GLuint, GLsizei, GLsizei*, GLchar*)',
-    glDeleteProgram = 'void (*)(GLuint)',
-    glGetAttribLocation = 'GLint (*)(GLuint, const GLchar*)',
-    glGetString = 'const GLubyte* (*)(GLenum)',
+local NAMES = {
+    'glCreateShader', 'glShaderSource', 'glCompileShader', 'glGetShaderiv', 'glGetShaderInfoLog',
+    'glDeleteShader', 'glCreateProgram', 'glAttachShader', 'glLinkProgram', 'glGetProgramiv',
+    'glGetProgramInfoLog', 'glDeleteProgram', 'glGetAttribLocation', 'glGetString',
 }
 
 function Check.new(platform)
     local self = setmetatable({ gl = {} }, Check)
-    for name, signature in pairs(functions) do
+    for _, name in ipairs(NAMES) do
+        local signature = GL.signatures[name]
         local address = platform:getProcAddress(name)
         if not address then
             return nil, 'Missing GL entry point: ' .. name

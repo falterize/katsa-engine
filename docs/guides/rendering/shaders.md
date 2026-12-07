@@ -344,7 +344,7 @@ shadow atlas. Shaders with the same groups share one pass; a pass is made once a
 shader declares one of the two hints and names groups. It still pays for a second scene submission, so
 watch the number of different group sets. Like the other scene hints it needs a Shader2D layer that
 interacts with `Default3D`; otherwise both textures are empty (transparent, far). The stareShooter
-scene shows it: F9 outlines the character (`assets/shaders/outline.glsl`).
+scene shows it: F9 outlines the character (`assets/shaders/outline.glsl` of the `stareShooter` scene).
 
 Two more opt-in hints make temporal effects possible (neither costs anything unless a shader declares it):
 

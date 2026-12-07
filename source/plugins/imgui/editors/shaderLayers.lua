@@ -20,37 +20,29 @@ end
 function Editor.draw(ig, scene, _, dialog)
     local r = scene.world.shaderLayers
     dialog.state.selected = dialog.state.selected or 'Default3D'
-    Matrix.draw(ig, dialog, dialog.state, {
-        names = r.names,
-        limit = 30,
-        interacts = function(a, b)
-            return r:interacts(a, b)
-        end,
-        set = function(a, b, value)
-            r:setInteracts(a, b, value)
-        end,
-        add = function(name)
-            r:add(name)
-        end,
-        rename = function(from, to)
-            r:rename(from, to)
-        end,
-        remove = function(name)
-            r:remove(name)
-        end,
-        canRemove = function(name)
-            return not isDefault(name)
-        end,
-        canToggle = function(a, b)
-            return a ~= b
-        end,
-        priority = function(name)
-            return r:priority(name)
-        end,
-        setPriority = function(name, value)
-            r:setPriority(name, value)
-        end,
-    })
+    Matrix.draw(
+        ig,
+        dialog,
+        dialog.state,
+        Matrix.operations(r, {
+            -- A shader layer's interaction is set with `setInteracts` and carries a priority.
+            set = function(a, b, value)
+                r:setInteracts(a, b, value)
+            end,
+            canRemove = function(name)
+                return not isDefault(name)
+            end,
+            canToggle = function(a, b)
+                return a ~= b
+            end,
+            priority = function(name)
+                return r:priority(name)
+            end,
+            setPriority = function(name, value)
+                r:setPriority(name, value)
+            end,
+        })
+    )
 end
 
 return Editor

@@ -8,11 +8,7 @@
 -- frame; here the decoding runs on a worker and the samples come back through shared memory as an
 -- ordinary `katsa.sound` SoundData (one memory copy). Reading the file stays on the calling thread.
 local ffi = require('ffi')
-local Pool = require('source.engine.actors.pool')
-local SharedArray = require('source.katsa.thread.sharedArray')
-
-local SoundLoader = {}
-SoundLoader.__index = SoundLoader
+local DecodeLoader = require('source.engine.actors.decodeLoader')
 
 local SCRIPT = [[
 local ffi = require('ffi')
@@ -34,45 +30,17 @@ Actor.on('decode', function(bytes)
 end)
 ]]
 
-function SoundLoader.new(size)
-    local workers = size or math.min(2, Pool.defaultSize())
-    return setmetatable({ pool = Pool.new({ script = SCRIPT, size = workers, name = 'sounds' }) }, SoundLoader)
-end
-
--- `source` is a file path or the encoded bytes. callback(ok, soundDataOrError).
-function SoundLoader:load(source, callback)
-    local bytes = source
-    if #source < 1024 and not source:find('\0', 1, true) then
-        local message
-        bytes, message = katsa.filesystem.read(source)
-        if not bytes then
-            callback(false, message)
-            return
-        end
-    end
-    self.pool:request('decode', bytes, function(ok, result)
-        if not ok then
-            callback(false, result)
-            return
-        end
-        local shared = SharedArray.adopt(result.handle, 'uint8_t', result.size)
-        local sound = katsa.sound.newSoundData(result.frames, result.rate, result.bits, result.channels)
+return DecodeLoader.class({
+    name = 'sounds',
+    maxWorkers = 2,
+    script = SCRIPT,
+    size = function(result)
+        return result.size
+    end,
+    build = function(result, shared)
+        local sound =
+            katsa.sound.newSoundData(result.frames, result.rate, result.bits, result.channels)
         ffi.copy(sound:getFFIPointer(), shared.data, result.size)
-        shared:release()
-        callback(true, sound)
-    end)
-end
-
-function SoundLoader:update(limit)
-    return self.pool:update(limit)
-end
-
-function SoundLoader:getPending()
-    return self.pool:getPending()
-end
-
-function SoundLoader:destroy(joinMs)
-    self.pool:destroy(joinMs)
-end
-
-return SoundLoader
+        return sound
+    end,
+})

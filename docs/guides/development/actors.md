@@ -54,7 +54,7 @@ air or a see-through block**, so hidden faces between solid blocks never exist. 
 one block type are merged into rectangles (greedy meshing), every face corner carries ambient
 occlusion (merged only where the four corners are equal), and a chunk is split into 16-high
 sections that are culled separately. The normal's length holds the occlusion shade and `u`/`v`
-hold the atlas tile plus the repeat count, which `assets/shaders/voxel.glsl` (a `Shader3D` over
+hold the atlas tile plus the repeat count, which the `voxelWorld` scene's `assets/shaders/voxel.glsl` (a `Shader3D` over
 the chunk nodes) unpacks. A chunk is meshed
 once its four neighbours are generated, and editing a border block re-meshes the neighbour too.
 Block data crosses as strings (16 KB per chunk), vertices as flat number arrays. Block textures
@@ -70,7 +70,7 @@ E block picker, Tab menu. Settings (view distance, workers' in-flight limits) ar
 (count the primes below 1.8 million, split into 8 ranges) and three buttons. "Run on the main
 thread" freezes the screen while it counts; "Run on workers (Actor)" sends the ranges with
 `actor:request(...)` and the cube keeps spinning while the answers arrive. The worker code is
-`assets/worker/primes.lua`, the node and callbacks are in `scripts/content.lua`. "Send a ping
+`assets/worker/primes.lua` of the `actorLab` scene, the node and callbacks are in `scripts/content.lua`. "Send a ping
 message" shows `actor:send` and a worker answering with `Actor.send`. The `multiplayerCars` host
 HUD line also shows the bot route searches running on a worker (`RemotePlanner`).
 

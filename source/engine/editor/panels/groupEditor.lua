@@ -1,25 +1,11 @@
 local ipairs = require('../../math.array').ipairs
+local MatrixDialog = require('./matrixDialog')
 
 local Editor = {}
 
 function Editor.open(workspace)
-    local Popup = require('source.engine.editor.panels.popup')
-    if workspace.popup then
-        workspace.popup:close(true)
-    end
-    workspace.selected = workspace.selected or workspace.scene.world._node
-    local popup =
-        Popup.new(workspace, { key = 'Groups', kind = 'string', value = '', readOnly = true })
-    workspace.popup = popup
+    local popup = MatrixDialog.open(workspace, 'Groups')
     popup.title.text = 'Interaction groups'
-    popup.message.text = 'Live edits; each matrix is symmetric.'
-    for _, node in ipairs(popup.panel.children) do
-        if node.text == 'Apply' then
-            node.text = 'Done'
-        elseif node.text == 'Cancel' then
-            node.text = 'Close'
-        end
-    end
     local mode, selected, tableView, page = 'Layers', 'Default', false, 1
 
     local function physics2D()
@@ -45,24 +31,8 @@ function Editor.open(workspace)
     end
     local render
 
-    local function button(text, x, y, width, fn, enabled)
-        local node = popup.ui:labelButton({
-            position = { x, 4, 0, y },
-            size = { width, -8, 0, 34 },
-            text = text,
-            fontSize = 12,
-            textScaled = true,
-            maxTextSize = 12,
-            enabled = enabled ~= false,
-            backgroundColor = { 0.09, 0.16, 0.23 },
-        }, popup.body)
-        node:connect('press', function()
-            local ok, err = pcall(fn)
-            if not ok then
-                popup.message.text = tostring(err)
-            end
-        end)
-        return node
+    local function button(...)
+        return MatrixDialog.button(popup, ...)
     end
     render = function()
         while #popup.body.children > 0 do
