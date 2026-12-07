@@ -64,7 +64,7 @@ with scene lifecycle dispatch. Node lifecycle hooks are a separate instance API.
 The root `main.lua` installs `engine/scenes/bootstrap.lua`, which owns the katsa
 callbacks once. Collection-specific startup is an adapter in `source/runtime/startup.lua`;
 standalone games use the default scene host. Both share
-`engine/core/windowConfig.lua`. Project metadata lives in `conf.lua`, which is one
+`katsa/host/windowConfig.lua`. Project metadata lives in `conf.lua`, which is one
 format (`source/katsa/core/conf.lua` merges the engine's base with the project's table). With no
 start scene the engine shows a window message and logs the reason. Generator resources belong under `tools/project`.
 

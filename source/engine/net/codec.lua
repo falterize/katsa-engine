@@ -193,7 +193,13 @@ function Reader:angle()
     return self:u16() / 65536 * 360
 end
 
-function Reader:value()
+-- Nesting limit of one value. A packet is untrusted: without it a few kilobytes of nested
+-- arrays would recurse until the Lua stack overflows.
+local MAX_DEPTH = 32
+
+function Reader:value(depth)
+    depth = (depth or 0) + 1
+    assert(depth <= MAX_DEPTH, 'Network value is nested too deeply')
     local tag = self:u8()
     if tag == TAGS.nil_ then
         return nil
@@ -208,14 +214,14 @@ function Reader:value()
     elseif tag == TAGS.array then
         local list = {}
         for index = 1, self:u16() do
-            list[index] = self:value()
+            list[index] = self:value(depth)
         end
         return list
     elseif tag == TAGS.map then
         local map = {}
         for _ = 1, self:u16() do
             local key = self:string()
-            map[key] = self:value()
+            map[key] = self:value(depth)
         end
         return map
     end

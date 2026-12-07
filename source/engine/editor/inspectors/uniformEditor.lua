@@ -1,6 +1,6 @@
 local ipairs = require('../../math.array').ipairs
 local unpack = require('../../math.array').unpack
-local EnvironmentShaders = require('../../graphics.shaders.environmentShaders')
+local UniformInfo = require('./uniformInfo')
 
 -- Inspector popup for the `uniforms` of a Shader3D / Shader2D node. It lists the uniforms the
 -- shader file declares and lets the hints decide the widget:
@@ -15,50 +15,8 @@ local EnvironmentShaders = require('../../graphics.shaders.environmentShaders')
 local UniformEditor = {}
 
 local ROW = 40
-local components = { vec2 = 2, vec3 = 3, vec4 = 4 }
-
-local function parsed(node)
-    local world = node._world or node._sceneWorld
-    if not world or node.shaderPath == '' then
-        return nil
-    end
-    EnvironmentShaders.kind(world, node)
-    return node._environmentParsed
-end
-
-local function editable(info)
-    local hints = info.hints
-    if
-        info.array
-        or hints.hint_screen_texture
-        or hints.hint_depth_texture
-        or hints.hint_velocity_texture
-        or hints.hint_history_texture
-        or hints.hint_layer_texture
-        or hints.hint_layer_depth_texture
-    then
-        return false
-    end
-    if info.sampler then
-        return info.type == 'sampler2D'
-    end
-    return info.type == 'float' or info.type == 'int' or info.type == 'bool' or components[info.type]
-end
-
-local function current(node, info)
-    local value = node.uniforms[info.name]
-    if value == nil then
-        value = info.default
-    end
-    if type(value) == 'table' then
-        local copy = {}
-        for i, item in ipairs(value) do
-            copy[i] = item
-        end
-        return copy
-    end
-    return value
-end
+local components = UniformInfo.components
+local parsed, editable, current = UniformInfo.parsed, UniformInfo.editable, UniformInfo.current
 
 -- Checks a number against the uniform's hints; returns the stored number or nil and a message.
 local function number(text, info, channel)

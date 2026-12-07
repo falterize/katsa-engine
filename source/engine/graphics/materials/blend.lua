@@ -2,6 +2,7 @@ local Programs = require('../shaders.programs')
 local unpack = require('../../math.array').unpack
 local ipairs = require('../../math.array').ipairs
 local pairs = require('../../math.array').pairs
+local Keys = require('./keys')
 -- Reusable, bounded material-map composition avoids exceeding mobile sampler limits.
 local B = {}
 
@@ -32,36 +33,7 @@ function B.releaseBuffers(object)
 end
 local keys =
     { 'colorMap', 'normalMap', 'roughnessMap', 'metalnessMap', 'occlusionMap', 'emissionMap' }
-local scalars = {
-    'transparency',
-    'colorMap',
-    'normalMap',
-    'roughnessMap',
-    'metalnessMap',
-    'occlusionMap',
-    'emissionMap',
-    'roughness',
-    'metalness',
-    'normalScale',
-    'occlusionStrength',
-    'emissionStrength',
-    'alphaMode',
-    'alphaCutoff',
-    'pixelate',
-    'imageMode',
-    'xml',
-    'fitMode',
-    'atlasFrame',
-}
-local vectors = {
-    'color',
-    'emissionColor',
-    'atlasGrid',
-    'textureSize',
-    'textureOffset',
-    'tileSize',
-    'tileOffset',
-}
+local scalars, vectors = Keys.scalars, Keys.vectors
 
 local function changed(cache, nodes)
     local dirty = cache.count ~= #nodes

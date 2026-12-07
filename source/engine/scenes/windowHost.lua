@@ -13,7 +13,7 @@
 local Runtime = require('../core.runtime')
 local Manager = require('../core.sceneManager')
 local WindowFailure = require('./windowFailure')
-local Display = require('../core.displayDpi')
+local Display = require('source.katsa.host.displayDpi')
 
 local WindowHost = {}
 WindowHost.__index = WindowHost

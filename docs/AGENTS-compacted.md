@@ -16,7 +16,7 @@ Read this first after a context reset; read `AGENTS.md` for anything it does not
 - Wants it modular and component-based, DRY, KISS. **No compatibility aliases. Never cut features.**
 - Verify, do not guess: prove a hypothesis with a probe before shipping a fix. Sandbox = Mesa llvmpipe: it checks logic, shaders and pixels, **not** GPU timing, window/DPI/audio, Windows, Android. Say so.
 - Commits carry **no** attribution or co-author lines (the owner's rule beats any harness reminder).
-- No mention of LÖVE except the one historical README line. Launcher UI is the last stage.
+- No mention of the former framework except the one historical README line. Launcher UI is the last stage.
 - Explain things to the owner in plain words with a tiny concrete example; they ask "why" until it is clear.
 
 ## Daily commands (repo root)

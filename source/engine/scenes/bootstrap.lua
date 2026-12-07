@@ -1,6 +1,6 @@
 local Runtime = require('../core.runtime')
 local Manager = require('../core.sceneManager')
-local Display = require('../core.displayDpi')
+local Display = require('source.katsa.host.displayDpi')
 local WindowHost = require('./windowHost')
 local Channel = require('source.katsa.process.channel')
 
@@ -32,7 +32,7 @@ function Bootstrap.install(options)
             local Loader = require('source.engine.scenes.loader')
             return require('source.engine.scenes.host').new(
                 owner,
-                Loader.open(source, require('source.runtime.catalog'), shared)
+                Loader.open(source, require('source.engine.scenes.catalog'), shared)
             )
         end
     Runtime.createScene = createScene
@@ -66,7 +66,7 @@ function Bootstrap.install(options)
         -- Scenes read launch options (e.g. --host, --connect) from here.
         katsa.launchArguments = arguments
         local source = opened.start
-        require('source.runtime.catalog').register(opened.scenes)
+        require('source.engine.scenes.catalog').register(opened.scenes)
         -- --shared <folder> (repeatable) adds a folder `shared://` also answers to.
         for index, argument in ipairs(arguments) do
             if argument == '--shared' then

@@ -82,7 +82,7 @@ of them should go anyway.
 Tools button), `devtools/editor.lua` (legacy Workspace panel and property popups),
 `engine/debug/menu.lua`, `engine/debug/consolePanel.lua`, `editor/inspectors/*`,
 `editor/tree/workspaceRows.lua`, `editor/inspectors/nodeChoices.lua`. They are the fallback when
-the ImGui library is missing (only Linux x64 has a binary). Remove them only if ImGui becomes
+the ImGui library is missing (committed binaries cover Linux x64, Windows x64 and Android; macOS has none). Remove them only if ImGui becomes
 mandatory.
 
 ## After removal

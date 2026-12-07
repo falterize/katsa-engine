@@ -222,6 +222,7 @@ function Methods:getTexture()
     return self._texture
 end
 
+-- Vertices are read when the mesh is drawn, so nothing is uploaded early; kept for API parity.
 function Methods:flush() end
 
 function Methods:setDrawRange(start, count)

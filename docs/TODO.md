@@ -148,7 +148,6 @@ Goal: make `layout()` nearly free when nothing changed.
 ## Ideas (not started, not asked for)
 
 - Pick a single `*.katsa` automatically when the launcher finds only one.
-- `tools/project/newGame.py` to scaffold a game.
 - CI: run `tools/dev/testChanged.lua --since <base> --run` on pull requests instead of the full suites.
 - Input action map follow-ups.
 - **LOD follow-ups** (LODGroup with names, quality bias, zoom compensation, cross-fade, animation rates, shadow level and billboard level is done): automatic mesh simplification at import (pure Lua, static meshes first, cached next to the model; skinned meshes and shape keys later); choosing the level for several cameras (split screen); switching physics by distance; a dithered fade (screen-door) instead of the transparency fade; shadows from a coarser mesh instead of no shadow; billboards from several angles (impostors).

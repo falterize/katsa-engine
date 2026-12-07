@@ -1,6 +1,6 @@
 local unpack = require('source.engine.math.array').unpack
 local Dialog = require('./dialog')
-local EnvironmentShaders = require('source.engine.graphics.shaders.environmentShaders')
+local UniformInfo = require('source.engine.editor.inspectors.uniformInfo')
 
 -- The `uniforms` of a Shader3D / Shader2D: the shader file's declared uniforms, with the hints
 -- choosing the widget (hint_range -> a clamped drag, source_color -> a colour picker, hint_enum
@@ -8,7 +8,8 @@ local EnvironmentShaders = require('source.engine.graphics.shaders.environmentSh
 -- listed. A value left alone stays at the file's default; an edit writes the entry.
 local Editor = { key = 'uniforms' }
 
-local components = { vec2 = 2, vec3 = 3, vec4 = 4 }
+local components = UniformInfo.components
+local parsed, editable, current = UniformInfo.parsed, UniformInfo.editable, UniformInfo.current
 
 function Editor.new(request)
     return {
@@ -19,45 +20,6 @@ function Editor.new(request)
         status = '',
         draw = Editor.draw,
     }
-end
-
-local function parsed(node)
-    local world = node._world or node._sceneWorld
-    if not world or node.shaderPath == '' then
-        return nil
-    end
-    EnvironmentShaders.kind(world, node)
-    return node._environmentParsed
-end
-
-local function editable(info)
-    local hints = info.hints
-    if
-        info.array
-        or hints.hint_screen_texture
-        or hints.hint_depth_texture
-        or hints.hint_velocity_texture
-        or hints.hint_history_texture
-        or hints.hint_layer_texture
-        or hints.hint_layer_depth_texture
-    then
-        return false
-    end
-    if info.sampler then
-        return info.type == 'sampler2D'
-    end
-    return info.type == 'float' or info.type == 'int' or info.type == 'bool' or components[info.type]
-end
-
-local function current(node, info)
-    local value = node.uniforms[info.name]
-    if value == nil then
-        value = info.default
-    end
-    if type(value) == 'table' then
-        return { unpack(value) }
-    end
-    return value
 end
 
 local function bounds(info, color)

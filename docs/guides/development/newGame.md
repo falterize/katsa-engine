@@ -119,7 +119,7 @@ frame pacing and smoke tests share the same implementation. The collection adds
 its demo scene factory, legacy migration and test registry through
 `source/runtime/startup.lua`. Those adapters are not copied into a new game.
 
-The engine turns `conf.lua` into the window with `source.engine.core.windowConfig`; window
+The engine turns `conf.lua` into the window with `source.katsa.host.windowConfig`; window
 configuration has one implementation. Logical window dimensions and optional overrides go in
 `window` of `conf.lua` (see [conf.lua](../../book/conf.md)).
 

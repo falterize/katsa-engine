@@ -91,7 +91,7 @@ loading (the same approach as the Jolt backend), and Android loads the library p
 
 <details><summary>Building the native library</summary><br>
 
-Only a Linux x64 binary is committed. Build the others on their platform:
+Binaries are committed for Linux x64, Windows x64 and the three Android ABIs (built by the `imgui` workflow). macOS has none yet: build it on that platform:
 
 ```sh
 python3 source/plugins/imgui/build/buildNative.py                      # Linux, macOS (g++)

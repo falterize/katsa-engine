@@ -57,7 +57,7 @@ function Game:load()
     self.package = self.options._package
         or Loader.open(
             self.options.package or self.zone,
-            require('./catalog'),
+            require('source.engine.scenes.catalog'),
             require('source.runtime.assetRoots').shared
         )
     self.settings = self.package.settings

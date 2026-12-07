@@ -297,7 +297,16 @@ function Methods:getKerning(a, b)
     return kerning(self, a, b) / self._dpi
 end
 
-function Methods:setFallbacks() end
+-- Fallback fonts are not supported.
+-- Setting one is reported once instead of being ignored silently.
+local warnedFallbacks = false
+
+function Methods:setFallbacks(...)
+    if select('#', ...) > 0 and not warnedFallbacks then
+        warnedFallbacks = true
+        katsa.log.warn('Font fallbacks are not supported and are ignored', 'Graphics', false)
+    end
+end
 
 -- Splits `text` into lines no wider than `limit` (logical units).
 function Methods:getWrap(text, limit)

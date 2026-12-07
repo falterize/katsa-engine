@@ -2,6 +2,7 @@ local readValue = require('../../math.managedValue').read
 local ipairs = require('../../math.array').ipairs
 local Image = require('../../components.media.image')
 local Bounds = require('../geometry.objectBounds')
+local Keys = require('./keys')
 
 local Surface = {}
 
@@ -13,36 +14,7 @@ local function put(shader, name, value)
     end
 end
 
-local scalarKeys = {
-    'transparency',
-    'colorMap',
-    'normalMap',
-    'roughnessMap',
-    'metalnessMap',
-    'occlusionMap',
-    'emissionMap',
-    'roughness',
-    'metalness',
-    'normalScale',
-    'occlusionStrength',
-    'emissionStrength',
-    'pixelate',
-    'alphaMode',
-    'alphaCutoff',
-    'imageMode',
-    'xml',
-    'fitMode',
-    'atlasFrame',
-}
-local vectorKeys = {
-    'color',
-    'emissionColor',
-    'atlasGrid',
-    'textureSize',
-    'textureOffset',
-    'tileSize',
-    'tileOffset',
-}
+local scalarKeys, vectorKeys = Keys.scalars, Keys.vectors
 local maps = { 'normalMap', 'roughnessMap', 'metalnessMap', 'occlusionMap', 'emissionMap' }
 
 function Surface.compatible(a, b)

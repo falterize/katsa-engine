@@ -39,7 +39,9 @@ function SpriteBatch:clear()
     self._entries = {}
 end
 
+-- Entries are read when the batch is drawn, so nothing is uploaded early; kept for API parity.
 function SpriteBatch:flush() end
+
 function SpriteBatch:setTexture(texture)
     self._texture = texture
 end

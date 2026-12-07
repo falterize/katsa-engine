@@ -5,7 +5,7 @@ local ipairs = require('../../math.array').ipairs
 local Metrics = require('./metrics')
 local Length = require('./scrollLength')
 local Canvas = require('./scrollCanvas')
-local Display = require('../../core.displayDpi')
+local Display = require('source.katsa.host.displayDpi')
 local Managed = require('../../math.managedValue')
 local Arrangement = {}
 

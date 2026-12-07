@@ -1,4 +1,6 @@
 -- Canonical authored rendering fields shared by node tracking and renderer snapshots.
+local Keys = require('../../graphics.materials.keys')
+
 local nodeKeys = {
     'parent',
     'visible',
@@ -41,39 +43,15 @@ local meshVectors = {
     'tileSize',
     'tileOffset',
 }
-local surfaceKeys = {
-    'layerGroup',
-    'enabled',
-    'transparency',
-    'colorMap',
-    'normalMap',
-    'roughnessMap',
-    'metalnessMap',
-    'occlusionMap',
-    'emissionMap',
-    'roughness',
-    'metalness',
-    'normalScale',
-    'occlusionStrength',
-    'emissionStrength',
-    'pixelate',
-    'alphaMode',
-    'alphaCutoff',
-    'imageMode',
-    'xml',
-    'fitMode',
-    'atlasFrame',
-    '_packedMR',
-}
-local surfaceVectors = {
-    'color',
-    'emissionColor',
-    'atlasGrid',
-    'textureSize',
-    'textureOffset',
-    'tileSize',
-    'tileOffset',
-}
+local surfaceKeys = { 'layerGroup', 'enabled' }
+for _, key in ipairs(Keys.scalars) do
+    surfaceKeys[#surfaceKeys + 1] = key
+end
+surfaceKeys[#surfaceKeys + 1] = '_packedMR'
+local surfaceVectors = {}
+for _, key in ipairs(Keys.vectors) do
+    surfaceVectors[#surfaceVectors + 1] = key
+end
 local lightKeys = {
     'enabled',
     'type',

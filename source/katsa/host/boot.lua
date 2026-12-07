@@ -230,7 +230,7 @@ local function run(host)
         return 1
     end
     if next(conf) then
-        require('source.engine.core.windowConfig').apply(config, conf)
+        require('source.katsa.host.windowConfig').apply(config, conf)
     end
     katsa.projectConfig = conf
     for _, flag in ipairs(require('source.katsa.host.windowArguments').apply(config.window, host.args)) do

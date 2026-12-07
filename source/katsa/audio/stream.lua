@@ -304,8 +304,16 @@ function Queue:setAttenuationDistances(reference, maximum)
     refresh(self)
 end
 
--- A live queue does not loop: the feeder queues the data again.
-function Queue:setLooping() end
+-- A live queue does not loop: the feeder queues the data again. Asking for a loop is reported once
+-- instead of being ignored silently.
+local warnedLoop = false
+
+function Queue:setLooping(looping)
+    if looping and not warnedLoop then
+        warnedLoop = true
+        katsa.log.warn('A queue cannot loop: queue the data again from the feeder', 'Audio', false)
+    end
+end
 
 function Queue:setFilter(settings)
     self._filter = settings
