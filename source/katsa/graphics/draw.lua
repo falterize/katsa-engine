@@ -32,23 +32,29 @@ local function drawMesh(mesh, matrix, instances)
     Canvas.markTargetsDirty()
 end
 
+-- One matrix serves every G.draw: the drawable must use it before it draws anything else. Image,
+-- canvas and mesh draws do; `_draw2D(graphics, matrix)` implementations copy it into the
+-- transform first (Text and SpriteBatch) and must not keep the table.
+local drawMatrix = {}
+
+local function matrixInto(out, quad, ...)
+    if quad then
+        return Batch.composedInto(out, select(2, ...))
+    end
+    return Batch.composedInto(out, ...)
+end
+
 function G.draw(drawable, ...)
     State.requireReady()
     -- No argument table: this runs for every drawable of every frame.
-    local quad, first = nil, ...
-    local matrix
-    if type(first) == 'table' and getmetatable(first) == Quad.QuadMethods then
-        quad = first
-        matrix = Batch.composed(select(2, ...))
-    else
-        matrix = Batch.composed(...)
-    end
+    local first = ...
+    local quad = type(first) == 'table' and getmetatable(first) == Quad.QuadMethods and first or nil
     if drawable._kind == 'image' or drawable._kind == 'canvas' then
-        drawTexture(drawable, quad, matrix)
+        drawTexture(drawable, quad, matrixInto(drawMatrix, quad, ...))
     elseif drawable.type and drawable:type() == 'Mesh' then
-        drawMesh(drawable, matrix)
+        drawMesh(drawable, matrixInto(drawMatrix, quad, ...))
     elseif drawable._draw2D then
-        drawable:_draw2D(G, matrix)
+        drawable:_draw2D(G, matrixInto(drawMatrix, quad, ...))
     else
         error('Cannot draw this object', 2)
     end

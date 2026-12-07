@@ -77,6 +77,56 @@ vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) {
     mesh:setAttributeEnabled('VertexColor', false)
     image = render()
     self:check(image:getPixel(6, 4) > 0.9, 'A disabled colour attribute falls back to white')
+
+    -- A uniform array sent with fewer values than before (skinned models with different bone
+    -- counts) reuses the cache: a later larger send must still upload every changed value.
+    local bones = katsa.graphics.newShader([[
+uniform vec4 bone[4];
+vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) {
+    return bone[0] + bone[3];
+}]])
+    katsa.graphics.setShader(bones)
+    local counts = 0
+    local raw = gl.glUniform4fv
+    gl.glUniform4fv = function(...)
+        counts = counts + 1
+        return raw(...)
+    end
+    local function row(v)
+        return { v, v, v, v }
+    end
+    bones:send('bone', row(1), row(2), row(3), row(4))
+    bones:send('bone', row(1), row(2))
+    local after = counts
+    bones:send('bone', row(1), row(2))
+    self:check(counts == after, 'A smaller array sent again is not uploaded twice')
+    bones:send('bone', row(1), row(2), row(3), row(5))
+    self:check(counts == after + 1, 'Growing back to the larger array uploads the changed tail')
+    bones:send('bone', row(1), row(2), row(3), row(5))
+    self:check(counts == after + 1, 'The larger array sent again is not uploaded twice')
+    gl.glUniform4fv = raw
+    katsa.graphics.setShader()
+
+    -- Instanced draws attach and detach attributes every frame; the records are reused.
+    local base = katsa.graphics.newMesh(
+        { { 'VertexPosition', 'float', 2 } },
+        { { 0, 0 } },
+        'points'
+    )
+    local extra = katsa.graphics.newMesh({ { 'Offset', 'float', 2 } }, { { 1, 1 } }, 'points')
+    base:attachAttribute('Offset', extra, 'perinstance')
+    self:check(base:detachAttribute('Offset'), 'Detaching an attached attribute reports it')
+    self:check(not base:detachAttribute('Offset'), 'Detaching it again reports nothing to detach')
+    base:attachAttribute('Offset', extra, 'perinstance')
+    self:check(
+        base:isAttributeEnabled('Offset'),
+        'An attribute attached again after a detach is usable'
+    )
+    local ok, message = pcall(base.attachAttribute, base, 'Offset', extra, 'sideways')
+    self:check(
+        not ok and tostring(message):find('Invalid vertex attribute step: sideways', 1, true),
+        'A wrong attribute step keeps its error message'
+    )
 end
 
 return Module

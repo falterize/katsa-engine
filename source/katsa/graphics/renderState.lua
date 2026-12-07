@@ -160,20 +160,31 @@ function G.getStencilTest()
     return 'always', 0
 end
 
+-- The enum values exist only once the context is up, so the table is built on first use.
+local stencilTable
+local function stencilOps()
+    if not stencilTable then
+        stencilTable = {
+            replace = E.REPLACE,
+            increment = E.INCR,
+            decrement = E.DECR,
+            incrementwrap = E.INCR_WRAP,
+            decrementwrap = E.DECR_WRAP,
+            invert = E.INVERT,
+        }
+    end
+    return stencilTable
+end
+
 function G.stencil(fn, action, value, keepvalues)
     State.requireReady()
     State.flush()
     action = action or 'replace'
     value = value or 1
-    local ops = {
-        replace = E.REPLACE,
-        increment = E.INCR,
-        decrement = E.DECR,
-        incrementwrap = E.INCR_WRAP,
-        decrementwrap = E.DECR_WRAP,
-        invert = E.INVERT,
-    }
-    assert(ops[action], 'Invalid stencil action: ' .. tostring(action))
+    local ops = stencilOps()
+    if not ops[action] then
+        error('Invalid stencil action: ' .. tostring(action), 0)
+    end
     if not keepvalues then
         gl.glStencilMask(0xFF)
         gl.glClearStencil(0)

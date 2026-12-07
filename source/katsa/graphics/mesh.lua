@@ -320,16 +320,21 @@ end
 function Methods:attachAttribute(name, other, step, attachName)
     step = step or 'pervertex'
     attachName = attachName or name
-    assert(
-        step == 'pervertex' or step == 'perinstance',
-        'Invalid vertex attribute step: ' .. tostring(step)
-    )
-    assert(other ~= self, 'Cannot attach an attribute of a mesh to itself')
+    -- Plain checks, not assert(cond, 'text' .. x): the message would be built on every call, and
+    -- instanced draws attach and detach attributes hundreds of times per frame.
+    if step ~= 'pervertex' and step ~= 'perinstance' then
+        error('Invalid vertex attribute step: ' .. tostring(step), 0)
+    end
+    if other == self then
+        error('Cannot attach an attribute of a mesh to itself', 0)
+    end
     local attribute = other._layout[attachName]
-    assert(
-        attribute,
-        'The specified mesh does not have a vertex attribute named ' .. tostring(attachName)
-    )
+    if not attribute then
+        error(
+            'The specified mesh does not have a vertex attribute named ' .. tostring(attachName),
+            0
+        )
+    end
     local current = self._attached[name]
     if
         current
@@ -339,17 +344,38 @@ function Methods:attachAttribute(name, other, step, attachName)
     then
         return
     end
-    self._attached[name] = { mesh = other, attribute = attribute, step = step }
+    -- A detached record is kept per name and filled in again by the next attach.
+    local spare = self._spare
+    if not spare then
+        spare = {}
+        self._spare = spare
+    end
+    local entry = current or spare[name]
+    if entry then
+        spare[name] = nil
+    else
+        entry = {}
+    end
+    entry.mesh, entry.attribute, entry.step = other, attribute, step
+    self._attached[name] = entry
     self._vaoKey = nil
 end
 
 function Methods:detachAttribute(name)
-    local had = self._attached[name] ~= nil
-    self._attached[name] = nil
-    if had then
+    local entry = self._attached[name]
+    if entry then
+        -- The record stays reachable only from the spare table, so it does not pin the other mesh.
+        entry.mesh, entry.attribute = nil, nil
+        local spare = self._spare
+        if not spare then
+            spare = {}
+            self._spare = spare
+        end
+        spare[name] = entry
+        self._attached[name] = nil
         self._vaoKey = nil
     end
-    return had
+    return entry ~= nil
 end
 
 local glTypes
@@ -441,16 +467,34 @@ end
 
 -- Describes which data each attribute reads, so the same mesh and shader reuse a vertex array
 -- object when instanced draws attach and detach their buffers again (a per-frame cycle).
+local keyParts, disabledParts = {}, {}
+
 local function attributeKey(self)
-    local parts = {}
+    local count = 0
     for name, attached in pairs(self._attached) do
-        parts[#parts + 1] = name .. '=' .. attached.mesh._buffer .. ':' .. attached.step
+        -- The text of a part only changes with the attached buffer or step; keep it on the record.
+        local buffer = attached.mesh._buffer
+        if attached.partBuffer ~= buffer or attached.partStep ~= attached.step then
+            attached.part = name .. '=' .. buffer .. ':' .. attached.step
+            attached.partBuffer, attached.partStep = buffer, attached.step
+        end
+        count = count + 1
+        keyParts[count] = attached.part
     end
     for name in pairs(self._disabled) do
-        parts[#parts + 1] = name .. '-'
+        local part = disabledParts[name]
+        if not part then
+            part = name .. '-'
+            disabledParts[name] = part
+        end
+        count = count + 1
+        keyParts[count] = part
     end
-    table.sort(parts)
-    return table.concat(parts, ',')
+    for i = #keyParts, count + 1, -1 do
+        keyParts[i] = nil
+    end
+    table.sort(keyParts)
+    return table.concat(keyParts, ',')
 end
 
 -- Binds the vertex array object that points the shader's attribute locations at this mesh (or its

@@ -138,10 +138,13 @@ local function printColored(text, matrix, draw)
     S.color = saved
 end
 
+-- The matrix is used while the text is queued, never kept, so every print shares one table.
+local printMatrix = {}
+
 function G.print(text, x, y, angle, sx, sy, ox, oy, kx, ky)
     State.requireReady()
     local font = G.getFont()
-    local matrix = Batch.composed(x, y, angle, sx, sy, ox, oy, kx, ky)
+    local matrix = Batch.composedInto(printMatrix, x, y, angle, sx, sy, ox, oy, kx, ky)
     if type(text) ~= 'table' then
         printLines(font, splitLines(tostring(text)), matrix)
         return
@@ -174,7 +177,7 @@ end
 function G.printf(text, x, y, limit, align, angle, sx, sy, ox, oy, kx, ky)
     State.requireReady()
     local font = G.getFont()
-    local matrix = Batch.composed(x, y, angle, sx, sy, ox, oy, kx, ky)
+    local matrix = Batch.composedInto(printMatrix, x, y, angle, sx, sy, ox, oy, kx, ky)
     local _, lines = font:getWrap(text, limit)
     local plainText = FontModule.plain(text)
     if type(text) == 'table' then

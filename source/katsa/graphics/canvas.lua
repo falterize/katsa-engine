@@ -192,7 +192,6 @@ end
 
 function G.setCanvasInternal(canvases, options)
     State.requireReady()
-    options = options or {}
     if canvases == nil then
         -- push('all')/pop() restore the target every time; re-selecting the target that is
         -- already bound must not break the batch or touch the framebuffer.
@@ -207,6 +206,7 @@ function G.setCanvasInternal(canvases, options)
             S.canvases, S.canvasOptions = nil, nil
         end
     else
+        options = options or {}
         local first = canvases[1] or assert(options.depthstencil, 'setCanvas needs a target')
         for _, c in ipairs(canvases) do
             assert(c._kind == 'canvas', 'setCanvas expects Canvas objects')

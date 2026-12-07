@@ -37,17 +37,19 @@ local function attribute(sites, last)
     end
 end
 
--- Wraps functions to total what each allocates itself (callees included) per frame; the wrapper
--- passes at most eight values so it adds nothing of its own.
+-- Wraps functions to total what each allocates (callees included) per frame; the wrapper forwards
+-- its arguments and results untouched, so it adds no allocation of its own.
+local function record(totals, label, before, ...)
+    local entry = totals[label] or { 0, 0 }
+    totals[label] = entry
+    entry[1], entry[2] = entry[1] + (collectgarbage('count') - before), entry[2] + 1
+    return ...
+end
+
 local function measure(owner, name, label, totals)
     local original = owner[name]
-    owner[name] = function(a, b, c, d, e, f, g, h)
-        local before = collectgarbage('count')
-        local r1, r2, r3 = original(a, b, c, d, e, f, g, h)
-        local entry = totals[label] or { 0, 0 }
-        totals[label] = entry
-        entry[1], entry[2] = entry[1] + (collectgarbage('count') - before), entry[2] + 1
-        return r1, r2, r3
+    owner[name] = function(...)
+        return record(totals, label, collectgarbage('count'), original(...))
     end
 end
 
@@ -65,6 +67,49 @@ function Tests:wrap()
     measure(require('source.engine.graphics.debug.triangles'), 'mesh', 'triangles.mesh', totals)
     local Platform = require('source.katsa.platform.sdl2')
     measure(Platform, 'getUIScale', 'platform.getUIScale', totals)
+    if os.getenv('KATSA_ALLOC_WRAP') == 'all' then
+        self:wrapAll(totals)
+    end
+end
+
+-- KATSA_ALLOC_WRAP=all also wraps every function of the graphics modules and of the shader and
+-- mesh classes. Totals include callees, so read them from the leaves up.
+function Tests:wrapAll(totals)
+    local function every(owner, prefix)
+        local names = {}
+        for name, value in pairs(owner) do
+            -- batch.push runs about 10000 times a frame; its wrapper would allocate more than it measures.
+            if type(value) == 'function' and name ~= 'push' and not totals[prefix .. name] then
+                names[#names + 1] = name
+            end
+        end
+        for _, name in ipairs(names) do
+            measure(owner, name, prefix .. name, totals)
+        end
+    end
+    every(require('source.katsa.graphics'), 'G.')
+    every(require('source.katsa.graphics.batch'), 'batch.')
+    every(require('source.katsa.graphics.state'), 'state.')
+    local shader =
+        katsa.graphics.newShader('vec4 effect(vec4 c, Image t, vec2 u, vec2 s) { return c; }')
+    local methods = getmetatable(shader).__index
+    every(methods, 'shader:')
+    -- Uniforms by name: shader:send is wrapped above, so wrap what it was replaced with.
+    local labels, send = {}, methods.send
+    methods.send = function(self, name, ...)
+        local label = labels[name]
+        if not label then
+            label = 'uniform ' .. tostring(name)
+            labels[name] = label
+        end
+        return record(totals, label, collectgarbage('count'), send(self, name, ...))
+    end
+    local mesh = katsa.graphics.newMesh(
+        { { 'VertexPosition', 'float', 2 } },
+        { { 0, 0 } },
+        'points'
+    )
+    every(getmetatable(mesh).__index, 'mesh:')
 end
 
 function Tests:draw()

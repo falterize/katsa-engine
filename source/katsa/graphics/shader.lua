@@ -356,7 +356,9 @@ local matrixUniform = {
 }
 
 -- Uniform values live in the program, so an identical upload is skipped (drivers charge for every
--- call). `entry.cache` holds what the program has; it is per Shader and a relink makes a new
+-- call). `entry.cache` mirrors what the program has: its first `entry.cacheCount` values are known
+-- to match. Sending fewer values than before (skinned models with different bone counts share one
+-- uniform array) reuses the buffer; it only grows. It is per Shader and a relink makes a new
 -- Shader.
 -- Entries the 2D batch writes behind send() (`nocache`) always upload.
 local function changed(entry, buffer, ctype, total, flag)
@@ -366,13 +368,15 @@ local function changed(entry, buffer, ctype, total, flag)
     local cache = entry.cache
     if
         cache == nil
-        or entry.cacheCount ~= total
+        or entry.cacheSize < total
         or entry.cacheType ~= ctype
         or entry.cacheFlag ~= flag
     then
-        cache = ffi.new(ctype .. '[?]', math.max(total, 1))
-        entry.cache, entry.cacheCount, entry.cacheType, entry.cacheFlag = cache, total, ctype, flag
-    else
+        local size = math.max(total, 1)
+        cache = ffi.new(ctype .. '[?]', size)
+        entry.cache, entry.cacheSize, entry.cacheCount = cache, size, 0
+        entry.cacheType, entry.cacheFlag = ctype, flag
+    elseif entry.cacheCount >= total then
         local same = true
         for i = 0, total - 1 do
             if cache[i] ~= buffer[i] then
@@ -386,6 +390,9 @@ local function changed(entry, buffer, ctype, total, flag)
     end
     for i = 0, total - 1 do
         cache[i] = buffer[i]
+    end
+    if entry.cacheCount < total then
+        entry.cacheCount = total
     end
     return true
 end
