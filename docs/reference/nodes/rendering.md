@@ -205,3 +205,10 @@ Methods:
 - `SurfaceUI:hit(world, camera, x, y)`
 - `SurfaceUI:localPoint(x, y)`
 - `SurfaceUI:update(world, camera)`
+
+<!-- book:nav -->
+---
+**Katsa book** · chapter 11, Node reference · page 4 of 13
+
+[← Spatial nodes and cameras](spatial.md) · [Contents](../../book/README.md) · [Lighting and environment →](lighting.md)
+<!-- /book:nav -->

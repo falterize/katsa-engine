@@ -162,3 +162,10 @@ Base class and inherited properties: [SoundEffect](audio.md#soundeffect) → [No
 | `density` | — | — | — | Mass per area (2D) or volume (3D). |
 | `diffusion` | — | — | — | Echo density of the reverb. |
 | `decaytime` | — | — | — | Reverb decay time in seconds. |
+
+<!-- book:nav -->
+---
+**Katsa book** · chapter 11, Node reference · page 8 of 13
+
+[← Animation](animation.md) · [Contents](../../book/README.md) · [Interaction →](interaction.md)
+<!-- /book:nav -->

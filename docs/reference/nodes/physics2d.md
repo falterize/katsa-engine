@@ -206,3 +206,10 @@ Wheel joint: rotation axis plus suspension along an axis.
 Base class and inherited properties: [Constraint2D](physics2d.md#constraint2d) → [Node](core.md#node).
 
 Properties: see [Constraint2D](#constraint2d); the inspector shows the ones that apply to this type.
+
+<!-- book:nav -->
+---
+**Katsa book** · chapter 11, Node reference · page 10 of 13
+
+[← Interaction](interaction.md) · [Contents](../../book/README.md) · [3D physics →](physics3d.md)
+<!-- /book:nav -->

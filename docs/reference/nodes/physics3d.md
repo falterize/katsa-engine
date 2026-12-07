@@ -196,3 +196,10 @@ Glues two bodies together.
 Base class and inherited properties: [Constraint3D](physics3d.md#constraint3d) → [Node](core.md#node).
 
 Properties: see [Constraint3D](#constraint3d); the inspector shows the ones that apply to this type.
+
+<!-- book:nav -->
+---
+**Katsa book** · chapter 11, Node reference · page 11 of 13
+
+[← 2D physics](physics2d.md) · [Contents](../../book/README.md) · [UI nodes →](ui.md)
+<!-- /book:nav -->

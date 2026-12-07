@@ -241,3 +241,10 @@ Methods:
 - `World2D:wake(node)` — Scroll frames that still glide or spring back are stepped here until they settle.
 - `World2D:wheel(x, y, deltaY, deltaX)`
 - `World2D:worldToScreen2D(x, y)`
+
+<!-- book:nav -->
+---
+**Katsa book** · chapter 11, Node reference · page 2 of 13
+
+[← Node reference](README.md) · [Contents](../../book/README.md) · [Spatial nodes and cameras →](spatial.md)
+<!-- /book:nav -->

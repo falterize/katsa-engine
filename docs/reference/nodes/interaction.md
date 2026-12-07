@@ -49,3 +49,10 @@ Methods:
 - `Button3D:press(id, checked)`
 - `Button3D:release(id)`
 - `Button3D:setAdornee(node)`
+
+<!-- book:nav -->
+---
+**Katsa book** · chapter 11, Node reference · page 9 of 13
+
+[← Audio](audio.md) · [Contents](../../book/README.md) · [2D physics →](physics2d.md)
+<!-- /book:nav -->

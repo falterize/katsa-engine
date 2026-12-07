@@ -70,3 +70,10 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `shadowGroup` | string | `Default` | `Default`, `Player`, `SceneCamera` | Layer group that decides which lights this node casts into and receives from. *Shown when the node state allows it.* |
 | `rainbow` | nil | — | — | Cycles the light colour over time. |
 | `fogClearing` | number | `0.5` | — | How much of the scene's volumetric fog this light burns away where it shines, like a fog lamp (0..1). Needs Fog > volumetric and lightClearing. |
+
+<!-- book:nav -->
+---
+**Katsa book** · chapter 11, Node reference · page 5 of 13
+
+[← Rendering nodes](rendering.md) · [Contents](../../book/README.md) · [Particles and ribbons →](effects.md)
+<!-- /book:nav -->

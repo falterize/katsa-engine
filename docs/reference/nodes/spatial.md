@@ -166,3 +166,10 @@ Methods:
 - `World3D:create(name, properties, parent)`
 - `World3D:setCurrentCamera(camera)`
 - `World3D:update(dt)`
+
+<!-- book:nav -->
+---
+**Katsa book** · chapter 11, Node reference · page 3 of 13
+
+[← Core nodes](core.md) · [Contents](../../book/README.md) · [Rendering nodes →](rendering.md)
+<!-- /book:nav -->

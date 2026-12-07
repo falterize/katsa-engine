@@ -223,3 +223,10 @@ Methods:
 - `Ramp:setEnabled(value)`
 - `Ramp:setPlaying(value)`
 - `Ramp:stop()`
+
+<!-- book:nav -->
+---
+**Katsa book** · chapter 11, Node reference · page 7 of 13
+
+[← Particles and ribbons](effects.md) · [Contents](../../book/README.md) · [Audio →](audio.md)
+<!-- /book:nav -->

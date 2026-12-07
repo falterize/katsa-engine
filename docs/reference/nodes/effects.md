@@ -260,3 +260,10 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 Methods:
 
 - `Trail3D:clear()` — Removes every stored point; the trail grows again from the current pose.
+
+<!-- book:nav -->
+---
+**Katsa book** · chapter 11, Node reference · page 6 of 13
+
+[← Lighting and environment](lighting.md) · [Contents](../../book/README.md) · [Animation →](animation.md)
+<!-- /book:nav -->

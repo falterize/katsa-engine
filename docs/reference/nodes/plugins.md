@@ -364,3 +364,10 @@ Methods:
 - `UIStyler:scriptUpdate()`
 - `UIStyler:setTheme(name)` — Switches the theme from code and keeps the `theme` property in step.
 - `UIStyler:update()`
+
+<!-- book:nav -->
+---
+**Katsa book** · chapter 11, Node reference · page 13 of 13
+
+[← UI nodes](ui.md) · [Contents](../../book/README.md) · [katsa API reference →](../api/README.md)
+<!-- /book:nav -->

@@ -75,3 +75,10 @@ Screen UI nodes. They are created with `ui:create` or `world:create` and need `s
 Nodes added by plugins. Enable the plugin in the scene with `plugins = { name = true }` first.
 
 `ImGuiLayer`, `InverseKinematics3D`, `LODGroup`, `NavAgent3D`, `NavArea3D`, `NavLink3D`, `NavMap3D`, `NavObstacle3D`, `Ragdoll3D`, `UIStyler`
+
+<!-- book:nav -->
+---
+**Katsa book** · chapter 11, Node reference · page 1 of 13
+
+[← Repeatable validation](../../guides/development/validation.md) · [Contents](../../book/README.md) · [Core nodes →](core.md)
+<!-- /book:nav -->
