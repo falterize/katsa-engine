@@ -41,11 +41,11 @@ Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uin
 | `image` | nil | — | — | Optional image override. An empty path uses the XML manifest image in XML mode. |
 | `imageColor` | nil | — | — | Tint multiplied with the image. |
 | `imageTransparency` | nil | — | — | Transparency of the image. |
-| `fitMode` | string | `Stretch` | `Fit`, `Crop`, `Stretch` | How the image is fitted to the node (for example stretch or tile). *Shown when `imageMode` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
+| `fitMode` | string | `Stretch` | `Fit`, `Crop`, `Stretch` | How the image is fitted to the node (for example stretch or tile). *Shown when `imageMode` is one of `Decal`, `Atlas`, `XML`.* |
 | `pixelate` | boolean | `false` | — | Draw with nearest-neighbour sampling instead of smoothing. |
 | `tileSize` | udim2 | `{0, 32, 0, 32}` | — | UDim2 tile size relative to the selected area plus logical pixels. Decal3D Tiles converts world area using canvasPixelsPerUnit. *Shown when `imageMode` = `Tiles`.* |
 | `tileOffset` | vector2 | `{0, 0}` | — | Shifts the tiling. *Shown when `imageMode` = `Tiles`.* |
-| `atlasFrame` | number | `0` | — | Index of the atlas cell shown. *Shown when `imageMode` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
+| `atlasFrame` | number | `0` | — | Index of the atlas cell shown. *Shown when `imageMode` is one of `Atlas`, `XML`.* |
 | `atlasGrid` | vector2 | `{1, 1}` | — | Columns and rows of the atlas image. *Shown when `imageMode` = `Atlas`.* |
 | `imageMode` | string | `Decal` | `Decal`, `Texture`, `Tiles`, `Atlas`, `XML` | How the image is interpreted: single image, atlas cell or XML sprite. |
 | `textureOffset` | vector2 | `{0, 0}` | — | Shifts the texture coordinates. *Shown when `imageMode` = `Texture`.* |

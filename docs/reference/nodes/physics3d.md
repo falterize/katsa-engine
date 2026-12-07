@@ -62,13 +62,13 @@ Base class and inherited properties: [Node](core.md#node).
 | `canQuery` | boolean | `true` | — | Whether ray casts and overlap queries can hit it. |
 | `isTrigger` | boolean | `false` | — | Reports overlaps but does not collide. |
 | `collisionGroup` | string | `Default` | `Default` | Collision group name; groups decide which bodies collide. |
-| `collisionLevel` | string | `Bounding Box` | `Trimesh`, `Single Convex`, `Simplified Convex`, `Multiple Convex`, `Bounding Box` | Trimesh: exact triangles (static bodies). Single Convex: one hull for the whole source. Simplified Convex: one hull with few vertices. Multiple Convex: several hulls that follow a concave model (cars, rooms, arches). Bounding Box: one box. *Shown when `shape` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
+| `collisionLevel` | string | `Bounding Box` | `Trimesh`, `Single Convex`, `Simplified Convex`, `Multiple Convex`, `Bounding Box` | Trimesh: exact triangles (static bodies). Single Convex: one hull for the whole source. Simplified Convex: one hull with few vertices. Multiple Convex: several hulls that follow a concave model (cars, rooms, arches). Bounding Box: one box. *Shown when `shape` is one of `Geometry`, `Points`.* |
 | `concavity` | number | `0.02` | 0…1 | How much of the model volume a piece may leave empty inside its hull before it is cut again (0.02 = 2%). Lower values fit tighter and make more pieces. |
 | `geometrySource` | nil | — | — | Select a Node3D / Mesh3D or enter an OBJ, GLB or glTF model path. File sources use Size as local scale. *Shown when `shape` = `Geometry`.* |
 | `hullPoints` | number | `32` | 4…128 | Most vertices of each convex hull. |
 | `indices` | nil | — | — | Triangle indices into `points`. *Shown when `shape` = `Points`.* |
 | `maxHulls` | number | `8` | 1…64 | Most convex pieces the model is cut into. |
-| `maxTriangles` | number | `4096` | 1…100000 | Most triangles an extracted mesh collider may keep. *Shown when `shape` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
+| `maxTriangles` | number | `4096` | 1…100000 | Most triangles an extracted mesh collider may keep. *Shown when `shape` is one of `Geometry`, `Points`.* |
 | `points` | nil | — | — | Polygon points in local coordinates. *Shown when `shape` = `Points`.* |
 | `resolution` | number | `32` | 8…96 | Voxels along the longest side used to find concave regions. Higher is slower. |
 | `status` | string | `Ready` | — | Read-only text describing the current state of the node (for example why it is not working). |

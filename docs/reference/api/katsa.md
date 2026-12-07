@@ -8,10 +8,10 @@ the engine's own runtime API (graphics, audio, physics, filesystem, ...). Module
 
 | Function | Description |
 | --- | --- |
-| `katsa.katsa.attachPlatform(platform)` | Wires the core modules to a platform backend. |
-| `katsa.katsa.errorhandler(message)` | Last-resort error handler: reports to stderr and exits with status 1. The engine installs a richer one. |
-| `katsa.katsa.getVersion()` | Runtime version: major, minor, revision, codename. |
-| `katsa.katsa.run()` | Default frame loop (games may replace katsa.run, as the engine does). |
+| `katsa.attachPlatform(platform)` | Wires the core modules to a platform backend. |
+| `katsa.errorhandler(message)` | Last-resort error handler: reports to stderr and exits with status 1. The engine installs a richer one. |
+| `katsa.getVersion()` | Runtime version: major, minor, revision, codename. |
+| `katsa.run()` | Default frame loop (games may replace katsa.run, as the engine does). |
 
 <!-- book:nav -->
 ---

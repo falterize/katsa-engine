@@ -15,7 +15,6 @@ world:update(1 / 60)
 
 | Function | Description |
 | --- | --- |
-| `katsa.physics.down(value)` | Converts a length from meters to pixels. |
 | `katsa.physics.getDistance(a, b)` | Returns the distance. |
 | `katsa.physics.getMeter()` | Returns the meter. |
 | `katsa.physics.newBody(world, x, y, kind)` | Creates a new body. |
@@ -38,9 +37,6 @@ world:update(1 / 60)
 | `katsa.physics.newWheelJoint(b1, b2, x1, y1, x2, y2, ax, ay, collide)` | Creates a new wheel joint. |
 | `katsa.physics.newWorld(gx, gy, sleep)` | Creates a new world. |
 | `katsa.physics.setMeter(value)` | Sets the meter. |
-| `katsa.physics.square(value)` | Converts an area-like value from pixels to meters (squared). |
-| `katsa.physics.squareDown(value)` | Converts an area-like value from meters to pixels (squared). |
-| `katsa.physics.up(value)` | Converts a length from pixels to meters. |
 
 ## Body
 

@@ -74,7 +74,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `surfaceOffset` | nil | — | — | Distance from the surface. |
 | `image` | string | `''` | — | Path of the image. |
 | `mode` | string | `Decal` | `Decal`, `Texture`, `Tiles`, `Atlas` | Operating mode. *Shown when the node state allows it.* |
-| `fitMode` | string | `Tile` | `Fit`, `Crop`, `Stretch` | How the image is fitted to the node (for example stretch or tile). *Shown when `imageMode` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
+| `fitMode` | string | `Tile` | `Fit`, `Crop`, `Stretch` | How the image is fitted to the node (for example stretch or tile). *Shown when `imageMode` is one of `Decal`, `Atlas`, `XML`.* |
 | `pixelate` | boolean | `false` | — | Draw with nearest-neighbour sampling instead of smoothing. |
 | `textureSize` | vector2 | `{8, 8}` | — | Texture repetition size along surface U/V, in world units. Object resize changes repeat count. *Shown when `imageMode` = `Texture`.* |
 | `textureOffset` | vector2 | `{0, 0}` | — | Shifts the texture coordinates. *Shown when `imageMode` = `Texture`.* |
@@ -90,7 +90,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `maxDistance` | number | `500` | 0… | Render cutoff distance from the camera in world units; 0 disables it. |
 | `zIndex` | number | `0` | — | Draw order among siblings; larger draws on top. |
 | `doubleSided` | boolean | `false` | — | Draw both faces of every triangle. |
-| `atlasFrame` | number | `0` | — | Index of the atlas cell shown. *Shown when `imageMode` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
+| `atlasFrame` | number | `0` | — | Index of the atlas cell shown. *Shown when `imageMode` is one of `Atlas`, `XML`.* |
 | `atlasGrid` | vector2 | `{1, 1}` | — | Columns and rows of the atlas image. *Shown when `imageMode` = `Atlas`.* |
 | `imageMode` | string | `Decal` | `Decal`, `Texture`, `Tiles`, `Atlas`, `XML` | How the image is interpreted: single image, atlas cell or XML sprite. |
 | `xml` | string | `''` | — | Path of the XML manifest that describes the atlas and its animations. *Shown when `imageMode` = `XML`.* |
@@ -162,14 +162,14 @@ Base class and inherited properties: [Node](core.md#node).
 | --- | --- | --- | --- | --- |
 | `alphaCutoff` | number | `0.5` | 0…1 | Pixels with alpha below this value are discarded. *Shown when `alphaMode` = `Mask`.* |
 | `alphaMode` | string | `Inherit` | `Inherit`, `Opaque`, `Mask`, `Blend` | How the material alpha is used. |
-| `atlasFrame` | number | `0` | — | Index of the atlas cell shown. *Shown when `imageMode` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
+| `atlasFrame` | number | `0` | — | Index of the atlas cell shown. *Shown when `imageMode` is one of `Atlas`, `XML`.* |
 | `atlasGrid` | vector2 | `{1, 1}` | — | Columns and rows of the atlas image. *Shown when `imageMode` = `Atlas`.* |
 | `color` | color | `{1, 1, 1}` | — | Colour of the node. |
 | `colorMap` | string | `''` | — | Base colour texture. |
 | `emissionColor` | color | `{1, 1, 1}` | — | Colour of the emission. |
 | `emissionMap` | string | `''` | — | Emission texture. |
 | `emissionStrength` | number | `0` | 0… | Brightness of the emission. |
-| `fitMode` | string | `Stretch` | `Fit`, `Crop`, `Stretch` | How the image is fitted to the node (for example stretch or tile). *Shown when `imageMode` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
+| `fitMode` | string | `Stretch` | `Fit`, `Crop`, `Stretch` | How the image is fitted to the node (for example stretch or tile). *Shown when `imageMode` is one of `Decal`, `Atlas`, `XML`.* |
 | `imageMode` | string | `Decal` | `Decal`, `Texture`, `Tiles`, `Atlas`, `XML` | How the image is interpreted: single image, atlas cell or XML sprite. |
 | `layerGroup` | string | `Default` | `Default`, `Player`, `SceneCamera` | Named visibility group chosen from the scene matrix. Legacy internal mask: camera.layers and shadow masks test shared bits. Not a physics collision group. Example: 1, 2 or 3 (both). |
 | `metalness` | number | `0` | 0…1 | Metalness, 0 dielectric to 1 metal. |

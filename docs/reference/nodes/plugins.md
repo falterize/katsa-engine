@@ -52,27 +52,27 @@ Base class and inherited properties: [Node](core.md#node).
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `damping` | number | — | 0… | Jacobian damping relative to the chain length; higher is steadier but slower. *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
+| `damping` | number | — | 0… | Jacobian damping relative to the chain length; higher is steadier but slower. *Shown when `type` is one of `Jacobian`.* |
 | `debug` | — | — | — | Draw the chain, target and pole over the 3D view. |
-| `falloff` | — | — | — | Scale of the rotation per joint along the chain (0.8 curls a finger). *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
-| `fkMode` | string | — | `Additive`, `FromRest` | Additive turns the animated pose; FromRest ignores the animation. *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
-| `forward` | — | — | — | Bone-local axis that should face the target. *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
+| `falloff` | — | — | — | Scale of the rotation per joint along the chain (0.8 curls a finger). *Shown when `type` is one of `FK`.* |
+| `fkMode` | string | — | `Additive`, `FromRest` | Additive turns the animated pose; FromRest ignores the animation. *Shown when `type` is one of `FK`.* |
+| `forward` | — | — | — | Bone-local axis that should face the target. *Shown when `type` is one of `LookAt`.* |
 | `influence` | number | — | 0…1 | Blend between the animation (0) and the solved pose (1). |
-| `iterations` | number | — | 1…64 | Solver passes per pose evaluation. *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
-| `jointLimit` | number | — | 0…180 | How far a joint may leave the animated pose, in degrees (0 = unlimited). *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
-| `maxAngle` | number | — | 0…180 | Largest turn away from the animated facing, in degrees (0 = unlimited). *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
-| `maxStep` | number | — | 0… | Largest rotation of one joint per iteration, in degrees (0 = unlimited for CCD). *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
-| `midBone` | string | — | — | Middle bone (elbow, knee). Empty = the parent of the tip bone. *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
-| `pole` | — | — | — | Node the elbow / knee bends toward. *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
+| `iterations` | number | — | 1…64 | Solver passes per pose evaluation. *Shown when `type` is one of `CCD`, `FABRIK`, `Jacobian`.* |
+| `jointLimit` | number | — | 0…180 | How far a joint may leave the animated pose, in degrees (0 = unlimited). *Shown when `type` is one of `CCD`, `Jacobian`.* |
+| `maxAngle` | number | — | 0…180 | Largest turn away from the animated facing, in degrees (0 = unlimited). *Shown when `type` is one of `LookAt`.* |
+| `maxStep` | number | — | 0… | Largest rotation of one joint per iteration, in degrees (0 = unlimited for CCD). *Shown when `type` is one of `CCD`, `Jacobian`.* |
+| `midBone` | string | — | — | Middle bone (elbow, knee). Empty = the parent of the tip bone. *Shown when `type` is one of `TwoBone`.* |
+| `pole` | — | — | — | Node the elbow / knee bends toward. *Shown when `type` is one of `TwoBone`, `FABRIK`.* |
 | `priority` | — | — | — | Order among the modifiers of one model; lower runs first. |
 | `rootBone` | string | — | — | First bone of the chain (TwoBone: the upper arm or thigh). |
-| `rotation` | — | — | — | Euler degrees (Z * Y * X) applied to every bone of the chain. *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
-| `smoothing` | number | — | 0… | Follow speed in 1/second; 0 turns instantly. *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
-| `softness` | number | — | 0… | Model units over which the limb eases into full extension. *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
-| `splineOffset` | — | — | — | Slides the chain along the curve (model units). The curve goes through the Node3D children of this node, in order. *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
-| `target` | — | — | — | Node the end of the chain reaches for or looks at. *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
+| `rotation` | — | — | — | Euler degrees (Z * Y * X) applied to every bone of the chain. *Shown when `type` is one of `FK`.* |
+| `smoothing` | number | — | 0… | Follow speed in 1/second; 0 turns instantly. *Shown when `type` is one of `LookAt`.* |
+| `softness` | number | — | 0… | Model units over which the limb eases into full extension. *Shown when `type` is one of `TwoBone`.* |
+| `splineOffset` | — | — | — | Slides the chain along the curve (model units). The curve goes through the Node3D children of this node, in order. *Shown when `type` is one of `Spline`.* |
+| `target` | — | — | — | Node the end of the chain reaches for or looks at. *Shown when `type` is one of `TwoBone`, `CCD`, `FABRIK`, `Jacobian`, `LookAt`.* |
 | `tipBone` | string | — | — | Last bone of the chain: the hand, foot, head or end effector. |
-| `tolerance` | number | — | 0… | Stop when the tip is this close to the target (model units). *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
+| `tolerance` | number | — | 0… | Stop when the tip is this close to the target (model units). *Shown when `type` is one of `CCD`, `FABRIK`, `Jacobian`.* |
 | `type` | string | — | `TwoBone`, `CCD`, `FABRIK`, `Jacobian`, `Spline`, `LookAt`, `FK` | TwoBone: arm or leg. CCD / FABRIK / Jacobian: chains. Spline: chain follows a curve. LookAt: aim bones at a target. FK: pose bones by angles. |
 
 Methods:

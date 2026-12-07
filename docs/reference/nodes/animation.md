@@ -22,35 +22,35 @@ Base class and inherited properties: [Node](core.md#node).
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `abort` | string | `''` | — | Trigger name that fades the shot out early. *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
-| `blendMode` | string | `Interpolated` | `Interpolated`, `Discrete`, `Carry` | Interpolated mixes the neighbours, Discrete plays the nearest clip, Carry also keeps the phase. *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
-| `clip` | string | `''` | — | Animation clip of the model this tree drives. *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
-| `curve` | string | `Default` | `Default`, `linear`, `smooth`, `easeIn`, `easeOut` | Shape of the crossfade; Default is linear. *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
-| `endTime` | number | `0` | 0… | Seconds where the played part ends (0 = clip end). *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
-| `fade` | number | `0.2` | 0… | Crossfade seconds when the active input or state changes. *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
-| `fadeIn` | number | `0.1` | 0… | Seconds the shot takes to fade in. *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
-| `fadeOut` | number | `0.1` | 0… | Seconds the shot takes to fade out. *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
-| `filter` | string | `''` | — | Bone names (comma separated) this node affects; empty affects all bones. *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
-| `filterChildren` | boolean | `false` | — | Include the bones below the filtered ones. *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
-| `loopMode` | string | `Linear` | `None`, `Linear`, `PingPong` | None plays once, Linear loops, PingPong turns around at the ends. *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
-| `order` | number | `0` | — | Layer of the clip; higher layers play over lower ones. *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
-| `param` | string | `''` | — | Name of the tree parameter that drives this node (set with tree:set). Empty uses Value. *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
-| `paramY` | string | `''` | — | Name of the parameter for the second axis. *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
-| `playMode` | string | `Forward` | `Forward`, `Backward` | Forward, or Backward from the end of the part. *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
+| `abort` | string | `''` | — | Trigger name that fades the shot out early. *Shown when `type` is one of `OneShot`.* |
+| `blendMode` | string | `Interpolated` | `Interpolated`, `Discrete`, `Carry` | Interpolated mixes the neighbours, Discrete plays the nearest clip, Carry also keeps the phase. *Shown when `type` is one of `Blend1D`, `Blend2D`.* |
+| `clip` | string | `''` | — | Animation clip of the model this tree drives. *Shown when `type` is one of `Animation`.* |
+| `curve` | string | `Default` | `Default`, `linear`, `smooth`, `easeIn`, `easeOut` | Shape of the crossfade; Default is linear. *Shown when `type` is one of `Transition`, `StateMachine`.* |
+| `endTime` | number | `0` | 0… | Seconds where the played part ends (0 = clip end). *Shown when `type` is one of `Animation`.* |
+| `fade` | number | `0.2` | 0… | Crossfade seconds when the active input or state changes. *Shown when `type` is one of `Transition`, `StateMachine`.* |
+| `fadeIn` | number | `0.1` | 0… | Seconds the shot takes to fade in. *Shown when `type` is one of `OneShot`.* |
+| `fadeOut` | number | `0.1` | 0… | Seconds the shot takes to fade out. *Shown when `type` is one of `OneShot`.* |
+| `filter` | string | `''` | — | Bone names (comma separated) this node affects; empty affects all bones. *Shown when `type` is one of `Blend`, `Add2`, `Add3`, `Sub2`, `OneShot`.* |
+| `filterChildren` | boolean | `false` | — | Include the bones below the filtered ones. *Shown when `type` is one of `Blend`, `Add2`, `Add3`, `Sub2`, `OneShot`.* |
+| `loopMode` | string | `Linear` | `None`, `Linear`, `PingPong` | None plays once, Linear loops, PingPong turns around at the ends. *Shown when `type` is one of `Animation`.* |
+| `order` | number | `0` | — | Layer of the clip; higher layers play over lower ones. *Shown when `type` is one of `Animation`.* |
+| `param` | string | `''` | — | Name of the tree parameter that drives this node (set with tree:set). Empty uses Value. *Shown when `type` is one of `Blend`, `Blend1D`, `Blend2D`, `Blend3`, `Add2`, `Add3`, `Sub2`, `TimeScale`, `TimeSeek`, `Transition`.* |
+| `paramY` | string | `''` | — | Name of the parameter for the second axis. *Shown when `type` is one of `Blend2D`.* |
+| `playMode` | string | `Forward` | `Forward`, `Backward` | Forward, or Backward from the end of the part. *Shown when `type` is one of `Animation`.* |
 | `pointX` | number | `0` | — | Position of this input on the first axis of the blend space. *Shown when the node state allows it.* |
 | `pointY` | number | `0` | — | Position of this input on the second axis of the blend space. *Shown when the node state allows it.* |
-| `reference` | string | `firstFrame` | `firstFrame`, `rest` | Pose the additive clips are measured against: their first frame, or the rest pose. *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
-| `request` | string | `''` | — | Trigger name that starts the shot (tree:trigger). *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
-| `reset` | boolean | `true` | — | Restart the chosen input when it becomes active. *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
-| `restartOnRequest` | boolean | `false` | — | Restart the shot when it is requested while playing. *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
-| `shotMode` | string | `Blend` | `Blend`, `Add` | Blend replaces the pose, Add adds the shot on top. *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
-| `speed` | number | `1` | 0… | Playback speed of the clip. *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
-| `startState` | string | `''` | — | State the machine starts in (a child node name); empty uses the first by name. *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
-| `startTime` | number | `0` | 0… | Seconds where the played part starts (0 = clip start). *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
-| `stretch` | number | `1` | 0… | Extra speed factor of the played part of the clip. *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
-| `sync` | boolean | `false` | — | Keep the clips of this node in one shared phase. *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
+| `reference` | string | `firstFrame` | `firstFrame`, `rest` | Pose the additive clips are measured against: their first frame, or the rest pose. *Shown when `type` is one of `Add2`, `Add3`, `Sub2`, `OneShot`.* |
+| `request` | string | `''` | — | Trigger name that starts the shot (tree:trigger). *Shown when `type` is one of `OneShot`.* |
+| `reset` | boolean | `true` | — | Restart the chosen input when it becomes active. *Shown when `type` is one of `Transition`.* |
+| `restartOnRequest` | boolean | `false` | — | Restart the shot when it is requested while playing. *Shown when `type` is one of `OneShot`.* |
+| `shotMode` | string | `Blend` | `Blend`, `Add` | Blend replaces the pose, Add adds the shot on top. *Shown when `type` is one of `OneShot`.* |
+| `speed` | number | `1` | 0… | Playback speed of the clip. *Shown when `type` is one of `Animation`.* |
+| `startState` | string | `''` | — | State the machine starts in (a child node name); empty uses the first by name. *Shown when `type` is one of `StateMachine`.* |
+| `startTime` | number | `0` | 0… | Seconds where the played part starts (0 = clip start). *Shown when `type` is one of `Animation`.* |
+| `stretch` | number | `1` | 0… | Extra speed factor of the played part of the clip. *Shown when `type` is one of `Animation`.* |
+| `sync` | boolean | `false` | — | Keep the clips of this node in one shared phase. *Shown when `type` is one of `Blend`, `Blend1D`, `Blend2D`, `Blend3`, `Add2`, `Add3`, `Sub2`, `OneShot`, `Transition`.* |
 | `type` | string | `Animation` | `Animation`, `Blend`, `Blend1D`, `Blend2D`, `Blend3`, `Add2`, `Add3`, `Sub2`, `OneShot`, `Transition`, `TimeScale`, `TimeSeek`, `StateMachine` | Kind of graph node. The children are its inputs, in order (Blend: a, b; Add2: base, add; OneShot: input, shot). |
-| `value` | number | `0` | — | Fixed amount or scale, used when Param is empty. *Shown when `type` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
+| `value` | number | `0` | — | Fixed amount or scale, used when Param is empty. *Shown when `type` is one of `Blend`, `Blend3`, `Add2`, `Add3`, `Sub2`, `TimeScale`.* |
 
 ### AnimationTrack
 

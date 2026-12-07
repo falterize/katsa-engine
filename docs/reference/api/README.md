@@ -38,7 +38,7 @@ Modules load lazily: `katsa.graphics` is required the first time you touch it.
 
 ## Physics
 
-- [katsa.physics](physics.md) — 2D physics over Box2D 2.3.1. Lengths are given in pixels and divided by the meter scale. (145 functions)
+- [katsa.physics](physics.md) — 2D physics over Box2D 2.3.1. Lengths are given in pixels and divided by the meter scale. (141 functions)
 
 ## Networking, threads and processes
 
