@@ -164,7 +164,7 @@ closes through the button's own handler.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 11, Reference · page 4 of 10
+**Katsa book** · chapter 13, Reference · page 4 of 10
 
 [← Background execution and time scale](../development/backgroundExecution.md) · [Contents](../../book/README.md) · [Windows: transparency and extra OS windows →](windows.md)
 <!-- /book:nav -->

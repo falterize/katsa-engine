@@ -138,7 +138,55 @@ Editors, plugins, debugging, profiling and tests.
 12. [Testing and build verification](../guides/development/testing.md)
 13. [Repeatable validation](../guides/development/validation.md)
 
-## 11. Reference
+## 11. Node reference
+
+Every node class with its properties, defaults and methods, by area.
+
+1. [Node reference](../reference/nodes/README.md)
+2. [Core nodes](../reference/nodes/core.md)
+3. [Spatial nodes and cameras](../reference/nodes/spatial.md)
+4. [Rendering nodes](../reference/nodes/rendering.md)
+5. [Lighting and environment](../reference/nodes/lighting.md)
+6. [Particles and ribbons](../reference/nodes/effects.md)
+7. [Animation](../reference/nodes/animation.md)
+8. [Audio](../reference/nodes/audio.md)
+9. [Interaction](../reference/nodes/interaction.md)
+10. [2D physics](../reference/nodes/physics2d.md)
+11. [3D physics](../reference/nodes/physics3d.md)
+12. [UI nodes](../reference/nodes/ui.md)
+13. [Plugin nodes](../reference/nodes/plugins.md)
+
+## 12. API reference
+
+Every function of the katsa.* runtime API, by module.
+
+1. [katsa API reference](../reference/api/README.md)
+2. [katsa.app](../reference/api/app.md)
+3. [katsa.audio](../reference/api/audio.md)
+4. [katsa.data](../reference/api/data.md)
+5. [katsa.dialog](../reference/api/dialog.md)
+6. [katsa.event](../reference/api/event.md)
+7. [katsa.filesystem](../reference/api/filesystem.md)
+8. [katsa.gamepad](../reference/api/gamepad.md)
+9. [katsa.graphics](../reference/api/graphics.md)
+10. [katsa.image](../reference/api/image.md)
+11. [katsa (root)](../reference/api/katsa.md)
+12. [katsa.keyboard](../reference/api/keyboard.md)
+13. [katsa.log](../reference/api/log.md)
+14. [katsa.math](../reference/api/math.md)
+15. [katsa.mouse](../reference/api/mouse.md)
+16. [katsa.net](../reference/api/net.md)
+17. [katsa.net.lan](../reference/api/net.lan.md)
+18. [katsa.notification](../reference/api/notification.md)
+19. [katsa.physics](../reference/api/physics.md)
+20. [katsa.process](../reference/api/process.md)
+21. [katsa.sound](../reference/api/sound.md)
+22. [katsa.system](../reference/api/system.md)
+23. [katsa.thread](../reference/api/thread.md)
+24. [katsa.timer](../reference/api/timer.md)
+25. [katsa.window](../reference/api/window.md)
+
+## 13. Reference
 
 Saved data, platform layer, conventions, limits and licenses.
 

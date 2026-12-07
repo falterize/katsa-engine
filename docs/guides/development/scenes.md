@@ -468,12 +468,6 @@ local Nav = require('./nodes.navMap3D')       -- subfolder: nodes/navMap3D.lua
 - Implementation: `source/katsa/core/relativeRequire.lua`, installed over `require` by the host
   boot and by the standalone katsa test runner.
 
-<!-- book:nav -->
----
-**Katsa book** · chapter 2, Scenes and nodes · page 1 of 8
-
-[← Project architecture](../../architecture.md) · [Contents](../../book/README.md) · [Nodes, hierarchy and lifecycle →](nodeLifecycle.md)
-<!-- /book:nav -->
 
 ## Hearing of a resize
 
@@ -482,3 +476,10 @@ after its 2D layer was fitted (so `ui.width` and `ui.height` are already the new
 as long as the scene; the function it returns takes the callback out earlier. Use it for anything
 that depends on the screen size, such as the physics bounds of `appShowcase`, instead of comparing
 the size every frame.
+
+<!-- book:nav -->
+---
+**Katsa book** · chapter 2, Scenes and nodes · page 1 of 8
+
+[← Project architecture](../../architecture.md) · [Contents](../../book/README.md) · [Nodes, hierarchy and lifecycle →](nodeLifecycle.md)
+<!-- /book:nav -->

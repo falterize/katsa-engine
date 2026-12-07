@@ -191,12 +191,6 @@ The example scene `windowsLab` flies three windows around the main one (`T` togg
 opacity, `B` the title bar, `R` resizes the windows, `M` opens a mini game in a window, `Space`
 pauses).
 
-<!-- book:nav -->
----
-**Katsa book** · chapter 11, Reference · page 5 of 10
-
-[← katsa runtime layer](platform.md) · [Contents](../../book/README.md) · [Public libraries →](../development/libraries.md)
-<!-- /book:nav -->
 
 ## Talking between windows, parents, modal windows
 
@@ -380,3 +374,10 @@ In `conf.lua`: `t.window.content = { width = 256, height = 320, mode = 'viewport
 What the game sees is the content size: `katsa.graphics.getDimensions()`, canvases created at the window's density, the pointer, touch and motion, `katsa.mouse.getPosition/setPosition`, resize events and screenshots-of-the-canvas all use it (a 1920x1080 window with a 256x320 `keep` content: the game sees 256x320 and a click on the picture arrives in those coordinates). `window:getSize()` stays the real window size and `window:getContentSize()` is the game's. `window:getContentLayout()` returns the geometry (`lw, lh` game size, `rx, ry, rw, rh` where the picture is, `sx, sy` pixels per unit) or nil when nothing is scaled; `katsa.graphics.getRootCanvas()` is the canvas a scaled window draws into.
 
 The geometry lives in `source/katsa/platform/contentScale.lua` (no GL), the drawing in `graphics/frame.lua` (`presentRoot`) and `graphics/canvas.lua` (the root framebuffer). The UI scale of the display (`Display.uiScale`) is 1 in a window with scaled content.
+
+<!-- book:nav -->
+---
+**Katsa book** · chapter 13, Reference · page 5 of 10
+
+[← katsa runtime layer](platform.md) · [Contents](../../book/README.md) · [Public libraries →](../development/libraries.md)
+<!-- /book:nav -->

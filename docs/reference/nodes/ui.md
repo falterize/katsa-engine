@@ -1,0 +1,371 @@
+# UI nodes
+
+Screen UI nodes. They are created with `ui:create` or `world:create` and need `source.engine.ui` loaded.
+
+
+Node index: [CanvasGroup](#canvasgroup), [Frame](#frame), [ImageRect](#imagerect), [Label](#label), [ScrollFrame](#scrollframe), [Shader2D](#shader2d), [Slider](#slider), [TextBox](#textbox), [TileMap](#tilemap), [UICorner](#uicorner), [UINode](#uinode), [UIStroke](#uistroke), [VideoFrame](#videoframe), [ViewportFrame](#viewportframe), [VirtualJoystick](#virtualjoystick)
+
+### CanvasGroup
+
+A Frame that renders its subtree into one canvas so transparency and effects apply to the whole group.
+
+Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uinode) → [Node](core.md#node).
+
+| Property | Type | Default | Range / options | Description |
+| --- | --- | --- | --- | --- |
+| `transparency` | number | `0` | — | 0 is opaque, 1 is invisible. |
+| `groupColor` | table | `{1, 1, 1}` | — | Colour multiplied into the whole group picture (white keeps it unchanged). A tinted group renders into its own canvas like a translucent one. |
+
+Methods:
+
+- `CanvasGroup:isTinted()` — True when the group's picture must be tinted (any channel below white).
+
+### Frame
+
+The basic drawn UI rectangle: background colour, clipping and pointer input.
+
+Base class and inherited properties: [UINode](ui.md#uinode) → [Node](core.md#node).
+
+Methods:
+
+- `Frame:drawSelf(ui)`
+
+### ImageRect
+
+A Frame that draws an image: plain, atlas or XML sprite.
+
+Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uinode) → [Node](core.md#node).
+
+| Property | Type | Default | Range / options | Description |
+| --- | --- | --- | --- | --- |
+| `image` | nil | — | — | Optional image override. An empty path uses the XML manifest image in XML mode. |
+| `imageColor` | nil | — | — | Tint multiplied with the image. |
+| `imageTransparency` | nil | — | — | Transparency of the image. |
+| `fitMode` | string | `Stretch` | `Fit`, `Crop`, `Stretch` | How the image is fitted to the node (for example stretch or tile). *Shown when `imageMode` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
+| `pixelate` | boolean | `false` | — | Draw with nearest-neighbour sampling instead of smoothing. |
+| `tileSize` | udim2 | `{0, 32, 0, 32}` | — | UDim2 tile size relative to the selected area plus logical pixels. Decal3D Tiles converts world area using canvasPixelsPerUnit. *Shown when `imageMode` = `Tiles`.* |
+| `tileOffset` | vector2 | `{0, 0}` | — | Shifts the tiling. *Shown when `imageMode` = `Tiles`.* |
+| `atlasFrame` | number | `0` | — | Index of the atlas cell shown. *Shown when `imageMode` is one of `<`, `t`, `a`, `b`, `l`, `e`, `>`.* |
+| `atlasGrid` | vector2 | `{1, 1}` | — | Columns and rows of the atlas image. *Shown when `imageMode` = `Atlas`.* |
+| `imageMode` | string | `Decal` | `Decal`, `Texture`, `Tiles`, `Atlas`, `XML` | How the image is interpreted: single image, atlas cell or XML sprite. |
+| `textureOffset` | vector2 | `{0, 0}` | — | Shifts the texture coordinates. *Shown when `imageMode` = `Texture`.* |
+| `textureSize` | vector2 | `{32, 32}` | — | Texture repetition size along surface U/V, in world units. Object resize changes repeat count. *Shown when `imageMode` = `Texture`.* |
+| `xml` | string | `''` | — | Path of the XML manifest that describes the atlas and its animations. *Shown when `imageMode` = `XML`.* |
+
+Methods:
+
+- `ImageRect:drawSelf(ui)`
+
+### Label
+
+Text display with font size, colour, alignment, rich text and auto-scaling.
+
+Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uinode) → [Node](core.md#node).
+
+| Property | Type | Default | Range / options | Description |
+| --- | --- | --- | --- | --- |
+| `text` | nil | — | — | Text shown. |
+| `textKey` | nil | — | — | Localization key. When set, the text follows the current language (Localization.get():setLocale) and `text` is filled from the key. |
+| `fontSize` | nil | — | — | Font size in pixels. |
+| `textColor` | nil | — | — | Text colour. |
+| `textTransparency` | nil | — | — | Text transparency, 0 opaque to 1 invisible. |
+| `textScaled` | nil | — | — | Scale the text to fit the node. |
+| `richText` | nil | — | — | Interpret markup in `text`. |
+| `minTextSize` | nil | — | — | Smallest size when `textScaled` is on. |
+| `maxTextSize` | nil | — | — | Largest size when `textScaled` is on. |
+| `align` | nil | — | `left`, `center`, `right` | Horizontal text alignment. |
+| `verticalAlign` | nil | — | `top`, `center`, `bottom` | Vertical text alignment. |
+| `padding` | nil | — | — | Space between the node edge and its content. |
+
+Methods:
+
+- `Label:drawSelf(ui)`
+
+### ScrollFrame
+
+Scrollable container with a canvas, scroll bars, inertia and overscroll.
+
+Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uinode) → [Node](core.md#node).
+
+| Property | Type | Default | Range / options | Description |
+| --- | --- | --- | --- | --- |
+| `scrollingDirection` | string | `Y` | `X`, `Y`, `XY` | Allowed scroll axes: X, Y or XY. Changing direction resets the disabled axis. |
+| `scrollingEnabled` | boolean | `true` | — | Allow wheel and pointer scrolling and show scrollbars. Programmatic CanvasPosition remains available. |
+| `canvasSize` | udim2 | `{0, 0, 0, 0}` | — | UDim2 canvas dimensions relative to the frame plus logical pixels. AutomaticCanvasSize can extend the authored minimum. |
+| `canvasPosition` | vector2 | `{0, 0}` | — | Logical-pixel scroll offset, clamped to the resolved canvas and viewport. |
+| `automaticCanvasSize` | string | `None` | `None`, `X`, `Y`, `XY` | Extend the authored canvas minimum to visible descendant bounds on None, X, Y or XY axes. |
+| `absoluteCanvasSize` | vector2 | `{0, 0}` | — | Resolved canvas extent in logical pixels, including automatic content bounds. |
+| `absoluteWindowSize` | vector2 | `{0, 0}` | — | Resolved viewport dimensions after scrollbar insets, in logical pixels. |
+| `contentPadding` | number | `0` | — | Padding around the scroll content. |
+| `length` | number | `0` | — | Rest length in world units. |
+| `automaticLength` | boolean | `false` | — | Measure visible non-modifier descendants after layout. Clipped descendants contribute only their container. Cached until resolved geometry changes. |
+| `scrollX` | number | `0` | — | Horizontal scroll offset in pixels. |
+| `scrollY` | number | `0` | — | Vertical scroll offset in pixels. |
+| `dragWithMouse` | boolean | `false` | — | Swipe-scroll with the mouse (hold and drag the content). Touch always swipes; the mouse only does when this is on. The scrollbar thumb and wheel work either way. |
+| `inertia` | number | `0.6` | 0…1 | How far the content keeps gliding after a swipe. 0 stops dead, 1 glides for a long time. |
+| `overscroll` | number | `0.25` | 0…1 | Rubber-band stretch past the ends as a fraction of the window size. 0 hard stops, 0.25 feels like a phone list. |
+| `bounceSpeed` | number | `14` | 1…40 | How quickly the stretch springs back after release (per second). *Shown when the node state allows it.* |
+| `bottomImage` | string | `''` | — | Image drawn at the bottom end of the scroll bar. |
+| `horizontalScrollBarInset` | string | `None` | `None`, `Always`, `ScrollBar` | Reserve vertical viewport space for the horizontal scrollbar: None, Always or ScrollBar (only when visible). |
+| `midImage` | string | `''` | — | Image drawn along the middle of the scroll bar. |
+| `scrollBarImageColor3` | table | `{0.45, 0.7, 0.9}` | — | Colour of the scroll bars. |
+| `scrollBarImageTransparency` | number | `0.35` | 0…1 | Transparency of the scroll bars. |
+| `scrollBarThickness` | number | `3` | 0…64 | Thickness of the scroll bars in pixels. |
+| `topImage` | string | `''` | — | Image drawn at the top end of the scroll bar. |
+| `verticalScrollBarInset` | string | `None` | `None`, `Always`, `ScrollBar` | Reserve horizontal viewport space for the vertical scrollbar: None, Always or ScrollBar (only when visible). |
+| `verticalScrollBarPosition` | string | `Right` | `Left`, `Right` | Side of the vertical scroll bar: Left or Right. |
+
+Methods:
+
+- `ScrollFrame:dragBy(ui, deltaY, deltaX)` — Applies a swipe delta (content follows the finger) with elastic ends.
+- `ScrollFrame:drawScrollBar(ui)`
+- `ScrollFrame:drawSelf(ui)`
+- `ScrollFrame:getChildOffset()`
+- `ScrollFrame:getChildOffsetX()`
+- `ScrollFrame:hasMotion()`
+- `ScrollFrame:pointer(ui, phase, x, y, id)`
+- `ScrollFrame:scrollBarAt(x, y)`
+- `ScrollFrame:stepMotion(ui, dt)` — Inertia glide and spring-back, advanced by UI:update while hasMotion() is true.
+- `ScrollFrame:stopMotion()`
+
+### Shader2D
+
+Draws a custom shader over a UI area.
+
+Base class and inherited properties: [UINode](ui.md#uinode) → [Node](core.md#node).
+
+| Property | Type | Default | Range / options | Description |
+| --- | --- | --- | --- | --- |
+| `shaderLayer` | string | `Default2D` | `Default2D`, `Default3D` | Layer the shader is applied to. |
+| `shaderPath` | string | `''` | — | Path of the shader file. |
+| `shaderTransparency` | number | `0` | 0…1 | — |
+| `uniforms` | table | `{}` | — | Values passed to the shader uniforms by name. |
+| `viewLayers` | string | `''` | — | Layer groups of the 3D scene this shader sees through hint_layer_texture and hint_layer_depth_texture, separated by commas (empty: it sees no layer pass). |
+
+### Slider
+
+Draggable value control on a Frame.
+
+Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uinode) → [Node](core.md#node).
+
+| Property | Type | Default | Range / options | Description |
+| --- | --- | --- | --- | --- |
+| `value` | number | `0` | — | Current value. |
+
+Methods:
+
+- `Slider:drawSelf(ui)`
+- `Slider:pointer(ui, phase, x, y, id)`
+
+### TextBox
+
+Editable text field (single or multi line) built on Label.
+
+Base class and inherited properties: [Label](ui.md#label) → [Frame](ui.md#frame) → [UINode](ui.md#uinode) → [Node](core.md#node).
+
+| Property | Type | Default | Range / options | Description |
+| --- | --- | --- | --- | --- |
+| `maxLength` | number | `0` | 0… | Largest allowed length in world units. |
+| `multiline` | boolean | `false` | — | Allow several lines. |
+| `placeholderText` | string | `''` | — | Text shown while the box is empty. |
+| `readOnly` | boolean | `false` | — | Text can be selected and copied but not edited. |
+
+Methods:
+
+- `TextBox:blur()`
+- `TextBox:changedText()`
+- `TextBox:drawSelf(ui)`
+- `TextBox:focus(selectAll)`
+- `TextBox:insertText(text)`
+- `TextBox:lines()`
+- `TextBox:pointer(ui, phase, x, y, id)`
+- `TextBox:sendKey(key)`
+- `TextBox:syncText()`
+
+### TileMap
+
+Grid of tiles drawn from an atlas.
+
+Example from the source:
+
+```lua
+local map = ui:create('TileMap', {
+    tileSet = 'shared://tilesets/platformer.lua', cellSize = { 32, 32 },
+    size = { 0, 640, 0, 360 },
+})
+map:setTerrain(3, 10, 'ground')                -- picks the edge tile from the neighbours
+map:setCell(5, 9, 18)                          -- a plain tile id (a crate)
+local x, y = map:cellAt(pointerX, pointerY)    -- cell under a screen point
+map:buildColliders(ui, body, { origin = { 0, 0 } })   -- static boxes for the solid cells
+```
+
+Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uinode) → [Node](core.md#node).
+
+| Property | Type | Default | Range / options | Description |
+| --- | --- | --- | --- | --- |
+| `tileSet` | string | `''` | — | Lua file that returns the tileset: image, tile grid, solid tiles and terrains. |
+| `mapFile` | string | `''` | — | Lua file with saved cells (TileMap:toData). Loaded when it changes. |
+| `cellSize` | table | `{16, 16}` | — | Size of one cell on screen, in UI pixels. |
+| `pixelate` | boolean | `true` | — | Sharp pixels instead of smoothing; right for pixel art. |
+| `imageColor` | nil | — | — | Tint multiplied with the image. |
+| `imageTransparency` | nil | — | — | Transparency of the image. |
+
+Methods:
+
+- `TileMap:buildColliders(ui, body, options)` — Creates a Collider2D box per merged rectangle under a static Body2D. `origin` is where the top-left corner of the map is, relative to the body (physics units, Y up); a previous build of this map is removed first. Returns the colliders.
+- `TileMap:cellAt(px, py)` — Cell under a point given in the same pixel space as the node's position.
+- `TileMap:cellOrigin(x, y)` — Top-left corner of a cell, in the pixel space of the node's position.
+- `TileMap:clear(name)`
+- `TileMap:drawSelf(ui)`
+- `TileMap:eraseCell(x, y, layer)`
+- `TileMap:fill(x0, y0, x1, y1, id, layer)`
+- `TileMap:fillTerrain(x0, y0, x1, y1, terrain, layer, ui)` — Fills a rectangle with a terrain, then fixes the edges once.
+- `TileMap:getCell(x, y, layer)`
+- `TileMap:getLayer(name, create)` — A layer by name, created (drawn after the existing ones) when missing and `create` is not false.
+- `TileMap:getTileSet(resources)` — The loaded tileset (nil until `tileSet` names a readable file). Loaded again when the property changes, which keeps the cells.
+- `TileMap:isSolid(x, y, layer)`
+- `TileMap:layerNames()`
+- `TileMap:loadData(data)`
+- `TileMap:pointer(ui, phase, px, py, id)` — With `interactable` on, the map reports pointer events as the signal `cellPointer(phase, x, y, pointerId)`: phase is press, move or release and (x, y) the cell under the pointer (it can lie outside the node while a drag goes on).
+- `TileMap:setCell(x, y, id, layer)`
+- `TileMap:setLayerVisible(name, visible)`
+- `TileMap:setTerrain(x, y, terrain, layer, ui)` — Paints a terrain cell (nil erases) and refreshes the tiles around it. Needs the tileset (loaded on first draw, or pass the scene's `ui` to load it now).
+- `TileMap:solidRects(layer)` — Rectangles { x, y, w, h } (in cells) covering the solid cells of a layer.
+- `TileMap:tileProperty(x, y, key, layer)`
+- `TileMap:toData()` — Plain data: layers as lists of { x, y, id } (stable order), ready to write as a Lua file.
+
+### UICorner
+
+Rounds the corners of its parent UI node.
+
+Base class and inherited properties: [UINode](ui.md#uinode) → [Node](core.md#node).
+
+| Property | Type | Default | Range / options | Description |
+| --- | --- | --- | --- | --- |
+| `radius` | vector2 | `{0, 12}` | — | UICorner: Vector2 Scale/Offset relative to the shorter side, clamped to half that side. Button3D: world-unit distance from interaction source to Mesh3D origin. |
+
+Methods:
+
+- `UICorner:applyLayout(parent)`
+- `UICorner:drawSelf(ui)`
+
+### UINode
+
+Base class of every UI node: layout (position, size, anchor, z-index) and pointer input.
+
+Base class and inherited properties: [Node](core.md#node).
+
+| Property | Type | Default | Range / options | Description |
+| --- | --- | --- | --- | --- |
+| `interactable` | nil | — | — | Allow mouse/touch input in this branch. False cancels captures without stopping visual material updates or modifier work. |
+| `position` | udim2 | `{0, 0, 0, 0}` | — | Position in the parent space (Y up). For UI nodes see the UDim2 position of the layout. |
+| `size` | udim2 | `{0, 0, 0, 0}` | — | Size of the node. UI nodes use a UDim2 (scale and pixels). |
+| `anchorPoint` | vector2 | `{0, 0}` | — | Point of the node, in 0..1 of its own size, that `position` refers to. |
+| `relativeTo` | nil | — | `XY`, `XX`, `YY` | Layout space the position and size are measured in. |
+| `positionRelativeTo` | nil | — | `XY`, `XX`, `YY` | Overrides the layout space of `position`. |
+| `sizeRelativeTo` | nil | — | `XY`, `XX`, `YY` | Overrides the layout space of `size`. |
+| `zIndex` | number | `0` | — | Draw order among siblings; larger draws on top. |
+| `backgroundColor` | nil | — | — | Background colour. |
+| `backgroundTransparency` | nil | — | — | Background transparency, 0 opaque to 1 invisible. |
+| `clip` | nil | — | — | Clip descendant UI to this container rectangle. False allows descendants outside its bounds; ancestor clips still apply. |
+| `clipMode` | nil | — | `inherit`, `ignore` | inherit keeps the clips of the ancestors; ignore drops them (a popup that may leave its containers) but never leaves a ScrollFrame window. The node can still clip its own descendants with clip. |
+| `layoutStatus` | nil | — | — | Read-only layout diagnostics. |
+| `layerGroup` | string | `Default` | `Default`, `Player`, `SceneCamera` | Named visibility group chosen from the scene matrix. Legacy internal mask: camera.layers and shadow masks test shared bits. Not a physics collision group. Example: 1, 2 or 3 (both). |
+
+Methods:
+
+- `UINode:click(id)`
+- `UINode:drawSelf(ui)` — A bare UINode (an effect or a modifier) paints nothing; Frame draws the background.
+- `UINode:getAbsolutePosition()` — Top-left corner measured from the top-left of the UI, scroll offsets included.
+- `UINode:getAbsoluteSize()` — Resolved layout in interface units (the UI's own logical resolution, before the window scales it). Layout is lazy, so ask the owner to resolve it first. A node that is not laid out yet (no UI) reports zeros.
+- `UINode:getChildOffset()`
+- `UINode:getChildOffsetX()`
+- `UINode:getPixelPosition()` — The same corner in window pixels, letterbox offset included.
+- `UINode:getPixelSize()` — The same size in window pixels (interface units times the UI scale).
+- `UINode:getScreenCenter()` — Centre of the node in window pixels, where a finger would touch (screen UI only).
+- `UINode:pointer(ui, phase, x, y, id)`
+- `UINode:press(id)` — Pointer verbs for code, the same three as Button3D: the node gets the events a touch at its centre would give (`press`, `release`, and `click` when released over the node). `id` names the pointer ('code' by default). They go straight to this node, whatever covers it; use `input:tap(x, y)` for a touch that respects what is on top.
+- `UINode:release(id)`
+
+### UIStroke
+
+Draws an outline around its parent UI node.
+
+Base class and inherited properties: [UINode](ui.md#uinode) → [Node](core.md#node).
+
+| Property | Type | Default | Range / options | Description |
+| --- | --- | --- | --- | --- |
+| `target` | string | `Border` | `Border`, `Text` | Node the property points at, or the part of the node being styled. |
+| `color` | color | `{0, 0, 0}` | — | Colour of the node. |
+| `transparency` | number | `0` | — | 0 is opaque, 1 is invisible. |
+| `thickness` | vector2 | `{0, 2}` | — | Vector2 Scale/Offset: min(parent width,height)*Scale + pixel Offset. Rendering clamps Border to 64 px and Text to 8 px. |
+
+Methods:
+
+- `UIStroke:applyLayout(parent)`
+- `UIStroke:drawSelf(ui)`
+
+### VideoFrame
+
+Plays a video file in a Frame.
+
+Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uinode) → [Node](core.md#node).
+
+| Property | Type | Default | Range / options | Description |
+| --- | --- | --- | --- | --- |
+| `source` | string | `''` | — | Video file: Ogg Theora .ogv plays everywhere; MP4, MOV, MKV, WebM, AVI and other formats need a video decoder plugin. Paths like image paths: scene://clip.webm or shared://. |
+| `sound` | nil | — | — | Sound node played with the video. |
+| `playing` | boolean | `false` | — | Plays when true; turns false by itself when a non-looping video ends. Playback also holds still while the node is not drawn. |
+| `looped` | boolean | `false` | — | Start again from the first frame at the end. |
+| `volume` | number | `1` | 0…1 | Sound volume, 0 to 1. |
+| `playbackSpeed` | number | `1` | 0.1…4 | Playback speed multiplier, 1 is normal. |
+| `time` | number | `0` | — | Playback position in seconds. Writing it seeks. |
+| `duration` | number | `0` | — | Length of the video in seconds (0 until it is opened). |
+| `status` | string | `Empty` | — | Loading, ready, playing, paused, finished, or the error message. |
+| `fitMode` | string | `Fit` | `Fit`, `Crop`, `Stretch` | Fit keeps the whole picture inside the node, Crop fills it and cuts the overflow, Stretch ignores the aspect ratio. |
+| `pixelate` | boolean | `false` | — | Draw with nearest-neighbour sampling instead of smoothing. |
+| `imageColor` | nil | — | — | Tint multiplied with the image. |
+| `imageTransparency` | nil | — | 0…1 | Transparency of the image. |
+| `maxResolution` | number | `0` | 0…4320 | Decode at most this many pixels of height (0 = native). Lowers the cost of 4K files on weak devices. |
+
+Methods:
+
+- `VideoFrame:drawSelf(ui)`
+- `VideoFrame:pause()`
+- `VideoFrame:play()`
+- `VideoFrame:stop()` — Pauses and rewinds to the first frame.
+- `VideoFrame:tickVideo(ui)` — Called every frame from UI:update and from drawSelf: picks up property edits, steps the player.
+
+### ViewportFrame
+
+Shows a World3D rendered into a Frame.
+
+Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uinode) → [Node](core.md#node).
+
+| Property | Type | Default | Range / options | Description |
+| --- | --- | --- | --- | --- |
+| `canvasSize` | udim2 | `{1, 0, 1, 0}` | — | UDim2 relative to resolved Size. Screen base uses logical pixels; World3D base uses world dimensions times canvasPixelsPerUnit. GPU limits may proportionally reduce the canvas. |
+| `autoUpdate` | boolean | `true` | — | Re-render the viewport every frame. |
+| `contentAspect` | string | `ignore` | `ignore`, `keep`, `keepWidth`, `keepHeight`, `expand` | What happens when the shape of the area differs from the base size: ignore distorts, keep adds bars, keepWidth/keepHeight keep one side and show more of the other, expand grows both. |
+| `contentFactor` | number | `1` | 0.1…16 | Zooms the content: it sees a size divided by this value. |
+| `contentScaleMode` | string | `fractional` | `fractional`, `integer` | integer rounds the scale down so every pixel is the same size. |
+| `pixelate` | nil | — | — | Draw with nearest-neighbour sampling instead of smoothing. |
+
+Methods:
+
+- `ViewportFrame:drawSelf(ui)`
+- `ViewportFrame:getTexture()` — The canvas the 3D world rendered into last frame (nil before the first draw or without a camera); a Shader3D / Shader2D `sampler2D` uniform can take this node as its value.
+- `ViewportFrame:getWorld()`
+- `ViewportFrame:pointer(ui, phase, x, y, id)`
+- `ViewportFrame:updateContents(dt)`
+
+### VirtualJoystick
+
+On-screen joystick for touch input.
+
+Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uinode) → [Node](core.md#node).
+
+Methods:
+
+- `VirtualJoystick:drawSelf(ui)`
+- `VirtualJoystick:setAxes(x, y)`

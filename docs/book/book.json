@@ -145,6 +145,56 @@
       ]
     },
     {
+      "title": "Node reference",
+      "about": "Every node class with its properties, defaults and methods, by area.",
+      "pages": [
+        "docs/reference/nodes/README.md",
+        "docs/reference/nodes/core.md",
+        "docs/reference/nodes/spatial.md",
+        "docs/reference/nodes/rendering.md",
+        "docs/reference/nodes/lighting.md",
+        "docs/reference/nodes/effects.md",
+        "docs/reference/nodes/animation.md",
+        "docs/reference/nodes/audio.md",
+        "docs/reference/nodes/interaction.md",
+        "docs/reference/nodes/physics2d.md",
+        "docs/reference/nodes/physics3d.md",
+        "docs/reference/nodes/ui.md",
+        "docs/reference/nodes/plugins.md"
+      ]
+    },
+    {
+      "title": "API reference",
+      "about": "Every function of the katsa.* runtime API, by module.",
+      "pages": [
+        "docs/reference/api/README.md",
+        "docs/reference/api/app.md",
+        "docs/reference/api/audio.md",
+        "docs/reference/api/data.md",
+        "docs/reference/api/dialog.md",
+        "docs/reference/api/event.md",
+        "docs/reference/api/filesystem.md",
+        "docs/reference/api/gamepad.md",
+        "docs/reference/api/graphics.md",
+        "docs/reference/api/image.md",
+        "docs/reference/api/katsa.md",
+        "docs/reference/api/keyboard.md",
+        "docs/reference/api/log.md",
+        "docs/reference/api/math.md",
+        "docs/reference/api/mouse.md",
+        "docs/reference/api/net.md",
+        "docs/reference/api/net.lan.md",
+        "docs/reference/api/notification.md",
+        "docs/reference/api/physics.md",
+        "docs/reference/api/process.md",
+        "docs/reference/api/sound.md",
+        "docs/reference/api/system.md",
+        "docs/reference/api/thread.md",
+        "docs/reference/api/timer.md",
+        "docs/reference/api/window.md"
+      ]
+    },
+    {
       "title": "Reference",
       "about": "Saved data, platform layer, conventions, limits and licenses.",
       "pages": [

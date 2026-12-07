@@ -333,12 +333,6 @@ Verified by the maintainers: Linux (libraries, host, packaged executables, test 
 (libraries and `katsa.exe` on the owner's PC). Not yet verified on real hardware: macOS and the
 Android APK build.
 
-<!-- book:nav -->
----
-**Katsa book** · chapter 1, First steps · page 4 of 8
-
-[← Getting started](../development/gettingStarted.md) · [Contents](../../book/README.md) · [Create an independent game →](../development/newGame.md)
-<!-- /book:nav -->
 
 
 ### Name, icon and file properties of the .exe
@@ -356,3 +350,10 @@ The file is named after `app.assemblyName` (else `identity`; `--name` overrides)
 The same flags with `--platform linux` or `--platform macos` write a `.desktop` file or an `.app`
 bundle. Properties inside the executable are fixed once it is built; the running game can still
 change its window icon and title (`katsa.app.setIcon`, `katsa.app.setTitle`).
+
+<!-- book:nav -->
+---
+**Katsa book** · chapter 1, First steps · page 4 of 8
+
+[← Getting started](../development/gettingStarted.md) · [Contents](../../book/README.md) · [Create an independent game →](../development/newGame.md)
+<!-- /book:nav -->

@@ -2,6 +2,11 @@
 
 Per-version notes. Test results and logs for each release live in Git history and tags.
 
+## v109.1
+- Documentation pass: stale paths, release wording and compatibility mentions removed from the guides, `architecture.md`, `AGENTS.md`, `AGENTS-compacted.md` and the vendor readmes; ScrollFrame inertia/overscroll and levelEditor undo no longer listed as missing.
+- New `docs/reference/nodes/` (every node class, grouped by area, with property tables, defaults, ranges, inspector visibility rules, methods and source examples) and `docs/reference/api/` (every public `katsa.*` function by module). Both are chapters of the book.
+- New `docs/aliases.md`: every compatibility alias and legacy fallback in the code, as a to-do list for removing them. The guides no longer mention aliases.
+
 ## v109
 - `scene:onResize(callback)` (scene modules): runs the callback on every resize after the 2D layer was fitted and returns a function that removes it; `appShowcase` fits its bounce world with it.
 - `appShowcase` has a 3D backdrop (turning solids on tiles, an orbiting camera) and 2D physics on the screen: a trampoline floor, walls and bouncing boxes and balls that are rebuilt to the screen size whenever the window changes (`scripts/builders/backdrop3D.lua`, `bounceWorld.lua`).

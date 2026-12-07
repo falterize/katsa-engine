@@ -206,7 +206,7 @@ not delete that directory. See [save data](saveData.md) and [new games](newGame.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 11, Reference · page 1 of 10
+**Katsa book** · chapter 13, Reference · page 1 of 10
 
-[← Repeatable validation](validation.md) · [Contents](../../book/README.md) · [Save data →](saveData.md)
+[← katsa.window](../../reference/api/window.md) · [Contents](../../book/README.md) · [Save data →](saveData.md)
 <!-- /book:nav -->

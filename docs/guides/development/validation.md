@@ -109,5 +109,5 @@ FPS means.
 ---
 **Katsa book** · chapter 10, Tools and workflow · page 13 of 13
 
-[← Testing and build verification](testing.md) · [Contents](../../book/README.md) · [Scene data: folders and files →](persistence.md)
+[← Testing and build verification](testing.md) · [Contents](../../book/README.md) · [Node reference →](../../reference/nodes/README.md)
 <!-- /book:nav -->
