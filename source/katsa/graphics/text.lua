@@ -103,7 +103,15 @@ local function printLines(font, lines, matrix, alignWidth, align)
     end
 end
 
+-- The lines of a text. A text without a line break (almost every label) reuses one table: the
+-- result is only read before the next print.
+local singleLine = {}
+
 local function splitLines(text)
+    if not text:find('\n', 1, true) then
+        singleLine[1] = text
+        return singleLine
+    end
     local lines = {}
     for line in (text .. '\n'):gmatch('(.-)\n') do
         lines[#lines + 1] = line
@@ -134,6 +142,10 @@ function G.print(text, x, y, angle, sx, sy, ox, oy, kx, ky)
     State.requireReady()
     local font = G.getFont()
     local matrix = Batch.composed(x, y, angle, sx, sy, ox, oy, kx, ky)
+    if type(text) ~= 'table' then
+        printLines(font, splitLines(tostring(text)), matrix)
+        return
+    end
     -- continuing colored segments on the same line advance horizontally
     local cursor = 0
     local function draw(segment)
@@ -156,11 +168,7 @@ function G.print(text, x, y, angle, sx, sy, ox, oy, kx, ky)
             cursor = font:getWidth(lines[#lines])
         end
     end
-    if type(text) == 'table' then
-        printColored(text, matrix, draw)
-    else
-        draw(tostring(text))
-    end
+    printColored(text, matrix, draw)
 end
 
 function G.printf(text, x, y, limit, align, angle, sx, sy, ox, oy, kx, ky)

@@ -54,11 +54,12 @@ function G.draw(drawable, ...)
     end
 end
 
+-- One matrix serves every instanced draw: the mesh is drawn before this returns.
+local instancedMatrix = {}
+
 function G.drawInstanced(mesh, count, ...)
     State.requireReady()
-    local args = { ... }
-    local matrix = Batch.composed(unpack(args, 1, 9))
-    drawMesh(mesh, matrix, count)
+    drawMesh(mesh, Batch.composedInto(instancedMatrix, ...), count)
 end
 
 -- Exposed for text and sprite batches: draws a textured quad with an explicit local->screen matrix.

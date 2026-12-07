@@ -7,6 +7,10 @@ local entries = {
         module = 'validation.tests.versions.v109.referenceOnly',
         mode = 'default',
     },
+    ['--test-v109.cars.alloc'] = {
+        module = 'validation.tests.versions.v109.carsAllocProbe',
+        mode = 'default',
+    },
     ['--test-v109.net'] = { module = 'validation.tests.versions.v109.netOnly', mode = 'default' },
     ['--test-v109.content'] = {
         module = 'validation.tests.versions.v109.contentProbe',

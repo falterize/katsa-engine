@@ -248,17 +248,19 @@ local function localTransform(x, y, angle, sx, sy, ox, oy, kx, ky)
     return a, b, cc, d, e, f
 end
 
-local function composed(x, y, angle, sx, sy, ox, oy, kx, ky)
+-- Writes the matrix of a draw call (the object transform followed by the current transform) into
+-- `out`, a table of six numbers, and returns it.
+local function composedInto(out, x, y, angle, sx, sy, ox, oy, kx, ky)
     local a, b, c, d, e, f = localTransform(x, y, angle, sx, sy, ox, oy, kx, ky)
     local t = S.transform
-    return {
-        t[1] * a + t[3] * b,
-        t[2] * a + t[4] * b,
-        t[1] * c + t[3] * d,
-        t[2] * c + t[4] * d,
-        t[1] * e + t[3] * f + t[5],
-        t[2] * e + t[4] * f + t[6],
-    }
+    out[1], out[2] = t[1] * a + t[3] * b, t[2] * a + t[4] * b
+    out[3], out[4] = t[1] * c + t[3] * d, t[2] * c + t[4] * d
+    out[5], out[6] = t[1] * e + t[3] * f + t[5], t[2] * e + t[4] * f + t[6]
+    return out
+end
+
+local function composed(...)
+    return composedInto({}, ...)
 end
 
 M.prepareDraw = prepareDraw
@@ -268,5 +270,6 @@ M.packColor = packColor
 M.push = push
 M.addQuad = addQuad
 M.composed = composed
+M.composedInto = composedInto
 
 return M

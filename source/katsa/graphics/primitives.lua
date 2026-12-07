@@ -31,41 +31,59 @@ local function fillPolygon(points)
     end
 end
 
+-- Scratch arrays of polyline (join data of each segment: nx, ny, x1, y1, x2, y2) and of the
+-- polygons built by rectangle and circle. Both are only read before the call returns, so one set
+-- serves every call: rounded UI corners draw hundreds of outlines per frame.
+local joins, joinValid = {}, {}
+local scratch, scratchCount = {}, 0
+
+-- The scratch points table, emptied beyond `count` so that `#points` is exact once it is filled.
+local function scratchPoints(count)
+    for index = count + 1, scratchCount do
+        scratch[index] = nil
+    end
+    scratchCount = count
+    return scratch
+end
+
 local function polyline(points, closed)
     local width = S.lineWidth
     local half = width * 0.5
     local n = #points / 2
     local segments = closed and n or n - 1
-    local px, py
-    local normals = {}
     for i = 1, segments do
         local x1, y1 = points[2 * i - 1], points[2 * i]
         local j = i % n + 1
         local x2, y2 = points[2 * j - 1], points[2 * j]
         local dx, dy = x2 - x1, y2 - y1
         local length = math.sqrt(dx * dx + dy * dy)
+        joinValid[i] = length > 0
         if length > 0 then
             local nx, ny = -dy / length * half, dx / length * half
             triangle(x1 + nx, y1 + ny, x1 - nx, y1 - ny, x2 + nx, y2 + ny)
             triangle(x2 + nx, y2 + ny, x1 - nx, y1 - ny, x2 - nx, y2 - ny)
-            normals[i] = { nx, ny, x1, y1, x2, y2 }
+            local base = i * 6
+            joins[base - 5], joins[base - 4], joins[base - 3] = nx, ny, x1
+            joins[base - 2], joins[base - 1], joins[base] = y1, x2, y2
         end
     end
     -- Joins: fill the wedge on the outer side with a bevel triangle.
     if S.lineJoin ~= 'none' and half > 0.5 then
         local count = closed and segments or segments - 1
         for i = 1, count do
-            local a, b = normals[i], normals[i % segments + 1]
-            if a and b then
-                local cross = (a[5] - a[3]) * (b[6] - b[4]) - (a[6] - a[4]) * (b[5] - b[3])
+            local next = i % segments + 1
+            if joinValid[i] and joinValid[next] then
+                local a, b = i * 6, next * 6
+                local cross = (joins[a - 1] - joins[a - 3]) * (joins[b] - joins[b - 2])
+                    - (joins[a] - joins[a - 2]) * (joins[b - 1] - joins[b - 3])
                 local sign = cross > 0 and -1 or 1
                 triangle(
-                    a[5],
-                    a[6],
-                    a[5] + sign * a[1],
-                    a[6] + sign * a[2],
-                    a[5] + sign * b[1],
-                    a[6] + sign * b[2]
+                    joins[a - 1],
+                    joins[a],
+                    joins[a - 1] + sign * joins[a - 5],
+                    joins[a] + sign * joins[a - 4],
+                    joins[a - 1] + sign * joins[b - 5],
+                    joins[a] + sign * joins[b - 4]
                 )
             end
         end
@@ -124,6 +142,18 @@ function G.polygon(mode, ...)
     end
 end
 
+-- Appends the points of one rounded corner (a quarter ellipse from angle `start`) to `points`
+-- after the first `count` entries; returns the new count.
+local function arc(points, count, cx, cy, start, rx, ry, segments)
+    for i = 0, segments do
+        local angle = start + (i / segments) * math.pi / 2
+        points[count + 1] = cx + math.cos(angle) * rx
+        points[count + 2] = cy + math.sin(angle) * ry
+        count = count + 2
+    end
+    return count
+end
+
 function G.rectangle(mode, x, y, w, h, rx, ry, segments)
     State.requireReady()
     Batch.setBatchTexture(nil)
@@ -132,22 +162,17 @@ function G.rectangle(mode, x, y, w, h, rx, ry, segments)
         ry = ry or rx
         rx, ry = math.min(rx, w / 2), math.min(ry, h / 2)
         segments = segments or math.max(4, math.floor(math.sqrt(math.max(rx, ry)) * 2))
-        points = {}
-        local corners = {
-            { x + w - rx, y + ry, -math.pi / 2 },
-            { x + w - rx, y + h - ry, 0 },
-            { x + rx, y + h - ry, math.pi / 2 },
-            { x + rx, y + ry, math.pi },
-        }
-        for _, corner in ipairs(corners) do
-            for i = 0, segments do
-                local angle = corner[3] + (i / segments) * math.pi / 2
-                points[#points + 1] = corner[1] + math.cos(angle) * rx
-                points[#points + 1] = corner[2] + math.sin(angle) * ry
-            end
-        end
+        local count = 4 * (math.floor(segments) + 1) * 2
+        points = scratchPoints(count)
+        local n = 0
+        n = arc(points, n, x + w - rx, y + ry, -math.pi / 2, rx, ry, segments)
+        n = arc(points, n, x + w - rx, y + h - ry, 0, rx, ry, segments)
+        n = arc(points, n, x + rx, y + h - ry, math.pi / 2, rx, ry, segments)
+        arc(points, n, x + rx, y + ry, math.pi, rx, ry, segments)
     else
-        points = { x, y, x + w, y, x + w, y + h, x, y + h }
+        points = scratchPoints(8)
+        points[1], points[2], points[3], points[4] = x, y, x + w, y
+        points[5], points[6], points[7], points[8] = x + w, y + h, x, y + h
     end
     if mode == 'fill' then
         fillPolygon(points)
@@ -160,11 +185,11 @@ function G.circle(mode, x, y, radius, segments)
     State.requireReady()
     Batch.setBatchTexture(nil)
     segments = segments or math.max(8, math.floor(radius > 0 and math.sqrt(radius) * 4 or 8))
-    local points = {}
+    local points = scratchPoints(math.floor(segments) * 2)
     for i = 0, segments - 1 do
         local angle = i / segments * math.pi * 2
-        points[#points + 1] = x + math.cos(angle) * radius
-        points[#points + 1] = y + math.sin(angle) * radius
+        points[i * 2 + 1] = x + math.cos(angle) * radius
+        points[i * 2 + 2] = y + math.sin(angle) * radius
     end
     if mode == 'fill' then
         fillPolygon(points)
