@@ -1,8 +1,8 @@
 -- The windows of katsa.window beyond the main one: creating them, finding them by id, the window
 -- the calls are aimed at, and the delivery of messages and events between windows.
-local WindowObject = require('./windowObject')
+local WindowObject = require('./object')
 
-local WindowRegistry = {}
+local Registry = {}
 
 local MAIN_ID = 'main'
 local named = {} -- id -> window made with `create(..., { id = ... })`
@@ -23,18 +23,18 @@ local function mainRecord()
 end
 
 -- Called when the platform backend is set: the main window becomes an object.
-function WindowRegistry.setPlatform(p)
+function Registry.setPlatform(p)
     platform = p
     mainWindow = WindowObject.new(mainRecord(), MAIN_ID, nil)
 end
 
 -- Forgets a window the platform destroyed.
-function WindowRegistry.forget(record)
+function Registry.forget(record)
     bySystemId[record.id] = nil
 end
 
 -- Adds create, get, current, with, getIds, getWindows, broadcast, flushMessages and deliver.
-function WindowRegistry.install(Window)
+function Registry.install(Window)
     -- Creates another window on the same graphics context. flags: title, x, y, resizable,
     -- borderless, alwaysontop, hidden, opacity, fullscreen, minwidth/minheight, owner (default
     -- true: the window stays above the main window without being topmost), id (see `get`), parent
@@ -164,4 +164,4 @@ function WindowRegistry.install(Window)
     end
 end
 
-return WindowRegistry
+return Registry

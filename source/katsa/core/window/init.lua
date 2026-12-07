@@ -1,8 +1,8 @@
 -- katsa.window: window creation and queries.
-local WindowObject = require('./windowObject')
-local Log = require('./log')
-local WindowDialogs = require('./windowDialogs')
-local WindowRegistry = require('./windowRegistry')
+local WindowObject = require('./object')
+local Log = require('../log')
+local Dialogs = require('./dialogs')
+local Registry = require('./registry')
 
 local Window = {}
 
@@ -113,7 +113,7 @@ function Window.hasFocus()
     return platform ~= nil and platform:hasFocus()
 end
 
--- Window state calls, shared by the main window and every other one (see windowObject.lua).
+-- Window state calls, shared by the main window and every other one (see object.lua).
 function Window.setVisible(visible)
     platform:setVisible(visible)
 end
@@ -204,7 +204,7 @@ function Window.getIcon()
     return platform:state().icon
 end
 
--- A system message box; see source/katsa/core/messageBox.lua for both forms. Attached to the
+-- A system message box; see messageBox.lua for both forms. Attached to the
 -- main window unless `attach` is false (the button-list form passes it fifth).
 function Window.showMessageBox(...)
     return require('./messageBox').show(platform, ...)
@@ -496,14 +496,14 @@ function WindowObject:close()
     if record.host and not record.host.closed then
         return record.host:close()
     end
-    WindowRegistry.forget(record)
+    Registry.forget(record)
     platform:destroyWindow(record)
 end
 
 function Window.install(p)
     platform = p
     WindowObject.install(Window, p)
-    WindowRegistry.setPlatform(p)
+    Registry.setPlatform(p)
     -- Log entries are tagged with the window they were written for.
     Log.setContext(function()
         if not platform or not platform.window then
@@ -513,7 +513,7 @@ function Window.install(p)
     end)
 end
 
-WindowRegistry.install(Window)
-WindowDialogs.install(Window)
+Registry.install(Window)
+Dialogs.install(Window)
 
 return Window

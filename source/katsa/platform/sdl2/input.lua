@@ -1,8 +1,8 @@
 -- SDL2 platform: keyboard, mouse, cursor, text input, clipboard and process queries (the input
--- half of the backend described in sdl2.lua).
+-- half of the backend described in init.lua).
 local ffi = require('ffi')
 local bit = require('bit')
-local Keys = require('source.katsa.platform.sdl2keys')
+local Keys = require('source.katsa.platform.sdl2.keys')
 
 return function(Platform)
     -- The table that keeps focus, visibility and pointer position of the window the calls are aimed

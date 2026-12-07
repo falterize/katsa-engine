@@ -1,6 +1,6 @@
 -- The system dialogs of katsa.window (file, text input and message box with your own buttons),
 -- named after the Godot DisplayServer calls they mirror.
-local WindowDialogs = {}
+local Dialogs = {}
 
 -- Godot's DisplayServer.file_dialog_show: a native file dialog that answers through `callback(ok,
 -- paths, filterIndex)`. `mode` is 'openFile', 'openFiles', 'openDir', 'openAny' or 'saveFile';
@@ -49,7 +49,7 @@ local function dialogShow(Window, title, description, buttons, callback)
 end
 
 -- Adds the dialog functions to the katsa.window table.
-function WindowDialogs.install(Window)
+function Dialogs.install(Window)
     Window.fileDialogShow = fileDialogShow
     Window.dialogInputText = dialogInputText
     function Window.dialogShow(...)
@@ -57,4 +57,4 @@ function WindowDialogs.install(Window)
     end
 end
 
-return WindowDialogs
+return Dialogs

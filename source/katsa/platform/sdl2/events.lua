@@ -1,12 +1,12 @@
 -- SDL2 platform: translating SDL events to katsa events and the poll loop, including the
 -- live-resize watch that keeps frames coming while the OS runs its own move/size loop.
 local ffi = require('ffi')
-local Keys = require('source.katsa.platform.sdl2keys')
+local Keys = require('source.katsa.platform.sdl2.keys')
 
 local MODAL_AFTER_MS = 30 -- a poll call longer than this is the OS running its own move/size loop
 local MODAL_FRAME_MS = 8 -- at most one frame per this many ms from inside that loop
 
--- EVENT and WINDOW_EVENT are the SDL event type and window event numbers of sdl2.lua.
+-- EVENT and WINDOW_EVENT are the SDL event type and window event numbers of sdl2/init.lua.
 return function(Platform, EVENT, WINDOW_EVENT)
     -- Translates one SDL event to a katsa event table, or nil for events katsa ignores.
     -- The id of the window an event was raised for, or nil for events that have none.

@@ -17,7 +17,7 @@
 local ffi = require('ffi')
 local bit = require('bit')
 local Native = require('source.katsa.core.native')
-local Keys = require('source.katsa.platform.sdl2keys')
+local Keys = require('source.katsa.platform.sdl2.keys')
 local ContentScale = require('source.katsa.platform.contentScale')
 
 ffi.cdef([[
@@ -655,17 +655,17 @@ function Platform:close()
     self.sdl.SDL_Quit()
 end
 
--- Keyboard, mouse, cursor, clipboard (see sdl2input.lua).
-require('./sdl2input')(Platform)
+-- Keyboard, mouse, cursor, clipboard (see input.lua).
+require('./input')(Platform)
 
--- Event translation and the poll loop (see sdl2events.lua).
-require('./sdl2events')(Platform, EVENT, WINDOW_EVENT)
+-- Event translation and the poll loop (see events.lua).
+require('./events')(Platform, EVENT, WINDOW_EVENT)
 
--- Game controllers, rumble and motion sensors (see sdl2gamepad.lua).
-require('./sdl2gamepad')(Platform)
+-- Game controllers, rumble and motion sensors (see gamepad.lua).
+require('./gamepad')(Platform)
 
--- Extra windows and per-window opacity (see sdl2windows.lua).
-require('./sdl2windows')(Platform, {
+-- Extra windows and per-window opacity (see windows.lua).
+require('./windows')(Platform, {
     OPENGL = WINDOW_OPENGL,
     SHOWN = WINDOW_SHOWN,
     BORDERLESS = WINDOW_BORDERLESS,

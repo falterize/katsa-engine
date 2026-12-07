@@ -1,5 +1,5 @@
 -- katsa.keyboard: key state and text input.
-local Keys = require('source.katsa.platform.sdl2keys')
+local Keys = require('source.katsa.platform.sdl2.keys')
 
 local Keyboard = {}
 local platform

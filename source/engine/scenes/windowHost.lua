@@ -492,7 +492,7 @@ end
 -- Adds `window:runScene(source, options)` to every window, the main one included (there it
 -- switches the program's scene).
 function WindowHost.install()
-    local WindowObject = require('source.katsa.core.windowObject')
+    local WindowObject = require('source.katsa.core.window.object')
     -- katsa.scene.open(source, options): a scene in a window. options.window is a window or an
     -- id; without it a new window is made from width, height, title, id, parent, modal... (the
     -- flags of katsa.window.create). Returns the window's host.
