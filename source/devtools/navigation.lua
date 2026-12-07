@@ -113,7 +113,7 @@ function Navigation:buildMixer()
         end)
     end
     local body = ui:scroll(
-        { position = { 0, 12, 0, 54 }, size = { 1, -24, 1, -66 }, length = 304 },
+        { position = { 0, 12, 0, 54 }, size = { 1, -24, 1, -66 }, canvasSize = { 0, 0, 0, 304 } },
         scene.mixerPanel
     )
     scene.groupSliders = {}
@@ -181,7 +181,7 @@ function Navigation:build()
         name = 'Tools',
         position = { 0, 10, 0, 62 },
         size = { 0.65, 0, 1, -138 },
-        length = 620,
+        canvasSize = { 0, 0, 0, 620 },
         visible = false,
         backgroundColor = { 0.035, 0.07, 0.11 },
         zIndex = 40,
@@ -291,7 +291,7 @@ function Navigation:build()
         shaderPath = 'source/runtime/game/shaders/uiPulse.glsl',
         uniforms = { accent = { 0.25, 0.85, 1 } },
     }, scene._ui.content)
-    scene.toolsPanel.length = row * 44 + 16
+    scene.toolsPanel.canvasSize[4] = row * 44 + 16
     self:buildMixer()
     self:syncButtons()
 end

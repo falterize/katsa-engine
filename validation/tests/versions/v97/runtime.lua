@@ -160,7 +160,7 @@ local function extra(test)
     local collider = w:create('Collider3D', { shape = 'Geometry', geometrySource = source }, holder)
     local builder = require('source.engine.physics.3d.modelCollider')
     builder.collect(collider, holder)
-    b.parent = w.folders.Geometry
+    b.parent = w._node
     local parts = builder.collect(collider, holder)
     test:check(
         #parts == 1 and collider._geometryStates[b] == nil and not b.destroyed,

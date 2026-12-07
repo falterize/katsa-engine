@@ -289,7 +289,7 @@ function Editor.open(popup, property)
                 end
             )
         end
-        popup.body.length = y + #points * 38 + 12
+        popup.body.canvasSize[4] = y + #points * 38 + 12
     end
     graph:connect('changed', list)
     -- Buttons and typed edits keep the point list synchronized as well as the graph.
@@ -351,7 +351,7 @@ function Editor.bindings(popup)
             row = row + 1
         end
     end
-    popup.body.length = row * 40
+    popup.body.canvasSize[4] = row * 40
 end
 
 return Editor

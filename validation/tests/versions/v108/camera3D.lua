@@ -1,3 +1,4 @@
+local Camera3D = require('source.engine.cameras.camera')
 local World = require('source.engine.world.world')
 local Picking = require('source.engine.world.picking')
 local M = require('source.engine.math.math3d')
@@ -33,26 +34,23 @@ end
 
 function Tests.lens(tester)
     local _, camera, release = newCamera(tester, { fov = 60 })
-    tester:check(
-        near(camera.focalLength, 720 / (2 * math.tan(math.rad(30)))),
-        'Camera3D fov authors the equivalent focalLength'
-    )
-    camera.focalLength = 400
     camera:update(1280, 720)
     tester:check(
-        near(camera.fov, math.deg(2 * math.atan(720 / 800)), 1e-9),
-        'Assigning focalLength updates fov for legacy scenes'
+        near(camera.focal, 720 / (2 * math.tan(math.rad(30)))),
+        'Camera3D fov gives the pixel focal length'
     )
     camera.fov = 90
     camera:update(1280, 720)
-    tester:check(near(camera.focalLength, 360, 1e-9), 'Assigning fov wins when it changes last')
+    tester:check(near(camera.focal, 360, 1e-9), 'Assigning fov changes the projection')
     release()
-    local _, legacy, releaseLegacy = newCamera(tester, {})
+    local _, default, releaseDefault = newCamera(tester, {})
+    default:update(1280, 720)
     tester:check(
-        legacy.projectionMode == 'Perspective' and near(legacy.focalLength, 400),
-        'Cameras without new settings keep the original perspective lens'
+        default.projectionMode == 'Perspective' and near(default.focal, 400),
+        'Cameras without settings keep the original perspective lens'
     )
-    releaseLegacy()
+    releaseDefault()
+    tester:check(not pcall(Camera3D.checkFov, 0), 'A zero fov is rejected')
 end
 
 function Tests.projection(tester)

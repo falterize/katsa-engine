@@ -18,7 +18,7 @@ LodSelect.defaults = {
     screenShrink = 0.4, -- each next one at 40% of the previous
 }
 
--- Vertical field of view of a Camera3D with the default focalLength 400 on a 720 high reference.
+-- Vertical field of view of a Camera3D with the default fov (a 400 pixel focal length on a 720 high reference).
 LodSelect.defaultFov = math.deg(2 * math.atan(720 / (2 * 400)))
 
 -- A list of numbers from a table or a comma separated text ('25, 60, 150'); other values are errors.

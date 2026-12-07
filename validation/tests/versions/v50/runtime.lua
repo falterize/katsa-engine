@@ -39,7 +39,7 @@ function Runtime:update(dt)
                             ws:openPopup(field)
                             local popup = ws.popup
                             self:check(
-                                popup.body.length == 510,
+                                popup.body.canvasSize[4] == 510,
                                 'Gradient point editor opens outside inspector clipping'
                             )
                             local old = node.colorStops[1].color[1]
@@ -103,7 +103,7 @@ function Runtime:update(dt)
                         )
                         ws:showHint(field)
                         self:check(
-                            ws.popup.readOnlyHint and ws.popup.body.length > 80,
+                            ws.popup.readOnlyHint and ws.popup.body.canvasSize[4] > 80,
                             'Body3D tooltip opens a readable scrollable modal'
                         )
                         ws.popup:close(false)

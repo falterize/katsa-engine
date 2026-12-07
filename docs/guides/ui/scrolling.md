@@ -61,12 +61,9 @@ contributes its own rectangle; unclipped visible descendants can extend it. Canv
 measurements and layout snapshots are reused until relevant geometry or properties
 change. Insets and child clipping use the same resolved window dimensions.
 
-Legacy `length`, `automaticLength`, `scrollY` and `scrollX` remain available.
-`length` edits the Y pixel offset of canvasSize. `automaticLength = true` preserves
-the old measured-height behavior, including shrinking; prefer automaticCanvasSize
-for new two-axis layouts. Editing automaticLength switches automaticCanvasSize to
-Y or None. Direct canvas component edits win if both a legacy scalar and its
-canvas counterpart are changed before layout. Scroll state is synchronized during
+The content height is `canvasSize[4]` (the Y offset of `canvasSize`); a list that grows
+with its rows sets `list.canvasSize[4] = y`. `automaticCanvasSize = 'Y'` measures the
+visible content and never goes below `canvasSize`. Scroll state is synchronized during
 layout; use `ui:layout()` before reading resolved values after an edit.
 
 `ui:scrollBy(frame, deltaY, deltaX)` preserves the old vertical argument order.

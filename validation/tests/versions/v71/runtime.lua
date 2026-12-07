@@ -54,7 +54,7 @@ function T:update()
         self.scene = scene
         scene.world.environment.render.lightLoop = 'Masked'
         scene.world.environment.shadows.enabled = false
-        scene.world.environment.gizmos.enabled = false
+        scene.world.environment.debug.gizmos.enabled = false
         scene:update(1 / 60, 1 / 60)
         self:equivalent(scene, 'Rigid mapless variant matches complete shader')
         self:check(
@@ -137,7 +137,7 @@ function T:update()
         )
         self.scene = scene
         scene.world.environment.shadows.enabled = false
-        scene.world.environment.gizmos.enabled = false
+        scene.world.environment.debug.gizmos.enabled = false
         scene:update(1 / 60, 1 / 60)
         self:equivalent(scene, 'Skinned scene variants preserve deformed rendering')
         self:check(

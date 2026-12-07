@@ -88,19 +88,8 @@ function Rig.initialize(model)
         clip.markers = clip.markers or {}
     end
 
-    function model:play(index)
-        local controller = self.animator or self.controller
-        assert(controller, 'Instantiate an animated model before playing animations')
-        if self.legacyTrack then
-            self.legacyTrack:stop()
-        end
-        self.legacyTrack = controller:load(index)
-        self.legacyTrack.looped = self.loop ~= false
-        self.legacyTrack:play()
-    end
-
     function model:update(dt)
-        -- Animator owns advancement; legacy scene calls only refresh matrices.
+        -- The Animator owns advancement; this only refreshes matrices.
         self.poseLocalUpdates, self.poseWorldUpdates = 0, 0
         for _, root in ipairs(self.roots) do
             visit(self, root)

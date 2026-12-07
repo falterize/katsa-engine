@@ -55,7 +55,7 @@ function Editor.choose(popup)
     if count == 0 then
         popup.message.text = 'All available numeric properties are already listed.'
     end
-    popup.body.length = 44 + count * 38
+    popup.body.canvasSize[4] = 44 + count * 38
 end
 
 function Editor.open(popup)
@@ -86,7 +86,7 @@ function Editor.open(popup)
             text = 'No animated properties yet. Add one, then place its points in time.',
             fontSize = 14,
         }, popup.body)
-        popup.body.length = 128
+        popup.body.canvasSize[4] = 128
         return
     end
     local Sequence = require('source.engine.animation.sequence')
@@ -105,7 +105,7 @@ function Editor.open(popup)
             Editor.open(popup)
         end)
     end
-    popup.body.length = 48 + #keys * 38
+    popup.body.canvasSize[4] = 48 + #keys * 38
 end
 
 return Editor

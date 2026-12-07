@@ -30,7 +30,7 @@ function Module.run(self)
     end
     self:check(rows() < 30, 'a full log shows only the visible rows (' .. rows() .. ')')
     self:check(panel.body.text:find('entry 150', 1, true) == nil, 'rows below the window are not laid out')
-    self:check(panel.scroll.length >= 150 * 15, 'the scroll range still covers every line')
+    self:check(panel.scroll.canvasSize[4] >= 150 * 15, 'the scroll range still covers every line')
 
     panel.scroll.scrollY = 1500
     panel:update()

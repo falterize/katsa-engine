@@ -21,7 +21,7 @@ function T:draw()
     katsa.window.setMode(640, 360, { vsync = 0, depth = 24, stencil = 8 })
     local s = self.manager:switch(require('source.runtime.game').new, 'combined')
     local r, w, c = s.renderer, s.world, s.camera
-    w.environment.gizmos.enabled = false
+    w.environment.debug.gizmos.enabled = false
     w.environment.shadows.enabled = true
     w.environment.shadows.distance = 30
     w.environment.shadows.sourceFadeSeconds = 0
@@ -119,7 +119,7 @@ function T:draw()
     )
     local original = self.manager:switch(require('source.runtime.game').new, 'original')
     r, w, c = original.renderer, original.world, original.camera
-    w.environment.gizmos.enabled = false
+    w.environment.debug.gizmos.enabled = false
     -- Establish spatial UI canvases first, then prohibit all material/light paths.
     r:draw(w, c, 1, true)
     local materialResolver = require('source.engine.graphics.shaders.materialResolver')

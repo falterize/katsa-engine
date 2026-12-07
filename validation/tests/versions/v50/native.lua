@@ -8,7 +8,7 @@ return function(test)
     local resources = Resources.new(require('validation.tests.fixtures.manifest'))
     local ui = UI.new(200, 200, resources)
     local scroll = ui:scroll(
-        { position = { 0, 20, 0, 70 }, size = { 0, 150, 0, 100 }, length = 180, scrollY = 20 },
+        { position = { 0, 20, 0, 70 }, size = { 0, 150, 0, 100 }, canvasSize = { 0, 0, 0, 180 }, scrollY = 20 },
         ui.content
     )
     local group = ui:canvasGroup({ position = { 0, 10, 0, 30 }, size = { 0, 120, 0, 120 } }, scroll)
@@ -62,34 +62,34 @@ return function(test)
         'Scrolling clips offscreen child input'
     )
     local auto = ui:scroll(
-        { size = { 0, 100, 0, 60 }, automaticLength = true, contentPadding = 10 },
+        { size = { 0, 100, 0, 60 }, automaticCanvasSize = 'Y', contentPadding = 10 },
         ui.content
     )
     local a = ui:labelButton({ position = { 0, 0, 0, 100 }, size = { 0, 30, 0, 40 } }, auto)
     ui:layout()
-    test:check(auto.length == 150, 'Automatic Length measures position, size and trailing padding')
+    test:check(auto.canvasSize[4] == 150, 'Automatic Length measures position, size and trailing padding')
     local count = auto._lengthCalculations
     ui:layout()
     ui:layout()
     test:check(auto._lengthCalculations == count, 'Unchanged layout reuses Length calculation')
     a.position[4] = 180
     ui:layout()
-    test:check(auto.length == 230, 'Direct component edit invalidates Length snapshot')
+    test:check(auto.canvasSize[4] == 230, 'Direct component edit invalidates Length snapshot')
     ui:scrollBy(auto, 999)
     a.visible = false
     ui:layout()
     test:check(
-        auto.length == 10 and auto.scrollY == 0,
+        auto.canvasSize[4] == 10 and auto.scrollY == 0,
         'Hidden content is excluded and scroll position clamps'
     )
     a.visible = true
     a:destroy()
     ui:layout()
-    test:check(auto.length == 10, 'Removing a child updates automatic Length')
-    auto.automaticLength = false
-    auto.length = 300
+    test:check(auto.canvasSize[4] == 10, 'Removing a child updates automatic Length')
+    auto.automaticCanvasSize = 'None'
+    auto.canvasSize[4] = 300
     ui:layout()
-    test:check(auto.length == 300, 'Manual Length remains authoritative')
+    test:check(auto.canvasSize[4] == 300, 'Manual Length remains authoritative')
     local presses = 0
     button:connect('press', function()
         presses = presses + 1
@@ -109,7 +109,7 @@ return function(test)
     local settings = require('source.engine.graphics.lighting.defaults').create()
     settings.sky.enabled = false
     settings.fog.enabled = false
-    settings.gizmos.enabled = false
+    settings.debug.gizmos.enabled = false
     settings.sun.enabled = false
     settings.shadows.enabled = false
     settings.toneMapping = false
@@ -201,11 +201,11 @@ return function(test)
     local surface = world:create(
         'SurfaceUI',
         { name = 'IndependentSurface', adornee = mesh, face = 'Top', size = { 0.5, 0, 0.5, 0 } },
-        world.folders.Scripts
+        world._node
     )
     surface:update(world, camera)
     test:check(
-        surface.parent == world.folders.Scripts and surface.worldWidth > 0,
+        surface.parent == world._node and surface.worldWidth > 0,
         'Surface Face and dimensions use independent Adornee'
     )
     local decal = world:create('Decal3D', {
@@ -218,7 +218,7 @@ return function(test)
             4,
             2,
         },
-    }, world.folders.Scripts)
+    }, world._node)
     decal:update(world, camera)
     test:check(
         math.abs(decal.worldWidth - 12) < 1e-4,

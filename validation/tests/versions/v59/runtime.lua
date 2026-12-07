@@ -66,7 +66,7 @@ function R:update()
         local detector = scene.world:create(
             'Button3D',
             { name = 'ExternalDetector', adornee = target, radius = 100 },
-            scene.world.folders.Scripts
+            scene.world._node
         )
         self:check(
             detector:getTarget() == target and detector:canActivate(),

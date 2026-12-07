@@ -72,7 +72,7 @@ function Panel.new(ui, parent)
     self.scroll = ui:scroll({
         position = { 0, 8, 0, 40 },
         size = { 1, -16, 1, -48 },
-        length = 400,
+        canvasSize = { 0, 0, 0, 400 },
         backgroundColor = { 0.04, 0.05, 0.08 },
     }, self.root)
     self.body = ui:text({
@@ -146,7 +146,7 @@ function Panel:refresh()
     end
     self.lines = lines
     local height = math.max(380, #lines * ROW + 12)
-    self.scroll.length = height + 8
+    self.scroll.canvasSize[4] = height + 8
     self.status.text = self.message
         or string.format(
             'Console - %s | %d entries | %d warnings | %d errors',

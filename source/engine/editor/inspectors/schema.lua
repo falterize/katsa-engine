@@ -273,9 +273,6 @@ function Schema.reason(target, key)
             end
         end
     end
-    if key == 'length' and target.automaticLength then
-        return 'Computed from visible content; disable automaticLength for manual editing.'
-    end
     if key == 'supportStatus' then
         return 'Reported by the spatial support validator.'
     end

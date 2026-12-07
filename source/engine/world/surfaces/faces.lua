@@ -64,8 +64,6 @@ function Faces.update(node, camera)
             dimensions[v],
             node.sizeRelativeTo or node.relativeTo
         )
-    elseif node.surfaceSize then
-        width, height = node.surfaceSize[1], node.surfaceSize[2]
     else
         width, height = dimensions[u], dimensions[v]
     end

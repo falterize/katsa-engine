@@ -175,7 +175,7 @@ function UniformEditor.open(popup)
             end
         end
     end
-    popup.body.length = math.max(row, 1) * ROW
+    popup.body.canvasSize[4] = math.max(row, 1) * ROW
 end
 
 return UniformEditor

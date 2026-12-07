@@ -173,8 +173,6 @@ local groups = {
         'absoluteCanvasSize',
         'absoluteWindowSize',
         'contentPadding',
-        'length',
-        'automaticLength',
         'scrollX',
         'scrollY',
         'dragWithMouse',

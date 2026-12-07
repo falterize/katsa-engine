@@ -44,7 +44,7 @@ function T:draw()
     local s = self.manager:switch(require('source.runtime.game').new, 'combined')
     local r, w, c = s.renderer, s.world, s.camera
     w.environment.shadows.enabled = false
-    w.environment.gizmos.enabled = false
+    w.environment.debug.gizmos.enabled = false
     local time = 0
 
     local function draw()
@@ -144,7 +144,7 @@ function T:draw()
     c:update(640, 360)
     self:check(c._cameraProjectionState == projections, 'Unchanged camera reuses projection state')
     local old = c.projection[1]
-    c.focalLength = c.focalLength + 1
+    c.fov = c.fov + 1
     c:update(640, 360)
     self:check(c.projection[1] ~= old, 'Projection edits update immediately')
     print('PASSED ' .. self.count .. ' focused v74 checks')

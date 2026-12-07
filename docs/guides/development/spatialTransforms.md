@@ -110,7 +110,7 @@ local socket = world:create('Attachment3D', {
     inheritScale = true,
 }, mesh)
 local point = socket:pointToWorldSpace({ 0, 0, 1 })
-mesh:setParent(world.folders.Geometry, { keepWorldTransform = true })
+mesh:setParent(scene.root:find('World3D'), { keepWorldTransform = true })
 mesh:setWorldTransform({ position = point, rotation = { 0, 0, 0 }, scale = { 2, 2, 2 } })
 ```
 

@@ -4,7 +4,7 @@ P.__index = P
 function P.new(manager)
     katsa.window.setMode(640, 360, { vsync = 0, depth = 24, stencil = 8 })
     local scene = manager:switch(require('source.runtime.game').new, 'combined')
-    scene.world.lighting.gizmos.enabled = false
+    scene.world.lighting.debug.gizmos.enabled = false
     local m = require('source.engine.math.math3d')
     local original = m.normalMatrix
     local self = setmetatable({ scene = scene, frame = 0, normals = 0, total = 0 }, P)

@@ -97,8 +97,6 @@ Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uin
 | `absoluteCanvasSize` | vector2 | `{0, 0}` | — | Resolved canvas extent in logical pixels, including automatic content bounds. |
 | `absoluteWindowSize` | vector2 | `{0, 0}` | — | Resolved viewport dimensions after scrollbar insets, in logical pixels. |
 | `contentPadding` | number | `0` | — | Padding around the scroll content. |
-| `length` | number | `0` | — | Rest length in world units. |
-| `automaticLength` | boolean | `false` | — | Measure visible non-modifier descendants after layout. Clipped descendants contribute only their container. Cached until resolved geometry changes. |
 | `scrollX` | number | `0` | — | Horizontal scroll offset in pixels. |
 | `scrollY` | number | `0` | — | Vertical scroll offset in pixels. |
 | `dragWithMouse` | boolean | `false` | — | Swipe-scroll with the mouse (hold and drag the content). Touch always swipes; the mouse only does when this is on. The scrollbar thumb and wheel work either way. |

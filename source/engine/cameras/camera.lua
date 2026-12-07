@@ -8,6 +8,9 @@ local Affine = require('../math.affine')
 local Camera3D = Node.getClass('Camera3D')
 Camera3D.__index = Camera3D
 
+-- A 720 high reference seen through a 400 pixel focal length.
+Camera3D.defaultFov = math.deg(2 * math.atan(720 / (2 * 400)))
+
 function Camera3D.new(settings)
     settings = settings or {}
     local values = {
@@ -19,10 +22,10 @@ function Camera3D.new(settings)
         near = settings.near or 1,
         far = settings.far or 5000,
         drawDistance = settings.drawDistance or math.sqrt(60000),
-        focalLength = settings.focalLength or 400,
+        fov = settings.fov or Camera3D.defaultFov,
         referenceHeight = settings.referenceHeight or 720,
         -- Perspective uses fov (vertical degrees); Orthographic uses orthoSize (half the
-        -- visible height in world units). focalLength remains the legacy perspective input.
+        -- visible height in world units).
         projectionMode = settings.projectionMode or 'Perspective',
         orthoSize = settings.orthoSize or 10,
         -- Orthographic magnification: the visible half-height is orthoSize / zoom.
@@ -52,37 +55,15 @@ function Camera3D.new(settings)
             values[key] = value
         end
     end
-    if settings.fov == nil then
-        values.fov = Camera3D.fovFromFocal(values.focalLength, values.referenceHeight)
-    else
-        values.focalLength = Camera3D.focalFromFov(settings.fov, values.referenceHeight)
-    end
-    values._syncedFov, values._syncedFocal = values.fov, values.focalLength
+    Camera3D.checkFov(values.fov)
     return Node.adopt(setmetatable(values, Camera3D), settings.className or 'Camera3D')
 end
 
-function Camera3D.focalFromFov(fov, referenceHeight)
+function Camera3D.checkFov(fov)
     assert(
         type(fov) == 'number' and fov > 0 and fov < 180,
         'Camera3D fov must be between 0 and 180 degrees'
     )
-    return referenceHeight / (2 * math.tan(math.rad(fov) / 2))
-end
-
-function Camera3D.fovFromFocal(focalLength, referenceHeight)
-    assert(focalLength > 0, 'Camera3D focalLength must be positive')
-    return math.deg(2 * math.atan(referenceHeight / (2 * focalLength)))
-end
-
--- fov and focalLength describe the same lens. The most recently edited one wins, so legacy
--- scenes that assign focalLength and new scenes that assign fov both keep working.
-function Camera3D:syncLens()
-    if self.fov ~= self._syncedFov then
-        self.focalLength = Camera3D.focalFromFov(self.fov, self.referenceHeight)
-    elseif self.focalLength ~= self._syncedFocal then
-        self.fov = Camera3D.fovFromFocal(self.focalLength, self.referenceHeight)
-    end
-    self._syncedFov, self._syncedFocal = self.fov, self.focalLength
 end
 
 -- Multiplies zoom by 1.1 per step (positive steps zoom in), clamped to a usable range.
@@ -98,7 +79,7 @@ end
 
 function Camera3D:update(width, height)
     local matrix = self:getRenderWorldMatrix()
-    self:syncLens()
+    Camera3D.checkFov(self.fov)
     assert(
         self.projectionMode == 'Perspective' or self.projectionMode == 'Orthographic',
         'Camera3D projectionMode must be Perspective or Orthographic'
@@ -109,7 +90,7 @@ function Camera3D:update(width, height)
         and state[1] == self._renderRevision
         and state[2] == width
         and state[3] == height
-        and state[4] == self.focalLength
+        and state[4] == self.fov
         and state[5] == self.referenceHeight
         and state[6] == self.near
         and state[7] == self.far
@@ -128,8 +109,8 @@ function Camera3D:update(width, height)
         'Camera3D zoom must be finite and positive'
     )
     -- Pixels per world unit at depth z is focal / z for perspective, and constant for
-    -- orthographic cameras. focal stays defined for both so legacy readers keep working.
-    self.focal = self.focalLength * height / self.referenceHeight
+    -- orthographic cameras. focal stays defined for both (it is the pixel focal length).
+    self.focal = height / (2 * math.tan(math.rad(self.fov) / 2))
     self.pixelsPerUnit = height / (2 * self.orthoSize / self.zoom)
     -- Camera3D projection uses a rigid frame; scale affects inherited offsets,
     -- never focal length. Reject a sheared basis rather than skew the view.
@@ -186,7 +167,7 @@ function Camera3D:update(width, height)
     self._cameraProjectionState = state
     state[1], state[2], state[3] = self._renderRevision, width, height
     state[4], state[5], state[6], state[7] =
-        self.focalLength, self.referenceHeight, self.near, self.far
+        self.fov, self.referenceHeight, self.near, self.far
     state[8], state[9], state[10] = self.projectionMode, self.orthoSize, self.orthoNear
     state[11] = self.zoom
 end

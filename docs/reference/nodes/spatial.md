@@ -55,7 +55,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
 | `projectionMode` | string | `Perspective` | `Perspective`, `Orthographic` | Perspective shrinks distant objects; Orthographic keeps a constant scale. |
-| `fov` | number | `83.974424991633` | 1…179 | Vertical field of view in degrees. Linked to focalLength. *Shown when `projectionMode` = `Perspective`.* |
+| `fov` | number | `83.974424991633` | 1…179 | Vertical field of view in degrees. *Shown when `projectionMode` = `Perspective`.* |
 | `orthoSize` | number | `10` | 0.001… | Visible height in orthographic mode (before zoom). *Shown when `projectionMode` = `Orthographic`.* |
 | `zoom` | number | `1` | 0.01… | Zoom factor, 1 is no zoom. *Shown when `projectionMode` = `Orthographic`.* |
 | `orthoNear` | number | — | — | Near clip plane in orthographic mode. Defaults to `-far`. *Shown when `projectionMode` = `Orthographic`.* |
@@ -72,8 +72,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 
 Methods:
 
-- `Camera3D.focalFromFov(fov, referenceHeight)`
-- `Camera3D.fovFromFocal(focalLength, referenceHeight)`
+- `Camera3D.checkFov(fov)`
 - `Camera3D:getLookRotation()`
 - `Camera3D:isOrthographic()`
 - `Camera3D:look(dx, dy, sensitivity)`
@@ -81,7 +80,6 @@ Methods:
 - `Camera3D:pixelsPerUnitAt(depth)` — Screen pixels covered by one world unit at view depth z.
 - `Camera3D:project(p)`
 - `Camera3D:screenRay(x, y, origin, direction)` — World-space ray through a screen pixel. Perspective rays start at the eye; orthographic rays start on the near-parallel plane through the eye and share the forward direction. Fills and returns the optional out tables to keep picking allocation-free.
-- `Camera3D:syncLens()` — fov and focalLength describe the same lens. The most recently edited one wins, so legacy scenes that assign focalLength and new scenes that assign fov both keep working.
 - `Camera3D:update(width, height)`
 - `Camera3D:viewToScreen(x, y, z)` — Screen position of a view-space point; the caller handles near-plane clipping.
 - `Camera3D:visible(position, radius)`

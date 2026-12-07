@@ -5,7 +5,7 @@ local Material = require('source.engine.graphics.materials.material')
 return function(test)
     local resources = Resources.new(require('validation.tests.fixtures.manifest'))
     local settings = require('source.engine.graphics.lighting.defaults').create()
-    settings.sky.enabled, settings.fog.enabled, settings.gizmos.enabled = false, false, false
+    settings.sky.enabled, settings.fog.enabled, settings.debug.gizmos.enabled = false, false, false
     settings.shadows.enabled, settings.shadows.resolution = true, 256
     -- Pixel/allocation tests intentionally request an unthrottled full atlas.
     settings.shadows.sourceFadeSeconds = 0

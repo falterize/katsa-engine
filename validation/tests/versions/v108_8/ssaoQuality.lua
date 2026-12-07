@@ -11,7 +11,7 @@ local WIDTH, HEIGHT = 320, 180
 local function build(ssao)
     local resources = Resources.new(require('validation.tests.fixtures.manifest'))
     local settings = require('source.engine.graphics.lighting.defaults').create()
-    settings.gizmos.enabled, settings.shadows.enabled = false, false
+    settings.debug.gizmos.enabled, settings.shadows.enabled = false, false
     local world = World3D.new(resources, settings)
     local camera = world:addCamera({ position = { 0, 1.3, 0 }, rotation = { 0, 0, 0 }, drawDistance = 400 })
     world:setCamera(camera)

@@ -51,7 +51,7 @@ function T:draw()
     end
     local scene = self.manager:switch(require('source.runtime.game').new, 'combined')
     local r, w, c = scene.renderer, scene.world, scene.camera
-    w.environment.shadows.enabled, w.environment.gizmos.enabled = false, false
+    w.environment.shadows.enabled, w.environment.debug.gizmos.enabled = false, false
     w.environment.render.frameCache = false
     r:draw(w, c, 1, true)
     self:check(

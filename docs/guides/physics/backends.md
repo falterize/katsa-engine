@@ -16,8 +16,7 @@ manager:switch(Game.new, 'animationPhysicsLab', {
 
 `physicsBackend` accepts `jolt`, `oimo` or `auto`. The optional `physics` table
 overrides example defaults such as units or worker policy; `physicsBackend` takes
-precedence over `physics.backend`. Legacy third-argument sample-type strings still
-work; options can then be passed as the fourth argument. Examples use
+precedence over `physics.backend`. Examples use
 `scene:createPhysics3D(settings)` so scene options reach every physics example.
 Only scenes creating physics instantiate a solver. Backend choices for successive
 scenes are independent. Command-line/environment defaults remain effective when
@@ -100,9 +99,9 @@ Oimo intentionally has empty `wrapBody`, `prepareCollider`, `rebuild` and `apply
 
 ## Shared representations
 
-Both adapters use `oimo/compatibility.lua` for Lua body/shape data, common events and geometry filters. It does not instantiate or step a solver. Only `oimo/driver.lua` creates an active Oimo simulation world. Jolt creates a native PhysicsSystem and a separate geometry-only Oimo mirror for debug draw; that mirror is never stepped.
+Both adapters use `oimo/bodyData.lua` for Lua body/shape data, common events and geometry filters. It does not instantiate or step a solver. Only `oimo/driver.lua` creates an active Oimo simulation world. Jolt creates a native PhysicsSystem and a separate geometry-only Oimo mirror for debug draw; that mirror is never stepped.
 
-`Physics.valueTypes` and the historical `Physics.backend` alias expose compatible Vec3/Mat3/config/limit-motor values. `physics.backendName` identifies the active solver. `physics.driver` remains a legacy Jolt diagnostic alias; common implementation code uses `adapter`.
+``Physics.valueTypes` exposes compatible Vec3/Mat3/config/limit-motor values. `physics.backendName` identifies the active solver. Common implementation code uses `adapter`.
 
 Fully removing the Oimo representation would require replacement math types, debug geometry and exact sensor narrow phase. The present boundary preserves the existing scene API while allowing independent solver adapters.
 

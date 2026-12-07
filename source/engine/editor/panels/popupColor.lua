@@ -112,7 +112,7 @@ function PopupColor.install(Popup)
             end
             return self:setRGB(rgb)
         end)
-        self.body.length = 336
+        self.body.canvasSize[4] = 336
         self:setRGB(self.rgb)
     end
 end

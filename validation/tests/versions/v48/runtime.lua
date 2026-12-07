@@ -131,7 +131,7 @@ function Runtime:update()
             local fields = require('source.engine.editor.inspectors.properties').list(decal)
             for _, field in ipairs(fields) do
                 assert(
-                    field.key ~= 'scale' and field.key ~= 'surfaceSize',
+                    field.key ~= 'scale',
                     'Duplicate surface dimensions in inspector'
                 )
             end

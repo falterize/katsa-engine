@@ -9,12 +9,9 @@ local Input = require('source.engine.input.input')
 local Modules = require('source.engine.scenes.modules')
 
 local Game = {}
-require('source.engine.scenes.cameraAlias').install(Game)
+require('source.engine.scenes.sceneCamera').install(Game)
 
-function Game.new(manager, zone, sampleType, options)
-    if type(sampleType) == 'table' then
-        options, sampleType = sampleType, sampleType.sampleType
-    end
+function Game.new(manager, zone, options)
     options = options or {}
     assert(
         options.physicsBackend == nil
@@ -27,7 +24,6 @@ function Game.new(manager, zone, sampleType, options)
         manager = manager,
         data = manager.data,
         zone = zone or 'original',
-        sampleType = sampleType,
         options = options,
         time = 0,
         demoAnimations = false,
@@ -111,9 +107,6 @@ function Game:load()
     self._ui:adaptReference(1280, 720)
     self:emit('ready')
     self:resize(katsa.graphics.getDimensions())
-    if self.sampleType and self.options.prepareSample then
-        self.options.prepareSample(self, self.sampleType)
-    end
     profiler:markLoad('Layout and ready')
     profiler:finishLoad()
 end

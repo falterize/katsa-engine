@@ -32,52 +32,56 @@ Kept on purpose (they are representations, not aliases): `physics/3d/valueTypes.
 value-type API used by scenes and both backends) and the field names of `math/vector2.lua`
 (`X/Y`, `Scale/Offset`) and `math/udim2.lua` (four-number arrays).
 
-## Still present
+## Removed in the second pass (v109.1)
 
-### Properties and inputs accepted next to the canonical one
+| Removed | Now |
+| --- | --- |
+| `Physics.backend`, `physics.driver` (Jolt and the lifecycle) | `Physics.valueTypes`, `physics.adapter` |
+| `Environment.gizmos`, `lighting.gizmos` | `Environment.debug.gizmos` |
+| `World3D.folders.<AnyName>` (and `folders.Geometry`, `folders.Lights` ...) | nodes go under the world root or any Node3D; `world._node` internally |
+| `scenes/cameraAlias.lua`, `oimo/compatibility.lua` | `scenes/sceneCamera.lua`, `oimo/bodyData.lua` (names only, behaviour unchanged) |
+| `physics/3d/legacyImports.lua` | scene packages use the real module names |
+| `.kmesh` sidecars without `sourceFingerprint` (SHA-256 `sourceHash` fallback) | rebuild the sidecar; the writer no longer stores `sourceHash` |
+| Shader2D `order` as `zIndex` | `zIndex` |
+| GLB marker field `frame` | `keyframe` |
+| `adornee` as a node name string; the "v49" BillboardUI mix (`position` with four numbers, `screenOffset`) | a node reference; `screenPosition` and `position` |
+| Decal3D `mode`, `_legacyTileFit`, `surfaceSize` (also SurfaceUI `surfaceSize`) | `imageMode`, `size` (four components) |
+| Dialog filter pairs `{ 'Name', 'png;jpg' }` | strings `'*.png, *.jpg ; Name'` |
+| ScrollFrame `length`, `automaticLength`, `contentHeight` | `canvasSize` (`list.canvasSize[4] = y`), `automaticCanvasSize = 'Y'` |
+| Camera3D `focalLength`, `Camera3D:syncLens`, `focalFromFov`, `fovFromFocal` | `fov` only; `camera.focal` is the derived pixel focal length |
+| `model:play(index)` and `legacyTrack` | `model.animator:load(index)` and `track:play()` |
+| `Game.new(manager, zone, sampleType, options)` sample type and `prepareSample` | `Game.new(manager, zone, options)` |
+| Ramp stop RGBA colours | `colorStops` with an RGB `color` and `transparency` |
 
-| Where | Accepts | Canonical |
+## Still present, kept on purpose
+
+These are not aliases: removing them would remove a feature or a real data format. Say so if one
+of them should go anyway.
+
+| Where | What | Why it stays |
 | --- | --- | --- |
-| `cameras/camera.lua` (25, 77, 131), `Camera3D:syncLens()` | `focalLength` and `focal`: the same lens as `fov`; the latest edit wins | `fov` (`focal` is also the pixel focal length used by projection, culling and shaders) |
-| `ui/layout/scrollCanvas.lua` (25), `ui/nodes/scrollFrame.lua` (50-60) | `length`, `automaticLength` kept live next to `canvasSize`, `automaticCanvasSize` | `canvasSize`, `automaticCanvasSize` |
-| `ui/spatial/billboard.lua` (27-31) | "v49 loader" mix: a four-component `position` becomes `screenPosition`; `position`/`spatialPosition` fallbacks | explicit `screenPosition` and `spatialPosition` |
-| `ui/spatial/billboard.lua` (58) | `adornee` given as a node name string | node reference |
-| `ui/nodes/shader2D.lua` (24) | `order` read as `zIndex` | `zIndex` |
-| `nodes/render/decal3D.lua` (11-25, 53), `components/media/image.lua` (147) | `mode` kept in sync with `imageMode`; `mode = 'Tiles'` without `imageMode` (`_legacyTileFit`); `surfaceSize` | `imageMode`, `size` (four components) |
-| `nodes/animation/ramp.lua` (72, 108-111, 143) | Ramp-level `interpolation` as the import default for timelines without a mode | `ramp.points.interpolation`, `ramp.bindings.<goal>.interpolation` |
-| `import/glb.lua` (49-60) | marker field `frame` | `keyframe` |
-| `ui/init.lua` (306) | `ui:font(size)` with the native Font/DPI semantics | `ui:rasterFont(size)` |
-| `editor/hints/common.lua` (53), `cameras/camera.lua` (34) | `layers` bit masks on cameras and shadows next to `layerGroup` | `layerGroup` |
-| `katsa/dialog/filters.lua` (3) | the older `{ 'Name', 'png;jpg' }` filter pairs | `'*.png, *.jpg ; Images'` strings |
-| `katsa/core/data/encoding.lua` (48) | `container` argument of `encode` (`'string'` or `'data'`, only a string is produced) | drop the argument |
-| `engine/physics/3d` and docs `backends.md` | third-argument sample-type strings of the physics constructor | the options table |
-| `particles` settings | legacy direct particle-system properties shared with `environment.particles` | `world.environment.particles` |
-
-### Compatibility layers and aliases in code
-
-| Where | What | Canonical / note |
-| --- | --- | --- |
-| `animation/skeleton/rig.lua` (94-103) | `model:play(index)` through `legacyTrack`; legacy scene calls only refresh matrices | `Animator` / `AnimationTrack` |
-| `animation/rampLayout.lua` (103-119) | default cache key `'legacy'` | pass an explicit key |
-| `physics/3d/init.lua` (28) | `Physics.backend`, a "historical public alias" of the value types | `Physics.valueTypes` |
-| `physics/3d/internal/lifecycle.lua` (102), `backends/jolt/driver.lua` (70) | `physics.driver` "legacy native diagnostics alias" | `physics.adapter` |
-| `physics/3d/backends/oimo/compatibility.lua` | shared Lua geometry/event helpers used by Oimo and Jolt (`jolt/{driver,colliders,contacts,filters}.lua`) | rename to what it is, or move to `physics/3d/internal` |
-| `physics/3d/legacyImports.lua`, used by `scenes/package.lua` (172) | maps old module names (`source.engine.physics.<x>`, `nodes.physics.<x>`) inside archived scene packages | delete with the old packages that need it |
-| `nodes/lighting/environment.lua` (40), `graphics/lighting/defaults.lua` (47) | `Environment.gizmos` shares `Environment.debug.gizmos` | `Environment.debug.gizmos` |
-| `world/world.lua` (81) | `World3D.folders.<AnyName>` resolves to the world root (`folders.Geometry`, `folders.Lights` ...) | add nodes to the world / a Node3D |
-| `scenes/cameraAlias.lua`, installed by `runtime/game.lua` (12) and `scenes/host.lua` (14) | read-only `scene.camera` | not a compatibility layer, but the name says "alias"; rename to `sceneCamera.lua` |
-| `ui/init.lua` (149) | world-space UI keeps a flattened visual hierarchy | design decision |
-| `persistence/data.lua` (110, 139) | `Data:settings(...)` wrapper, "compatibility entry points" `save/load/remove`, `readFile/writeFile/removeFile`, `fileExists`; old extensionless slots `progress.a.json` / `progress.b.json`; `directory()` | explicit filenames with `read/write/exists/delete`; `scopeDirectory()` |
-| `import/packedModel.lua` (106-120) | `.kmesh` sidecars written before `sourceFingerprint` fall back to the SHA-256 `sourceHash` | rebuild the sidecar |
+| `math/vector2.lua`, `math/udim2.lua` | `X/Y`, `Scale/Offset` fields; UDim2 as a four-number array | value-type representation used everywhere |
+| `physics/3d/valueTypes.lua` | public value-type API | used by scenes and both backends |
+| `layers` bit masks on cameras, lights and nodes (`components/rendering/layering.lua`, `world/layerGroups.lua`) | compiled form of `layerGroup`; rendering and shadows test the bits | `layerGroup` is the authored setting, the mask is derived from it |
+| `scrollX`, `scrollY` of ScrollFrame next to `canvasPosition` | the scroll offset | `scrollX/scrollY` are the scroll API (`ui:scrollBy`, inertia, scrollbars) |
+| `ui:font(size)` (`ui/init.lua`) | a font sized in logical units | used by the orientation debug overlay and native-graphics drawing; text nodes use `ui:rasterFont` |
+| `Ramp.interpolation` | default curve mode for the goals of a Ramp that have no `points.interpolation` | evaluation default, hidden in the inspector |
+| particle system `maxParticles`, `wind`, ... | direct accessors of the shared `environment.particles` table | internal write-through to one table |
+| `katsa.data.encode/decode/compress/decompress(container, format, data)` | the `container` argument (`'string'`) | the signature of the data API |
+| `persistence/data.lua` | `save/load/remove` (versioned slots), `readFile/writeFile/fileExists/removeFile` (raw bytes, errors raise), `settings(...)` wrapper, `directory()` | different semantics from `read/write/exists/delete` (which return `nil, error`) and used by tests and tools |
+| `ui/init.lua` | world-space UI keeps a flattened visual hierarchy | design decision |
 | `runtime/startup.lua` | collection-only adapters (demo scene factory, migration hook, test registry) | by design, not copied into a new game |
+| `scenes/sceneCamera.lua` | read-only `scene.camera` | the documented way to read the current camera |
+| `animation/rampLayout.lua` | the key `'points'` for the primary stop set (was `'legacy'`) | an internal cache key |
 
 ### Duplicate editor UI for builds without ImGui
 
 `devtools/navigation.lua` ("Legacy navigation"), `devtools/overlay.lua` (legacy Stats panel and
 Tools button), `devtools/editor.lua` (legacy Workspace panel and property popups),
 `engine/debug/menu.lua`, `engine/debug/consolePanel.lua`, `editor/inspectors/*`,
-`editor/tree/workspaceRows.lua`, `editor/inspectors/nodeChoices.lua`. They are the duplicate editor
-UI of the audit; remove them only if ImGui becomes mandatory.
+`editor/tree/workspaceRows.lua`, `editor/inspectors/nodeChoices.lua`. They are the fallback when
+the ImGui library is missing (only Linux x64 has a binary). Remove them only if ImGui becomes
+mandatory.
 
 ## After removal
 

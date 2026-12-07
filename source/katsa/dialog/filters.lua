@@ -1,6 +1,5 @@
 -- File filters in Godot's notation: 'Name' is optional and follows a semicolon, patterns are
 -- separated by commas: '*.png, *.jpg ; Images', '*.txt', '*'. A third part (a MIME type) is ignored.
--- The older { 'Name', 'png;jpg' } pairs are accepted too and converted.
 local Filters = {}
 
 local function trim(text)
@@ -19,23 +18,16 @@ end
 function Filters.parse(filters)
     local list = {}
     for _, filter in ipairs(filters or {}) do
-        local patterns, name = {}, nil
-        if type(filter) == 'table' then
-            name = filter[1]
-            for part in tostring(filter[2] or '*'):gmatch('[^;,]+') do
+        local patterns = {}
+        local first, second = tostring(filter):match('^([^;]*);?([^;]*)')
+        local name = trim(second or '')
+        for part in first:gmatch('[^,]+') do
+            if trim(part) ~= '' then
                 patterns[#patterns + 1] = pattern(part)
-            end
-        else
-            local first, second = tostring(filter):match('^([^;]*);?([^;]*)')
-            name = trim(second or '')
-            for part in first:gmatch('[^,]+') do
-                if trim(part) ~= '' then
-                    patterns[#patterns + 1] = pattern(part)
-                end
             end
         end
         if #patterns > 0 then
-            list[#list + 1] = { name = (name and name ~= '') and name or table.concat(patterns, ', '), patterns = patterns }
+            list[#list + 1] = { name = name ~= '' and name or table.concat(patterns, ', '), patterns = patterns }
         end
     end
     return list

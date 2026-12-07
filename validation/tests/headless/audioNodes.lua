@@ -325,18 +325,15 @@ local labWorld = {
     root = labRoot,
     resources = resources,
     billboards = {},
-    folders = {},
     lighting = { fog = {}, gizmos = {} },
 }
 labRoot._world = labWorld
-for _, name in ipairs({ 'Geometry', 'Scripts', 'Billboards', 'Lights', 'Cameras' }) do
-    labWorld.folders[name] = Node.new('Folder', { name = name }, labRoot)
-end
+labWorld._node = labRoot
 labWorld.create = World3D.create
 
 function labWorld:addObject(properties)
     properties._world = self
-    return Node.new('Mesh3D', properties, properties.parent or self.folders.Geometry)
+    return Node.new('Mesh3D', properties, properties.parent or self._node)
 end
 
 function labWorld:removeBillboard(board)

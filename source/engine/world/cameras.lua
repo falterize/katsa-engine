@@ -10,7 +10,7 @@ function Cameras.install(World3D)
     function World3D:addCamera(settings, parent)
         local camera = require('source.engine.cameras.camera').new(settings)
         camera._world = self
-        camera.parent = parent or self.folders.Cameras
+        camera.parent = parent or self._node
         self.cameras[#self.cameras + 1] = camera
         camera:onDestroy(function()
             for i, c in ipairs(self.cameras) do

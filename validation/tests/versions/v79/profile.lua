@@ -23,7 +23,7 @@ function T:draw()
         local scene = self.manager:switch(require('source.runtime.game').new, zone)
         local renderer, world, camera = scene.renderer, scene.world, scene.camera
         local environment = world.environment
-        environment.gizmos.enabled = false
+        environment.debug.gizmos.enabled = false
         environment.shadows.sourceFadeSeconds = 0
         scene.showStats = false
         local timer = require('validation.tests.performance.gpuTimer').new()

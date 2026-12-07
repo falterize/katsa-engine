@@ -37,7 +37,7 @@ return function(test)
         position = UI.udim2(1, -20, 0.5, 0),
         anchorPoint = { 1, 0.5 },
         size = { 0, 200, 0, 100 },
-        length = 400,
+        canvasSize = { 0, 0, 0, 400 },
     }, ui.content)
     local button =
         ui:labelButton({ position = { 0, 10, 0, 220 }, size = { 0, 100, 0, 40 }, text = 'Scroll' }, panel)

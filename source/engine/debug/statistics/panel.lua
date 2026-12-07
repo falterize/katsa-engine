@@ -38,7 +38,7 @@ function Panel.new(ui, parent, definitions)
         position = { 0.5, 0, 1, -12 },
         size = { 0, 560, 0, 180 },
         anchorPoint = { 0.5, 1 },
-        length = 126 + #definitions * 30,
+        canvasSize = { 0, 0, 0, 126 + #definitions * 30 },
         backgroundColor = { 0.025, 0.045, 0.075 },
     }, parent)
     self.header = text(ui, self.scroll, 8, 76)

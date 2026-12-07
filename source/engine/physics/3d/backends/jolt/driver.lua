@@ -5,7 +5,7 @@ if jit then
 end
 local ipairs = require('source.engine.math.array').ipairs
 local Library = require('./library')
-local Compatibility = require('../oimo.compatibility')
+local BodyData = require('../oimo.bodyData')
 local O = require('../oimo.types')
 local Extensions = require('source.engine.core.extensions')
 local Runtime = require('./runtime')
@@ -15,7 +15,7 @@ local Jobs = require('./native.jobs')
 
 local ffi, C = Library.ffi, Library.C
 
-local World = setmetatable({}, { __index = Compatibility })
+local World = setmetatable({}, { __index = BodyData })
 World.__index = World
 local worlds = Runtime.worlds
 local vector = NativeMath.vector
@@ -67,7 +67,6 @@ function World.new(physics, settings)
         lambda2 = ffi.new('float[2]'),
     }, World)
     self.world = self
-    physics.driver = self -- Compatibility alias for existing diagnostics.
     local broad = C.JPH_BroadPhaseLayerInterfaceTable_Create(64, 1)
     for i = 0, 63 do
         C.JPH_BroadPhaseLayerInterfaceTable_MapObjectToBroadPhaseLayer(broad, i, 0)

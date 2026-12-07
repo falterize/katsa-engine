@@ -6,7 +6,7 @@ local Common = require('./common')
 return {
     Camera3D = {
         far = 'Far clip distance; must be above near.',
-        fov = 'Vertical field of view in degrees. Linked to focalLength.',
+        fov = 'Vertical field of view in degrees.',
         near = 'Perspective near clip distance; must be below far.',
         projectionMode = 'Perspective shrinks distant objects; Orthographic keeps a constant '
             .. 'scale.',

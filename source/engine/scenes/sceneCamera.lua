@@ -2,10 +2,10 @@
 -- scene creates its camera like any node and sets `World3D.currentCamera`; a scene with none draws
 -- no 3D at all. Reading gives the current camera (nil without one); it cannot be assigned, set
 -- `World3D.currentCamera` instead.
-local CameraAlias = {}
+local SceneCamera = {}
 
 -- Makes `Class` (whose instances hold `world`) expose the `camera` property.
-function CameraAlias.install(Class)
+function SceneCamera.install(Class)
     function Class.__index(self, key)
         if key == 'camera' then
             local world = rawget(self, 'world')
@@ -22,4 +22,4 @@ function CameraAlias.install(Class)
     end
 end
 
-return CameraAlias
+return SceneCamera

@@ -3,7 +3,7 @@ if jit then
     jit.off(true, true)
 end
 
-local Compatibility = require('../oimo.compatibility')
+local BodyData = require('../oimo.bodyData')
 local Library = require('./library')
 local NativeMath = require('./nativeMath')
 local O = require('../oimo.types')
@@ -53,7 +53,7 @@ end
 local procs = ffi.new('JPH_ContactListener_Procs')
 
 function Contacts:bindContact(body, shape)
-    Compatibility.bindContact(self, body, shape)
+    BodyData.bindContact(self, body, shape)
     self:bindMirror(body, shape)
 end
 

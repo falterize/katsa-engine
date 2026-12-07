@@ -6,7 +6,7 @@ function T.new(manager)
     katsa.window.setMode(960, 540, { vsync = 0, depth = 24, stencil = 8 })
     local scene = manager:switch(require('source.runtime.game').new, 'combined')
     scene.world.environment.shadows.enabled = false
-    scene.world.environment.gizmos.enabled = false
+    scene.world.environment.debug.gizmos.enabled = false
     scene.showStats = false
     return setmetatable({ scene = scene }, T)
 end

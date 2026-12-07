@@ -24,14 +24,9 @@ function BillboardUI.new(world, settings)
         settings.spatialPosition = settings.spatialPosition or { 0, 0, 0 }
         settings.position = settings.position or { 0.5, 0, 0.5, 0 }
     else
-        -- Explicit v49 loader compatibility: screen layout and spatial pose are separate.
-        if settings.position and #settings.position == 4 then
-            settings.screenPosition = settings.position
-            settings.position = nil
-        end
-        settings.position = settings.position or settings.spatialPosition or { 0, 0, 0 }
-        settings.spatialPosition = nil
-        settings.screenPosition = settings.screenPosition or settings.screenOffset or { 0, 0, 0, 0 }
+        -- Screen layout (`screenPosition`) and the spatial pose (`position`) are separate.
+        settings.position = settings.position or { 0, 0, 0 }
+        settings.screenPosition = settings.screenPosition or { 0, 0, 0, 0 }
         settings.offset = settings.offset or { 0, 0, 0 }
         settings.offsetWorldSpace = settings.offsetWorldSpace or { 0, 0, 0 }
         settings.extentsOffset = settings.extentsOffset or { 0, 0, 0 }
@@ -46,7 +41,6 @@ function BillboardUI.new(world, settings)
             Validate.vector(settings[key], 'BillboardUI.' .. key, 3)
         end
     end
-    settings.screenOffset = nil
     Brightness.normalize(settings, 1, 'Adornment')
     settings.supportSize = settings.supportSize or { 1, 1, 1 }
     Validate.vector(settings.supportSize, 'Adornment.supportSize', 3)
@@ -54,9 +48,6 @@ function BillboardUI.new(world, settings)
         assert(settings.supportSize[i] > 0, 'Adornment.supportSize must be positive')
     end
     local adornee = settings.adornee
-    if type(adornee) == 'string' then
-        adornee = assert(world.byName[adornee], 'Unknown legacy Adornee name: ' .. adornee)
-    end
     if adornee then
         local ok, reason =
             require('source.engine.world.surfaces.support').valid({ _world = world }, adornee)
@@ -141,7 +132,7 @@ function BillboardUI.new(world, settings)
     settings.resources = world.resources
     settings.bounds = { 0, 0, settings.resolvedCanvasSize[1], settings.resolvedCanvasSize[2] }
     settings.dirty = true
-    local owner = settings.parent or rawget(settings, 'attachment') or world.folders.Billboards
+    local owner = settings.parent or rawget(settings, 'attachment') or world._node
     rawset(settings, 'parent', nil)
     local node =
         Node.adopt(setmetatable(settings, BillboardUI), settings.className or 'BillboardUI')

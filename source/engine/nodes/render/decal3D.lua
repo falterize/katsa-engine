@@ -8,21 +8,10 @@ require('../../components.media.image').describe(Class)
 require('../../components.illumination.lighting').describe(Class)
 require('../../components.rendering.renderRange').describe(Class)
 Brightness.describe(Class)
-Class.propertySchema.mode = {
-    visibleWhen = function()
-        return false
-    end,
-}
-
 function Class.mount(world, properties, parent)
     properties.face = properties.face or 'Front'
     require('source.engine.world.surfaces.faces').validate(properties.face)
-    properties._legacyTileFit = properties.imageMode == nil
-        and properties.mode == 'Tiles'
-        and properties.fitMode ~= nil
-        and properties.fitMode ~= 'Tile'
-    properties.mode = properties.imageMode or properties.mode or 'Decal'
-    properties.imageMode = properties.mode
+    properties.imageMode = properties.imageMode or 'Decal'
     Tint.normalize(properties, 'Decal3D')
     properties.onTop = properties.onTop == true
     -- A decal faces one way like a mesh face; doubleSided also shows (and picks) its back.
@@ -48,14 +37,8 @@ function Class.mount(world, properties, parent)
     properties.relativeTo = properties.relativeTo or 'XY'
     properties.spatialPosition = properties.spatialPosition or { 0, 0, 0 }
     properties.position = properties.position or { 0.5, 0, 0.5, 0 }
-    assert(
-        not properties.size or #properties.size == 4,
-        'Decal3D Size requires four components; use surfaceSize only for legacy loading'
-    )
-    properties.size = properties.size
-        or (properties.surfaceSize and { 0, properties.surfaceSize[1], 0, properties.surfaceSize[2] })
-        or { 1, 0, 1, 0 }
-    properties.surfaceSize = nil
+    assert(not properties.size or #properties.size == 4, 'Decal3D Size requires four components')
+    properties.size = properties.size or { 1, 0, 1, 0 }
     require('source.engine.components.media.image').initialize(properties)
     properties._decalMode = properties.imageMode
     properties._world = world
@@ -98,10 +81,6 @@ function Class.mount(world, properties, parent)
 end
 
 function Class:update(world, camera)
-    if self.mode ~= self._decalMode and self.imageMode == self._decalMode then
-        self.imageMode = self.mode
-    end
-    self.mode = self.imageMode
     if
         self.image ~= self._imagePath
         or self.xml ~= self._xmlPath
@@ -120,12 +99,12 @@ function Class:update(world, camera)
             self.image, require('source.engine.components.media.image').pixelate(self, world.environment)
     end
     assert(
-        self.mode == 'Decal'
-            or self.mode == 'Texture'
-            or self.mode == 'Tiles'
-            or self.mode == 'Atlas'
-            or self.mode == 'XML',
-        'Decal3D.mode must be Decal, Texture, Tiles or Atlas'
+        self.imageMode == 'Decal'
+            or self.imageMode == 'Texture'
+            or self.imageMode == 'Tiles'
+            or self.imageMode == 'Atlas'
+            or self.imageMode == 'XML',
+        'Decal3D.imageMode must be Decal, Texture, Tiles, Atlas or XML'
     )
     require('source.engine.world.surfaces.faces').update(self, camera)
 end

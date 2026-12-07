@@ -44,7 +44,6 @@ function Defaults.create()
             orientation2D = false,
             orientation3D = false,
         },
-        gizmos = gizmos, -- Previous API shares the canonical debug settings.
         sky = {
             enabled = true,
             texture = 'assets/textures/engine/sky/dayCross.png',

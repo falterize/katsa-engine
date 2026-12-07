@@ -18,7 +18,7 @@ function Debug.new(scene)
         position = { 0, 270, 0, 145 },
         size = { 0, 740, 0, 520 },
 
-        length = 1700,
+        canvasSize = { 0, 0, 0, 1700 },
         backgroundColor = { 0.035, 0.075, 0.12 },
         backgroundTransparency = 0,
     }, overlay)
@@ -474,7 +474,7 @@ function Debug.new(scene)
         register(unavailable)
         y = y + 90
     end
-    panel.length = y + 20
+    panel.canvasSize[4] = y + 20
     section = 'Rendering'
     for _, name in ipairs({ 'Low', 'Medium', 'High' }) do
         row('Quality: ' .. name, function()
@@ -485,7 +485,7 @@ function Debug.new(scene)
     row('Measure shadow build / sampling costs', function()
         scene.pendingShadowProbe = true
     end)
-    panel.length = math.max(panel.length, y + 24)
+    panel.canvasSize[4] = math.max(panel.canvasSize[4], y + 24)
     local tabs = {}
     function overlay:setDebugSection(selected)
         heading.text = 'Debug / ' .. selected
@@ -504,7 +504,7 @@ function Debug.new(scene)
                 node.position[4] = rows[item.row]
             end
         end
-        panel.length, panel.scrollY = nextY + 24, 0
+        panel.canvasSize[4], panel.scrollY = nextY + 24, 0
         ui:invalidate()
         self.debugSection = selected
     end

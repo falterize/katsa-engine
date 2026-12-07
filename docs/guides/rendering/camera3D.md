@@ -23,12 +23,10 @@ mode and shows `fov` and `near` instead. Use `orthoSize` for the framing a scene
 magnification. The mouse wheel zooms the free debug camera while it is orthographic, and the free camera
 inherits the scene camera's projection, `orthoSize`, `orthoNear` and `zoom`.
 
-## fov and focalLength
+## fov
 
-`fov` and the legacy `focalLength` describe the same lens (`focalLength = referenceHeight / (2 * tan(fov / 2))`).
-Assign either one; the most recently changed value wins and the other is derived. Scenes written
-against `focalLength` keep their exact previous projection, and a camera created without `fov`
-reports the equivalent angle.
+`fov` is the vertical field of view in degrees (between 0 and 180, default about 84, the view of a
+400 pixel focal length on a 720 high reference). It is the only perspective lens setting.
 
 ## Orthographic clipping
 
@@ -56,7 +54,7 @@ camera change `orthoSize`; moving the camera along its view direction does not c
 
 Custom code that projects points should call `camera:project`, `camera:viewToScreen`,
 `camera:screenRay` or `camera:pixelsPerUnitAt` instead of using `camera.focal` directly.
-`camera.focal` remains available as the perspective lens value.
+`camera.focal` is the resulting pixel focal length (read only).
 
 See the focused checks in `validation/tests/versions/v108/camera3D.lua` (run with `katsa . --test-v108`).
 

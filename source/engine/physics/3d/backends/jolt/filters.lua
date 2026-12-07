@@ -1,4 +1,4 @@
-local Compatibility = require('../oimo.compatibility')
+local BodyData = require('../oimo.bodyData')
 local Library = require('./library')
 local bit = require('bit')
 
@@ -7,7 +7,7 @@ local C = Library.C
 local Filters = {}
 
 function Filters:refreshFilters(body)
-    Compatibility.refreshFilters(self, body)
+    BodyData.refreshFilters(self, body)
     if not body.raw._joltPtr then
         return
     end

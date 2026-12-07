@@ -19,7 +19,7 @@ function Objects.install(World3D)
         assert(o.material == nil, 'Mesh3D.material was removed; use a Shader3D node')
         o._world = self
         Node.adopt(o, o.className or 'Mesh3D')
-        o.parent = o.parent or self.folders.Geometry
+        o.parent = o.parent or self._node
         o._world = self
         o.layers = o.layers or 1
         o:onDestroy(function()

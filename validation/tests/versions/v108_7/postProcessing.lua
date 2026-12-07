@@ -18,7 +18,7 @@ end
 local function build()
     local resources = Resources.new(require('validation.tests.fixtures.manifest'))
     local settings = require('source.engine.graphics.lighting.defaults').create()
-    settings.sky.enabled, settings.fog.enabled, settings.gizmos.enabled = false, false, false
+    settings.sky.enabled, settings.fog.enabled, settings.debug.gizmos.enabled = false, false, false
     settings.ambient = { 90, 90, 90 }
     settings.shadows.enabled = false
     local world = World3D.new(resources, settings)

@@ -25,7 +25,6 @@ function Physics:bindDebug(settings)
 end
 
 Physics.valueTypes = O
-Physics.backend = O -- Historical public alias; this is a value API, not the solver.
 Physics.backends = require('./backends.registry')
 Physics.setDefaultBackend = Physics.backends.setDefault
 

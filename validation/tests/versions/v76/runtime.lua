@@ -23,7 +23,7 @@ function T:draw()
     local r, w, c = scene.renderer, scene.world, scene.camera
     local settings = w.environment.shadows
     settings.enabled, settings.visibleFacesOnly, settings.sourceFadeSeconds = true, false, 0
-    w.environment.gizmos.enabled = false
+    w.environment.debug.gizmos.enabled = false
     local light = w.lights[1]
     for _, l in ipairs(w.lights) do
         l.castShadow = l == light

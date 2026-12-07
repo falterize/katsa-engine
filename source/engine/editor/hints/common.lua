@@ -10,8 +10,6 @@ local keys = {
         .. 'rotation settle quickly. Independent of friction.',
     automaticCanvasSize = 'Extend the authored canvas minimum to visible descendant bounds on '
         .. 'None, X, Y or XY axes.',
-    automaticLength = 'Measure visible non-modifier descendants after layout. Clipped '
-        .. 'descendants contribute only their container. Cached until resolved geometry changes.',
     bones = 'Show skeletons in this World3D. Individual Animator.debugEnabled can also enable '
         .. 'bone lines.',
     brightness = 'Nonnegative RGB multiplier. 1 preserves content brightness. Does not change '

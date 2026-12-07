@@ -29,7 +29,6 @@ World3D.__newindex = function(world, key, value)
             world.physics:bindDebug(value.physics)
         end
         world.environment.debug = value
-        world.environment.gizmos = value.gizmos
     else
         rawset(world, key, value)
     end
@@ -78,14 +77,6 @@ function World3D.new(resources, lighting, options)
     self.directionalLights = {}
     self.surfaceQuad = Geometry.quad()
     resources:own(self.surfaceQuad.mesh)
-    -- Historical category names (`folders.Geometry`, `folders.Lights` ...) all resolve to the world
-    -- root: nodes live directly under the World, exactly as the scene composes them, and the
-    -- Explorer shows no organizational folders.
-    self.folders = setmetatable({}, {
-        __index = function()
-            return self._node
-        end,
-    })
     self._node._world = self
     self.nodeTree = NodeTree.new(self._node)
     self._node._nodeTree = self.nodeTree
@@ -162,29 +153,7 @@ function World3D:create(className, properties, parent)
     if className == 'World2D' or className == 'Environment' or className == 'Shader3D' then
         parent = parent or self._node
     end
-    local category = ({
-        Mesh3D = 'Geometry',
-        Camera3D = 'Cameras',
-        PointLight3D = 'Lights',
-        SpotLight3D = 'Lights',
-        DirectionalLight3D = 'Lights',
-        BillboardUI = 'Billboards',
-        Body3D = 'Physics',
-        ParticleEmitter3D = 'Effects',
-        Beam3D = 'Effects',
-        Trail3D = 'Effects',
-        SoundGroup = 'Audio',
-        Sound = 'Audio',
-    })[className]
     local class = Node.getClass(className, self)
-    local constraintClass = class
-    while constraintClass do
-        if constraintClass.name == 'Constraint3D' then
-            category = 'Physics'
-            break
-        end
-        constraintClass = constraintClass.base
-    end
     local c = class
     local context = self
     if class._types.Node2D or class._types.Constraint2D then
@@ -211,7 +180,7 @@ function World3D:create(className, properties, parent)
         c = c.base
     end
     local node =
-        Node.create(className, properties, parent or self.folders[category or 'Scripts'], context)
+        Node.create(className, properties, parent or self._node, context)
     if node._class.registrationWorld and node._class.scriptUpdate then
         node:setProcess(true)
     end
@@ -297,7 +266,7 @@ function World3D:addLight(l)
     l._world = self
     Node.adopt(l, l.className or l.type or 'PointLight3D')
     l._world = self
-    l.parent = l.parent or self.folders.Lights
+    l.parent = l.parent or self._node
     l.worldPosition = {}
     l.worldDirection = {}
     l:onDestroy(function()

@@ -27,7 +27,6 @@ local function category(key)
             positionRelativeTo = true,
             face = true,
             canvasSize = true,
-            screenOffset = true,
         })[key]
     then
         return 'Layout / Transform'
@@ -279,7 +278,7 @@ function Inspector.install(Workspace)
                 end
             end
         end
-        self.properties.length = y
+        self.properties.canvasSize[4] = y
         self.properties.scrollY = oldScroll
         self.ui:scrollBy(self.properties, 0)
         self.status.text = (node.name or node.className) .. ' / ' .. (node.className or 'Settings')

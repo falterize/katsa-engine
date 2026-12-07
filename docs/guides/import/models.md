@@ -12,8 +12,9 @@ Groups with multiple material primitives or bone-palette batches stay Node3D;
 bones stay Bone3D. A single mesh therefore has no intermediate Node3D wrapper.
 Mesh names carry the instance name for the world index; use
 `model.byNodeName.Cube.instance` to address the original source name.
-Static assets create no Animator. Rigid animated assets keep an internal controller;
-`model:play(index)` still works. Only skinned assets create an Animator node.
+Static assets create no Animator. Rigid animated assets keep an internal controller
+(`model.controller`); only skinned assets create an Animator node (`model.animator`). Play a
+clip with `(model.animator or model.controller):load(index)` and `track:play()`.
 
 ## Blender files (.blend)
 

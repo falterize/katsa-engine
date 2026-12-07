@@ -8,7 +8,7 @@ return function(test)
     local settings = require('source.engine.graphics.lighting.defaults').create()
     settings.sky.enabled = false
     settings.fog.enabled = false
-    settings.gizmos.enabled = false
+    settings.debug.gizmos.enabled = false
     settings.ambient = { 0, 0, 0 }
     local world = World3D.new(resources, settings)
     local camera = Camera3D.new()

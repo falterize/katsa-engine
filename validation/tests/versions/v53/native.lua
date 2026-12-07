@@ -14,7 +14,7 @@ return function(test)
     local resources = Resources.new(require('validation.tests.fixtures.manifest'))
     local settings = require('source.engine.graphics.lighting.defaults').create()
     settings.sky.enabled = false
-    settings.gizmos.enabled = false
+    settings.debug.gizmos.enabled = false
     settings.fog.enabled = false
     local world = World3D.new(resources, settings)
     local physics = Physics.new({ gravity = { 0, 0, 0 }, interpolate = true })
@@ -113,7 +113,7 @@ return function(test)
         'Teleport resets interpolation history without a visible sweep'
     )
     body.physics:setVelocity({ 0, 0, 0 })
-    body.physics.raw:setAngularVelocity(Physics.backend.Vec3.new(0, 0, math.rad(120)))
+    body.physics.raw:setAngularVelocity(Physics.valueTypes.Vec3.new(0, 0, math.rad(120)))
     physics:update(1 / 60)
     local m = body:getRenderWorldMatrix()
     check(

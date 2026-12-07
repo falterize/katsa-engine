@@ -20,7 +20,7 @@ function T:draw()
     for _, zone in ipairs({ 'combined', 'shadows' }) do
         local s = self.manager:switch(require('source.runtime.game').new, zone)
         local r, w, c = s.renderer, s.world, s.camera
-        w.environment.gizmos.enabled = false
+        w.environment.debug.gizmos.enabled = false
         s.showStats = false
         w.environment.shadows.sourceFadeSeconds = 0 -- Remove wall-clock fade from paired captures.
         -- The stress scene has both independent motion buttons; exercise their handlers.

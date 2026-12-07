@@ -11,7 +11,7 @@ local Modules = require('./modules')
 -- A game scene host without the demonstration menu, tools or example behavior.
 -- Scene scripts own content, systems and gameplay; the host owns engine resources.
 local Host = {}
-require('./cameraAlias').install(Host)
+require('./sceneCamera').install(Host)
 
 function Host.new(manager, package, options)
     return setmetatable({

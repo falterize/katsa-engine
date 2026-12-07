@@ -22,18 +22,11 @@ end
 
 function Canvas.sync(node)
     local size, position = node.canvasSize, node.canvasPosition
-    -- Legacy edits remain live; explicit canvas edits win when both change.
-    if node.length ~= node._lastLength and size[4] == node._lastCanvasHeight then
-        size[4] = node.length
-    end
     if node.scrollX ~= node._lastScrollX and position[1] == node._lastCanvasX then
         position[1] = node.scrollX
     end
     if node.scrollY ~= node._lastScrollY and position[2] == node._lastCanvasY then
         position[2] = node.scrollY
-    end
-    if node.automaticLength ~= node._lastAutomaticLength then
-        node.automaticCanvasSize = node.automaticLength and 'Y' or 'None'
     end
     local automatic = node.automaticCanvasSize
     assert(
@@ -98,8 +91,6 @@ function Canvas.clamp(node)
     node.canvasPosition[1], node.canvasPosition[2] = sx, sy
     node._lastScrollX, node._lastScrollY = sx, sy
     node._lastCanvasX, node._lastCanvasY = sx, sy
-    node._lastLength, node._lastCanvasHeight = node.length, node.canvasSize[4]
-    node._lastAutomaticLength = node.automaticLength
     return changed
 end
 

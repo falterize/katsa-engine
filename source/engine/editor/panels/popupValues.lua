@@ -6,7 +6,7 @@ local PopupValues = {}
 
 function PopupValues.install(Popup)
     function Popup:enum()
-        self.body.length = #self.field.options * 40
+        self.body.canvasSize[4] = #self.field.options * 40
         for i, option in ipairs(self.field.options) do
             do
                 local node = self.ui:labelButton({
@@ -50,7 +50,7 @@ function PopupValues.install(Popup)
                 return ok, err
             end)
         end
-        self.body.length = #self.field.value * 42
+        self.body.canvasSize[4] = #self.field.value * 42
     end
 
     function Popup:hintEditor(text)
@@ -68,7 +68,7 @@ function PopupValues.install(Popup)
             align = 'left',
             padding = 0,
         }, self.body)
-        self.body.length = height + 12
+        self.body.canvasSize[4] = height + 12
         for _, node in ipairs(self.panel.children) do
             if node.name == 'Confirm' then
                 node.text = 'Close'
@@ -97,7 +97,7 @@ function PopupValues.install(Popup)
             )
         end
         local rows = NodeChoices.list(self.workspace.scene, self.target, self.field)
-        self.body.length = offset + #rows * 44
+        self.body.canvasSize[4] = offset + #rows * 44
         for i, row in ipairs(rows) do
             do
                 local node = self.ui:labelButton({

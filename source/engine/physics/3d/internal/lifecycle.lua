@@ -99,7 +99,6 @@ function Lifecycle.install(Physics, Body3D)
         self._triggerState = nil
         self.triggerBodies = {}
         self.adapter:release()
-        self.driver = nil -- Legacy native diagnostics alias.
         self.pendingAdds, self.pendingRemoves, self.pendingSettings, self.pendingPoses, self.pendingColliderChanges =
             {}, {}, nil, nil, nil
         self.released = true

@@ -168,7 +168,7 @@ function T:draw()
     world.environment.render.frameCache = false
     world.environment.shadows.sourceFadeSeconds = 0
     world.environment.shadows.maxUpdateFaces = 195
-    world.environment.gizmos.enabled = false
+    world.environment.debug.gizmos.enabled = false
     world.environment.shadows.enabled = false
     for i = 1, 3 do
         camera.position[1] = camera.position[1] + 8

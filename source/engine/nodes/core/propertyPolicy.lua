@@ -91,7 +91,6 @@ local cameraKeys = {
     'near',
     'far',
     'drawDistance',
-    'focalLength',
     'referenceHeight',
     'fov',
     'projectionMode',

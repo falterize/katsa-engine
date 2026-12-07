@@ -9,7 +9,7 @@ return function(test)
     local settings = require('source.engine.graphics.lighting.defaults').create()
     settings.sky.enabled = false
     settings.fog.enabled = false
-    settings.gizmos.enabled = false
+    settings.debug.gizmos.enabled = false
     settings.sun.enabled = false
     local world = World3D.new(resources, settings)
     world.physics = Physics.new({ gravity = { 0, 0, 0 } })
@@ -240,7 +240,7 @@ return function(test)
         'Shadow quality profile changes explicit map/filter budgets'
     )
     settings.shadows.enabled = true
-    light.parent = world.folders.Lights
+    light.parent = world._node
     light.direction = { 0.4, -1, 0.2 }
     light.enabled = true
     world:create('Mesh3D', {

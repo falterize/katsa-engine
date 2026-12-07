@@ -5,26 +5,26 @@ local Bodies = require('./bodies')
 local Colliders = require('./colliders')
 local Contacts = require('./contacts')
 
-local Compatibility = {}
+local BodyData = {}
 
-function Compatibility:createBody(object, settings, scale)
+function BodyData:createBody(object, settings, scale)
     return Bodies.create(self.physics, object, settings, scale)
 end
 
-function Compatibility:createColliderCandidate()
+function BodyData:createColliderCandidate()
     return Bodies.createColliderCandidate()
 end
 
-function Compatibility:addCollider(body, collider)
+function BodyData:addCollider(body, collider)
     return Colliders.add(body, collider)
 end
 
-function Compatibility:bindContact(body, shape)
+function BodyData:bindContact(body, shape)
     shape:setContactCallback(Contacts.create(body))
 end
 
-function Compatibility:refreshFilters(body)
+function BodyData:refreshFilters(body)
     Colliders.refreshFilters(body)
 end
 
-return Compatibility
+return BodyData

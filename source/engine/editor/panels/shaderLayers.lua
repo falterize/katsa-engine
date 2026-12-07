@@ -137,7 +137,7 @@ function Editor.open(workspace)
                     end
                 end
             end
-            popup.body.length = 244 + #names * 38
+            popup.body.canvasSize[4] = 244 + #names * 38
         else
             popup.ui:text({
                 position = { 0, 4, 0, 166 },
@@ -163,7 +163,7 @@ function Editor.open(workspace)
                     selected ~= name
                 )
             end
-            popup.body.length = 208 + #names * 38
+            popup.body.canvasSize[4] = 208 + #names * 38
         end
         popup.ui:invalidate()
     end

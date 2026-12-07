@@ -135,7 +135,7 @@ function Image.uv(node, iw, ih, width, height, frame, selectedMode)
     if node._imageMissing then
         return 0, 0, 1, 1
     end
-    local mode = selectedMode or node.imageMode or node.mode or 'Decal'
+    local mode = selectedMode or node.imageMode or 'Decal'
     if mode == 'Atlas' or mode == 'XML' then
         local x, y, w, h = Image.region(node, iw, ih, frame)
         return x / iw, y / ih, w / iw, h / ih
@@ -144,11 +144,6 @@ function Image.uv(node, iw, ih, width, height, frame, selectedMode)
         assert(size[1] > 0 and size[2] > 0, 'TextureSize must be positive')
         return -offset[1] / size[1], -offset[2] / size[2], width / size[1], height / size[2]
     elseif mode == 'Tiles' then
-        if node._legacyTileFit then
-            local x, y, w, h =
-                require('source.engine.ui.drawing.image').rect(node.fitMode, width, height, iw, ih)
-            return -x / w, -y / h, width / w, height / h
-        end
         local tw, th =
             require('source.engine.ui.layout.metrics').resolve(node.tileSize, width, height)
         assert(tw > 0 and th > 0, 'TileSize must be positive')

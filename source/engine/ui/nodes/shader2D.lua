@@ -21,8 +21,7 @@ function Shader.initialize(self)
         self.shaderLayer = 'Default2D'
     end
     self.affects3D = nil
-    self.zIndex = self._zIndexAuthored and self.zIndex or self.order or self.zIndex or 0
-    self.order = nil
+    self.zIndex = self.zIndex or 0
     self.uniforms = self.uniforms or {}
     -- A comma separated list of layer group names, or a table of them from code.
     self.viewLayers = self.viewLayers or ''

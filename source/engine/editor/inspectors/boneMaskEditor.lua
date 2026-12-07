@@ -70,7 +70,7 @@ function Editor.open(popup)
             y = y + 36
         end
     end
-    popup.body.length = y
+    popup.body.canvasSize[4] = y
 end
 
 return Editor

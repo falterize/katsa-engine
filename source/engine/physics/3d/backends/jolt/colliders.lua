@@ -1,4 +1,4 @@
-local Compatibility = require('../oimo.compatibility')
+local BodyData = require('../oimo.bodyData')
 local State = require('./bodyState')
 local Jobs = require('./native.jobs')
 local Library = require('./library')
@@ -13,7 +13,7 @@ local Colliders = {}
 
 function Colliders:addCollider(body, collider)
     local count = #body.shapes
-    Compatibility.addCollider(self, body, collider)
+    BodyData.addCollider(self, body, collider)
     for index = count + 1, #body.shapes do
         self:bindMirror(body, body.shapes[index].raw)
     end

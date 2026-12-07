@@ -100,8 +100,8 @@ function RampLayout.install(Ramp)
 
     function Ramp:gradientStops(key)
         self._stopSets = self._stopSets or {}
-        local stops = self._stopSets[key or 'legacy'] or {}
-        self._stopSets[key or 'legacy'] = stops
+        local stops = self._stopSets[key or 'points'] or {}
+        self._stopSets[key or 'points'] = stops
         local points
         if key then
             points = self.bindings[key]
@@ -115,8 +115,8 @@ function RampLayout.install(Ramp)
         local alphaKey = key == 'color' and 'transparency'
             or key and key:gsub('Color$', 'Transparency')
         self._timelineCaches = self._timelineCaches or {}
-        local cache = self._timelineCaches[key or 'legacy'] or { times = {}, seen = {} }
-        self._timelineCaches[key or 'legacy'] = cache
+        local cache = self._timelineCaches[key or 'points'] or { times = {}, seen = {} }
+        self._timelineCaches[key or 'points'] = cache
         local times, seen = cache.times, cache.seen
         for i = #times, 1, -1 do
             times[i] = nil

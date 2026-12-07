@@ -4,9 +4,9 @@ local O = require('./types')
 local Extensions = require('source.engine.core.extensions')
 local Bodies = require('./bodies')
 local vec = require('../../internal.bodyPolicy').vec
-local Compatibility = require('./compatibility')
+local BodyData = require('./bodyData')
 
-local Adapter = setmetatable({}, { __index = Compatibility })
+local Adapter = setmetatable({}, { __index = BodyData })
 Adapter.__index = Adapter
 
 function Adapter.new(physics, settings)

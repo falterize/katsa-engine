@@ -20,7 +20,7 @@ function Tests:adapter(name)
     world.physics = Physics.new({ backend = name })
     local physics = world.physics
     self:check(physics.adapter.world == physics.world, name .. ': adapter owns selected world')
-    self:check(physics.valueTypes == Physics.backend, name .. ': historical value API preserved')
+    self:check(physics.valueTypes == Physics.valueTypes, name .. ': value types are shared')
 
     local anchor = world:create('Body3D', {
         name = 'Anchor',

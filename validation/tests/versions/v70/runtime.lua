@@ -312,7 +312,7 @@ function T:update()
             scrollBarImageTransparency = 0.2,
             verticalScrollBarPosition = 'Left',
             clip = false,
-            length = 1000,
+            canvasSize = { 0, 0, 0, 1000 },
             size = { 0, 100, 0, 80 },
         }, menu.root:find('World3D/World2D').content)
         self:check(

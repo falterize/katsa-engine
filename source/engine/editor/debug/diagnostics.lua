@@ -215,7 +215,7 @@ function D.open(workspace)
         }, popup.body)
         y = y + 100
     end
-    popup.body.length = math.max(y, 120)
+    popup.body.canvasSize[4] = math.max(y, 120)
 end
 
 return D

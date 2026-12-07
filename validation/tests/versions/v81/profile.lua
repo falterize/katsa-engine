@@ -27,7 +27,7 @@ function T:draw()
         local scene = self.manager:switch(require('source.runtime.game').new, zone)
         local renderer, world, camera = scene.renderer, scene.world, scene.camera
         local environment = world.environment
-        environment.gizmos.enabled = false
+        environment.debug.gizmos.enabled = false
         if os.getenv('KATSA_PREPASS') then
             environment.render.depthPrepass = os.getenv('KATSA_PREPASS') == '1'
         end

@@ -18,11 +18,7 @@ function Class.mount(world, properties, parent)
     properties.parent = parent
     properties.face = properties.face or 'Front'
     require('source.engine.world.surfaces.faces').validate(properties.face)
-    properties.surfaceSize = properties.surfaceSize
-    properties.size = properties.size
-        or (properties.surfaceSize and { 0, properties.surfaceSize[1], 0, properties.surfaceSize[2] })
-        or { 1, 0, 1, 0 }
-    properties.surfaceSize = nil
+    properties.size = properties.size or { 1, 0, 1, 0 }
     properties.sizeMode = 'World3D'
     properties.canvasSize = properties.canvasSize or { 512, 256 }
     properties.onTop = properties.onTop == true

@@ -25,7 +25,7 @@ function T:update()
     self.done = true
     local scene = assert(self.manager:switch(require('source.runtime.game').new, 'combined'))
     scene.world.environment.shadows.enabled = false
-    scene.world.environment.gizmos.enabled = false
+    scene.world.environment.debug.gizmos.enabled = false
     self:check(
         scene.world.environment.render.lightLoop == 'Direct',
         'Direct light iteration is the default'

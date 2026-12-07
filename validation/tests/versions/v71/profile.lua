@@ -7,7 +7,7 @@ function T.new(manager)
     local scene = assert(manager:switch(require('source.runtime.game').new, 'combined'))
     scene.world.environment.render.frameCache = false
     scene.world.environment.shadows.enabled = false
-    scene.world.environment.gizmos.enabled = false
+    scene.world.environment.debug.gizmos.enabled = false
     return setmetatable({ scene = scene }, T)
 end
 

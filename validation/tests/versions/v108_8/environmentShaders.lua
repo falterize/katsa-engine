@@ -11,7 +11,7 @@ local fixtures = 'validation/tests/fixtures/shaders/'
 local function build()
     local resources = Resources.new(require('validation.tests.fixtures.manifest'))
     local settings = require('source.engine.graphics.lighting.defaults').create()
-    settings.gizmos.enabled, settings.shadows.enabled = false, false
+    settings.debug.gizmos.enabled, settings.shadows.enabled = false, false
     local world = World3D.new(resources, settings)
     local camera = world:addCamera({ position = { 0, 5, 0 }, rotation = { 0, 0, 0 }, drawDistance = 800 })
     world:setCamera(camera)

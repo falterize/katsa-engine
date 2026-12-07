@@ -52,7 +52,7 @@ function Popup.new(workspace, field)
         align = 'left',
     }, self.panel)
     self.body = self.ui:scroll(
-        { position = { 0, 8, 0, 42 }, size = { 1, -16, 1, -102 }, length = 300 },
+        { position = { 0, 8, 0, 42 }, size = { 1, -16, 1, -102 }, canvasSize = { 0, 0, 0, 300 } },
         self.panel
     )
     self.message = self.ui:text({

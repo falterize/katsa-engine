@@ -5,7 +5,7 @@ P.__index = P
 function P.new(manager)
     katsa.window.setVSync(0)
     local scene = manager:switch(require('source.runtime.game').new, 'combined')
-    scene.world.lighting.gizmos.enabled = false
+    scene.world.lighting.debug.gizmos.enabled = false
     scene.showStats = false
     local self = setmetatable(
         { scene = scene, frame = 0, case = 1, sums = {}, sizes = { { 640, 360 }, { 1280, 720 } } },

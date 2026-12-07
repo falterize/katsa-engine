@@ -169,7 +169,7 @@ function Package:require(name)
                 if module:sub(1, 6) == 'scene.' then
                     return self:require(module:sub(7))
                 end
-                return import(require('source.engine.physics.3d.legacyImports').resolve(module))
+                return import(module)
             end,
         }, { __index = _G })
     end

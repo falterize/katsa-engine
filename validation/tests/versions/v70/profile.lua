@@ -7,7 +7,7 @@ function T.new(manager)
     scene.world.environment.render.lightLoop = 'Masked'
     scene.world.environment.render.frameCache = false
     scene.world.environment.shadows.enabled = false
-    scene.world.environment.gizmos.enabled = false
+    scene.world.environment.debug.gizmos.enabled = false
     return setmetatable({ scene = scene, frame = 0 }, T)
 end
 

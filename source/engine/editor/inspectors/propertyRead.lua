@@ -165,7 +165,7 @@ function PropertyRead.install(Properties)
             if
                 target.isA
                 and (target:isA('Decal3D') or target:isA('BillboardUI'))
-                and (key == 'scale' or key == 'surfaceSize' or key == 'screenOffset')
+                and (key == 'scale')
             then
                 value = nil
             end

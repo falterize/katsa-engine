@@ -82,8 +82,6 @@ function ChangeTracking.install(UI)
         'scrollBarThickness',
         'scrollBarImageTransparency',
         'verticalScrollBarPosition',
-        'length',
-        'automaticLength',
         'contentPadding',
     }
     local scrollVectors = { 'canvasSize', 'canvasPosition', 'scrollBarImageColor3' }

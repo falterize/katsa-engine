@@ -134,7 +134,7 @@ function T:draw()
     a.parent = parent
     capture()
     self:check(math.abs(a.worldDirection[1]) > 0.4, 'Parent rotation changes directional rays')
-    a.parent = world.folders.Lights
+    a.parent = world._node
     a.rotation = { 65, 45, 0 }
     world.environment.lightSettings.maxActiveLights = 1
     b.priority = 10

@@ -35,10 +35,7 @@ function C.initialize(self)
     self.debug.bones = self.debug.bones == true
     self.debug.wireframe = self.debug.wireframe == true
     self.debug.gizmos = self.debug.gizmos
-        or self.gizmos
         or { enabled = true, updateHz = 8, activeOnly = true, maxDistance = 0 }
-    -- Keep the previous API as a shared-table compatibility alias.
-    self.gizmos = self.debug.gizmos
     self.systemLayers = self.systemLayers
         or {
             lighting = 'Default3D',

@@ -21,7 +21,7 @@ function T:draw()
     katsa.window.setMode(640, 360, { vsync = 0, depth = 24, stencil = 8 })
     local s = self.manager:switch(require('source.runtime.game').new, 'combined')
     local r, w, c = s.renderer, s.world, s.camera
-    w.environment.shadows.enabled, w.environment.gizmos.enabled = false, false
+    w.environment.shadows.enabled, w.environment.debug.gizmos.enabled = false, false
     w.environment.render.frameCache = false
     local time = 1
 
@@ -117,25 +117,25 @@ function T:draw()
     )
     local ui = s.root:find('World3D/World2D')
     local scroll =
-        ui:scroll({ position = { 0, 0, 0, 0 }, size = { 0, 100, 0, 50 }, length = 300 }, ui.content)
+        ui:scroll({ position = { 0, 0, 0, 0 }, size = { 0, 100, 0, 50 }, canvasSize = { 0, 0, 0, 0 } }, ui.content)
     local child =
         ui:text({ position = { 0, 0, 0, 80 }, size = { 0, 80, 0, 25 }, text = 'Last' }, scroll)
     ui:layout()
-    scroll.automaticLength = true
+    scroll.automaticCanvasSize = 'Y'
     scroll.contentPadding = 7
     ui:layout()
-    self:check(scroll.length == 112, 'Automatic length and padding edits invalidate layout')
+    self:check(scroll.canvasSize[4] == 112, 'Automatic length and padding edits invalidate layout')
     local snapshot = scroll._lengthSnapshot
     scroll.scrollY = 20
     ui:layout()
     self:check(
-        scroll.length == 112 and scroll._lengthSnapshot == snapshot,
+        scroll.canvasSize[4] == 112 and scroll._lengthSnapshot == snapshot,
         'Scrolling reuses the extent snapshot without changing content length'
     )
     child.visible = false
     ui:layout()
     self:check(
-        scroll.length == 7 and scroll.scrollY == 0,
+        scroll.canvasSize[4] == 7 and scroll.scrollY == 0,
         'Hidden content shrinks automatic length and clamps scroll'
     )
     child.visible, child.textScaled = true, true

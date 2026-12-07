@@ -45,19 +45,14 @@ function Class.initialize(self)
     self.scrollingDirection = self.scrollingDirection or 'Y'
     self.scrollingEnabled = self.scrollingEnabled ~= false
     self.scrollX, self.scrollY = self.scrollX or 0, self.scrollY or 0
-    self.length = self.length or self.contentHeight or 0
-    self.contentHeight = nil
-    self.automaticLength = self.automaticLength == true
-    self.canvasSize = self.canvasSize or { 0, 0, 0, self.length }
+    self.canvasSize = self.canvasSize or { 0, 0, 0, 0 }
     self.canvasPosition = self.canvasPosition or { self.scrollX, self.scrollY }
-    self.automaticCanvasSize = self.automaticCanvasSize or (self.automaticLength and 'Y' or 'None')
+    self.automaticCanvasSize = self.automaticCanvasSize or 'None'
     self.absoluteCanvasSize, self.absoluteWindowSize = { 0, 0 }, { 0, 0 }
     self.horizontalScrollBarInset = self.horizontalScrollBarInset or 'None'
     self.verticalScrollBarInset = self.verticalScrollBarInset or 'None'
     self._lastScrollX, self._lastScrollY = self.scrollX, self.scrollY
     self._lastCanvasX, self._lastCanvasY = self.canvasPosition[1], self.canvasPosition[2]
-    self._lastLength, self._lastCanvasHeight = self.length, self.canvasSize[4]
-    self._lastAutomaticLength = self.automaticLength
     self.contentPadding = self.contentPadding or 0
     self.clip = self.clip ~= false
     self.scrollBarThickness = self.scrollBarThickness or 3

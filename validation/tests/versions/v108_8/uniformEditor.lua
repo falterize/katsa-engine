@@ -8,7 +8,7 @@ local Module = {}
 
 -- A popup stand-in that records its rows: label -> { text, apply }.
 local function fakePopup(node)
-    local popup = { target = node, rows = {}, body = {} }
+    local popup = { target = node, rows = {}, body = { canvasSize = { 0, 0, 0, 0 } } }
     popup.ui = {
         container = function(_, props)
             popup.swatch = props

@@ -73,12 +73,6 @@ function Length.update(node)
         size[3] * node._height + size[4],
         autoY and state.bottom + node.contentPadding or 0
     )
-    if node.automaticLength then
-        -- The old length API reports measured height and can shrink with content.
-        resolved[2] = state.bottom + node.contentPadding
-        node.length = math.max(0, resolved[2])
-        node.canvasSize[4] = node.length
-    end
     local resized = Canvas.window(node)
     return Canvas.clamp(node) or resized
 end

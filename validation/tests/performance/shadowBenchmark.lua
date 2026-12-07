@@ -22,7 +22,7 @@ function Benchmark.new(manager)
     settings.sun.enabled = false
     settings.fog.enabled = false
     settings.sky.enabled = false
-    settings.gizmos.enabled = false
+    settings.debug.gizmos.enabled = false
     settings.shadows.resolution = 256
     settings.shadows.filterSamples = 4
     settings.shadows.distance = 500

@@ -637,7 +637,7 @@ return function(test)
     check(custom.ticks == 2, 'Destroyed custom node no longer processes')
     local decal = world:create(
         'Decal3D',
-        { name = 'Modes', image = 'white', mode = 'Texture', textureSize = { 5, 10 } },
+        { name = 'Modes', image = 'white', imageMode = 'Texture', textureSize = { 5, 10 } },
         object
     )
     decal:update(world, camera)
@@ -646,7 +646,7 @@ return function(test)
         'Texture inspector exposes surface-unit repetition fields only'
     )
     local ts = decal.textureSize
-    decal.mode = 'Tiles'
+    decal.imageMode = 'Tiles'
     decal.fitMode = 'Tile'
     check(
         has(decal, 'tileSize') and not has(decal, 'textureSize') and decal.textureSize == ts,
@@ -662,13 +662,13 @@ return function(test)
         end,
     }
     local send = require('source.engine.graphics.pipeline.renderer').sendDecal
-    decal.mode = 'Texture'
+    decal.imageMode = 'Texture'
     send({}, shader, decal)
     check(
         near(captured.decalUVScale[1], 4) and near(captured.decalUVScale[2], 2),
         'Texture repeat count derives from world surface dimensions'
     )
-    decal.mode = 'Tiles'
+    decal.imageMode = 'Tiles'
     decal.tileSize = { 0.25, 0, 0.5, 0 }
     send({}, shader, decal)
     check(
@@ -682,13 +682,13 @@ return function(test)
         near(captured.decalUVScale[1], 4),
         'Tiles scale repeat cell with selected area when it grows'
     )
-    decal.mode = 'Texture'
+    decal.imageMode = 'Texture'
     send({}, shader, decal)
     check(
         near(captured.decalUVScale[1], 8),
         'Texture retains physical tile size when selected area grows'
     )
-    decal.mode = 'Decal'
+    decal.imageMode = 'Decal'
     send({}, shader, decal)
     check(
         not captured.decalRepeat and captured.decalUVScale[1] == 1,

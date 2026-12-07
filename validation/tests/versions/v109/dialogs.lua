@@ -9,12 +9,12 @@ local ffi = require('ffi')
 local Module = {}
 
 function Module.run(self)
-    local parsed = Filters.parse({ '*.png, *.jpg ; Images', '*', { 'Text', 'txt;md' } })
+    local parsed = Filters.parse({ '*.png, *.jpg ; Images', '*', '*.txt, *.md ; Text' })
     self:check(
         parsed[1].name == 'Images' and parsed[1].patterns[2] == '*.jpg' and parsed[2].patterns[1] == '*',
         'Godot filter strings give a name and patterns'
     )
-    self:check(parsed[3].name == 'Text' and parsed[3].patterns[2] == '*.md', 'The old name and extension pairs still work')
+    self:check(parsed[3].name == 'Text' and parsed[3].patterns[2] == '*.md', 'A third filter string gives its own name and patterns')
     local extensions = Filters.extensions(Filters.parse({ '*.png, *.jpg' }))
     self:check(#extensions == 2 and extensions[1] == 'png', 'The extensions come without the wildcard')
     self:check(Filters.extensions(Filters.parse({ '*' })) == nil, 'An any-file filter has no extension list')
