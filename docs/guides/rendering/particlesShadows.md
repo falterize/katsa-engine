@@ -63,7 +63,7 @@ Animation & Physics Laboratory and all earlier examples are available in menu ca
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 4, Rendering · page 9 of 10
+**Katsa book** · chapter 4, Rendering · page 10 of 11
 
-[← Level of detail: LODGroup](lod.md) · [Contents](../../book/README.md) · [Android shader link fix — v35 (retained in v36) →](androidShaderFix.md)
+[← Instancing](instancing.md) · [Contents](../../book/README.md) · [Android shader link fix — v35 (retained in v36) →](androidShaderFix.md)
 <!-- /book:nav -->

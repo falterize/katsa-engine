@@ -60,7 +60,7 @@ See the focused checks in `validation/tests/versions/v108/camera3D.lua` (run wit
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 4, Rendering · page 2 of 10
+**Katsa book** · chapter 4, Rendering · page 2 of 11
 
 [← Render quality](renderQuality.md) · [Contents](../../book/README.md) · [Katsa v83 — Shared directional lights and physics debug →](lighting.md)
 <!-- /book:nav -->

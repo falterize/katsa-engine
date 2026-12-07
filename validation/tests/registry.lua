@@ -12,6 +12,10 @@ local entries = {
         mode = 'default',
     },
     ['--test-v109.draw'] = { module = 'validation.tests.versions.v109.drawOnly', mode = 'default' },
+    ['--test-v109.instancing'] = {
+        module = 'validation.tests.versions.v109.instOnly',
+        mode = 'default',
+    },
     ['--test-v109.net'] = { module = 'validation.tests.versions.v109.netOnly', mode = 'default' },
     ['--test-v109.content'] = {
         module = 'validation.tests.versions.v109.contentProbe',

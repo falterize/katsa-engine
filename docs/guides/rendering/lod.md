@@ -174,7 +174,7 @@ levels and two skinned levels on one skeleton with a clip).
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 4, Rendering · page 8 of 10
+**Katsa book** · chapter 4, Rendering · page 8 of 11
 
-[← Beam3D and Trail3D](ribbons.md) · [Contents](../../book/README.md) · [v70 rendering, particles, UI and audio →](particlesShadows.md)
+[← Beam3D and Trail3D](ribbons.md) · [Contents](../../book/README.md) · [Instancing →](instancing.md)
 <!-- /book:nav -->

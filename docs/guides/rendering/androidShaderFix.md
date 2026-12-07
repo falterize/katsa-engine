@@ -8,7 +8,7 @@ The runtime suite validates both shaders as GLSL ES before opening a 3D scene. D
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 4, Rendering · page 10 of 10
+**Katsa book** · chapter 4, Rendering · page 11 of 11
 
 [← v70 rendering, particles, UI and audio](particlesShadows.md) · [Contents](../../book/README.md) · [Model import →](../import/modelImport.md)
 <!-- /book:nav -->

@@ -123,7 +123,7 @@ use `--test-v83` and this guide for the current directional-light API.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 4, Rendering · page 3 of 10
+**Katsa book** · chapter 4, Rendering · page 3 of 11
 
 [← Camera3D projection](camera3D.md) · [Contents](../../book/README.md) · [Shaders →](shaders.md)
 <!-- /book:nav -->

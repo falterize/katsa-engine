@@ -123,7 +123,7 @@ The included transparent litter illustration is generated for this project.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 4, Rendering · page 5 of 10
+**Katsa book** · chapter 4, Rendering · page 5 of 11
 
 [← Shaders](shaders.md) · [Contents](../../book/README.md) · [Post-processing →](postProcessing.md)
 <!-- /book:nav -->

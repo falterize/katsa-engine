@@ -57,6 +57,7 @@
         "docs/guides/rendering/postProcessing.md",
         "docs/guides/rendering/ribbons.md",
         "docs/guides/rendering/lod.md",
+        "docs/guides/rendering/instancing.md",
         "docs/guides/rendering/particlesShadows.md",
         "docs/guides/rendering/androidShaderFix.md"
       ]

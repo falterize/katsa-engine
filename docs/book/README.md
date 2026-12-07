@@ -58,8 +58,9 @@ Cameras, lights, shadows, shaders, surfaces and render quality.
 6. [Post-processing](../guides/rendering/postProcessing.md)
 7. [Beam3D and Trail3D](../guides/rendering/ribbons.md)
 8. [Level of detail: LODGroup](../guides/rendering/lod.md)
-9. [v70 rendering, particles, UI and audio](../guides/rendering/particlesShadows.md)
-10. [Android shader link fix — v35 (retained in v36)](../guides/rendering/androidShaderFix.md)
+9. [Instancing](../guides/rendering/instancing.md)
+10. [v70 rendering, particles, UI and audio](../guides/rendering/particlesShadows.md)
+11. [Android shader link fix — v35 (retained in v36)](../guides/rendering/androidShaderFix.md)
 
 ## 5. Models and animation
 
