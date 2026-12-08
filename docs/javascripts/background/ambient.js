@@ -92,7 +92,7 @@
     sections = [];
     var heads = document.querySelectorAll('.md-content h2, .md-content h3');
     for (var i = 0; i < heads.length; i++) {
-      var text = heads[i].textContent.replace('¶', '').trim();
+      var text = heads[i].textContent.replace(String.fromCharCode(182), '').trim();
       sections.push({ el: heads[i], theme: THEMES[text] ? text : CYCLE[(i * 3 + 1) % CYCLE.length] });
     }
   }
