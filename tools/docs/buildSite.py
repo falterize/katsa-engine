@@ -197,8 +197,8 @@ def hero(material):
         '[Get started](book/projects.md){ .md-button .md-button--primary }',
         '[How it fits together](architecture.md){ .md-button }',
         '[GitHub](%s){ .md-button }' % REPO, '',
-        picture('architecture', 'The layers of a Katsa project, from the game down to native code.',
-                'hero-shot'),
+        '<video class="hero-shot" autoplay loop muted playsinline '
+        'src="images/showcase.mp4"></video>',
         '', '</div>', '',
     ]
     return out
@@ -217,6 +217,7 @@ def showcase():
     return [
         '## How it works', '',
         '<div class="shots">', '',
+        picture('architecture', 'The layers of a Katsa project, from the game down to native code.'),
         picture('simulationStep', 'One fixed step of the simulation loop.'),
         picture('multiplayer', 'How a server and its clients share a world.'), '',
         '</div>', '',

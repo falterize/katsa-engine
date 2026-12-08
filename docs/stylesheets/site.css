@@ -1,23 +1,29 @@
 /* Katsa documentation site (MkDocs Material). Only touches what the theme does not give for free. */
 
-/* Palette: the colours of the diagrams (tools/docs/diagrams/themes.py). */
+/* Palette: the colours of the logo (crimson, magenta, violet on black and white). */
 [data-md-color-scheme="default"] {
   --md-primary-fg-color: #14151a;
   --md-primary-bg-color: #ffffff;
-  --md-accent-fg-color: #2f5bf0;
-  --md-typeset-a-color: #2f5bf0;
-  --md-default-bg-color: #f3f4f7;
+  --md-accent-fg-color: #c2185b;
+  --md-typeset-a-color: #b3174f;
+  --md-default-bg-color: #faf6f8;
+  --katsa-a: #e11d48;
+  --katsa-b: #a21caf;
+  --katsa-c: #6d28d9;
 }
 
 [data-md-color-scheme="slate"] {
-  --md-hue: 230;
-  --md-primary-fg-color: #18191d;
+  --md-hue: 320;
+  --md-primary-fg-color: #140c14;
   --md-primary-bg-color: #ffffff;
-  --md-accent-fg-color: #6f8dff;
-  --md-typeset-a-color: #8aa8ff;
-  --md-default-bg-color: #0e0e10;
-  --md-default-fg-color: #e8e9ee;
-  --md-code-bg-color: #18191d;
+  --md-accent-fg-color: #ff4d8d;
+  --md-typeset-a-color: #ff6fa3;
+  --md-default-bg-color: #0b070c;
+  --md-default-fg-color: #f1e9ef;
+  --md-code-bg-color: #170f17;
+  --katsa-a: #ff2d55;
+  --katsa-b: #d946ef;
+  --katsa-c: #8b5cf6;
 }
 
 .md-header,
@@ -83,7 +89,7 @@
   font-size: 2.6rem;
   font-weight: 800;
   margin: 0.2rem 0 0.8rem;
-  background: linear-gradient(90deg, var(--md-accent-fg-color), #b07cff);
+  background: linear-gradient(90deg, var(--katsa-a), var(--katsa-b), var(--katsa-c));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -104,6 +110,11 @@
 }
 
 .hero .hero-shot {
+  display: block;
+  width: 100%;
+  max-width: 960px;
+  margin-left: auto;
+  margin-right: auto;
   margin-top: 1.2rem;
   border-radius: 18px;
   border: 1px solid var(--md-default-fg-color--lightest);
@@ -137,4 +148,98 @@
 
 .md-typeset details > :last-child {
   margin-bottom: 0.8rem;
+}
+
+/* Buttons: visible at rest, no stuck highlight after a click or after coming back to the page. */
+.md-typeset .md-button {
+  color: var(--md-default-fg-color);
+  background: transparent;
+  border: 1.5px solid var(--md-default-fg-color--light);
+  font-weight: 600;
+}
+
+.md-typeset .md-button:hover,
+.md-typeset .md-button:focus-visible {
+  color: #fff;
+  background: linear-gradient(90deg, var(--katsa-a), var(--katsa-b));
+  border-color: transparent;
+}
+
+.md-typeset .md-button:focus:not(:hover):not(:focus-visible),
+.md-typeset .md-button:active:not(:hover) {
+  color: var(--md-default-fg-color);
+  background: transparent;
+  border-color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .md-button--primary,
+.md-typeset .md-button--primary:focus:not(:hover):not(:focus-visible) {
+  color: #fff;
+  background: linear-gradient(90deg, var(--katsa-a), var(--katsa-b));
+  border-color: transparent;
+}
+
+.md-typeset .md-button--primary:hover {
+  filter: brightness(1.12);
+}
+
+/* Hero background: a drifting grid and three soft orbs, drawn with CSS only. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 24px;
+  padding: 3rem 1rem 1.5rem;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: -50% -10%;
+  z-index: -2;
+  background-image:
+    linear-gradient(var(--md-default-fg-color--lightest) 1px, transparent 1px),
+    linear-gradient(90deg, var(--md-default-fg-color--lightest) 1px, transparent 1px);
+  background-size: 44px 44px;
+  transform: perspective(500px) rotateX(58deg) translateY(0);
+  transform-origin: 50% 40%;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 35%, #000 10%, transparent 62%);
+  mask-image: radial-gradient(ellipse at 50% 35%, #000 10%, transparent 62%);
+  animation: katsa-grid 6s linear infinite;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 18% 28%, var(--katsa-a) 0, transparent 22%),
+    radial-gradient(circle at 82% 22%, var(--katsa-c) 0, transparent 24%),
+    radial-gradient(circle at 55% 78%, var(--katsa-b) 0, transparent 20%);
+  opacity: 0.32;
+  filter: blur(46px);
+  background-size: 130% 130%;
+  animation: katsa-orbs 16s ease-in-out infinite alternate;
+}
+
+[data-md-color-scheme="default"] .hero::after {
+  opacity: 0.22;
+}
+
+@keyframes katsa-grid {
+  to { background-position: 0 44px; }
+}
+
+@keyframes katsa-orbs {
+  0% { background-position: 0% 0%; transform: scale(1); }
+  50% { background-position: 60% 30%; transform: scale(1.06); }
+  100% { background-position: 100% 70%; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before,
+  .hero::after {
+    animation: none;
+  }
 }
