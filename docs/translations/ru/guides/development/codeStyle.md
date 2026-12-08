@@ -36,7 +36,7 @@ return Example
 
 Разделяйте модуль по ответственности, не доводя его до примерно 400 строк; `tools/testing/checkStyle.py` падает на любом модуле больше 700. Пакет держит `init.lua`, который только собирает части, а каждая часть владеет одной категорией (например `source/katsa/graphics/{state,transform,color,renderState,canvas,batch,draw,primitives,text,frame}.lua` и `source/katsa/physics/{binding,scale,registry,errors,object,shape,fixture,body,contact,world,joint,jointProperties}.lua`).
 
-* Общее изменяемое состояние живёт в одном модуле (`graphics/state.lua`); модули категорий читают его оттуда, а не передают апвэлью по кругу. Привязки GL, существующие только после создания контекста, приходят через `State.onSetup`.
+* Общее изменяемое состояние живёт в одном модуле (`graphics/state.lua`); модули категорий читают его оттуда, а не передают upvalue по кругу. Привязки GL, существующие только после создания контекста, приходят через `State.onSetup`.
 * Помощники, нужные нескольким частям, экспортируются из своего владельца (`Batch.addQuad`, `Canvas.markTargetsDirty`), а не дублируются. Повторяющийся шаблонный код классов (`type`, `typeOf`, `release`) берётся из общего помощника (`physics/object.lua`).
 * Публичные конструкторы называются `new*`; `init.lua` пакета копирует их в публичную таблицу.
 

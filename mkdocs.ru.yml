@@ -113,7 +113,7 @@ nav:
       - 'Создание узлов и справочник API': guides/development/nodeAuthoring.md
       - 'Scenes as prefabs': guides/development/prefabs.md
       - 'Spatial transforms (v45)': guides/development/spatialTransforms.md
-      - 'Actors and worker threads': guides/development/actors.md
+      - 'Акторы и рабочие потоки': guides/development/actors.md
       - 'Локализация': guides/development/localization.md
   - 'Руководства':
     - 'Интерфейс':
@@ -188,13 +188,13 @@ nav:
       - 'Multiplayer (engine networking)': guides/development/multiplayer.md
       - 'Репликация узлов': guides/development/replication.md
       - 'replicationLab': guides/development/replicationLab.md
-      - 'multiplayerCars: the networked sample scene': guides/development/multiplayerCars.md
+      - 'multiplayerCars: сетевая пример-сцена': guides/development/multiplayerCars.md
     - 'Инструменты и работа':
       - 'Редакторы и плагины':
         - 'Редактор Workspace': guides/editor/workspace.md
         - 'Level editor scene (`levelEditor`, v108.9)': guides/development/levelEditor.md
         - 'Plugins': guides/development/plugins.md
-        - 'ImGui plugin': guides/development/imgui.md
+        - 'Плагин ImGui': guides/development/imgui.md
       - 'Диагностика':
         - 'Консоль, логи и отчёты о сбоях': guides/development/console.md
         - 'Настройки отладки и отчёты об ошибках': guides/development/debugging.md
