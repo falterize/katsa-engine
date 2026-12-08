@@ -3,13 +3,13 @@
 
 A Lua 2D and 3D engine and interactive example collection on its own LuaJIT + OpenGL runtime (earlier versions used LÖVE as a wrapper): scene nodes, materials, lighting, shadows, animation, Box2D/Jolt/Oimo physics, particles, audio and 2D/world-space UI. Workspace provides runtime inspection and editing; scenes are authored in code.
 
-[![Discord](https://img.shields.io/discord/1301209073454420060?color=5865F2&logo=discord&logoColor=white&label=Discord)](https://discord.gg/Vf4uXGPfRa)
+[![Docs](https://img.shields.io/badge/docs-website-2ea44f)](https://falterize.github.io/katsa-engine/eng/) [![Discord](https://img.shields.io/discord/1301209073454420060?color=5865F2&logo=discord&logoColor=white&label=Discord)](https://discord.gg/Vf4uXGPfRa)
 <!-- [![Release](https://img.shields.io/github/v/release/falterize/katsa-engine?label=Download&color=2ea44f)](https://github.com/falterize/katsa-engine/releases/latest) -->
 
 ## Run
 
 Full instructions for every platform (Windows, Linux, macOS, Android), packaging and
-troubleshooting: **[Running and building Katsa](docs/guides/katsa/building.md)**.
+troubleshooting: **[Running and building Katsa](https://falterize.github.io/katsa-engine/eng/guides/katsa/building.html)**.
 
 Quick start from source:
 
@@ -29,16 +29,17 @@ Quick start from source:
 The engine ships no scenes. Clone [katsa-engine-examples](https://github.com/falterize/katsa-engine-examples)
 next to it and run `luajit tools/dev/katsa.lua ../katsa-engine-examples`: the menu lists every example
 scene, searchable by name and tags. Drop a scene or project on the window to switch to it. See
-[Projects and scenes](docs/book/projects.md).
+[Projects and scenes](https://falterize.github.io/katsa-engine/eng/book/projects.html).
 
 Useful flags: `--physics-jolt` or `--physics-oimo` (3D physics backend; auto prefers Jolt),
 `--shared <folder>` (more `shared://` asset folders). See the
-[quality guide](docs/guides/rendering/renderQuality.md) for resolution, VSync and sampling settings.
+[quality guide](https://falterize.github.io/katsa-engine/eng/guides/rendering/renderQuality.html) for resolution, VSync and sampling settings.
 
 ## Learn Katsa
 
-The documentation is a book: **[start at the contents](docs/book/README.md)** and turn the pages
-with the links at the bottom of each one. Chapters go from first steps through scenes and nodes, UI,
+The documentation lives on the website: **[falterize.github.io/katsa-engine](https://falterize.github.io/katsa-engine/eng/)** (English and
+Russian). It is a book: start at the contents and turn the pages with the links at the bottom of each
+one. The same pages are kept in this repository as a fallback, in [`docs/`](docs/book/README.md). Chapters go from first steps through scenes and nodes, UI,
 rendering, animation, physics, audio, input and multiplayer to tools and reference.
 
 ## Project layout
@@ -53,14 +54,14 @@ rendering, animation, physics, audio, input and multiplayer to tools and referen
 | `assets/` | Only what the engine itself needs: shaders, the default font, fallback textures, the click sound |
 | `vendor/` | Pinned third-party dependencies and licenses (Box2D, stb, Jolt, Oimo, json) |
 | `tools/` | Asset generation, importing, building, documentation and dependency verification |
-| `docs/` | The [book](docs/book/README.md), architecture, instructions for AI agents (`docs/AGENTS.md`), changelog and images |
+| `docs/` | The [book](docs/book/README.md) (also published as the [website](https://falterize.github.io/katsa-engine/eng/)), architecture, instructions for AI agents (`docs/AGENTS.md`), changelog and images |
 
 Every World2D/World3D automatically owns an `Environment` with categorized Debug and particle
 settings. Both world dimensions select their view through `currentCamera`.
 
 Build an archive with `python tools/build/packageProject.py --output dist`
-([packaging](docs/guides/katsa/building.md#packaging-a-game)). Project code is MIT; see
-[LICENSE](LICENSE) and the [asset/dependency notices](docs/guides/development/licenses.md).
+([packaging](https://falterize.github.io/katsa-engine/eng/guides/katsa/building.html#packaging-a-game)). Project code is MIT; see
+[LICENSE](LICENSE) and the [asset/dependency notices](https://falterize.github.io/katsa-engine/eng/guides/development/licenses.html).
 
 ## Credits
 

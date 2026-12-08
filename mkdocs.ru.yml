@@ -2,6 +2,7 @@
 site_name: Katsa
 site_description: 'Katsa — движок 2D/3D с открытым кодом на LuaJIT и OpenGL'
 site_url: https://falterize.github.io/katsa-engine/rus/
+copyright: '© 2026 Katsa Engine · MIT license'
 repo_url: https://github.com/falterize/katsa-engine
 repo_name: falterize/katsa-engine
 docs_dir: .site/ru/docs
@@ -86,6 +87,13 @@ extra:
   language: ru
   untranslated: 'Эта страница ещё не переведена, поэтому показан английский текст.'
   translation_note: 'Русский перевод — ранняя версия и может быть неточным; если сомневаетесь, смотрите английский текст.'
+  social:
+    - icon: fontawesome/brands/discord
+      link: https://discord.gg/Vf4uXGPfRa
+      name: Discord
+    - icon: fontawesome/brands/github
+      link: https://github.com/falterize/katsa-engine
+      name: GitHub
   alternate:
     - name: 'English'
       link: /katsa-engine/eng/

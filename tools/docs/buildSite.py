@@ -49,6 +49,7 @@ SCRIPTS = ['core/page.js', 'core/links.js', 'language/switch.js', 'motion/transi
            'navigation/sidebar.js', 'navigation/anchors.js', 'navigation/top.js', 'media/lightbox.js',
            'background/ambient.js', 'diagrams/theme.js']
 SITE_URL = 'https://falterize.github.io/katsa-engine/'
+DISCORD = 'https://discord.gg/Vf4uXGPfRa'
 ICONS = {
     'First steps': 'rocket-launch', 'Scenes and nodes': 'family-tree', 'User interface': 'view-dashboard',
     'Rendering': 'cube-scan', 'Models and animation': 'human-handsup', 'Physics': 'atom',
@@ -78,6 +79,7 @@ def head(theme, entry, entries):
         'site_name: Katsa',
         'site_description: ' + quote(tr('Katsa, an open source 2D/3D engine on LuaJIT and OpenGL')),
         'site_url: ' + root,
+        'copyright: ' + quote('© 2026 Katsa Engine · MIT license'),
         'repo_url: ' + REPO,
         'repo_name: falterize/katsa-engine',
         # Translated pages are edited under docs/translations, so only the first language links to
@@ -165,6 +167,13 @@ def head(theme, entry, entries):
                   '  untranslated: ' + quote(tr('This page is not translated yet, so the English text is shown.')),
                   '  translation_note: ' + quote(tr('The Russian translation is an early version and may be inaccurate; '
                                                     'when in doubt, use the English text.')),
+                  '  social:',
+                  '    - icon: fontawesome/brands/discord',
+                  '      link: ' + DISCORD,
+                  '      name: Discord',
+                  '    - icon: fontawesome/brands/github',
+                  '      link: ' + REPO,
+                  '      name: GitHub',
                   '  alternate:']
         for other in entries:
             link = urlsplit(SITE_URL).path + other.get('folder', other['code']) + '/'
