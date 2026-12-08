@@ -75,6 +75,13 @@ as nonfunctional settings. Inertia and elastic overscroll are described in the n
 
 ## Swipe feel: inertia, elastic ends, mouse swipe
 
+<!-- diagram:scrollFrame -->
+<p align="center"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="../../images/diagrams/scrollFrame-dark.png">
+<img alt="A ScrollFrame window over a larger canvas, and the rubber-band curve that turns a finger overshoot past the end into a limited stretch." src="../../images/diagrams/scrollFrame-light.png" width="900">
+</picture></p>
+<!-- /diagram:scrollFrame -->
+
 | Property | Default | Meaning |
 | --- | --- | --- |
 | `inertia` | 0.6 | How far the content glides after a swipe. 0 stops dead, 1 glides long. |

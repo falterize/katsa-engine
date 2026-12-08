@@ -4,6 +4,13 @@ Instancing draws many copies of one mesh in a single GPU call. Katsa has two lev
 the renderer groups identical `Mesh3D` nodes by itself, and `katsa.graphics.drawInstanced`
 draws a mesh several times for your own render code.
 
+<!-- diagram:instancing -->
+<p align="center"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="../../images/diagrams/instancing-dark.png">
+<img alt="Four different meshes need four draw calls; four identical meshes with different matrices are drawn by one drawInstanced call." src="../../images/diagrams/instancing-light.png" width="900">
+</picture></p>
+<!-- /diagram:instancing -->
+
 ## Automatic instancing of Mesh3D
 
 Nothing has to be enabled. The renderer takes the visible opaque `Mesh3D` nodes of the frame and

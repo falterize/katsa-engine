@@ -22,6 +22,13 @@ logical UI pixels, and its existing adaptive canvas density remains bounded.
 Screen UI fonts use exact target density, including fractional DPI; text origins
 are snapped to physical target pixels without changing layout/hit rectangles.
 
+<!-- diagram:renderBudget -->
+<p align="center"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="../../images/diagrams/renderBudget-dark.png">
+<img alt="The render quality planner compares the requested renderDensity and msaa with the pixel and byte budgets, lowers msaa and then resolution to fit, and logs the change." src="../../images/diagrams/renderBudget-light.png" width="900">
+</picture></p>
+<!-- /diagram:renderBudget -->
+
 See `katsa.graphics.newCanvas`, `Canvas:getMSAA` and `Texture:getDPIScale`. Actual accepted MSAA
 can differ from the requested count. No phone frame-rate gain is claimed.
 

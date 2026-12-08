@@ -111,6 +111,13 @@ move the target, move the target node; to fade IK in or out, animate `influence`
 
 ## Solvers
 
+<!-- diagram:ik -->
+<p align="center"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="../../images/diagrams/ik-dark.png">
+<img alt="A two-bone limb reaching a target: the joint bends toward the pole, and an unreachable target straightens the limb." src="../../images/diagrams/ik-light.png" width="900">
+</picture></p>
+<!-- /diagram:ik -->
+
 - **`IK.TwoBone`** (`root`, `mid`, `tip`, `softness`): analytic arm or leg. Bone lengths are
   preserved; unreachable targets straighten the limb toward the target; `softness` (model
   units) eases the last stretch so the joint does not snap straight. Without a pole the limb

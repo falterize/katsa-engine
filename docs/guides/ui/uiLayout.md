@@ -32,6 +32,13 @@ outside that interval are also permitted for deliberate overflow. Offset is
 added after scale. AnchorPoint chooses the widget pivot as fractions of its own
 resolved width/height, usually 0..1; default is `{0,0}` for widgets.
 
+<!-- diagram:udim2 -->
+<p align="center"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="../../images/diagrams/udim2-dark.png">
+<img alt="How UDim2 scale and offset, anchorPoint and relativeTo place and size a widget inside its parent." src="../../images/diagrams/udim2-light.png" width="900">
+</picture></p>
+<!-- /diagram:udim2 -->
+
 relativeTo is XY, XX or YY. XY uses parent width for X and height for Y; XX uses
 parent width for both; YY uses parent height for both. `sizeRelativeTo` and
 `positionRelativeTo` override the shared mode independently. Applying this choice

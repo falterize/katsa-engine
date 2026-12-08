@@ -177,6 +177,14 @@ direction. Native world calls bypass this API and should be reserved for backend
 Node2D positions and collider dimensions are ordinary two-component world-unit
 vectors. X points right, Y points up; rotations and angular velocities use
 counterclockwise degrees and degrees/second. They are independent of UDim2 UI layout.
+
+<!-- diagram:axes -->
+<p align="center"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="../../images/diagrams/axes-dark.png">
+<img alt="Spatial 2D and 3D use Y up and counterclockwise degrees; screen UI layout uses Y down; the engine converts at the boundary." src="../../images/diagrams/axes-light.png" width="900">
+</picture></p>
+<!-- /diagram:axes -->
+
 Node2D is a spatial group with `position`, `rotation` and Vector2 `scale`, just
 as Node3D is a group with 3D transforms. Scale defaults to `{ 1, 1 }`; components
 must be finite and nonzero. Parent scale affects child offsets, geometry and UI
@@ -223,6 +231,13 @@ once, while retaining separate wall time for widgets. The second argument is
 the application simulation delta before the owning World3D time scale. World2D applies its own timeScale; zero freezes physics. If
 omitted, the first argument is used with World2D.timeScale. `physics.paused = true`
 pauses only that physical world. Existing scene mains pass both deltas.
+
+<!-- diagram:simulationStep -->
+<p align="center"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="../../images/diagrams/simulationStep-dark.png">
+<img alt="A timeline of fixed physics steps and rendered frames: each frame draws the pose interpolated between the previous and the current step." src="../../images/diagrams/simulationStep-light.png" width="900">
+</picture></p>
+<!-- /diagram:simulationStep -->
 
 The provided examples explicitly set `ui.autoUpdatePhysics = false` in content creation.
 Their `systems/simulation.lua` owns `Simulation:update2D(dt)` and calls
