@@ -1,4 +1,4 @@
 [
-  { "code": "en", "name": "English" },
+  { "code": "en", "folder": "eng", "name": "English" },
   { "code": "ru", "folder": "rus", "name": "Русский" }
 ]

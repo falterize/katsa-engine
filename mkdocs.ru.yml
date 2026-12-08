@@ -88,7 +88,7 @@ extra:
   translation_note: 'Русский перевод — ранняя версия и может быть неточным; если сомневаетесь, смотрите английский текст.'
   alternate:
     - name: 'English'
-      link: /katsa-engine/
+      link: /katsa-engine/eng/
       lang: en
     - name: 'Русский'
       link: /katsa-engine/rus/

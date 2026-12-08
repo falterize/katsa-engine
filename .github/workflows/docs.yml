@@ -25,11 +25,12 @@ jobs:
         run: |
           python tools/docs/buildBook.py --check
           python tools/docs/buildSite.py --check
-      - name: Build the site (the first language in the root, the others in folders)
+      - name: Build the site (one folder per language, and a root page that opens the right one)
         run: |
           python tools/docs/mergeLanguages.py
           mkdocs build --strict
           for config in mkdocs.*.yml; do mkdocs build --strict -f "$config"; done
+          python tools/docs/rootPage.py
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
