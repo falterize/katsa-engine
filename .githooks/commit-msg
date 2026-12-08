@@ -1,0 +1,4 @@
+#!/bin/sh
+# Removes tool attribution trailers from a commit message. Enable once per clone with:
+#   git config core.hooksPath .githooks
+sed -i -e '/^Co-Authored-By:/Id' -e '/^Claude-Session:/Id' -e '/^Generated with .*Claude/Id' "$1"
