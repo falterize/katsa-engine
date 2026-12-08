@@ -159,6 +159,8 @@
     var state = current;
     if (!state || state.closing) { return; }
     state.closing = true;
+    // The background moves again from the start of the flight back, not when it ends.
+    document.documentElement.classList.remove('katsa-lightbox');
     if (instant || K.reduced) { finish(state); return; }
     // The picture may have moved if the window was resized while it was open.
     var box = state.img.getBoundingClientRect();

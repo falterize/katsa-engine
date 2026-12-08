@@ -272,15 +272,18 @@
   // The animation's own time: it advances only when a frame is drawn, so a pause (an open picture,
   // a hidden tab) leaves the shapes where they were instead of letting them jump on resuming.
   var clock = 0;
+  // How fast time runs: 0 while paused, easing back to 1 after, so the shapes pick up gradually.
+  var speed = 1;
 
   function frame(now) {
     // Nothing behind an open picture needs to move, and redrawing it makes the picture stutter.
-    if (document.documentElement.classList.contains('katsa-lightbox')) { lastDraw = now; requestAnimationFrame(frame); return; }
+    if (document.documentElement.classList.contains('katsa-lightbox')) { lastDraw = now; speed = 0; requestAnimationFrame(frame); return; }
     var moving = shownY !== null && Math.abs(window.pageYOffset - shownY) > 0.4;
     if (now - lastDraw < (moving ? 0 : FRAME_MS) && !still) { requestAnimationFrame(frame); return; }
     var dt = Math.min((now - lastDraw) / 1000, 0.1);
     lastDraw = now;
-    clock += dt;
+    speed += (1 - speed) * (1 - Math.exp(-dt * 3));
+    clock += dt * speed;
     var t = clock;
     if (!canvas.isConnected || !sheet.isConnected || !root.classList.contains('katsa-live')) { ensure(); }
     paintPage();
@@ -315,7 +318,7 @@
       var sh = shapes[s];
       sh.alpha += (sh.goal - sh.alpha) * (1 - Math.exp(-dt * 2.4));
       if (sh.goal === 0 && sh.alpha < 0.01) { shapes.splice(s, 1); continue; }
-      sh.angle += sh.spin * 0.72 * dt;
+      sh.angle += sh.spin * 0.72 * dt * speed;
       var px = sh.x * width + Math.sin(t * 0.3 + sh.phase) * 14 + pointer.sx * 30 * sh.depth;
       var py = ((sh.y * height - scrollY * sh.depth * 0.5) % (height * 2.2) + height * 2.2) % (height * 2.2) - height * 0.6;
       var col = colors[sh.color];
