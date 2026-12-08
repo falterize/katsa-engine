@@ -131,8 +131,8 @@ manager:pop()                      -- back to the scene below
 
     Раскладка, текст, изображения, прокрутка, стили и интерфейс в мире.
 
-    [Responsive UI](guides/ui/uiLayout.md)  
-    [Shared image component and viewport resolution](guides/ui/images.md)  
+    [Адаптивный UI](guides/ui/uiLayout.md)  
+    [Общий компонент изображений и разрешение вьюпорта](guides/ui/images.md)  
     [Отрисовка текста](guides/ui/textRendering.md)  
 
 -   :material-cube-scan: **Рендеринг**
