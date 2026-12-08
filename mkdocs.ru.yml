@@ -111,8 +111,8 @@ nav:
       - 'Узлы, иерархия и жизненный цикл': guides/development/nodeLifecycle.md
       - 'Классы узлов и именование': guides/development/classSystem.md
       - 'Создание узлов и справочник API': guides/development/nodeAuthoring.md
-      - 'Scenes as prefabs': guides/development/prefabs.md
-      - 'Spatial transforms (v45)': guides/development/spatialTransforms.md
+      - 'Сцены как префабы': guides/development/prefabs.md
+      - 'Пространственные преобразования (v45)': guides/development/spatialTransforms.md
       - 'Акторы и рабочие потоки': guides/development/actors.md
       - 'Локализация': guides/development/localization.md
   - 'Руководства':
@@ -257,7 +257,7 @@ nav:
       - 'Соглашения по коду': guides/development/codeStyle.md
       - 'Текущие ограничения': guides/development/limitations.md
       - 'Зависимости и лицензии': guides/development/licenses.md
-      - 'Stare Shooter scene': guides/development/stareShooter.md
+      - 'Сцена Stare Shooter': guides/development/stareShooter.md
   - 'Проект':
     - 'Changelog': changelog.md
     - 'Aliases and legacy fallbacks': aliases.md
