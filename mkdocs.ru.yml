@@ -147,10 +147,10 @@ nav:
         - 'Исправление линковки шейдеров на Android — v35 (сохранено в v36)': guides/rendering/androidShaderFix.md
     - 'Модели и анимация':
       - 'Модели':
-        - 'Model import': guides/import/modelImport.md
-        - 'Models, opacity and surface materials — v64': guides/import/models.md
-        - 'Hierarchical models and skeleton animation': guides/import/hierarchy.md
-        - 'Blend shapes (Blender Shape Keys)': guides/import/blendShapes.md
+        - 'Импорт моделей': guides/import/modelImport.md
+        - 'Модели, непрозрачность и материалы поверхности — v64': guides/import/models.md
+        - 'Иерархические модели и скелетная анимация': guides/import/hierarchy.md
+        - 'Blend shapes (Shape Keys Blender)': guides/import/blendShapes.md
         - 'Лимиты скина меша': guides/rendering/skinLimits.md
       - 'Анимация':
         - 'Playing и Enabled': guides/animation/playback.md

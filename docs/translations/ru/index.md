@@ -151,9 +151,9 @@ manager:pop()                      -- back to the scene below
 
     Импорт моделей, проигрывание и смешивание анимаций, обратная кинематика.
 
-    [Model import](guides/import/modelImport.md)  
-    [Models, opacity and surface materials — v64](guides/import/models.md)  
-    [Hierarchical models and skeleton animation](guides/import/hierarchy.md)  
+    [Импорт моделей](guides/import/modelImport.md)  
+    [Модели, непрозрачность и материалы поверхности — v64](guides/import/models.md)  
+    [Иерархические модели и скелетная анимация](guides/import/hierarchy.md)  
 
 -   :material-atom: **Физика**
 
