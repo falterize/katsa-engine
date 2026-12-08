@@ -25,6 +25,22 @@ REPO = 'https://github.com/falterize/katsa-engine'
 
 PROJECT_PAGES = [('Changelog', 'docs/changelog.md'), ('Compatibility aliases', 'docs/aliases.md')]
 
+# The top tabs of the site: each takes whole book chapters. A chapter that is in no tab is an
+# error, so a new chapter in book.json is never lost from the site.
+TABS = [
+    ('Getting started', ['First steps', 'Scenes and nodes']),
+    ('Engine guides', ['User interface', 'Rendering', 'Models and animation', 'Physics',
+                       'Particles and audio', 'Input', 'Multiplayer', 'Tools and workflow']),
+    ('Reference', ['Node reference', 'API reference', 'Reference']),
+]
+ICONS = {
+    'First steps': 'rocket-launch', 'Scenes and nodes': 'family-tree', 'User interface': 'view-dashboard',
+    'Rendering': 'cube-scan', 'Models and animation': 'human-handsup', 'Physics': 'atom',
+    'Particles and audio': 'creation', 'Input': 'gamepad-variant', 'Multiplayer': 'lan-connect',
+    'Tools and workflow': 'tools', 'Node reference': 'file-tree', 'API reference': 'api',
+    'Reference': 'book-open-variant',
+}
+
 
 def quote(text):
     return "'" + text.replace("'", "''") + "'"
@@ -59,16 +75,20 @@ def head(theme):
             '  palette:',
             '    - media: "(prefers-color-scheme: light)"',
             '      scheme: default',
-            '      primary: indigo',
-            '      accent: indigo',
+            '      primary: custom',
+            '      accent: custom',
             '      toggle: {icon: material/weather-night, name: Switch to dark mode}',
             '    - media: "(prefers-color-scheme: dark)"',
             '      scheme: slate',
-            '      primary: indigo',
-            '      accent: indigo',
+            '      primary: custom',
+            '      accent: custom',
             '      toggle: {icon: material/weather-sunny, name: Switch to light mode}',
             '  features:',
-            '    - navigation.sections',
+            '    - navigation.tabs',
+            '    - navigation.tabs.sticky',
+            '    - navigation.path',
+            '    - navigation.prune',
+            '    - navigation.tracking',
             '    - navigation.top',
             '    - navigation.footer',
             '    - search.suggest',
@@ -96,22 +116,130 @@ def head(theme):
             '  - pymdownx.highlight:',
             '      anchor_linenums: true',
             '  - pymdownx.inlinehilite',
+            '  - pymdownx.emoji:',
+            '      emoji_index: !!python/name:material.extensions.emoji.twemoji',
+            '      emoji_generator: !!python/name:material.extensions.emoji.to_svg',
         ]
     lines += ['plugins:', '  - search']
     return lines
 
 
+def chapters_by_tab(book):
+    by_title = {chapter['title']: chapter for chapter in book['chapters']}
+    placed = [title for _, titles in TABS for title in titles]
+    missing = [title for title in by_title if title not in placed]
+    unknown = [title for title in placed if title not in by_title]
+    if missing or unknown:
+        raise SystemExit('book chapters and TABS disagree: missing %s, unknown %s' % (missing, unknown))
+    return [(tab, [by_title[title] for title in titles]) for tab, titles in TABS]
+
+
 def nav(book):
-    out = ['nav:', '  - Home: book/README.md']
-    for chapter in book['chapters']:
-        out.append('  - %s:' % quote(chapter['title']))
-        for page in chapter['pages']:
-            title = buildBook.title_of(os.path.join(ROOT, page))
-            out.append('    - %s: %s' % (quote(title), page[len('docs/'):]))
+    out = ['nav:', '  - Home: index.md']
+    for tab, chapters in chapters_by_tab(book):
+        out.append('  - %s:' % quote(tab))
+        for chapter in chapters:
+            out.append('    - %s:' % quote(chapter['title']))
+            for page in chapter['pages']:
+                title = buildBook.title_of(os.path.join(ROOT, page))
+                out.append('      - %s: %s' % (quote(title), page[len('docs/'):]))
     out.append('  - Project:')
     for title, page in PROJECT_PAGES:
         out.append('    - %s: %s' % (quote(title), page[len('docs/'):]))
     return out
+
+
+FEATURES = [
+    ('cube-scan', '3D and 2D in one scene tree', 'Nodes, materials, lighting, shadows and a camera per world.',
+     'guides/rendering/renderQuality.md'),
+    ('atom', 'Physics you can choose', 'Box2D for 2D, Jolt or Oimo for 3D behind one node API.',
+     'guides/physics/physics2D.md'),
+    ('human-handsup', 'Animation and IK', 'Skeletal clips, flipbooks and an InverseKinematics3D node.',
+     'guides/animation/ik.md'),
+    ('view-dashboard', 'A real UI toolkit', 'UDim2 layout, scrolling, text boxes and styler themes.',
+     'guides/ui/scrolling.md'),
+    ('lan-connect', 'Multiplayer built in', 'Server and client over the fixed-step loop, with voice chat.',
+     'guides/development/multiplayer.md'),
+    ('puzzle', 'Plugins and an editor', 'Optional features as nodes with properties in the inspector.',
+     'guides/development/plugins.md'),
+]
+
+SNIPPET = """```lua
+-- A scene factory receives the manager and returns a table with optional hooks.
+local function createPause(manager)
+    return {
+        update = function(self, dt, realDt) end,
+        draw = function(self) end,
+        exit = function(self) print('pause closed') end,
+    }
+end
+
+manager:push(createPause)          -- stacked above the current scene (which is paused)
+manager:pop()                      -- back to the scene below
+```"""
+
+
+def hero(material):
+    out = [
+        '<div class="hero" markdown>', '',
+        '<p class="hero-kicker">Open source engine</p>', '',
+        '# Build 2D and 3D games in Lua', '',
+        'Katsa runs on its own **LuaJIT and OpenGL** runtime. Scenes are trees of nodes, and physics, '
+        'animation, UI, shaders and networking come with the engine.', '',
+        '[Get started](book/projects.md){ .md-button .md-button--primary }',
+        '[How it fits together](architecture.md){ .md-button }',
+        '[GitHub](%s){ .md-button }' % REPO, '',
+        '![Katsa scene with a field of lit cubes and the debug UI](images/screenshots/combined.png){ .hero-shot }',
+        '', '</div>', '',
+    ]
+    return out
+
+
+def features(material):
+    out = ['## What is inside', '', '<div class="grid cards" markdown>', '']
+    for icon, title, text, page in FEATURES:
+        mark = ':material-%s: ' % icon if material else ''
+        out += ['-   %s**%s**' % (mark, title), '', '    ' + text, '', '    [Read more](%s)' % page, '']
+    out += ['</div>', '']
+    return out
+
+
+def showcase():
+    return [
+        '## See it', '',
+        '<div class="shots" markdown>', '',
+        '![UI gallery](images/screenshots/uiGallery.png)',
+        '![Surface gallery](images/screenshots/surfaceGallery.png)', '',
+        '</div>', '',
+        '## Plain Lua', '',
+        'No build step for gameplay code: a scene is a folder with Lua files.', '',
+        SNIPPET, '',
+        '[More in the framework guide](guides/development/framework.md)', '',
+    ]
+
+
+def landing(book, theme):
+    """docs/index.md: the home page. A hero, the feature grid, screenshots, then one card per chapter."""
+    material = theme == 'material'
+    out = [
+        '---', 'hide:', '  - navigation', '  - toc', '---', '',
+        '<!-- Generated by tools/docs/buildSite.py from docs/book/book.json. Do not edit by hand. -->',
+        '',
+    ]
+    out += hero(material) + features(material) + showcase()
+    out += ['## Browse the documentation', '']
+    for tab, chapters in chapters_by_tab(book):
+        out += ['### ' + tab, '', '<div class="grid cards" markdown>', '']
+        for chapter in chapters:
+            icon = ':material-%s: ' % ICONS.get(chapter['title'], 'book') if material else ''
+            out.append('-   %s**%s**' % (icon, chapter['title']))
+            out += ['', '    ---', '', '    ' + chapter['about'], '']
+            for page in chapter['pages'][:3]:
+                title = buildBook.title_of(os.path.join(ROOT, page))
+                out.append('    [%s](%s)  ' % (title, page[len('docs/'):]))
+            out.append('')
+        out += ['</div>', '']
+    return '\n'.join(out) + '\n'
 
 
 def main(argv):
@@ -121,17 +249,20 @@ def main(argv):
     if '--out' in argv:
         out = os.path.join(ROOT, argv[argv.index('--out') + 1])
     book = json.loads(buildBook.read(os.path.join(ROOT, 'docs', 'book', 'book.json')))
-    text = '\n'.join(head(theme) + nav(book)) + '\n'
+    files = [(out, '\n'.join(head(theme) + nav(book)) + '\n')]
+    files.append((os.path.join(ROOT, 'docs', 'index.md'), landing(book, 'material')))
     if '--check' in argv:
-        current = buildBook.read(out) if os.path.exists(out) else ''
-        if current != text:
-            print('mkdocs.yml is stale: run python tools/docs/buildSite.py')
+        stale = [os.path.relpath(path, ROOT) for path, text in files
+                 if not os.path.exists(path) or buildBook.read(path) != text]
+        if stale:
+            print('stale: %s; run python tools/docs/buildSite.py' % ', '.join(stale))
             return 1
-        print('mkdocs.yml is up to date')
+        print('site files are up to date')
         return 0
-    with open(out, 'w', newline='', encoding='utf-8') as handle:
-        handle.write(text)
-    print('wrote ' + os.path.relpath(out, ROOT))
+    for path, text in files:
+        with open(path, 'w', newline='', encoding='utf-8') as handle:
+            handle.write(text)
+        print('wrote ' + os.path.relpath(path, ROOT))
     return 0
 
 
