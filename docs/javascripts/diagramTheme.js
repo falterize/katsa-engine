@@ -20,10 +20,7 @@
     }
   }
 
-  // Instant navigation (Material's document$) loads a new page without a reload.
-  if (window.document$) {
-    window.document$.subscribe(apply);
-  }
+  window.Katsa.onPage(apply);
 
   document.addEventListener('DOMContentLoaded', function () {
     apply();

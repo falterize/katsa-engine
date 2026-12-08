@@ -44,11 +44,14 @@ theme:
     - content.code.copy
     - toc.follow
 extra_css:
-  - stylesheets/site.css?v=8b7e892b
+  - stylesheets/site.css?v=ae9a549d
 extra_javascript:
-  - javascripts/diagramTheme.js?v=055f86f9
-  - javascripts/ambient.js?v=6790615f
-  - javascripts/pageTransition.js?v=65778feb
+  - javascripts/katsaCore.js?v=3dbe3967
+  - javascripts/katsaMotion.js?v=d1691779
+  - javascripts/katsaSidebar.js?v=fa68183f
+  - javascripts/katsaAnchors.js?v=d6bb823b
+  - javascripts/ambient.js?v=d2ed360d
+  - javascripts/diagramTheme.js?v=221b79b6
 markdown_extensions:
   - admonition
   - attr_list

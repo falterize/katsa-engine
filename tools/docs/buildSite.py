@@ -34,6 +34,9 @@ TABS = [
                        'Particles and audio', 'Input', 'Multiplayer', 'Tools and workflow']),
     ('Reference', ['Node reference', 'API reference', 'Reference']),
 ]
+# Load order matters: the core first, then the motion that the sidebar and anchors build on.
+SCRIPTS = ['katsaCore.js', 'katsaMotion.js', 'katsaSidebar.js', 'katsaAnchors.js', 'ambient.js',
+           'diagramTheme.js']
 ICONS = {
     'First steps': 'rocket-launch', 'Scenes and nodes': 'family-tree', 'User interface': 'view-dashboard',
     'Rendering': 'cube-scan', 'Models and animation': 'human-handsup', 'Physics': 'atom',
@@ -111,9 +114,9 @@ def head(theme):
         'extra_css:',
         '  - ' + versioned('stylesheets/site.css'),
         'extra_javascript:',
-        '  - ' + versioned('javascripts/diagramTheme.js'),
-        '  - ' + versioned('javascripts/ambient.js'),
-        '  - ' + versioned('javascripts/pageTransition.js'),
+    ]
+    lines += ['  - ' + versioned('javascripts/' + name) for name in SCRIPTS]
+    lines += [
         'markdown_extensions:',
         '  - admonition',
         '  - attr_list',

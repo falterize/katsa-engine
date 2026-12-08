@@ -2,7 +2,7 @@
 // shapes follow the category being read (the chapter of the page, or the section of Home that is
 // on screen), and everything drifts with the scroll and the pointer. Nothing here is needed to
 // read the documentation: without JavaScript the plain theme background remains.
-(function () {
+(function (K) {
   'use strict';
 
   // Colours are the logo's: crimson, pink, magenta, violet, plus white for the reference.
@@ -358,7 +358,7 @@
       pointer.x = e.clientX / width - 0.5; pointer.y = e.clientY / height - 0.5;
     }, { passive: true });
     document.documentElement.classList.add('katsa-live');
-    if (window.document$) { window.document$.subscribe(onPage); }
+    K.onPage(onPage);
     requestAnimationFrame(frame);
   }
 
@@ -367,4 +367,4 @@
   } else {
     start();
   }
-})();
+})(window.Katsa);
