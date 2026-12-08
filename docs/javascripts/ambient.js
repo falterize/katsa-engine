@@ -299,8 +299,17 @@
   // The rules the canvas needs live here, not in the stylesheet: a cached older stylesheet must not
   // leave the canvas as a block above the page.
   var STYLE = 'html{background:var(--md-default-bg-color)}' +
-    '.katsa-live body,.katsa-live .md-container,.katsa-live .md-main{background:transparent}' +
-    '.katsa-ambient{position:fixed;top:0;left:0;z-index:-1;pointer-events:none}';
+    '.katsa-live body,.katsa-live .md-container,.katsa-live .md-main{background:transparent}';
+  var CANVAS = 'position:fixed;top:0;left:0;z-index:-1;pointer-events:none;';
+
+  // Instant navigation swaps the page without reloading, so the canvas, its loop and its shapes
+  // stay; only the sections and the theme are read again.
+  function onPage() {
+    if (!canvas.isConnected) { document.body.insertBefore(canvas, document.body.firstChild); }
+    scrollY = window.pageYOffset;
+    collectSections();
+    update();
+  }
 
   function start() {
     var style = document.createElement('style');
@@ -308,6 +317,7 @@
     document.head.appendChild(style);
     canvas = document.createElement('canvas');
     canvas.className = 'katsa-ambient';
+    canvas.style.cssText = CANVAS;
     canvas.setAttribute('aria-hidden', 'true');
     document.body.insertBefore(canvas, document.body.firstChild);
     ctx = canvas.getContext('2d');
@@ -325,8 +335,13 @@
       pointer.x = e.clientX / width - 0.5; pointer.y = e.clientY / height - 0.5;
     }, { passive: true });
     document.documentElement.classList.add('katsa-live');
+    if (window.document$) { window.document$.subscribe(onPage); }
     requestAnimationFrame(frame);
   }
 
-  document.addEventListener('DOMContentLoaded', start);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
 })();

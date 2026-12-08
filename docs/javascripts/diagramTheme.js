@@ -20,6 +20,11 @@
     }
   }
 
+  // Instant navigation (Material's document$) loads a new page without a reload.
+  if (window.document$) {
+    window.document$.subscribe(apply);
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     apply();
     new MutationObserver(apply).observe(document.body, {

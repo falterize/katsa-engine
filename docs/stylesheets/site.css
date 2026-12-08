@@ -246,3 +246,20 @@
 .md-typeset .md-button--primary:hover {
   filter: brightness(1.12);
 }
+
+/* Page changes (instant navigation): the new page rises in instead of cutting. */
+.md-content__inner {
+  animation: katsa-page 0.5s ease both;
+}
+
+@keyframes katsa-page {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-content__inner,
+  .katsa-live .md-typeset .grid.cards > ul > li {
+    animation: none;
+  }
+}

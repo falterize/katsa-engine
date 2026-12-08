@@ -30,6 +30,8 @@ theme:
       accent: custom
       toggle: {icon: material/weather-sunny, name: Switch to light mode}
   features:
+    - navigation.instant
+    - navigation.instant.progress
     - navigation.tabs
     - navigation.tabs.sticky
     - navigation.path
@@ -42,10 +44,10 @@ theme:
     - content.code.copy
     - toc.follow
 extra_css:
-  - stylesheets/site.css
+  - stylesheets/site.css?v=39a3b649
 extra_javascript:
-  - javascripts/diagramTheme.js
-  - javascripts/ambient.js
+  - javascripts/diagramTheme.js?v=055f86f9
+  - javascripts/ambient.js?v=d3bb8ed1
 markdown_extensions:
   - admonition
   - attr_list

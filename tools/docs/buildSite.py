@@ -13,6 +13,7 @@ book never disagree. Nothing else about the pages changes: they stay plain Markd
 Build locally: pip install -r tools/docs/requirements.txt, then `mkdocs serve`.
 """
 import json
+import hashlib
 import os
 import sys
 
@@ -44,6 +45,12 @@ ICONS = {
 
 def quote(text):
     return "'" + text.replace("'", "''") + "'"
+
+
+def versioned(path):
+    """docs-relative path with a content hash, so a browser never mixes a new page with old assets."""
+    with open(os.path.join(ROOT, 'docs', path), 'rb') as handle:
+        return '%s?v=%s' % (path, hashlib.md5(handle.read()).hexdigest()[:8])
 
 
 def head(theme):
@@ -86,6 +93,8 @@ def head(theme):
             '      accent: custom',
             '      toggle: {icon: material/weather-sunny, name: Switch to light mode}',
             '  features:',
+            '    - navigation.instant',
+            '    - navigation.instant.progress',
             '    - navigation.tabs',
             '    - navigation.tabs.sticky',
             '    - navigation.path',
@@ -100,10 +109,10 @@ def head(theme):
         ]
     lines += [
         'extra_css:',
-        '  - stylesheets/site.css',
+        '  - ' + versioned('stylesheets/site.css'),
         'extra_javascript:',
-        '  - javascripts/diagramTheme.js',
-        '  - javascripts/ambient.js',
+        '  - ' + versioned('javascripts/diagramTheme.js'),
+        '  - ' + versioned('javascripts/ambient.js'),
         'markdown_extensions:',
         '  - admonition',
         '  - attr_list',
