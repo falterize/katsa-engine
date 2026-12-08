@@ -247,29 +247,42 @@
   filter: brightness(1.12);
 }
 
-/* Page changes: the old page slides away and blurs (pageTransition.js adds katsa-leaving), the new
-   one arrives from the other side. */
-.md-content__inner {
+/* The sidebar titles carry the theme's solid background and a shadow; on the living background
+   they show as a dark patch. */
+.md-nav__title,
+.md-nav--primary .md-nav__title,
+.md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__link {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Page changes: the whole page below the header (both sidebars and the content) slides away and
+   blurs (pageTransition.js adds katsa-leaving), and the new one arrives from the other side. */
+body {
+  overflow-x: clip;
+}
+
+.md-main {
   animation: katsa-enter 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-.katsa-leaving .md-content__inner {
+.katsa-leaving .md-main {
   animation: katsa-leave 0.26s ease-in forwards;
   pointer-events: none;
 }
 
 @keyframes katsa-enter {
-  from { opacity: 0; transform: translateX(64px); filter: blur(12px); }
-  to { opacity: 1; transform: none; filter: blur(0); }
+  from { opacity: 0; transform: translateX(80px); filter: blur(12px); }
+  to { opacity: 1; transform: none; filter: none; }
 }
 
 @keyframes katsa-leave {
-  from { opacity: 1; transform: none; filter: blur(0); }
-  to { opacity: 0; transform: translateX(-64px); filter: blur(12px); }
+  from { opacity: 1; transform: none; filter: none; }
+  to { opacity: 0; transform: translateX(-80px); filter: blur(12px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .md-content__inner,
+  .md-main,
   .katsa-live .md-typeset .grid.cards > ul > li {
     animation: none;
   }
