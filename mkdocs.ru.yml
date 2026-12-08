@@ -162,13 +162,13 @@ nav:
     - 'Физика':
       - 'Физика 2D':
         - '2D-физика и Camera2D': guides/physics/physics2D.md
-        - '2D and 3D particles': guides/physics/particles2D.md
+        - '2D- и 3D-частицы': guides/physics/particles2D.md
       - 'Физика 3D':
         - '3D-бэкенды физики': guides/physics/backends.md
         - 'Collider3D и ограничения по креплениям': guides/physics/collidersConstraints.md
-        - 'Parallel physics': guides/physics/parallel.md
+        - 'Параллельная физика': guides/physics/parallel.md
       - 'Общее для 2D и 3D':
-        - 'Hierarchy, UI and physics': guides/physics/nodesPhysics.md
+        - 'Иерархия, UI и физика': guides/physics/nodesPhysics.md
         - 'Редактируемая и производная от изображений геометрия столкновений': guides/physics/pointColliders.md
         - 'Уровни столкновений': guides/physics/collisionLevels.md
         - 'Доступ к физике узла': guides/physics/nodeAccess.md
