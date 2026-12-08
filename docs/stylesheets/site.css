@@ -171,7 +171,7 @@
   filter: brightness(1.12);
 }
 
-/* The page itself is transparent: javascripts/ambient.js paints the living background behind it. */
+/* The page itself is transparent: javascripts/background/ambient.js paints the living background behind it. */
 .md-header,
 .md-tabs {
   background-color: rgba(20, 12, 20, 0.72);
@@ -273,7 +273,7 @@
   scroll-margin-top: 5rem;
 }
 
-/* Page changes (katsaMotion.js). data-katsa-scope says which part moves, data-katsa-phase whether
+/* Page changes (motion/transition.js). data-katsa-scope says which part moves, data-katsa-phase whether
    it leaves or arrives; the distances are the only thing that differs between the scopes. */
 html[data-katsa-scope="page"] {
   --k-out-x: -44px; --k-out-y: 0px; --k-in-x: 44px; --k-in-y: 0px;

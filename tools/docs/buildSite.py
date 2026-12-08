@@ -34,9 +34,10 @@ TABS = [
                        'Particles and audio', 'Input', 'Multiplayer', 'Tools and workflow']),
     ('Reference', ['Node reference', 'API reference', 'Reference']),
 ]
-# Load order matters: the core first, then the motion that the sidebar and anchors build on.
-SCRIPTS = ['katsaCore.js', 'katsaMotion.js', 'katsaSidebar.js', 'katsaAnchors.js', 'ambient.js',
-           'diagramTheme.js']
+# Folders of docs/javascripts by responsibility. Load order matters: the core first, then the
+# motion that the navigation scripts build on.
+SCRIPTS = ['core/page.js', 'core/links.js', 'motion/transition.js', 'navigation/sidebar.js',
+           'navigation/anchors.js', 'background/ambient.js', 'diagrams/theme.js']
 ICONS = {
     'First steps': 'rocket-launch', 'Scenes and nodes': 'family-tree', 'User interface': 'view-dashboard',
     'Rendering': 'cube-scan', 'Models and animation': 'human-handsup', 'Physics': 'atom',
@@ -196,7 +197,7 @@ manager:pop()                      -- back to the scene below
 
 
 def picture(name, alt, css=''):
-    """A diagram that follows the reader's light or dark theme (diagramTheme.js swaps on the site)."""
+    """A diagram that follows the reader's light or dark theme (diagrams/theme.js swaps on the site)."""
     return (
         '<picture><source media="(prefers-color-scheme: dark)" srcset="images/diagrams/%s-dark.png">'
         '<img class="%s" alt="%s" src="images/diagrams/%s-light.png"></picture>' % (name, css, alt, name)

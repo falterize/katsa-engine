@@ -3,7 +3,7 @@
 // <html>: data-katsa-scope = which part moves, data-katsa-phase = out or in); this script holds a
 // click back for the exit and tells the other scripts what happens:
 //   scope 'page'    the whole area under the header moves (tabs, links in the text, back/forward)
-//   scope 'content' only the text and the table of contents move (see katsaSidebar.js)
+//   scope 'content' only the text and the table of contents move (see navigation/sidebar.js)
 // States: idle -> leaving (exit plays) -> loading (page requested) -> idle (after the entrance).
 (function (K) {
   'use strict';
