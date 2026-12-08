@@ -1,0 +1,16 @@
+/* Katsa documentation site (MkDocs Material). Only touches what the theme does not give for free. */
+:root > * {
+  --md-primary-fg-color: #2f5bf0;
+  --md-accent-fg-color: #2f5bf0;
+}
+
+/* The diagrams are PNGs with their own background; round them like the cards inside. */
+.md-typeset picture img {
+  border-radius: 14px;
+  max-width: 100%;
+  height: auto;
+}
+
+.md-typeset details > summary {
+  cursor: pointer;
+}

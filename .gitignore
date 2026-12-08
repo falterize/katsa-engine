@@ -5,3 +5,5 @@ __pycache__/
 validation/logs/
 lib/
 !vendor/**/lib/
+site/
+mkdocs.check.yml

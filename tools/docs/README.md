@@ -1,0 +1,20 @@
+# Documentation tools
+
+| Script | What it does |
+| --- | --- |
+| `buildBook.py` | Writes `docs/book/README.md` and the previous/next footer of every book page from `docs/book/book.json` (`--check` for CI). |
+| `buildSite.py` | Writes `mkdocs.yml` (MkDocs Material) with the navigation of the book (`--check` for CI). |
+| `siteHooks.py` | MkDocs hook: links that leave `docs/` point at the file on GitHub. |
+| `buildDiagrams.py`, `embedDiagrams.py`, `diagrams/` | The dark/light diagrams in `docs/images/diagrams` and their `<picture>` blocks in the guides. |
+
+## The website
+
+Preview locally: `pip install -r tools/docs/requirements.txt`, then `mkdocs serve`.
+
+Publishing is the workflow `.github/workflows/docs.yml` (GitHub Pages):
+
+1. Repository Settings > Pages > Source: **GitHub Actions**.
+2. Run the workflow from the Actions tab (`docs` > Run workflow), or push to `main`.
+3. The site appears at `https://falterize.github.io/katsa-engine/`. To publish from a branch other than `main`, add that branch under Settings > Environments > `github-pages` > Deployment branches.
+
+After changing `docs/book/book.json` run `buildBook.py` and `buildSite.py`; the workflow checks both.
