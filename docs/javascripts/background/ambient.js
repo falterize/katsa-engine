@@ -318,7 +318,7 @@
   // Setup ------------------------------------------------------------------------------------
 
   function resize() {
-    ratio = 1;
+    ratio = Math.min(window.devicePixelRatio || 1, 1.5);
     width = window.innerWidth; height = window.innerHeight;
     canvas.width = width * ratio; canvas.height = height * ratio;
     canvas.style.width = width + 'px'; canvas.style.height = height + 'px';
