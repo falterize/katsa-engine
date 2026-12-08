@@ -19,11 +19,45 @@
 }
 
 .md-sidebar__scrollwrap {
-  scrollbar-width: thin;
-  scrollbar-color: var(--md-default-fg-color--lighter) transparent;
   scrollbar-gutter: stable;
   overscroll-behavior: contain;
   transition: height 0.3s ease, max-height 0.3s ease;
+}
+
+/* The scrollbar of a column exists only when the list is longer than the window, and it appears or
+   goes away at once when the column changes height. So it stays invisible until the pointer is over
+   the column, and then fades in: its coming and going is never seen. Chrome and Safari draw it with
+   the pseudo-elements (colour transitions work there); Firefox gets the plain colour switch. */
+.md-sidebar__scrollwrap {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.md-sidebar__scrollwrap:hover {
+  scrollbar-color: var(--md-default-fg-color--lighter) transparent;
+}
+
+@supports selector(::-webkit-scrollbar) {
+  .md-sidebar__scrollwrap,
+  .md-sidebar__scrollwrap:hover {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+
+  .md-sidebar__scrollwrap::-webkit-scrollbar {
+    width: 6px;
+    background: transparent;
+  }
+
+  .md-sidebar__scrollwrap::-webkit-scrollbar-thumb {
+    border-radius: 3px;
+    background-color: transparent;
+    transition: background-color 0.3s ease;
+  }
+
+  .md-sidebar__scrollwrap:hover::-webkit-scrollbar-thumb {
+    background-color: var(--md-default-fg-color--lighter);
+  }
 }
 
 /* Choosing an entry moves the highlight instead of switching it. */

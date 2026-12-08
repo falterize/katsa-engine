@@ -47,7 +47,7 @@ extra_css:
   - stylesheets/theme/palette.css?v=517b9b4c
   - stylesheets/theme/surfaces.css?v=887ac685
   - stylesheets/theme/buttons.css?v=95997528
-  - stylesheets/layout/columns.css?v=0a95a5c3
+  - stylesheets/layout/columns.css?v=51e77064
   - stylesheets/layout/motion.css?v=b270b2e9
   - stylesheets/pages/home.css?v=64c545cf
 extra_javascript:
