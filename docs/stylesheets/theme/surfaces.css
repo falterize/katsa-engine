@@ -1,19 +1,16 @@
-/* Surfaces that sit over the living background (background/ambient.js): translucent and blurred, so
-   the background shows through without hurting the text. */
+/* Surfaces that sit over the living background (background/ambient.js). The bars are solid and the
+   cards translucent; none of them blurs what is behind it: a blur is recomputed on every scroll
+   frame over the animated background, and the bars flickered while the page moved fast. */
 .md-header,
 .md-tabs {
-  background-color: rgba(20, 12, 20, 0.92);
+  background-color: rgb(20, 12, 20);
   border-bottom: 1px solid var(--md-default-fg-color--lightest);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
 }
 
 .md-typeset .grid.cards > ul > li,
 .md-typeset details,
 .md-typeset .admonition {
   background-color: color-mix(in srgb, var(--md-default-bg-color) 72%, transparent);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
 }
 
 .md-typeset .grid.cards > ul > li {
