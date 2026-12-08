@@ -85,14 +85,14 @@ executables behave the same. Useful flags: `--scene <id or path>` starts a scene
    `luajit tools/dev/katsa.lua ../katsa-engine-examples` for the scene menu (see
    [Projects and scenes](../../book/projects.md)).
 
-## Windows
+### Windows
 
 <details><summary>Windows: tools, libraries, running from source, building katsa.exe</summary><br>
 
 The commands are for **PowerShell** in the repository folder. PowerShell runs programs from the
 current folder only with a `.\` prefix: `.\dist\katsa.exe`, not `dist\katsa.exe`.
 
-### 1. Tools
+**1. Tools**
 
 | Tool | Where | Check |
 | --- | --- | --- |
@@ -100,7 +100,7 @@ current folder only with a `.\` prefix: `.\dist\katsa.exe`, not `dist\katsa.exe`
 | llvm-mingw (C/C++ compiler) | <https://github.com/mstorsjo/llvm-mingw/releases>: `llvm-mingw-<date>-ucrt-x86_64.zip`, unpack, add its `bin` folder to `PATH` | `x86_64-w64-mingw32-clang --version` |
 | LuaJIT (`luajit.exe`, only to run from source) | build it ([step 5](#5-optional-build-katsaexe)) or take any LuaJIT 2.1 build for Windows | `luajit -v` |
 
-### 2. Build the project libraries
+**2. Build the project libraries**
 
 ```powershell
 python tools\native\build.py windows
@@ -110,14 +110,14 @@ Result in `build\native\windows\`: `katsa_native.dll`, `katsa_box2d.dll`, `katsa
 and `katsa_threads.dll`. `katsa_video.dll` is the built-in video decoder. The FFmpeg DLL of the `ffmpeg` plugin is not built here: it lives in the plugin (`source/plugins/ffmpeg/native/`), like ImGui's. A warning from `stb_vorbis` is harmless. To rebuild only some of them, name them:
 `python tools\native\build.py windows net threads` ([reference](#buildpy-reference)).
 
-### 3. Add SDL2 and OpenAL Soft
+**3. Add SDL2 and OpenAL Soft**
 
 - SDL2: `SDL2-2.30.x-win32-x64.zip` from <https://github.com/libsdl-org/SDL/releases>, take `SDL2.dll`.
 - OpenAL Soft: the zip from <https://openal-soft.org/#downloads>, take `bin\Win64\soft_oal.dll`.
 
 Put both into `lib\` in the repository root.
 
-### 4. Run from source
+**4. Run from source**
 
 ```powershell
 copy build\native\windows\*.dll lib\
@@ -126,7 +126,9 @@ luajit tools\dev\katsa.lua .
 
 `lib\` now holds six DLLs: the four from step 2, `SDL2.dll` and `soft_oal.dll`.
 
-### 5. Optional: build katsa.exe
+<a id="5-optional-build-katsaexe"></a>
+
+**5. Optional: build katsa.exe**
 
 The host links LuaJIT statically, so it needs a Windows `libluajit` built with the same compiler.
 
@@ -165,7 +167,7 @@ Lua as UTF-8 and DLLs are loaded through the Unicode Windows API.
 
 </details>
 
-## Linux
+### Linux
 
 <details><summary>Linux: packages, libraries, building the host</summary><br>
 
@@ -189,7 +191,7 @@ Lua as UTF-8 and DLLs are loaded through the Unicode Windows API.
 
 </details>
 
-## macOS
+### macOS
 
 <details><summary>macOS: tools, libraries, signing</summary><br>
 
@@ -215,7 +217,7 @@ hardware by the maintainers.
 
 </details>
 
-## Android
+### Android
 
 <details><summary>Android: SDK/NDK, prepare.py, Gradle, release</summary><br>
 

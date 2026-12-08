@@ -71,6 +71,29 @@
     observer.observe(side, { subtree: true, attributes: true, attributeFilter: ['class'] });
   }
 
+  // A target inside a closed <details>, or a heading that introduces one, opens it, so a link or a
+  // table-of-contents entry never lands on a collapsed block. Returns whether anything was opened.
+  function reveal(target) {
+    var opened = false;
+    for (var node = target.parentElement; node; node = node.parentElement) {
+      if (node.tagName === 'DETAILS' && !node.open) { node.open = true; opened = true; }
+    }
+    if (/^H[1-6]$/.test(target.tagName)) {
+      var next = target.nextElementSibling;
+      while (next && next.tagName === 'A' && !next.textContent) { next = next.nextElementSibling; }
+      if (next && next.tagName === 'DETAILS' && !next.open) { next.open = true; opened = true; }
+    }
+    return opened;
+  }
+
+  function landOnHash() {
+    if (!location.hash) { return; }
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target && reveal(target)) { target.scrollIntoView({ block: 'start' }); }
+  }
+
+  window.addEventListener('hashchange', landOnHash);
+
   document.addEventListener('click', function (event) {
     var link = K.linkOf(event);
     if (!link || !link.hash || !K.samePage(link) || !K.ordinary(link, event)) { return; }
@@ -78,6 +101,7 @@
     if (!target) { return; }
     event.preventDefault();
     event.stopImmediatePropagation();
+    reveal(target);
     target.scrollIntoView({ behavior: K.reduced ? 'auto' : 'smooth', block: 'start' });
     history.replaceState(null, '', link.hash);
     pinned = link.hash;
@@ -91,7 +115,7 @@
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule);
 
-  function start() { pinned = ''; watch(); schedule(); }
+  function start() { pinned = ''; watch(); schedule(); landOnHash(); }
 
   // The first page may have been announced before this script loaded.
   K.onPage(start);

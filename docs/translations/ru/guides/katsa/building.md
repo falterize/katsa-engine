@@ -79,14 +79,14 @@ host (native/build/<platform>/katsa[.exe])  +  ZIP archive  =  dist/katsa[.exe] 
    `luajit tools/dev/katsa.lua ../katsa-engine-examples`, чтобы увидеть меню сцен (см.
    [Проекты и сцены](../../book/projects.md)).
 
-## Windows { #windows }
+### Windows { #windows }
 
 <details><summary>Windows: инструменты, библиотеки, запуск из исходников, сборка katsa.exe</summary><br>
 
 Команды — для **PowerShell** в папке репозитория. PowerShell запускает программы из текущей папки только с
 префиксом `.\`: `.\dist\katsa.exe`, а не `dist\katsa.exe`.
 
-### 1. Инструменты
+**1. Инструменты**
 
 | Инструмент | Где | Проверка |
 | --- | --- | --- |
@@ -94,7 +94,7 @@ host (native/build/<platform>/katsa[.exe])  +  ZIP archive  =  dist/katsa[.exe] 
 | llvm-mingw (компилятор C/C++) | <https://github.com/mstorsjo/llvm-mingw/releases>: `llvm-mingw-<date>-ucrt-x86_64.zip`, распакуйте, добавьте его папку `bin` в `PATH` | `x86_64-w64-mingw32-clang --version` |
 | LuaJIT (`luajit.exe`, только для запуска из исходников) | соберите его ([шаг 5](#5-optional-build-katsaexe)) или возьмите любую сборку LuaJIT 2.1 для Windows | `luajit -v` |
 
-### 2. Сборка библиотек проекта
+**2. Сборка библиотек проекта**
 
 ```powershell
 python tools\native\build.py windows
@@ -106,14 +106,14 @@ python tools\native\build.py windows
 безвредно. Чтобы пересобрать только некоторые, назовите их: `python tools\native\build.py windows net threads`
 ([справочник](#buildpy-reference)).
 
-### 3. Добавьте SDL2 и OpenAL Soft
+**3. Добавьте SDL2 и OpenAL Soft**
 
 - SDL2: `SDL2-2.30.x-win32-x64.zip` с <https://github.com/libsdl-org/SDL/releases>, возьмите `SDL2.dll`.
 - OpenAL Soft: zip с <https://openal-soft.org/#downloads>, возьмите `bin\Win64\soft_oal.dll`.
 
 Положите оба файла в `lib\` в корне репозитория.
 
-### 4. Запуск из исходников
+**4. Запуск из исходников**
 
 ```powershell
 copy build\native\windows\*.dll lib\
@@ -122,7 +122,9 @@ luajit tools\dev\katsa.lua .
 
 Теперь в `lib\` лежат шесть DLL: четыре из шага 2, `SDL2.dll` и `soft_oal.dll`.
 
-### 5. Необязательно: сборка katsa.exe { #5-optional-build-katsaexe }
+<a id="5-optional-build-katsaexe"></a>
+
+**5. Необязательно: сборка katsa.exe**
 
 Хост линкует LuaJIT статически, поэтому ему нужна Windows-версия `libluajit`, собранная тем же компилятором.
 
@@ -161,7 +163,7 @@ UTF-8, а DLL загружаются через Unicode API Windows.
 
 </details>
 
-## Linux { #linux }
+### Linux { #linux }
 
 <details><summary>Linux: пакеты, библиотеки, сборка хоста</summary><br>
 
@@ -185,7 +187,7 @@ UTF-8, а DLL загружаются через Unicode API Windows.
 
 </details>
 
-## macOS { #macos }
+### macOS { #macos }
 
 <details><summary>macOS: инструменты, библиотеки, подпись</summary><br>
 
@@ -211,7 +213,7 @@ UTF-8, а DLL загружаются через Unicode API Windows.
 
 </details>
 
-## Android { #android }
+### Android { #android }
 
 <details><summary>Android: SDK/NDK, prepare.py, Gradle, релиз</summary><br>
 
