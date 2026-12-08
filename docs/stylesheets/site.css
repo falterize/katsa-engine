@@ -124,3 +124,17 @@
   border-radius: 14px;
   border: 1px solid var(--md-default-fg-color--lightest);
 }
+
+/* Collapsible blocks written as <details> in the guides. */
+.md-typeset details {
+  border-radius: 12px;
+}
+
+.md-typeset details > summary {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.md-typeset details > :last-child {
+  margin-bottom: 0.8rem;
+}

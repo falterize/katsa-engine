@@ -179,6 +179,14 @@ manager:pop()                      -- back to the scene below
 ```"""
 
 
+def picture(name, alt, css=''):
+    """A diagram that follows the reader's light or dark theme (diagramTheme.js swaps on the site)."""
+    return (
+        '<picture><source media="(prefers-color-scheme: dark)" srcset="images/diagrams/%s-dark.png">'
+        '<img class="%s" alt="%s" src="images/diagrams/%s-light.png"></picture>' % (name, css, alt, name)
+    )
+
+
 def hero(material):
     out = [
         '<div class="hero" markdown>', '',
@@ -189,7 +197,8 @@ def hero(material):
         '[Get started](book/projects.md){ .md-button .md-button--primary }',
         '[How it fits together](architecture.md){ .md-button }',
         '[GitHub](%s){ .md-button }' % REPO, '',
-        '![Katsa scene with a field of lit cubes and the debug UI](images/screenshots/combined.png){ .hero-shot }',
+        picture('architecture', 'The layers of a Katsa project, from the game down to native code.',
+                'hero-shot'),
         '', '</div>', '',
     ]
     return out
@@ -206,10 +215,10 @@ def features(material):
 
 def showcase():
     return [
-        '## See it', '',
-        '<div class="shots" markdown>', '',
-        '![UI gallery](images/screenshots/uiGallery.png)',
-        '![Surface gallery](images/screenshots/surfaceGallery.png)', '',
+        '## How it works', '',
+        '<div class="shots">', '',
+        picture('simulationStep', 'One fixed step of the simulation loop.'),
+        picture('multiplayer', 'How a server and its clients share a world.'), '',
         '</div>', '',
         '## Plain Lua', '',
         'No build step for gameplay code: a scene is a folder with Lua files.', '',

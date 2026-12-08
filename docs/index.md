@@ -18,7 +18,7 @@ Katsa runs on its own **LuaJIT and OpenGL** runtime. Scenes are trees of nodes, 
 [How it fits together](architecture.md){ .md-button }
 [GitHub](https://github.com/falterize/katsa-engine){ .md-button }
 
-![Katsa scene with a field of lit cubes and the debug UI](images/screenshots/combined.png){ .hero-shot }
+<picture><source media="(prefers-color-scheme: dark)" srcset="images/diagrams/architecture-dark.png"><img class="hero-shot" alt="The layers of a Katsa project, from the game down to native code." src="images/diagrams/architecture-light.png"></picture>
 
 </div>
 
@@ -64,12 +64,12 @@ Katsa runs on its own **LuaJIT and OpenGL** runtime. Scenes are trees of nodes, 
 
 </div>
 
-## See it
+## How it works
 
-<div class="shots" markdown>
+<div class="shots">
 
-![UI gallery](images/screenshots/uiGallery.png)
-![Surface gallery](images/screenshots/surfaceGallery.png)
+<picture><source media="(prefers-color-scheme: dark)" srcset="images/diagrams/simulationStep-dark.png"><img class="" alt="One fixed step of the simulation loop." src="images/diagrams/simulationStep-light.png"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="images/diagrams/multiplayer-dark.png"><img class="" alt="How a server and its clients share a world." src="images/diagrams/multiplayer-light.png"></picture>
 
 </div>
 
