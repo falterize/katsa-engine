@@ -148,6 +148,8 @@
 
   function finish(state) {
     state.img.style.visibility = '';
+    state.img.style.opacity = '';
+    state.img.style.transition = '';
     state.overlay.remove();
     document.documentElement.classList.remove('katsa-lightbox');
     if (current === state) { current = null; }
@@ -160,6 +162,14 @@
     if (instant || K.reduced) { finish(state); return; }
     // The picture may have moved if the window was resized while it was open.
     var box = state.img.getBoundingClientRect();
+    // The original comes back underneath while the copy flies onto it and fades out at the end, so
+    // its border and shadow fade in instead of appearing when the copy is removed.
+    state.img.style.transition = 'none';
+    state.img.style.opacity = '0';
+    state.img.style.visibility = '';
+    state.img.getBoundingClientRect();
+    state.img.style.transition = 'opacity ' + CLOSE_MS + 'ms ease';
+    state.img.style.opacity = '1';
     state.overlay.classList.add('katsa-zoom--closing');
     state.overlay.classList.remove('katsa-zoom--open');
     state.clone.classList.remove('katsa-zoom__image--zoomed');

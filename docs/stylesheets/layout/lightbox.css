@@ -31,6 +31,8 @@
 /* Closing: the shadow fades with the flight instead of vanishing when the copy is removed. */
 .katsa-zoom--closing .katsa-zoom__image {
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0);
+  opacity: 0;
+  transition: transform 0.34s cubic-bezier(0.2, 0.75, 0.2, 1), box-shadow 0.34s ease, opacity 0.14s ease 0.2s;
 }
 
 .katsa-zoom__image {
