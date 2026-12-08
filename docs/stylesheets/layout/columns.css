@@ -60,6 +60,14 @@
   transition: color 0.25s ease, opacity 0.25s ease;
 }
 
+/* A group's own title inside its list is the back button of the phone drawer. On a wide screen it
+   has no use, and while the group unfolds it can show up as a small stub next to the arrow. */
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary .md-nav__item--nested > .md-nav > .md-nav__title {
+    display: none !important;
+  }
+}
+
 /* Left column: one chapter open at a time, with room between the groups. */
 .md-nav--primary > .md-nav__list > .md-nav__item {
   margin-top: 0.4rem;
