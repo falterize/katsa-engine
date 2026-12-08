@@ -95,7 +95,14 @@ function Tests:draw()
                 + math.abs(drawn[12] - actual[12])
             if gap > 0.5 then
                 self.bad = self.bad + 1
-                print(('STALE run %d frame %d: %s drawn %.2f m off'):format(self.run, frame, object.name, gap))
+                print(
+                    ('STALE run %d frame %d: %s drawn %.2f m off'):format(
+                        self.run,
+                        frame,
+                        object.name,
+                        gap
+                    )
+                )
             end
         end
     end
