@@ -13,7 +13,7 @@ Shader files are used by two nodes:
 | `Shader3D` | `spatial` | 3D meshes, decals, particles, beams and trails in its subtree |
 | `Shader2D` | `canvas_item` | the interface pixels (and optionally the 3D render) inside its rectangle |
 
-`sky` and `fog` shader types do not exist yet.
+The `sky` and `fog` shader types are described in their own sections below.
 
 ## A first shader
 

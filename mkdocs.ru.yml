@@ -136,7 +136,7 @@ nav:
         - 'Проекция Camera3D': guides/rendering/camera3D.md
         - 'Katsa v83 — общие направленные источники света и отладка физики': guides/rendering/lighting.md
       - 'Шейдеры и эффекты':
-        - 'Shaders': guides/rendering/shaders.md
+        - 'Шейдеры': guides/rendering/shaders.md
         - 'SurfaceUI и Decal': guides/rendering/surfaces.md
         - 'Постобработка': guides/rendering/postProcessing.md
         - 'Beam3D и Trail3D': guides/rendering/ribbons.md
