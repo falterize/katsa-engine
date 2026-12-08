@@ -264,6 +264,9 @@
     var t = now / 1000;
     if (!canvas.isConnected || !sheet.isConnected || !root.classList.contains('katsa-live')) { ensure(); }
     paintPage();
+    // The browser puts a reloaded page back where it was after this script has started, and that
+    // does not always raise a scroll event, so the position is read on every frame.
+    scrollY = window.pageYOffset;
     var isDark = dark();
     pointer.sx += (pointer.x - pointer.sx) * 0.05;
     pointer.sy += (pointer.y - pointer.sy) * 0.05;
@@ -354,6 +357,8 @@
     retheme(first);
     window.addEventListener('resize', resize);
     window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('load', update);
+    window.addEventListener('pageshow', update);
     window.addEventListener('pointermove', function (e) {
       pointer.x = e.clientX / width - 0.5; pointer.y = e.clientY / height - 0.5;
     }, { passive: true });

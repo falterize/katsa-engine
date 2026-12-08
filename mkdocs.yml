@@ -58,7 +58,7 @@ extra_javascript:
   - javascripts/navigation/anchors.js?v=ae547072
   - javascripts/navigation/top.js?v=a5757f52
   - javascripts/media/lightbox.js?v=4365944c
-  - javascripts/background/ambient.js?v=e2a12075
+  - javascripts/background/ambient.js?v=59aa0ce5
   - javascripts/diagrams/theme.js?v=221b79b6
 markdown_extensions:
   - admonition
