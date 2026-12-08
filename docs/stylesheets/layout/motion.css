@@ -26,8 +26,10 @@ html[data-katsa-phase="out"] .md-main {
   pointer-events: none;
 }
 
-/* The slide must not add a horizontal scrollbar. */
-body {
+/* The slide must not add a horizontal scrollbar. Only while it plays: a clip on the body all the
+   time made the browser treat the whole page as one clipped layer, and text flashed away while
+   scrolling fast. */
+html[data-katsa-phase] body {
   overflow-x: clip;
 }
 

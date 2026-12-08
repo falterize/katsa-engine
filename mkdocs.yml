@@ -46,7 +46,7 @@ extra_css:
   - stylesheets/theme/surfaces.css?v=4d6c398b
   - stylesheets/theme/buttons.css?v=2532c74e
   - stylesheets/layout/columns.css?v=68eac50e
-  - stylesheets/layout/motion.css?v=b270b2e9
+  - stylesheets/layout/motion.css?v=c945a295
   - stylesheets/layout/topButton.css?v=c3232978
   - stylesheets/layout/lightbox.css?v=410e4dd1
   - stylesheets/pages/home.css?v=64c545cf
