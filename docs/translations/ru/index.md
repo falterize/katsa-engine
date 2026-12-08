@@ -161,9 +161,9 @@ manager:pop()                      -- back to the scene below
 
     Физика 2D и 3D, коллайдеры, связи и бэкенды.
 
-    [2D physics and Camera2D](guides/physics/physics2D.md)  
+    [2D-физика и Camera2D](guides/physics/physics2D.md)  
     [2D and 3D particles](guides/physics/particles2D.md)  
-    [3D physics backends](guides/physics/backends.md)  
+    [3D-бэкенды физики](guides/physics/backends.md)  
 
 -   :material-creation: **Частицы и звук**
 

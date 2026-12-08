@@ -161,11 +161,11 @@ nav:
         - 'Ragdoll': guides/animation/ragdoll.md
     - 'Физика':
       - 'Физика 2D':
-        - '2D physics and Camera2D': guides/physics/physics2D.md
+        - '2D-физика и Camera2D': guides/physics/physics2D.md
         - '2D and 3D particles': guides/physics/particles2D.md
       - 'Физика 3D':
-        - '3D physics backends': guides/physics/backends.md
-        - 'Collider3D and attachment constraints': guides/physics/collidersConstraints.md
+        - '3D-бэкенды физики': guides/physics/backends.md
+        - 'Collider3D и ограничения по креплениям': guides/physics/collidersConstraints.md
         - 'Parallel physics': guides/physics/parallel.md
       - 'Общее для 2D и 3D':
         - 'Hierarchy, UI and physics': guides/physics/nodesPhysics.md
