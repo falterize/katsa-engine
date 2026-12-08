@@ -203,7 +203,7 @@ manager:pop()                      -- back to the scene below
 
     [Редактор Workspace](guides/editor/workspace.md)  
     [Level editor scene (`levelEditor`, v108.9)](guides/development/levelEditor.md)  
-    [Plugins](guides/development/plugins.md)  
+    [Плагины](guides/development/plugins.md)  
 
 </div>
 
