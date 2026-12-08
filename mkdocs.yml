@@ -44,12 +44,12 @@ theme:
     - content.code.copy
 extra_css:
   - stylesheets/theme/palette.css?v=517b9b4c
-  - stylesheets/theme/surfaces.css?v=887ac685
+  - stylesheets/theme/surfaces.css?v=a16bc816
   - stylesheets/theme/buttons.css?v=083e4fbb
   - stylesheets/layout/columns.css?v=2f3523b4
   - stylesheets/layout/motion.css?v=b270b2e9
   - stylesheets/layout/topButton.css?v=c3232978
-  - stylesheets/layout/lightbox.css?v=88390ff7
+  - stylesheets/layout/lightbox.css?v=bbc66c5c
   - stylesheets/pages/home.css?v=64c545cf
 extra_javascript:
   - javascripts/core/page.js?v=430010f1
@@ -58,7 +58,7 @@ extra_javascript:
   - javascripts/navigation/sidebar.js?v=fa68183f
   - javascripts/navigation/anchors.js?v=ae547072
   - javascripts/navigation/top.js?v=a5757f52
-  - javascripts/media/lightbox.js?v=b534eb6b
+  - javascripts/media/lightbox.js?v=aaa99952
   - javascripts/background/ambient.js?v=e2a12075
   - javascripts/diagrams/theme.js?v=221b79b6
 markdown_extensions:

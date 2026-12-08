@@ -55,7 +55,6 @@
     overlay.appendChild(clone);
     overlay.appendChild(button);
     document.body.appendChild(overlay);
-    document.documentElement.classList.add('katsa-zooming');
     img.style.visibility = 'hidden';
 
     current = { img: img, overlay: overlay, clone: clone, size: size, left: left, top: top, closing: false };
@@ -68,7 +67,6 @@
   function finish(state) {
     state.img.style.visibility = '';
     state.overlay.remove();
-    document.documentElement.classList.remove('katsa-zooming');
     if (current === state) { current = null; }
   }
 
@@ -99,9 +97,20 @@
     if (plain && img.tagName === 'IMG' && zoomable(img)) { open(img); }
   });
 
+  // The page stays where it is while a picture is open, without touching the page's layout (hiding
+  // its scrollbar would reflow the text).
+  function freeze(event) {
+    if (current) { event.preventDefault(); }
+  }
+
+  var SCROLL_KEYS = [' ', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'];
+
   document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape') { close(false); }
+    else if (current && SCROLL_KEYS.indexOf(event.key) !== -1) { event.preventDefault(); }
   });
+  document.addEventListener('wheel', freeze, { passive: false });
+  document.addEventListener('touchmove', freeze, { passive: false });
   window.addEventListener('resize', function () { close(true); });
   K.onPage(function () { close(true); });
 })(window.Katsa);

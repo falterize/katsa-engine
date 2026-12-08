@@ -2,7 +2,7 @@
    the background shows through without hurting the text. */
 .md-header,
 .md-tabs {
-  background-color: rgba(20, 12, 20, 0.72);
+  background-color: rgba(20, 12, 20, 0.92);
   border-bottom: 1px solid var(--md-default-fg-color--lightest);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
