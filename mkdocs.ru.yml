@@ -110,7 +110,7 @@ nav:
       - 'Создание сцен': guides/development/scenes.md
       - 'Узлы, иерархия и жизненный цикл': guides/development/nodeLifecycle.md
       - 'Классы узлов и именование': guides/development/classSystem.md
-      - 'Node authoring and API reference': guides/development/nodeAuthoring.md
+      - 'Создание узлов и справочник API': guides/development/nodeAuthoring.md
       - 'Scenes as prefabs': guides/development/prefabs.md
       - 'Spatial transforms (v45)': guides/development/spatialTransforms.md
       - 'Actors and worker threads': guides/development/actors.md
