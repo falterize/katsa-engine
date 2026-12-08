@@ -11,6 +11,10 @@ local entries = {
         module = 'validation.tests.versions.v109.carsAllocProbe',
         mode = 'default',
     },
+    ['--test-v109.debug.cost'] = {
+        module = 'validation.tests.versions.v109.debugCost',
+        mode = 'default',
+    },
     ['--test-v109.draw'] = { module = 'validation.tests.versions.v109.drawOnly', mode = 'default' },
     ['--test-v109.instancing'] = {
         module = 'validation.tests.versions.v109.instOnly',
