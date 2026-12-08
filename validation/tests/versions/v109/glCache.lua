@@ -127,6 +127,11 @@ vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) {
         not ok and tostring(message):find('Invalid vertex attribute step: sideways', 1, true),
         'A wrong attribute step keeps its error message'
     )
+
+    -- Closing an extra window waits for queued GL work first (llvmpipe threads still draw into it).
+    local window = katsa.window.create(64, 48, { title = 'Settle' })
+    katsa.graphics.rectangle('fill', 0, 0, 8, 8)
+    self:check(pcall(window.close, window), 'An extra window closes right after drawing')
 end
 
 return Module

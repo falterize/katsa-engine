@@ -559,6 +559,19 @@ return function(Platform, K)
         end
     end
 
+    -- Waits for the GL work queued on the shared context. Software rasterizers (llvmpipe) draw on
+    -- worker threads that still write to the window's surface; destroying the window before they
+    -- are done frees memory under them and crashes the process, sometimes only at exit.
+    function Platform:settle()
+        if self.glFinish == nil then
+            local address = self:getProcAddress('glFinish')
+            self.glFinish = address ~= nil and ffi.cast('void (*)(void)', address) or false
+        end
+        if self.glFinish then
+            self.glFinish()
+        end
+    end
+
     -- Destroys an SDL window that no record owns any more. Each step is logged (silently, in the
     -- history and the log file): a freeze while closing windows shows which call it stopped in.
     local function destroyRaw(self, raw, id)
@@ -569,6 +582,7 @@ return function(Platform, K)
         end
         log('window ' .. tostring(id) .. ': context to main')
         sdl.SDL_GL_MakeCurrent(main, self.context)
+        self:settle()
         local aimed = self.window
         self.window = raw
         self:forgetContentScale()

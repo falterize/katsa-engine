@@ -645,6 +645,7 @@ end
 
 function Platform:close()
     if self.context then
+        self:settle()
         self.sdl.SDL_GL_DeleteContext(self.context)
         self.context = nil
     end
