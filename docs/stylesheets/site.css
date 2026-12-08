@@ -82,7 +82,7 @@
 /* Home page: hero and screenshots. */
 .hero {
   text-align: center;
-  padding: 1.5rem 0 1rem;
+  padding: 4rem 1rem 2rem;
 }
 
 .hero h1 {
@@ -107,18 +107,6 @@
   font-size: 0.7rem;
   color: var(--md-accent-fg-color);
   font-weight: 700;
-}
-
-.hero .hero-shot {
-  display: block;
-  width: 100%;
-  max-width: 960px;
-  margin-left: auto;
-  margin-right: auto;
-  margin-top: 1.2rem;
-  border-radius: 18px;
-  border: 1px solid var(--md-default-fg-color--lightest);
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
 }
 
 .shots {
@@ -183,63 +171,95 @@
   filter: brightness(1.12);
 }
 
-/* Hero background: a drifting grid and three soft orbs, drawn with CSS only. */
-.hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border-radius: 24px;
-  padding: 3rem 1rem 1.5rem;
+/* The page itself is transparent: javascripts/ambient.js paints the living background behind it. */
+html {
+  background: var(--md-default-bg-color);
 }
 
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: -50% -10%;
-  z-index: -2;
-  background-image:
-    linear-gradient(var(--md-default-fg-color--lightest) 1px, transparent 1px),
-    linear-gradient(90deg, var(--md-default-fg-color--lightest) 1px, transparent 1px);
-  background-size: 44px 44px;
-  transform: perspective(500px) rotateX(58deg) translateY(0);
-  transform-origin: 50% 40%;
-  -webkit-mask-image: radial-gradient(ellipse at 50% 35%, #000 10%, transparent 62%);
-  mask-image: radial-gradient(ellipse at 50% 35%, #000 10%, transparent 62%);
-  animation: katsa-grid 6s linear infinite;
+.katsa-live body,
+.katsa-live .md-container,
+.katsa-live .md-main {
+  background: transparent;
 }
 
-.hero::after {
-  content: '';
-  position: absolute;
+.katsa-ambient {
+  position: fixed;
   inset: 0;
   z-index: -1;
-  background:
-    radial-gradient(circle at 18% 28%, var(--katsa-a) 0, transparent 22%),
-    radial-gradient(circle at 82% 22%, var(--katsa-c) 0, transparent 24%),
-    radial-gradient(circle at 55% 78%, var(--katsa-b) 0, transparent 20%);
-  opacity: 0.32;
-  filter: blur(46px);
-  background-size: 130% 130%;
-  animation: katsa-orbs 16s ease-in-out infinite alternate;
+  pointer-events: none;
 }
 
-[data-md-color-scheme="default"] .hero::after {
-  opacity: 0.22;
+.md-header,
+.md-tabs {
+  background-color: rgba(20, 12, 20, 0.72);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
 }
 
-@keyframes katsa-grid {
-  to { background-position: 0 44px; }
+.md-typeset .grid.cards > ul > li,
+.md-typeset details,
+.md-typeset .admonition {
+  background-color: color-mix(in srgb, var(--md-default-bg-color) 72%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
 
-@keyframes katsa-orbs {
-  0% { background-position: 0% 0%; transform: scale(1); }
-  50% { background-position: 60% 30%; transform: scale(1.06); }
-  100% { background-position: 100% 70%; transform: scale(1); }
+/* Cards and sections rise into view as the page scrolls. */
+.katsa-live .md-typeset .grid.cards > ul > li,
+.katsa-live .md-typeset .shots picture {
+  animation: katsa-rise 0.7s ease both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 45%;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero::before,
-  .hero::after {
-    animation: none;
-  }
+@keyframes katsa-rise {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Collapsible blocks written as <details> in the guides. */
+.md-typeset details {
+  border-radius: 12px;
+}
+
+.md-typeset details > summary {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.md-typeset details > :last-child {
+  margin-bottom: 0.8rem;
+}
+
+/* Buttons: visible at rest, no stuck highlight after a click or after coming back to the page. */
+.md-typeset .md-button {
+  color: var(--md-default-fg-color);
+  background: transparent;
+  border: 1.5px solid var(--md-default-fg-color--light);
+  font-weight: 600;
+}
+
+.md-typeset .md-button:hover,
+.md-typeset .md-button:focus-visible {
+  color: #fff;
+  background: linear-gradient(90deg, var(--katsa-a), var(--katsa-b));
+  border-color: transparent;
+}
+
+.md-typeset .md-button:focus:not(:hover):not(:focus-visible),
+.md-typeset .md-button:active:not(:hover) {
+  color: var(--md-default-fg-color);
+  background: transparent;
+  border-color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .md-button--primary,
+.md-typeset .md-button--primary:focus:not(:hover):not(:focus-visible) {
+  color: #fff;
+  background: linear-gradient(90deg, var(--katsa-a), var(--katsa-b));
+  border-color: transparent;
+}
+
+.md-typeset .md-button--primary:hover {
+  filter: brightness(1.12);
 }

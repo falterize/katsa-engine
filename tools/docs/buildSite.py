@@ -72,6 +72,8 @@ def head(theme):
     ]
     if material:
         lines += [
+            '  logo: images/logo.png',
+            '  favicon: images/favicon.png',
             '  palette:',
             '    - media: "(prefers-color-scheme: light)"',
             '      scheme: default',
@@ -101,6 +103,7 @@ def head(theme):
         '  - stylesheets/site.css',
         'extra_javascript:',
         '  - javascripts/diagramTheme.js',
+        '  - javascripts/ambient.js',
         'markdown_extensions:',
         '  - admonition',
         '  - attr_list',
@@ -197,8 +200,6 @@ def hero(material):
         '[Get started](book/projects.md){ .md-button .md-button--primary }',
         '[How it fits together](architecture.md){ .md-button }',
         '[GitHub](%s){ .md-button }' % REPO, '',
-        '<video class="hero-shot" autoplay loop muted playsinline '
-        'src="images/showcase.mp4"></video>',
         '', '</div>', '',
     ]
     return out

@@ -16,6 +16,8 @@ hooks:
   - tools/docs/siteHooks.py
 theme:
   name: material
+  logo: images/logo.png
+  favicon: images/favicon.png
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
@@ -43,6 +45,7 @@ extra_css:
   - stylesheets/site.css
 extra_javascript:
   - javascripts/diagramTheme.js
+  - javascripts/ambient.js
 markdown_extensions:
   - admonition
   - attr_list

@@ -3,8 +3,6 @@
 
 A Lua 2D and 3D engine and interactive example collection on its own LuaJIT + OpenGL runtime (earlier versions used LÖVE as a wrapper): scene nodes, materials, lighting, shadows, animation, Box2D/Jolt/Oimo physics, particles, audio and 2D/world-space UI. Workspace provides runtime inspection and editing; scenes are authored in code.
 
-<p align="center"><img src="docs/images/showcase.gif" alt="The showcase example scene: glossy spheres, light and particles in crimson, magenta and violet" width="720"></p>
-
 [![Discord](https://img.shields.io/discord/1301209073454420060?color=5865F2&logo=discord&logoColor=white&label=Discord)](https://discord.gg/Vf4uXGPfRa)
 <!-- [![Release](https://img.shields.io/github/v/release/falterize/katsa-engine?label=Download&color=2ea44f)](https://github.com/falterize/katsa-engine/releases/latest) -->
 

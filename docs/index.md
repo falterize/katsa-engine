@@ -18,7 +18,6 @@ Katsa runs on its own **LuaJIT and OpenGL** runtime. Scenes are trees of nodes, 
 [How it fits together](architecture.md){ .md-button }
 [GitHub](https://github.com/falterize/katsa-engine){ .md-button }
 
-<video class="hero-shot" autoplay loop muted playsinline src="images/showcase.mp4"></video>
 
 </div>
 
