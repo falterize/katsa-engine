@@ -107,7 +107,7 @@ nav:
       - 'Соглашения проекта': guides/architecture/conventions.md
       - 'Архитектура проекта': architecture.md
     - 'Сцены и узлы':
-      - 'Scene authoring': guides/development/scenes.md
+      - 'Создание сцен': guides/development/scenes.md
       - 'Узлы, иерархия и жизненный цикл': guides/development/nodeLifecycle.md
       - 'Классы узлов и именование': guides/development/classSystem.md
       - 'Node authoring and API reference': guides/development/nodeAuthoring.md
