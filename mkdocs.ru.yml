@@ -199,13 +199,13 @@ nav:
         - 'Консоль, логи и отчёты о сбоях': guides/development/console.md
         - 'Настройки отладки и отчёты об ошибках': guides/development/debugging.md
         - 'Горячая перезагрузка': guides/development/hotReload.md
-        - 'Statistics and history': guides/development/statistics.md
-        - 'Runtime performance': guides/development/performance.md
+        - 'Статистика и история': guides/development/statistics.md
+        - 'Производительность времени выполнения': guides/development/performance.md
         - 'Бенчмарк устройства': guides/development/deviceBench.md
         - 'Profiling and budgets': guides/performance/profiling.md
       - 'Тестирование':
         - 'Testing and build verification': guides/development/testing.md
-        - 'Repeatable validation': guides/development/validation.md
+        - 'Повторяемая валидация': guides/development/validation.md
   - 'Справочник':
     - 'Справочник узлов':
       - 'Справочник узлов': reference/nodes/README.md
