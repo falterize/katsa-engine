@@ -101,12 +101,36 @@
   background-color: transparent;
 }
 
-/* The arrow is a mask over a rounded box. While it turns, the browser moves it to its own layer and
-   the rounded corners of that box can show next to the arrow as a thin stripe, from the first
-   degree on. The mask alone gives the arrow its shape, so the box stays square. */
-.md-sidebar .md-nav__icon,
-.md-sidebar .md-nav__icon:after {
+/* A group's arrow is drawn with two borders instead of the theme's mask image. A masked box that
+   turns showed a thin stripe beside the arrow (it turned with the arrow, so it belongs to the
+   mask's own edge); borders have no such edge and keep their shape at every angle. The state
+   selector is the theme's own, so the turn still follows the open/closed toggle. */
+.md-sidebar .md-nav__link .md-nav__icon {
+  position: relative;
+}
+
+.md-sidebar .md-nav__link .md-nav__icon:after,
+.md-sidebar .md-nav__item--nested .md-nav__toggle:checked ~ .md-nav__link .md-nav__icon:after,
+.md-sidebar .md-nav__item--nested .md-toggle--indeterminate ~ .md-nav__link .md-nav__icon:after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: 0.42rem;
+  height: 0.42rem;
+  margin: -0.21rem 0 0 -0.21rem;
+  background: none;
+  border: 0 solid currentcolor;
+  border-width: 0 2px 2px 0;
   border-radius: 0;
+  -webkit-mask: none;
+  mask: none;
+  transform: translateX(-0.1rem) rotate(-45deg);
+}
+
+.md-sidebar .md-nav__item--nested .md-nav__toggle:checked ~ .md-nav__link .md-nav__icon:after,
+.md-sidebar .md-nav__item--nested .md-toggle--indeterminate ~ .md-nav__link .md-nav__icon:after {
+  transform: translateY(-0.1rem) rotate(45deg);
 }
 
 .md-nav__item .md-nav__link--active {
