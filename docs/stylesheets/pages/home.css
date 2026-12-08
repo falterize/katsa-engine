@@ -46,12 +46,12 @@
 /* Cards and diagrams rise into view as the page scrolls. */
 .katsa-live .md-typeset .grid.cards > ul > li,
 .katsa-live .md-typeset .shots picture {
-  animation: katsa-rise 0.7s ease both;
+  animation: katsa-rise linear both;
   animation-timeline: view();
-  animation-range: entry 0% entry 45%;
+  animation-range: entry 0% entry 30%;
 }
 
 @keyframes katsa-rise {
-  from { opacity: 0; transform: translateY(26px); }
+  from { opacity: 0.55; transform: translateY(14px); }
   to { opacity: 1; transform: none; }
 }

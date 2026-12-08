@@ -50,7 +50,7 @@ extra_css:
   - stylesheets/layout/motion.css?v=c945a295
   - stylesheets/layout/topButton.css?v=c3232978
   - stylesheets/layout/lightbox.css?v=410e4dd1
-  - stylesheets/pages/home.css?v=64c545cf
+  - stylesheets/pages/home.css?v=f132aa7f
 extra_javascript:
   - javascripts/core/page.js?v=430010f1
   - javascripts/core/links.js?v=529595e4
@@ -60,7 +60,7 @@ extra_javascript:
   - javascripts/navigation/anchors.js?v=ae547072
   - javascripts/navigation/top.js?v=a5757f52
   - javascripts/media/lightbox.js?v=4365944c
-  - javascripts/background/ambient.js?v=30469b5a
+  - javascripts/background/ambient.js?v=668a5662
   - javascripts/diagrams/theme.js?v=221b79b6
 markdown_extensions:
   - admonition

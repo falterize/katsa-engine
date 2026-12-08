@@ -265,16 +265,24 @@
   // being scrolled fast, the page itself (bars, text) is what flashes or goes missing.
   var FRAME_MS = 32;
   var lastDraw = 0;
+  // What the shapes follow is not the scroll position itself but a smoothed copy of it, so wheel
+  // steps (which jump by a hundred pixels at once) become a glide. While that copy is still
+  // catching up the background is drawn at the full display rate; at rest it drops to 30 a second.
+  var shownY = null;
 
   function frame(now) {
-    if (now - lastDraw < FRAME_MS && !still) { requestAnimationFrame(frame); return; }
+    var moving = shownY !== null && Math.abs(window.pageYOffset - shownY) > 0.4;
+    if (now - lastDraw < (moving ? 0 : FRAME_MS) && !still) { requestAnimationFrame(frame); return; }
+    var dt = Math.min((now - lastDraw) / 1000, 0.1);
     lastDraw = now;
     var t = now / 1000;
     if (!canvas.isConnected || !sheet.isConnected || !root.classList.contains('katsa-live')) { ensure(); }
     paintPage();
     // The browser puts a reloaded page back where it was after this script has started, and that
     // does not always raise a scroll event, so the position is read on every frame.
-    scrollY = window.pageYOffset;
+    if (shownY === null || still) { shownY = window.pageYOffset; }
+    else { shownY += (window.pageYOffset - shownY) * (1 - Math.exp(-dt * 12)); }
+    scrollY = shownY;
     var isDark = dark();
     pointer.sx += (pointer.x - pointer.sx) * 0.05;
     pointer.sy += (pointer.y - pointer.sy) * 0.05;
@@ -299,9 +307,9 @@
     ctx.lineWidth = 1.4;
     for (var s = shapes.length - 1; s >= 0; s--) {
       var sh = shapes[s];
-      sh.alpha += (sh.goal - sh.alpha) * 0.04;
+      sh.alpha += (sh.goal - sh.alpha) * (1 - Math.exp(-dt * 2.4));
       if (sh.goal === 0 && sh.alpha < 0.01) { shapes.splice(s, 1); continue; }
-      sh.angle += sh.spin * 0.012;
+      sh.angle += sh.spin * 0.72 * dt;
       var px = sh.x * width + Math.sin(t * 0.3 + sh.phase) * 14 + pointer.sx * 30 * sh.depth;
       var py = ((sh.y * height - scrollY * sh.depth * 0.5) % (height * 2.2) + height * 2.2) % (height * 2.2) - height * 0.6;
       var col = colors[sh.color];
