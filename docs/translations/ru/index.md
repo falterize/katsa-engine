@@ -141,9 +141,9 @@ manager:pop()                      -- back to the scene below
 
     Камеры, свет, тени, шейдеры, поверхности и качество рендера.
 
-    [Render quality](guides/rendering/renderQuality.md)  
-    [Camera3D projection](guides/rendering/camera3D.md)  
-    [Katsa v83 — Shared directional lights and physics debug](guides/rendering/lighting.md)  
+    [Качество рендера](guides/rendering/renderQuality.md)  
+    [Проекция Camera3D](guides/rendering/camera3D.md)  
+    [Katsa v83 — общие направленные источники света и отладка физики](guides/rendering/lighting.md)  
 
 -   :material-human-handsup: **Модели и анимация**
 
