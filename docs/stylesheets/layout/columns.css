@@ -93,6 +93,14 @@
   color: var(--md-accent-fg-color);
 }
 
+/* The theme paints a round highlight behind a group's arrow while the pointer is on it. Next to the
+   arrow it reads as a stray stripe (its edge) and fades in halfway through the turn, so the arrow
+   turning pink is the only hover feedback. */
+.md-sidebar .md-nav__icon,
+.md-sidebar .md-nav__icon:hover {
+  background-color: transparent;
+}
+
 .md-nav__item .md-nav__link--active {
   font-weight: 600;
   color: var(--md-accent-fg-color);
