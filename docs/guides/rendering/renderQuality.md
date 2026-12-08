@@ -100,5 +100,5 @@ use the `lightDetach` uniform (1 - influence) to blend toward the flat colour.
 ---
 **Katsa book** · chapter 4, Rendering · page 1 of 11
 
-[← TileMap](../ui/tileMap.md) · [Contents](../../book/README.md) · [Camera3D projection →](camera3D.md)
+[← UIStyler plugin](../ui/uiStyler.md) · [Contents](../../book/README.md) · [Camera3D projection →](camera3D.md)
 <!-- /book:nav -->

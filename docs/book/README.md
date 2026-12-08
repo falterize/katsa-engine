@@ -40,11 +40,11 @@ Layout, text, images, scrolling, styling and world-space UI.
 3. [Text rendering](../guides/ui/textRendering.md)
 4. [TextBox](../guides/ui/textBox.md)
 5. [ScrollFrame](../guides/ui/scrolling.md)
-6. [UI modifiers](../guides/ui/uiModifiers.md)
-7. [UIStyler plugin](../guides/ui/uiStyler.md)
+6. [TileMap](../guides/ui/tileMap.md)
+7. [VideoFrame](../guides/ui/video.md)
 8. [Independent worlds and ViewportFrame](../guides/ui/viewportFrame.md)
-9. [VideoFrame](../guides/ui/video.md)
-10. [TileMap](../guides/ui/tileMap.md)
+9. [UI modifiers](../guides/ui/uiModifiers.md)
+10. [UIStyler plugin](../guides/ui/uiStyler.md)
 
 ## 4. Rendering
 
@@ -83,14 +83,14 @@ Import models, play animations, blend them and solve inverse kinematics.
 2D and 3D physics, colliders, constraints and backends.
 
 1. [2D physics and Camera2D](../guides/physics/physics2D.md)
-2. [Hierarchy, UI and physics](../guides/physics/nodesPhysics.md)
-3. [Collider3D and attachment constraints](../guides/physics/collidersConstraints.md)
-4. [Editable and image-derived collision geometry](../guides/physics/pointColliders.md)
-5. [Collision levels](../guides/physics/collisionLevels.md)
-6. [Reaching the physics of a node](../guides/physics/nodeAccess.md)
-7. [3D physics backends](../guides/physics/backends.md)
-8. [Parallel physics](../guides/physics/parallel.md)
-9. [2D and 3D particles](../guides/physics/particles2D.md)
+2. [2D and 3D particles](../guides/physics/particles2D.md)
+3. [3D physics backends](../guides/physics/backends.md)
+4. [Collider3D and attachment constraints](../guides/physics/collidersConstraints.md)
+5. [Parallel physics](../guides/physics/parallel.md)
+6. [Hierarchy, UI and physics](../guides/physics/nodesPhysics.md)
+7. [Editable and image-derived collision geometry](../guides/physics/pointColliders.md)
+8. [Collision levels](../guides/physics/collisionLevels.md)
+9. [Reaching the physics of a node](../guides/physics/nodeAccess.md)
 
 ## 7. Particles and audio
 
@@ -187,7 +187,7 @@ Every function of the katsa.* runtime API, by module.
 24. [katsa.timer](../reference/api/timer.md)
 25. [katsa.window](../reference/api/window.md)
 
-## 13. Reference
+## 13. Notes and limits
 
 Saved data, platform layer, conventions, limits and licenses.
 

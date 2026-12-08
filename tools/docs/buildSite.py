@@ -38,7 +38,7 @@ TABS = [
     ('Getting started', ['First steps', 'Scenes and nodes']),
     ('Engine guides', ['User interface', 'Rendering', 'Models and animation', 'Physics',
                        'Particles and audio', 'Input', 'Multiplayer', 'Tools and workflow']),
-    ('Reference', ['Node reference', 'API reference', 'Reference']),
+    ('Reference', ['Node reference', 'API reference', 'Notes and limits']),
 ]
 # Folders of docs/stylesheets by responsibility (the later file wins a tie).
 STYLES = ['theme/palette.css', 'theme/surfaces.css', 'theme/buttons.css', 'layout/columns.css',
@@ -54,7 +54,7 @@ ICONS = {
     'Rendering': 'cube-scan', 'Models and animation': 'human-handsup', 'Physics': 'atom',
     'Particles and audio': 'creation', 'Input': 'gamepad-variant', 'Multiplayer': 'lan-connect',
     'Tools and workflow': 'tools', 'Node reference': 'file-tree', 'API reference': 'api',
-    'Reference': 'book-open-variant',
+    'Notes and limits': 'book-open-variant',
 }
 
 
@@ -192,14 +192,34 @@ def page_title(page, code, tr):
     return tr(buildBook.title_of(os.path.join(ROOT, page)))
 
 
+def grouped(chapter):
+    """A chapter's pages as [(group title or None, pages)]. `groups` in book.json lists the group
+    titles and page counts in order; a chapter without it is one flat list."""
+    groups = chapter.get('groups')
+    if not groups:
+        return [(None, chapter['pages'])]
+    if sum(group['count'] for group in groups) != len(chapter['pages']):
+        raise SystemExit('chapter %s: group counts do not add up to its pages' % chapter['title'])
+    out, start = [], 0
+    for group in groups:
+        out.append((group['title'], chapter['pages'][start:start + group['count']]))
+        start += group['count']
+    return out
+
+
 def nav(book, code, tr):
     out = ['nav:', '  - %s: index.md' % quote(tr('Home'))]
     for tab, chapters in chapters_by_tab(book):
         out.append('  - %s:' % quote(tr(tab)))
         for chapter in chapters:
             out.append('    - %s:' % quote(tr(chapter['title'])))
-            for page in chapter['pages']:
-                out.append('      - %s: %s' % (quote(page_title(page, code, tr)), page[len('docs/'):]))
+            for group, pages in grouped(chapter):
+                indent = '      '
+                if group:
+                    out.append('%s- %s:' % (indent, quote(tr(group))))
+                    indent += '  '
+                for page in pages:
+                    out.append('%s- %s: %s' % (indent, quote(page_title(page, code, tr)), page[len('docs/'):]))
     out.append('  - %s:' % quote(tr('Project')))
     for title, page in PROJECT_PAGES:
         out.append('    - %s: %s' % (quote(page_title(page, code, tr)), page[len('docs/'):]))

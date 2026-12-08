@@ -61,5 +61,20 @@
   "A scene factory receives the manager and returns a table with optional hooks.": "Фабрика сцены получает менеджер и возвращает таблицу с необязательными обработчиками.",
   "More in the framework guide": "Подробнее в руководстве по фреймворку",
   "Browse the documentation": "Обзор документации",
-  "The Russian translation is an early version and may be inaccurate; when in doubt, use the English text.": "Русский перевод — ранняя версия и может быть неточным; если сомневаетесь, смотрите английский текст."
+  "The Russian translation is an early version and may be inaccurate; when in doubt, use the English text.": "Русский перевод — ранняя версия и может быть неточным; если сомневаетесь, смотрите английский текст.",
+  "Notes and limits": "Заметки и ограничения",
+  "Layout and images": "Раскладка и изображения",
+  "Widgets": "Виджеты",
+  "Styling": "Стили",
+  "Cameras and lighting": "Камеры и свет",
+  "Shaders and effects": "Шейдеры и эффекты",
+  "Performance and platforms": "Производительность и платформы",
+  "Models": "Модели",
+  "Animation": "Анимация",
+  "2D physics": "Физика 2D",
+  "3D physics": "Физика 3D",
+  "Shared by 2D and 3D": "Общее для 2D и 3D",
+  "Editors and plugins": "Редакторы и плагины",
+  "Diagnostics": "Диагностика",
+  "Testing": "Тестирование"
 }

@@ -162,8 +162,8 @@ manager:pop()                      -- back to the scene below
     Физика 2D и 3D, коллайдеры, связи и бэкенды.
 
     [2D physics and Camera2D](guides/physics/physics2D.md)  
-    [Hierarchy, UI and physics](guides/physics/nodesPhysics.md)  
-    [Collider3D and attachment constraints](guides/physics/collidersConstraints.md)  
+    [2D and 3D particles](guides/physics/particles2D.md)  
+    [3D physics backends](guides/physics/backends.md)  
 
 -   :material-creation: **Частицы и звук**
 
@@ -231,7 +231,7 @@ manager:pop()                      -- back to the scene below
     [katsa.app](reference/api/app.md)  
     [katsa.audio](reference/api/audio.md)  
 
--   :material-book-open-variant: **Справочник**
+-   :material-book-open-variant: **Заметки и ограничения**
 
     ---
 

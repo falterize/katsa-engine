@@ -87,5 +87,5 @@ local particles retain the last support pose. Adornee never reparents the node.
 ---
 **Katsa book** · chapter 3, User interface · page 8 of 10
 
-[← UIStyler plugin](uiStyler.md) · [Contents](../../book/README.md) · [VideoFrame →](video.md)
+[← VideoFrame](video.md) · [Contents](../../book/README.md) · [UI modifiers →](uiModifiers.md)
 <!-- /book:nav -->

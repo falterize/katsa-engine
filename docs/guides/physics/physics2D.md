@@ -445,5 +445,5 @@ World2D timeScale. Disable `interpolate` to follow the raw solver pose.
 ---
 **Katsa book** · chapter 6, Physics · page 1 of 9
 
-[← Ragdoll](../animation/ragdoll.md) · [Contents](../../book/README.md) · [Hierarchy, UI and physics →](nodesPhysics.md)
+[← Ragdoll](../animation/ragdoll.md) · [Contents](../../book/README.md) · [2D and 3D particles →](particles2D.md)
 <!-- /book:nav -->

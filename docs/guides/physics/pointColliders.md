@@ -163,7 +163,7 @@ introduced by these methods.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 6, Physics · page 4 of 9
+**Katsa book** · chapter 6, Physics · page 7 of 9
 
-[← Collider3D and attachment constraints](collidersConstraints.md) · [Contents](../../book/README.md) · [Collision levels →](collisionLevels.md)
+[← Hierarchy, UI and physics](nodesPhysics.md) · [Contents](../../book/README.md) · [Collision levels →](collisionLevels.md)
 <!-- /book:nav -->

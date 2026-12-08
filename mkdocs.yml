@@ -47,7 +47,7 @@ extra_css:
   - stylesheets/theme/palette.css?v=517b9b4c
   - stylesheets/theme/surfaces.css?v=ca54932c
   - stylesheets/theme/buttons.css?v=2532c74e
-  - stylesheets/layout/columns.css?v=68eac50e
+  - stylesheets/layout/columns.css?v=1487d29f
   - stylesheets/layout/motion.css?v=c945a295
   - stylesheets/layout/topButton.css?v=c3232978
   - stylesheets/layout/lightbox.css?v=410e4dd1
@@ -114,50 +114,61 @@ nav:
       - 'Localization': guides/development/localization.md
   - 'Engine guides':
     - 'User interface':
-      - 'Responsive UI': guides/ui/uiLayout.md
-      - 'Shared image component and viewport resolution': guides/ui/images.md
-      - 'Text rendering': guides/ui/textRendering.md
-      - 'TextBox': guides/ui/textBox.md
-      - 'ScrollFrame': guides/ui/scrolling.md
-      - 'UI modifiers': guides/ui/uiModifiers.md
-      - 'UIStyler plugin': guides/ui/uiStyler.md
-      - 'Independent worlds and ViewportFrame': guides/ui/viewportFrame.md
-      - 'VideoFrame': guides/ui/video.md
-      - 'TileMap': guides/ui/tileMap.md
+      - 'Layout and images':
+        - 'Responsive UI': guides/ui/uiLayout.md
+        - 'Shared image component and viewport resolution': guides/ui/images.md
+        - 'Text rendering': guides/ui/textRendering.md
+      - 'Widgets':
+        - 'TextBox': guides/ui/textBox.md
+        - 'ScrollFrame': guides/ui/scrolling.md
+        - 'TileMap': guides/ui/tileMap.md
+        - 'VideoFrame': guides/ui/video.md
+        - 'Independent worlds and ViewportFrame': guides/ui/viewportFrame.md
+      - 'Styling':
+        - 'UI modifiers': guides/ui/uiModifiers.md
+        - 'UIStyler plugin': guides/ui/uiStyler.md
     - 'Rendering':
-      - 'Render quality': guides/rendering/renderQuality.md
-      - 'Camera3D projection': guides/rendering/camera3D.md
-      - 'Katsa v83 — Shared directional lights and physics debug': guides/rendering/lighting.md
-      - 'Shaders': guides/rendering/shaders.md
-      - 'SurfaceUI and Decal': guides/rendering/surfaces.md
-      - 'Post-processing': guides/rendering/postProcessing.md
-      - 'Beam3D and Trail3D': guides/rendering/ribbons.md
-      - 'Level of detail: LODGroup': guides/rendering/lod.md
-      - 'Instancing': guides/rendering/instancing.md
-      - 'v70 rendering, particles, UI and audio': guides/rendering/particlesShadows.md
-      - 'Android shader link fix — v35 (retained in v36)': guides/rendering/androidShaderFix.md
+      - 'Cameras and lighting':
+        - 'Render quality': guides/rendering/renderQuality.md
+        - 'Camera3D projection': guides/rendering/camera3D.md
+        - 'Katsa v83 — Shared directional lights and physics debug': guides/rendering/lighting.md
+      - 'Shaders and effects':
+        - 'Shaders': guides/rendering/shaders.md
+        - 'SurfaceUI and Decal': guides/rendering/surfaces.md
+        - 'Post-processing': guides/rendering/postProcessing.md
+        - 'Beam3D and Trail3D': guides/rendering/ribbons.md
+      - 'Performance and platforms':
+        - 'Level of detail: LODGroup': guides/rendering/lod.md
+        - 'Instancing': guides/rendering/instancing.md
+        - 'v70 rendering, particles, UI and audio': guides/rendering/particlesShadows.md
+        - 'Android shader link fix — v35 (retained in v36)': guides/rendering/androidShaderFix.md
     - 'Models and animation':
-      - 'Model import': guides/import/modelImport.md
-      - 'Models, opacity and surface materials — v64': guides/import/models.md
-      - 'Hierarchical models and skeleton animation': guides/import/hierarchy.md
-      - 'Blend shapes (Blender Shape Keys)': guides/import/blendShapes.md
-      - 'Mesh skin limits': guides/rendering/skinLimits.md
-      - 'Playing and Enabled': guides/animation/playback.md
-      - 'AnimationTree and retargeting': guides/animation/animationTree.md
-      - 'Ramp and Tween': guides/animation/rampTween.md
-      - 'Smoothing per-tick state': guides/animation/stepValue.md
-      - 'Inverse kinematics (`ik` plugin)': guides/animation/ik.md
-      - 'Ragdoll': guides/animation/ragdoll.md
+      - 'Models':
+        - 'Model import': guides/import/modelImport.md
+        - 'Models, opacity and surface materials — v64': guides/import/models.md
+        - 'Hierarchical models and skeleton animation': guides/import/hierarchy.md
+        - 'Blend shapes (Blender Shape Keys)': guides/import/blendShapes.md
+        - 'Mesh skin limits': guides/rendering/skinLimits.md
+      - 'Animation':
+        - 'Playing and Enabled': guides/animation/playback.md
+        - 'AnimationTree and retargeting': guides/animation/animationTree.md
+        - 'Ramp and Tween': guides/animation/rampTween.md
+        - 'Smoothing per-tick state': guides/animation/stepValue.md
+        - 'Inverse kinematics (`ik` plugin)': guides/animation/ik.md
+        - 'Ragdoll': guides/animation/ragdoll.md
     - 'Physics':
-      - '2D physics and Camera2D': guides/physics/physics2D.md
-      - 'Hierarchy, UI and physics': guides/physics/nodesPhysics.md
-      - 'Collider3D and attachment constraints': guides/physics/collidersConstraints.md
-      - 'Editable and image-derived collision geometry': guides/physics/pointColliders.md
-      - 'Collision levels': guides/physics/collisionLevels.md
-      - 'Reaching the physics of a node': guides/physics/nodeAccess.md
-      - '3D physics backends': guides/physics/backends.md
-      - 'Parallel physics': guides/physics/parallel.md
-      - '2D and 3D particles': guides/physics/particles2D.md
+      - '2D physics':
+        - '2D physics and Camera2D': guides/physics/physics2D.md
+        - '2D and 3D particles': guides/physics/particles2D.md
+      - '3D physics':
+        - '3D physics backends': guides/physics/backends.md
+        - 'Collider3D and attachment constraints': guides/physics/collidersConstraints.md
+        - 'Parallel physics': guides/physics/parallel.md
+      - 'Shared by 2D and 3D':
+        - 'Hierarchy, UI and physics': guides/physics/nodesPhysics.md
+        - 'Editable and image-derived collision geometry': guides/physics/pointColliders.md
+        - 'Collision levels': guides/physics/collisionLevels.md
+        - 'Reaching the physics of a node': guides/physics/nodeAccess.md
     - 'Particles and audio':
       - 'ParticleEmitter3D': guides/particles/api.md
       - 'Particle collisions and lighting': guides/particles/collisionsLighting.md
@@ -176,19 +187,22 @@ nav:
       - 'replicationLab': guides/development/replicationLab.md
       - 'multiplayerCars: the networked sample scene': guides/development/multiplayerCars.md
     - 'Tools and workflow':
-      - 'Workspace editor': guides/editor/workspace.md
-      - 'Level editor scene (`levelEditor`, v108.9)': guides/development/levelEditor.md
-      - 'Plugins': guides/development/plugins.md
-      - 'ImGui plugin': guides/development/imgui.md
-      - 'Console, logs and crash reports': guides/development/console.md
-      - 'Debug settings and error reports': guides/development/debugging.md
-      - 'Hot reload': guides/development/hotReload.md
-      - 'Statistics and history': guides/development/statistics.md
-      - 'Runtime performance': guides/development/performance.md
-      - 'Device benchmark': guides/development/deviceBench.md
-      - 'Profiling and budgets': guides/performance/profiling.md
-      - 'Testing and build verification': guides/development/testing.md
-      - 'Repeatable validation': guides/development/validation.md
+      - 'Editors and plugins':
+        - 'Workspace editor': guides/editor/workspace.md
+        - 'Level editor scene (`levelEditor`, v108.9)': guides/development/levelEditor.md
+        - 'Plugins': guides/development/plugins.md
+        - 'ImGui plugin': guides/development/imgui.md
+      - 'Diagnostics':
+        - 'Console, logs and crash reports': guides/development/console.md
+        - 'Debug settings and error reports': guides/development/debugging.md
+        - 'Hot reload': guides/development/hotReload.md
+        - 'Statistics and history': guides/development/statistics.md
+        - 'Runtime performance': guides/development/performance.md
+        - 'Device benchmark': guides/development/deviceBench.md
+        - 'Profiling and budgets': guides/performance/profiling.md
+      - 'Testing':
+        - 'Testing and build verification': guides/development/testing.md
+        - 'Repeatable validation': guides/development/validation.md
   - 'Reference':
     - 'Node reference':
       - 'Node reference': reference/nodes/README.md
@@ -230,7 +244,7 @@ nav:
       - 'katsa.thread': reference/api/thread.md
       - 'katsa.timer': reference/api/timer.md
       - 'katsa.window': reference/api/window.md
-    - 'Reference':
+    - 'Notes and limits':
       - 'Scene data: folders and files': guides/development/persistence.md
       - 'Save data': guides/development/saveData.md
       - 'Background execution and time scale': guides/development/backgroundExecution.md

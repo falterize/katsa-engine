@@ -38,11 +38,25 @@
         "docs/guides/ui/textRendering.md",
         "docs/guides/ui/textBox.md",
         "docs/guides/ui/scrolling.md",
-        "docs/guides/ui/uiModifiers.md",
-        "docs/guides/ui/uiStyler.md",
-        "docs/guides/ui/viewportFrame.md",
+        "docs/guides/ui/tileMap.md",
         "docs/guides/ui/video.md",
-        "docs/guides/ui/tileMap.md"
+        "docs/guides/ui/viewportFrame.md",
+        "docs/guides/ui/uiModifiers.md",
+        "docs/guides/ui/uiStyler.md"
+      ],
+      "groups": [
+        {
+          "title": "Layout and images",
+          "count": 3
+        },
+        {
+          "title": "Widgets",
+          "count": 5
+        },
+        {
+          "title": "Styling",
+          "count": 2
+        }
       ]
     },
     {
@@ -60,6 +74,20 @@
         "docs/guides/rendering/instancing.md",
         "docs/guides/rendering/particlesShadows.md",
         "docs/guides/rendering/androidShaderFix.md"
+      ],
+      "groups": [
+        {
+          "title": "Cameras and lighting",
+          "count": 3
+        },
+        {
+          "title": "Shaders and effects",
+          "count": 4
+        },
+        {
+          "title": "Performance and platforms",
+          "count": 4
+        }
       ]
     },
     {
@@ -77,6 +105,16 @@
         "docs/guides/animation/stepValue.md",
         "docs/guides/animation/ik.md",
         "docs/guides/animation/ragdoll.md"
+      ],
+      "groups": [
+        {
+          "title": "Models",
+          "count": 5
+        },
+        {
+          "title": "Animation",
+          "count": 6
+        }
       ]
     },
     {
@@ -84,14 +122,28 @@
       "about": "2D and 3D physics, colliders, constraints and backends.",
       "pages": [
         "docs/guides/physics/physics2D.md",
-        "docs/guides/physics/nodesPhysics.md",
+        "docs/guides/physics/particles2D.md",
+        "docs/guides/physics/backends.md",
         "docs/guides/physics/collidersConstraints.md",
+        "docs/guides/physics/parallel.md",
+        "docs/guides/physics/nodesPhysics.md",
         "docs/guides/physics/pointColliders.md",
         "docs/guides/physics/collisionLevels.md",
-        "docs/guides/physics/nodeAccess.md",
-        "docs/guides/physics/backends.md",
-        "docs/guides/physics/parallel.md",
-        "docs/guides/physics/particles2D.md"
+        "docs/guides/physics/nodeAccess.md"
+      ],
+      "groups": [
+        {
+          "title": "2D physics",
+          "count": 2
+        },
+        {
+          "title": "3D physics",
+          "count": 3
+        },
+        {
+          "title": "Shared by 2D and 3D",
+          "count": 4
+        }
       ]
     },
     {
@@ -143,6 +195,20 @@
         "docs/guides/performance/profiling.md",
         "docs/guides/development/testing.md",
         "docs/guides/development/validation.md"
+      ],
+      "groups": [
+        {
+          "title": "Editors and plugins",
+          "count": 4
+        },
+        {
+          "title": "Diagnostics",
+          "count": 7
+        },
+        {
+          "title": "Testing",
+          "count": 2
+        }
       ]
     },
     {
@@ -196,7 +262,7 @@
       ]
     },
     {
-      "title": "Reference",
+      "title": "Notes and limits",
       "about": "Saved data, platform layer, conventions, limits and licenses.",
       "pages": [
         "docs/guides/development/persistence.md",
