@@ -139,19 +139,19 @@ nav:
         - 'Shaders': guides/rendering/shaders.md
         - 'SurfaceUI и Decal': guides/rendering/surfaces.md
         - 'Постобработка': guides/rendering/postProcessing.md
-        - 'Beam3D and Trail3D': guides/rendering/ribbons.md
+        - 'Beam3D и Trail3D': guides/rendering/ribbons.md
       - 'Производительность и платформы':
-        - 'Level of detail: LODGroup': guides/rendering/lod.md
-        - 'Instancing': guides/rendering/instancing.md
-        - 'v70 rendering, particles, UI and audio': guides/rendering/particlesShadows.md
-        - 'Android shader link fix — v35 (retained in v36)': guides/rendering/androidShaderFix.md
+        - 'Уровни детализации: LODGroup': guides/rendering/lod.md
+        - 'Инстансинг': guides/rendering/instancing.md
+        - 'Рендеринг, частицы, UI и звук v70': guides/rendering/particlesShadows.md
+        - 'Исправление линковки шейдеров на Android — v35 (сохранено в v36)': guides/rendering/androidShaderFix.md
     - 'Модели и анимация':
       - 'Модели':
         - 'Model import': guides/import/modelImport.md
         - 'Models, opacity and surface materials — v64': guides/import/models.md
         - 'Hierarchical models and skeleton animation': guides/import/hierarchy.md
         - 'Blend shapes (Blender Shape Keys)': guides/import/blendShapes.md
-        - 'Mesh skin limits': guides/rendering/skinLimits.md
+        - 'Лимиты скина меша': guides/rendering/skinLimits.md
       - 'Анимация':
         - 'Playing и Enabled': guides/animation/playback.md
         - 'AnimationTree и ретаргетинг': guides/animation/animationTree.md
