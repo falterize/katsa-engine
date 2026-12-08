@@ -7,6 +7,13 @@
 
   var KEY = 'katsa.language';
 
+  // The root of a language is read once from the link the theme wrote, because the links are then
+  // rewritten to point at this very page.
+  function root(option) {
+    if (!option.dataset.root) { option.dataset.root = option.pathname; }
+    return option.dataset.root;
+  }
+
   function options() {
     return Array.prototype.slice.call(document.querySelectorAll('.md-select__link[hreflang]'));
   }
@@ -19,9 +26,9 @@
   // The address of this page in the language of `option`: its root, then the rest of the path.
   function addressIn(option) {
     var here = current();
-    var rest = here && location.pathname.indexOf(here.pathname) === 0
-      ? location.pathname.slice(here.pathname.length) : '';
-    return option.pathname + rest + location.search + location.hash;
+    var rest = here && location.pathname.indexOf(root(here)) === 0
+      ? location.pathname.slice(root(here).length) : '';
+    return root(option) + rest + location.search + location.hash;
   }
 
   function remember(code) {
@@ -56,7 +63,9 @@
     options().forEach(function (option) { option.href = addressIn(option); });
   }
 
-  document.addEventListener('click', function (event) {
+  // On the window, not the document: the theme's instant navigation listens on the document and
+  // would open the link as written in the menu (the home page of the language) before this runs.
+  window.addEventListener('click', function (event) {
     var link = event.target.closest && event.target.closest('.md-select__link[hreflang]');
     if (!link || event.button || event.ctrlKey || event.metaKey || event.shiftKey) { return; }
     event.preventDefault();
@@ -65,6 +74,11 @@
     location.href = addressIn(link);
   }, true);
 
+  ['pointerover', 'focusin', 'pointerdown'].forEach(function (name) {
+    window.addEventListener(name, function (event) {
+      if (event.target.closest && event.target.closest('.md-select')) { relink(); }
+    }, true);
+  });
   K.onPage(relink);
   choose();
   relink();

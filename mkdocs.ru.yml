@@ -54,7 +54,7 @@ extra_css:
 extra_javascript:
   - javascripts/core/page.js?v=430010f1
   - javascripts/core/links.js?v=529595e4
-  - javascripts/language/switch.js?v=4763f5d4
+  - javascripts/language/switch.js?v=9e7dea97
   - javascripts/motion/transition.js?v=1402f5d1
   - javascripts/navigation/sidebar.js?v=fa68183f
   - javascripts/navigation/anchors.js?v=ae547072
@@ -102,7 +102,7 @@ nav:
       - 'conf.lua': book/conf.md
       - 'Начало работы': guides/development/gettingStarted.md
       - 'Running and building Katsa': guides/katsa/building.md
-      - 'Create an independent game': guides/development/newGame.md
+      - 'Создание независимой игры': guides/development/newGame.md
       - 'Фреймворк и сцены': guides/development/framework.md
       - 'Соглашения проекта': guides/architecture/conventions.md
       - 'Project architecture': architecture.md
