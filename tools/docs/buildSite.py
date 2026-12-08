@@ -143,6 +143,8 @@ def head(theme, entry, entries):
         '  - tables',
         '  - toc:',
         '      permalink: true',
+        # Headings in other alphabets keep their letters in the anchors (the default drops them).
+        *([] if first else ['      slugify: !!python/object/apply:pymdownx.slugs.slugify {kwds: {case: lower}}']),
     ]
     if material:
         lines += [
@@ -155,10 +157,15 @@ def head(theme, entry, entries):
             '      emoji_index: !!python/name:material.extensions.emoji.twemoji',
             '      emoji_generator: !!python/name:material.extensions.emoji.to_svg',
         ]
+    if not first:
+        # A translated link to a heading that no longer exists must fail the build.
+        lines += ['validation:', '  anchors: warn']
     lines += ['plugins:', '  - search' + ('' if first else ':\n      lang: [%s, %s]' % (code, entries[0]['code']))]
     if material and len(entries) > 1:
         lines += ['extra:', '  language: ' + code,
                   '  untranslated: ' + quote(tr('This page is not translated yet, so the English text is shown.')),
+                  '  translation_note: ' + quote(tr('The Russian translation is an early version and may be inaccurate; '
+                                                    'when in doubt, use the English text.')),
                   '  alternate:']
         for other in entries:
             link = urlsplit(SITE_URL).path + ('' if other is entries[0] else other['code'] + '/')

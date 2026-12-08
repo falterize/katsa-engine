@@ -34,7 +34,7 @@
   "Every function of the katsa.* runtime API, by module.": "Все функции API katsa.* по модулям.",
   "Saved data, platform layer, conventions, limits and licenses.": "Сохранения, слой платформы, соглашения, ограничения и лицензии.",
   "Open source engine": "Движок с открытым кодом",
-  "Build 2D and 3D games in Lua": "Делайте 2D- и 3D-игры на Lua",
+  "Build 2D and 3D games in Lua": "Делайте игры 2D и 3D на Lua",
   "Katsa runs on its own **LuaJIT and OpenGL** runtime. Scenes are trees of nodes, and physics, animation, UI, shaders and networking come with the engine.": "Katsa работает на собственной среде **LuaJIT и OpenGL**. Сцены — деревья узлов, а физика, анимация, интерфейс, шейдеры и сеть уже в составе движка.",
   "Get started": "Начать",
   "How it fits together": "Как всё устроено",
@@ -60,5 +60,6 @@
   "No build step for gameplay code: a scene is a folder with Lua files.": "Никакой сборки для игрового кода: сцена — это папка с файлами Lua.",
   "A scene factory receives the manager and returns a table with optional hooks.": "Фабрика сцены получает менеджер и возвращает таблицу с необязательными обработчиками.",
   "More in the framework guide": "Подробнее в руководстве по фреймворку",
-  "Browse the documentation": "Обзор документации"
+  "Browse the documentation": "Обзор документации",
+  "The Russian translation is an early version and may be inaccurate; when in doubt, use the English text.": "Русский перевод — ранняя версия и может быть неточным; если сомневаетесь, смотрите английский текст."
 }

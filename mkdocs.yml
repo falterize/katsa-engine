@@ -45,7 +45,7 @@ theme:
     - content.code.copy
 extra_css:
   - stylesheets/theme/palette.css?v=517b9b4c
-  - stylesheets/theme/surfaces.css?v=a16bc816
+  - stylesheets/theme/surfaces.css?v=ca54932c
   - stylesheets/theme/buttons.css?v=2532c74e
   - stylesheets/layout/columns.css?v=68eac50e
   - stylesheets/layout/motion.css?v=c945a295
@@ -83,6 +83,7 @@ plugins:
 extra:
   language: en
   untranslated: 'This page is not translated yet, so the English text is shown.'
+  translation_note: 'The Russian translation is an early version and may be inaccurate; when in doubt, use the English text.'
   alternate:
     - name: 'English'
       link: /katsa-engine/

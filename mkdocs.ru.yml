@@ -44,7 +44,7 @@ theme:
     - content.code.copy
 extra_css:
   - stylesheets/theme/palette.css?v=517b9b4c
-  - stylesheets/theme/surfaces.css?v=a16bc816
+  - stylesheets/theme/surfaces.css?v=ca54932c
   - stylesheets/theme/buttons.css?v=2532c74e
   - stylesheets/layout/columns.css?v=68eac50e
   - stylesheets/layout/motion.css?v=c945a295
@@ -69,6 +69,7 @@ markdown_extensions:
   - tables
   - toc:
       permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify {kwds: {case: lower}}
   - pymdownx.details
   - pymdownx.superfences
   - pymdownx.highlight:
@@ -77,12 +78,15 @@ markdown_extensions:
   - pymdownx.emoji:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
+validation:
+  anchors: warn
 plugins:
   - search:
       lang: [ru, en]
 extra:
   language: ru
   untranslated: 'Эта страница ещё не переведена, поэтому показан английский текст.'
+  translation_note: 'Русский перевод — ранняя версия и может быть неточным; если сомневаетесь, смотрите английский текст.'
   alternate:
     - name: 'English'
       link: /katsa-engine/
@@ -94,13 +98,13 @@ nav:
   - 'Главная': index.md
   - 'Начало работы':
     - 'Первые шаги':
-      - 'Projects and scenes': book/projects.md
+      - 'Проекты и сцены': book/projects.md
       - 'conf.lua': book/conf.md
       - 'Начало работы': guides/development/gettingStarted.md
       - 'Running and building Katsa': guides/katsa/building.md
       - 'Create an independent game': guides/development/newGame.md
-      - 'Framework and scenes': guides/development/framework.md
-      - 'Project conventions': guides/architecture/conventions.md
+      - 'Фреймворк и сцены': guides/development/framework.md
+      - 'Соглашения проекта': guides/architecture/conventions.md
       - 'Project architecture': architecture.md
     - 'Сцены и узлы':
       - 'Scene authoring': guides/development/scenes.md

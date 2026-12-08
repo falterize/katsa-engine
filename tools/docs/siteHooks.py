@@ -37,10 +37,13 @@ def on_page_markdown(markdown, page, config, files):
 
 
 def untranslated(markdown, page, config):
-    """In a non-default language, a page without a translation says so above its text."""
-    code, note = config.extra.get('language'), config.extra.get('untranslated')
-    if not code or code == 'en' or not note:
+    """In a non-default language, a page says above its text that it has no translation, or that the
+    translation is early and the English text is the safe reference."""
+    code, extra = config.extra.get('language'), config.extra
+    if not code or code == 'en' or not extra.get('untranslated'):
         return markdown
     if os.path.exists(os.path.join(TRANSLATIONS, code, page.file.src_uri)):
-        return markdown
-    return '!!! info ""\n    %s\n\n%s' % (note, markdown)
+        if page.file.src_uri == 'index.md':
+            return markdown
+        return '<p class="katsa-note">%s</p>\n\n%s' % (extra.get('translation_note'), markdown)
+    return '!!! info ""\n    %s\n\n%s' % (extra['untranslated'], markdown)

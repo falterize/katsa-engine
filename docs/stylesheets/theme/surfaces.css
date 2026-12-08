@@ -47,3 +47,10 @@
   max-width: 100%;
   height: auto;
 }
+
+/* A small line above a translated page: the translation is early, the English text is the reference. */
+.md-typeset .katsa-note {
+  margin: 0 0 1.2rem;
+  font-size: 0.7rem;
+  color: var(--md-default-fg-color--light);
+}

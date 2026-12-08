@@ -10,7 +10,7 @@ hide:
 
 <p class="hero-kicker">Движок с открытым кодом</p>
 
-# Делайте 2D- и 3D-игры на Lua
+# Делайте игры 2D и 3D на Lua
 
 Katsa работает на собственной среде **LuaJIT и OpenGL**. Сцены — деревья узлов, а физика, анимация, интерфейс, шейдеры и сеть уже в составе движка.
 
@@ -105,7 +105,7 @@ manager:pop()                      -- back to the scene below
 
     Установите движок, запустите проект или сцену и разберитесь, как устроена игра.
 
-    [Projects and scenes](book/projects.md)  
+    [Проекты и сцены](book/projects.md)  
     [conf.lua](book/conf.md)  
     [Начало работы](guides/development/gettingStarted.md)  
 
