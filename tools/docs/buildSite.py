@@ -112,7 +112,6 @@ def head(theme):
             '    - search.suggest',
             '    - search.highlight',
             '    - content.code.copy',
-            '    - toc.follow',
         ]
     lines += [
         'extra_css:',

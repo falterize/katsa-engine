@@ -8,6 +8,7 @@
   'use strict';
 
   var pinned = '';
+  var followed = null;
   var painting = false;
   var queued = false;
   var observer = null;
@@ -36,6 +37,19 @@
     return chosen;
   }
 
+  // Keeps the highlighted entry in view when the contents list is longer than its column. Material's
+  // own "toc.follow" is off: it jumps to the entry, and again whenever the column changes height.
+  function follow(link) {
+    var wrap = link.closest('.md-sidebar__scrollwrap');
+    if (!wrap) { return; }
+    var box = wrap.getBoundingClientRect();
+    var rect = link.getBoundingClientRect();
+    var margin = 40;
+    if (rect.top >= box.top + margin && rect.bottom <= box.bottom - margin) { return; }
+    var middle = wrap.scrollTop + rect.top - box.top - (box.height - rect.height) / 2;
+    wrap.scrollTo({ top: middle, behavior: K.reduced ? 'auto' : 'smooth' });
+  }
+
   function paint() {
     queued = false;
     var list = entries();
@@ -48,6 +62,10 @@
       link.classList.toggle('md-nav__link--passed', i < index);
     });
     painting = false;
+    if (now !== followed) {
+      followed = now;
+      follow(now);
+    }
   }
 
   function schedule() {
@@ -90,7 +108,7 @@
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule);
 
-  function start() { pinned = ''; watch(); schedule(); }
+  function start() { pinned = ''; followed = null; watch(); schedule(); }
 
   // The first page may have been announced before this script loaded.
   K.onPage(start);
