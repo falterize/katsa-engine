@@ -169,9 +169,9 @@ nav:
         - 'Parallel physics': guides/physics/parallel.md
       - 'Общее для 2D и 3D':
         - 'Hierarchy, UI and physics': guides/physics/nodesPhysics.md
-        - 'Editable and image-derived collision geometry': guides/physics/pointColliders.md
-        - 'Collision levels': guides/physics/collisionLevels.md
-        - 'Reaching the physics of a node': guides/physics/nodeAccess.md
+        - 'Редактируемая и производная от изображений геометрия столкновений': guides/physics/pointColliders.md
+        - 'Уровни столкновений': guides/physics/collisionLevels.md
+        - 'Доступ к физике узла': guides/physics/nodeAccess.md
     - 'Частицы и звук':
       - 'ParticleEmitter3D': guides/particles/api.md
       - 'Столкновения и освещение частиц': guides/particles/collisionsLighting.md
