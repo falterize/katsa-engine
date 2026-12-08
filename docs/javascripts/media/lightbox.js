@@ -64,6 +64,11 @@
       img: img, overlay: overlay, clone: clone, size: size, left: left, top: top, closing: false,
       zoom: 1, px: 0, py: 0, drag: null,
     };
+    // The browser would otherwise start dragging the picture itself (to save it or drop it in a tab)
+    // and cancel the pointer events that move it here.
+    clone.draggable = false;
+    clone.addEventListener('dragstart', function (event) { event.preventDefault(); });
+    clone.addEventListener('mousedown', function (event) { event.preventDefault(); });
     clone.addEventListener('pointerdown', pressed);
     clone.addEventListener('pointermove', dragged);
     clone.addEventListener('pointerup', released);
