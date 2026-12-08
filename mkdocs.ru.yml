@@ -145,10 +145,10 @@ nav:
       - 'Hierarchical models and skeleton animation': guides/import/hierarchy.md
       - 'Blend shapes (Blender Shape Keys)': guides/import/blendShapes.md
       - 'Mesh skin limits': guides/rendering/skinLimits.md
-      - 'Playing and Enabled': guides/animation/playback.md
+      - 'Playing и Enabled': guides/animation/playback.md
       - 'AnimationTree and retargeting': guides/animation/animationTree.md
       - 'Ramp and Tween': guides/animation/rampTween.md
-      - 'Smoothing per-tick state': guides/animation/stepValue.md
+      - 'Сглаживание состояния по тактам': guides/animation/stepValue.md
       - 'Inverse kinematics (`ik` plugin)': guides/animation/ik.md
       - 'Ragdoll': guides/animation/ragdoll.md
     - 'Физика':
@@ -163,10 +163,10 @@ nav:
       - '2D and 3D particles': guides/physics/particles2D.md
     - 'Частицы и звук':
       - 'ParticleEmitter3D': guides/particles/api.md
-      - 'Particle collisions and lighting': guides/particles/collisionsLighting.md
-      - 'Particle visibility and material composition — v69': guides/particles/visibility.md
-      - 'Sound nodes in v46': guides/audio/audioNodes.md
-      - 'SoundManager and AudioListener (v108.1)': guides/audio/audioModules.md
+      - 'Столкновения и освещение частиц': guides/particles/collisionsLighting.md
+      - 'Видимость частиц и композиция материалов — v69': guides/particles/visibility.md
+      - 'Узлы звука в v46': guides/audio/audioNodes.md
+      - 'SoundManager и AudioListener (v108.1)': guides/audio/audioModules.md
     - 'Ввод':
       - 'Действия ввода, принадлежащие сцене': guides/input/actions.md
       - 'InputMap: именованные действия': guides/input/inputMap.md

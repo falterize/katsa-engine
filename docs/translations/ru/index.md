@@ -172,8 +172,8 @@ manager:pop()                      -- back to the scene below
     Системы частиц и звук.
 
     [ParticleEmitter3D](guides/particles/api.md)  
-    [Particle collisions and lighting](guides/particles/collisionsLighting.md)  
-    [Particle visibility and material composition — v69](guides/particles/visibility.md)  
+    [Столкновения и освещение частиц](guides/particles/collisionsLighting.md)  
+    [Видимость частиц и композиция материалов — v69](guides/particles/visibility.md)  
 
 -   :material-gamepad-variant: **Ввод**
 
