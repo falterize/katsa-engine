@@ -193,7 +193,7 @@ manager:pop()                      -- back to the scene below
 
     [katsa.net: transport](guides/katsa/net.md)  
     [Multiplayer (engine networking)](guides/development/multiplayer.md)  
-    [Node replication](guides/development/replication.md)  
+    [Репликация узлов](guides/development/replication.md)  
 
 -   :material-tools: **Инструменты и работа**
 
@@ -201,7 +201,7 @@ manager:pop()                      -- back to the scene below
 
     Редакторы, плагины, отладка, профилирование и тесты.
 
-    [Workspace editor](guides/editor/workspace.md)  
+    [Редактор Workspace](guides/editor/workspace.md)  
     [Level editor scene (`levelEditor`, v108.9)](guides/development/levelEditor.md)  
     [Plugins](guides/development/plugins.md)  
 
@@ -238,8 +238,8 @@ manager:pop()                      -- back to the scene below
     Сохранения, слой платформы, соглашения, ограничения и лицензии.
 
     [Scene data: folders and files](guides/development/persistence.md)  
-    [Save data](guides/development/saveData.md)  
-    [Background execution and time scale](guides/development/backgroundExecution.md)  
+    [Данные сохранений](guides/development/saveData.md)  
+    [Фоновое выполнение и масштаб времени](guides/development/backgroundExecution.md)  
 
 </div>
 

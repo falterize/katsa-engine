@@ -154,8 +154,8 @@ nav:
         - 'Mesh skin limits': guides/rendering/skinLimits.md
       - 'Анимация':
         - 'Playing и Enabled': guides/animation/playback.md
-        - 'AnimationTree and retargeting': guides/animation/animationTree.md
-        - 'Ramp and Tween': guides/animation/rampTween.md
+        - 'AnimationTree и ретаргетинг': guides/animation/animationTree.md
+        - 'Ramp и Tween': guides/animation/rampTween.md
         - 'Сглаживание состояния по тактам': guides/animation/stepValue.md
         - 'Inverse kinematics (`ik` plugin)': guides/animation/ik.md
         - 'Ragdoll': guides/animation/ragdoll.md
@@ -186,22 +186,22 @@ nav:
     - 'Мультиплеер':
       - 'katsa.net: transport': guides/katsa/net.md
       - 'Multiplayer (engine networking)': guides/development/multiplayer.md
-      - 'Node replication': guides/development/replication.md
+      - 'Репликация узлов': guides/development/replication.md
       - 'replicationLab': guides/development/replicationLab.md
       - 'multiplayerCars: the networked sample scene': guides/development/multiplayerCars.md
     - 'Инструменты и работа':
       - 'Редакторы и плагины':
-        - 'Workspace editor': guides/editor/workspace.md
+        - 'Редактор Workspace': guides/editor/workspace.md
         - 'Level editor scene (`levelEditor`, v108.9)': guides/development/levelEditor.md
         - 'Plugins': guides/development/plugins.md
         - 'ImGui plugin': guides/development/imgui.md
       - 'Диагностика':
-        - 'Console, logs and crash reports': guides/development/console.md
-        - 'Debug settings and error reports': guides/development/debugging.md
-        - 'Hot reload': guides/development/hotReload.md
+        - 'Консоль, логи и отчёты о сбоях': guides/development/console.md
+        - 'Настройки отладки и отчёты об ошибках': guides/development/debugging.md
+        - 'Горячая перезагрузка': guides/development/hotReload.md
         - 'Statistics and history': guides/development/statistics.md
         - 'Runtime performance': guides/development/performance.md
-        - 'Device benchmark': guides/development/deviceBench.md
+        - 'Бенчмарк устройства': guides/development/deviceBench.md
         - 'Profiling and budgets': guides/performance/profiling.md
       - 'Тестирование':
         - 'Testing and build verification': guides/development/testing.md
@@ -249,14 +249,14 @@ nav:
       - 'katsa.window': reference/api/window.md
     - 'Заметки и ограничения':
       - 'Scene data: folders and files': guides/development/persistence.md
-      - 'Save data': guides/development/saveData.md
-      - 'Background execution and time scale': guides/development/backgroundExecution.md
+      - 'Данные сохранений': guides/development/saveData.md
+      - 'Фоновое выполнение и масштаб времени': guides/development/backgroundExecution.md
       - 'katsa runtime layer': guides/katsa/platform.md
       - 'Windows: transparency and extra OS windows': guides/katsa/windows.md
-      - 'Public libraries': guides/development/libraries.md
-      - 'Code conventions': guides/development/codeStyle.md
-      - 'Current limitations': guides/development/limitations.md
-      - 'Dependencies and licenses': guides/development/licenses.md
+      - 'Публичные библиотеки': guides/development/libraries.md
+      - 'Соглашения по коду': guides/development/codeStyle.md
+      - 'Текущие ограничения': guides/development/limitations.md
+      - 'Зависимости и лицензии': guides/development/licenses.md
       - 'Stare Shooter scene': guides/development/stareShooter.md
   - 'Проект':
     - 'Changelog': changelog.md
