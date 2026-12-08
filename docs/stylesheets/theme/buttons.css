@@ -1,13 +1,13 @@
-/* A gradient over a transparent border is painted from the padding box and repeats under the
-   border, which put a sliver of the other end's colour on each edge. border-box origin fixes it. */
-.md-typeset .md-button {
-  background-origin: border-box;
-}
-
-/* Buttons: visible at rest, no stuck highlight after a click or after coming back to the page. */
+/* Buttons: visible at rest, no stuck highlight after a click or after coming back to the page.
+   The gradient is set with background-image only: the `background` shorthand would reset the origin
+   to the padding box, and the gradient then repeats under the transparent border (a sliver of the
+   other end's colour on each edge). The gradient is painted from the border box instead. */
 .md-typeset .md-button {
   color: var(--md-default-fg-color);
-  background: transparent;
+  background-color: transparent;
+  background-image: none;
+  background-origin: border-box;
+  background-clip: border-box;
   border: 1.5px solid var(--md-default-fg-color--light);
   border-radius: 10px;
   margin-bottom: 0.4rem;
@@ -15,24 +15,20 @@
 }
 
 .md-typeset .md-button:hover,
-.md-typeset .md-button:focus-visible {
-  color: #fff;
-  background: linear-gradient(90deg, var(--katsa-a), var(--katsa-b));
-  border-color: transparent;
-}
-
-.md-typeset .md-button:focus:not(:hover):not(:focus-visible),
-.md-typeset .md-button:active:not(:hover) {
-  color: var(--md-default-fg-color);
-  background: transparent;
-  border-color: var(--md-default-fg-color--light);
-}
-
+.md-typeset .md-button:focus-visible,
 .md-typeset .md-button--primary,
 .md-typeset .md-button--primary:focus:not(:hover):not(:focus-visible) {
   color: #fff;
-  background: linear-gradient(90deg, var(--katsa-a), var(--katsa-b));
+  background-color: transparent;
+  background-image: linear-gradient(90deg, var(--katsa-a), var(--katsa-b));
   border-color: transparent;
+}
+
+.md-typeset .md-button:focus:not(:hover):not(:focus-visible):not(.md-button--primary),
+.md-typeset .md-button:active:not(:hover):not(.md-button--primary) {
+  color: var(--md-default-fg-color);
+  background-image: none;
+  border-color: var(--md-default-fg-color--light);
 }
 
 .md-typeset .md-button--primary:hover {

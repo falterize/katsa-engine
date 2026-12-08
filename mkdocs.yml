@@ -45,11 +45,11 @@ theme:
 extra_css:
   - stylesheets/theme/palette.css?v=517b9b4c
   - stylesheets/theme/surfaces.css?v=a16bc816
-  - stylesheets/theme/buttons.css?v=083e4fbb
+  - stylesheets/theme/buttons.css?v=2532c74e
   - stylesheets/layout/columns.css?v=2f3523b4
   - stylesheets/layout/motion.css?v=b270b2e9
   - stylesheets/layout/topButton.css?v=c3232978
-  - stylesheets/layout/lightbox.css?v=bbc66c5c
+  - stylesheets/layout/lightbox.css?v=4f69fb08
   - stylesheets/pages/home.css?v=64c545cf
 extra_javascript:
   - javascripts/core/page.js?v=430010f1
