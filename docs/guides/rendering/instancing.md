@@ -6,46 +6,74 @@ draws a mesh several times for your own render code.
 
 ## Automatic instancing of Mesh3D
 
-Nothing has to be enabled. Opaque `Mesh3D` nodes that look the same are submitted as one
-instanced draw, both in the main pass and in the shadow pass. Each node is still culled on its
-own: a node that is out of view is left out of the group.
+Nothing has to be enabled. The renderer takes the visible opaque `Mesh3D` nodes of the frame and
+puts nodes that would be drawn identically into one group. A group is one instanced draw call. The
+shadow pass groups its casters the same way. Each node is still culled on its own: a node that is
+out of view is not part of the group.
 
-Position, rotation and scale differ per instance, so they never split a group. Nodes share a
-group when all of these match:
+### How it works
 
-- the geometry (`Mesh3D` shape or model part) and the `image`;
-- the resolved material, including `color`, `surfaceAppearance` and the atlas settings
-  (`imageMode`, `atlasFrame`, `atlasGrid`, `tileSize`, ...);
-- `receiveShadow`, `doubleSided`, `alphaCutoff` and the effect switches (`lighting`, `shadows`,
-  `fog`, `toneMapping`);
-- the lights that influence the node;
-- the opacity.
+1. For every node the renderer looks for an existing group whose first node (the example) is
+   equal to it (`same` in `source/engine/graphics/pipeline/batches.lua`). It joins the first
+   match, otherwise it starts a new group.
+2. For each group it fills a small helper mesh with one vertex per node. The vertex holds that
+   node's model matrix (`instanceRow1` to `instanceRow4`), its normal matrix and its light
+   mask.
+3. The helper mesh is attached to the shared geometry as `perinstance` attributes, the group is
+   drawn with one `drawInstanced(geometry, nodeCount)`, and the attributes are detached.
+
+Engine shaders read the matrix from those attributes instead of a per-draw uniform, so every node
+keeps its own place in the world while the whole group costs one call.
+
+### What may differ between nodes of one group
+
+These values are stored per node, so they never split a group:
+
+- `position`, `rotation`, `scale` and `size` (all end up in the model matrix);
+- the normal matrix and the light mask, which come with the matrix.
+
+### What must be equal
+
+Two nodes share a group only when every item below is equal:
+
+| Group | Compared values |
+| --- | --- |
+| Mesh and texture | the mesh drawn this frame (LOD level or model part), `geometry`, `image` |
+| Material | the resolved material, `color` (all four channels), `alphaCutoff`, `doubleSided`, `receiveShadow` |
+| Opacity | the render opacity (`transparency`) |
+| Surface | `surfaceAppearance`: compatible scalar and vector settings, equal textures |
+| Atlas and tiling | `imageMode`, `atlasFrame`, `atlasGrid`, `textureSize`, `textureOffset`, `tileSize`, `tileOffset` |
+| Lighting | the set of lights that influence the node |
+| Effect switches | `lighting`, `shadows`, `fog`, `toneMapping`: all on or off alike |
+
+A node with a skeleton (`skin`) is only equal to itself, so it always sits in a group of its own.
+
+### Cost of each difference
 
 Measured with 21 cubes in one world (`--test-v109.instancing`):
 
 | Scene | Draw calls |
 | --- | --- |
-| 1 cube | the same as 21 cubes with different position, size and rotation |
+| 1 cube | the same as 21 cubes with different position, `size`, `scale` and rotation |
 | 20 more cubes with one new colour | +1 |
 | 20 more cubes, each with its own colour | +20 |
 | 20 more cubes with `transparency = 0.5` | +20 (transparent meshes are not instanced) |
 
-So to keep a scene cheap, give many objects the same material instead of tinting each one with
-its own `color`. A forest of identical trees costs one call; a forest where every tree has a
-slightly different tint costs one per tree.
+To keep a scene cheap, give many objects the same material instead of tinting each one with its
+own `color`. A forest of identical trees costs one call; a forest where every tree has a slightly
+different tint costs one per tree.
 
-Skinned meshes (with bones) are never grouped: each one is drawn on its own. Wireframe and
-transparent draws take the normal path too.
-
-Use the Stats panel (draw calls) or `katsa.graphics.getStats().drawcalls` to check a scene. The
-profiler stage "Main submission" shows the CPU cost of submitting them.
+To check a scene read `katsa.graphics.getStats().drawcalls` or the draw calls in the Stats panel.
+The profiler stage "Main submission" shows the CPU cost of submitting them.
 
 ## Drawing instances yourself
 
 `katsa.graphics.drawInstanced(mesh, count, ...)` draws `mesh` `count` times. The extra
 arguments are the transform of `graphics.draw` (`x, y, angle, sx, sy, ox, oy, kx, ky`).
-Each copy gets its own `katsa_InstanceID` (0 to `count - 1`) in the vertex shader, and you can
-feed per-instance data through attributes.
+The vertex shader runs for every vertex once per copy. `katsa_InstanceID` is the number of the
+copy being drawn (0 to `count - 1`; it is `gl_InstanceID` of OpenGL). The shader uses it, or
+per-instance attributes, to place each copy. `drawInstanced` itself draws the copies identically
+otherwise.
 
 ### Per-instance attributes
 
@@ -87,7 +115,7 @@ per-instance attribute stays in effect for every later draw of that mesh.
 
 ### Without data: katsa_InstanceID
 
-When the position follows from the index, no second mesh is needed:
+When the position follows from the copy number, no second mesh is needed:
 
 ```lua
 local shader = graphics.newShader([[
