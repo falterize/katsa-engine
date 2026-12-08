@@ -154,6 +154,7 @@
     if (instant || K.reduced) { finish(state); return; }
     // The picture may have moved if the window was resized while it was open.
     var box = state.img.getBoundingClientRect();
+    state.overlay.classList.add('katsa-zoom--closing');
     state.overlay.classList.remove('katsa-zoom--open');
     state.clone.classList.remove('katsa-zoom__image--zoomed');
     state.clone.style.transform = from(box, state.size, state.left, state.top);
