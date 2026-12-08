@@ -247,14 +247,25 @@
   filter: brightness(1.12);
 }
 
-/* Page changes (instant navigation): the new page rises in instead of cutting. */
+/* Page changes: the old page slides away and blurs (pageTransition.js adds katsa-leaving), the new
+   one arrives from the other side. */
 .md-content__inner {
-  animation: katsa-page 0.5s ease both;
+  animation: katsa-enter 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-@keyframes katsa-page {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: none; }
+.katsa-leaving .md-content__inner {
+  animation: katsa-leave 0.26s ease-in forwards;
+  pointer-events: none;
+}
+
+@keyframes katsa-enter {
+  from { opacity: 0; transform: translateX(64px); filter: blur(12px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+@keyframes katsa-leave {
+  from { opacity: 1; transform: none; filter: blur(0); }
+  to { opacity: 0; transform: translateX(-64px); filter: blur(12px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

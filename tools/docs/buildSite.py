@@ -113,6 +113,7 @@ def head(theme):
         'extra_javascript:',
         '  - ' + versioned('javascripts/diagramTheme.js'),
         '  - ' + versioned('javascripts/ambient.js'),
+        '  - ' + versioned('javascripts/pageTransition.js'),
         'markdown_extensions:',
         '  - admonition',
         '  - attr_list',

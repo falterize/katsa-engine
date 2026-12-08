@@ -25,6 +25,8 @@
   var CYCLE = Object.keys(THEMES).filter(function (k) { return k !== 'default'; });
   var TAU = Math.PI * 2;
 
+  var root = document.documentElement;
+  var sheet;
   var canvas, ctx, width, height, ratio;
   var themeName = 'default';
   var colors = [[255, 45, 85], [217, 70, 239], [139, 92, 246]];
@@ -53,6 +55,14 @@
     painted = scheme;
     var bg = getComputedStyle(document.body).getPropertyValue('--md-default-bg-color').trim();
     document.documentElement.style.background = bg || (scheme === 'default' ? '#faf6f8' : '#0b070c');
+  }
+
+  // Instant navigation can rewrite <html> and <head>; keep what the background needs in place.
+  function ensure() {
+    if (!root.classList.contains('katsa-live')) { root.classList.add('katsa-live'); }
+    if (!sheet.isConnected) { document.head.appendChild(sheet); }
+    if (!canvas.isConnected) { document.body.insertBefore(canvas, document.body.firstChild); }
+    painted = '';
   }
 
   function dark() {
@@ -252,6 +262,7 @@
 
   function frame(now) {
     var t = now / 1000;
+    if (!canvas.isConnected || !sheet.isConnected || !root.classList.contains('katsa-live')) { ensure(); }
     paintPage();
     var isDark = dark();
     pointer.sx += (pointer.x - pointer.sx) * 0.05;
@@ -317,16 +328,16 @@
   // Instant navigation swaps the page without reloading, so the canvas, its loop and its shapes
   // stay; only the sections and the theme are read again.
   function onPage() {
-    if (!canvas.isConnected) { document.body.insertBefore(canvas, document.body.firstChild); }
+    ensure();
     scrollY = window.pageYOffset;
     collectSections();
     update();
   }
 
   function start() {
-    var style = document.createElement('style');
-    style.textContent = STYLE;
-    document.head.appendChild(style);
+    sheet = document.createElement('style');
+    sheet.textContent = STYLE;
+    document.head.appendChild(sheet);
     canvas = document.createElement('canvas');
     canvas.className = 'katsa-ambient';
     canvas.style.cssText = CANVAS;
