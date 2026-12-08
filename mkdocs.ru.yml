@@ -185,7 +185,7 @@ nav:
       - 'Button2D и Button3D': guides/input/buttons.md
     - 'Мультиплеер':
       - 'katsa.net: transport': guides/katsa/net.md
-      - 'Multiplayer (engine networking)': guides/development/multiplayer.md
+      - 'Мультиплеер (сетевой код движка)': guides/development/multiplayer.md
       - 'Репликация узлов': guides/development/replication.md
       - 'replicationLab': guides/development/replicationLab.md
       - 'multiplayerCars: сетевая пример-сцена': guides/development/multiplayerCars.md
@@ -204,7 +204,7 @@ nav:
         - 'Бенчмарк устройства': guides/development/deviceBench.md
         - 'Profiling and budgets': guides/performance/profiling.md
       - 'Тестирование':
-        - 'Testing and build verification': guides/development/testing.md
+        - 'Тестирование и проверка сборки': guides/development/testing.md
         - 'Повторяемая валидация': guides/development/validation.md
   - 'Справочник':
     - 'Справочник узлов':
@@ -248,7 +248,7 @@ nav:
       - 'katsa.timer': reference/api/timer.md
       - 'katsa.window': reference/api/window.md
     - 'Заметки и ограничения':
-      - 'Scene data: folders and files': guides/development/persistence.md
+      - 'Данные сцены: папки и файлы': guides/development/persistence.md
       - 'Данные сохранений': guides/development/saveData.md
       - 'Фоновое выполнение и масштаб времени': guides/development/backgroundExecution.md
       - 'katsa runtime layer': guides/katsa/platform.md

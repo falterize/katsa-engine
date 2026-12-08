@@ -192,7 +192,7 @@ manager:pop()                      -- back to the scene below
     Сетевой слой, репликация и полный пример.
 
     [katsa.net: transport](guides/katsa/net.md)  
-    [Multiplayer (engine networking)](guides/development/multiplayer.md)  
+    [Мультиплеер (сетевой код движка)](guides/development/multiplayer.md)  
     [Репликация узлов](guides/development/replication.md)  
 
 -   :material-tools: **Инструменты и работа**
@@ -237,7 +237,7 @@ manager:pop()                      -- back to the scene below
 
     Сохранения, слой платформы, соглашения, ограничения и лицензии.
 
-    [Scene data: folders and files](guides/development/persistence.md)  
+    [Данные сцены: папки и файлы](guides/development/persistence.md)  
     [Данные сохранений](guides/development/saveData.md)  
     [Фоновое выполнение и масштаб времени](guides/development/backgroundExecution.md)  
 
