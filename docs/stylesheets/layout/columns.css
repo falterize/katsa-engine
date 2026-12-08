@@ -101,6 +101,14 @@
   background-color: transparent;
 }
 
+/* The arrow is a mask over a rounded box. While it turns, the browser moves it to its own layer and
+   the rounded corners of that box can show next to the arrow as a thin stripe, from the first
+   degree on. The mask alone gives the arrow its shape, so the box stays square. */
+.md-sidebar .md-nav__icon,
+.md-sidebar .md-nav__icon:after {
+  border-radius: 0;
+}
+
 .md-nav__item .md-nav__link--active {
   font-weight: 600;
   color: var(--md-accent-fg-color);
