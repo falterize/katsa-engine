@@ -13,7 +13,7 @@
     button.type = 'button';
     button.className = 'katsa-top';
     button.setAttribute('aria-label', 'Back to top');
-    button.innerHTML = '<span aria-hidden="true">↑</span> Back to top';
+    button.textContent = String.fromCharCode(0x2191) + ' Back to top';
     button.addEventListener('click', function () {
       window.scrollTo({ top: 0, behavior: K.reduced ? 'auto' : 'smooth' });
     });

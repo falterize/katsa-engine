@@ -49,6 +49,7 @@ extra_css:
   - stylesheets/layout/columns.css?v=2f3523b4
   - stylesheets/layout/motion.css?v=b270b2e9
   - stylesheets/layout/topButton.css?v=c3232978
+  - stylesheets/layout/lightbox.css?v=41423b90
   - stylesheets/pages/home.css?v=64c545cf
 extra_javascript:
   - javascripts/core/page.js?v=430010f1
@@ -56,7 +57,8 @@ extra_javascript:
   - javascripts/motion/transition.js?v=1402f5d1
   - javascripts/navigation/sidebar.js?v=fa68183f
   - javascripts/navigation/anchors.js?v=ae547072
-  - javascripts/navigation/top.js?v=6d4f2ecd
+  - javascripts/navigation/top.js?v=a5757f52
+  - javascripts/media/lightbox.js?v=b534eb6b
   - javascripts/background/ambient.js?v=d2ed360d
   - javascripts/diagrams/theme.js?v=221b79b6
 markdown_extensions:

@@ -36,11 +36,11 @@ TABS = [
 ]
 # Folders of docs/stylesheets by responsibility (the later file wins a tie).
 STYLES = ['theme/palette.css', 'theme/surfaces.css', 'theme/buttons.css', 'layout/columns.css',
-          'layout/motion.css', 'layout/topButton.css', 'pages/home.css']
+          'layout/motion.css', 'layout/topButton.css', 'layout/lightbox.css', 'pages/home.css']
 # Folders of docs/javascripts by responsibility. Load order matters: the core first, then the
 # motion that the navigation scripts build on.
 SCRIPTS = ['core/page.js', 'core/links.js', 'motion/transition.js', 'navigation/sidebar.js',
-           'navigation/anchors.js', 'navigation/top.js', 'background/ambient.js', 'diagrams/theme.js']
+           'navigation/anchors.js', 'navigation/top.js', 'media/lightbox.js', 'background/ambient.js', 'diagrams/theme.js']
 ICONS = {
     'First steps': 'rocket-launch', 'Scenes and nodes': 'family-tree', 'User interface': 'view-dashboard',
     'Rendering': 'cube-scan', 'Models and animation': 'human-handsup', 'Physics': 'atom',
