@@ -272,17 +272,19 @@
   // The animation's own time: it advances only when a frame is drawn, so a pause (an open picture,
   // a hidden tab) leaves the shapes where they were instead of letting them jump on resuming.
   var clock = 0;
-  // How fast time runs: 0 while paused, easing back to 1 after, so the shapes pick up gradually.
+  // How fast time runs: it eases down to 0 while a picture is open and back to 1 after, so the
+  // shapes slow to a stop and pick up again gradually.
   var speed = 1;
 
   function frame(now) {
-    // Nothing behind an open picture needs to move, and redrawing it makes the picture stutter.
-    if (document.documentElement.classList.contains('katsa-lightbox')) { lastDraw = now; speed = 0; requestAnimationFrame(frame); return; }
+    var paused = document.documentElement.classList.contains('katsa-lightbox');
+    // Once it has eased to a stop behind an open picture nothing needs drawing.
+    if (paused && speed < 0.003) { lastDraw = now; speed = 0; requestAnimationFrame(frame); return; }
     var moving = shownY !== null && Math.abs(window.pageYOffset - shownY) > 0.4;
     if (now - lastDraw < (moving ? 0 : FRAME_MS) && !still) { requestAnimationFrame(frame); return; }
     var dt = Math.min((now - lastDraw) / 1000, 0.1);
     lastDraw = now;
-    speed += (1 - speed) * (1 - Math.exp(-dt * 3));
+    speed += ((paused ? 0 : 1) - speed) * (1 - Math.exp(-dt * 3));
     clock += dt * speed;
     var t = clock;
     if (!canvas.isConnected || !sheet.isConnected || !root.classList.contains('katsa-live')) { ensure(); }
