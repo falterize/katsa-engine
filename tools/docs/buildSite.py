@@ -106,7 +106,6 @@ def head(theme):
             '    - navigation.tabs.sticky',
             '    - navigation.path',
             '    - navigation.prune',
-            '    - navigation.tracking',
             '    - navigation.top',
             '    - navigation.footer',
             '    - search.suggest',
