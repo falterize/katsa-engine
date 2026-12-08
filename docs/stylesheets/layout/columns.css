@@ -76,7 +76,9 @@
   color: var(--md-accent-fg-color);
 }
 
-.md-nav__item--nested > .md-nav {
+/* The guide line of an opened group. Only while it is open: on a closed group the (collapsed) list
+   still had a few pixels of height, and its border showed as a small stub beside the arrow. */
+.md-nav__item--nested > .md-nav__toggle:checked ~ .md-nav {
   border-left: 2px solid var(--md-default-fg-color--lightest);
   margin-left: 0.3rem;
 }
