@@ -44,7 +44,11 @@ local function automatic(self)
     cubes(world, 'One', 1)
     local one = draws(world, camera, renderer)
     cubes(world, 'Same', 20, function(i)
-        return { size = { 0.2 + i / 40, 0.5, 0.5 }, rotation = { 0, i * 10, 0 } }
+        return {
+            size = { 0.2 + i / 40, 0.5, 0.5 },
+            scale = { 1 + i / 20, 1, 1 + i / 10 },
+            rotation = { 0, i * 10, 0 },
+        }
     end)
     self:check(
         draws(world, camera, renderer) == one,
