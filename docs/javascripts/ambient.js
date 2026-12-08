@@ -296,7 +296,16 @@
     if (name !== themeName) { retheme(name); }
   }
 
+  // The rules the canvas needs live here, not in the stylesheet: a cached older stylesheet must not
+  // leave the canvas as a block above the page.
+  var STYLE = 'html{background:var(--md-default-bg-color)}' +
+    '.katsa-live body,.katsa-live .md-container,.katsa-live .md-main{background:transparent}' +
+    '.katsa-ambient{position:fixed;top:0;left:0;z-index:-1;pointer-events:none}';
+
   function start() {
+    var style = document.createElement('style');
+    style.textContent = STYLE;
+    document.head.appendChild(style);
     canvas = document.createElement('canvas');
     canvas.className = 'katsa-ambient';
     canvas.setAttribute('aria-hidden', 'true');

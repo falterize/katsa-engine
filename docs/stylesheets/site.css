@@ -172,23 +172,6 @@
 }
 
 /* The page itself is transparent: javascripts/ambient.js paints the living background behind it. */
-html {
-  background: var(--md-default-bg-color);
-}
-
-.katsa-live body,
-.katsa-live .md-container,
-.katsa-live .md-main {
-  background: transparent;
-}
-
-.katsa-ambient {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-
 .md-header,
 .md-tabs {
   background-color: rgba(20, 12, 20, 0.72);
