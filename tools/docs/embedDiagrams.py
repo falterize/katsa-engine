@@ -25,6 +25,8 @@ PLACES = [
     ('udim2', 'docs/guides/ui/uiLayout.md', 'resolved width/height, usually 0..1; default is `{0,0}` for widgets.'),
     ('ik', 'docs/guides/animation/ik.md', '## Solvers'),
     ('renderBudget', 'docs/guides/rendering/renderQuality.md', 'are snapped to physical target pixels without changing layout/hit rectangles.'),
+    ('multiplayer', 'docs/guides/development/multiplayer.md', 'what the server replicates. Everything is plain Lua tables, so it works with any node type.'),
+    ('architecture', 'docs/architecture.md', 'The dependency direction is project'),
 ]
 
 

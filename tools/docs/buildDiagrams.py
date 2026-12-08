@@ -23,7 +23,8 @@ sys.path.insert(0, HERE)
 from diagrams import kit  # noqa: E402
 from diagrams.themes import THEMES  # noqa: E402
 
-ORDER = ['instancing', 'axes', 'simulationStep', 'scrollFrame', 'udim2', 'ik', 'renderBudget']
+ORDER = ['instancing', 'axes', 'simulationStep', 'scrollFrame', 'udim2', 'ik', 'renderBudget', 'multiplayer',
+         'architecture']
 OUT = os.path.join(ROOT, 'docs', 'images', 'diagrams')
 
 

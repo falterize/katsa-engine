@@ -4,6 +4,13 @@
 [katsa.net](../katsa/net.md). The server owns the game state; clients send input and mirror
 what the server replicates. Everything is plain Lua tables, so it works with any node type.
 
+<!-- diagram:multiplayer -->
+<p align="center"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="../../images/diagrams/multiplayer-dark.png">
+<img alt="An authoritative server simulating at 60 Hz and sending snapshots at 20 Hz to clients that predict their own input and interpolate the rest; below, the three car collision modes." src="../../images/diagrams/multiplayer-light.png" width="900">
+</picture></p>
+<!-- /diagram:multiplayer -->
+
 ```lua
 local Net = require('source.engine.net')
 

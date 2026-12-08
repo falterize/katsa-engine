@@ -2,6 +2,13 @@
 
 The dependency direction is project → engine → katsa → vendor. The engine ships no scenes; scenes and example projects live in the separate `falterize/katsa-engine-examples` repository (same branch name as the engine version). Engine services never depend on a project, and the core never requires a plugin. Third-party source and binaries stay in `vendor`; project adapters stay in the engine. Entry points are `conf.lua` and `main.lua`.
 
+<!-- diagram:architecture -->
+<p align="center"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="images/diagrams/architecture-dark.png">
+<img alt="The layers of a Katsa project: project and plugins on top, the engine and the runtime beside it, the katsa platform layer, then native code and vendor libraries; dependencies point down." src="images/diagrams/architecture-light.png" width="900">
+</picture></p>
+<!-- /diagram:architecture -->
+
 ## Runtime categories
 
 | Area | Responsibilities |
