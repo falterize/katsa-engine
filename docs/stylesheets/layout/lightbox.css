@@ -60,6 +60,7 @@ html.katsa-zooming {
 
 .katsa-zoom__close:hover {
   background: linear-gradient(90deg, var(--katsa-a), var(--katsa-b));
+  background-origin: border-box;
 }
 
 @media (prefers-reduced-motion: reduce) {

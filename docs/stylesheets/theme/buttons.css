@@ -1,3 +1,9 @@
+/* A gradient over a transparent border is painted from the padding box and repeats under the
+   border, which put a sliver of the other end's colour on each edge. border-box origin fixes it. */
+.md-typeset .md-button {
+  background-origin: border-box;
+}
+
 /* Buttons: visible at rest, no stuck highlight after a click or after coming back to the page. */
 .md-typeset .md-button {
   color: var(--md-default-fg-color);
