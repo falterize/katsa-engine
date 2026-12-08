@@ -2,13 +2,13 @@
 // contents is highlighted by this script alone. Material highlights an entry only by a diff of its
 // own state, so an entry that was highlighted by hand (a click on a short last section, which can
 // never reach the top of the window) stayed lit after reading on. Here one rule picks the entry on
-// every scroll: the clicked one until the reader scrolls by hand, then the last heading that has
+// every scroll (and the column's own scroll position is never touched: when a long list gets its
+// scrollbar at the end of the page, moving it was what made the list jump): the clicked one until the reader scrolls by hand, then the last heading that has
 // passed the reading line (the last entry at the very end of the page).
 (function (K) {
   'use strict';
 
   var pinned = '';
-  var followed = null;
   var painting = false;
   var queued = false;
   var observer = null;
@@ -37,19 +37,6 @@
     return chosen;
   }
 
-  // Keeps the highlighted entry in view when the contents list is longer than its column. Material's
-  // own "toc.follow" is off: it jumps to the entry, and again whenever the column changes height.
-  function follow(link) {
-    var wrap = link.closest('.md-sidebar__scrollwrap');
-    if (!wrap) { return; }
-    var box = wrap.getBoundingClientRect();
-    var rect = link.getBoundingClientRect();
-    var margin = 40;
-    if (rect.top >= box.top + margin && rect.bottom <= box.bottom - margin) { return; }
-    var middle = wrap.scrollTop + rect.top - box.top - (box.height - rect.height) / 2;
-    wrap.scrollTo({ top: middle, behavior: K.reduced ? 'auto' : 'smooth' });
-  }
-
   function paint() {
     queued = false;
     var list = entries();
@@ -62,10 +49,6 @@
       link.classList.toggle('md-nav__link--passed', i < index);
     });
     painting = false;
-    if (now !== followed) {
-      followed = now;
-      follow(now);
-    }
   }
 
   function schedule() {
@@ -108,7 +91,7 @@
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule);
 
-  function start() { pinned = ''; followed = null; watch(); schedule(); }
+  function start() { pinned = ''; watch(); schedule(); }
 
   // The first page may have been announced before this script loaded.
   K.onPage(start);
