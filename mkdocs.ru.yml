@@ -168,10 +168,10 @@ nav:
       - 'Sound nodes in v46': guides/audio/audioNodes.md
       - 'SoundManager and AudioListener (v108.1)': guides/audio/audioModules.md
     - 'Ввод':
-      - 'Scene-owned input actions': guides/input/actions.md
-      - 'InputMap: named actions': guides/input/inputMap.md
-      - 'Gamepads, vibration and gyro': guides/input/gamepad.md
-      - 'Button2D and Button3D': guides/input/buttons.md
+      - 'Действия ввода, принадлежащие сцене': guides/input/actions.md
+      - 'InputMap: именованные действия': guides/input/inputMap.md
+      - 'Геймпады, вибрация и гироскоп': guides/input/gamepad.md
+      - 'Button2D и Button3D': guides/input/buttons.md
     - 'Мультиплеер':
       - 'katsa.net: transport': guides/katsa/net.md
       - 'Multiplayer (engine networking)': guides/development/multiplayer.md

@@ -181,9 +181,9 @@ manager:pop()                      -- back to the scene below
 
     Действия, карты ввода и геймпады.
 
-    [Scene-owned input actions](guides/input/actions.md)  
-    [InputMap: named actions](guides/input/inputMap.md)  
-    [Gamepads, vibration and gyro](guides/input/gamepad.md)  
+    [Действия ввода, принадлежащие сцене](guides/input/actions.md)  
+    [InputMap: именованные действия](guides/input/inputMap.md)  
+    [Геймпады, вибрация и гироскоп](guides/input/gamepad.md)  
 
 -   :material-lan-connect: **Мультиплеер**
 
