@@ -11,6 +11,7 @@
   transition: background-color 0.3s ease;
   cursor: zoom-out;
   overscroll-behavior: contain;
+  touch-action: none;
 }
 
 .katsa-zoom--open {
@@ -24,6 +25,23 @@
   border-radius: 14px;
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
   transition: transform 0.34s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+.katsa-zoom__image {
+  cursor: zoom-in;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.katsa-zoom__image--zoomed {
+  cursor: grab;
+}
+
+/* While dragging, the picture follows the pointer with no easing. */
+.katsa-zoom__image--dragging {
+  cursor: grabbing;
+  transition: none;
 }
 
 .katsa-zoom__close {

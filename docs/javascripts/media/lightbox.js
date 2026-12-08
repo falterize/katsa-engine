@@ -1,6 +1,7 @@
 // Pictures of the text open big: the clicked picture flies to the middle of the window and grows to
-// fit it, the page behind darkens and a close button fades in. Clicking anywhere, the button or
-// Escape flies it back. The flight is a transform from the picture's own place (FLIP), so it follows
+// fit it, the page behind darkens and a close button fades in. Clicking the open picture zooms in
+// further (towards the click) and it can then be dragged to look closer; clicking it again zooms
+// back out. The empty space around it, the close button or Escape flies it back. The flight is a transform from the picture's own place (FLIP), so it follows
 // the real position and size whatever the page layout is.
 (function (K) {
   'use strict';
@@ -8,6 +9,8 @@
   var MARGIN = 0.92;
   var MAX_SCALE = 3;
   var CLOSE_MS = 340;
+  var ZOOM = 2.5;
+  var DRAG_PIXELS = 4;
   var current = null;
 
   function zoomable(img) {
@@ -57,11 +60,80 @@
     document.body.appendChild(overlay);
     img.style.visibility = 'hidden';
 
-    current = { img: img, overlay: overlay, clone: clone, size: size, left: left, top: top, closing: false };
+    current = {
+      img: img, overlay: overlay, clone: clone, size: size, left: left, top: top, closing: false,
+      zoom: 1, px: 0, py: 0, drag: null,
+    };
+    clone.addEventListener('pointerdown', pressed);
+    clone.addEventListener('pointermove', dragged);
+    clone.addEventListener('pointerup', released);
+    clone.addEventListener('pointercancel', released);
     overlay.getBoundingClientRect();
     overlay.classList.add('katsa-zoom--open');
     clone.style.transform = 'none';
     button.focus({ preventScroll: true });
+  }
+
+  // The picture is zoomed about its own centre; (px, py) is how far the centre has been moved.
+  function place(state) {
+    var scale = state.zoom;
+    var x = state.px + (1 - scale) * state.size.w / 2;
+    var y = state.py + (1 - scale) * state.size.h / 2;
+    state.clone.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')';
+    state.clone.classList.toggle('katsa-zoom__image--zoomed', scale > 1);
+  }
+
+  // The zoomed picture may be dragged until its edge meets the edge of the window, no further.
+  function clamp(state) {
+    var limitX = Math.max(0, (state.size.w * state.zoom - window.innerWidth) / 2);
+    var limitY = Math.max(0, (state.size.h * state.zoom - window.innerHeight) / 2);
+    state.px = Math.min(limitX, Math.max(-limitX, state.px));
+    state.py = Math.min(limitY, Math.max(-limitY, state.py));
+  }
+
+  // Zooming in keeps the clicked point where it is; zooming out centres the picture again.
+  function toggle(state, x, y) {
+    if (state.zoom === 1) {
+      state.zoom = ZOOM;
+      state.px = (x - (state.left + state.size.w / 2)) * (1 - ZOOM);
+      state.py = (y - (state.top + state.size.h / 2)) * (1 - ZOOM);
+      clamp(state);
+    } else {
+      state.zoom = 1;
+      state.px = 0;
+      state.py = 0;
+    }
+    place(state);
+  }
+
+  function pressed(event) {
+    var state = current;
+    if (!state || state.closing || event.button !== 0) { return; }
+    state.drag = { x: event.clientX, y: event.clientY, px: state.px, py: state.py, moved: false };
+    state.clone.setPointerCapture(event.pointerId);
+  }
+
+  function dragged(event) {
+    var state = current;
+    if (!state || !state.drag || state.zoom === 1) { return; }
+    var dx = event.clientX - state.drag.x;
+    var dy = event.clientY - state.drag.y;
+    if (!state.drag.moved && Math.abs(dx) + Math.abs(dy) < DRAG_PIXELS) { return; }
+    state.drag.moved = true;
+    state.clone.classList.add('katsa-zoom__image--dragging');
+    state.px = state.drag.px + dx;
+    state.py = state.drag.py + dy;
+    clamp(state);
+    place(state);
+  }
+
+  function released(event) {
+    var state = current;
+    if (!state || !state.drag) { return; }
+    var moved = state.drag.moved;
+    state.drag = null;
+    state.clone.classList.remove('katsa-zoom__image--dragging');
+    if (!moved && event.type === 'pointerup') { toggle(state, event.clientX, event.clientY); }
   }
 
   function finish(state) {
@@ -78,6 +150,7 @@
     // The picture may have moved if the window was resized while it was open.
     var box = state.img.getBoundingClientRect();
     state.overlay.classList.remove('katsa-zoom--open');
+    state.clone.classList.remove('katsa-zoom__image--zoomed');
     state.clone.style.transform = from(box, state.size, state.left, state.top);
     setTimeout(function () { finish(state); }, CLOSE_MS);
   }
@@ -89,7 +162,8 @@
 
   document.addEventListener('click', function (event) {
     if (current) {
-      close(false);
+      // The picture handles its own clicks (zoom); the space around it and the button close.
+      if (event.target !== current.clone) { close(false); }
       return;
     }
     var img = event.target;
