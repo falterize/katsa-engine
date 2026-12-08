@@ -260,7 +260,15 @@
     }
   }
 
+  // The background is drawn 30 times a second, not 60: three screen-sized gradients per frame
+  // compete with the page for the graphics card, and when the card falls behind while the page is
+  // being scrolled fast, the page itself (bars, text) is what flashes or goes missing.
+  var FRAME_MS = 32;
+  var lastDraw = 0;
+
   function frame(now) {
+    if (now - lastDraw < FRAME_MS && !still) { requestAnimationFrame(frame); return; }
+    lastDraw = now;
     var t = now / 1000;
     if (!canvas.isConnected || !sheet.isConnected || !root.classList.contains('katsa-live')) { ensure(); }
     paintPage();
@@ -310,7 +318,7 @@
   // Setup ------------------------------------------------------------------------------------
 
   function resize() {
-    ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+    ratio = 1;
     width = window.innerWidth; height = window.innerHeight;
     canvas.width = width * ratio; canvas.height = height * ratio;
     canvas.style.width = width + 'px'; canvas.style.height = height + 'px';
