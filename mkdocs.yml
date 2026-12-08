@@ -55,7 +55,7 @@ extra_javascript:
   - javascripts/core/links.js?v=529595e4
   - javascripts/motion/transition.js?v=1402f5d1
   - javascripts/navigation/sidebar.js?v=fa68183f
-  - javascripts/navigation/anchors.js?v=d6bb823b
+  - javascripts/navigation/anchors.js?v=dcab1446
   - javascripts/background/ambient.js?v=d2ed360d
   - javascripts/diagrams/theme.js?v=221b79b6
 markdown_extensions:
