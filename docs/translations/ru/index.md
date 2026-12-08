@@ -117,7 +117,7 @@ manager:pop()                      -- back to the scene below
 
     [Scene authoring](guides/development/scenes.md)  
     [Nodes, hierarchy and lifecycle](guides/development/nodeLifecycle.md)  
-    [Node classes and naming](guides/development/classSystem.md)  
+    [Классы узлов и именование](guides/development/classSystem.md)  
 
 </div>
 
@@ -133,7 +133,7 @@ manager:pop()                      -- back to the scene below
 
     [Responsive UI](guides/ui/uiLayout.md)  
     [Shared image component and viewport resolution](guides/ui/images.md)  
-    [Text rendering](guides/ui/textRendering.md)  
+    [Отрисовка текста](guides/ui/textRendering.md)  
 
 -   :material-cube-scan: **Рендеринг**
 

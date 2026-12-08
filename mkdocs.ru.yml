@@ -109,22 +109,22 @@ nav:
     - 'Сцены и узлы':
       - 'Scene authoring': guides/development/scenes.md
       - 'Nodes, hierarchy and lifecycle': guides/development/nodeLifecycle.md
-      - 'Node classes and naming': guides/development/classSystem.md
+      - 'Классы узлов и именование': guides/development/classSystem.md
       - 'Node authoring and API reference': guides/development/nodeAuthoring.md
       - 'Scenes as prefabs': guides/development/prefabs.md
       - 'Spatial transforms (v45)': guides/development/spatialTransforms.md
       - 'Actors and worker threads': guides/development/actors.md
-      - 'Localization': guides/development/localization.md
+      - 'Локализация': guides/development/localization.md
   - 'Руководства':
     - 'Интерфейс':
       - 'Responsive UI': guides/ui/uiLayout.md
       - 'Shared image component and viewport resolution': guides/ui/images.md
-      - 'Text rendering': guides/ui/textRendering.md
+      - 'Отрисовка текста': guides/ui/textRendering.md
       - 'TextBox': guides/ui/textBox.md
       - 'ScrollFrame': guides/ui/scrolling.md
-      - 'UI modifiers': guides/ui/uiModifiers.md
-      - 'UIStyler plugin': guides/ui/uiStyler.md
-      - 'Independent worlds and ViewportFrame': guides/ui/viewportFrame.md
+      - 'Модификаторы интерфейса': guides/ui/uiModifiers.md
+      - 'Плагин UIStyler': guides/ui/uiStyler.md
+      - 'Независимые миры и ViewportFrame': guides/ui/viewportFrame.md
       - 'VideoFrame': guides/ui/video.md
       - 'TileMap': guides/ui/tileMap.md
     - 'Рендеринг':
