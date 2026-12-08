@@ -191,7 +191,7 @@ manager:pop()                      -- back to the scene below
 
     Сетевой слой, репликация и полный пример.
 
-    [katsa.net: transport](guides/katsa/net.md)  
+    [katsa.net: транспорт](guides/katsa/net.md)  
     [Мультиплеер (сетевой код движка)](guides/development/multiplayer.md)  
     [Репликация узлов](guides/development/replication.md)  
 

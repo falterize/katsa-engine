@@ -157,7 +157,7 @@ nav:
         - 'AnimationTree и ретаргетинг': guides/animation/animationTree.md
         - 'Ramp и Tween': guides/animation/rampTween.md
         - 'Сглаживание состояния по тактам': guides/animation/stepValue.md
-        - 'Inverse kinematics (`ik` plugin)': guides/animation/ik.md
+        - 'Обратная кинематика (плагин `ik`)': guides/animation/ik.md
         - 'Ragdoll': guides/animation/ragdoll.md
     - 'Физика':
       - 'Физика 2D':
@@ -184,7 +184,7 @@ nav:
       - 'Геймпады, вибрация и гироскоп': guides/input/gamepad.md
       - 'Button2D и Button3D': guides/input/buttons.md
     - 'Мультиплеер':
-      - 'katsa.net: transport': guides/katsa/net.md
+      - 'katsa.net: транспорт': guides/katsa/net.md
       - 'Мультиплеер (сетевой код движка)': guides/development/multiplayer.md
       - 'Репликация узлов': guides/development/replication.md
       - 'replicationLab': guides/development/replicationLab.md
@@ -202,7 +202,7 @@ nav:
         - 'Статистика и история': guides/development/statistics.md
         - 'Производительность времени выполнения': guides/development/performance.md
         - 'Бенчмарк устройства': guides/development/deviceBench.md
-        - 'Profiling and budgets': guides/performance/profiling.md
+        - 'Профилирование и бюджеты': guides/performance/profiling.md
       - 'Тестирование':
         - 'Тестирование и проверка сборки': guides/development/testing.md
         - 'Повторяемая валидация': guides/development/validation.md
