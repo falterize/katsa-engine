@@ -101,7 +101,7 @@ nav:
       - 'Проекты и сцены': book/projects.md
       - 'conf.lua': book/conf.md
       - 'Начало работы': guides/development/gettingStarted.md
-      - 'Running and building Katsa': guides/katsa/building.md
+      - 'Запуск и сборка Katsa': guides/katsa/building.md
       - 'Создание независимой игры': guides/development/newGame.md
       - 'Фреймворк и сцены': guides/development/framework.md
       - 'Соглашения проекта': guides/architecture/conventions.md
@@ -251,7 +251,7 @@ nav:
       - 'Данные сцены: папки и файлы': guides/development/persistence.md
       - 'Данные сохранений': guides/development/saveData.md
       - 'Фоновое выполнение и масштаб времени': guides/development/backgroundExecution.md
-      - 'katsa runtime layer': guides/katsa/platform.md
+      - 'Платформенный слой katsa': guides/katsa/platform.md
       - 'Windows: transparency and extra OS windows': guides/katsa/windows.md
       - 'Публичные библиотеки': guides/development/libraries.md
       - 'Соглашения по коду': guides/development/codeStyle.md
