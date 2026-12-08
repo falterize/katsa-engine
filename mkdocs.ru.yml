@@ -60,7 +60,7 @@ extra_javascript:
   - javascripts/navigation/anchors.js?v=176842bc
   - javascripts/navigation/top.js?v=ed28d2e8
   - javascripts/media/lightbox.js?v=7674eb96
-  - javascripts/background/ambient.js?v=967f6286
+  - javascripts/background/ambient.js?v=6a8bf3b5
   - javascripts/diagrams/theme.js?v=221b79b6
 markdown_extensions:
   - admonition

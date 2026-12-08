@@ -269,6 +269,9 @@
   // steps (which jump by a hundred pixels at once) become a glide. While that copy is still
   // catching up the background is drawn at the full display rate; at rest it drops to 30 a second.
   var shownY = null;
+  // The animation's own time: it advances only when a frame is drawn, so a pause (an open picture,
+  // a hidden tab) leaves the shapes where they were instead of letting them jump on resuming.
+  var clock = 0;
 
   function frame(now) {
     // Nothing behind an open picture needs to move, and redrawing it makes the picture stutter.
@@ -277,7 +280,8 @@
     if (now - lastDraw < (moving ? 0 : FRAME_MS) && !still) { requestAnimationFrame(frame); return; }
     var dt = Math.min((now - lastDraw) / 1000, 0.1);
     lastDraw = now;
-    var t = now / 1000;
+    clock += dt;
+    var t = clock;
     if (!canvas.isConnected || !sheet.isConnected || !root.classList.contains('katsa-live')) { ensure(); }
     paintPage();
     // The browser puts a reloaded page back where it was after this script has started, and that
