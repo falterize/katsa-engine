@@ -43,7 +43,7 @@ theme:
     - content.code.copy
 extra_css:
   - stylesheets/theme/palette.css?v=517b9b4c
-  - stylesheets/theme/surfaces.css?v=4d6c398b
+  - stylesheets/theme/surfaces.css?v=a16bc816
   - stylesheets/theme/buttons.css?v=2532c74e
   - stylesheets/layout/columns.css?v=68eac50e
   - stylesheets/layout/motion.css?v=b270b2e9
