@@ -66,7 +66,8 @@ function Tests:update() end
 
 -- One measured stretch of frames in the current state of the scene.
 function Tests:run(host, label)
-    local update, draw, submit, calls = 0, 0, 0, 0
+    local update, draw, submit, calls, finish = 0, 0, 0, 0, 0
+    local gl = require('source.katsa.graphics.core').gl
     local stats = host.renderer and host.renderer.stats
     for frame = 1, WARMUP + self.frames do
         local a = katsa.timer.getTime()
@@ -75,8 +76,11 @@ function Tests:run(host, label)
         local drawn = katsa.graphics.getStats().drawcalls
         host:draw()
         local c = katsa.timer.getTime()
+        -- What the GPU still has to do after the CPU has queued the frame.
+        gl.glFinish()
+        local d = katsa.timer.getTime()
         if frame > WARMUP then
-            update, draw = update + (b - a), draw + (c - b)
+            update, draw, finish = update + (b - a), draw + (c - b), finish + (d - c)
             calls = calls + (katsa.graphics.getStats().drawcalls - drawn)
             submit = submit + (stats and stats.mainSubmissionMilliseconds or 0)
         end
@@ -87,6 +91,7 @@ function Tests:run(host, label)
         update = update / n * 1000,
         draw = draw / n * 1000,
         submit = submit / n,
+        finish = finish / n * 1000,
         calls = calls / n,
     }
 end
@@ -102,13 +107,14 @@ function Tests:measure(id)
     end
     print(('SCENE %s'):format(id))
     local function show(row, reference)
-        local total = row.update + row.draw
+        local total = row.update + row.draw + row.finish
         print(
-            ('MODE %-13s update %6.2f  draw %7.2f  submit %6.2f ms  total %7.2f (%+5.0f%%)  draws %5.0f'):format(
+            ('MODE %-13s update %6.2f  draw %7.2f  submit %6.2f  gpu-wait %7.2f ms  total %7.2f (%+5.0f%%)  draws %5.0f'):format(
                 row.label,
                 row.update,
                 row.draw,
                 row.submit,
+                row.finish,
                 total,
                 reference and (total / reference - 1) * 100 or 0,
                 row.calls
@@ -118,7 +124,7 @@ function Tests:measure(id)
     reset(world)
     local first = self:run(host, 'baseline')
     show(first)
-    local reference = first.update + first.draw
+    local reference = first.update + first.draw + first.finish
     for index = 2, #modes do
         reset(world)
         modes[index][2](world)
@@ -126,7 +132,7 @@ function Tests:measure(id)
         reset(world)
         local again = self:run(host, 'baseline')
         show(again, reference)
-        reference = (reference + again.update + again.draw) / 2
+        reference = (reference + again.update + again.draw + again.finish) / 2
     end
     reset(world)
 end
