@@ -1,5 +1,5 @@
 // Page changes with a motion. The region that is being replaced slides away and blurs, then the new
-// one arrives from the other side. The motion itself is CSS (site.css, keyed by two attributes on
+// one arrives from the other side. The motion itself is CSS (layout/motion.css, keyed by two attributes on
 // <html>: data-katsa-scope = which part moves, data-katsa-phase = out or in); this script holds a
 // click back for the exit and tells the other scripts what happens:
 //   scope 'page'    the whole area under the header moves (tabs, links in the text, back/forward)

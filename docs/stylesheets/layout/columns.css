@@ -1,0 +1,58 @@
+/* The two columns beside the text share every rule here: the page list on the left and the table of
+   contents on the right. */
+
+/* The theme makes titles and the open section's link sticky, with a solid background and a shadow so
+   the list hides under them. On the living background that is a dark patch (or, without the
+   background, text running through the title), so they scroll away with their list instead. */
+.md-sidebar .md-nav__title,
+.md-sidebar .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__link {
+  position: static;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* The columns follow the scroll and change height at the end of the page (when the footer comes
+   into view). Animating that, and keeping room for a thin scrollbar, stops the list from jumping
+   when the scrollbar appears or goes away. */
+.md-sidebar {
+  transition: height 0.3s ease, top 0.3s ease;
+}
+
+.md-sidebar__scrollwrap {
+  scrollbar-width: thin;
+  scrollbar-color: var(--md-default-fg-color--lighter) transparent;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  transition: height 0.3s ease, max-height 0.3s ease;
+}
+
+/* Choosing an entry moves the highlight instead of switching it. */
+.md-sidebar .md-nav__link {
+  transition: color 0.25s ease, opacity 0.25s ease;
+}
+
+/* Left column: one chapter open at a time, with room between the groups. */
+.md-nav--primary > .md-nav__list > .md-nav__item {
+  margin-top: 0.4rem;
+}
+
+.md-nav__item--nested > .md-nav__link,
+.md-nav__item--section > .md-nav__link {
+  font-weight: 700;
+  color: var(--md-default-fg-color);
+}
+
+.md-nav__item .md-nav__link--active {
+  font-weight: 600;
+  color: var(--md-accent-fg-color);
+}
+
+.md-nav__item--nested > .md-nav {
+  border-left: 2px solid var(--md-default-fg-color--lightest);
+  margin-left: 0.3rem;
+}
+
+/* Links to a heading land below the sticky header. */
+.md-typeset [id] {
+  scroll-margin-top: 5rem;
+}

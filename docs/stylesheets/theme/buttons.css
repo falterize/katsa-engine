@@ -1,0 +1,34 @@
+/* Buttons: visible at rest, no stuck highlight after a click or after coming back to the page. */
+.md-typeset .md-button {
+  color: var(--md-default-fg-color);
+  background: transparent;
+  border: 1.5px solid var(--md-default-fg-color--light);
+  border-radius: 10px;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.md-typeset .md-button:hover,
+.md-typeset .md-button:focus-visible {
+  color: #fff;
+  background: linear-gradient(90deg, var(--katsa-a), var(--katsa-b));
+  border-color: transparent;
+}
+
+.md-typeset .md-button:focus:not(:hover):not(:focus-visible),
+.md-typeset .md-button:active:not(:hover) {
+  color: var(--md-default-fg-color);
+  background: transparent;
+  border-color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .md-button--primary,
+.md-typeset .md-button--primary:focus:not(:hover):not(:focus-visible) {
+  color: #fff;
+  background: linear-gradient(90deg, var(--katsa-a), var(--katsa-b));
+  border-color: transparent;
+}
+
+.md-typeset .md-button--primary:hover {
+  filter: brightness(1.12);
+}

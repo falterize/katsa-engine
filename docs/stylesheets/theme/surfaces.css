@@ -1,0 +1,49 @@
+/* Surfaces that sit over the living background (background/ambient.js): translucent and blurred, so
+   the background shows through without hurting the text. */
+.md-header,
+.md-tabs {
+  background-color: rgba(20, 12, 20, 0.72);
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.md-typeset .grid.cards > ul > li,
+.md-typeset details,
+.md-typeset .admonition {
+  background-color: color-mix(in srgb, var(--md-default-bg-color) 72%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.md-typeset .grid.cards > ul > li {
+  border-radius: 14px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.md-typeset .grid.cards > ul > li:hover {
+  border-color: var(--md-accent-fg-color);
+  transform: translateY(-2px);
+}
+
+/* Collapsible blocks written as <details> in the guides. */
+.md-typeset details {
+  border-radius: 12px;
+}
+
+.md-typeset details > summary {
+  cursor: pointer;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.md-typeset details > :last-child {
+  margin-bottom: 0.8rem;
+}
+
+/* The diagrams are PNGs with their own background; round them like the cards inside. */
+.md-typeset picture img {
+  border-radius: 14px;
+  max-width: 100%;
+  height: auto;
+}

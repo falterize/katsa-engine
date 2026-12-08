@@ -44,11 +44,16 @@ theme:
     - content.code.copy
     - toc.follow
 extra_css:
-  - stylesheets/site.css?v=481edea4
+  - stylesheets/theme/palette.css?v=517b9b4c
+  - stylesheets/theme/surfaces.css?v=887ac685
+  - stylesheets/theme/buttons.css?v=95997528
+  - stylesheets/layout/columns.css?v=0a95a5c3
+  - stylesheets/layout/motion.css?v=b270b2e9
+  - stylesheets/pages/home.css?v=64c545cf
 extra_javascript:
   - javascripts/core/page.js?v=430010f1
   - javascripts/core/links.js?v=529595e4
-  - javascripts/motion/transition.js?v=a0ae855c
+  - javascripts/motion/transition.js?v=1402f5d1
   - javascripts/navigation/sidebar.js?v=fa68183f
   - javascripts/navigation/anchors.js?v=d6bb823b
   - javascripts/background/ambient.js?v=d2ed360d

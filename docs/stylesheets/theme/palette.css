@@ -1,0 +1,25 @@
+/* The colours of the logo: crimson, magenta and violet on black and white. */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #14151a;
+  --md-primary-bg-color: #ffffff;
+  --md-accent-fg-color: #c2185b;
+  --md-typeset-a-color: #b3174f;
+  --md-default-bg-color: #faf6f8;
+  --katsa-a: #e11d48;
+  --katsa-b: #a21caf;
+  --katsa-c: #6d28d9;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-hue: 320;
+  --md-primary-fg-color: #140c14;
+  --md-primary-bg-color: #ffffff;
+  --md-accent-fg-color: #ff4d8d;
+  --md-typeset-a-color: #ff6fa3;
+  --md-default-bg-color: #0b070c;
+  --md-default-fg-color: #f1e9ef;
+  --md-code-bg-color: #170f17;
+  --katsa-a: #ff2d55;
+  --katsa-b: #d946ef;
+  --katsa-c: #8b5cf6;
+}

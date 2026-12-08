@@ -1,0 +1,49 @@
+/* Page changes (motion/transition.js). data-katsa-scope on <html> says which part moves, and
+   data-katsa-phase whether it leaves or arrives; the distances are the only thing that differs
+   between the scopes. */
+html[data-katsa-scope="page"] {
+  --k-out-x: -44px; --k-out-y: 0px; --k-in-x: 44px; --k-in-y: 0px;
+}
+
+html[data-katsa-scope="content"] {
+  --k-out-x: 0px; --k-out-y: -28px; --k-in-x: 0px; --k-in-y: 28px;
+}
+
+html[data-katsa-phase="out"] {
+  --k-animation: katsa-out 0.11s ease-in forwards;
+}
+
+html[data-katsa-phase="in"] {
+  --k-animation: katsa-in 0.22s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+html[data-katsa-scope="page"][data-katsa-phase] .md-main,
+html[data-katsa-scope="content"][data-katsa-phase] :is(.md-content, .md-sidebar--secondary) {
+  animation: var(--k-animation);
+}
+
+html[data-katsa-phase="out"] .md-main {
+  pointer-events: none;
+}
+
+/* The slide must not add a horizontal scrollbar. */
+body {
+  overflow-x: clip;
+}
+
+@keyframes katsa-out {
+  to { opacity: 0; transform: translate(var(--k-out-x), var(--k-out-y)); filter: blur(6px); }
+}
+
+@keyframes katsa-in {
+  from { opacity: 0; transform: translate(var(--k-in-x), var(--k-in-y)); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-katsa-phase] .md-main,
+  html[data-katsa-phase] :is(.md-content, .md-sidebar--secondary),
+  .katsa-live .md-typeset .grid.cards > ul > li {
+    animation: none !important;
+  }
+}

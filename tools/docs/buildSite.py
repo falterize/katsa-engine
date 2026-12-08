@@ -34,6 +34,9 @@ TABS = [
                        'Particles and audio', 'Input', 'Multiplayer', 'Tools and workflow']),
     ('Reference', ['Node reference', 'API reference', 'Reference']),
 ]
+# Folders of docs/stylesheets by responsibility (the later file wins a tie).
+STYLES = ['theme/palette.css', 'theme/surfaces.css', 'theme/buttons.css', 'layout/columns.css',
+          'layout/motion.css', 'pages/home.css']
 # Folders of docs/javascripts by responsibility. Load order matters: the core first, then the
 # motion that the navigation scripts build on.
 SCRIPTS = ['core/page.js', 'core/links.js', 'motion/transition.js', 'navigation/sidebar.js',
@@ -113,7 +116,9 @@ def head(theme):
         ]
     lines += [
         'extra_css:',
-        '  - ' + versioned('stylesheets/site.css'),
+    ]
+    lines += ['  - ' + versioned('stylesheets/' + name) for name in STYLES]
+    lines += [
         'extra_javascript:',
     ]
     lines += ['  - ' + versioned('javascripts/' + name) for name in SCRIPTS]
