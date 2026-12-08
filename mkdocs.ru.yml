@@ -58,7 +58,7 @@ extra_javascript:
   - javascripts/motion/transition.js?v=1402f5d1
   - javascripts/navigation/sidebar.js?v=fa68183f
   - javascripts/navigation/anchors.js?v=176842bc
-  - javascripts/navigation/top.js?v=ed28d2e8
+  - javascripts/navigation/top.js?v=56fce7c7
   - javascripts/media/lightbox.js?v=3189ed6f
   - javascripts/background/ambient.js?v=d5003c10
   - javascripts/diagrams/theme.js?v=221b79b6

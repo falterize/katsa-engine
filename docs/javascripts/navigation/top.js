@@ -17,8 +17,11 @@
     button = document.createElement('button');
     button.type = 'button';
     button.className = 'katsa-top';
-    button.setAttribute('aria-label', 'Back to top');
-    button.textContent = String.fromCharCode(0x2191) + ' Back to top';
+    // The theme's own (hidden) button carries the label in the language of the site.
+    var theme = document.querySelector('.md-top');
+    var label = (theme && theme.textContent.replace(/\s+/g, ' ').trim()) || 'Back to top';
+    button.setAttribute('aria-label', label);
+    button.textContent = String.fromCharCode(0x2191) + ' ' + label;
     button.addEventListener('click', function () {
       window.scrollTo({ top: 0, behavior: K.reduced ? 'auto' : 'smooth' });
     });
