@@ -4,8 +4,13 @@
 (function (K) {
   'use strict';
 
-  var SHOWN_AFTER = 400;
+  // Shown after about two screens of scrolling, never over the footer, and on a phone only while
+  // the page is being scrolled up (reading downwards it would cover the text).
+  var SCREENS = 2;
+  var PHONE = '(max-width: 768px)';
   var button = null;
+  var lastY = 0;
+  var rising = false;
 
   function ensure() {
     if (button && button.isConnected) { return; }
@@ -20,12 +25,24 @@
     document.body.appendChild(button);
   }
 
+  function overFooter() {
+    var footer = document.querySelector('.md-footer');
+    return !!footer && footer.getBoundingClientRect().top < window.innerHeight;
+  }
+
   function update() {
     ensure();
-    button.classList.toggle('katsa-top--shown', window.pageYOffset > SHOWN_AFTER);
+    var y = window.pageYOffset;
+    // A few pixels of jitter do not count as a change of direction.
+    if (Math.abs(y - lastY) > 4) { rising = y < lastY; lastY = y; }
+    var far = y > window.innerHeight * SCREENS;
+    var phone = window.matchMedia(PHONE).matches;
+    var wanted = far && !overFooter() && (!phone || rising);
+    button.classList.toggle('katsa-top--shown', wanted);
   }
 
   window.addEventListener('scroll', update, { passive: true });
-  K.onPage(update);
+  window.addEventListener('resize', update, { passive: true });
+  K.onPage(function () { lastY = window.pageYOffset; rising = false; update(); });
   update();
 })(window.Katsa);

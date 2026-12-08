@@ -5,8 +5,8 @@
 
 .katsa-top {
   position: fixed;
-  right: 1.4rem;
-  bottom: 1.4rem;
+  right: max(1.4rem, env(safe-area-inset-right));
+  bottom: max(1.4rem, env(safe-area-inset-bottom));
   z-index: 4;
   padding: 0.55rem 1rem;
   border: 0;
@@ -33,4 +33,19 @@
 
 .katsa-top:hover {
   filter: brightness(1.12);
+}
+
+/* A phone: smaller, so it covers less of the text. */
+@media (max-width: 768px) {
+  .katsa-top {
+    right: max(0.9rem, env(safe-area-inset-right));
+    bottom: max(0.9rem, env(safe-area-inset-bottom));
+    padding: 0.45rem 0.8rem;
+    font-size: 0.75rem;
+    opacity: 0;
+  }
+
+  .katsa-top--shown {
+    opacity: 0.92;
+  }
 }

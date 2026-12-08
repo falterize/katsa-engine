@@ -49,7 +49,7 @@ extra_css:
   - stylesheets/theme/buttons.css?v=2532c74e
   - stylesheets/layout/columns.css?v=1487d29f
   - stylesheets/layout/motion.css?v=c945a295
-  - stylesheets/layout/topButton.css?v=c3232978
+  - stylesheets/layout/topButton.css?v=7d5d4e56
   - stylesheets/layout/lightbox.css?v=5416f0a3
   - stylesheets/pages/home.css?v=f132aa7f
 extra_javascript:
@@ -59,7 +59,7 @@ extra_javascript:
   - javascripts/motion/transition.js?v=1402f5d1
   - javascripts/navigation/sidebar.js?v=fa68183f
   - javascripts/navigation/anchors.js?v=ae547072
-  - javascripts/navigation/top.js?v=a5757f52
+  - javascripts/navigation/top.js?v=ed28d2e8
   - javascripts/media/lightbox.js?v=9eed6423
   - javascripts/background/ambient.js?v=668a5662
   - javascripts/diagrams/theme.js?v=221b79b6
