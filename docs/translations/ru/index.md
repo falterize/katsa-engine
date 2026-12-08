@@ -202,7 +202,7 @@ manager:pop()                      -- back to the scene below
     Редакторы, плагины, отладка, профилирование и тесты.
 
     [Редактор Workspace](guides/editor/workspace.md)  
-    [Level editor scene (`levelEditor`, v108.9)](guides/development/levelEditor.md)  
+    [Сцена редактора уровней (`levelEditor`, v108.9)](guides/development/levelEditor.md)  
     [Плагины](guides/development/plugins.md)  
 
 </div>

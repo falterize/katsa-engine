@@ -192,7 +192,7 @@ nav:
     - 'Инструменты и работа':
       - 'Редакторы и плагины':
         - 'Редактор Workspace': guides/editor/workspace.md
-        - 'Level editor scene (`levelEditor`, v108.9)': guides/development/levelEditor.md
+        - 'Сцена редактора уровней (`levelEditor`, v108.9)': guides/development/levelEditor.md
         - 'Плагины': guides/development/plugins.md
         - 'Плагин ImGui': guides/development/imgui.md
       - 'Диагностика':
