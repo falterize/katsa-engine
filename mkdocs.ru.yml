@@ -105,10 +105,10 @@ nav:
       - 'Создание независимой игры': guides/development/newGame.md
       - 'Фреймворк и сцены': guides/development/framework.md
       - 'Соглашения проекта': guides/architecture/conventions.md
-      - 'Project architecture': architecture.md
+      - 'Архитектура проекта': architecture.md
     - 'Сцены и узлы':
       - 'Scene authoring': guides/development/scenes.md
-      - 'Nodes, hierarchy and lifecycle': guides/development/nodeLifecycle.md
+      - 'Узлы, иерархия и жизненный цикл': guides/development/nodeLifecycle.md
       - 'Классы узлов и именование': guides/development/classSystem.md
       - 'Node authoring and API reference': guides/development/nodeAuthoring.md
       - 'Scenes as prefabs': guides/development/prefabs.md

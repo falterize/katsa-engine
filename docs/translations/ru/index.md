@@ -116,7 +116,7 @@ manager:pop()                      -- back to the scene below
     Как устроена сцена, как живут узлы и как написать свой.
 
     [Scene authoring](guides/development/scenes.md)  
-    [Nodes, hierarchy and lifecycle](guides/development/nodeLifecycle.md)  
+    [Узлы, иерархия и жизненный цикл](guides/development/nodeLifecycle.md)  
     [Классы узлов и именование](guides/development/classSystem.md)  
 
 </div>
