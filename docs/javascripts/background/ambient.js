@@ -271,6 +271,8 @@
   var shownY = null;
 
   function frame(now) {
+    // Nothing behind an open picture needs to move, and redrawing it makes the picture stutter.
+    if (document.documentElement.classList.contains('katsa-lightbox')) { lastDraw = now; requestAnimationFrame(frame); return; }
     var moving = shownY !== null && Math.abs(window.pageYOffset - shownY) > 0.4;
     if (now - lastDraw < (moving ? 0 : FRAME_MS) && !still) { requestAnimationFrame(frame); return; }
     var dt = Math.min((now - lastDraw) / 1000, 0.1);

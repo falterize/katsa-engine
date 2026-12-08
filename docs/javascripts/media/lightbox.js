@@ -58,6 +58,7 @@
     overlay.appendChild(clone);
     overlay.appendChild(button);
     document.body.appendChild(overlay);
+    document.documentElement.classList.add('katsa-lightbox');
     img.style.visibility = 'hidden';
 
     current = {
@@ -84,7 +85,7 @@
     var scale = state.zoom;
     var x = state.px + (1 - scale) * state.size.w / 2;
     var y = state.py + (1 - scale) * state.size.h / 2;
-    state.clone.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')';
+    state.clone.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) scale(' + scale + ')';
     state.clone.classList.toggle('katsa-zoom__image--zoomed', scale > 1);
   }
 
@@ -129,7 +130,10 @@
     state.px = state.drag.px + dx;
     state.py = state.drag.py + dy;
     clamp(state);
-    place(state);
+    // At most one update per frame, however many pointer events arrive.
+    if (!state.frame) {
+      state.frame = requestAnimationFrame(function () { state.frame = 0; place(state); });
+    }
   }
 
   function released(event) {
@@ -137,6 +141,7 @@
     if (!state || !state.drag) { return; }
     var moved = state.drag.moved;
     state.drag = null;
+    if (state.frame) { cancelAnimationFrame(state.frame); state.frame = 0; place(state); }
     state.clone.classList.remove('katsa-zoom__image--dragging');
     if (!moved && event.type === 'pointerup') { toggle(state, event.clientX, event.clientY); }
   }
@@ -144,6 +149,7 @@
   function finish(state) {
     state.img.style.visibility = '';
     state.overlay.remove();
+    document.documentElement.classList.remove('katsa-lightbox');
     if (current === state) { current = null; }
   }
 

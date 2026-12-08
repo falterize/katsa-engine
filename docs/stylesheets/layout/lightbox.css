@@ -22,6 +22,7 @@
   position: fixed;
   transform-origin: 0 0;
   will-change: transform;
+  backface-visibility: hidden;
   border-radius: 14px;
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
   transition: transform 0.34s cubic-bezier(0.2, 0.75, 0.2, 1), box-shadow 0.34s ease;
@@ -41,6 +42,12 @@
 
 .katsa-zoom__image--zoomed {
   cursor: grab;
+}
+
+/* A zoomed picture is a large layer: its wide soft shadow is dropped (it fades with the zoom) so
+   scaling and dragging only move the picture itself. */
+.katsa-zoom__image--zoomed {
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
 }
 
 /* While dragging, the picture follows the pointer with no easing. */
