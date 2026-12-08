@@ -11,17 +11,12 @@
   box-shadow: none !important;
 }
 
-/* The columns follow the scroll and change height at the end of the page (when the footer comes
-   into view). Animating that, and keeping room for a thin scrollbar, stops the list from jumping
-   when the scrollbar appears or goes away. */
-.md-sidebar {
-  transition: height 0.3s ease, top 0.3s ease;
-}
-
+/* The theme moves and resizes the columns by script while the page scrolls (top and height). They
+   must not animate: a transition makes the column trail behind the scroll and then jump into place.
+   The scrollbar is what used to jump with the height, and it is dealt with below. */
 .md-sidebar__scrollwrap {
   scrollbar-gutter: stable;
   overscroll-behavior: contain;
-  transition: height 0.3s ease, max-height 0.3s ease;
 }
 
 /* The scrollbar of a column exists only when the list is longer than the window, and it appears or
