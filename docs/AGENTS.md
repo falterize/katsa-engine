@@ -8,7 +8,7 @@ Sections: 1 Working with the owner · 2 Repository map · 3 Code style · 4 Modu
 
 ## 1. Working with the owner
 
-- The owner speaks **Russian**. Reply to them in Russian. Everything written to the repository is **English**: code, comments, docs, test names, commit messages, filenames, user-facing strings. No exceptions.
+- The owner speaks **Russian**. Reply to them in Russian. Everything written to the repository is **English**: code, comments, docs, test names, commit messages, filenames, user-facing strings. The one exception is `docs/translations/` (translations of the documentation website, see its README).
 - Do not mention the framework the engine was migrated from anywhere except the single historical line in `README.md`.
 - Ask questions only when a wrong guess is expensive or the request is truly ambiguous. Otherwise choose the sensible default, say what you chose, and continue. "Do you have questions?" from the owner is an invitation, not an obligation.
 - Work in **batches**: when the owner lists several items, do all of them in one go instead of finishing one and stopping. Commit and push regularly.

@@ -1,4 +1,5 @@
-"""MkDocs hook: <details> blocks and links that leave docs/ (to source files, vendor READMEs...) point at GitHub.
+"""MkDocs hook: <details> blocks, links that leave docs/ (to source files, vendor READMEs...) point at GitHub,
+and a notice on pages that a language has not translated yet.
 
 Guides link to repository files with plain relative paths, which GitHub resolves. On the website
 only docs/ exists, so such a link would be dead; here it is rewritten to the file on GitHub.
@@ -6,6 +7,8 @@ only docs/ exists, so such a link would be dead; here it is rewritten to the fil
 import os
 import re
 import posixpath
+
+TRANSLATIONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'docs', 'translations')
 
 REPO_BLOB = 'https://github.com/falterize/katsa-engine/blob/main/'
 DETAILS = re.compile(r'<details>(<summary>.*?</summary>)(?:<br>)?')
@@ -30,4 +33,14 @@ def on_page_markdown(markdown, page, config, files):
     # GitHub renders markdown inside <details>; here md_in_html needs the attribute, and the <br>
     # that spaces the summary on GitHub would double the theme's own padding.
     markdown = DETAILS.sub(summary, markdown)
-    return LINK.sub(repair, markdown)
+    return untranslated(LINK.sub(repair, markdown), page, config)
+
+
+def untranslated(markdown, page, config):
+    """In a non-default language, a page without a translation says so above its text."""
+    code, note = config.extra.get('language'), config.extra.get('untranslated')
+    if not code or code == 'en' or not note:
+        return markdown
+    if os.path.exists(os.path.join(TRANSLATIONS, code, page.file.src_uri)):
+        return markdown
+    return '!!! info ""\n    %s\n\n%s' % (note, markdown)

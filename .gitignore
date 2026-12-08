@@ -7,3 +7,4 @@ lib/
 !vendor/**/lib/
 site/
 mkdocs.check.yml
+.site/
