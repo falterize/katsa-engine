@@ -44,11 +44,11 @@ theme:
     - content.code.copy
     - toc.follow
 extra_css:
-  - stylesheets/site.css?v=c6a9657f
+  - stylesheets/site.css?v=8b7e892b
 extra_javascript:
   - javascripts/diagramTheme.js?v=055f86f9
   - javascripts/ambient.js?v=6790615f
-  - javascripts/pageTransition.js?v=b573f00a
+  - javascripts/pageTransition.js?v=65778feb
 markdown_extensions:
   - admonition
   - attr_list

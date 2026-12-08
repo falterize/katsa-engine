@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  var EXIT = 260;
+  var EXIT = 110;
   var LOADING_LIMIT = 3000;
   var state = 'idle';
   var pending = null;
