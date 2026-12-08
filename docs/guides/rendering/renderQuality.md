@@ -13,6 +13,7 @@ fall back to zero MSAA.
 `maxRenderPixels` defaults to 8,294,400 on Windows/Linux/macOS and 4,194,304
 elsewhere; `maxRenderBytes` defaults to 402,653,184. The latter
 limits an estimate of color/depth and resolve storage, not total driver memory.
+When a limit (or the GPU) forces a lower `renderDensity` or `msaa`, the log gets one line, `Render quality reduced: renderDensity A -> B, msaa C -> D`, per change of the request.
 The planner reduces MSAA and then resolution to fit. Raising budgets can improve
 quality at a real memory/render cost. Shadows and world-UI canvases have separate
 limits. Resolution and MSAA improve geometry edges; they cannot fix a physically

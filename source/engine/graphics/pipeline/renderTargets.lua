@@ -1,6 +1,28 @@
 -- Install one cohesive responsibility on the public class.
 local RenderTargets = {}
 
+-- One line per change of the request, so a render that is softer than the settings ask for can be
+-- traced to the budget instead of being mistaken for a bug.
+local function reportReduction(renderer, density, samples)
+    if density >= renderer.renderDensity - 1e-6 and samples >= renderer.msaa then
+        return
+    end
+    katsa.log.warn(
+        (
+            'Render quality reduced: renderDensity %.2f -> %.2f, msaa %d -> %d (limits: '
+            .. 'maxRenderPixels %d, maxRenderBytes %d, and what the GPU supports)'
+        ):format(
+            renderer.renderDensity,
+            density,
+            renderer.msaa,
+            samples,
+            renderer.maxRenderPixels,
+            renderer.maxRenderBytes
+        ),
+        'render'
+    )
+end
+
 function RenderTargets.install(Renderer)
     function Renderer:resize(w, h)
         local g = katsa.graphics
@@ -26,6 +48,7 @@ function RenderTargets.install(Renderer)
             self.maxRenderPixels,
             self.maxRenderBytes
         )
+        reportReduction(self, density, samples)
         if
             self.width == w
             and self.height == h
@@ -64,6 +87,13 @@ function RenderTargets.install(Renderer)
         end
         local ok, color, depth = pcall(allocate, samples)
         if not ok then
+            katsa.log.warn(
+                ('Render quality reduced: msaa %d is not available for this canvas, using 0 (%s)'):format(
+                    samples,
+                    tostring(color)
+                ),
+                'render'
+            )
             color, depth = allocate(0)
         end
         require('source.engine.graphics.pipeline.depthPrepass').release(self)
