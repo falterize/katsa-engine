@@ -47,7 +47,7 @@ extra_css:
   - stylesheets/site.css?v=39a3b649
 extra_javascript:
   - javascripts/diagramTheme.js?v=055f86f9
-  - javascripts/ambient.js?v=d3bb8ed1
+  - javascripts/ambient.js?v=35571fd1
 markdown_extensions:
   - admonition
   - attr_list

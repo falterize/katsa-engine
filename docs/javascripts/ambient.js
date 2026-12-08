@@ -43,6 +43,18 @@
     return 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + a + ')';
   }
 
+  // The colour variables of a scheme are defined on <body>, not on <html>, so the page colour that
+  // shows behind the transparent body is copied to <html> whenever the scheme changes.
+  var painted = '';
+
+  function paintPage() {
+    var scheme = document.body.getAttribute('data-md-color-scheme') || '';
+    if (scheme === painted) { return; }
+    painted = scheme;
+    var bg = getComputedStyle(document.body).getPropertyValue('--md-default-bg-color').trim();
+    document.documentElement.style.background = bg || (scheme === 'default' ? '#faf6f8' : '#0b070c');
+  }
+
   function dark() {
     return document.body.getAttribute('data-md-color-scheme') !== 'default';
   }
@@ -240,6 +252,7 @@
 
   function frame(now) {
     var t = now / 1000;
+    paintPage();
     var isDark = dark();
     pointer.sx += (pointer.x - pointer.sx) * 0.05;
     pointer.sy += (pointer.y - pointer.sy) * 0.05;
@@ -298,8 +311,7 @@
 
   // The rules the canvas needs live here, not in the stylesheet: a cached older stylesheet must not
   // leave the canvas as a block above the page.
-  var STYLE = 'html{background:var(--md-default-bg-color)}' +
-    '.katsa-live body,.katsa-live .md-container,.katsa-live .md-main{background:transparent}';
+  var STYLE = '.katsa-live body,.katsa-live .md-container,.katsa-live .md-main{background:transparent}';
   var CANVAS = 'position:fixed;top:0;left:0;z-index:-1;pointer-events:none;';
 
   // Instant navigation swaps the page without reloading, so the canvas, its loop and its shapes
