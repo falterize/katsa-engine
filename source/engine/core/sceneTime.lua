@@ -7,9 +7,8 @@ SceneTime.__index = SceneTime
 
 -- delta / elapsed: application time, already scaled by the application clock (pause and
 -- `manager.time.scale`); `delta` is the `dt` of the scene's `update` hook. The clocks of the worlds
--- stay independent: `scaled(world)` applies a World3D's TimeScale for the scene's own 3D work,
--- while a World2D applies its own TimeScale inside (`updatePhysics`, its UI), so 2D code is handed
--- the plain `delta`.
+-- stay independent: `scaled(world)` applies one world's TimeScale (3D and 2D alike) and the scene
+-- hands the result to that dimension's system phase.
 -- unscaledDelta / unscaledElapsed: wall-clock time, for what must not slow down or stop (network
 -- timeouts, UI motion, voice capture).
 function SceneTime.new()

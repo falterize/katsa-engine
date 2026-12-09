@@ -211,10 +211,11 @@ canQuery, canCollide, isTrigger и collisionGroup. `enabled = false` деакт�
 function Scene.update(state, dt)
     local scene = state.scene
     local dt3D = scene.time:scaled(state.world3D)
+    local dt2D = scene.time:scaled(state.world2D)
     scene.systems:update(dt3D)
     if scene.focused then
         scene.systems:update3D(dt3D)
-        scene.systems:update2D(dt) -- обычная дельта: каждый World2D применяет свой timeScale
+        scene.systems:update2D(dt2D) -- уже с timeScale этого World2D, как и 3D-дельта
     end
 end
 ```
@@ -234,11 +235,12 @@ end
 
 Предоставленные примеры явно ставят `ui.autoUpdatePhysics = false` при создании содержимого. Их
 `systems/simulation.lua` владеет `Simulation:update2D(dt)` и вызывает
-`state.scene.root:find('World3D/World2D'):updatePhysics(dt)` ровно один раз. Отключение этой системы
+`state.scene.root:find('World3D/World2D'):stepPhysics(dt)` ровно один раз (`dt` уже масштабирована). Отключение этой системы
 замораживает решатель, оставляя меню отзывчивыми. Смешанный пример хранит отдельное 3D-обновление.
 Слежение камеры обновляется после ручного 2D-шага. Для другой сцены поставьте `ui.autoUpdatePhysics = false`
-и вызывайте `ui:updatePhysics(dt)` ровно из одной системы сцены. Этот помощник применяет timeScale
-World2D. Прямой `physics:update(dt)` остаётся доступным, когда вызывающий явно владеет всем преобразованием
+и вызывайте `ui:stepPhysics(dt)` ровно из одной системы сцены с дельтой, которую получает `update2D`
+(она уже масштабирована timeScale этого World2D). `ui:updatePhysics(dt)` делает то же для немасштабированной
+дельты и сам применяет timeScale World2D. Прямой `physics:update(dt)` остаётся доступным, когда вызывающий явно владеет всем преобразованием
 времени. Не шагайте им дополнительно из UI. Обратные вызовы `beforeStep` и `afterStep` выполняются для
 каждого фиксированного тика. Догоняющие шаги ограничены maxSteps; stats записывает потерянное время вместо
 неограниченного цикла. Визуальная интерполяция не меняет позы решателя и фиксированную частоту симуляции.

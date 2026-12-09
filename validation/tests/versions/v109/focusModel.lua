@@ -73,6 +73,19 @@ function Module.run(self)
             and time:scaled({ timeScale = 0 }) == 0,
         'scene.time:scaled(world) applies that world\'s TimeScale to the delta'
     )
+    local UI = require('source.engine.ui')
+    local stepped
+    local fake = setmetatable(
+        { timeScale = 4, physics2D = { update = function(_, dt) stepped = dt end } },
+        { __index = UI }
+    )
+    fake:stepPhysics(0.5)
+    local direct = stepped
+    fake:updatePhysics(0.5)
+    self:check(
+        direct == 0.5 and stepped == 2,
+        'World2D stepPhysics takes a scaled delta, updatePhysics scales an unscaled one'
+    )
     self:check(
         Layout.hooks[#Layout.hooks] == 'destroy' and #Layout.hooks == 3,
         'A scene lifecycle has create, update and destroy; focus and draw are optional'

@@ -223,10 +223,11 @@ The common scene main pattern is the following; `UI:update(realDelta, simulation
 function Scene.update(state, dt)
     local scene = state.scene
     local dt3D = scene.time:scaled(state.world3D)
+    local dt2D = scene.time:scaled(state.world2D)
     scene.systems:update(dt3D)
     if scene.focused then
         scene.systems:update3D(dt3D)
-        scene.systems:update2D(dt) -- the plain delta: each World2D applies its own timeScale
+        scene.systems:update2D(dt2D) -- scaled by this World2D's timeScale, like the 3D delta
     end
 end
 ```
@@ -246,12 +247,13 @@ pauses only that physical world. The engine passes both deltas.
 
 The provided examples explicitly set `ui.autoUpdatePhysics = false` in content creation.
 Their `systems/simulation.lua` owns `Simulation:update2D(dt)` and calls
-`state.scene.root:find('World3D/World2D'):updatePhysics(dt)` exactly once. Disabling that system freezes the
+`state.scene.root:find('World3D/World2D'):stepPhysics(dt)` exactly once (`dt` is already scaled). Disabling that system freezes the
 solver while keeping menus responsive. The mixed example keeps its separate 3D update.
 Camera tracking is refreshed after the manual 2D step. For another scene, set
 `ui.autoUpdatePhysics = false`, then call
-`ui:updatePhysics(dt)` from exactly one scene system. This helper applies that
-World2D timeScale. Direct physics:update(dt) remains available when the caller
+`ui:stepPhysics(dt)` from exactly one scene system with the delta `update2D` receives (already
+scaled by that World2D's timeScale). `ui:updatePhysics(dt)` does the same for an unscaled delta and
+applies the World2D timeScale itself. Direct physics:update(dt) remains available when the caller
 explicitly owns all time conversion. Do not also step it from UI.
 `beforeStep` and `afterStep` callbacks run for each fixed tick. Catch-up is bounded
 by maxSteps; stats records dropped time rather than looping without a bound.

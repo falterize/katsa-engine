@@ -49,14 +49,14 @@ delta any more (`realDt` is `scene.time.unscaledDelta`).
 Each World2D and World3D has an **independent `timeScale`** (0 to 100); parent and child clocks are
 never multiplied. The two kinds apply it in different places:
 
-* A **World3D** is driven by the scene: `main.lua` asks `scene.time:scaled(world3D)` and hands the
-  result to the systems, so 3D code receives a delta that already includes the world's `TimeScale`.
-* A **World2D** applies its own `timeScale` internally (`world2D:updatePhysics(dt)`, its widgets and
-  particles), because one World2D mixes things that must run in wall time (HUD, scrolling) with
-  things that run in simulation time (2D physics). 2D code therefore receives the plain `dt`.
-
-Passing a scaled delta to `updatePhysics` would apply the scale twice. That is the reason `main.lua`
-calls `systems:update3D(dt3D)` with the scaled delta and `systems:update2D(dt)` with the plain one.
+* Both dimensions work the same way. `main.lua` asks `scene.time:scaled(world3D)` and
+  `scene.time:scaled(world2D)` and hands each result to its phase, so `update3D(dt)` and
+  `update2D(dt)` receive a delta that already includes the world's own `TimeScale`.
+* The engine itself still drives the parts of a World2D that run in wall time (HUD, scrolling,
+  video) and its own simulation time when the scene does not step physics (`autoUpdatePhysics`).
+* Because the system phases get an already scaled delta, step 2D physics with
+  `world2D:stepPhysics(dt)`. `world2D:updatePhysics(dt)` takes an unscaled delta and scales it
+  itself; calling it with a scaled one would apply the scale twice.
 
 ## The standard `main.lua`
 
@@ -72,11 +72,12 @@ end
 function Scene.update(state, dt)
     local scene = state.scene
     local dt3D = scene.time:scaled(state.world3D)
+    local dt2D = scene.time:scaled(state.world2D)
     scene.systems:update(dt3D)                            -- always: network, hosted server, ...
     -- Everything below waits while the window is unfocused.
     if scene.focused then
         scene.systems:update3D(dt3D)                      -- gameplay, physics, animation
-        scene.systems:update2D(dt)                        -- each World2D applies its own TimeScale
+        scene.systems:update2D(dt2D)                      -- already scaled by the World2D TimeScale
     end
 end
 ```
@@ -100,8 +101,8 @@ function Simulation:update3D(dt)    -- focused frames only (decided by main.lua)
     state.scene.world:updateNodes(dt)
 end
 
-function Simulation:update2D(dt)    -- plain delta: the World2D scales it
-    self.state.world2D:updatePhysics(dt)
+function Simulation:update2D(dt)    -- already scaled by the World2D TimeScale
+    self.state.world2D:stepPhysics(dt)
 end
 ```
 

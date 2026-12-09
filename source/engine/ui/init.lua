@@ -384,15 +384,22 @@ function UI.canInteract(node)
     return true
 end
 
-function UI:updatePhysics(dt)
-    self._simulationDelta = require('source.engine.world.clock').delta(self, dt)
+-- Steps this world's physics and particles by `dt` that is ALREADY scaled by the world's
+-- TimeScale (what `scene.time:scaled(world2D)` returns), like World3D's `updateNodes`.
+function UI:stepPhysics(dt)
+    self._simulationDelta = dt
     if self.physics2D then
-        self.physics2D:update(self._simulationDelta)
+        self.physics2D:update(dt)
     end
     -- Match World3D: sample emitter poses after native bodies have advanced.
     if self.particles then
-        self.particles:update(self._simulationDelta)
+        self.particles:update(dt)
     end
+end
+
+-- Same as `stepPhysics` for an unscaled application delta: applies the world's TimeScale first.
+function UI:updatePhysics(dt)
+    self:stepPhysics(require('source.engine.world.clock').delta(self, dt))
 end
 
 function UI:update(realDt, simulationDt)

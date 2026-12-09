@@ -50,14 +50,14 @@
 У каждого World2D и World3D **свой независимый `timeScale`** (от 0 до 100); часы родителя и ребёнка
 никогда не перемножаются. Применяется он в разных местах:
 
-* **World3D** ведёт сцена: `main.lua` спрашивает `scene.time:scaled(world3D)` и отдаёт результат
-  системам, поэтому 3D-код получает дельту, уже учитывающую `TimeScale` мира.
-* **World2D** применяет свой `timeScale` сам, внутри (`world2D:updatePhysics(dt)`, виджеты, частицы),
-  потому что один World2D смешивает то, что должно идти в реальном времени (HUD, прокрутка), с тем,
-  что идёт во времени симуляции (2D-физика). Поэтому 2D-код получает обычный `dt`.
-
-Если отдать `updatePhysics` уже масштабированную дельту, масштаб применится дважды. Поэтому `main.lua`
-вызывает `systems:update3D(dt3D)` с масштабированной дельтой, а `systems:update2D(dt)` — с обычной.
+* Оба измерения работают одинаково. `main.lua` спрашивает `scene.time:scaled(world3D)` и
+  `scene.time:scaled(world2D)` и отдаёт каждый результат своей фазе, поэтому `update3D(dt)` и
+  `update2D(dt)` получают дельту, уже учитывающую `TimeScale` своего мира.
+* Части World2D, идущие в реальном времени (HUD, прокрутка, видео), и его собственное время симуляции,
+  когда сцена не шагает физику сама (`autoUpdatePhysics`), по-прежнему ведёт движок.
+* Раз фазы систем получают уже масштабированную дельту, шагайте 2D-физику через
+  `world2D:stepPhysics(dt)`. `world2D:updatePhysics(dt)` принимает немасштабированную дельту и сам её
+  масштабирует; вызов с масштабированной применил бы масштаб дважды.
 
 ## Стандартный `main.lua`
 
@@ -73,11 +73,12 @@ end
 function Scene.update(state, dt)
     local scene = state.scene
     local dt3D = scene.time:scaled(state.world3D)
+    local dt2D = scene.time:scaled(state.world2D)
     scene.systems:update(dt3D)                            -- всегда: сеть, хостящийся сервер, ...
     -- Всё ниже ждёт, пока окно не в фокусе.
     if scene.focused then
         scene.systems:update3D(dt3D)                      -- геймплей, физика, анимация
-        scene.systems:update2D(dt)                        -- каждый World2D применяет свой TimeScale
+        scene.systems:update2D(dt2D)                      -- уже с TimeScale World2D
     end
 end
 ```
@@ -101,8 +102,8 @@ function Simulation:update3D(dt)    -- только кадры в фокусе (
     state.scene.world:updateNodes(dt)
 end
 
-function Simulation:update2D(dt)    -- обычная дельта: масштаб применит World2D
-    self.state.world2D:updatePhysics(dt)
+function Simulation:update2D(dt)    -- уже с TimeScale World2D
+    self.state.world2D:stepPhysics(dt)
 end
 ```
 

@@ -23,10 +23,11 @@ phase. The scene writes the check itself, in one place:
 function Scene.update(state, dt)
     local scene = state.scene
     local dt3D = scene.time:scaled(state.world3D)
+    local dt2D = scene.time:scaled(state.world2D)
     scene.systems:update(dt3D)                 -- phase "always": runs with or without the focus
     if scene.focused then                      -- everything below waits for the focus
         scene.systems:update3D(dt3D)
-        scene.systems:update2D(dt)
+        scene.systems:update2D(dt2D)
     end
 end
 ```

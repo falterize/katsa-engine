@@ -25,7 +25,7 @@ function Scene.update(state, dt)
     scene.systems:update(dt3D)                 -- фаза «всегда»: работает с фокусом и без
     if scene.focused then                      -- всё ниже ждёт фокуса
         scene.systems:update3D(dt3D)
-        scene.systems:update2D(dt)
+        scene.systems:update2D(dt2D)
     end
 end
 ```
