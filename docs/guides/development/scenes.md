@@ -68,8 +68,9 @@ archive; a game can start directly in its own scene without any selector. Every 
 `conf.lua` and `main.lua` inside the project's scenes folder is a scene and is known by its id
 (the folder name, or `id` in its `menu-settings.lua`); a direct folder/archive path needs no id.
 Menu metadata comes from each scene's `menu-settings.lua`. The common gameplay host is `game/runtime/game.lua`.
-Camera-free menu/pause/catalog scenes use `engine/scenes/runtime/interface.lua` instead;
-their implementation still lives inside their own scene folders.
+Camera-free menu/catalog scenes run on the standalone host (`runtime = 'standalone'`): without a
+camera the host skips the 3D pass and draws only the UI. A state that has `canReuseWindowFrame()`
+lets a static menu present the last image while nothing changed.
 
 ```text
 katsa <project> --scene exampleScene
@@ -137,7 +138,7 @@ The engine's own number is `Version.release` in `source/engine/core/version.lua`
 
 `scene:createPhysics3D(options)` merges the options you pass with the explicit launch options.
 `physicsBackend` overrides `options.backend`; `auto` uses the engine default with normal
-fallback. Stats reports the actual solver. `kind = 'interface'` selects the camera-free host.
+fallback. Stats reports the actual solver.
 
 ## main.lua lifecycle
 

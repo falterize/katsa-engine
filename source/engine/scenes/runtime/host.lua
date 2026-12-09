@@ -144,8 +144,20 @@ function Host:draw()
     self:emit('beforeUI')
     local started = katsa.timer.getTime()
     self._ui:draw()
+    self._paintRevision = self._ui.revision
     require('source.engine.graphics.debug.orientation').draw(self)
     self.uiMilliseconds = (katsa.timer.getTime() - started) * 1000
+end
+
+-- A scene whose state has `canReuseWindowFrame()` (a static menu) lets the loop present the last
+-- image again while nothing changed; `_paintRevision` is the UI revision that image was drawn at.
+-- The Stats overlay animates by itself, so it always repaints.
+function Host:canReuseWindowFrame()
+    local state = self.state
+    return not self.showStats
+        and state ~= nil
+        and state.canReuseWindowFrame ~= nil
+        and state:canReuseWindowFrame()
 end
 
 function Host:resize(width, height)

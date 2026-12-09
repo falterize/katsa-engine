@@ -68,8 +68,9 @@ game/scenes/exampleScene/
 `conf.lua` и `main.lua` внутри папки сцен проекта — сцена, известная по своему id
 (имя папки или `id` в её `menu-settings.lua`); прямому пути к папке или архиву id не нужен.
 Метаданные меню берутся из `menu-settings.lua` каждой сцены. Общий игровой хост — `game/runtime/game.lua`.
-Сцены меню, паузы и каталога без камеры используют `engine/scenes/runtime/interface.lua`;
-их реализация по-прежнему лежит в собственных папках сцен.
+Сцены меню и каталога без камеры работают на автономном хосте (`runtime = 'standalone'`): без
+камеры хост пропускает 3D-проход и рисует только UI. Состояние с методом `canReuseWindowFrame()`
+позволяет статичному меню показывать прошлый кадр, пока ничего не изменилось.
 
 ```text
 katsa <project> --scene exampleScene
@@ -137,7 +138,7 @@ return { id = 'multiplayerCars', title = 'Multiplayer cars', category = 'Multipl
 
 `scene:createPhysics3D(options)` объединяет переданные вами опции с явными опциями запуска.
 `physicsBackend` переопределяет `options.backend`; `auto` использует движок по умолчанию с обычным
-откатом. Stats показывает фактический решатель. `kind = 'interface'` выбирает хост без камеры.
+откатом. Stats показывает фактический решатель.
 
 ## Жизненный цикл main.lua
 
