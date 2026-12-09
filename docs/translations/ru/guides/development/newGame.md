@@ -82,8 +82,8 @@ katsa . --scene starterGame
 ```
 
 Загрузчик сгенерированной игры загружает настроенную сцену напрямую. Добавьте ещё одну
-сцену, скопировав её папку и категории и изменив `startScene` в `conf.lua`, или
-используйте `katsa . --scene game/scenes/another-scene`. ZIP-пакеты сцен используют ту же
+сцену командой из раздела ниже и измените `startScene` в `conf.lua`, или
+используйте `katsa . --scene another-scene`. ZIP-пакеты сцен используют ту же
 раскладку. Вызовите `scene:createPhysics3D({ backend = 'jolt' })` (или `oimo`, `auto`) при создании сцены,
 когда физика действительно нужна.
 Пример с кубом не создаёт физический мир без необходимости.
@@ -91,6 +91,34 @@ katsa . --scene starterGame
 Ссылки на изображения, звук и модели могут использовать `scene://...` и `shared://...`; вторые
 разрешаются через `sharedAssets` в `conf.lua`. См. [пакеты сцен](scenes.md),
 [создание узлов](nodeAuthoring.md) и [сохранение данных](persistence.md).
+
+## Добавление сцены командой
+
+Из каталога исходников движка укажите команде вашу игру:
+
+```text
+python tools/project/createScene.py ../MyGame --name myLevel
+katsa ../MyGame --scene myLevel
+```
+
+Новая сцена — копия Starter-сцены (`game/scenes/starterGame` проекта примеров;
+`--examples <папка>`, если он не лежит рядом). Она создаётся в папке сцен, заданной `scenes`
+в `conf.lua` игры (по умолчанию `game/scenes`; `--scenes <папка>` переопределяет её).
+
+- Структура совпадает с [описанием сцены](scenes.md): `conf.lua`, `menu-settings.lua`, `main.lua`,
+  `scripts/content.lua`, `scripts/ui/interface.lua` и все десять обязательных категорий
+  (`assets/models`, `textures`, `audio`, `shaders`, `fonts`, `nodes`, `systems`, `scripts`,
+  `scripts/ui`), в том числе пустые.
+- В `systems/simulation.lua` уже есть `update3D(dt)` и `update2D(dt)`: 3D шагает физикой (если
+  сцена её создала) и `world:updateNodes(dt)`, 2D вызывает `world2D:updateNodes(dt)`. Если сцена
+  использует 2D-физику, добавьте `world2D.physics:update(dt)` перед ним. См. [цикл кадра](frameLoop.md).
+- `id` и `title` в меню берутся из имени (`myLevel` станет «My Level»).
+- **Ничего не перезаписывается.** Если `myLevel` уже есть, команда создаст `myLevel2` (затем
+  `myLevel3` и т. д.) и напечатает использованное имя. Ваша сцена остаётся нетронутой.
+- Имя — lower camel case: буквы и цифры, первая буква строчная.
+
+`createProject.py` использует тот же код для первой сцены, поэтому новая игра и добавленная позже
+сцена одинаковы. Проверка: `katsa ../MyGame --scene myLevel --smoke-test`.
 
 ## Проверка и упаковка
 

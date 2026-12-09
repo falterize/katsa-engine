@@ -82,8 +82,8 @@ katsa . --scene starterGame
 ```
 
 The generated game's bootstrap loads its configured scene directly. Add another
-scene by copying its folder/categories and changing `startScene` in `conf.lua`, or
-use `katsa . --scene game/scenes/another-scene`. Scene ZIP packages use the
+scene with the command below, then change `startScene` in `conf.lua`, or
+use `katsa . --scene another-scene`. Scene ZIP packages use the
 same layout. Call `scene:createPhysics3D({ backend = 'jolt' })` (or `oimo`, `auto`) in scene creation
 when physics is actually needed.
 The example cube does not create a physics world unnecessarily.
@@ -91,6 +91,35 @@ The example cube does not create a physics world unnecessarily.
 Image/audio/model references can use `scene://...` and `shared://...`; the latter
 resolves from `conf.lua sharedAssets`. See [scene packages](scenes.md),
 [node authoring](nodeAuthoring.md) and [persistence](persistence.md).
+
+## Add a scene with a command
+
+From the engine source directory, point the command at your game:
+
+```text
+python tools/project/createScene.py ../MyGame --name myLevel
+katsa ../MyGame --scene myLevel
+```
+
+The new scene is a copy of the Starter scene (`game/scenes/starterGame` of the examples project,
+`--examples <folder>` if it is not a sibling checkout). It goes to the scenes folder named by
+`scenes` in the game's `conf.lua` (`game/scenes` by default; `--scenes <folder>` overrides it).
+
+- It has the layout of [scene authoring](scenes.md): `conf.lua`, `menu-settings.lua`, `main.lua`,
+  `scripts/content.lua`, `scripts/ui/interface.lua`, and all ten required categories
+  (`assets/models`, `textures`, `audio`, `shaders`, `fonts`, `nodes`, `systems`, `scripts`,
+  `scripts/ui`), including the empty ones.
+- `systems/simulation.lua` already has `update3D(dt)` and `update2D(dt)`: the 3D one steps
+  the physics (when the scene created it) and `world:updateNodes(dt)`, the 2D one steps
+  `world2D:updateNodes(dt)`. Add `world2D.physics:update(dt)` before it when the scene uses 2D
+  physics. See [the frame loop](frameLoop.md).
+- Its menu `id` and `title` come from the name (`myLevel` becomes "My Level").
+- **Nothing is overwritten.** If `myLevel` already exists, the command creates `myLevel2` (then
+  `myLevel3`, ...) and prints the name it used. Your own scene is left untouched.
+- The name is lower camel case: letters and digits, starting with a lowercase letter.
+
+`createProject.py` uses the same code for the first scene, so a new game and a scene added later
+are identical. Check the result with `katsa ../MyGame --scene myLevel --smoke-test`.
 
 ## Verify and package
 

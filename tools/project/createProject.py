@@ -6,6 +6,8 @@ import re
 import shutil
 import tempfile
 
+import sceneTemplate
+
 
 def create(source: Path, target: Path, name: str, identity: str | None = None,
            examples: Path | None = None):
@@ -28,15 +30,7 @@ def create(source: Path, target: Path, name: str, identity: str | None = None,
     with tempfile.TemporaryDirectory(prefix='katsa-create-', dir=target.parent) as temporary:
         stage = Path(temporary) / 'game'
         shutil.copytree(source / 'tools/project/templates/game', stage)
-        scene = stage / 'game/scenes/start'
-        shutil.copytree(starter, scene)
-        scene_settings = scene / 'menu-settings.lua'
-        scene_settings.write_text(
-            scene_settings.read_text(encoding='utf-8').replace(
-                "id = 'starterGame'", "id = 'start'"
-            ).replace("title = 'Starter Game'", "title = 'Start'"),
-            encoding='utf-8', newline='\n',
-        )
+        sceneTemplate.install(starter, stage / 'game/scenes', 'start')
         for directory in (
             'source/engine', 'source/runtime', 'vendor', 'assets/shaders',
             'assets/textures/engine', 'assets/fonts/engine', 'tools/run',
