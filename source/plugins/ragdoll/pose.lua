@@ -2,7 +2,7 @@
 -- Everything works on the ik plugin's Skeleton (model space) and Quat (x, y, z, w).
 local M = require('source.engine.math.math3d')
 local Affine = require('source.engine.math.affine')
-local Quat = require('../ik.quat')
+local Quat = require('../ik.core.quat')
 
 local Pose = {}
 

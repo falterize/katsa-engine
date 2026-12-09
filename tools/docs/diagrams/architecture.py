@@ -1,7 +1,7 @@
 NAME = 'architecture'
 HEIGHT = 780
-ALT = ('The layers of a Katsa project: project and plugins on top, the engine and the runtime '
-       'beside it, the katsa platform layer, then native code and vendor libraries; dependencies '
+ALT = ('The layers of a Katsa project: project and plugins on top, the project runtime '
+       'beside them, the katsa platform layer, then native code and vendor libraries; dependencies '
        'point down.')
 
 
@@ -21,11 +21,11 @@ def draw(c):
     cols = [72 + i * (w + 15) for i in range(3)]
     layer(c, cols[0], 188, w, 100, 'Project', ['scenes, game code, assets', 'examples: a separate repository'])
     layer(c, cols[1], 188, w, 100, 'Plugins', ['ads, ik, lod, pathfinding,', 'ragdoll, uiStyler, imgui'])
-    layer(c, cols[2], 188, w, 100, 'Runtime and devtools', ['game/runtime (examples)'])
+    layer(c, cols[2], 188, w, 100, 'Project runtime', ['Game, startup, F4 menu, editor,', 'navigation: examples game/runtime'])
     for x in cols:
         c.line(x + w / 2, 292, x + w / 2, 318, t['line'], 2, arrow=True)
     layer(c, 72, 322, 1056, 90, 'Engine  (source/engine)',
-          ['nodes, world, physics, graphics, animation, ui, net, shaders'])
+          ['core, scenes, nodes, world, physics, graphics, animation, ui, input, net, debug'])
     c.line(600, 416, 600, 442, t['line'], 2, arrow=True)
     layer(c, 72, 446, 1056, 90, 'katsa  (source/katsa)',
           ['SDL2 window, OpenGL, audio, filesystem, threads, processes, net'])

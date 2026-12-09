@@ -8,13 +8,13 @@
 --
 -- Without threads (or after a worker failure) the same call searches on the calling thread and
 -- answers at once, so callers need no second code path.
-local Path = require('./path')
+local Path = require('./search.path')
 
 local RemotePlanner = {}
 RemotePlanner.__index = RemotePlanner
 
 local SCRIPT = [[
-local Layered = require('source.plugins.pathfinding.layered')
+local Layered = require('source.plugins.pathfinding.search.layered')
 local nav
 Actor.on('map', function(snapshot)
     nav = Layered.fromSnapshot(snapshot)

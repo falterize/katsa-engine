@@ -13,9 +13,9 @@
 -- (scene conf `plugins = { ik = true }`) wraps all of them behind one `type` property. Write your own by extending
 -- IK.SkeletonModifier and implementing `bones()` and `solve(skeleton, dt)`.
 return {
-    SkeletonModifier = require('./modifier'),
-    Skeleton = require('./skeleton'),
-    Quat = require('./quat'),
+    SkeletonModifier = require('./core.modifier'),
+    Skeleton = require('./core.skeleton'),
+    Quat = require('./core.quat'),
     TwoBone = require('./solvers.twoBone'),
     LookAt = require('./solvers.lookAt'),
     Fabrik = require('./solvers.fabrik'),

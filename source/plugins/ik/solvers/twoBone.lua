@@ -6,7 +6,7 @@
 --
 -- `softness` (model units) eases the last stretch before full extension so the knee does not
 -- snap straight. Without a pole the limb keeps the bend direction of the animation.
-local Modifier = require('../modifier')
+local Modifier = require('../core.modifier')
 local Math = require('source.engine.math.math3d')
 
 local TwoBone = Modifier.extend()

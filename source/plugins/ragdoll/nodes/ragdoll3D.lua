@@ -9,7 +9,7 @@
 local Humanoid = require('../humanoid')
 local Rig = require('../rig')
 local ModelNode = require('../../ik.modelNode')
-local Skeleton = require('../../ik.skeleton')
+local Skeleton = require('../../ik.core.skeleton')
 
 local Definition = {
     base = 'Node',

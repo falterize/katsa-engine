@@ -7,8 +7,8 @@
 -- `weights` split the turn across the chain; each bone takes its share of what is still left.
 -- `maxAngle` (degrees) limits how far the aim may leave the animated direction, `speed` smooths
 -- target changes (1/second; nil = instant).
-local Quat = require('../quat')
-local Modifier = require('../modifier')
+local Quat = require('../core.quat')
+local Modifier = require('../core.modifier')
 
 local LookAt = Modifier.extend()
 

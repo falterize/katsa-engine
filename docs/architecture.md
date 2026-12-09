@@ -5,7 +5,7 @@ The dependency direction is project → engine → katsa → vendor. The engine 
 <!-- diagram:architecture -->
 <p align="center"><picture>
 <source media="(prefers-color-scheme: dark)" srcset="images/diagrams/architecture-dark.png">
-<img alt="The layers of a Katsa project: project and plugins on top, the engine and the runtime beside it, the katsa platform layer, then native code and vendor libraries; dependencies point down." src="images/diagrams/architecture-light.png" width="900">
+<img alt="The layers of a Katsa project: project and plugins on top, the project runtime beside them, the katsa platform layer, then native code and vendor libraries; dependencies point down." src="images/diagrams/architecture-light.png" width="900">
 </picture></p>
 <!-- /diagram:architecture -->
 

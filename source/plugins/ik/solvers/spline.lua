@@ -8,7 +8,7 @@
 -- The first bone stays where it is; bones keep their lengths and turn so each joint lies on the
 -- curve at the distance it had along the chain, starting from the curve point nearest the first
 -- bone. Beyond the curve end the chain points along the last tangent.
-local Modifier = require('../modifier')
+local Modifier = require('../core.modifier')
 
 local Spline = Modifier.extend()
 

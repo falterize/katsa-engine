@@ -9,8 +9,8 @@
 -- `maxStep` caps the rotation per joint per iteration (degrees); `limits` caps how far a joint's
 -- local rotation may leave the animated pose (degrees, by bone name); `limit` applies one
 -- angle to every joint.
-local Quat = require('../quat')
-local Modifier = require('../modifier')
+local Quat = require('../core.quat')
+local Modifier = require('../core.modifier')
 
 local Ccd = Modifier.extend()
 

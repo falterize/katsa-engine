@@ -8,8 +8,8 @@
 -- Angles are euler degrees applied in Z * Y * X order in the bone's local space. `mode`:
 --   'Additive'  turns the bone on top of the animated pose (default)
 --   'FromRest'  ignores the animation: rest rotation turned by the angles
-local Quat = require('../quat')
-local Modifier = require('../modifier')
+local Quat = require('../core.quat')
+local Modifier = require('../core.modifier')
 
 local FK = Modifier.extend()
 

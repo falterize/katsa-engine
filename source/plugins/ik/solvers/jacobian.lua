@@ -10,8 +10,8 @@
 -- `damping` is relative to the chain length (higher = steadier, slower), `maxStep` caps each
 -- joint rotation per iteration (degrees) and `limit` caps how far a joint may leave the
 -- animated pose (degrees, 0 = unlimited).
-local Quat = require('../quat')
-local Modifier = require('../modifier')
+local Quat = require('../core.quat')
+local Modifier = require('../core.modifier')
 
 local Jacobian = Modifier.extend()
 

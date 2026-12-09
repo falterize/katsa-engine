@@ -1,6 +1,6 @@
 -- Queries on a Mesh: locating a point, heights, and routes (A* over polygons, then funnel).
-local Heap = require('../heap')
-local Path = require('../path')
+local Heap = require('../search.heap')
+local Path = require('../search.path')
 local Funnel = require('./funnel')
 
 local Query = {}

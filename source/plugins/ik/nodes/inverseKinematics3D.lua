@@ -240,7 +240,7 @@ function Definition:process(animator, dt)
     local model = animator.model
     local skeleton = self._skeleton
     if not skeleton or skeleton.model ~= model then
-        skeleton = require('source.plugins.ik.skeleton').new(model)
+        skeleton = require('source.plugins.ik.core.skeleton').new(model)
         self._skeleton = skeleton
     end
     local IK = Plugins.require('ik')

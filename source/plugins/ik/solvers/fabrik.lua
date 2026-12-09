@@ -6,8 +6,8 @@
 --
 -- `tolerance` is in model units. `pole` (optional) twists the inner joints around the
 -- root->tip axis toward it. Out-of-reach targets straighten the chain toward the target.
-local Quat = require('../quat')
-local Modifier = require('../modifier')
+local Quat = require('../core.quat')
+local Modifier = require('../core.modifier')
 
 local Fabrik = Modifier.extend()
 

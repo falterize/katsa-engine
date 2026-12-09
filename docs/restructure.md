@@ -174,9 +174,8 @@ Already self-contained (`plugin.lua`, `nodes/`). Only the layout is made uniform
 - [x] 7. `engine/animation`, `engine/world`, `engine/ui`, `engine/import`, `engine/composition`
 - [x] 8. `katsa/core` (`system`, `input`, `files`, `compression`, `native`, `window`)
 - [x] 9. `katsa/graphics` (`gl`, `shader`, `objects`, `draw`)
-- [ ] 10. Large-file splits (`inputMap`, `windowNode`, `windowHost`, `bootstrap`, `profiler`,
-      `sdl2`, `font`, `mesh`, `texture`, `shader`)
-- [ ] 11. `plugins` layout, docs, changelog, diagrams
+- [x] 10. Large-file splits done: `inputMap`, `net/server`, `net/client`, `profiler`, `windowHost` (events), `windowNode` (schema, sync), shader uniforms, mesh vertex arrays, font text, SDL2 content scaling. Left as they are (one closure or shared state, a split would only move lines): `bootstrap`, `sdl2/windows`, `core/window`, `texture`
+- [x] 11. `plugins` layout (`ik/core`, `ads/providers`, `pathfinding/search`), architecture diagram
 
 ## Notes
 

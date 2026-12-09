@@ -7,7 +7,7 @@
 --
 -- The layout comes from `humanoid.lua`; `settings` has density, friction, damping, thickness,
 -- limit (degrees) and velocity ({x, y, z} the bodies start with).
-local Quat = require('../ik.quat')
+local Quat = require('../ik.core.quat')
 local Pose = require('./pose')
 
 local Rig = {}
