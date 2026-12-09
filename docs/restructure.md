@@ -163,8 +163,9 @@ Already self-contained (`plugin.lua`, `nodes/`). Only the layout is made uniform
 
 ## Order and progress
 
-- [ ] 0. Tools (`moveModule`, `checkRequires`) and the dead-module report from a full test run
-- [ ] 1. `source/runtime` and `source/devtools` out of the engine, `conf.lua` `startup`
+- [x] 0. Tools (`moveModule`, `checkRequires`); the dead-module report from a full test run is still to do
+- [x] 1a. `source/runtime`, `devtools/{navigation,editor}`, F4 menu moved to examples `game/runtime/`; `overlay` in `engine/debug`; `engine/scenes/startup.lua`; `conf.lua` `startup` (done, suites green)
+- [ ] 1b. `Game` without `controls`, `Overlays`, UP/DOWN buttons and the default pause menu: modules `overlays`, `touchControls`, `freeCamera`, `pauseMenu` that scenes list; together with step 2
 - [ ] 2. `engine/input` (joystick, camera, actions out; `pointers/`, `inputMap` split)
 - [ ] 3. `engine/core` and `engine/actors`
 - [ ] 4. `engine/scenes`
@@ -177,7 +178,11 @@ Already self-contained (`plugin.lua`, `nodes/`). Only the layout is made uniform
       `sdl2`, `font`, `mesh`, `texture`, `shader`)
 - [ ] 11. `plugins` layout, docs, changelog, diagrams
 
-## Decisions still open
+## Decisions
 
-- Folder names above (the owner approves or renames).
-- Does the `VirtualJoystick` UI node stay in the engine as a plain widget? (Proposed: yes.)
+- Folder names above: approved by the owner.
+- `VirtualJoystick` leaves the engine (owner): examples get it as a custom node in
+  `game/runtime/input/` if a scene needs it; the engine has no joystick concept.
+- `Input` gets a `controller` hook (`claimPress`, `pressWorld`, `move`, `release`, `cancel`, `reset`,
+  `update`, `draw`, `trigger`, key/gamepad forwarding); the touch/WASD scheme is the examples'
+  controller and keeps `scene.input.actions`, `joystickId`, `cameraId` for scenes and tests.
