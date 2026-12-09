@@ -55,7 +55,7 @@ Names are proposals. The exact file lists are fixed when each step runs.
 | `devtools/editor.lua` | examples `game/runtime/editor.lua` (the Workspace, inspector and `plugins/imgui` stay engine libraries) |
 | `devtools/overlay.lua` (Stats, Console, three-finger gesture) | stays: `engine/debug/overlay.lua` |
 | `engine/input/{joystickView,movement,gamepads}.lua`, `actions.lua` | examples `game/runtime/input/` (touch controls, free camera, WASD actions) |
-| `engine/debug/menu.lua`, `physicsFields.lua` (F4 Debug menu) | decision pending: examples with `navigation` |
+| `engine/debug/menu.lua` (legacy F4 Debug menu, 531 lines) | examples `game/runtime/debugMenu.lua` (owner decision). `physicsFields.lua` stays: the ImGui Debug tool of `plugins/imgui` reads it |
 
 The project names its startup adapter in `conf.lua` (`startup = 'game.runtime.startup'`); the root
 `main.lua` of the engine uses a minimal one when the field is absent. `createProject.py` stops
@@ -92,7 +92,7 @@ Stays: `input.lua` (without `layout`, joystick and camera state), `inputMap` (78
 | New | Content |
 | --- | --- |
 | `debug/log/` | `journal`, `logExport`, `session`, `csv` |
-| `debug/console/` | `consolePanel`, `windowConsole`, `stdinConsole`, `touchGesture`, `overlay` |
+| `debug/console/` | `consolePanel`, `windowConsole`, `stdinConsole`, `touchGesture`, `overlay` (without the F4 menu) |
 | `debug/profile/` | `profiler` (474 lines, split), `perfLog`, `statistics/` |
 | `debug/crash/` | `errorScreen`, `crashHistory` |
 | `debug/hotReload.lua` | stays |
@@ -180,5 +180,4 @@ Already self-contained (`plugin.lua`, `nodes/`). Only the layout is made uniform
 ## Decisions still open
 
 - Folder names above (the owner approves or renames).
-- Does the F4 Debug menu (`debug/menu.lua`, 531 lines) go to the examples with `navigation`?
 - Does the `VirtualJoystick` UI node stay in the engine as a plain widget? (Proposed: yes.)
