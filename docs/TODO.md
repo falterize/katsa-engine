@@ -166,3 +166,37 @@ Goal: make `layout()` nearly free when nothing changed.
 - **appShowcase on real Windows**: the black frame at Start is gone with the Overscan switch (owner confirmed, 2026-12-06). Still to confirm: the Overscan layout matches the one without it pixel for pixel (the UI took its size from the wider window before; fixed in the sandbox, not seen on Windows), the shrink is smooth, the taskbar stays hidden under the borderless full-display window, the pixel step (`layoutScale`) looks right, and the pointer lands on the close button (otherwise the log prints the pointer and button rectangles).
 - **Fullscreen toggle flicker on Windows** (owner, 2026-12-05): switching to fullscreen and back sometimes flashes the screen black once or several times, and the taskbar shows and hides at those moments. `Platform:setFullscreen` now raises the window after entering fullscreen (taskbar part, unverified), and `Window.setFullscreen` queues a resize event so the loop redraws a few frames after the change; the black frames are the compositor discarding the window contents during the mode change and need real-hardware tests (ideas: more redraw frames after a mode change, a `windowRedrawFrames` request from `Window.setFullscreen`). A borderless-sized window instead of the system switch is now available as `window:setOverscan` (Godot's +2 px trick); it removed the flash in appShowcase, so the plain fullscreen toggle is the remaining case.
 - **One scene system for every window** (owner, 2026-12-05): done in v109 for events, scene stack, resizing, focus and closing (`windowHost.lua`, `windowParity` test). Done for other windows: the error report and frame reuse. Window node and process channels are done. Still main-only: test runners. Per-window DPI scale, `uiScale` on the Window node, `quitOnClose` and content scaling (`setContentScale`, `setOverscan`) are done for every window. Open: a `Window` node per-window vsync is not possible with one shared GL context (`fps` is the pacing), and real-Windows checks of focus, z-order, modal input and the console terminals.
+
+- **Possibly dead modules** (2026-12-09, `tools/dev/deadModules.py` after v109, v106.8, v107, v108.5, v108.7, physics2d and all scene smoke runs; some load only on rare paths: workers, Android, crash screen, editor popups, ffmpeg), decide one by one:
+    - `source/engine/cameras/debugCamera.lua`
+    - `source/engine/debug/crash/crashHistory.lua`
+    - `source/engine/debug/crash/errorScreen.lua`
+    - `source/engine/editor/curves/curveView.lua`
+    - `source/engine/editor/curves/goalEditor.lua`
+    - `source/engine/editor/curves/popupBody.lua`
+    - `source/engine/editor/curves/sequenceEditor.lua`
+    - `source/engine/editor/debug/diagnostics.lua`
+    - `source/engine/editor/inspectors/boneMaskEditor.lua`
+    - `source/engine/editor/inspectors/uniformEditor.lua`
+    - `source/engine/editor/panels/groupEditor.lua`
+    - `source/engine/editor/panels/matrixDialog.lua`
+    - `source/engine/editor/panels/popup.lua`
+    - `source/engine/editor/panels/popupColor.lua`
+    - `source/engine/editor/panels/popupStyle.lua`
+    - `source/engine/editor/panels/popupValues.lua`
+    - `source/engine/editor/panels/shaderLayers.lua`
+    - `source/engine/graphics/debug/shadowProbe.lua`
+    - `source/engine/graphics/quality/qualityProfiles.lua`
+    - `source/engine/init.lua`
+    - `source/engine/math/cframe.lua`
+    - `source/engine/ui/input/regions.lua`
+    - `source/engine/video/worker.lua`
+    - `source/katsa/graphics/gl/glShaderCheck.lua`
+    - `source/katsa/host/entry.lua`
+    - `source/katsa/notification/android.lua`
+    - `source/katsa/platform/headlessEgl.lua`
+    - `source/katsa/thread/worker.lua`
+    - `source/plugins/ffmpeg/binding/libav.lua`
+    - `source/plugins/ffmpeg/decoder.lua`
+
+- **Microphone and webcam plugin** (owner, 2026-12-09): move microphone access (and a webcam) out of the engine into a plugin that gives access to and control of the microphone and the webcam (devices, permissions, start/stop, level, frames). Voice chat itself is not a plugin: the scenes that have it (multiplayerCars `scripts/game/voice.lua`) are rewritten to use the plugin.
