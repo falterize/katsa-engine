@@ -2,6 +2,8 @@
 -- when the car is spawned during long frames? Each frame it compares the world translation of the
 -- rigid parts (interior, steering wheel, suspension) with the Model root and prints the first
 -- frame where one of them is left behind. KATSA_STALE_RUN=<n> lengthens the spawn hitch.
+-- KATSA_STALE_DENT=1 also dents and repairs every car in turn while it drives and checks every
+-- part (the body too), not only the rigid ones: the case of a body left behind by a moving car.
 local Previous = require('validation.tests.versions.v107.physics2D')
 local Tests = setmetatable({}, { __index = Previous })
 Tests.__index = Tests
@@ -10,6 +12,11 @@ local RIGID = { Steering_Wheel = true, Interior = true, Suspension = true }
 local SPAWN_AT = 120 -- the second spawn: the player takes over a car
 local WATCH = 90
 local RUN = tonumber(os.getenv('KATSA_STALE_RUN')) or 0
+local DENT = os.getenv('KATSA_STALE_DENT') == '1'
+
+local function watched(part)
+    return part and (RIGID[part] or (DENT and not part:match('^Wheel_')))
+end
 
 function Tests.new(manager)
     local self = setmetatable(Previous.new(manager), Tests)
@@ -56,7 +63,18 @@ function Tests:draw()
         self.session.server.game.bot.sightRadius = 0
         self.session:changeCar()
     end
-    for _, view in pairs(self.session.views) do
+    for netId, view in pairs(self.session.views) do
+        if DENT and view.model and view.model.dents then
+            -- Every car is dented for 20 frames, repaired for 20, shifted by its id.
+            local phase = (frame + netId * 7) % 40
+            if phase == 0 then
+                view.model.dents:addImpact({ speed = 20, x = 0, y = 0.5, z = 2, nx = 0, nz = -1 })
+                view:markDirty()
+            elseif phase == 20 then
+                view.model.dents:clear()
+                view:markDirty()
+            end
+        end
         if view.root and view.model then
             -- Drive every car away from its spawn point, so a part left behind shows.
             local model = view.model
@@ -66,7 +84,7 @@ function Tests:draw()
             end
             for _, node in ipairs(view.root.children or {}) do
                 local part = tostring(node.name):match('^Car%d+_(.+)$')
-                if part and RIGID[part] then
+                if watched(part) then
                     self.seen = (self.seen or 0) + 1
                     local gap = offset(node, view.root)
                     if gap > 0.01 then
@@ -84,10 +102,16 @@ function Tests:draw()
             end
         end
     end
+    local cache = self.session.scene.renderer._frameCache
+    if cache and frame > 30 then
+        local key = tostring(cache.reason) .. (cache.volatile and ' volatile' or ' reusable')
+        self.reasons = self.reasons or {}
+        self.reasons[key] = (self.reasons[key] or 0) + 1
+    end
     -- What the renderer drew this frame must sit where the node is.
     for _, object in ipairs(self.session.scene.renderer.visible) do
         local part = tostring(object.name):match('^Car%d+_(.+)$')
-        if part and RIGID[part] then
+        if watched(part) then
             local drawn, actual = object.combined or object.matrix, object:getWorldMatrix()
             self.drawn = (self.drawn or 0) + 1
             local gap = math.abs(drawn[4] - actual[4])
@@ -115,6 +139,9 @@ function Tests:draw()
                 self.bad
             )
         )
+        for key, count in pairs(self.reasons or {}) do
+            print(('frame cache: %s in %d frames'):format(key, count))
+        end
         print(self.bad == 0 and 'NO STALE PARTS' or 'STALE PARTS FOUND')
         katsa.event.quit(self.bad == 0 and 0 or 1)
     end
