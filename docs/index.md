@@ -240,7 +240,6 @@ manager:pop()                      -- back to the scene below
     [Scene data: folders and files](guides/development/persistence.md)  
     [Save data](guides/development/saveData.md)  
     [The frame loop and frame times](guides/development/frameLoop.md)  
-    [Window focus](guides/development/focus.md)  
 
 </div>
 
