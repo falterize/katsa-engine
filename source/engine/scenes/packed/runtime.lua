@@ -1,4 +1,5 @@
 local Cleanup = require('source.engine.core.cleanup')
+local Clock = require('../../world.clock')
 local Loader = require('../loader')
 local Systems = require('../systems')
 local WorldView = require('./worldView')
@@ -28,6 +29,9 @@ function Runtime.start(packed, world, node, host, ui)
             end
             return ui
         end,
+        current2D = function()
+            return ui
+        end,
         paths = package.paths,
         context = { resources = resources, id = package.id, aliases = {} },
     }
@@ -46,6 +50,7 @@ function Runtime.start(packed, world, node, host, ui)
     scene.systems = Systems.new(scene)
     local self =
         setmetatable({ scene = scene, lifecycle = lifecycle, resources = resources }, Runtime)
+    self.scope = scope
     self.state = lifecycle.create(scene, package) or {}
     Systems.discover(scene, package, self.state, lifecycle.systems)
     node:onDestroy(function()
@@ -54,12 +59,20 @@ function Runtime.start(packed, world, node, host, ui)
     return self
 end
 
+-- `dt` is the holding World3D's delta (already scaled by that world's TimeScale), the same as
+-- every scene gets in `update3D`. The 2D phase gets the application delta scaled by the copy's own
+-- World2D, like a scene's `update2D`; without a holding scene it falls back to `dt`.
 function Runtime:update(dt)
     local lifecycle, state, systems = self.lifecycle, self.state, self.scene.systems
+    local ui, host = self.scope.current2D(), self.scene.host
+    local dt2D = dt
+    if ui and not ui.destroyed and host and host.time and host.time.delta then
+        dt2D = Clock.delta(ui, host.time.delta)
+    end
     lifecycle.update(state, dt)
     systems:update(dt)
     systems:update3D(dt)
-    systems:update2D(dt)
+    systems:update2D(dt2D)
 end
 
 function Runtime:release()

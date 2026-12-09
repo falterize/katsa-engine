@@ -51,7 +51,8 @@ scene with its own `scene.world`, `scene.resources`, `scene.settings`, `scene.pa
 names, and `scene.world.prefabs` resolves paths against the prefab. The modules of the scene's
 `systems/` folder are created per copy (`create(state, scene, context)`) and updated with it
 (order through `define(build, { systems = { name = { order = 20 } } })`). Copies are updated by
-`world:updateNodes(dt)`, like custom node types, which a prefab scene may also declare
+`world:updateNodes(dt)`, like custom node types (a copy's `update3D` gets that world's scaled `dt`, its
+`update2D` gets the application delta scaled by the copy's own World2D, as in a scene), which a prefab scene may also declare
 (`settings.nodes`, `settings.plugins`). A scene without a `build` hook is packed by running its
 `create`, and starts no scripts.
 

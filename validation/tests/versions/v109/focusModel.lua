@@ -86,6 +86,25 @@ function Module.run(self)
         direct == 0.5 and stepped == 2,
         'World2D stepPhysics takes a scaled delta, updatePhysics scales an unscaled one'
     )
+    local Runtime = require('source.engine.scenes.packed.runtime')
+    local seen = {}
+    Runtime.update({
+        lifecycle = { update = function() end },
+        state = {},
+        scope = { current2D = function() return { timeScale = 3 } end },
+        scene = {
+            host = { time = { delta = 0.2 } },
+            systems = {
+                update = function() end,
+                update3D = function(_, dt) seen.d3 = dt end,
+                update2D = function(_, dt) seen.d2 = dt end,
+            },
+        },
+    }, 0.1)
+    self:check(
+        seen.d3 == 0.1 and math.abs(seen.d2 - 0.6) < 1e-9,
+        'A prefab copy gets the 3D delta in update3D and the World2D-scaled delta in update2D'
+    )
     self:check(
         Layout.hooks[#Layout.hooks] == 'destroy' and #Layout.hooks == 3,
         'A scene lifecycle has create, update and destroy; focus and draw are optional'
