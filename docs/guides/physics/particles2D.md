@@ -44,10 +44,10 @@ rendered and drawCalls. Workspace exposes Environment -> Particles2D/Particles3D
 
 ## Updating
 
-World2D:update advances physics and particles automatically unless
-`autoUpdatePhysics = false`. With explicit scene systems, call
-`world2D:stepPhysics(dt)` exactly once from systems/simulation.lua:update2D with the delta
-`update2D` receives (already scaled by that World2D's timeScale). It advances both services. Existing
+The engine never steps a World2D's particles by itself. The scene calls
+`world2D:updateNodes(dt)` exactly once from systems/simulation.lua:update2D, after
+`physics2D:update(dt)`, with the delta `update2D` receives (already scaled by that World2D's
+timeScale). Existing
 3D particles continue through World3D:updateNodes(dt). Do not manually advance
 both the system and its owning world in one frame.
 

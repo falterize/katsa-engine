@@ -53,11 +53,9 @@
 * Оба измерения работают одинаково. `main.lua` спрашивает `scene.time:scaled(world3D)` и
   `scene.time:scaled(world2D)` и отдаёт каждый результат своей фазе, поэтому `update3D(dt)` и
   `update2D(dt)` получают дельту, уже учитывающую `TimeScale` своего мира.
-* Части World2D, идущие в реальном времени (HUD, прокрутка, видео), и его собственное время симуляции,
-  когда сцена не шагает физику сама (`autoUpdatePhysics`), по-прежнему ведёт движок.
-* Раз фазы систем получают уже масштабированную дельту, шагайте 2D-физику через
-  `world2D:stepPhysics(dt)`. `world2D:updatePhysics(dt)` принимает немасштабированную дельту и сам её
-  масштабирует; вызов с масштабированной применил бы масштаб дважды.
+* Движок ведёт только части World2D, идущие в реальном времени (HUD, прокрутка, видео). Физику и
+  частицы шагает сцена, в обоих измерениях одинаково: `physics:update(dt)` + `world3D:updateNodes(dt)`
+  в 3D, `physics2D:update(dt)` + `world2D:updateNodes(dt)` в 2D. Автоматического шага нет.
 
 ## Стандартный `main.lua`
 
@@ -103,7 +101,9 @@ function Simulation:update3D(dt)    -- только кадры в фокусе (
 end
 
 function Simulation:update2D(dt)    -- уже с TimeScale World2D
-    self.state.world2D:stepPhysics(dt)
+    local ui = self.state.world2D
+    ui.physics2D:update(dt)
+    ui:updateNodes(dt)
 end
 ```
 

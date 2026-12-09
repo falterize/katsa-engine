@@ -232,11 +232,10 @@ function Scene.update(state, dt)
 end
 ```
 
-`UI:update(realDelta, simulationDelta)` advances its physical world automatically,
-once, while retaining separate wall time for widgets. The second argument is
-the application simulation delta before the owning World3D time scale. World2D applies its own timeScale; zero freezes physics. If
-omitted, the first argument is used with World2D.timeScale. `physics.paused = true`
-pauses only that physical world. The engine passes both deltas.
+`UI:update(realDelta, simulationDelta)` only advances what runs in wall time (scrolling, video, camera
+follow) and sets the world's simulation delta for its scripts. It never steps physics or particles:
+the 2D world is stepped by the scene exactly like the 3D one (see below). A zero `timeScale` gives a
+zero delta and freezes physics. `physics.paused = true` pauses only that physical world.
 
 <!-- diagram:simulationStep -->
 <p align="center"><picture>
@@ -245,16 +244,19 @@ pauses only that physical world. The engine passes both deltas.
 </picture></p>
 <!-- /diagram:simulationStep -->
 
-The provided examples explicitly set `ui.autoUpdatePhysics = false` in content creation.
-Their `systems/simulation.lua` owns `Simulation:update2D(dt)` and calls
-`state.scene.root:find('World3D/World2D'):stepPhysics(dt)` exactly once (`dt` is already scaled). Disabling that system freezes the
-solver while keeping menus responsive. The mixed example keeps its separate 3D update.
-Camera tracking is refreshed after the manual 2D step. For another scene, set
-`ui.autoUpdatePhysics = false`, then call
-`ui:stepPhysics(dt)` from exactly one scene system with the delta `update2D` receives (already
-scaled by that World2D's timeScale). `ui:updatePhysics(dt)` does the same for an unscaled delta and
-applies the World2D timeScale itself. Direct physics:update(dt) remains available when the caller
-explicitly owns all time conversion. Do not also step it from UI.
+A scene steps its 2D world in the `update2D` phase of `systems/simulation.lua`, the same two calls the
+3D phase makes for `scene.physics` and `world:updateNodes`:
+
+```lua
+function Simulation:update2D(dt)          -- dt: already scaled by this World2D's timeScale
+    local ui = self.state.world2D
+    ui.physics2D:update(dt)               -- like scene.physics:update(dt) in 3D
+    ui:updateNodes(dt)                    -- particles, then camera follow, like world:updateNodes(dt)
+end
+```
+
+Call each exactly once per frame from one scene system. Disabling that system freezes the solver while
+keeping menus responsive. There is no automatic stepping and no `autoUpdatePhysics`.
 `beforeStep` and `afterStep` callbacks run for each fixed tick. Catch-up is bounded
 by maxSteps; stats records dropped time rather than looping without a bound.
 Visual interpolation does not change solver poses or the fixed simulation rate.

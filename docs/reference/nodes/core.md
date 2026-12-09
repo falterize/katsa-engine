@@ -233,8 +233,7 @@ Methods:
 - `World2D:text(settings, parent)`
 - `World2D.udim2(scaleX, offsetX, scaleY, offsetY)`
 - `World2D:update(realDt, simulationDt)`
-- `World2D:updatePhysics(dt)` (unscaled delta; applies the world TimeScale)
-- `World2D:stepPhysics(dt)` (delta already scaled by the world TimeScale)
+- `World2D:updateNodes(dt)` (the scene's per-frame step: particles and camera follow; `dt` is scaled by the world TimeScale; step `world2D.physics2D:update(dt)` first)
 - `World2D:updateScrolling(dt)`
 - `World2D:validateParent(node, parent)`
 - `World2D:video(settings, parent)`

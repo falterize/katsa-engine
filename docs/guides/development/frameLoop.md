@@ -52,11 +52,10 @@ never multiplied. The two kinds apply it in different places:
 * Both dimensions work the same way. `main.lua` asks `scene.time:scaled(world3D)` and
   `scene.time:scaled(world2D)` and hands each result to its phase, so `update3D(dt)` and
   `update2D(dt)` receive a delta that already includes the world's own `TimeScale`.
-* The engine itself still drives the parts of a World2D that run in wall time (HUD, scrolling,
-  video) and its own simulation time when the scene does not step physics (`autoUpdatePhysics`).
-* Because the system phases get an already scaled delta, step 2D physics with
-  `world2D:stepPhysics(dt)`. `world2D:updatePhysics(dt)` takes an unscaled delta and scales it
-  itself; calling it with a scaled one would apply the scale twice.
+* The engine itself only drives the parts of a World2D that run in wall time (HUD, scrolling, video).
+  Physics and particles are stepped by the scene, in both dimensions the same way:
+  `physics:update(dt)` + `world3D:updateNodes(dt)` in 3D, `physics2D:update(dt)` +
+  `world2D:updateNodes(dt)` in 2D. There is no automatic stepping.
 
 ## The standard `main.lua`
 
@@ -102,7 +101,9 @@ function Simulation:update3D(dt)    -- focused frames only (decided by main.lua)
 end
 
 function Simulation:update2D(dt)    -- already scaled by the World2D TimeScale
-    self.state.world2D:stepPhysics(dt)
+    local ui = self.state.world2D
+    ui.physics2D:update(dt)
+    ui:updateNodes(dt)
 end
 ```
 

@@ -74,17 +74,15 @@ function Module.run(self)
         'scene.time:scaled(world) applies that world\'s TimeScale to the delta'
     )
     local UI = require('source.engine.ui')
-    local stepped
-    local fake = setmetatable(
-        { timeScale = 4, physics2D = { update = function(_, dt) stepped = dt end } },
-        { __index = UI }
-    )
-    fake:stepPhysics(0.5)
-    local direct = stepped
-    fake:updatePhysics(0.5)
+    local emitted, followed
+    local fake = setmetatable({
+        particles = { update = function(_, dt) emitted = dt end },
+        currentCamera = { updateFollow = function() followed = true end },
+    }, { __index = UI })
+    fake:updateNodes(0.5)
     self:check(
-        direct == 0.5 and stepped == 2,
-        'World2D stepPhysics takes a scaled delta, updatePhysics scales an unscaled one'
+        emitted == 0.5 and followed and UI.updatePhysics == nil and UI.stepPhysics == nil,
+        'World2D:updateNodes steps particles and camera follow; the engine has no physics auto step'
     )
     local Runtime = require('source.engine.scenes.packed.runtime')
     local seen = {}

@@ -101,9 +101,8 @@ function Tests.scenes(tester)
             name .. ': scene controls start inside the common collapsible panel'
         )
         tester:check(
-            scene.root:find('World3D/World2D').autoUpdatePhysics == false
-                and scene.systems:isEnabled('simulation'),
-            name .. ': scene simulation system explicitly owns the 2D solver'
+            scene.systems:isEnabled('simulation'),
+            name .. ': scene simulation system owns the 2D solver'
         )
         if name ~= 'physicsMixed' then
             tester:check(

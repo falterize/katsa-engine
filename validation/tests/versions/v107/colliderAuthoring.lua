@@ -112,10 +112,10 @@ function Tests.run(tester)
     camera.fov = 90
     local _, h1 = camera:getVisibleSize(1280, 720)
     tester:check(h1 > h0, 'A wider Camera2D field of view shows a larger world area')
-    local fov = camera.fieldOfView
+    local fov = camera.fov
     camera:setFocalLength(camera:getFocalLength())
     tester:check(
-        math.abs(camera.fieldOfView - fov) < 0.00001,
+        math.abs(camera.fov - fov) < 0.00001,
         'FOV and focal-length conversion use the same projection'
     )
     tester:check(camera.followSmooth == nil, 'Camera2D has no built-in follow smoothing')
@@ -127,18 +127,12 @@ function Tests.run(tester)
     )
     local timed = body(400, 400)
     timed.physics:setVelocity({ 60, 0 })
-    ui:update(1, 0)
-    tester:check(timed.position[1] == 400, 'UI wall time cannot advance paused 2D simulation')
-    ui:update(1 / 60, 1 / 60)
+    ui:update(1, 1 / 60)
+    tester:check(timed.position[1] == 400, 'World2D:update never steps the 2D simulation by itself')
+    ui.physics2D:update(1 / 60)
     tester:check(
         math.abs(timed.position[1] - 401) < 0.01,
-        'UI accepts a separate scaled simulation delta'
-    )
-    ui.autoUpdatePhysics = false
-    ui:update(1 / 60, 1 / 60)
-    tester:check(
-        math.abs(timed.position[1] - 401) < 0.01,
-        'Explicit scene systems can disable automatic 2D stepping'
+        'The scene steps the 2D simulation with physics2D:update, like the 3D one'
     )
     release()
 

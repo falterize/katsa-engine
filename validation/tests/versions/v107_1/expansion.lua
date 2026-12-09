@@ -50,8 +50,12 @@ function Tests.run(tester)
         e:isA('Node2D') and e:emit(3) == 3,
         'ParticleEmitter2D uses spatial hierarchy and the common emission pool'
     )
+    local function step(dt)
+        ui.physics2D:update(dt)
+        ui:updateNodes(dt)
+    end
     for _ = 1, 40 do
-        ui:updatePhysics(1 / 60)
+        step(1 / 60)
     end
     tester:check(
         e.liveCount == 3
@@ -61,7 +65,7 @@ function Tests.run(tester)
     )
     local age = e.particles[1].age
     ui.timeScale = 0
-    ui:updatePhysics(1)
+    step(require('source.engine.world.clock').delta(ui, 1))
     ui.timeScale = 1
     tester:check(e.particles[1].age == age, 'World2D time scale pauses its particle simulation')
     for _, mode in ipairs({ 'Decal', 'Texture', 'Tiles', 'Atlas', 'XML' }) do
@@ -78,7 +82,7 @@ function Tests.run(tester)
     end
     e.enabled = false
     e.disabledBehavior = 'Clear'
-    ui:updatePhysics(1 / 60)
+    step(1 / 60)
     tester:check(
         e.liveCount == 0 and #e.pool >= 3,
         'Disabled 2D emitters clear into their reusable pool'
