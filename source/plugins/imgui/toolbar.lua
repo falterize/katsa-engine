@@ -50,11 +50,14 @@ function Toolbar.draw(ig, scene, host)
     local visible = ig.begin('##katsaToolbar', nil, flags(ig))
     if visible then
         local manager = scene.manager
-        if manager.homeScene and ig.button('Menu') then
-            click(scene)
-            host:defer(function()
-                manager:switch(manager.sceneFactory, manager.homeScene)
-            end)
+        if manager.homeScene then
+            if ig.button('Menu') then
+                click(scene)
+                host:defer(function()
+                    manager:switch(manager.sceneFactory, manager.homeScene)
+                end)
+            end
+            -- Outside the click branch: the next button must stay on this row in every frame.
             ig.sameLine()
         end
         if scene.pauseMenu then
