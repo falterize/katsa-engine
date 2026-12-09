@@ -1,5 +1,5 @@
 -- Entering and leaving fullscreen keeps the cursor and redraws a few frames at the new size.
-local Runtime = require('source.engine.core.runtime')
+local Runtime = require('source.engine.core.loop.runtime')
 
 local Module = {}
 

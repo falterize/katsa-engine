@@ -2,7 +2,7 @@
 local Module = {}
 
 function Module.run(self)
-    local Guard = require('source.engine.core.jitGuard')
+    local Guard = require('source.engine.core.loop.jitGuard')
     Guard.install()
     Guard.limit, Guard.window = 5, 1
     jit.flush()

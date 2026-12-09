@@ -14,7 +14,7 @@ function Tests.run(tester)
         end,
     }
     for index = 1, 12 do
-        require('source.engine.debug.crashHistory').write(fs, 'Crash ' .. index)
+        require('source.engine.debug.crash.crashHistory').write(fs, 'Crash ' .. index)
     end
     tester:check(
         files['crashes/crash-01.log']:match('Crash 12$')

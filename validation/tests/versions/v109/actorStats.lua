@@ -1,5 +1,5 @@
 -- Actor totals for the statistics panel, and the warning when worker threads are missing.
-local Pool = require('source.engine.actors.pool')
+local Pool = require('source.engine.core.resources.pool')
 
 local Module = {}
 
@@ -18,7 +18,7 @@ function Module.run(self)
     )
     pool:destroy(200)
     self:check(Pool.summary().pools == before, 'A destroyed pool leaves the summary')
-    local Definitions = require('source.engine.debug.statistics.definitions')
+    local Definitions = require('source.engine.debug.profile.statistics.definitions')
     self:check(Definitions ~= nil, 'The statistics definitions load with the actor fields')
 end
 

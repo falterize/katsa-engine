@@ -1,7 +1,7 @@
 -- Beam3D: a textured ribbon between two attachments (Roblox Beam). The centre line is a cubic
 -- Bezier whose end tangents follow each attachment's X axis scaled by curveSize0 / curveSize1.
 local Node = require('../core.baseNode')
-local V = require('../../core.validate')
+local V = require('../../core.util.validate')
 local Ribbon = require('./ribbon')
 
 local C = Node.define('Beam3D', 'Node3D')

@@ -170,7 +170,7 @@ return function(test)
     check(math.abs(camera.position[2] - 4) < 0.001, 'Camera3D transition reaches its destination')
     target:destroy()
     check(pcall(rig.update, rig, 0.016), 'Removing the follow target is safe')
-    local Manager = require('source.engine.core.sceneManager')
+    local Manager = require('source.engine.core.loop.sceneManager')
     local manager = Manager.new()
     local released = 0
 

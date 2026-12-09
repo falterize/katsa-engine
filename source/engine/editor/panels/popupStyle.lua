@@ -1,4 +1,4 @@
-local Tables = require('../../core.tables')
+local Tables = require('../../core.util.tables')
 local Array = require('../../math.array')
 local pairs = require('../../math.array').pairs
 

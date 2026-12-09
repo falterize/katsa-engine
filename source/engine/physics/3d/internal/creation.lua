@@ -73,7 +73,7 @@ function Creation.install(Physics, Body3D)
         end
         self.adapter = driver.new(self, settings)
         self.world = self.adapter.world
-        self.collisionGroups = require('source.engine.core.groups').new(function(registry)
+        self.collisionGroups = require('source.engine.world.simulation.groups').new(function(registry)
             self.groups, self.masks = registry.bits, registry.masks
             for _, body in ipairs(self.bodies) do
                 if registry.renamed and body.group == registry.renamed[1] then

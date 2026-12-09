@@ -32,7 +32,7 @@ and cannot be verified in the development sandbox: confirm on the target system.
 | `setBounds(x, y, w, h)`, `getBounds()` | Position and size in one operation. Use it instead of `setPosition` + `setSize` when both change every frame: on Windows each of those calls re-applies the z-order and leaves the window half-changed in between, which flickers and makes the taskbar come and go |
 
 **F11** (and Alt+Enter) toggles fullscreen in every scene; remove the check in
-`source/engine/scenes/bootstrap.lua` (`katsa.keypressed`) to disable it, or call
+`source/engine/scenes/startup/bootstrap.lua` (`katsa.keypressed`) to disable it, or call
 `katsa.window.toggleFullscreen()` from your own key handler.
 
 While the user holds the title bar or an edge, Windows and macOS stop the normal frame loop. The
@@ -55,7 +55,7 @@ automatically; the plain call acts on the **current** window.
 - `window:runScene(source, options)` runs a scene in any window, the main one included (there it
   switches the program's scene). It returns the window's host (`getScene()`, `isOpen()`, `close()`,
   `handle(name, ...)`); `window:getHost()` returns it later.
-- Events of every window reach its scenes through one table (`source/engine/scenes/windowHost.lua`):
+- Events of every window reach its scenes through one table (`source/engine/scenes/startup/windowHost.lua`):
   pointer, touch, wheel, keyboard (F11 and Alt+Enter toggle that window's fullscreen), text, resize,
   focus, visibility, dropped files and close requests. Controller events go to the window that has
   the focus.
@@ -290,7 +290,7 @@ channel:send('ready')
 
 ## One console per window
 
-With `console = true` in the project's `conf.lua` (or the scene's), every window that runs a scene gets a system console of its own: a terminal titled `Console - <window title>` (PowerShell on Windows, a terminal emulator on Linux) that follows only that window's log and closes with the window. The main window uses the process's console (the engine asks Windows for one when the program started without it). Log entries remember their window (`entry.window`); the F1 console inside a window shows only that window's entries, with a `Window` / `All win.` button to switch. Phones, tests, smoke runs and `--server` never open them. Code: `source/engine/debug/windowConsole.lua`.
+With `console = true` in the project's `conf.lua` (or the scene's), every window that runs a scene gets a system console of its own: a terminal titled `Console - <window title>` (PowerShell on Windows, a terminal emulator on Linux) that follows only that window's log and closes with the window. The main window uses the process's console (the engine asks Windows for one when the program started without it). Log entries remember their window (`entry.window`); the F1 console inside a window shows only that window's entries, with a `Window` / `All win.` button to switch. Phones, tests, smoke runs and `--server` never open them. Code: `source/engine/debug/console/windowConsole.lua`.
 
 ## Message boxes and quit blocking
 

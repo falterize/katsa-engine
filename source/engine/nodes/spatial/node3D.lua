@@ -2,7 +2,7 @@ local readValue = require('../../math.managedValue').read
 local Node = require('../core.baseNode')
 local Math = require('../../math.math3d')
 local Affine = require('../../math.affine')
-local Validate = require('../../core.validate')
+local Validate = require('../../core.util.validate')
 local bodyOf = require('../../physics.bodyOf')
 
 local Node3D = Node.define('Node3D', 'Node')

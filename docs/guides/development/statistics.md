@@ -49,7 +49,7 @@ native-solver samples. Shadow A/B values appear only after an explicit probe.
 ## Library layout
 
 ```text
-source/engine/debug/statistics/
+source/engine/debug/profile/statistics/
   history.lua    generic bounded ring, rate/arithmetic means, ranges and monotonic-time validation
   chart.lua      StatisticsChart UI node and bar/range rendering
   panel.lua      reusable clickable metric list, plot selection and presentation

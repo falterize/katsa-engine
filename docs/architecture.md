@@ -20,7 +20,7 @@ The dependency direction is project → engine → katsa → vendor. The engine 
 | `engine/physics` | Common body API, fixed steps, queries, sensors, constraints and separate backend adapters |
 | `engine/animation`, `engine/import` | Animation, skeletal pose/skinning and asset loading |
 | `engine/ui`, `input`, `audio`, `particles`, `ribbons`, `video`, `tilemap`, `localization` | Layout/drawing, routing, sound, effects, video playback, tile maps and translated text |
-| `engine/actors`, `engine/net`, `engine/persistence` | Worker threads, replication and networking services, save data |
+| `engine/core/resources` (actor pool, loaders), `engine/net`, `engine/persistence` | Worker threads, replication and networking services, save data |
 | `engine/editor` | Runtime Workspace tree, inspectors, curves and panels |
 | `engine/scenes` | Package loading, archive mounts, resource namespaces and named systems |
 | `game/runtime` | The collection host (`Game`), startup adapter, scene catalog, pause menu and the module list for debug and editor tools |
@@ -67,7 +67,7 @@ with scene lifecycle dispatch. Node lifecycle hooks are a separate instance API.
 
 ## Application startup and persistent data
 
-The root `main.lua` installs `engine/scenes/bootstrap.lua`, which owns the katsa
+The root `main.lua` installs `engine/scenes/startup/bootstrap.lua`, which owns the katsa
 callbacks once. Collection-specific startup is an adapter in `game/runtime/startup.lua`;
 standalone games use the default scene host. Both share
 `katsa/host/windowConfig.lua`. Project metadata lives in `conf.lua`, which is one

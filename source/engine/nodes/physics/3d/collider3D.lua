@@ -1,4 +1,4 @@
-local Snapshot = require('source.engine.core.valueSnapshot')
+local Snapshot = require('source.engine.ui.layout.valueSnapshot')
 
 local scalarFields = { 'shape', 'enabled', 'radius', 'height' }
 local vectorFields = { 'size', 'position', 'rotation' }

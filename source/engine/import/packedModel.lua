@@ -17,7 +17,7 @@ function Packed.write(model, source, destination)
         parts = {},
     }
     header.sourceFingerprint =
-        require('source.engine.core.fingerprint').of(assert(katsa.filesystem.read(source)))
+        require('source.engine.core.resources.fingerprint').of(assert(katsa.filesystem.read(source)))
     for i, n in ipairs(model.nodes) do
         header.nodes[i] = {
             name = n.name,
@@ -107,7 +107,7 @@ function Packed.try(path, resources)
     local header = JSON.decode(raw:sub(9, 8 + length))
     -- The fingerprint of the source keeps a stale sidecar from loading.
     local source = assert(katsa.filesystem.read(path))
-    if require('source.engine.core.fingerprint').of(source) ~= header.sourceFingerprint then
+    if require('source.engine.core.resources.fingerprint').of(source) ~= header.sourceFingerprint then
         return
     end
     local model = {

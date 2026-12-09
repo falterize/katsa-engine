@@ -39,7 +39,7 @@ value-type API used by scenes and both backends) and the field names of `math/ve
 | `Physics.backend`, `physics.driver` (Jolt and the lifecycle) | `Physics.valueTypes`, `physics.adapter` |
 | `Environment.gizmos`, `lighting.gizmos` | `Environment.debug.gizmos` |
 | `World3D.folders.<AnyName>` (and `folders.Geometry`, `folders.Lights` ...) | nodes go under the world root or any Node3D; `world._node` internally |
-| `scenes/cameraAlias.lua`, `oimo/compatibility.lua` | `scenes/sceneCamera.lua`, `oimo/bodyData.lua` (names only, behaviour unchanged) |
+| `scenes/cameraAlias.lua`, `oimo/compatibility.lua` | `scenes/runtime/sceneCamera.lua`, `oimo/bodyData.lua` (names only, behaviour unchanged) |
 | `physics/3d/legacyImports.lua` | scene packages use the real module names |
 | `.kmesh` sidecars without `sourceFingerprint` (SHA-256 `sourceHash` fallback) | rebuild the sidecar; the writer no longer stores `sourceHash` |
 | Shader2D `order` as `zIndex` | `zIndex` |
@@ -73,7 +73,7 @@ of them should go anyway.
 | `persistence/data.lua` | `settings(...)` wrapper (dirty-tracking preferences object), `directory()` | a real feature with its own module, not a duplicate of `read/write` |
 | `ui/init.lua` | world-space UI keeps a flattened visual hierarchy | design decision |
 | `runtime/startup.lua` | the dev host / collection entry: test registry, `--physics-oimo`, `--physics-jolt`, `--hot-reload` | not an alias, startup flags of the collection |
-| `scenes/sceneCamera.lua` | read-only `scene.camera` | the documented way to read the current camera |
+| `scenes/runtime/sceneCamera.lua` | read-only `scene.camera` | the documented way to read the current camera |
 | `animation/rampLayout.lua` | the key `'points'` for the primary stop set (was `'legacy'`) | an internal cache key |
 
 ### Duplicate editor UI for builds without ImGui
@@ -81,7 +81,7 @@ of them should go anyway.
 In the examples project, `game/runtime/navigation.lua` ("Legacy navigation"),
 `game/runtime/editor.lua` (legacy Workspace panel and property popups),
 `game/runtime/debugMenu.lua` and `debugPanel.lua` (the F4 menu); in the engine
-`engine/debug/overlay.lua` (legacy Stats panel), `engine/debug/consolePanel.lua`, `editor/inspectors/*`,
+`engine/debug/console/overlay.lua` (legacy Stats panel), `engine/debug/console/consolePanel.lua`, `editor/inspectors/*`,
 `editor/tree/workspaceRows.lua`, `editor/inspectors/nodeChoices.lua`. They are the fallback when
 the ImGui library is missing (committed binaries cover Linux x64, Windows x64 and Android; macOS has none). Remove them only if ImGui becomes
 mandatory.

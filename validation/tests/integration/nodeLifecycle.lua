@@ -344,7 +344,7 @@ return function(test)
         'Resource scope attempts every release despite an individual failure'
     )
     local actions = 0
-    local Cleanup = require('source.engine.core.cleanup')
+    local Cleanup = require('source.engine.core.util.cleanup')
     check(not pcall(Cleanup.run, {
         function()
             error('expected shutdown failure')

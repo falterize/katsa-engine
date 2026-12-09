@@ -15,7 +15,7 @@ function T:draw()
     local s = self.manager:switch(require('game.runtime.game').new, 'combined')
     local base = assert(os.getenv('KATSA_BASELINE'))
     local original = assert(loadfile(base .. '/source/engine/core/valueSnapshot.lua'))()
-    local current = require('source.engine.core.valueSnapshot')
+    local current = require('source.engine.ui.layout.valueSnapshot')
     local state = require('source.engine.graphics.pipeline.renderState')
     local oldFields = state.fields
     state.fields = original.fields

@@ -1,6 +1,6 @@
 -- katsa.log levels, filtering, file sink, print capture, exports and crash reports.
-local Export = require('source.engine.debug.logExport')
-local History = require('source.engine.debug.crashHistory')
+local Export = require('source.engine.debug.log.logExport')
+local History = require('source.engine.debug.crash.crashHistory')
 
 local Module = {}
 

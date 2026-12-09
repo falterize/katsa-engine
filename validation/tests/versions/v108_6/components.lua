@@ -3,7 +3,7 @@ local Layering = require('source.engine.components.rendering.layering')
 local RenderRange = require('source.engine.components.rendering.renderRange')
 local Brightness = require('source.engine.components.rendering.brightness')
 local Tint = require('source.engine.components.rendering.tint')
-local Tables = require('source.engine.core.tables')
+local Tables = require('source.engine.core.util.tables')
 local Math = require('source.engine.math.math3d')
 local World = require('source.engine.world.world')
 

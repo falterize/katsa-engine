@@ -1,7 +1,7 @@
 local ipairs = require('../../math.array').ipairs
 -- Install one cohesive responsibility on the public class.
 local M = require('../../math.math3d')
-local Validate = require('../../core.validate')
+local Validate = require('../../core.util.validate')
 local BillboardProjection = {}
 
 function BillboardProjection.install(BillboardUI)

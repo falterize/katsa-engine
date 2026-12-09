@@ -1,5 +1,5 @@
 -- SceneManager: freeze / thaw / drop keep a scene alive while another one runs.
-local Manager = require('source.engine.core.sceneManager')
+local Manager = require('source.engine.core.loop.sceneManager')
 local Module = {}
 
 local function scene(log, name)

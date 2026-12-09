@@ -1,8 +1,8 @@
 -- Projects, several shared:// folders, a scene folder outside the game source and the empty screen.
-local Paths = require('source.engine.scenes.paths')
-local Project = require('source.engine.scenes.project')
-local Loader = require('source.engine.scenes.loader')
-local Empty = require('source.engine.scenes.empty')
+local Paths = require('source.engine.scenes.package.paths')
+local Project = require('source.engine.scenes.package.project')
+local Loader = require('source.engine.scenes.package.loader')
+local Empty = require('source.engine.scenes.startup.empty')
 
 local Module = {}
 

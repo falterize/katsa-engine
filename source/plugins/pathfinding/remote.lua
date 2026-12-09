@@ -40,7 +40,7 @@ function RemotePlanner.new(nav, options)
         return self
     end
     local ok, pool = pcall(function()
-        local Pool = require('source.engine.actors.pool')
+        local Pool = require('source.engine.core.resources.pool')
         local created =
             Pool.new({ script = SCRIPT, size = options.size or 1, name = options.name or 'route' })
         if not created.threaded then

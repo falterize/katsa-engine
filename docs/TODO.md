@@ -92,7 +92,7 @@ Longer write-ups of open work (moved here from the former root `TODO.md`).
 ### UI: event-driven layout invalidation
 
 `UI:layout()` decides whether anything changed by scanning every property of every node
-(`source/engine/ui/layout/changeTracking.lua`, compiled schemas in `core/valueSnapshot.lua`).
+(`source/engine/ui/layout/changeTracking.lua`, compiled schemas in `ui/layout/valueSnapshot.lua`).
 That costs roughly 0.75 ms per call at 640 UI nodes (it was 1.2 ms before type tests stopped
 going through `node:isA`), and it runs on every call of `getAbsolutePosition()`,
 `getAbsoluteSize()`, `UI:hit()`, `UI:pointer()` and once per draw. The cost grows with the node

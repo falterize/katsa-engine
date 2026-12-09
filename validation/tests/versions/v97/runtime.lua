@@ -180,7 +180,7 @@ local function extra(test)
         collider._geometryStates == nil,
         'Switching to a primitive collider clears geometry tracking'
     )
-    local Snapshot = require('source.engine.core.valueSnapshot')
+    local Snapshot = require('source.engine.ui.layout.valueSnapshot')
     local keys, vectors = { 'visible', 'test97Default' }, { 'position' }
     local old = a._class.test97Default
     a._class.test97Default = 5

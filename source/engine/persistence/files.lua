@@ -1,4 +1,4 @@
-local Objects = require('../core.objects')
+local Objects = require('../core.util.objects')
 local Paths = require('./paths')
 local FileIO = require('./fileIO')
 

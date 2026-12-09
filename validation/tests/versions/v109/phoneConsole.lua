@@ -1,7 +1,7 @@
 -- The phone console: a three-finger gesture, the copy button and the tap-to-copy failure screen.
-local Gesture = require('source.engine.debug.touchGesture')
-local Export = require('source.engine.debug.logExport')
-local Empty = require('source.engine.scenes.empty')
+local Gesture = require('source.engine.debug.console.touchGesture')
+local Export = require('source.engine.debug.log.logExport')
+local Empty = require('source.engine.scenes.startup.empty')
 
 local Module = {}
 
@@ -42,7 +42,7 @@ function Module.run(self)
     )
     katsa.system.setClipboardText = original
 
-    local Session = require('source.engine.debug.session')
+    local Session = require('source.engine.debug.log.session')
     katsa.filesystem.createDirectory('logs')
     Session.mark('probe', true)
     self:check(
@@ -84,7 +84,7 @@ function Module.run(self)
             .. string.rep('long ', 40)
             .. '\n'
     )
-    local report = require('source.engine.scenes.crashReport').new({}, function()
+    local report = require('source.engine.scenes.startup.crashReport').new({}, function()
         continued = continued + 1
     end)
     local drawn, drawMessage = pcall(report.draw, report)
@@ -117,7 +117,7 @@ function Module.run(self)
     -- "Continue" runs inside an input handler, where a scene switch is only queued.
     local manager = self.manager
     assert(manager:switch(function(owner)
-        return require('source.engine.scenes.crashReport').new(owner, function()
+        return require('source.engine.scenes.startup.crashReport').new(owner, function()
             manager:switch(Game.new, 'physics')
         end)
     end))

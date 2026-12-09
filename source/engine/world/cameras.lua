@@ -2,7 +2,7 @@ local unpack = require('../math.array').unpack
 local ipairs = require('../math.array').ipairs
 local M = require('../math.math3d')
 local Geometry = require('../graphics.geometry.primitives')
-local Validate = require('../core.validate')
+local Validate = require('../core.util.validate')
 local Node = require('../nodes')
 local Cameras = {}
 

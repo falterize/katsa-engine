@@ -1,7 +1,7 @@
 -- Profiler: scopes, frame history, percentiles and session export.
 return function(T)
     katsa = katsa or require('source.katsa')
-    local Profiler = require('source.engine.debug.profiler')
+    local Profiler = require('source.engine.debug.profile.profiler')
     local p = Profiler.new()
     T.check(p:begin() == nil, 'profiler: disabled profilers hand out no stamps')
     p:sample('X', 1)

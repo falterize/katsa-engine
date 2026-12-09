@@ -104,7 +104,7 @@ local function bundled()
     if not bytes then
         return nil, 'No FFmpeg binary at ' .. relative
     end
-    local hash = require('source.engine.core.fingerprint').of(bytes)
+    local hash = require('source.engine.core.resources.fingerprint').of(bytes)
     local folder = 'native-cache/ffmpeg-' .. hash
     assert(katsa.filesystem.createDirectory(folder))
     local target = folder .. '/' .. filename

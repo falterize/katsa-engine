@@ -1,7 +1,7 @@
 -- Oimo solver adapter. The compatibility helpers are reused by Jolt; this
 -- world is only constructed when Oimo itself is selected for simulation.
 local O = require('./types')
-local Extensions = require('source.engine.core.extensions')
+local Extensions = require('source.engine.core.util.extensions')
 local Bodies = require('./bodies')
 local vec = require('../../internal.bodyPolicy').vec
 local BodyData = require('./bodyData')

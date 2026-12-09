@@ -1,4 +1,4 @@
-local Objects = require('../../core.objects')
+local Objects = require('../../core.util.objects')
 local Array = require('../../math.array')
 local ipairs = require('../../math.array').ipairs
 local pairs = require('../../math.array').pairs

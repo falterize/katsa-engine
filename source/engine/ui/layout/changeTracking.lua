@@ -5,7 +5,7 @@ local Array = require('../../math.array')
 local ipairs = require('../../math.array').ipairs
 local pairs = require('../../math.array').pairs
 local walk = require('../traversal').each
-local Snapshot = require('../../core.valueSnapshot')
+local Snapshot = require('./valueSnapshot')
 local ChangeTracking = {}
 
 function ChangeTracking.install(UI)

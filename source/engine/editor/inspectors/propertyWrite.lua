@@ -1,4 +1,4 @@
-local Objects = require('../../core.objects')
+local Objects = require('../../core.util.objects')
 local bodyOf = require('../../physics.bodyOf')
 local unpack = require('../../math.array').unpack
 local ipairs = require('../../math.array').ipairs

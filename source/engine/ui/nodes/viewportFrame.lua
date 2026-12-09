@@ -1,4 +1,4 @@
-local Capture = require('../../input.uiCapture')
+local Capture = require('../../input.pointers.uiCapture')
 local ipairs = require('../../math.array').ipairs
 local Node = require('../../nodes')
 local PixelGrid = require('../drawing.pixelGrid')

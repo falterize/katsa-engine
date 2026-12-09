@@ -1,7 +1,7 @@
 -- Ranking number shared by nodes that compete for one role (the lights that count as "the sun",
 -- the detectors that answer one click). Higher goes first; equal priorities fall back to the
 -- consumer's own order. One definition of the rule: a finite number, default 0.
-local V = require('../../core.validate')
+local V = require('../../core.util.validate')
 
 local Priority = {}
 

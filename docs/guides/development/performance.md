@@ -25,7 +25,7 @@ Stats text refreshes four times per second; frame samples retain real deltas.
 
 ## JIT working set
 
-`source/engine/core/runtime.lua` initializes the LuaJIT cache policy before scene
+`source/engine/core/loop/runtime.lua` initializes the LuaJIT cache policy before scene
 services load. It allows up to 8,000 traces and 32,768 KiB of machine code. The
 latter is a machine-code ceiling, not total Lua/JIT memory or an immediate 32 MiB
 allocation. Trace metadata and ordinary Lua data have separate memory costs.

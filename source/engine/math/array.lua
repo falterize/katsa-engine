@@ -1,5 +1,5 @@
 -- Internal array adapters; public callers can explicitly request value:toArray().
-local Objects = require('../core.objects')
+local Objects = require('../core.util.objects')
 local Managed = require('./managedValue')
 
 local Array = {}

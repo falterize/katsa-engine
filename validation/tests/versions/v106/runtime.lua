@@ -1,8 +1,8 @@
-local History = require('source.engine.debug.statistics.history')
+local History = require('source.engine.debug.profile.statistics.history')
 local Game = require('game.runtime.game')
 local World = require('source.engine.world.world')
-local Manager = require('source.engine.core.sceneManager')
-local Time = require('source.engine.core.time')
+local Manager = require('source.engine.core.loop.sceneManager')
+local Time = require('source.engine.core.loop.time')
 
 local Tests = {}
 Tests.__index = Tests

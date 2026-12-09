@@ -58,8 +58,8 @@ function Input:reset()
     self.captures = {}
     katsa.mouse.setRelativeMode(false)
 end
-require('./pointers').install(Input)
-require('./update').install(Input)
+require('./pointers.pointers').install(Input)
+require('./pointers.update').install(Input)
 
 function Input:keypressed(key)
     local focused = require('source.engine.ui.widgets.textFocus').current

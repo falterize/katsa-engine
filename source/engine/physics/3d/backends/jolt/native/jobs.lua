@@ -38,7 +38,7 @@ local path = filename
     and 'source/engine/physics/3d/backends/jolt/native/' .. Library.platform .. '/' .. filename
 if path and katsa.filesystem.getInfo(path) then
     local bytes = assert(katsa.filesystem.read(path))
-    local hash = require('source.engine.core.fingerprint').of(bytes)
+    local hash = require('source.engine.core.resources.fingerprint').of(bytes)
     local directory = 'native-cache/katsa-jolt-' .. hash
     assert(katsa.filesystem.createDirectory(directory))
     local target = directory .. '/' .. filename

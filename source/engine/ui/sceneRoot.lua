@@ -1,4 +1,4 @@
-local RootNode = require('../scenes.rootNode')
+local RootNode = require('../scenes.runtime.rootNode')
 
 -- Camera-free scenes still own their entire UI through World3D -> World2D, under a Root node
 -- (`scene.root`) like every other scene.

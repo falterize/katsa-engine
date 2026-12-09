@@ -4,7 +4,7 @@
 -- camera: a pressed node captures the pointer until release, scroll frames take over drags, and
 -- hover enters and leaves nodes. Coordinates are window units; the UI draws at scale 1.
 local pairs = require('../math.array').pairs
-local Capture = require('source.engine.input.uiCapture')
+local Capture = require('source.engine.input.pointers.uiCapture')
 local TextFocus = require('./widgets.textFocus')
 
 local WindowInput = {}

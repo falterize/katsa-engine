@@ -1,8 +1,8 @@
 -- Focus model: scenes are always updated, `scene.focused` tells them whether to run fully.
-local Manager = require('source.engine.core.sceneManager')
-local Systems = require('source.engine.scenes.systems')
-local Layout = require('source.engine.scenes.layout')
-local SceneTime = require('source.engine.core.sceneTime')
+local Manager = require('source.engine.core.loop.sceneManager')
+local Systems = require('source.engine.scenes.runtime.systems')
+local Layout = require('source.engine.scenes.package.layout')
+local SceneTime = require('source.engine.core.loop.sceneTime')
 local Module = {}
 
 function Module.run(self)
@@ -90,7 +90,7 @@ function Module.run(self)
         followed and UI.updatePhysics == nil and UI.stepPhysics == nil,
         'World2D:updateCameras follows after the scene stepped; there is no automatic physics step'
     )
-    local Frame = require('source.engine.scenes.frame')
+    local Frame = require('source.engine.scenes.runtime.frame')
     local class = {}
     Frame.install(class)
     local scene = setmetatable({
@@ -106,7 +106,7 @@ function Module.run(self)
         'Host and Game share one frame start: frame times and the focus gate'
     )
     local order = {}
-    local system = require('source.engine.scenes.stateSystem').create({
+    local system = require('source.engine.scenes.runtime.stateSystem').create({
         world = { updateNodes = function(_, dt) order[#order + 1] = '3D' .. dt end },
         world2D = { updateNodes = function(_, dt) order[#order + 1] = '2D' .. dt end },
         update = function(_, dt) order[#order + 1] = 'state' .. dt end,
@@ -117,7 +117,7 @@ function Module.run(self)
         table.concat(order, ',') == '3D1,state2,2D2',
         'The shared state system steps both worlds and the state with their own deltas'
     )
-    local Runtime = require('source.engine.scenes.packed.runtime')
+    local Runtime = require('source.engine.scenes.package.packed.runtime')
     local seen = {}
     Runtime.update({
         lifecycle = { update = function() end },

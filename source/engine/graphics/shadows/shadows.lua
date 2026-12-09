@@ -1,6 +1,6 @@
 local pairs = require('../../math.array').pairs
 local Math = require('../../math.math3d')
-local Validate = require('../../core.validate')
+local Validate = require('../../core.util.validate')
 local Casters = require('./shadowCasters')
 local Batches = require('../pipeline.batches')
 local Cascades = require('./directionalCascades')

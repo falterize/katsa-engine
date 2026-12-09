@@ -1,9 +1,9 @@
 local Game = require('game.runtime.game')
 local Application = require('game.runtime.application')
 local Package = require('source.engine.scenes.package')
-local Loader = require('source.engine.scenes.loader')
+local Loader = require('source.engine.scenes.package.loader')
 local Resources = require('source.engine.core.resources')
-local Systems = require('source.engine.scenes.systems')
+local Systems = require('source.engine.scenes.runtime.systems')
 local Catalog = require('game.sceneCatalog')
 local Models = require('source.engine.import.models')
 

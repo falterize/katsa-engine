@@ -100,7 +100,7 @@ function Tests:draw()
     end
     if frame == 200 then
         self:check(session.mode == 'playing', 'hosting connects the local client')
-        local Manager = require('source.engine.core.sceneManager')
+        local Manager = require('source.engine.core.loop.sceneManager')
         local seen
         local stub = setmetatable({
             focused = false,

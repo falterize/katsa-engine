@@ -9,7 +9,7 @@
 --
 -- The class itself is global, so an extension applies to every node of that class created after
 -- the plugin was first activated in this process. Adding the same plugin twice is a no-op.
-local Tables = require('../../core.tables')
+local Tables = require('../../core.util.tables')
 local Extensions = { list = {}, applied = {} }
 
 function Extensions.add(className, spec)

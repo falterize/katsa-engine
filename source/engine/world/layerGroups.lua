@@ -1,5 +1,5 @@
 local ipairs = require('../math.array').ipairs
-local Groups = require('../core.groups')
+local Groups = require('./simulation.groups')
 local LayerGroups = {}
 
 function LayerGroups.install(World3D)

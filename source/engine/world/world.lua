@@ -2,7 +2,7 @@ local ipairs = require('../math.array').ipairs
 local pairs = require('../math.array').pairs
 local M = require('../math.math3d')
 local Geometry = require('../graphics.geometry.primitives')
-local Validate = require('../core.validate')
+local Validate = require('../core.util.validate')
 local Node = require('../nodes')
 local NodeTree = require('../nodes.core.nodeTree')
 
@@ -74,7 +74,7 @@ function World3D.new(resources, lighting, options)
     self._node._world = self
     self._node._sceneWorld = self
     Node.create('Environment', lighting, self._node, self)
-    self.prefabs = require('source.engine.core.prefabs').new(self)
+    self.prefabs = require('source.engine.scenes.runtime.prefabs').new(self)
     self.decals = {}
     self.directionalLights = {}
     self.surfaceQuad = Geometry.quad()

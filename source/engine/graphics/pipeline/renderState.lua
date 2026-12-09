@@ -1,5 +1,5 @@
 local Policy = require('../../nodes.core.propertyPolicy')
-local Snapshot = require('../../core.valueSnapshot')
+local Snapshot = require('../../ui.layout.valueSnapshot')
 return {
     nodeKeys = Policy.nodeKeys,
     nodeVectors = Policy.nodeVectors,

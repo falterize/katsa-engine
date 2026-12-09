@@ -203,7 +203,7 @@ function R:update()
         profile:sample('Check', 2)
         self:check(profile.samples.Check.last == 2, 'Enabled profiler records observations')
         profile.enabled = false
-        local journal = require('source.engine.debug.journal').new(2)
+        local journal = require('source.engine.debug.log.journal').new(2)
         for i = 1, 3 do
             journal:record('Test', i, object, 'test.lua')
         end
@@ -214,7 +214,7 @@ function R:update()
             'Error journal is bounded and records node and script context'
         )
         local valid, errorMessage =
-            pcall(require('source.engine.core.validate').vector, { 0 / 0, 0, 0 }, 'Probe', 3)
+            pcall(require('source.engine.core.util.validate').vector, { 0 / 0, 0, 0 }, 'Probe', 3)
         self:check(
             not valid and errorMessage:find('Probe%[1%]'),
             'Optimized validation still rejects invalid components clearly'

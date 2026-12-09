@@ -1,1 +1,1 @@
-require('source.engine.scenes.bootstrap').install()
+require('source.engine.scenes.startup.bootstrap').install()

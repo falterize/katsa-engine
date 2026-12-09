@@ -49,7 +49,7 @@ main.lua передаёт её до ограничения симуляции 10
 ## Раскладка библиотеки
 
 ```text
-source/engine/debug/statistics/
+source/engine/debug/profile/statistics/
   history.lua    generic bounded ring, rate/arithmetic means, ranges and monotonic-time validation
   chart.lua      StatisticsChart UI node and bar/range rendering
   panel.lua      reusable clickable metric list, plot selection and presentation

@@ -105,7 +105,7 @@ function Tests:draw()
     end
     self.done = true
     self:check(
-        require('source.engine.core.runtime').machineCodeKiB == 32768,
+        require('source.engine.core.loop.runtime').machineCodeKiB == 32768,
         'The machine-code budget covers the extended rig workload'
     )
     self:check(

@@ -1,4 +1,4 @@
-local Objects = require('../core.objects')
+local Objects = require('../core.util.objects')
 local Store = require('./store')
 local Files = require('./files')
 local Settings = require('./settings')

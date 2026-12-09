@@ -2,7 +2,7 @@ local Previous = require('validation.tests.versions.v106_4.runtime')
 local Application = require('game.runtime.application')
 local Game = require('game.runtime.game')
 local Package = require('source.engine.scenes.package')
-local Layout = require('source.engine.scenes.layout')
+local Layout = require('source.engine.scenes.package.layout')
 local Nodes = require('source.engine.nodes')
 
 local Tests = setmetatable({}, { __index = Previous })

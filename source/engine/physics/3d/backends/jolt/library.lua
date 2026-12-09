@@ -42,7 +42,7 @@ if not hash then
     local bytes = assert(FS.read(relative), 'Missing Jolt native library: ' .. relative)
     Timing.stop('jolt: read bundled library', stage, relative)
     stage = Timing.start()
-    hash = require('source.engine.core.fingerprint').of(bytes)
+    hash = require('source.engine.core.resources.fingerprint').of(bytes)
     Timing.stop('jolt: fingerprint of the library', stage, #bytes .. ' bytes')
     stage = Timing.start()
     folder = folderOf(hash)

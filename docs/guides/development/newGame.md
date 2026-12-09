@@ -141,7 +141,7 @@ See [persistence](persistence.md) for streaming, recovery and stable save identi
 
 ## Shared startup and generator resources
 
-Both the collection and generated games install `source.engine.scenes.bootstrap`.
+Both the collection and generated games install `source.engine.scenes.startup.bootstrap`.
 The root `main.lua` only supplies project configuration and optional adapters.
 Input, touch, focus, visibility, resize, draw/update, file drops, errors, shutdown,
 frame pacing and smoke tests share the same implementation. The collection adds

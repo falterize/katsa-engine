@@ -1,7 +1,7 @@
 local readValue = require('../math.managedValue').read
 local M = require('../math.math3d')
 local Geometry = require('../graphics.geometry.primitives')
-local Validate = require('../core.validate')
+local Validate = require('../core.util.validate')
 local Node = require('../nodes')
 local Objects = {}
 

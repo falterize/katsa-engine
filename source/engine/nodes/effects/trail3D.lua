@@ -5,7 +5,7 @@
 -- The "attachments" can be any Node3D, so no Attachment3D is needed inside a model. Points are kept
 -- for `lifetime` seconds, at least `minLength` apart.
 local Node = require('../core.baseNode')
-local V = require('../../core.validate')
+local V = require('../../core.util.validate')
 local Ribbon = require('./ribbon')
 
 local C = Node.define('Trail3D', 'Node3D')

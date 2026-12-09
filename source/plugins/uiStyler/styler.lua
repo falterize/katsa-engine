@@ -13,7 +13,7 @@
 --   corner = n                   a UICorner modifier with radius n
 --   stroke = { color, thickness, transparency }   a border UIStroke
 -- A property the styler has set is restored to its authored value once no rule sets it.
-local Tables = require('source.engine.core.tables')
+local Tables = require('source.engine.core.util.tables')
 local Styler = {}
 Styler.__index = Styler
 

@@ -1,4 +1,4 @@
-local Prefab = require('source.engine.scenes.packed.scene')
+local Prefab = require('source.engine.scenes.package.packed.scene')
 
 -- Content built once when the scene is packed.
 local function build(scene)

@@ -121,7 +121,7 @@ end)
 
 ## Пулы и низкоуровневый API
 
-`source/engine/actors/pool.lua` (`ActorPool.new{ script, size, name, args, modules }`) — то, что использует
+`source/engine/core/resources/pool.lua` (`ActorPool.new{ script, size, name, args, modules }`) — то, что использует
 узел: `request`, `send`, `broadcast`, `on`, `update`, `getStats`, `destroy`. `katsa.thread.spawn` —
 один воркер с `send`, `request`, `on`, `poll`, `stop`, `destroy`, `getState`, `getError`.
 `katsa.thread.isSupported()` сообщает, доступны ли нативная библиотека и C API Lua.
@@ -129,7 +129,7 @@ end)
 ## Загрузка изображений вне главного потока
 
 ```lua
-local loader = require('source.engine.actors.imageLoader').new()   -- up to 4 workers
+local loader = require('source.engine.core.resources.imageLoader').new()   -- up to 4 workers
 loader:load('assets/hero.png', function(ok, image) ... end)         -- image is a katsa.image ImageData
 -- every frame: loader:update()
 ```
@@ -137,7 +137,7 @@ loader:load('assets/hero.png', function(ok, image) ... end)         -- image is 
 Файл читается в вызывающем потоке (архивы и папка сохранений работают); декодирование идёт на
 воркере и возвращается через общую память. Загрузите ImageData в текстуру в колбэке.
 
-`SoundLoader` (`source/engine/actors/soundLoader.lua`) делает то же для звуков: `load(path, cb)` возвращает
+`SoundLoader` (`source/engine/core/resources/soundLoader.lua`) делает то же для звуков: `load(path, cb)` возвращает
 SoundData из `katsa.sound`. Это важнее всего для больших файлов WAV, которые декодируются по сэмплам
 на Lua, и для длинных дорожек Ogg Vorbis.
 

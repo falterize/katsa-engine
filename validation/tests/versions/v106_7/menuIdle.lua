@@ -1,6 +1,6 @@
 local Application = require('game.runtime.application')
-local Runtime = require('source.engine.core.runtime')
-local FrameLoop = require('source.engine.core.frameLoop')
+local Runtime = require('source.engine.core.loop.runtime')
+local FrameLoop = require('source.engine.core.loop.frameLoop')
 
 local Tests = {}
 

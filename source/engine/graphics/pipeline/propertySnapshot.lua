@@ -3,7 +3,7 @@ local Array = require('source.engine.math.array')
 local ipairs = require('source.engine.math.array').ipairs
 -- Per-frame class defaults avoid resolving the same inherited fields for every mesh.
 -- Public mutable arrays still compare every component on every inspection.
-local Snapshot = require('source.engine.core.valueSnapshot')
+local Snapshot = require('source.engine.ui.layout.valueSnapshot')
 local Types = require('source.engine.math.valueTypes')
 
 local empty = {}

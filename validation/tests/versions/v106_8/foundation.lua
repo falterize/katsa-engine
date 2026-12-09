@@ -1,8 +1,8 @@
 local Store = require('source.engine.persistence.store')
 local Settings = require('source.engine.persistence.settings')
-local History = require('source.engine.debug.statistics.history')
-local FrameTimes = require('source.engine.debug.statistics.frameTimes')
-local Export = require('source.engine.debug.statistics.export')
+local History = require('source.engine.debug.profile.statistics.history')
+local FrameTimes = require('source.engine.debug.profile.statistics.frameTimes')
+local Export = require('source.engine.debug.profile.statistics.export')
 local Application = require('game.runtime.application')
 
 local Tests = {}

@@ -154,7 +154,7 @@ def rewrite_text(text, rel, world, repo_name, name_map, is_lua):
     new_rel = world.new_location(repo_name, rel)[1]
 
     def replace(match):
-        if match.group('req') and is_lua:
+        if match.groupdict().get('req') and is_lua:
             spec = match.group('spec')
             relative = spec.startswith('./') or spec.startswith('../')
             module = resolve_relative(spec, rel) if relative else spec
@@ -174,12 +174,99 @@ def rewrite_text(text, rel, world, repo_name, name_map, is_lua):
                 spec_new = new_module
             q = match.group('q')
             return f'require({q}{spec_new}{q})'
-        if match.group('req'):
-            return match.group(0)
         name = match.group('name')
         return name_map[name]
 
     return combined.sub(replace, text)
+
+
+def names_from_plan(moves):
+    """old -> new dotted names and slash paths, from the plan alone (no files needed)."""
+    names = {}
+    for (_, src), (_, dst) in moves:
+        if src.endswith('/'):
+            names[src.rstrip('/').replace('/', '.')] = dst.rstrip('/').replace('/', '.')
+            names[src.rstrip('/')] = dst.rstrip('/')
+        elif src.endswith('.lua'):
+            names[module_of(src)] = module_of(dst)
+            names[src] = dst
+    return names
+
+
+def patch_zips(root, name_map):
+    """Scene archives (test fixtures) carry module names too: rewrite their Lua entries."""
+    import zipfile
+    alt = '|'.join(re.escape(n) for n in sorted(name_map, key=len, reverse=True))
+    pattern = re.compile(r'(?<![\w./])(' + alt + r')(?![\w])')
+    for base, dirs, files in os.walk(root):
+        dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
+        for name in files:
+            if not name.endswith('.zip'):
+                continue
+            path = Path(base) / name
+            with zipfile.ZipFile(path) as source:
+                entries = [(info, source.read(info.filename)) for info in source.infolist()]
+            changed = False
+            for index, (info, data) in enumerate(entries):
+                if info.filename.endswith('.lua'):
+                    text = data.decode('utf-8')
+                    new = pattern.sub(lambda m: name_map[m.group(1)], text)
+                    if new != text:
+                        entries[index] = (info, new.encode('utf-8'))
+                        changed = True
+            if changed:
+                with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED) as out:
+                    for info, data in entries:
+                        out.writestr(info, data)
+                print('patched archive', path.relative_to(root))
+
+
+def patch_tars(root, name_map):
+    """The same for TAR, TAR.GZ and TGZ archives."""
+    import io
+    import tarfile
+    alt = '|'.join(re.escape(n) for n in sorted(name_map, key=len, reverse=True))
+    pattern = re.compile(r'(?<![\w./])(' + alt + r')(?![\w])')
+    for base, dirs, files in os.walk(root):
+        dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
+        for name in files:
+            if not name.endswith(('.tar', '.tar.gz', '.tgz')):
+                continue
+            path = Path(base) / name
+            try:
+                with tarfile.open(path) as source:
+                    members = [(m, source.extractfile(m).read() if m.isfile() else None)
+                               for m in source.getmembers()]
+            except tarfile.TarError:
+                continue  # a deliberately corrupt fixture
+            changed = False
+            for index, (member, data) in enumerate(members):
+                if data is not None and member.name.endswith('.lua'):
+                    new = pattern.sub(lambda m: name_map[m.group(1)], data.decode('utf-8'))
+                    if new.encode('utf-8') != data:
+                        members[index] = (member, new.encode('utf-8'))
+                        changed = True
+            if changed:
+                with tarfile.open(path, 'w:gz' if name.endswith(('.gz', '.tgz')) else 'w',
+                                  format=tarfile.USTAR_FORMAT) as out:
+                    for member, data in members:
+                        if data is None:
+                            out.addfile(member)
+                        else:
+                            member.size = len(data)
+                            out.addfile(member, io.BytesIO(data))
+                print('patched archive', path.relative_to(root))
+
+
+def refresh_sevenzip(root):
+    """The 7z fixtures cannot be patched in place: rebuild them from their source folder."""
+    folder = root / 'validation/tests/fixtures/lifecycle'
+    maker = root / 'tools/testing/makeSevenZip.py'
+    if not (folder / 'basic').is_dir() or not maker.exists():
+        return
+    for name, method in (('basic', 'copy'), ('compressed', 'lzma'), ('compressedLzma2', 'lzma2')):
+        subprocess.run([sys.executable, str(maker), str(folder / 'basic'),
+                        str(folder / (name + '.7z')), method], check=True, stdout=subprocess.DEVNULL)
 
 
 def main():
@@ -188,10 +275,17 @@ def main():
     parser.add_argument('--engine', type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument('--examples', type=Path)
     parser.add_argument('--dry-run', action='store_true')
+    parser.add_argument('--only-zips', action='store_true',
+                        help='after a move was already done: only patch the scene archives')
     args = parser.parse_args()
     engine = Repo('engine', args.engine)
     examples = Repo('examples', args.examples or engine.root.parent / 'katsa-engine-examples')
     moves = parse_plan(args.plan.read_text(encoding='utf-8'), engine, examples)
+    if args.only_zips:
+        patch_zips(engine.root, names_from_plan(moves))
+        patch_tars(engine.root, names_from_plan(moves))
+        refresh_sevenzip(engine.root)
+        return
     world = World(engine, examples, moves)
     name_map = build_names(world)
     for (src_repo, src), (dst_repo, dst) in moves:
@@ -230,6 +324,9 @@ def main():
                            check=True)
         else:
             shutil.move(str(source), str(target))
+    patch_zips(engine.root, names_from_plan(moves))
+    patch_tars(engine.root, names_from_plan(moves))
+    refresh_sevenzip(engine.root)
     for repo in (engine, examples):
         subprocess.run(['git', 'add', '-A'], cwd=repo.root, check=True)
 

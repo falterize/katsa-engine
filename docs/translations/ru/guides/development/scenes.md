@@ -68,7 +68,7 @@ game/scenes/exampleScene/
 `conf.lua` и `main.lua` внутри папки сцен проекта — сцена, известная по своему id
 (имя папки или `id` в её `menu-settings.lua`); прямому пути к папке или архиву id не нужен.
 Метаданные меню берутся из `menu-settings.lua` каждой сцены. Общий игровой хост — `game/runtime/game.lua`.
-Сцены меню, паузы и каталога без камеры используют `engine/scenes/interface.lua`;
+Сцены меню, паузы и каталога без камеры используют `engine/scenes/runtime/interface.lua`;
 их реализация по-прежнему лежит в собственных папках сцен.
 
 ```text

@@ -11,7 +11,7 @@
 -- Data crosses the boundary as copies (plain tables, strings, numbers, booleans; SharedArray
 -- handles for big buffers). Results are delivered on the main thread while the node updates.
 local Node = require('./baseNode')
-local Pool = require('source.engine.actors.pool')
+local Pool = require('source.engine.core.resources.pool')
 
 local Actor = Node.define('Actor', 'Node')
 Actor.propertySchema = {

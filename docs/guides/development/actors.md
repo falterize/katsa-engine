@@ -121,7 +121,7 @@ it only if you can tolerate seeing partial results.
 
 ## Pools and the low-level API
 
-`source/engine/actors/pool.lua` (`ActorPool.new{ script, size, name, args, modules }`) is what the node
+`source/engine/core/resources/pool.lua` (`ActorPool.new{ script, size, name, args, modules }`) is what the node
 uses: `request`, `send`, `broadcast`, `on`, `update`, `getStats`, `destroy`. `katsa.thread.spawn` is
 one worker with `send`, `request`, `on`, `poll`, `stop`, `destroy`, `getState`, `getError`.
 `katsa.thread.isSupported()` tells whether the native library and the Lua C API are available.
@@ -129,7 +129,7 @@ one worker with `send`, `request`, `on`, `poll`, `stop`, `destroy`, `getState`, 
 ## Loading images off the main thread
 
 ```lua
-local loader = require('source.engine.actors.imageLoader').new()   -- up to 4 workers
+local loader = require('source.engine.core.resources.imageLoader').new()   -- up to 4 workers
 loader:load('assets/hero.png', function(ok, image) ... end)         -- image is a katsa.image ImageData
 -- every frame: loader:update()
 ```
@@ -137,7 +137,7 @@ loader:load('assets/hero.png', function(ok, image) ... end)         -- image is 
 The file is read on the calling thread (archives and the save folder work); the decoding runs on a
 worker and returns through shared memory. Upload the ImageData to a texture in the callback.
 
-`SoundLoader` (`source/engine/actors/soundLoader.lua`) does the same for sounds: `load(path, cb)` gives a
+`SoundLoader` (`source/engine/core/resources/soundLoader.lua`) does the same for sounds: `load(path, cb)` gives a
 `katsa.sound` SoundData. It matters most for large WAV files, which are decoded sample by sample in
 Lua, and for long Ogg Vorbis tracks.
 

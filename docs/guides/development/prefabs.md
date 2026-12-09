@@ -27,7 +27,7 @@ prefabs can instantiate other prefabs.
 
 ```lua
 -- assets/prefabs/crate/main.lua
-local Prefab = require('source.engine.scenes.packed.scene')
+local Prefab = require('source.engine.scenes.package.packed.scene')
 
 local function build(scene, context)             -- runs once, when the scene is packed
     local crate = scene.world:create('Mesh3D', { name = 'Crate', size = { 1, 1, 1 } })

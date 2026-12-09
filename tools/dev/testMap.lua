@@ -12,9 +12,9 @@ return {
     rules = {
         { prefix = 'game/scenes/levelEditor/', flags = { '--test-v108.9' } },
         { prefix = 'validation/tests/versions/v108_9/', flags = { '--test-v108.9' } },
-        { prefix = 'source/engine/scenes/packed/', flags = { '--test-v108.8' } },
-        { prefix = 'source/engine/core/prefabs.lua', flags = { '--test-v108.8' } },
-        { prefix = 'source/engine/scenes/paths.lua', flags = { '--test-v108.8', '--test' } },
+        { prefix = 'source/engine/scenes/package/packed/', flags = { '--test-v108.8' } },
+        { prefix = 'source/engine/scenes/runtime/prefabs.lua', flags = { '--test-v108.8' } },
+        { prefix = 'source/engine/scenes/package/paths.lua', flags = { '--test-v108.8', '--test' } },
         { prefix = 'source/engine/scenes/', flags = { '--test-v108.8', '--test' } },
         { prefix = 'source/engine/ui/', flags = { '--test-v108.8', '--test-v106.8' } },
         { prefix = 'source/engine/nodes/ui/', flags = { '--test-v108.8', '--test-v106.8' } },

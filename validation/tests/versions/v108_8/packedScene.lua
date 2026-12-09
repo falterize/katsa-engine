@@ -1,6 +1,6 @@
 -- A scene used as a prefab: loaded from a folder or an archive, instantiated many times.
 local Application = require('game.runtime.application')
-local Paths = require('source.engine.scenes.paths')
+local Paths = require('source.engine.scenes.package.paths')
 
 local Module = {}
 

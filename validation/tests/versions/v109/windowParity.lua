@@ -186,7 +186,7 @@ function Module.run(self)
         #katsa.log.entries(nil, 'window-tag-probe', main:getKey()) == 0,
         'Another window does not see that entry'
     )
-    local WindowConsole = require('source.engine.debug.windowConsole')
+    local WindowConsole = require('source.engine.debug.console.windowConsole')
     local windows = WindowConsole.commands('Windows', "It's", 'C:/a b/log.txt')
     self:check(
         windows[1].command[1] == 'powershell'

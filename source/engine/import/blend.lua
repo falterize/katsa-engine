@@ -5,7 +5,7 @@
 --   2. Otherwise a cached conversion in the save directory (`blend-cache/<fingerprint>.glb`).
 --   3. Otherwise Blender runs once (`KATSA_BLENDER` / `BLENDER`, PATH, or its usual install folders).
 -- Not available on Android/iOS: convert at packaging time there.
-local Fingerprint = require('source.engine.core.fingerprint')
+local Fingerprint = require('source.engine.core.resources.fingerprint')
 
 local Blend = {}
 

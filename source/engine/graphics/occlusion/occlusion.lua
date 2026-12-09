@@ -3,7 +3,7 @@ local pairs = require('../../math.array').pairs
 local Projection = require('./projection')
 local Occluders = require('./occluders')
 local Triangles = require('./triangles')
-local Validate = require('../../core.validate')
+local Validate = require('../../core.util.validate')
 local Coverage = require('./coverage')
 local Visibility = require('./visibilityCache')
 

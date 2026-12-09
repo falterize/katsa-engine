@@ -2,7 +2,7 @@
 -- blending, lighting, shadows, layers and the ribbon ramp. Each node class only adds its own
 -- geometry properties.
 local Node = require('../core.baseNode')
-local V = require('../../core.validate')
+local V = require('../../core.util.validate')
 
 local Ribbon = {}
 

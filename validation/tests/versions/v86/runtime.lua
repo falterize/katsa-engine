@@ -4,7 +4,7 @@ local function extra(test)
     local scene = test.manager:switch(require('game.runtime.game').new, 'combined')
     local w, r, c = scene.world, scene.renderer, scene.camera
     w.environment.shadows.enabled = false
-    local Reference = require('source.engine.core.valueSnapshot')
+    local Reference = require('source.engine.ui.layout.valueSnapshot')
     local Properties = require('source.engine.graphics.pipeline.propertySnapshot')
     local State = require('source.engine.graphics.pipeline.renderState')
 

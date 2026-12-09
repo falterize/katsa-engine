@@ -35,7 +35,7 @@ local function loadBinary()
             bytes,
             'Missing ImGui native library: ' .. relative .. ' (see ' .. ROOT .. 'README.md)'
         )
-        hash = require('source.engine.core.fingerprint').of(bytes)
+        hash = require('source.engine.core.resources.fingerprint').of(bytes)
         local folder = 'native-cache/cimgui-' .. hash
         assert(katsa.filesystem.createDirectory(folder))
         local target = folder .. '/' .. filename

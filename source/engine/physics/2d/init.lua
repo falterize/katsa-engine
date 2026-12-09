@@ -38,7 +38,7 @@ function Physics2D.new(options)
     }, Physics2D)
     assert(self.fixedDelta > 0 and self.fixedDelta < math.huge, 'Invalid 2D fixedDelta')
     assert(self.maxSteps >= 1 and self.maxSteps % 1 == 0, 'Invalid 2D maxSteps')
-    self.collisionGroups = require('source.engine.core.groups').new(function(registry)
+    self.collisionGroups = require('source.engine.world.simulation.groups').new(function(registry)
         for _, body in ipairs(self.bodies) do
             if registry.renamed and body.node.collisionGroup == registry.renamed[1] then
                 body.node.collisionGroup = registry.renamed[2]

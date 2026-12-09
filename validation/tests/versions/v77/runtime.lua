@@ -18,7 +18,7 @@ function T:draw()
         return
     end
     self.done = true
-    local Snapshot = require('source.engine.core.valueSnapshot')
+    local Snapshot = require('source.engine.ui.layout.valueSnapshot')
     local baseline = os.getenv('KATSA_BASELINE')
     if baseline then
         local original = assert(loadfile(baseline .. '/source/engine/core/valueSnapshot.lua'))()

@@ -109,7 +109,7 @@ function Tests.run(tester)
             end,
         },
     }
-    local screen = require('source.engine.debug.errorScreen').create(report, api)
+    local screen = require('source.engine.debug.crash.errorScreen').create(report, api)
     queue = { { 'keypressed', 'escape' }, { 'keypressed', 'c' } }
     tester:check(
         screen() == nil and copied == report and saved:find(report, 1, true) ~= nil,

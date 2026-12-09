@@ -47,7 +47,7 @@ separate UI systems.
 when values change. The runtime's input controller updates its layout and axes.
 
 Screen UI, BillboardUI/SurfaceUI and ViewportFrame share the capture service in
-`source/engine/input/uiCapture.lua`. Host adapters convert pointer coordinates;
+`source/engine/input/pointers/uiCapture.lua`. Host adapters convert pointer coordinates;
 the shared service distinguishes content panning, scrollbar dragging and widget
 capture. See [scrolling](scrolling.md) for gesture semantics.
 

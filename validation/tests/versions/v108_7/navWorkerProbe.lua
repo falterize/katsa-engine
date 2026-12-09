@@ -10,7 +10,7 @@ function Tests:draw()
         return
     end
     self.done = true
-    local Pool = require('source.engine.actors.pool')
+    local Pool = require('source.engine.core.resources.pool')
     local pool = Pool.new({
         size = 1,
         name = 'probe',

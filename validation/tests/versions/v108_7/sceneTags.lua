@@ -44,7 +44,7 @@ function Module.run(self)
 
     -- Every shipped scene lists tags, and the menu shows them.
     local Catalog = require('game.sceneCatalog')
-    local Loader = require('source.engine.scenes.loader')
+    local Loader = require('source.engine.scenes.package.loader')
     local missing = {}
     for _, entry in ipairs(Catalog.entries) do
         local package = Loader.open(entry.id, Catalog)
@@ -59,7 +59,7 @@ function Module.run(self)
             .. (#missing > 0 and (': ' .. table.concat(missing, ',')) or '')
     )
     -- Launcher metadata lives in menu-settings.lua, never in conf.lua.
-    local Layout = require('source.engine.scenes.layout')
+    local Layout = require('source.engine.scenes.package.layout')
     self:check(
         not pcall(Layout.validate, 'x', { category = 'Misplaced' }),
         'conf.lua rejects launcher metadata such as category'

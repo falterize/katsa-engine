@@ -1,6 +1,6 @@
 -- Console window (F1): the tail of katsa.log with a level filter, a text filter, JSON/CSV export
--- and Clear. The legacy panel is source/engine/debug/consolePanel.lua.
-local Export = require('source.engine.debug.logExport')
+-- and Clear. The legacy panel is source/engine/debug/console/consolePanel.lua.
+local Export = require('source.engine.debug.log.logExport')
 
 local Console = { id = 'console', title = 'Console', key = 'f1' }
 

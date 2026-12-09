@@ -1,6 +1,6 @@
 -- Colour and transparency of every visual node (Mesh3D, Decal3D, SurfaceAppearance3D, ribbons).
 -- `color` has exactly three channels; the alpha lives in `transparency`.
-local V = require('../../core.validate')
+local V = require('../../core.util.validate')
 
 local Tint = {}
 

@@ -1,6 +1,6 @@
 -- Worker threads: messages, requests, shared memory, failures, and the Actor node.
 local Thread = require('source.katsa.thread')
-local Pool = require('source.engine.actors.pool')
+local Pool = require('source.engine.core.resources.pool')
 
 local Module = {}
 
@@ -160,7 +160,7 @@ function Module.run(self)
     broken:destroy()
 
     -- Images decode on workers and match the main thread's decoder.
-    local ImageLoader = require('source.engine.actors.imageLoader')
+    local ImageLoader = require('source.engine.core.resources.imageLoader')
     local loader = ImageLoader.new(2)
     local path = 'game/scenes/particles/assets/textures/atlas.png'
     local loaded, failed
@@ -193,7 +193,7 @@ function Module.run(self)
     loader:destroy(2000)
 
     -- Sounds decode on workers too (WAV here; Ogg Vorbis takes the same path).
-    local SoundLoader = require('source.engine.actors.soundLoader')
+    local SoundLoader = require('source.engine.core.resources.soundLoader')
     local sounds = SoundLoader.new(1)
     local wav = 'assets/audio/effects/stereoChime.wav'
     local heard

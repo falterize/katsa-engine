@@ -1,5 +1,5 @@
 local Game = require('game.runtime.game')
-local FrameTimes = require('source.engine.debug.statistics.frameTimes')
+local FrameTimes = require('source.engine.debug.profile.statistics.frameTimes')
 local Json = require('vendor.json')
 
 local Comparison = {}

@@ -200,7 +200,7 @@ function Tests.scenes(tester)
         scene:draw()
     end
     local journal = scene.resources.store.journal
-    local diagnostics = require('source.engine.debug.journal').new()
+    local diagnostics = require('source.engine.debug.log.journal').new()
     scene.resources.store.journal = diagnostics
     state.sprite.image = 'white'
     tester:check(
@@ -502,7 +502,7 @@ function Tests.scenes(tester)
     )
     scene:release()
     local package = require('source.engine.scenes.package').open('game/scenes/abilityRunner2D')
-    local host = require('source.engine.scenes.host').new(tester.manager, package, {})
+    local host = require('source.engine.scenes.runtime.host').new(tester.manager, package, {})
     host:load()
     advance(host, 50)
     host:keypressed('space')

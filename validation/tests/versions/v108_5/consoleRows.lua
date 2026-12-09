@@ -1,5 +1,5 @@
 -- The console lays out only the rows inside its scroll window, not all 200 log lines.
-local Panel = require('source.engine.debug.consolePanel')
+local Panel = require('source.engine.debug.console.consolePanel')
 
 local Module = {}
 

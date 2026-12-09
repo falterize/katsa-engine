@@ -68,7 +68,7 @@ archive; a game can start directly in its own scene without any selector. Every 
 `conf.lua` and `main.lua` inside the project's scenes folder is a scene and is known by its id
 (the folder name, or `id` in its `menu-settings.lua`); a direct folder/archive path needs no id.
 Menu metadata comes from each scene's `menu-settings.lua`. The common gameplay host is `game/runtime/game.lua`.
-Camera-free menu/pause/catalog scenes use `engine/scenes/interface.lua` instead;
+Camera-free menu/pause/catalog scenes use `engine/scenes/runtime/interface.lua` instead;
 their implementation still lives inside their own scene folders.
 
 ```text
