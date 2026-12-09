@@ -154,7 +154,8 @@
         "docs/guides/particles/collisionsLighting.md",
         "docs/guides/particles/visibility.md",
         "docs/guides/audio/audioNodes.md",
-        "docs/guides/audio/audioModules.md"
+        "docs/guides/audio/audioModules.md",
+        "docs/guides/audio/mediaDevices.md"
       ]
     },
     {

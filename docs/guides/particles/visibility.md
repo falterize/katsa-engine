@@ -51,7 +51,7 @@ checks still run; invisible components are not literally zero CPU cost.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 7, Particles and audio · page 3 of 5
+**Katsa book** · chapter 7, Particles and audio · page 3 of 6
 
 [← Particle collisions and lighting](collisionsLighting.md) · [Contents](../../book/README.md) · [Sound nodes in v46 →](../audio/audioNodes.md)
 <!-- /book:nav -->

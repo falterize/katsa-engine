@@ -10,7 +10,6 @@ sources, listener and effects. Playback state lives here; a driver (OpenAL, or t
 | --- | --- |
 | `katsa.audio.getActiveEffects()` | Returns the active effects. |
 | `katsa.audio.getActiveSourceCount()` | Returns the active source count. |
-| `katsa.audio.getCaptureDevices()` | Names of the capture devices (microphones) OpenAL can see, and the default one. |
 | `katsa.audio.getDistanceModel()` | Returns the distance model. |
 | `katsa.audio.getDopplerScale()` | Returns the doppler scale. |
 | `katsa.audio.getDriver()` | Returns the driver. |
@@ -24,7 +23,6 @@ sources, listener and effects. Playback state lives here; a driver (OpenAL, or t
 | `katsa.audio.isEffectsSupported()` | Returns a boolean: effects supported. |
 | `katsa.audio.newQueueSource(sampleRate, channels)` | `channels` is 1 (default, positional) or 2 (stereo, not positioned). |
 | `katsa.audio.newSource(a, kind)` | Creates a new source. |
-| `katsa.audio.openCapture(sampleRate, deviceName)` | Opens a recording device. |
 | `katsa.audio.pause(...)` | Pauses it; `resume` or `play` continues. |
 | `katsa.audio.play(...)` | Starts or resumes playback. |
 | `katsa.audio.setDistanceModel(model)` | Sets the distance model. |

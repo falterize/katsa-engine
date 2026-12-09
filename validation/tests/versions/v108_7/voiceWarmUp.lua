@@ -18,8 +18,9 @@ function Module.run(self)
         },
     }
     local opened = 0
-    local real = katsa.audio.openCapture
-    katsa.audio.openCapture = function()
+    local Devices = require('source.engine.plugins').require('mediaDevices')
+    local real = Devices.openMicrophone
+    Devices.openMicrophone = function()
         opened = opened + 1
         return nil, 'test'
     end
@@ -28,7 +29,7 @@ function Module.run(self)
     self:check(opened == 0, 'The microphone stays closed right after the session starts')
     voice:update(1.5)
     voice:update(0.1)
-    katsa.audio.openCapture = real
+    Devices.openMicrophone = real
     self:check(opened == 1, 'The microphone is opened once, by the update after the warm-up delay')
 end
 

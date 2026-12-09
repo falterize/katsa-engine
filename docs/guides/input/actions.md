@@ -73,5 +73,5 @@ presses the joystick in every catalog scene.
 ---
 **Katsa book** · chapter 8, Input · page 1 of 4
 
-[← SoundManager and AudioListener (v108.1)](../audio/audioModules.md) · [Contents](../../book/README.md) · [InputMap: named actions →](inputMap.md)
+[← Microphones and webcams (`mediaDevices` plugin)](../audio/mediaDevices.md) · [Contents](../../book/README.md) · [InputMap: named actions →](inputMap.md)
 <!-- /book:nav -->

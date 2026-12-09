@@ -24,7 +24,7 @@ FOV with speed (`speedFov`).
 
 * `server:remote('chat')` is rate limited (5 lines / 4 s), trimmed and 200 characters at most; the
   broadcast carries `{ id, name, host, text }` and the client shows `[HOST] Name: text`.
-* Voice: the microphone (`katsa.audio.openCapture`) is read while V is down, compressed with
+* Voice: the microphone (the `mediaDevices` plugin; the player list has a button that switches to the next microphone) is read while V is down, compressed with
   μ-law (`engine/audio/muLaw.lua`, 12 kHz, one byte per sample) and sent in 80 ms packets over an
   **unreliable** remote (`remote:unreliable()`); the server relays packets to the others, who
   decode them into `katsa.audio.newQueueSource` placed on the speaker (3D, distance fade). The

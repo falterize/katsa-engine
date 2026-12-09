@@ -35,16 +35,12 @@ back to the camera. `manager:getActiveListener()` returns the current node or ni
 Verification: `katsa . --test-v108.1` runs 30 audio checks against instrumented katsa audio (routing, attenuation, listener
 selection, lifetime). It does not test audible output.
 
-## Live audio: capture and queue playback
+## Live audio: queue playback
 
-`katsa.audio` also has the pieces voice chat uses (`source/katsa/audio/stream.lua`):
+`katsa.audio` has the playing half of voice chat (`source/katsa/audio/stream.lua`); the microphone is
+the [mediaDevices plugin](mediaDevices.md):
 
 ```lua
-local mic = katsa.audio.openCapture(12000)       -- mono 16-bit; nil, reason without a microphone
-mic:start()
-local pcm, count = mic:read()                    -- int16 cdata + samples recorded since last read
-mic:stop(); mic:close()
-
 local voice = katsa.audio.newQueueSource(12000)  -- gapless queue, 3D like any Source
 voice:queue(pcm, count)
 voice:setPosition(x, y, z); voice:setVolume(0.8)
@@ -52,13 +48,13 @@ voice:getQueued()                                -- buffers waiting (use it to c
 voice:release()
 ```
 
-With the null driver (servers, tests, `KATSA_AUDIO=null`) `openCapture` returns nil and the queue
-source swallows data. `source/engine/audio/muLaw.lua` compresses 16-bit samples to one byte
+With the null driver (servers, tests, `KATSA_AUDIO=null`) the queue source swallows data and no
+microphone is listed. `source/engine/audio/muLaw.lua` compresses 16-bit samples to one byte
 (`MuLaw.encode(samples, count)` / `MuLaw.decode(bytes)`), enough for speech at 8-16 kHz.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 7, Particles and audio · page 5 of 5
+**Katsa book** · chapter 7, Particles and audio · page 5 of 6
 
-[← Sound nodes in v46](audioNodes.md) · [Contents](../../book/README.md) · [Scene-owned input actions →](../input/actions.md)
+[← Sound nodes in v46](audioNodes.md) · [Contents](../../book/README.md) · [Microphones and webcams (`mediaDevices` plugin) →](mediaDevices.md)
 <!-- /book:nav -->

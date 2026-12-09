@@ -35,16 +35,12 @@ Node3D с `enabled`. Пока существует хотя бы один вкл
 Проверка: `katsa . --test-v108.1` выполняет 30 проверок звука на инструментированном звуке katsa (маршрутизация, затухание, выбор
 слушателя, время жизни). Слышимый вывод он не проверяет.
 
-## Живой звук: захват и воспроизведение из очереди
+## Живой звук: воспроизведение из очереди
 
-В `katsa.audio` есть и части, которые использует голосовой чат (`source/katsa/audio/stream.lua`):
+В `katsa.audio` есть воспроизводящая половина голосового чата (`source/katsa/audio/stream.lua`); микрофон —
+[плагин mediaDevices](mediaDevices.md):
 
 ```lua
-local mic = katsa.audio.openCapture(12000)       -- mono 16-bit; nil, reason without a microphone
-mic:start()
-local pcm, count = mic:read()                    -- int16 cdata + samples recorded since last read
-mic:stop(); mic:close()
-
 local voice = katsa.audio.newQueueSource(12000)  -- gapless queue, 3D like any Source
 voice:queue(pcm, count)
 voice:setPosition(x, y, z); voice:setVolume(0.8)
@@ -52,6 +48,6 @@ voice:getQueued()                                -- buffers waiting (use it to c
 voice:release()
 ```
 
-С пустым драйвером (серверы, тесты, `KATSA_AUDIO=null`) `openCapture` возвращает nil, а источник
-очереди поглощает данные. `source/engine/audio/muLaw.lua` сжимает 16-битные сэмплы до одного байта
+С пустым драйвером (серверы, тесты, `KATSA_AUDIO=null`) источник очереди поглощает данные, а
+микрофонов в списке нет. `source/engine/audio/muLaw.lua` сжимает 16-битные сэмплы до одного байта
 (`MuLaw.encode(samples, count)` / `MuLaw.decode(bytes)`), этого хватает для речи на 8–16 кГц.

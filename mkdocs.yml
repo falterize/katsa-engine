@@ -182,6 +182,7 @@ nav:
       - 'Particle visibility and material composition — v69': guides/particles/visibility.md
       - 'Sound nodes in v46': guides/audio/audioNodes.md
       - 'SoundManager and AudioListener (v108.1)': guides/audio/audioModules.md
+      - 'Microphones and webcams (`mediaDevices` plugin)': guides/audio/mediaDevices.md
     - 'Input':
       - 'Scene-owned input actions': guides/input/actions.md
       - 'InputMap: named actions': guides/input/inputMap.md

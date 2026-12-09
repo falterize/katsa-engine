@@ -140,7 +140,7 @@ The renderer uses dynamic Mesh vertex updates (`Mesh:setVertices`) and draw rang
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 7, Particles and audio · page 1 of 5
+**Katsa book** · chapter 7, Particles and audio · page 1 of 6
 
 [← Reaching the physics of a node](../physics/nodeAccess.md) · [Contents](../../book/README.md) · [Particle collisions and lighting →](collisionsLighting.md)
 <!-- /book:nav -->

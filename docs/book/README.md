@@ -101,6 +101,7 @@ Particle systems and sound.
 3. [Particle visibility and material composition — v69](../guides/particles/visibility.md)
 4. [Sound nodes in v46](../guides/audio/audioNodes.md)
 5. [SoundManager and AudioListener (v108.1)](../guides/audio/audioModules.md)
+6. [Microphones and webcams (`mediaDevices` plugin)](../guides/audio/mediaDevices.md)
 
 ## 8. Input
 

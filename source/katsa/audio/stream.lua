@@ -1,17 +1,13 @@
--- Live audio: microphone capture and queue-fed playback, the pieces voice chat is built from.
---
---   local mic = katsa.audio.openCapture(12000)     -- mono, 16-bit; nil, reason without a device
---   mic:start()
---   local pcm, count = mic:read()                  -- int16 cdata and sample count (nil when empty)
---   mic:stop(); mic:close()
+-- Live audio playback: a source fed from a queue of samples (the playing half of voice chat; the
+-- microphone is the mediaDevices plugin).
 --
 --   local speaker = katsa.audio.newQueueSource(12000)
 --   speaker:queue(pcm, count)                      -- plays gaplessly after the queued data
 --   speaker:setPosition(x, y, z)                   -- 3D, like any Source (distance attenuated)
 --   speaker:release()
 --
--- Without OpenAL (servers, CI, KATSA_AUDIO=null) opening a capture returns nil and a queue source
--- silently swallows its data, so game code needs no special cases.
+-- Without OpenAL (servers, CI, KATSA_AUDIO=null) a queue source silently swallows its data, so
+-- game code needs no special cases.
 local ffi = require('ffi')
 local Native = require('source.katsa.core.native.native')
 local State = require('source.katsa.audio.state')
@@ -26,14 +22,6 @@ local function declare()
     declared = true
     for _, line in ipairs({
         'typedef struct ALCdevice ALCdevice;',
-        'ALCdevice* alcCaptureOpenDevice(const char* name, unsigned int frequency, '
-            .. 'int format, int size);',
-        'int alcCaptureCloseDevice(ALCdevice* device);',
-        'void alcCaptureStart(ALCdevice* device);',
-        'void alcCaptureStop(ALCdevice* device);',
-        'void alcCaptureSamples(ALCdevice* device, void* buffer, int samples);',
-        'const char* alcGetString(ALCdevice* device, int parameter);',
-        'void alcGetIntegerv(ALCdevice* device, int parameter, int size, int* values);',
         'void alGenSources(int count, unsigned int* sources);',
         'void alDeleteSources(int count, const unsigned int* sources);',
         'void alGenBuffers(int count, unsigned int* buffers);',
@@ -56,7 +44,6 @@ end
 
 local FORMAT_MONO16 = 0x1101
 local FORMAT_STEREO16 = 0x1103
-local CAPTURE_SAMPLES = 0x312
 local AL = {
     POSITION = 0x1004,
     GAIN = 0x100A,
@@ -81,88 +68,6 @@ local function library()
         declare()
     end
     return lib
-end
-
--- Names of the capture devices (microphones) OpenAL can see, and the default one.
-function Audio.getCaptureDevices()
-    local lib = library()
-    if not lib then
-        return {}, nil
-    end
-    local list = {}
-    local pointer = lib.alcGetString(nil, 0x310) -- ALC_CAPTURE_DEVICE_SPECIFIER
-    if pointer ~= nil then
-        local offset = 0
-        while pointer[offset] ~= 0 do
-            local name = ffi.string(pointer + offset)
-            list[#list + 1] = name
-            offset = offset + #name + 1
-        end
-    end
-    local default = lib.alcGetString(nil, 0x311)
-    return list, default ~= nil and ffi.string(default) or nil
-end
-
--- Capture ---------------------------------------------------------------------------------------
-local Capture = {}
-Capture.__index = Capture
-
-function Audio.openCapture(sampleRate, deviceName)
-    local lib = library()
-    if not lib then
-        return nil, 'OpenAL is not available'
-    end
-    sampleRate = sampleRate or 12000
-    if #Audio.getCaptureDevices() == 0 then
-        return nil, 'no microphone found'
-    end
-    local ok, device =
-        pcall(lib.alcCaptureOpenDevice, deviceName, sampleRate, FORMAT_MONO16, sampleRate)
-    if not ok or device == nil then
-        return nil,
-            'the microphone could not be opened '
-                .. '(is it in use, or blocked in the system privacy settings?)'
-    end
-    return setmetatable({ lib = lib, device = device, rate = sampleRate, running = false }, Capture)
-end
-
-function Capture:start()
-    if not self.running then
-        self.lib.alcCaptureStart(self.device)
-        self.running = true
-    end
-end
-
-function Capture:stop()
-    if self.running then
-        self.lib.alcCaptureStop(self.device)
-        self.running = false
-    end
-end
-
-function Capture:isRunning()
-    return self.running
-end
-
--- Takes everything recorded since the last read: int16 cdata, sample count; nil when empty.
-function Capture:read()
-    local available = ffi.new('int[1]')
-    self.lib.alcGetIntegerv(self.device, CAPTURE_SAMPLES, 1, available)
-    local count = available[0]
-    if count <= 0 then
-        return nil
-    end
-    local buffer = ffi.new('int16_t[?]', count)
-    self.lib.alcCaptureSamples(self.device, buffer, count)
-    return buffer, count
-end
-
-function Capture:close()
-    if self.device ~= nil then
-        self:stop()
-        self.lib.alcCaptureCloseDevice(self.device)
-        self.device = nil
-    end
 end
 
 -- Queue playback --------------------------------------------------------------------------------
