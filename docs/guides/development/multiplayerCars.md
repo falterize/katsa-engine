@@ -29,6 +29,7 @@ FOV with speed (`speedFov`).
   **unreliable** remote (`remote:unreliable()`); the server relays packets to the others, who
   decode them into `katsa.audio.newQueueSource` placed on the speaker (3D, distance fade). The
   HUD shows who is speaking.
+* Head indicator: over every player a billboard shows a microphone, white at rest and filled with yellow from the bottom (brighter when louder, a `Ramp` gradient) while the player speaks. A player who turned the webcam on in the player list (the `Webcam` button, `Next camera` picks another one) also shows a small picture of it beside the microphone; the picture is a 24x18 thumbnail sent about five times a second over the unreliable `webcam` remote and relayed by the server. Without a working microphone no picture is sent, so the webcam is hidden then.
 * Names are unique ignoring case: the server rejects a second *"ann"* with *The name "ann" is
   already taken* (`Server` option `uniqueNames = false` turns it off).
 * Host tools (Tab panel, host only, checked on the server): Spawn car / Spawn bot appear six metres in front
