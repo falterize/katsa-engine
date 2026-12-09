@@ -6,7 +6,9 @@ return function(test)
     local Camera3D = require('source.engine.cameras.camera')
     local Renderer = require('source.engine.graphics.pipeline.renderer')
     local resources = Resources.new(require('validation.tests.fixtures.manifest'))
-    local ui = UI.new(200, 200, resources)
+    -- Screen UI belongs to a World3D: build one around this World2D.
+    local screen = World3D.new(resources)
+    local ui = screen:create('World2D', { width = 200, height = 200 })
     local scroll = ui:scroll({
         position = { 0, 20, 0, 70 },
         size = { 0, 150, 0, 100 },
@@ -70,7 +72,7 @@ return function(test)
     local a = ui:labelButton({ position = { 0, 0, 0, 100 }, size = { 0, 30, 0, 40 } }, auto)
     ui:layout()
     test:check(
-        auto.canvasSize[4] == 150,
+        auto.absoluteCanvasSize[2] == 150,
         'Automatic Length measures position, size and trailing padding'
     )
     local count = auto._lengthCalculations
@@ -79,22 +81,25 @@ return function(test)
     test:check(auto._lengthCalculations == count, 'Unchanged layout reuses Length calculation')
     a.position[4] = 180
     ui:layout()
-    test:check(auto.canvasSize[4] == 230, 'Direct component edit invalidates Length snapshot')
+    test:check(
+        auto.absoluteCanvasSize[2] == 230,
+        'Direct component edit invalidates Length snapshot'
+    )
     ui:scrollBy(auto, 999)
     a.visible = false
     ui:layout()
     test:check(
-        auto.canvasSize[4] == 10 and auto.scrollY == 0,
+        auto.absoluteCanvasSize[2] == 10 and auto.scrollY == 0,
         'Hidden content is excluded and scroll position clamps'
     )
     a.visible = true
     a:destroy()
     ui:layout()
-    test:check(auto.canvasSize[4] == 10, 'Removing a child updates automatic Length')
+    test:check(auto.absoluteCanvasSize[2] == 10, 'Removing a child updates automatic Length')
     auto.automaticCanvasSize = 'None'
     auto.canvasSize[4] = 300
     ui:layout()
-    test:check(auto.canvasSize[4] == 300, 'Manual Length remains authoritative')
+    test:check(auto.absoluteCanvasSize[2] == 300, 'Manual Length remains authoritative')
     local presses = 0
     button:connect('press', function()
         presses = presses + 1
@@ -111,14 +116,17 @@ return function(test)
     group.enabled = true
     group.interactable = false
     test:check(UI.isWorking(button), 'Interactable false preserves UI work')
-    local settings = require('source.engine.graphics.lighting.defaults').create()
-    settings.sky.enabled = false
-    settings.fog.enabled = false
-    settings.debug.gizmos.enabled = false
-    settings.sun.enabled = false
-    settings.shadows.enabled = false
-    settings.toneMapping = false
-    local world = World3D.new(resources, settings)
+    -- A released world destroys its Environment, so every world gets fresh settings.
+    local function newSettings()
+        local settings = require('source.engine.graphics.lighting.defaults').create()
+        settings.sky.enabled = false
+        settings.fog.enabled = false
+        settings.debug.gizmos.enabled = false
+        settings.shadows.enabled = false
+        settings.toneMapping = false
+        return settings
+    end
+    local world = World3D.new(resources, newSettings())
     local camera = Camera3D.new()
     camera:update(640, 360)
     local mesh = world:create('Mesh3D', {
@@ -127,7 +135,7 @@ return function(test)
         size = { 20, 40, 60 },
         rotation = { 0, 35, 0 },
         scale = { 2, 2, 2 },
-        texture = 'white',
+        surfaceAppearance = { colorMap = 'white' },
     })
     world:updateObject(mesh)
     local socket = world:create('Attachment3D', { name = 'Socket', position = { 0, 12, 0 } }, mesh)
@@ -257,7 +265,7 @@ return function(test)
     -- Isolate pixel tests: the depth-hidden Mesh3D remains in the submitted candidate list.
     world:release()
     foreign:release()
-    world = World3D.new(resources, settings)
+    world = World3D.new(resources, newSettings())
     camera = Camera3D.new()
     camera:update(g.getDimensions())
     local renderer = Renderer.new(resources)
@@ -266,7 +274,7 @@ return function(test)
         position = { 0, 0, 25 },
         size = { 20, 20, 2 },
         color = { 0.2, 0.2, 0.2 },
-        texture = 'white',
+        surfaceAppearance = { colorMap = 'white' },
         lightInfluence = 0,
     })
     local hidden = world:create('Mesh3D', {
@@ -274,7 +282,7 @@ return function(test)
         position = { 0, 0, 50 },
         size = { 5, 5, 5 },
         color = { 1, 0, 0 },
-        texture = 'white',
+        surfaceAppearance = { colorMap = 'white' },
         lightInfluence = 0,
     })
 

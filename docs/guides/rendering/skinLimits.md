@@ -5,8 +5,8 @@ hierarchy; these settings control how mesh vertices use that skeleton.
 
 | Property | Range / default | Behavior |
 | --- | --- | --- |
-| `MaxBoneInfluences` | Integer 1–8 / 8 | Keep the strongest N imported weights per vertex and normalize their sum. |
-| `BonePaletteLimit` | Integer 1–32 / 32 | Requested number of distinct bones in each GPU draw. Smaller palettes split triangles into more draw pieces. |
+| `maxBoneInfluences` | Integer 1–8 / 8 | Keep the strongest N imported weights per vertex and normalize their sum. |
+| `bonePaletteLimit` | Integer 1–32 / 32 | Requested number of distinct bones in each GPU draw. Smaller palettes split triangles into more draw pieces. |
 | `effectiveBonePaletteLimit` | Read-only | Largest palette used after accounting for indivisible triangles. |
 | `skinDrawCount` | Read-only | Draw pieces generated for this authored mesh. |
 
@@ -23,8 +23,8 @@ Models.instantiate(world, model, {
 })
 
 -- Or edit an individual mounted mesh, including at runtime:
-mesh.MaxBoneInfluences = 1
-mesh.BonePaletteLimit = 8
+mesh.maxBoneInfluences = 1
+mesh.bonePaletteLimit = 8
 ```
 
 Limits are applied before frame-cache inspection on the next renderer draw.

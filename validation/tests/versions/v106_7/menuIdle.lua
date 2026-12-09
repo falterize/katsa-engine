@@ -9,6 +9,9 @@ local function loop(tester)
     local frameDelta = Runtime.frameDelta
     local previousPolicy, previousDirty, previousTimings =
         Runtime.canReuseWindowFrame, Runtime.windowFrameDirty, Runtime.timings
+    -- A resize earlier in the run leaves redraw frames queued; this test starts from a clean state.
+    local previousRedraw = Runtime.windowRedrawFrames
+    Runtime.windowRedrawFrames = nil
     local draws, presents, clears, elapsed, slept = 0, 0, 0, 0, 0
     local reused = false
     local ok, message = pcall(function()
@@ -98,6 +101,7 @@ local function loop(tester)
     Runtime.frameDelta = frameDelta
     Runtime.canReuseWindowFrame, Runtime.windowFrameDirty, Runtime.timings =
         previousPolicy, previousDirty, previousTimings
+    Runtime.windowRedrawFrames = previousRedraw
     assert(ok, message)
 end
 

@@ -9,6 +9,6 @@ glTF с одним буфером — форматы времени выполн
 
 ## Лимиты скина на меш
 
-См. [лимиты скина](../rendering/skinLimits.md) о `MaxBoneInfluences` и `BonePaletteLimit` времени выполнения,
+См. [лимиты скина](../rendering/skinLimits.md) о `maxBoneInfluences` и `bonePaletteLimit` времени выполнения,
 редактировании в Workspace и батчинге палитр. Модели сохраняют все импортированные веса; понижение лимитов
 экземпляра не изменяет исходные ассеты.

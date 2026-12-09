@@ -196,8 +196,8 @@ function Module.run(self)
         'particles and ribbons share the shadow defaults'
     )
     self:check(
-        Schema.descriptor(emitter, 'shadowAlphaCutoff').hint
-            == Schema.descriptor(beam, 'shadowAlphaCutoff').hint,
+        Schema.hint(emitter, 'shadowAlphaCutoff')
+            == Schema.hint(beam, 'shadowAlphaCutoff'),
         'particles and ribbons share the shadow hints'
     )
     self:check(

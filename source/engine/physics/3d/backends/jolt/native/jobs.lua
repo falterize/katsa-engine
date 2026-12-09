@@ -35,7 +35,7 @@ void KP_Destroy(KP_Context *);
 local filenames = { Windows = 'katsa_jolt.dll', Linux = 'libkatsa_jolt.so' }
 local filename = filenames[katsa.system.getOS()]
 local path = filename
-    and 'source/engine/physics/backends/jolt/native/' .. Library.platform .. '/' .. filename
+    and 'source/engine/physics/3d/backends/jolt/native/' .. Library.platform .. '/' .. filename
 if path and katsa.filesystem.getInfo(path) then
     local bytes = assert(katsa.filesystem.read(path))
     local hash = require('source.engine.core.fingerprint').of(bytes)

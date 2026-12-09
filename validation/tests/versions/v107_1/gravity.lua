@@ -14,7 +14,7 @@ function Tests.run(tester)
     local item = body(100, 100)
     item.physics:sleep()
     ui.gravity, ui.gravityDirection = 120, { 2, 0 }
-    ui:update(1 / 60)
+    ui.physics:update(1 / 60)
     local x, y = physics:getGravity()
     local vx = item.physics:getLinearVelocity()
     tester:check(
@@ -29,7 +29,7 @@ function Tests.run(tester)
         'Each World2D owns independent gravity settings authored before physics creation'
     )
     ui.gravityDirection = { 0, 0 }
-    ui:update(0)
+    ui.physics:update(0)
     x, y = physics:getGravity()
     tester:check(x == 0 and y == 0, 'A zero gravity direction disables acceleration')
     physics:setGravity(0, -80)

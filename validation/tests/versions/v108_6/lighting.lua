@@ -39,11 +39,11 @@ function Module.run(self)
         decal.lightInfluence == 0 and emitter.lightInfluence == 0 and beam.lightInfluence == 0,
         'decals, particles and ribbons are unlit by default'
     )
-    local hint = Schema.descriptor(mesh, 'lightInfluence').hint
+    local hint = Schema.hint(mesh, 'lightInfluence')
     self:check(
         hint ~= nil
-            and hint == Schema.descriptor(emitter, 'lightInfluence').hint
-            and hint == Schema.descriptor(beam, 'lightInfluence').hint,
+            and hint == Schema.hint(emitter, 'lightInfluence')
+            and hint == Schema.hint(beam, 'lightInfluence'),
         'every class shares one lightInfluence description'
     )
     self:check(
@@ -57,11 +57,11 @@ function Module.run(self)
         'meshes store explicit shadow defaults'
     )
     self:check(light.castShadow == true, 'lights store an explicit castShadow default')
-    local cast = Schema.descriptor(mesh, 'castShadow').hint
+    local cast = Schema.hint(mesh, 'castShadow')
     self:check(
         cast ~= nil
-            and cast == Schema.descriptor(light, 'castShadow').hint
-            and cast == Schema.descriptor(emitter, 'castShadow').hint,
+            and cast == Schema.hint(light, 'castShadow')
+            and cast == Schema.hint(emitter, 'castShadow'),
         'meshes, lights and particles share the castShadow description'
     )
     self:check(

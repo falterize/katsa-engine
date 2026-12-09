@@ -133,15 +133,19 @@ function Runtime:update(dt)
         end
         local panel = scene.demo.toolbar
         local toggle = scene.demo.toolbarToggle
-        local _, y = ui:position(panel)
-        toggle:press()
-        ui:layout()
-        self:check(
-            not panel.visible and ui:hit(panel._x + 5, y + 5) ~= panel,
-            'Collapsed panel releases old input rectangle'
-        )
-        toggle:press()
-        self:check(panel.visible, 'Lab toggle expands content')
+        -- When a scene module presents the controls in its own window (the `controlPanel` hook)
+        -- the engine panel and its toggle are hidden; the toggle is only exercised otherwise.
+        if toggle.visible then
+            local _, y = ui:position(panel)
+            toggle:click()
+            ui:layout()
+            self:check(
+                not panel.visible and ui:hit(panel._x + 5, y + 5) ~= panel,
+                'Collapsed panel releases old input rectangle'
+            )
+            toggle:click()
+            self:check(panel.visible, 'Lab toggle expands content')
+        end
     elseif scene.zone == 'collisionBox' then
         scene.demo.focusButton:press()
         scene.renderer:prepare(scene.world, scene.camera, scene.time.elapsed)

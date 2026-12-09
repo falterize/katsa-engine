@@ -1,4 +1,5 @@
 -- Native multi-viewport, UI migration, inspector and planar sizing regressions.
+local Quality = require('source.engine.graphics.quality.renderQuality')
 local Runtime = {}
 Runtime.__index = Runtime
 local zones = {
@@ -70,11 +71,15 @@ function Runtime:update()
 
         local function walk(list)
             for _, node in ipairs(list) do
-                assert(
-                    #node.size == 4 and #node.position == 4,
-                    'UI node lacks UDim2: ' .. node.className
-                )
-                assert(node._width >= 0 and node._height >= 0, 'Negative layout')
+                -- Spatial nodes (Node2D, bodies, emitters) live in the same tree; only widgets
+                -- are laid out with UDim2.
+                if node:isA('UINode') then
+                    assert(
+                        #node.size == 4 and #node.position == 4,
+                        'UI node lacks UDim2: ' .. node.className
+                    )
+                    assert(node._width >= 0 and node._height >= 0, 'Negative layout')
+                end
                 walk(node.children)
             end
         end
@@ -92,8 +97,9 @@ function Runtime:update()
             'Viewport / UDim2 ' .. scene.zone .. ' ' .. ui.width .. 'x' .. ui.height
         )
         self:check(
-            scene.renderer.actualMSAA == 0 and scene.renderer.renderDensity == 1,
-            'Mobile default quality ' .. scene.zone
+            scene.renderer.msaa == Quality.defaultSamples()
+                and scene.renderer.renderDensity == 1,
+            'Platform default quality ' .. scene.zone
         )
         local ws = scene.workspace
         ws:toggle(true)

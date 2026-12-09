@@ -9,8 +9,8 @@ not passed directly to Models.load. Skeletons, skinning and clips are now suppor
 
 ## Per-mesh skin limits
 
-See [skin limits](../rendering/skinLimits.md) for runtime `MaxBoneInfluences`
-and `BonePaletteLimit`, Workspace editing and palette batching. Models retain
+See [skin limits](../rendering/skinLimits.md) for runtime `maxBoneInfluences`
+and `bonePaletteLimit`, Workspace editing and palette batching. Models retain
 all imported weights; lowering instance limits does not modify source assets.
 
 <!-- book:nav -->

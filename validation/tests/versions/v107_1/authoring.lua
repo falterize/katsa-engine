@@ -43,6 +43,8 @@ function Tests.run(tester)
         'Collider2D exposes geometry rather than a material'
     )
     tester:check(visual.parent == collider, 'Visual widgets can belong directly to Collider2D')
+    -- A plain Label takes no input; a press connection makes the widget hit-testable.
+    visual:connect('press', function() end)
     ui:layout()
     tester:check(
         visual._width == 40 and visual._height == 20 and visual._x == 0,
@@ -72,7 +74,7 @@ function Tests.run(tester)
     a:destroy()
     b:destroy()
     item.rotation = 90
-    ui:update(0)
+    ui.physics:update(0)
     local camera = ui:create('Camera2D', {
         position = { 128, 128 },
         rotation = 35,
@@ -121,7 +123,7 @@ function Tests.run(tester)
     tester:check(r > 0.95 and alpha > 0.95, 'Collider-owned UI renders at its physical pose')
     local cached = collider._uiSurface.canvas
     item.position[1] = item.position[1] + 1
-    ui:update(0)
+    ui.physics:update(0)
     render(0)
     tester:check(
         collider._uiSurface.canvas == cached,

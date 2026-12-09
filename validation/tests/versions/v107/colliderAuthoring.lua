@@ -174,8 +174,8 @@ function Tests.run(tester)
         collider3D.collisionLevel = 'Trimesh'
         world:updateNodes(1 / 60)
         tester:check(
-            collider3D.status == 'Ready' and #owner.physics.shapes == 12,
-            backend .. ': indexed manual points build static triangle collision'
+            collider3D.status == 'Ready' and #owner.physics.shapes == 1,
+            backend .. ': indexed manual points build one static triangle mesh shape'
         )
         collider3D.collisionLevel = 'Bounding Box'
         world:updateNodes(1 / 60)

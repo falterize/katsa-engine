@@ -42,8 +42,17 @@ function Tests:layout()
         package:release()
         count = count + 1
     end
+    -- A scene folder may exist without a menu entry (showcase is started by id); the reverse
+    -- is an error: every catalog entry and the menu need a folder.
+    local catalog = require('game.sceneCatalog')
+    for _, entry in ipairs(catalog.entries) do
+        self:check(
+            katsa.filesystem.getInfo(entry.path, 'directory'),
+            'Catalog entry has a scene folder: ' .. entry.id
+        )
+    end
     self:check(
-        count == #require('game.sceneCatalog').entries + 1,
+        count >= #catalog.entries + 1,
         'All gameplay and interface scenes use folders'
     )
     local ok = pcall(Package.open, fixtures .. 'missingCategory.zip')

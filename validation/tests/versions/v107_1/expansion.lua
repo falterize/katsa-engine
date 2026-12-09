@@ -212,7 +212,7 @@ function Tests.run(tester)
         decal:update(scene.world, scene.camera)
         scene:draw()
         tester:check(
-            decal.mode == mode and decal.textureImage ~= nil,
+            decal.imageMode == mode and decal.textureImage ~= nil,
             'Decal3D supports shared ' .. mode .. ' image mode'
         )
     end

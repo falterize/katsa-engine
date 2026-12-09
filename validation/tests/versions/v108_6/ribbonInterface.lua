@@ -8,6 +8,12 @@ function Module.run(self)
     local ui = {}
     function ui:labelButton(props)
         buttons[#buttons + 1] = props
+        function props:connect(_, handler)
+            self.handler = handler
+        end
+        function props:press()
+            self.handler()
+        end
         return props
     end
     function ui:container(props)
@@ -17,7 +23,14 @@ function Module.run(self)
     end
     ui.content = {}
     local state = {
-        scene = { ui = ui, input = { reset = function() end } },
+        scene = {
+            root = {
+                find = function()
+                    return ui
+                end,
+            },
+            input = { reset = function() end },
+        },
         single = {
             width = 0.9,
             lifetime = 1.4,

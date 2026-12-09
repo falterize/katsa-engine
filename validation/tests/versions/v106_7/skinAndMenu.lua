@@ -281,7 +281,7 @@ function Tests.run(tester)
             shared == ribbonB.geometry and not shared.eightWeights,
             'Four-weight model instances share their immutable source mesh'
         )
-        ribbonA.MaxBoneInfluences, ribbonA.BonePaletteLimit = 1, 1
+        ribbonA.maxBoneInfluences, ribbonA.bonePaletteLimit = 1, 1
         scene:draw()
         inspect(tester, ribbonA, 1, ribbonA.effectiveBonePaletteLimit)
         tester:check(
