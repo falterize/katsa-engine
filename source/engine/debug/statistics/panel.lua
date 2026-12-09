@@ -40,6 +40,7 @@ function Panel.new(ui, parent, definitions)
         anchorPoint = { 0.5, 1 },
         canvasSize = { 0, 0, 0, 126 + #definitions * 30 },
         backgroundColor = { 0.025, 0.045, 0.075 },
+        visible = false, -- shown by sample() while the scene's showStats is on
     }, parent)
     self.header = text(ui, self.scroll, 8, 76)
     self.header.textScaled, self.header.minTextSize, self.header.maxTextSize = true, 10, 13

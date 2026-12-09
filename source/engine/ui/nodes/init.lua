@@ -7,7 +7,6 @@ require('./imageRect')
 require('./videoFrame')
 require('./tileMap')
 require('./slider')
-require('./virtualJoystick')
 require('./scrollFrame')
 require('./uiCorner')
 

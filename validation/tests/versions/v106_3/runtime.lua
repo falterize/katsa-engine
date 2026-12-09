@@ -256,6 +256,7 @@ function Tests:draw()
         self:scrolling(ui, scale)
         require('validation.tests.versions.v106_3.viewport').run(self, ui, scale)
     end
+    require('game.runtime.input.virtualJoystick') -- an example-runtime node, not an engine one
     local joystick = ui:create('VirtualJoystick', { size = { 0, 100, 0, 100 } }, ui.content)
     joystick:setAxes(2, 2)
     self:check(

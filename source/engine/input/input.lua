@@ -1,25 +1,33 @@
 local pairs = require('../math.array').pairs
 
+-- Pointer routing, hover, the shared InputMap and text focus. How a scene turns pointers and keys
+-- into walking and looking is not the engine's business: a project installs a `controller` (any
+-- table with some of `claimPress`, `pressWorld`, `move`, `release`, `cancel`, `reset`, `typing`,
+-- `blocked`, `update`, `draw`, `keypressed`, `keyreleased`, `gamepadpressed`, `gamepadreleased`,
+-- `trigger`; each is called as `controller:name(input, ...)`).
 local Input = {}
 Input.__index = Input
 
-function Input.new(scene, layout)
+-- Calls the controller's hook when it has one; returns what the hook returns.
+function Input:control(name, ...)
+    local controller = self.controller
+    local hook = controller and controller[name]
+    if hook then
+        return hook(controller, self, ...)
+    end
+end
+
+function Input.new(scene)
     -- The map belongs to the scene manager, so bindings survive scene changes; a standalone
     -- Input (tests, tools) gets its own.
     local manager = scene.manager
     local map = manager and manager.inputMap or require('source.engine.input.inputMap').new()
     return setmetatable({
         scene = scene,
-        layout = layout,
-        actions = require('source.engine.input.actions').new(),
         map = map,
         -- Actions the scene's `settings.input` added; `close` removes them with the scene.
         sceneActions = map:addMissing(scene.settings and scene.settings.input),
         captures = {},
-        axisX = 0,
-        axisY = 0,
-        up = 0,
-        down = 0,
     }, Input)
 end
 
@@ -32,7 +40,7 @@ function Input:close()
 end
 
 function Input:reset()
-    self.actions:reset()
+    self:control('reset')
     self.map:reset()
     for id, c in pairs(self.captures) do
         if c.node then
@@ -48,14 +56,10 @@ function Input:reset()
     self.hovered = nil
     self.hoverX, self.hoverY = nil, nil
     self.captures = {}
-    self.axisX, self.axisY, self.up, self.down = 0, 0, 0, 0
-    self.joystickId = nil
-    self.cameraId = nil
     katsa.mouse.setRelativeMode(false)
 end
 require('./pointers').install(Input)
-require('./movement').install(Input)
-require('./gamepads').install(Input)
+require('./update').install(Input)
 
 function Input:keypressed(key)
     local focused = require('source.engine.ui.widgets.textFocus').current
@@ -63,7 +67,7 @@ function Input:keypressed(key)
         return focused:sendKey(key)
     end
     self.map:setEventStrength('key:' .. key, 1)
-    self.actions:keypressed(key)
+    self:control('keypressed', key)
     return false
 end
 
@@ -78,7 +82,7 @@ end
 
 function Input:keyreleased(key)
     self.map:setEventStrength('key:' .. key, 0)
-    self.actions:keyreleased(key)
+    self:control('keyreleased', key)
 end
 
 -- Mouse buttons and the wheel reach the map from the scene runtime (any button, not only the
@@ -93,14 +97,24 @@ function Input:mapWheel(_, y)
     end
 end
 
--- Presses a named action from code: an InputMap action when the map has it, else a built-in one
--- (Jump, Interact).
+-- Presses a named action from code: an InputMap action when the map has it, else the controller's
+-- own (the example runtime's Jump and Interact).
 function Input:trigger(action)
     if self.map:hasAction(action) then
         self.map:triggerAction(action)
         return
     end
-    self.actions:trigger(action)
+    self:control('trigger', action)
+end
+
+function Input:gamepadpressed(pad, button)
+    self.map:setEventStrength('pad:' .. button, 1, pad:getIndex())
+    self:control('gamepadpressed', button)
+end
+
+function Input:gamepadreleased(pad, button)
+    self.map:setEventStrength('pad:' .. button, 0, pad:getIndex())
+    self:control('gamepadreleased', button)
 end
 
 function Input:cancel(id)
@@ -111,24 +125,12 @@ function Input:cancel(id)
     if capture.node then
         capture.node.ui:pointer(capture.node, 'cancel', 0, 0, id)
     end
-    if self.joystickId == id then
-        self.joystickId = nil
-        self.axisX, self.axisY = 0, 0
-    end
-    if self.cameraId == id then
-        self.cameraId = nil
-        self.actions.pendingLook[1], self.actions.pendingLook[2] = 0, 0
-    end
+    self:control('cancel', id)
     self.captures[id] = nil
 end
 
 function Input:draw()
-    if self.layout then
-        if not self.joystickView then
-            self.joystickView = require('source.engine.input.joystickView').new(self)
-        end
-        self.joystickView:update()
-    end
+    self:control('draw')
 end
 
 return Input

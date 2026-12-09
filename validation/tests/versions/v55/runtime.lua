@@ -138,7 +138,7 @@ function R:update()
             'Showing a hidden subtree observes changes made while hidden'
         )
         ui:release()
-        local A = require('source.engine.input.actions').new()
+        local A = require('game.runtime.input.actions').new()
         A:bind('Move', { forward = 'i', back = 'k', left = 'j', right = 'l' })
         A:keypressed('i')
         A:keypressed('l')

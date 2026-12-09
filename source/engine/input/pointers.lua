@@ -38,18 +38,9 @@ function Pointers.install(Input)
             Capture.press(self.captures[id], x, y, id)
             return
         end
-        -- The joystick owns its region before any world UI panel behind it.
-        if self.layout then
-            local ui, j = scene.root:find('World3D/World2D'), self.layout.joystick
-            local lx, ly = (x - ui.offsetX) / ui.scale, (y - ui.offsetY) / ui.scale
-            if not j.blocked and (lx - j.x) ^ 2 + (ly - j.y) ^ 2 <= j.radius ^ 2 then
-                if not self.joystickId then
-                    self.joystickId = id
-                    self.captures[id] = { kind = 'joystick' }
-                    self:move(id, x, y, 0, 0)
-                end
-                return
-            end
+        -- A controller may own a screen region before any world UI panel behind it.
+        if self:control('claimPress', id, x, y) then
+            return
         end
         local worldUICovered = false
         if hasWorldCamera(scene) and scene.renderer then
@@ -92,42 +83,15 @@ function Pointers.install(Input)
             or nil
         local pending = detectors
             and { detectors = detectors, startX = x, startY = y, moved = false }
-        if not self.layout or not hasWorldCamera(scene) then
+        if not self.controller or not hasWorldCamera(scene) then
             if pending then
                 self.captures[id] = { kind = 'click', pendingClick = pending }
                 Picking.each(pending.detectors, 'press', id)
             end
             return
         end
-        local s = scene.root:find('World3D/World2D').scale
-        local lx = (x - scene.root:find('World3D/World2D').offsetX) / s
-        local ly = (y - scene.root:find('World3D/World2D').offsetY) / s
-        local j = self.layout.joystick
-        if (lx - j.x) ^ 2 + (ly - j.y) ^ 2 <= j.radius ^ 2 then
-            if not self.joystickId then
-                self.joystickId = id
-                self.captures[id] = { kind = 'joystick' }
-                self:move(id, x, y, 0, 0)
-            end
-            return
-        end
-        local c = self.layout.camera
-        if
-            lx >= c.x
-            and ly >= c.y
-            and lx < c.x + c.width
-            and ly < c.y + c.height
-            and not self.cameraId
-        then
-            self.cameraId = id
-            self.captures[id] = { kind = 'camera', pendingClick = pending }
-            if pending then
-                Picking.each(pending.detectors, 'press', id)
-            end
-        elseif pending and not self.cameraId then
-            self.captures[id] = { kind = 'click', pendingClick = pending }
-            Picking.each(pending.detectors, 'press', id)
-        end
+        -- The controller decides what a press on the bare world means (look, walk, click).
+        self:control('pressWorld', id, x, y, pending)
     end
 
     function Input:move(id, x, y, dx, dy)
@@ -159,21 +123,7 @@ function Pointers.install(Input)
             Capture.move(c, nx, ny, id)
             return
         end
-        if c.kind == 'joystick' then
-            local ui, j = self.scene.root:find('World3D/World2D'), self.layout.joystick
-            local ax = ((x - ui.offsetX) / ui.scale - j.x) / j.radius
-            local ay = (j.y - (y - ui.offsetY) / ui.scale) / j.radius
-            local n = math.sqrt(ax * ax + ay * ay)
-            self.axisX, self.axisY = ax / math.max(1, n), ay / math.max(1, n)
-            if n < 0.08 then
-                self.axisX, self.axisY = 0, 0
-            end
-        elseif c.kind == 'camera' then
-            self.actions:look(
-                dx / self.scene.root:find('World3D/World2D').scale,
-                dy / self.scene.root:find('World3D/World2D').scale
-            )
-        end
+        self:control('move', c, id, x, y, dx, dy)
     end
 
     function Input:release(id, x, y)
@@ -223,13 +173,7 @@ function Pointers.install(Input)
         if pending then
             Picking.each(pending.detectors, 'cancel', id)
         end
-        if c.kind == 'joystick' then
-            self.axisX, self.axisY = 0, 0
-            self.joystickId = nil
-        end
-        if c.kind == 'camera' then
-            self.cameraId = nil
-        end
+        self:control('release', c, id)
         if c.node then
             local nx, ny = Capture.point(c, x or c.lastX or 0, y or c.lastY or 0)
             if nx then

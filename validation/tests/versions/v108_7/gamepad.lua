@@ -39,8 +39,8 @@ end
 
 function Tests.run(tester)
     local Gamepad = dofile('source/katsa/core/gamepad.lua')
-    local Gamepads = dofile('source/engine/input/gamepads.lua')
-    local Actions = dofile('source/engine/input/actions.lua')
+    local Gamepads = require('game.runtime.input.controller')
+    local Actions = require('game.runtime.input.actions')
     local platform = fakePlatform()
     Gamepad.setPlatform(platform)
     local pad = Gamepad.first()

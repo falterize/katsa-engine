@@ -423,14 +423,13 @@ return function(test)
     input:move('touch', 340, 180, 20, 0)
     input:release('touch', 340, 180)
     check(count == 1, 'Pointer drag cancels pending 3D click')
-    local cameraInput = Input.new(
-        { world = world, camera = camera, ui = ui, renderer = { top = {}, transparent = {} } },
-        {
-            joystick = { x = 20, y = 140, radius = 10 },
-            camera = { x = 0, y = 0, width = 640, height = 360 },
-            sensitivity = 0.1,
-        }
-    )
+    local cameraInput =
+        Input.new({ world = world, camera = camera, ui = ui, renderer = { top = {}, transparent = {} } })
+    require('game.runtime.input.controller').install(cameraInput, {
+        joystick = { x = 20, y = 140, radius = 10 },
+        camera = { x = 0, y = 0, width = 640, height = 360 },
+        sensitivity = 0.1,
+    })
     cameraInput:press('look', 320, 180)
     cameraInput:move('look', 340, 185, 20, 5)
     cameraInput:release('look', 340, 185)

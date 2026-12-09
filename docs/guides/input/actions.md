@@ -1,6 +1,9 @@
 # Scene-owned input actions
 
-Each `Input.new(scene, controls)` owns `input.actions`. Values use existing numeric
+These actions belong to the example runtime, not to the engine: `game/runtime/input/controller.lua`
+(installed by the `touchControls` module) gives the scene's `Input` its `actions`, the on-screen
+joystick and the look region. The engine's own action API is `InputMap` (`scene.input.map`, see
+[the InputMap guide](inputMap.md)); a portable scene should use it. Values use existing numeric
 vector tables; no additional vector math API is introduced.
 
 | Action | Value / units | Default adapter |

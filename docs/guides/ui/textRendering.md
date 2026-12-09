@@ -41,11 +41,10 @@ property editors, menus, popups, Stats charts and curve editors already follow
 this hierarchy. Their specialized draw methods are node implementations, not
 separate UI systems.
 
-`VirtualJoystick` is a reusable Frame subclass in `source/engine/ui/nodes`.
+`VirtualJoystick` is a Frame subclass of the example runtime
+(`game/runtime/input/virtualJoystick.lua`), a custom node the engine does not ship.
 `setAxes(x, y)` validates and normalizes finite axes, then invalidates paint only
-when values change. The input adapter updates its layout and axes; it no longer
-owns a custom paint component. Existing joystick hit regions and movement
-bindings retain their behavior.
+when values change. The runtime's input controller updates its layout and axes.
 
 Screen UI, BillboardUI/SurfaceUI and ViewportFrame share the capture service in
 `source/engine/input/uiCapture.lua`. Host adapters convert pointer coordinates;

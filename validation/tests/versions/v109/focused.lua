@@ -13,6 +13,7 @@ function Tests:draw()
         return
     end
     self.done = true
+    require('validation.tests.versions.v109.structure').run(self)
     require('validation.tests.versions.v109.projects').run(self)
     require('validation.tests.versions.v109.referenceDocs').run(self)
     require('validation.tests.versions.v109.phoneConsole').run(self)

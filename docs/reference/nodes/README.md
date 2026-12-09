@@ -70,7 +70,7 @@ Bodies, colliders and the 3D constraint family (Oimo/Jolt).
 
 Screen UI nodes. They are created with `ui:create` or `world:create` and need `source.engine.ui` loaded.
 
-`CanvasGroup`, `Frame`, `ImageRect`, `Label`, `ScrollFrame`, `Shader2D`, `Slider`, `TextBox`, `TileMap`, `UICorner`, `UINode`, `UIStroke`, `VideoFrame`, `ViewportFrame`, `VirtualJoystick`
+`CanvasGroup`, `Frame`, `ImageRect`, `Label`, `ScrollFrame`, `Shader2D`, `Slider`, `TextBox`, `TileMap`, `UICorner`, `UINode`, `UIStroke`, `VideoFrame`, `ViewportFrame`
 
 ## [Plugin nodes](plugins.md)
 

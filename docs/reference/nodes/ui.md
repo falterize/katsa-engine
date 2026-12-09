@@ -3,7 +3,7 @@
 Screen UI nodes. They are created with `ui:create` or `world:create` and need `source.engine.ui` loaded.
 
 
-Node index: [CanvasGroup](#canvasgroup), [Frame](#frame), [ImageRect](#imagerect), [Label](#label), [ScrollFrame](#scrollframe), [Shader2D](#shader2d), [Slider](#slider), [TextBox](#textbox), [TileMap](#tilemap), [UICorner](#uicorner), [UINode](#uinode), [UIStroke](#uistroke), [VideoFrame](#videoframe), [ViewportFrame](#viewportframe), [VirtualJoystick](#virtualjoystick)
+Node index: [CanvasGroup](#canvasgroup), [Frame](#frame), [ImageRect](#imagerect), [Label](#label), [ScrollFrame](#scrollframe), [Shader2D](#shader2d), [Slider](#slider), [TextBox](#textbox), [TileMap](#tilemap), [UICorner](#uicorner), [UINode](#uinode), [UIStroke](#uistroke), [VideoFrame](#videoframe), [ViewportFrame](#viewportframe)
 
 ### CanvasGroup
 
@@ -356,17 +356,6 @@ Methods:
 - `ViewportFrame:getWorld()`
 - `ViewportFrame:pointer(ui, phase, x, y, id)`
 - `ViewportFrame:updateContents(dt)`
-
-### VirtualJoystick
-
-On-screen joystick for touch input.
-
-Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uinode) → [Node](core.md#node).
-
-Methods:
-
-- `VirtualJoystick:drawSelf(ui)`
-- `VirtualJoystick:setAxes(x, y)`
 
 <!-- book:nav -->
 ---

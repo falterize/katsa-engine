@@ -106,7 +106,8 @@ function Tests.scenes(tester)
         )
         if name ~= 'physicsMixed' then
             tester:check(
-                not scene.cameraButtons[1].visible and not scene.cameraButtons[2].visible,
+                not scene:module('freeCamera').buttons[1].visible
+                    and not scene:module('freeCamera').buttons[2].visible,
                 name .. ': inactive 3D camera movement buttons stay hidden'
             )
         end
@@ -505,6 +506,7 @@ function Tests.scenes(tester)
     host:load()
     advance(host, 50)
     host:keypressed('space')
+    tester.manager.inputMap:update() -- the scene manager does this once per frame
     advance(host, 2)
     local _, velocity = host.state.player.physics:getLinearVelocity()
     tester:check(

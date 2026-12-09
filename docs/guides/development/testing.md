@@ -79,7 +79,7 @@ text-layout allocation; forced collection is confined to this test fixture.
 physical-font draws at 75%, 100%, 125%, 150%, 175% and 200%. It checks CanvasGroup
 alpha compositing/cache reuse, both scrollbar directions/positions, content
 panning, track/end clamping, invisible bars, canceled clicks, Slider ownership,
-world-panel coordinate conversion, ViewportFrame overlays and VirtualJoystick.
+world-panel coordinate conversion, ViewportFrame overlays and the example runtime's VirtualJoystick.
 Both JIT modes are supported. `KATSA_TEXT_PREVIEW` selects an optional absolute
 PNG output path for the 125% text fixture.
 
