@@ -4,7 +4,7 @@ jit.off(true, true)
 local Array = require('../../math.array')
 local ipairs = require('../../math.array').ipairs
 local pairs = require('../../math.array').pairs
-local walk = require('../traversal').each
+local walk = require('../scene.traversal').each
 local Snapshot = require('./valueSnapshot')
 local ChangeTracking = {}
 

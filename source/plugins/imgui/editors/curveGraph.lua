@@ -1,5 +1,5 @@
 local Model = require('source.engine.editor.curves.sequenceModel')
-local Sequence = require('source.engine.animation.sequence')
+local Sequence = require('source.engine.animation.clips.sequence')
 
 -- An interactive curve view for a point sequence: drag points (time and value), and in Curve
 -- interpolation the Bezier handles of the selected point. Times are normalized 0..1 (`duration`

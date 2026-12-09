@@ -11,7 +11,7 @@ vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) {
     katsa.graphics.setShader(shader)
     shader:send('tint', { 1, 0, 0, 1 })
     shader:send('amount', 1)
-    local gl = require('source.katsa.graphics.core').gl
+    local gl = require('source.katsa.graphics.gl.core').gl
     local calls = 0
     local raw4, raw1 = gl.glUniform4fv, gl.glUniform1fv
     gl.glUniform4fv = function(...)

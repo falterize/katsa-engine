@@ -1,7 +1,7 @@
 local ipairs = require('../../math.array').ipairs
 local pairs = require('../../math.array').pairs
-local Goals = require('../../animation.rampGoals')
-local Copy = require('../../animation.bindings').copy
+local Goals = require('../../animation.ramp.rampGoals')
+local Copy = require('../../animation.clips.bindings').copy
 local PopupBody = require('./popupBody')
 
 local Editor = {}
@@ -67,7 +67,7 @@ function Editor.open(popup)
         popup.body.canvasSize[4] = 128
         return
     end
-    local Sequence = require('source.engine.animation.sequence')
+    local Sequence = require('source.engine.animation.clips.sequence')
     for row, key in ipairs(keys) do
         local name = key
         -- A goal is a keyframe track; one made from code with only a destination gets its track.

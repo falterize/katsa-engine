@@ -38,7 +38,7 @@ local function fakePlatform()
 end
 
 function Tests.run(tester)
-    local Gamepad = dofile('source/katsa/core/gamepad.lua')
+    local Gamepad = dofile('source/katsa/core/input/gamepad.lua')
     local Gamepads = require('game.runtime.input.controller')
     local Actions = require('game.runtime.input.actions')
     local platform = fakePlatform()

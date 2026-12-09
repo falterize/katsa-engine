@@ -1,8 +1,8 @@
 -- katsa.image: ImageData backed by a plain FFI byte buffer.
 local ffi = require('ffi')
 local bit = require('bit')
-local nativeLib = require('source.katsa.core.nativeLib')
-local Data = require('source.katsa.core.data')
+local nativeLib = require('source.katsa.core.native.nativeLib')
+local Data = require('source.katsa.core.files.data')
 
 local Image = {}
 
@@ -109,7 +109,7 @@ function Image.newImageData(a, b, c, d)
     end
     local text
     if type(a) == 'string' and not a:find('\0', 1, true) and #a < 1024 then
-        local FS = require('source.katsa.core.filesystem')
+        local FS = require('source.katsa.core.files.filesystem')
         text = assert(FS.read(a))
     else
         text = dataString(a)
@@ -275,7 +275,7 @@ function ImageData:encode(format, filename)
     assert(format == 'png', 'Unsupported image encoding: ' .. tostring(format))
     assert(self._format == 'rgba8', 'Only rgba8 image data can be encoded')
     local png = assert(nativeLib.encodePng(self._buffer, self._w, self._h))
-    local FS = require('source.katsa.core.filesystem')
+    local FS = require('source.katsa.core.files.filesystem')
     if filename then
         assert(FS.write(filename, png))
     end

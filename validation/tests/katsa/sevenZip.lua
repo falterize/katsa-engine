@@ -12,7 +12,7 @@ local function slurp(path)
 end
 
 return function(T)
-    local Archive = require('source.katsa.core.archive')
+    local Archive = require('source.katsa.core.files.archive')
     local expected = slurp(FIXTURES .. 'basic/main.lua')
     if not expected then
         return T.skip('sevenZip: fixtures are missing')

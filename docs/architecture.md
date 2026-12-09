@@ -71,7 +71,7 @@ The root `main.lua` installs `engine/scenes/startup/bootstrap.lua`, which owns t
 callbacks once. Collection-specific startup is an adapter in `game/runtime/startup.lua`;
 standalone games use the default scene host. Both share
 `katsa/host/windowConfig.lua`. Project metadata lives in `conf.lua`, which is one
-format (`source/katsa/core/conf.lua` merges the engine's base with the project's table). With no
+format (`source/katsa/core/system/conf.lua` merges the engine's base with the project's table). With no
 start scene the engine shows a window message and logs the reason. Generator resources belong under `tools/project`.
 
 `engine/persistence/data.lua` is the scene-facing read/write facade. Hierarchical
@@ -126,14 +126,14 @@ The 2D authoring path is World2D -> Node2D -> Body2D -> Collider2D -> UI visual.
 `ui/spatial/plane.lua` handles affine surfaces and inverse pointer transforms; the physics
 renderer draws debug geometry only. `ui/layout/order.lua` stores presentation order
 without sorting the public hierarchy. World2D opacity is composed once through the
-existing UI compositor. Both world types use `world/gravity.lua` for independent scalar
+existing UI compositor. Both world types use `world/simulation/gravity.lua` for independent scalar
 magnitude/direction controls.
 
 Spatial 2D uses Y up, with projection and local UI conversion at the rendering/input
-boundary. `world/visibilityLayers.lua` shares named visual-layer policy across HUD,
+boundary. `world/rendering/visibilityLayers.lua` shares named visual-layer policy across HUD,
 spatial UI and 3D material contributions. Scene systems own example physics updates;
 `graphics/debug/orientation.lua` draws optional camera-relative axis overlays in both
-collection and minimal hosts. The scene-owned 2D runner uses `animation/flipbook.lua`
+collection and minimal hosts. The scene-owned 2D runner uses `animation/clips/flipbook.lua`
 for its eight-frame 8x8 player atlas.
 
 <!-- book:nav -->

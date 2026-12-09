@@ -3,7 +3,7 @@
 -- Engine shaders go through the composer exactly like the renderer does (includes, #specialize,
 -- flags). Every user shader found in scene and runtime folders is composed with each template
 -- of its shader_type, so a template change that breaks a scene shader fails here.
-local Translator = require('source.katsa.graphics.shaderTranslator')
+local Translator = require('source.katsa.graphics.shader.shaderTranslator')
 local Composer = require('source.engine.graphics.shaders.composer')
 
 -- The standalone runner has no katsa.filesystem: read straight from disk.
@@ -99,7 +99,7 @@ end
 
 return function(T)
     local Headless = require('source.katsa.platform.headlessEgl')
-    local Check = require('source.katsa.graphics.glShaderCheck')
+    local Check = require('source.katsa.graphics.gl.glShaderCheck')
     local engine = {}
     for _, path in ipairs(find('assets/shaders', '/chunks/')) do
         engine[#engine + 1] = path

@@ -1,10 +1,10 @@
 local Array = require('source.engine.math.array')
-local Bindings = require('source.engine.animation.bindings')
+local Bindings = require('source.engine.animation.clips.bindings')
 local CurveGraph = require('./curveGraph')
 local Dialog = require('./dialog')
 local Model = require('source.engine.editor.curves.sequenceModel')
-local Timeline = require('source.engine.animation.rampTimeline')
-local Sequence = require('source.engine.animation.sequence')
+local Timeline = require('source.engine.animation.ramp.rampTimeline')
+local Sequence = require('source.engine.animation.clips.sequence')
 
 -- Keyframe editor for a `points` sequence (a Ramp's progress curve) or one goal track of a Ramp
 -- (`property`): the curve graph, the point list, and numeric time / value fields.

@@ -37,7 +37,7 @@ local function capture(scene, name)
 end
 
 local function extendedDepth(tester, scene)
-    local Mesh = require('source.engine.composition.mesh')
+    local Mesh = require('source.engine.world.builders.mesh')
     scene.world.environment.render.msaa = 0
     for i = 1, 64 do
         Mesh.create(scene.world, {

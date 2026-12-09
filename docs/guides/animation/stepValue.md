@@ -5,11 +5,11 @@ current step. State that gameplay code authors once per step (facing angle, anim
 weights, lean) has no such history. When the world clock is slowed, a 60 Hz step may happen only
 every few rendered frames, so those values change in visible jumps while the body still moves smoothly.
 
-`source.engine.animation.stepValue` stores the previous and current value and samples them with the
+`source.engine.animation.values.stepValue` stores the previous and current value and samples them with the
 same alpha used by interpolated bodies.
 
 ```lua
-local StepValue = require('source.engine.animation.stepValue')
+local StepValue = require('source.engine.animation.values.stepValue')
 
 local yaw = StepValue.new(0, true) -- true: angular, blends along the shortest arc
 -- Once per fixed step, from beforeStep or afterStep:

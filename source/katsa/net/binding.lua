@@ -1,6 +1,6 @@
 -- FFI declarations for katsa_net (flat API over ENet; see native/source/net).
 local ffi = require('ffi')
-local Native = require('source.katsa.core.native')
+local Native = require('source.katsa.core.native.native')
 
 ffi.cdef([[
 typedef struct KNetHost KNetHost;

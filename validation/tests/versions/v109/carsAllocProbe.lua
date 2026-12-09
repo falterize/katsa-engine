@@ -63,7 +63,7 @@ function Tests:wrap()
     measure(G, 'draw', 'graphics.draw', totals)
     measure(G, 'print', 'graphics.print', totals)
     measure(G, 'line', 'graphics.line', totals)
-    measure(require('source.katsa.graphics.state'), 'flush', 'state.flush', totals)
+    measure(require('source.katsa.graphics.gl.state'), 'flush', 'state.flush', totals)
     measure(require('source.engine.graphics.debug.triangles'), 'mesh', 'triangles.mesh', totals)
     local Platform = require('source.katsa.platform.sdl2')
     measure(Platform, 'getUIScale', 'platform.getUIScale', totals)
@@ -88,8 +88,8 @@ function Tests:wrapAll(totals)
         end
     end
     every(require('source.katsa.graphics'), 'G.')
-    every(require('source.katsa.graphics.batch'), 'batch.')
-    every(require('source.katsa.graphics.state'), 'state.')
+    every(require('source.katsa.graphics.draw.batch'), 'batch.')
+    every(require('source.katsa.graphics.gl.state'), 'state.')
     local shader =
         katsa.graphics.newShader('vec4 effect(vec4 c, Image t, vec2 u, vec2 s) { return c; }')
     local methods = getmetatable(shader).__index

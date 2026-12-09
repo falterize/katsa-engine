@@ -1,7 +1,7 @@
 -- A malformed message or a failing handler must not stop the server; a player that keeps
 -- sending broken messages is disconnected.
 local Net = require('source.engine.net')
-local P = require('source.engine.net.protocol')
+local P = require('source.engine.net.wire.protocol')
 
 local Module = {}
 

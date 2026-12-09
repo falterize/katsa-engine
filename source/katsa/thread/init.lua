@@ -52,8 +52,8 @@ end
 -- executable's archive, which a worker state cannot open, so their source is sent along with the
 -- user's `modules` (an explicitly given module of the same name wins).
 local RUNTIME_MODULES = {
-    'source.katsa.core.native',
-    'source.katsa.core.relativeRequire',
+    'source.katsa.core.native.native',
+    'source.katsa.core.native.relativeRequire',
     'source.katsa.thread.sharedArray',
 }
 local runtimeSources
@@ -71,7 +71,7 @@ end
 -- Native library folders of this state, so workers find the same libraries.
 local function directories()
     local list = {}
-    for _, directory in ipairs(require('source.katsa.core.native').directories) do
+    for _, directory in ipairs(require('source.katsa.core.native.native').directories) do
         list[#list + 1] = string.format('%q', directory)
     end
     return '{' .. table.concat(list, ',') .. '}'
@@ -95,7 +95,7 @@ function Thread.spawn(options)
     if not library then
         error('Worker threads are unavailable: ' .. tostring(message), 2)
     end
-    local Native = require('source.katsa.core.native')
+    local Native = require('source.katsa.core.native.native')
     local name = options.name or 'actor'
     local self = setmetatable({
         name = name,

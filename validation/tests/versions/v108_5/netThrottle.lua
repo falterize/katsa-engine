@@ -1,7 +1,7 @@
 -- ENet's unreliable-packet throttle must stay off, and state packets use the unreliable channel
 -- only when the native library guarantees that.
-local Channels = require('source.engine.net.channels')
-local Protocol = require('source.engine.net.protocol')
+local Channels = require('source.engine.net.wire.channels')
+local Protocol = require('source.engine.net.wire.protocol')
 
 local Module = {}
 

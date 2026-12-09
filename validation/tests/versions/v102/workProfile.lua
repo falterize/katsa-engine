@@ -30,7 +30,7 @@ function T.new(manager)
         { vsync = 0, depth = 24, stencil = 8 }
     )
     local self = setmetatable({ manager = manager, animation = 0, lights = 0 }, T)
-    local Lights = require('source.engine.world.lights')
+    local Lights = require('source.engine.world.rendering.lights')
     local updateLights = Lights.update
     Lights.update = function(lights, ...)
         local started = katsa.timer.getTime()

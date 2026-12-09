@@ -122,7 +122,7 @@ function T:draw()
     )
     world.debug.wireframe = false
     scene.demo.wall.visible = false
-    local meshHelper = require('source.engine.composition.mesh')
+    local meshHelper = require('source.engine.world.builders.mesh')
     local left = meshHelper.create(world, {
         name = 'DoorwayLeft',
         position = { -85, 28, 10 },

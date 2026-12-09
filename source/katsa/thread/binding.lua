@@ -4,7 +4,7 @@
 -- process (kt_init): the dev host's luajit executable exports them, and the shipped host exports
 -- its embedded LuaJIT the same way (`-rdynamic`; on Windows the host must export them too).
 local ffi = require('ffi')
-local Native = require('source.katsa.core.native')
+local Native = require('source.katsa.core.native.native')
 
 local CDEF = [[
 typedef struct KActor KActor;

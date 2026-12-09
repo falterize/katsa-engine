@@ -2,7 +2,7 @@ local ipairs = require('../../math.array').ipairs
 local pairs = require('../../math.array').pairs
 -- Install one cohesive responsibility on the public class.
 local Capture = require('./uiCapture')
-local Picking = require('../../world.picking')
+local Picking = require('../../world.simulation.picking')
 local Routing = require('./pointerRouting')
 local hasWorldCamera, visualPanelAt = Routing.hasWorldCamera, Routing.visualPanelAt
 local Pointers = {}
@@ -74,7 +74,7 @@ function Pointers.install(Input)
                 and scene.root:find('World3D/World2D'):blocksWorldClick(x, y)
         local detectors = not covered
                 and hasWorldCamera(scene)
-                and require('source.engine.world.picking').detectors(
+                and require('source.engine.world.simulation.picking').detectors(
                     scene.world,
                     scene.camera,
                     x,

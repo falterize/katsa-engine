@@ -186,7 +186,7 @@ function R:update()
             next(scene.input.captures) == nil and next(scene.input.actions.keys) == nil,
             'Focus loss clears pointers and action keys'
         )
-        local picking = require('source.engine.world.picking')
+        local picking = require('source.engine.world.simulation.picking')
         local original = picking.raycast
         local calls = 0
         picking.raycast = function(...)

@@ -1,5 +1,5 @@
 local pairs = require('../math.array').pairs
-local Sequence = require('../animation.sequence')
+local Sequence = require('../animation.clips.sequence')
 
 local Lifetime = {}
 

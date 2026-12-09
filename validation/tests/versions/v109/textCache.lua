@@ -24,7 +24,7 @@ function Module.run(self)
     self:check(cached:getWidth('count') > 0, 'A string named like an internal field stays an entry')
     local quads, count = cached:_lineQuads('Hello')
     local reference = 0
-    cached:_layout(require('source.katsa.graphics.font').decode('Hello'), function()
+    cached:_layout(require('source.katsa.graphics.objects.font').decode('Hello'), function()
         reference = reference + 1
     end)
     self:check(

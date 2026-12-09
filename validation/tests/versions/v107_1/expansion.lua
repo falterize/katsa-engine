@@ -65,7 +65,7 @@ function Tests.run(tester)
     )
     local age = e.particles[1].age
     ui.timeScale = 0
-    step(require('source.engine.world.clock').delta(ui, 1))
+    step(require('source.engine.world.simulation.clock').delta(ui, 1))
     ui.timeScale = 1
     tester:check(e.particles[1].age == age, 'World2D time scale pauses its particle simulation')
     for _, mode in ipairs({ 'Decal', 'Texture', 'Tiles', 'Atlas', 'XML' }) do

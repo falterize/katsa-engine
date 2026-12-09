@@ -43,7 +43,7 @@ local function installSearcher(FS)
         return "\n\tno file '" .. path .. ".lua' in the game source"
     end
     table.insert(package.loaders or package.searchers, 2, searcher)
-    _G.require = require('source.katsa.core.relativeRequire').wrap(require)
+    _G.require = require('source.katsa.core.native.relativeRequire').wrap(require)
 end
 
 -- Game source choice: first non-option argument, else the fused archive, else the working
@@ -147,17 +147,17 @@ local function run(host)
     -- the heap stays near its live size and each step is short.
     collectgarbage('setpause', 120)
     collectgarbage('setstepmul', 400)
-    local Native = require('source.katsa.core.native')
+    local Native = require('source.katsa.core.native.native')
     local exeDir = exeDirectory(host.exe)
     Native.addDirectory(exeDir)
     Native.addDirectory(exeDir .. '/lib')
-    local nativeLib = require('source.katsa.core.nativeLib')
+    local nativeLib = require('source.katsa.core.native.nativeLib')
     local katsa = require('source.katsa')
     _G.katsa = katsa
     local FS = katsa.filesystem
     if not package.loaded.utf8 and not package.preload.utf8 then
         package.preload.utf8 = function()
-            return require('source.katsa.core.utf8')
+            return require('source.katsa.core.native.utf8')
         end
     end
 
@@ -206,7 +206,7 @@ local function run(host)
     local config = defaultConfig()
     -- conf.lua returns the project table. A project or scene runs over the engine's own conf.lua
     -- (defaults) with its own conf.lua applied on top.
-    local Conf = require('source.katsa.core.conf')
+    local Conf = require('source.katsa.core.system.conf')
     local conf = {}
     local ok, err = pcall(function()
         if kind == 'game' then

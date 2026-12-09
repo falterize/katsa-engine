@@ -102,7 +102,7 @@ class World:
 
 
 def resolve_relative(spec, rel):
-    """The dotted module a relative require names (see source/katsa/core/relativeRequire.lua)."""
+    """The dotted module a relative require names (see source/katsa/core/native/relativeRequire.lua)."""
     folder = rel.rsplit('/', 1)[0] if '/' in rel else ''
     rest = spec
     while True:

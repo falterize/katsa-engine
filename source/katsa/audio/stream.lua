@@ -13,7 +13,7 @@
 -- Without OpenAL (servers, CI, KATSA_AUDIO=null) opening a capture returns nil and a queue source
 -- silently swallows its data, so game code needs no special cases.
 local ffi = require('ffi')
-local Native = require('source.katsa.core.native')
+local Native = require('source.katsa.core.native.native')
 local State = require('source.katsa.audio.state')
 
 local Audio = State.Audio

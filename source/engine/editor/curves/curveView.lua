@@ -1,7 +1,7 @@
 -- The scrolling viewport of the curve editor: a CurveEditor2D inside a ScrollFrame that scrolls on
 -- both axes. Wide value ranges (-50..140) make the graph taller, a long animation in seconds makes
 -- it wider; the axes labels stay at the visible edges (see curveEditor).
-local Timeline = require('../../animation.rampTimeline')
+local Timeline = require('../../animation.ramp.rampTimeline')
 
 local CurveView = {}
 

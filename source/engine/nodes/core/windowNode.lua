@@ -29,7 +29,7 @@ local ipairs = require('../../math.array').ipairs
 local pairs = require('../../math.array').pairs
 local Node = require('./baseNode')
 local Tables = require('../../core.util.tables')
-local WindowInput = require('../../ui.windowInput')
+local WindowInput = require('../../ui.scene.windowInput')
 local Display = require('source.katsa.host.displayDpi')
 local ContentScale = require('../../components.media.contentScale')
 

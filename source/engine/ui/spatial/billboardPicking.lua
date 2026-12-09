@@ -6,7 +6,7 @@ local BillboardPicking = {}
 function BillboardPicking.install(BillboardUI)
     function BillboardUI:localPoint(x, y)
         local bx, by, t =
-            require('source.engine.world.surfaces.faces').point(self, self._camera, x, y)
+            require('source.engine.world.rendering.surfaces.faces').point(self, self._camera, x, y)
         if not bx then
             return
         end
@@ -39,7 +39,7 @@ function BillboardPicking.install(BillboardUI)
         if self:isA('SurfaceUI') then
             return Node.getClass('Node3D').getWorldMatrix(self)
         end
-        local support = require('source.engine.world.surfaces.support')
+        local support = require('source.engine.world.rendering.surfaces.support')
         local reference = support.resolve(self)
         local frame = reference and support.frame(self, reference)
         local values = self._spatialValues or {}
@@ -67,7 +67,7 @@ function BillboardPicking.install(BillboardUI)
     end
 
     function BillboardUI:setAdornee(reference)
-        return require('source.engine.world.surfaces.support').set(self, reference)
+        return require('source.engine.world.rendering.surfaces.support').set(self, reference)
     end
 end
 

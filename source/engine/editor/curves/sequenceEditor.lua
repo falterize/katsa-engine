@@ -2,7 +2,7 @@ local Array = require('../../math.array')
 local ipairs = require('../../math.array').ipairs
 local pairs = require('../../math.array').pairs
 local Model = require('./sequenceModel')
-local Timeline = require('../../animation.rampTimeline')
+local Timeline = require('../../animation.ramp.rampTimeline')
 local PopupBody = require('./popupBody')
 
 local Editor = {}
@@ -47,7 +47,7 @@ function Editor.open(popup, property)
         if property then
             require('source.engine.editor.curves.goalEditor').open(popup, property)
         else
-            target.points = require('source.engine.animation.sequence').linear(0, 1)
+            target.points = require('source.engine.animation.clips.sequence').linear(0, 1)
             Editor.open(popup)
         end
     end)
@@ -102,7 +102,7 @@ function Editor.open(popup, property)
         fit()
         if property then
             target.goals[property] =
-                require('source.engine.animation.bindings').copy(points[#points].value)
+                require('source.engine.animation.clips.bindings').copy(points[#points].value)
         end
         popup.ui:invalidate()
     end

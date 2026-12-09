@@ -10,7 +10,7 @@ C.propertySchema = {
 }
 
 function C.initialize(self)
-    require('source.engine.world.gravity').initialize(self, 3)
+    require('source.engine.world.simulation.gravity').initialize(self, 3)
     self.timeScale = self.timeScale or 1
 end
 
@@ -72,7 +72,7 @@ function C:advance(dt)
     local world = self._world
     local realDt = dt
     world.frameRealDelta = realDt
-    dt = require('source.engine.world.clock').delta(self, dt)
+    dt = require('source.engine.world.simulation.clock').delta(self, dt)
     if world.physics then
         world.physics:update(dt)
     end

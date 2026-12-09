@@ -5,11 +5,11 @@
 смешивания анимаций, наклон), такой истории нет. Когда часы мира замедлены, шаг в 60 Гц может происходить лишь
 раз в несколько отрисованных кадров, поэтому эти значения меняются заметными скачками, пока тело движется плавно.
 
-`source.engine.animation.stepValue` хранит предыдущее и текущее значение и сэмплирует их с тем же
+`source.engine.animation.values.stepValue` хранит предыдущее и текущее значение и сэмплирует их с тем же
 альфа, что и интерполируемые тела.
 
 ```lua
-local StepValue = require('source.engine.animation.stepValue')
+local StepValue = require('source.engine.animation.values.stepValue')
 
 local yaw = StepValue.new(0, true) -- true: angular, blends along the shortest arc
 -- Once per fixed step, from beforeStep or afterStep:

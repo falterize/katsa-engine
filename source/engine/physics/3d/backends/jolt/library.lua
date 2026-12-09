@@ -78,7 +78,7 @@ if platformName == 'Android' then
     end
 end
 lib = lib
-    or require('source.katsa.core.native').loadFile(
+    or require('source.katsa.core.native.native').loadFile(
         katsa.filesystem.getSaveDirectory() .. '/' .. target
     )
 Timing.stop('jolt: load native library', stage, filename)

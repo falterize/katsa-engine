@@ -1,5 +1,5 @@
 -- A window resize re-applies the viewport at once, so the next (or a reused) frame is not cropped.
-local State = require('source.katsa.graphics.state')
+local State = require('source.katsa.graphics.gl.state')
 
 local Module = {}
 

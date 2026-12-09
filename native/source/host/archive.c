@@ -3,7 +3,7 @@
  *
  * Only what boot needs is implemented: the end-of-central-directory record, the central
  * directory and local headers of uncompressed entries. No ZIP64, no compression, no encryption;
- * the Lua runtime (source/katsa/core/archive.lua) reads everything else once it runs.
+ * the Lua runtime (source/katsa/core/files/archive.lua) reads everything else once it runs.
  *
  * Offsets inside the archive are relative to its first byte, but the archive starts after the
  * host executable. The start is recovered from the end record: the central directory ends right

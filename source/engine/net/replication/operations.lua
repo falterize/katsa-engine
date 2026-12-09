@@ -1,5 +1,5 @@
-local Codec = require('../codec')
-local P = require('../protocol')
+local Codec = require('../wire.codec')
+local P = require('../wire.protocol')
 local Values = require('./values')
 
 -- The three things the server tells a client about a replicated node, and how a batch is sent.

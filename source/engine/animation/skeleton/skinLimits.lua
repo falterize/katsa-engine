@@ -1,5 +1,5 @@
 local Array = require('../../math.array')
-local SkinGeometry = require('../../import.gltf.skinGeometry')
+local SkinGeometry = require('../../import.formats.gltf.skinGeometry')
 local Skinning = require('./skinning')
 local Policy = require('../../nodes.core.propertyPolicy')
 

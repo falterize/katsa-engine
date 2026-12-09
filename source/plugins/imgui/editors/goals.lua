@@ -1,8 +1,8 @@
 local pairs = require('source.engine.math.array').pairs
-local Copy = require('source.engine.animation.bindings').copy
+local Copy = require('source.engine.animation.clips.bindings').copy
 local Dialog = require('./dialog')
-local Goals = require('source.engine.animation.rampGoals')
-local Sequence = require('source.engine.animation.sequence')
+local Goals = require('source.engine.animation.ramp.rampGoals')
+local Sequence = require('source.engine.animation.clips.sequence')
 
 -- The goal properties of a Ramp: the animated properties, each with its own keyframe track.
 local Editor = { key = 'goals' }

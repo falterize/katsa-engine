@@ -1,4 +1,4 @@
-local Clock = require('source.engine.world.clock')
+local Clock = require('source.engine.world.simulation.clock')
 local Properties = require('source.engine.editor.inspectors.properties')
 local References = require('source.engine.editor.inspectors.nodeReferences')
 local Application = require('game.runtime.application')

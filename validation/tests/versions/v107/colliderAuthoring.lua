@@ -1,5 +1,5 @@
 local World = require('source.engine.world.world')
-local Mesh = require('source.engine.composition.mesh')
+local Mesh = require('source.engine.world.builders.mesh')
 
 local Tests = {}
 

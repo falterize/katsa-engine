@@ -18,14 +18,14 @@ return function(T)
     local command = 'echo prefix > ' .. host .. '; ' .. pack .. '--host ' .. host
     os.execute(command .. ' --output ' .. fused .. ' >/dev/null')
 
-    local native = require('source.katsa.core.native')
+    local native = require('source.katsa.core.native.native')
     native.addDirectory(
         'native/build/' .. ({ Windows = 'windows', Linux = 'linux', OSX = 'macos' })[native.os()]
     )
     for _, name in ipairs({ 'g.katsa', 'fused' }) do
-        local FS = package.loaded['source.katsa.core.filesystem']
-        package.loaded['source.katsa.core.filesystem'] = nil
-        FS = require('source.katsa.core.filesystem')
+        local FS = package.loaded['source.katsa.core.files.filesystem']
+        package.loaded['source.katsa.core.files.filesystem'] = nil
+        FS = require('source.katsa.core.files.filesystem')
         FS.setSource(dir .. '/' .. name, name == 'fused')
         local items = FS.getDirectoryItems('scenes')
         T.check(#items == 61, name .. ': 60 scenes and an empty folder are listed')

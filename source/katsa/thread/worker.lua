@@ -23,7 +23,7 @@ end
 
 -- Workers load native libraries (image codecs ...) from the same folders as the owner.
 do
-    local Native = require('source.katsa.core.native')
+    local Native = require('source.katsa.core.native.native')
     for index = #KATSA_LIBDIRS, 1, -1 do
         Native.addDirectory(KATSA_LIBDIRS[index])
     end
@@ -31,13 +31,13 @@ end
 
 -- Same relative-require support as the main state, when the module is reachable.
 do
-    local ok, Relative = pcall(require, 'source.katsa.core.relativeRequire')
+    local ok, Relative = pcall(require, 'source.katsa.core.native.relativeRequire')
     if ok and Relative.wrap then
         require = Relative.wrap(require)
     end
 end
 
-local library = require('source.katsa.core.native').loadFile(KATSA_LIB)
+local library = require('source.katsa.core.native.native').loadFile(KATSA_LIB)
 -- Modules such as SharedArray find the library through the binding module; here it is already
 -- loaded (and the C declarations exist), so hand over this instance.
 package.loaded['source.katsa.thread.binding'] = {

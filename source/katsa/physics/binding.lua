@@ -1,6 +1,6 @@
 -- FFI declarations and lazy loader for the katsa_box2d native library, plus shared scratch buffers.
 local ffi = require('ffi')
-local Native = require('source.katsa.core.native')
+local Native = require('source.katsa.core.native.native')
 
 ffi.cdef([[
 typedef void (*kb2_contact_cb)(intptr_t user, void* contact);

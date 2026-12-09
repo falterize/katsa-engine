@@ -1,4 +1,4 @@
-local Xml = require('source.engine.animation.formats.flipbookXml')
+local Xml = require('source.engine.animation.clips.formats.flipbookXml')
 local Tests = {}
 
 function Tests.run(tester)

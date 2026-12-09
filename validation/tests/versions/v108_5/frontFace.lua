@@ -12,7 +12,7 @@ end
 
 function Module.run(self)
     local g = katsa.graphics
-    local core = require('source.katsa.graphics.core')
+    local core = require('source.katsa.graphics.gl.core')
     g.push('all')
     g.setMeshCullMode('none')
     g.setFrontFaceWinding('ccw')

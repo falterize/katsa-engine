@@ -2,7 +2,7 @@ local Array = require('../../math.array')
 local ipairs = require('../../math.array').ipairs
 -- A reusable graph widget edits serializable sequences, not executable callbacks.
 local Node = require('../../nodes')
-local Sequence = require('../../animation.sequence')
+local Sequence = require('../../animation.clips.sequence')
 local Axes = require('./curveAxes')
 
 local Curve = Node.define('CurveEditor2D', 'Frame')

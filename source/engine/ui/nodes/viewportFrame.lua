@@ -183,10 +183,10 @@ function Class:pointer(ui, phase, x, y, id)
             end
         end
         local click = world.activeCamera
-            and require('source.engine.world.picking').detectors(world, world.activeCamera, lx, ly)
+            and require('source.engine.world.simulation.picking').detectors(world, world.activeCamera, lx, ly)
         self._captures[id] = { click = click, x = lx, y = ly }
         if click then
-            require('source.engine.world.picking').each(click, 'press', id)
+            require('source.engine.world.simulation.picking').each(click, 'press', id)
         end
     else
         local capture = self._captures[id]
@@ -203,7 +203,7 @@ function Class:pointer(ui, phase, x, y, id)
                 capture.ui:pointer(capture.node, phase, px, py, id)
             end
         elseif capture.click then
-            local Picking = require('source.engine.world.picking')
+            local Picking = require('source.engine.world.simulation.picking')
             local under = phase == 'release'
                     and (lx - capture.x) ^ 2 + (ly - capture.y) ^ 2 < 64
                     and world.activeCamera

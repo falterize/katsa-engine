@@ -1,7 +1,7 @@
 -- Blend shapes (Blender Shape Keys) from a synthetic GLB: a sparse target, a dense target, shape
 -- names, per-instance geometry, Godot-style access and a glTF `weights` animation.
 local ffi = require('ffi')
-local GLB = require('source.engine.import.glb')
+local GLB = require('source.engine.import.formats.glb')
 local Models = require('source.engine.import.models')
 
 local Module = {}

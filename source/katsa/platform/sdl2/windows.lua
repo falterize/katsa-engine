@@ -6,7 +6,7 @@ local ffi = require('ffi')
 return function(Platform, K)
     -- Quiet entries (history and log file only) for window events that need to be traceable.
     local function log(message)
-        require('source.katsa.core.log').write('log', message, 'window', true)
+        require('source.katsa.core.system.log').write('log', message, 'window', true)
     end
 
     -- Window opacity (0..1, the whole window) of the main window.

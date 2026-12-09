@@ -22,7 +22,7 @@ function Simulation.install(Physics, Body3D)
             not self._stepping and not self._flushing and not self._querying,
             'Physics:update is not reentrant'
         )
-        require('source.engine.world.gravity').apply(self)
+        require('source.engine.world.simulation.gravity').apply(self)
         self.stats.steps = 0
         self.stats.triggerQueries, self.stats.triggerCandidates, self.stats.triggerPairs = 0, 0, 0
         self.stats.updateMilliseconds, self.stats.solverMilliseconds, self.stats.triggerMilliseconds =

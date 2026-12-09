@@ -190,7 +190,7 @@ function Test:update()
             'Particle lifetime Ramp is inferred from its owner'
         )
         local candidates =
-            require('source.engine.animation.rampGoals').candidates(scene.demo.emitter.lifetimeRamp)
+            require('source.engine.animation.ramp.rampGoals').candidates(scene.demo.emitter.lifetimeRamp)
         self:check(
             #candidates == 4,
             'Lifetime Goals exposes size, color, transparency and rotation'

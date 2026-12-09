@@ -6,7 +6,7 @@
  * (image.c, audio.c, font.c, all built on the stb single-file libraries in vendor/stb).
  * Everything else in katsa is Lua over SDL2, OpenGL and OpenAL.
  *
- * Lua declarations: source/katsa/core/nativeLib.lua. Build: tools/native/build.py.
+ * Lua declarations: source/katsa/core/native/nativeLib.lua. Build: tools/native/build.py.
  */
 #include <stdlib.h>
 

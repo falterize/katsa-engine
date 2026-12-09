@@ -63,7 +63,7 @@ function Surface.resolve(world, object, visible, opacity)
         if
             node:isA('SurfaceAppearance3D')
             and node.enabled ~= false
-            and require('source.engine.world.visibilityLayers').visible(
+            and require('source.engine.world.rendering.visibilityLayers').visible(
                 world,
                 node,
                 world._materialCamera or world.activeCamera
@@ -108,7 +108,7 @@ function Surface.image(resources, node, key, environment)
         if key == 'colorMap' then
             return Image.resolve(resources, node, node.colorMap, environment)
         end
-        require('source.engine.animation.formats.flipbookXml').bind(resources, node, node.colorMap)
+        require('source.engine.animation.clips.formats.flipbookXml').bind(resources, node, node.colorMap)
     end
     local source = node[key]
     if source == '' or source == nil then

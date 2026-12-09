@@ -1,6 +1,6 @@
 local Application = require('game.runtime.application')
 local Surface = require('source.engine.graphics.materials.surface')
-local Layers = require('source.engine.world.visibilityLayers')
+local Layers = require('source.engine.world.rendering.visibilityLayers')
 local Tests = {}
 
 local function near(a, b, tolerance)

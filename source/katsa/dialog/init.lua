@@ -23,7 +23,7 @@ local function name()
 end
 
 local function unsupported()
-    local system = require('source.katsa.core.native').os()
+    local system = require('source.katsa.core.native.native').os()
     return nil, 'There are no native dialogs on ' .. tostring(system)
 end
 
@@ -31,7 +31,7 @@ local function supported()
     local system = name()
     return system == 'Windows'
         or system == 'Linux'
-        or system == 'OSX' and require('source.katsa.core.native').os() ~= 'Android'
+        or system == 'OSX' and require('source.katsa.core.native.native').os() ~= 'Android'
 end
 
 -- Normalises the options table; `title` and the texts are always strings.

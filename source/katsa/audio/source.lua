@@ -1,7 +1,7 @@
 -- Source objects: playback state, spatial properties and per-source effects.
 
 local Sound = require('source.katsa.sound')
-local timer = require('source.katsa.core.timer')
+local timer = require('source.katsa.core.system.timer')
 local State = require('source.katsa.audio.state')
 local Audio = State.Audio
 local Methods = State.Methods

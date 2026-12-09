@@ -1,5 +1,5 @@
 return function(test)
-    local Lights = require('source.engine.world.lights')
+    local Lights = require('source.engine.world.rendering.lights')
     local lights = Lights.new()
     local a = {
         enabled = true,

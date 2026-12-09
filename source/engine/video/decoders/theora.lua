@@ -8,7 +8,7 @@
 --
 -- `options.maxHeight` is ignored: pictures are always decoded at their own size.
 local ffi = require('ffi')
-local VideoLib = require('source.katsa.core.videoLib')
+local VideoLib = require('source.katsa.core.native.videoLib')
 
 local Theora = {}
 local Decoder = {}

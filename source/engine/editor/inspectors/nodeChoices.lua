@@ -5,7 +5,7 @@ local ipairs = require('../../math.array').ipairs
 local NodeChoices = {}
 
 function NodeChoices.list(scene, target, field)
-    local support = require('source.engine.world.surfaces.support')
+    local support = require('source.engine.world.rendering.surfaces.support')
     local references = require('source.engine.editor.inspectors.nodeReferences')
     local Properties = require('source.engine.editor.inspectors.properties')
     local modelSource = field.key == 'geometrySource' and target:isA('Collider3D')

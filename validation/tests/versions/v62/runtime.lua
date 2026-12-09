@@ -48,7 +48,7 @@ function Test:update()
             'Menu background touch and hover work without a renderer'
         )
         self:check(
-            require('source.engine.world.picking').raycast(scene.world, nil, 959, 539) == nil,
+            require('source.engine.world.simulation.picking').raycast(scene.world, nil, 959, 539) == nil,
             'Missing camera cannot generate a world ray'
         )
         scene = self:load('animationLab')
@@ -83,7 +83,7 @@ function Test:update()
         self:check(fired, 'Camera-free world still dispatches screen UI events')
         scene.root:find('World3D').currentCamera = camera
         scene.renderer = renderer
-        local Sequence = require('source.engine.animation.sequence')
+        local Sequence = require('source.engine.animation.clips.sequence')
         local ramp = scene.world:create('Ramp', {
             mode = 'Animated',
             playbackTime = 1,

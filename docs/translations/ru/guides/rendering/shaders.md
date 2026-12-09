@@ -521,7 +521,7 @@ assets/shaders/engine/
     particles/     sprite.glsl (particle, beam, trail template), sprite2d.glsl
 ```
 
-* **Шаблоны** — GLSL диалекта (`vec4 position(...)`, `vec4 effect(...)`, `attribute`, `varying`, `extern`, `#ifdef STAGE_VERTEX` / `STAGE_PIXEL`), переводимый для GLSL 330 core и GLSL ES 300 модулем `source/katsa/graphics/shaderTranslator.lua`.
+* **Шаблоны** — GLSL диалекта (`vec4 position(...)`, `vec4 effect(...)`, `attribute`, `varying`, `extern`, `#ifdef STAGE_VERTEX` / `STAGE_PIXEL`), переводимый для GLSL 330 core и GLSL ES 300 модулем `source/katsa/graphics/shader/shaderTranslator.lua`.
 * **Директивы композитора** в шаблонах: `#include "path"`, `#specialize <type> <name>` (`uniform` в общей программе, `const`, когда в `options.constants` есть значение: так варианты отбрасывают неиспользуемые ветки и uniform) и `#user_code` (uniform, помощники и обёрнутые точки входа пользовательских шейдеров).
 * **Флаги** — это `#define` из `options.defines` (`KATSA_SOLID`, `KATSA_EARLY_DEPTH`, `KATSA_LIGHT_MASK`, `KATSA_NO_DIRECTIONAL`, `KATSA_SHADOW_STANDARD`, `KATSA_SHADOW_SAMPLES`) плюс флаги, которые композитор выводит из пользовательских шейдеров (`KATSA_USER_VERTEX/FRAGMENT/LIGHT`, `KATSA_USER_POSITION`, `KATSA_USER_ALPHA`, `KATSA_USER_PBR`, `KATSA_USER_UNSHADED`). Шаблоны используют их через `#ifdef`.
 * **Входные функции** становятся настоящими функциями GLSL, параметры которых — встроенные переменные (`builtins.lua` — контракт; держите это руководство в соответствии с ним). Шаблон объявляет локальные переменные с этими именами и вызывает макрос-обёртку, например `KATSA_USER_FRAGMENT;`.

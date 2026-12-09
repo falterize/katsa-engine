@@ -2,7 +2,7 @@
 
     python tools/build/appInfo.py [project folder]      (prints the resolved settings as JSON)
 
-LuaJIT evaluates conf.lua and the shared resolver source/katsa/core/appInfo.lua, so the defaults
+LuaJIT evaluates conf.lua and the shared resolver source/katsa/core/system/appInfo.lua, so the defaults
 live in one place. `luajit` must be on PATH (or passed to read()).
 """
 
@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 LUA = """
 package.path = arg[2] .. '/?.lua;' .. package.path
 local conf = arg[1] ~= '' and assert(loadfile(arg[1]))() or {}
-local info, problems = require('source.katsa.core.appInfo').resolve(conf)
+local info, problems = require('source.katsa.core.system.appInfo').resolve(conf)
 for key, value in pairs(info) do io.write(key, '\\t', value, '\\n') end
 for _, problem in ipairs(problems) do io.stderr:write(problem, '\\n') end
 """

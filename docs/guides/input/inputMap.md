@@ -1,6 +1,6 @@
 # InputMap: named actions
 
-`scene.input.map` (an `InputMap`, `source/engine/input/inputMap.lua`) lets gameplay ask for an
+`scene.input.map` (an `InputMap`, `source/engine/input/inputMap/`) lets gameplay ask for an
 action by name instead of a device. Keys, mouse buttons, the wheel, gamepad buttons and gamepad
 axes all feed the same actions, and a binding is plain text, so it can be changed at run time
 and saved. The map belongs to the scene manager: every scene sees the same one, so a rebinding

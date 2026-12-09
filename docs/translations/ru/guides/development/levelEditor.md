@@ -160,7 +160,7 @@ return {
 
 `world:create`, `Camera3D` (`screenRay`, `project`, `pixelsPerUnitAt`), `Picking.raycast`,
 `Mesh3D`/`Geometry.mesh`, `Clone.collect` и схема инспектора (`Schema.keys`, `descriptor`,
-`options`), `katsa.filesystem`, `source/katsa/core/archive.lua` (читатель), реестр импортёров
+`options`), `katsa.filesystem`, `source/katsa/core/files/archive.lua` (читатель), реестр импортёров
 моделей, `SurfaceAppearance3D`, `ScrollFrame`, `TextBox`, `ui/widgets/collapsible`, файлы стилей
 uiStyler.
 

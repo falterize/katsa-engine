@@ -10,7 +10,7 @@ require('../../components.rendering.renderRange').describe(Class)
 Brightness.describe(Class)
 function Class.mount(world, properties, parent)
     properties.face = properties.face or 'Front'
-    require('source.engine.world.surfaces.faces').validate(properties.face)
+    require('source.engine.world.rendering.surfaces.faces').validate(properties.face)
     properties.imageMode = properties.imageMode or 'Decal'
     Tint.normalize(properties, 'Decal3D')
     properties.onTop = properties.onTop == true
@@ -55,7 +55,7 @@ function Class.mount(world, properties, parent)
     local reference = properties.adornee
     if reference then
         local ok, reason =
-            require('source.engine.world.surfaces.support').valid({ _world = world }, reference)
+            require('source.engine.world.rendering.surfaces.support').valid({ _world = world }, reference)
         assert(ok, reason)
     end
     rawset(properties, 'adornee', nil)
@@ -66,7 +66,7 @@ function Class.mount(world, properties, parent)
         assert(properties.supportSize[i] > 0, 'Decal3D.supportSize must be positive')
     end
     local node = Node.adopt(properties, 'Decal3D')
-    require('source.engine.world.surfaces.support').initialize(node, reference)
+    require('source.engine.world.rendering.surfaces.support').initialize(node, reference)
     node.parent = parent
     world.decals[#world.decals + 1] = node
     node:onDestroy(function()
@@ -107,11 +107,11 @@ function Class:update(world, camera)
             or self.imageMode == 'XML',
         'Decal3D.imageMode must be Decal, Texture, Tiles, Atlas or XML'
     )
-    require('source.engine.world.surfaces.faces').update(self, camera)
+    require('source.engine.world.rendering.surfaces.faces').update(self, camera)
 end
 
 function Class:setAdornee(reference)
-    return require('source.engine.world.surfaces.support').set(self, reference)
+    return require('source.engine.world.rendering.surfaces.support').set(self, reference)
 end
 
 return Class

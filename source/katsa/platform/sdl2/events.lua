@@ -195,7 +195,7 @@ return function(Platform, EVENT, WINDOW_EVENT)
         for index = 1, math.min(5, #rows) do
             parts[index] = eventName(rows[index].key) .. ' x' .. rows[index].count
         end
-        require('source.katsa.core.log').write(
+        require('source.katsa.core.system.log').write(
             'warn',
             ('Slow SDL poll: %d ms in %d events (%s)'):format(
                 spent,
@@ -304,7 +304,7 @@ return function(Platform, EVENT, WINDOW_EVENT)
             self.polling = false
             if not failures[result] then
                 failures[result] = true
-                require('source.katsa.core.log').write(
+                require('source.katsa.core.system.log').write(
                     'error',
                     'SDL event handling failed: ' .. tostring(result),
                     'window'

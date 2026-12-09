@@ -1,5 +1,5 @@
 local Cleanup = require('source.engine.core.util.cleanup')
-local Clock = require('source.engine.world.clock')
+local Clock = require('source.engine.world.simulation.clock')
 local Loader = require('../loader')
 local Systems = require('../../runtime.systems')
 local WorldView = require('./worldView')

@@ -160,7 +160,7 @@ untouched.
 
 `world:create`, `Camera3D` (`screenRay`, `project`, `pixelsPerUnitAt`), `Picking.raycast`,
 `Mesh3D`/`Geometry.mesh`, `Clone.collect` and the inspector schema (`Schema.keys`, `descriptor`,
-`options`), `katsa.filesystem`, `source/katsa/core/archive.lua` (reader), the model importer
+`options`), `katsa.filesystem`, `source/katsa/core/files/archive.lua` (reader), the model importer
 registry, `SurfaceAppearance3D`, `ScrollFrame`, `TextBox`, `ui/widgets/collapsible`, uiStyler
 style files.
 

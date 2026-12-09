@@ -1,6 +1,6 @@
 -- katsa.window: window creation and queries.
 local WindowObject = require('./object')
-local Log = require('../log')
+local Log = require('../system.log')
 local Dialogs = require('./dialogs')
 local Registry = require('./registry')
 
@@ -281,7 +281,7 @@ end
 -- place windows), alwaysOnTop, transparency.
 function Window.getCapabilities()
     local driver = platform:getVideoDriver()
-    local phone = require('source.katsa.core.native').os() == 'Android'
+    local phone = require('source.katsa.core.native.native').os() == 'Android'
     local wayland = driver == 'wayland'
     return {
         multipleWindows = not phone,

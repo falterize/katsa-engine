@@ -15,7 +15,7 @@ World3D.__index = function(world, key)
 end
 World3D.__newindex = function(world, key, value)
     if key == 'physics' and value and value.bindDebug then
-        require('source.engine.world.gravity').bind(world._node, value)
+        require('source.engine.world.simulation.gravity').bind(world._node, value)
         value:bindDebug(world.environment.debug.physics)
         rawset(world, key, value)
         world._node:onDestroy(function()
@@ -52,7 +52,7 @@ function World3D.new(resources, lighting, options)
         cameras = {},
         layers = { default = 1, player = 2 },
     }, World3D)
-    self.animations = require('source.engine.animation.scheduler').new()
+    self.animations = require('source.engine.animation.values.scheduler').new()
     self.shaderLayers = require('source.engine.graphics.shaders.layers').new(
         function(registry, info)
             -- Renames and removals reach every shader node of this world, like layer groups.
@@ -214,7 +214,7 @@ end
 -- Sets Environment values from a table: `world:configure({ sky = { enabled = false }, ambient = {
 -- 180, 180, 180 } })`. Nested tables are merged into the existing settings.
 function World3D:configure(values)
-    require('source.katsa.core.conf').merge(self.lighting, values)
+    require('source.katsa.core.system.conf').merge(self.lighting, values)
     return self
 end
 
@@ -385,5 +385,5 @@ function World3D:removeBillboard(billboard)
 end
 require('./objects').install(World3D)
 require('./cameras').install(World3D)
-require('./layerGroups').install(World3D)
+require('./rendering.layerGroups').install(World3D)
 return World3D

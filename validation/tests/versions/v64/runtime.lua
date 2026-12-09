@@ -34,7 +34,7 @@ function T:update()
         local Resources = require('source.engine.core.resources')
         local r = Resources.new(require('validation.tests.fixtures.manifest'))
         local start = katsa.timer.getTime()
-        local raw = require('source.engine.import.glb').load('assets/models/characters/xbot.glb', r)
+        local raw = require('source.engine.import.formats.glb').load('assets/models/characters/xbot.glb', r)
         local direct = katsa.timer.getTime() - start
         local triangles = 0
         for _, part in ipairs(raw.parts) do

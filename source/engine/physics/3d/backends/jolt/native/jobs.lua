@@ -45,7 +45,7 @@ if path and katsa.filesystem.getInfo(path) then
     if katsa.filesystem.read(target) ~= bytes then
         assert(katsa.filesystem.write(target, bytes))
     end
-    Jobs.C = require('source.katsa.core.native').loadFile(
+    Jobs.C = require('source.katsa.core.native.native').loadFile(
         katsa.filesystem.getSaveDirectory() .. '/' .. target
     )
     local names = {

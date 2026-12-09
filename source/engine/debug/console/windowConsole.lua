@@ -67,7 +67,7 @@ function WindowConsole.open(window)
     if not Process or not Process.isSupported() then
         return nil, 'This system cannot start a console window'
     end
-    local os = require('source.katsa.core.native').os()
+    local os = require('source.katsa.core.native.native').os()
     local key = window:getKey()
     local title = 'Console - ' .. window:getTitle()
     local relative = 'logs/console-' .. key:gsub('[^%w%-_]', '_') .. '.log'

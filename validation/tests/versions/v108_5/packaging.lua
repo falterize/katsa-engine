@@ -14,8 +14,8 @@ function Module.run(self)
         'the packager runs'
     )
 
-    local Archive = require('source.katsa.core.archive')
-    local nativeLib = require('source.katsa.core.nativeLib')
+    local Archive = require('source.katsa.core.files.archive')
+    local nativeLib = require('source.katsa.core.native.nativeLib')
     local ok, zip = pcall(Archive.fromFile, archive, nativeLib)
     self:check(ok and zip:has('main.lua'), 'the archive holds the game')
     self:check(

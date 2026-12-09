@@ -17,9 +17,9 @@ end
 table.insert(package.loaders, 2, searcher)
 
 local dir = host.exe:match('^(.*)[/\\][^/\\]*$') or '.'
-require('source.katsa.core.native').addDirectory(dir)
-require('source.katsa.core.native').addDirectory(dir .. '/lib')
-local Archive = require('source.katsa.core.archive')
-local ok, archive = pcall(Archive.fromFile, host.exe, require('source.katsa.core.nativeLib'))
+require('source.katsa.core.native.native').addDirectory(dir)
+require('source.katsa.core.native.native').addDirectory(dir .. '/lib')
+local Archive = require('source.katsa.core.files.archive')
+local ok, archive = pcall(Archive.fromFile, host.exe, require('source.katsa.core.native.nativeLib'))
 host.archive = ok and archive or nil
 return require('source.katsa.host.boot').start(host)

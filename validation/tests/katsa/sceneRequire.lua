@@ -5,7 +5,7 @@ local cache = {}
 
 return function(sceneName, name)
     local root = require('validation.tests.project') .. '/game/scenes/' .. sceneName .. '/'
-    local Relative = require('source.katsa.core.relativeRequire')
+    local Relative = require('source.katsa.core.native.relativeRequire')
     local function resolve(module)
         if Relative.isRelative(module) then
             local path = Relative.callerPath(2)

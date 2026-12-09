@@ -28,7 +28,7 @@ function Test:update()
     self.frame = self.frame + 1
     if self.frame == 1 then
         katsa.window.setMode(960, 540, { vsync = 0, stencil = 8, depth = 24 })
-        local Sequence = require('source.engine.animation.sequence')
+        local Sequence = require('source.engine.animation.clips.sequence')
         self:check(
             Sequence.evaluate(Sequence.linear(0, 10), 0.5, 'Linear') == 5,
             'Linear sequence sampling'
@@ -106,7 +106,7 @@ function Test:update()
         scene.input:release('curve', gx, gy)
         self:check(#ramp.points == 3, 'Pointer inserts a serializable point on the Bezier curve')
         self:check(
-            require('source.engine.animation.sequence').evaluate(ramp.points, 0.5, 'Curve') ~= nil,
+            require('source.engine.animation.clips.sequence').evaluate(ramp.points, 0.5, 'Curve') ~= nil,
             'Inserted curve remains valid'
         )
         scene.workspace.popup:close(true)

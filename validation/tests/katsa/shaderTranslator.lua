@@ -1,4 +1,4 @@
-local Translator = require('source.katsa.graphics.shaderTranslator')
+local Translator = require('source.katsa.graphics.shader.shaderTranslator')
 
 return function(T)
     local source = [[

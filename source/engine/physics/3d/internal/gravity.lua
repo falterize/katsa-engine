@@ -1,5 +1,5 @@
 local O = require('../valueTypes')
-local WorldGravity = require('source.engine.world.gravity')
+local WorldGravity = require('source.engine.world.simulation.gravity')
 local Gravity = {}
 
 local function finite(value)

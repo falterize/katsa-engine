@@ -1,7 +1,7 @@
 -- OpenAL driver: turns Source state into OpenAL sources. Sound data is uploaded once per SoundData
 -- and shared by every Source (and clone) that plays it.
 local ffi = require('ffi')
-local Native = require('source.katsa.core.native')
+local Native = require('source.katsa.core.native.native')
 
 ffi.cdef([[
 typedef struct ALCdevice ALCdevice;

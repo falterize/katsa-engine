@@ -10,7 +10,7 @@
 -- Notifications appear now: scheduling for a later time while the program is closed is not part
 -- of this module.
 local ffi = require('ffi')
-local Native = require('source.katsa.core.native')
+local Native = require('source.katsa.core.native.native')
 
 local Notification = {}
 

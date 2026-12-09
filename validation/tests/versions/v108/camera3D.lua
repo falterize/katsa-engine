@@ -1,6 +1,6 @@
 local Camera3D = require('source.engine.cameras.camera')
 local World = require('source.engine.world.world')
-local Picking = require('source.engine.world.picking')
+local Picking = require('source.engine.world.simulation.picking')
 local M = require('source.engine.math.math3d')
 
 local Tests = {}

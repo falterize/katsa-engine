@@ -94,7 +94,7 @@ return function(test)
     )
     local projectedX, projectedY = camera:project(mesh:getRenderWorldPosition())
     local picked =
-        require('source.engine.world.picking').raycast(world, camera, projectedX, projectedY)
+        require('source.engine.world.simulation.picking').raycast(world, camera, projectedX, projectedY)
     check(picked == mesh, 'Visual triangle picking follows the displayed geometry')
     check(
         near(body:getWorldPosition()[1], 2),

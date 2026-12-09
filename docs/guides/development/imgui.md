@@ -116,7 +116,7 @@ The plugin is the pattern for any C library:
 1. Put its sources in `vendor/` and its binaries in `native/<os>-<arch>/`, inside one plugin folder.
 2. Generate a cdef header with the preprocessor (`build/generateBindings.py`) and `ffi.cdef` it once.
 3. Write `library.lua`: pick the binary for the platform, load it through
-   `source.katsa.core.native`, return `nil, reason` instead of raising when it is missing.
+   `source.katsa.core.native.native`, return `nil, reason` instead of raising when it is missing.
 4. Wrap the calls you use in a small Lua API and let the rest fall through to the raw functions.
 5. Keep platform glue (input, drawing) in a backend that only talks to `katsa.*` APIs.
 6. Make the feature optional: the engine must run, with a fallback, when the library does not load.

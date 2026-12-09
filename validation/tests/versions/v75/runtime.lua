@@ -95,7 +95,7 @@ function T:draw()
         'Light masks refresh independently of unchanged matrices'
     )
     first._lightPalette = oldPalette
-    local Lights = require('source.engine.world.lights')
+    local Lights = require('source.engine.world.rendering.lights')
     local a, b = Lights.new(), Lights.new()
     a:update(w, c, r.visible, 10)
     b:update(w, c, r.visible, 10)

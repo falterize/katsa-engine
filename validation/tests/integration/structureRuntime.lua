@@ -1,7 +1,7 @@
 local Physics = require('source.engine.physics.3d')
 local Game = require('game.runtime.game')
 local Catalog = require('game.examples.catalog')
-local GLB = require('source.engine.import.glb')
+local GLB = require('source.engine.import.formats.glb')
 
 local Tests = {}
 Tests.__index = Tests

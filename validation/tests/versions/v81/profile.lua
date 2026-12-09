@@ -77,7 +77,7 @@ function T:draw()
                             lightX[i], lightZ[i], lightYaw[i]
                         light.selected = false
                     end
-                    renderer.lights = require('source.engine.world.lights').new()
+                    renderer.lights = require('source.engine.world.rendering.lights').new()
                     renderer.shadows:release()
                     renderer.shadows =
                         require('source.engine.graphics.shadows.shadows').new(scene.resources)

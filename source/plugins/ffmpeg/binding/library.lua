@@ -8,7 +8,7 @@
 -- the save directory, because a library inside an archive cannot be loaded), then the system's
 -- libraries. Binaries come from source/plugins/ffmpeg/build (see README.md of the plugin).
 local ffi = require('ffi')
-local Native = require('source.katsa.core.native')
+local Native = require('source.katsa.core.native.native')
 
 local Library = {}
 

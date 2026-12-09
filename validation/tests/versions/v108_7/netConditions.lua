@@ -1,6 +1,6 @@
 -- Simulated network conditions: presets, argument parsing and the Link that applies them.
-local Conditions = require('source.engine.net.conditions')
-local Link = require('source.engine.net.link')
+local Conditions = require('source.engine.net.link.conditions')
+local Link = require('source.engine.net.link.link')
 
 local Module = {}
 

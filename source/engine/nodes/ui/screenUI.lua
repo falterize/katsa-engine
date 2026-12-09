@@ -14,7 +14,7 @@ C.propertySchema = {
 }
 
 function C.initialize(self)
-    require('source.engine.world.gravity').initialize(self, 2)
+    require('source.engine.world.simulation.gravity').initialize(self, 2)
     self.layerGroup = self.layerGroup or 'Default'
     self.timeScale = self.timeScale or 1
     self.transparency = self.transparency or 0

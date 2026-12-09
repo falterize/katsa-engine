@@ -42,7 +42,7 @@ local function loadBinary()
         if katsa.filesystem.read(target) ~= bytes then
             assert(katsa.filesystem.write(target, bytes))
         end
-        library = require('source.katsa.core.native').loadFile(
+        library = require('source.katsa.core.native.native').loadFile(
             katsa.filesystem.getSaveDirectory() .. '/' .. target
         )
     end

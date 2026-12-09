@@ -78,7 +78,7 @@ Workspace показывает `xml` только в режиме XML. `image`, 
 анимировать, создайте контроллер воспроизведения:
 
 ```lua
-local Xml = require('source.engine.animation.formats.flipbookXml')
+local Xml = require('source.engine.animation.clips.formats.flipbookXml')
 local playback = Xml.playback(scene.resources, sprite)
 playback:play('Run')
 -- Advance from a scene system with the appropriate World2D simulation delta.

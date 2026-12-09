@@ -1,6 +1,6 @@
 -- Frame times of one scene, read as `scene.time`. Scenes read them from here instead of receiving
 -- two positional deltas, so wall time and simulation time cannot be swapped by mistake.
-local Clock = require('../../world.clock')
+local Clock = require('../../world.simulation.clock')
 
 local SceneTime = {}
 SceneTime.__index = SceneTime

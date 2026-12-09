@@ -15,7 +15,7 @@ function Creation.install(Physics, Body3D)
         local units = settings.unitsPerMeter or 20
         valid(units, 'physics.unitsPerMeter', 0.001)
         local gravity =
-            require('source.engine.world.gravity').options(settings, 3, { 0, -196.2, 0 })
+            require('source.engine.world.simulation.gravity').options(settings, 3, { 0, -196.2, 0 })
         local self = setmetatable({
             units = units,
             fixedDelta = settings.fixedDelta or 1 / 60,

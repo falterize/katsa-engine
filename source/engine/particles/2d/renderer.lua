@@ -1,7 +1,7 @@
 local Programs = require('../../graphics.shaders.programs')
 local Lighting = require('../../components.illumination.lighting')
 local M = require('../../math.math3d')
-local Sequence = require('../../animation.sequence')
+local Sequence = require('../../animation.clips.sequence')
 local Visibility = require('./visibility')
 local Renderer = {}
 local blendModes = { Alpha = 'alpha', Add = 'add', Multiply = 'multiply' }

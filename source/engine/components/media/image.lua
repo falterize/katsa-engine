@@ -38,7 +38,7 @@ function Image.resolve(resources, node, source, environment)
             or attempt.resources ~= resources
         then
             local ok, definition = pcall(
-                require('source.engine.animation.formats.flipbookXml').bind,
+                require('source.engine.animation.clips.formats.flipbookXml').bind,
                 resources,
                 node,
                 source
@@ -66,7 +66,7 @@ function Image.resolve(resources, node, source, environment)
         -- Preserve the last resolved sprite when leaving XML mode, even if no
         -- explicit image override was authored. Do not write over that property.
         if not node._xmlBinding and node.xml and node.xml ~= '' then
-            pcall(require('source.engine.animation.formats.flipbookXml').bind, resources, node)
+            pcall(require('source.engine.animation.clips.formats.flipbookXml').bind, resources, node)
         end
         source = node._xmlBinding and node._xmlBinding.image or source
     end

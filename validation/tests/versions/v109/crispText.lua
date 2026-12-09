@@ -1,5 +1,5 @@
 -- Text is placed on whole physical pixels, so the linear filter does not smear the glyphs.
-local Batch = require('source.katsa.graphics.batch')
+local Batch = require('source.katsa.graphics.draw.batch')
 
 local Module = {}
 

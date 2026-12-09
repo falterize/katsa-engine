@@ -1,5 +1,5 @@
 local Programs = require('../shaders.programs')
-local Lights = require('../../world.lights')
+local Lights = require('../../world.rendering.lights')
 local Gizmos = require('../debug.gizmos')
 local Geometry = require('../geometry.primitives')
 local M = require('../../math.math3d')

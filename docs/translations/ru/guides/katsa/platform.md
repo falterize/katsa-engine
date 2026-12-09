@@ -5,7 +5,7 @@
 | Модуль | Папка | Содержимое |
 | --- | --- | --- |
 | `katsa.filesystem`, `data`, `timer`, `math`, `window`, `keyboard`, `mouse`, `event`, `system` | `core/` | Виртуальная файловая система поверх каталогов и архивов, хеширование/кодирование, часы, ввод |
-| архивы | `core/archive.lua`, `inflate.lua`, `sevenZip.lua`, `lzma.lua` | ZIP/`.katsa` (DEFLATE), TAR, 7z (без сжатия, LZMA, LZMA2) |
+| архивы | `core/files/archive.lua`, `core/compression/{inflate,sevenZip,lzma}.lua` | ZIP/`.katsa` (DEFLATE), TAR, 7z (без сжатия, LZMA, LZMA2) |
 | `katsa.graphics` | `graphics/` | Состояние, преобразования, холсты, шейдеры, меши, шрифты, спрайтовые батчи; одна категория на файл |
 | `katsa.audio`, `katsa.sound` | `audio/`, `sound.lua` | Источники, слушатель, эффекты; драйвер OpenAL с тихим запасным вариантом (`KATSA_AUDIO=null`) |
 | `katsa.physics` | `physics/` | Привязки Box2D: мир, тело, фикстура, форма, соединение, контакт |
@@ -84,7 +84,7 @@ if child then print(child:isRunning()); child:kill() end
 
 ## Трансляция шейдеров
 
-`source.katsa.graphics.shaderTranslator.translate(source, { target = 'desktop' | 'es', renderTargets = n })`
+`source.katsa.graphics.shader.shaderTranslator.translate(source, { target = 'desktop' | 'es', renderTargets = n })`
 превращает шейдер диалекта шейдеров в отдельные вершинный и пиксельный GLSL:
 
 * Один исходник содержит обе стадии за `#ifdef STAGE_VERTEX` / `#ifdef STAGE_PIXEL`, как в katsa. Пользовательский код уходит в стадию, чью точку входа (`vec4 position(...)`, `vec4 effect(...)`) он определяет; другая стадия использует стандартную.

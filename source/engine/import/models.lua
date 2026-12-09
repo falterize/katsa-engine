@@ -7,10 +7,10 @@ local Timing = require('./timing')
 
 local Models = {}
 local formats = {
-    obj = 'source.engine.import.obj',
-    glb = 'source.engine.import.glb',
-    gltf = 'source.engine.import.glb',
-    blend = 'source.engine.import.blend',
+    obj = 'source.engine.import.formats.obj',
+    glb = 'source.engine.import.formats.glb',
+    gltf = 'source.engine.import.formats.glb',
+    blend = 'source.engine.import.formats.blend',
 }
 
 local function format(path)

@@ -185,7 +185,7 @@ function RenderPreparation.install(Renderer)
             end
             world:resolveLayerGroup(d)
             if wire then
-                require('source.engine.world.surfaces.faces').update(d, camera)
+                require('source.engine.world.rendering.surfaces.faces').update(d, camera)
             else
                 d:update(world, camera)
             end

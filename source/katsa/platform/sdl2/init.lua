@@ -16,7 +16,7 @@
 --   platform:getPrefPath(org, app), platform:close()
 local ffi = require('ffi')
 local bit = require('bit')
-local Native = require('source.katsa.core.native')
+local Native = require('source.katsa.core.native.native')
 local Keys = require('source.katsa.platform.sdl2.keys')
 local ContentScale = require('source.katsa.platform.contentScale')
 

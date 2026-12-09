@@ -47,7 +47,7 @@ function Input:reset()
             c.node.ui:pointer(c.node, 'cancel', 0, 0, id)
         end
         if c.pendingClick then
-            require('source.engine.world.picking').each(c.pendingClick.detectors, 'cancel', id)
+            require('source.engine.world.simulation.picking').each(c.pendingClick.detectors, 'cancel', id)
         end
     end
     if self.hovered and not self.hovered.destroyed then

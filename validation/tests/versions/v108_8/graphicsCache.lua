@@ -1,6 +1,6 @@
 -- GL state cache truthfulness: deleting a mesh whose index buffer is bound must clear the cached
 -- element-buffer binding (a stale cache made the next mesh that reused the id draw from address 0).
-local Core = require('source.katsa.graphics.core')
+local Core = require('source.katsa.graphics.gl.core')
 
 local Module = {}
 

@@ -74,7 +74,7 @@ of them should go anyway.
 | `ui/init.lua` | world-space UI keeps a flattened visual hierarchy | design decision |
 | `runtime/startup.lua` | the dev host / collection entry: test registry, `--physics-oimo`, `--physics-jolt`, `--hot-reload` | not an alias, startup flags of the collection |
 | `scenes/runtime/sceneCamera.lua` | read-only `scene.camera` | the documented way to read the current camera |
-| `animation/rampLayout.lua` | the key `'points'` for the primary stop set (was `'legacy'`) | an internal cache key |
+| `animation/ramp/rampLayout.lua` | the key `'points'` for the primary stop set (was `'legacy'`) | an internal cache key |
 
 ### Duplicate editor UI for builds without ImGui
 

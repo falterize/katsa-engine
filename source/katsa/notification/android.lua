@@ -1,6 +1,6 @@
 -- Android notifications: libmain.so (native/source/host/android.c) forwards to KatsaActivity.
 local ffi = require('ffi')
-local Native = require('source.katsa.core.native')
+local Native = require('source.katsa.core.native.native')
 
 ffi.cdef([[
 int katsa_android_notify(int id, const char* title, const char* text, int kind);

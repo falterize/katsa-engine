@@ -80,7 +80,7 @@ Its `assets/animations/player.xml` defines Idle/Run/Jump/Dash/Slide clips, frame
 rates, looping and atlas properties; `scripts/animation/player.lua` creates playback
 from the sprite's manifest.
 `systems/animation.lua`
-updates the reusable `engine/animation/flipbook.lua` module using World2D time.
+updates the reusable `engine/animation/clips/flipbook.lua` module using World2D time.
 The ImageRect declares `imageMode = 'XML'` and `xml = 'scene://animations/player.xml'`.
 The manifest configures the image, atlas grid and nearest filtering automatically.
 Only frame changes invalidate its pixel cache; nearest filtering preserves the pixel grid.
@@ -111,7 +111,7 @@ its last frame. Keep the controller's state names (`Idle`, `Run`, `Jump`, `Dash`
 selection stays in Lua. The XML contains the animation data without duplicated Lua
 clip tables or atlas dimensions.
 
-`engine/animation/formats/flipbookXml.lua` reads the documented manifest schema,
+`engine/animation/clips/formats/flipbookXml.lua` reads the documented manifest schema,
 validates frame bounds and the real atlas size, and configures an ordinary
 `Flipbook` instance. It accepts comments, single/double quoted attributes and the
 five standard named attribute entities; unknown tags/attributes and declarations

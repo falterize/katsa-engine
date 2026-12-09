@@ -1,7 +1,7 @@
 -- katsa.sound: SoundData and decoders (Ogg Vorbis via stb_vorbis, MP3 via dr_mp3, FLAC via dr_flac,
 -- PCM/float WAV in Lua).
 local ffi = require('ffi')
-local nativeLib = require('source.katsa.core.nativeLib')
+local nativeLib = require('source.katsa.core.native.nativeLib')
 
 local Sound = {}
 local SoundData = {}
@@ -140,7 +140,7 @@ end
 
 local function sourceString(source)
     if type(source) == 'string' and #source < 1024 and not source:find('\0', 1, true) then
-        local content = require('source.katsa.core.filesystem').read(source)
+        local content = require('source.katsa.core.files.filesystem').read(source)
         if not content then
             error('Could not open file ' .. source .. '. Does not exist.', 3)
         end

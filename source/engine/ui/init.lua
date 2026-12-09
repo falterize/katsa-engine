@@ -2,7 +2,7 @@ local ipairs = require('../math.array').ipairs
 local pairs = require('../math.array').pairs
 local unpack = require('../math.array').unpack
 local Node = require('../nodes')
-local Clock = require('../world.clock')
+local Clock = require('../world.simulation.clock')
 require('./nodes')
 
 local UI = Node.getClass('World2D')
@@ -56,7 +56,7 @@ function UI:invalidatePaint()
 end
 
 function UI:layerVisible(node)
-    local Layers = require('source.engine.world.visibilityLayers')
+    local Layers = require('source.engine.world.rendering.visibilityLayers')
     local world = self._sceneWorld or self.owner and (self.owner._world or self.owner._sceneWorld)
     return Layers.visible(world, node, Layers.viewer(self, node))
 end
@@ -171,7 +171,7 @@ end
 function UI:labelButton(settings, parent)
     settings = settings or {}
     if settings.backgroundColor == nil then
-        settings.backgroundColor = { unpack(require('source.engine.ui.theme').button) }
+        settings.backgroundColor = { unpack(require('source.engine.ui.style.theme').button) }
         if settings.backgroundTransparency == nil then
             settings.backgroundTransparency = 0
         end
@@ -293,7 +293,7 @@ function UI:createPhysics(options)
     options.debugSettings = self.environment.debug.physics
     self.physics = require('source.engine.physics.2d').new(options)
     self.physics.resources = self.resources
-    require('source.engine.world.gravity').bind(self, self.physics)
+    require('source.engine.world.simulation.gravity').bind(self, self.physics)
     self:onDestroy(function()
         self.physics:release()
     end)

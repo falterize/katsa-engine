@@ -5,7 +5,7 @@
 | Module | Folder | Content |
 | --- | --- | --- |
 | `katsa.filesystem`, `data`, `timer`, `math`, `window`, `keyboard`, `mouse`, `event`, `system` | `core/` | Virtual filesystem over directories and archives, hashing/encoding, clock, input |
-| archives | `core/archive.lua`, `inflate.lua`, `sevenZip.lua`, `lzma.lua` | ZIP/`.katsa` (DEFLATE), TAR, 7z (stored, LZMA, LZMA2) |
+| archives | `core/files/archive.lua`, `core/compression/{inflate,sevenZip,lzma}.lua` | ZIP/`.katsa` (DEFLATE), TAR, 7z (stored, LZMA, LZMA2) |
 | `katsa.graphics` | `graphics/` | State, transforms, canvases, shaders, meshes, fonts, sprite batches; one category per file |
 | `katsa.audio`, `katsa.sound` | `audio/`, `sound.lua` | Sources, listener, effects; OpenAL driver with a silent fallback (`KATSA_AUDIO=null`) |
 | `katsa.physics` | `physics/` | Box2D bindings: world, body, fixture, shape, joint, contact |
@@ -86,7 +86,7 @@ Linux sandbox.
 
 ## Shader translation
 
-`source.katsa.graphics.shaderTranslator.translate(source, { target = 'desktop' | 'es', renderTargets = n })`
+`source.katsa.graphics.shader.shaderTranslator.translate(source, { target = 'desktop' | 'es', renderTargets = n })`
 turns a shader-dialect shader into separate vertex and pixel GLSL:
 
 * One source holds both stages behind `#ifdef STAGE_VERTEX` / `#ifdef STAGE_PIXEL`, as in katsa. User code goes to the stage

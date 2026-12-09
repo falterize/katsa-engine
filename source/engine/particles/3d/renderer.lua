@@ -13,7 +13,7 @@ local format = {
     { 'VertexColor', 'float', 4 },
 }
 local corners = require('./basis').corners
-local Sequence = require('../../animation.sequence')
+local Sequence = require('../../animation.clips.sequence')
 
 local function sample(emitter, key, t, out)
     local ramp = emitter.lifetimeRamp

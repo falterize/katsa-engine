@@ -3,7 +3,7 @@
 local Tests = {}
 
 function Tests.run(tester)
-    local InputMap = dofile('source/engine/input/inputMap.lua')
+    local InputMap = require('source.engine.input.inputMap')
     local map = InputMap.new({ jump = { 'key:space', 'pad:a' }, left = { 'a', 'axis:leftx.left' } })
     map:addAction('right', { InputMap.event.key('D'), InputMap.event.axis('leftx', 'right') })
 
@@ -230,7 +230,7 @@ function Tests.run(tester)
         whole:contains(wheel) and part:contains(wheel) and not whole:contains(other),
         'a detector on a Node3D covers the meshes below it'
     )
-    local Picking = require('source.engine.world.picking')
+    local Picking = require('source.engine.world.simulation.picking')
     part.priority = 5
     tester:check(
         whole.priority == 0 and Picking.before(part, whole) and not Picking.before(whole, part),

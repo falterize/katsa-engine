@@ -1,6 +1,6 @@
 local ipairs = require('../../math.array').ipairs
-local Sequence = require('../../animation.sequence')
-local Copy = require('../../animation.bindings').copy
+local Sequence = require('../../animation.clips.sequence')
+local Copy = require('../../animation.clips.bindings').copy
 
 local Model = {}
 

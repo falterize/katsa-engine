@@ -1,5 +1,5 @@
 return function(T)
-    local Data = require('source.katsa.core.data')
+    local Data = require('source.katsa.core.files.data')
     local function hex(text)
         return Data.encode('hex', text)
     end
@@ -22,7 +22,7 @@ return function(T)
     T.check(Data.newByteData('abc'):getString() == 'abc', 'ByteData keeps its contents')
 
     -- The platform save path ends with the identity; changing identity later must not nest it.
-    local FS = require('source.katsa.core.filesystem')
+    local FS = require('source.katsa.core.files.filesystem')
     local oldIdentity, oldDir = FS.getIdentity(), FS.getSaveDirectory()
     FS.setIdentity('demo')
     FS.setSaveDirectory('/data/Katsa/demo')

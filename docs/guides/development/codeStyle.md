@@ -36,7 +36,7 @@ Project-owned C uses the checked-in `.clang-format` (four spaces, 100 columns); 
 
 Split a module by responsibility before it passes about 400 lines; `tools/testing/checkStyle.py` fails any module above 700. A package keeps an `init.lua` that only assembles its parts, and each part owns one category (for example `source/katsa/graphics/{state,transform,color,renderState,canvas,batch,draw,primitives,text,frame}.lua` and `source/katsa/physics/{binding,scale,registry,errors,object,shape,fixture,body,contact,world,joint,jointProperties}.lua`).
 
-* Shared mutable state lives in one module (`graphics/state.lua`); category modules read it from there instead of passing upvalues around. GL bindings that exist only after context creation arrive through `State.onSetup`.
+* Shared mutable state lives in one module (`graphics/gl/state.lua`); category modules read it from there instead of passing upvalues around. GL bindings that exist only after context creation arrive through `State.onSetup`.
 * Helpers needed by several parts are exported from their owner (`Batch.addQuad`, `Canvas.markTargetsDirty`) rather than duplicated. Repeated class boilerplate (`type`, `typeOf`, `release`) comes from a shared helper (`physics/object.lua`).
 * Public constructors are named `new*`; the package `init.lua` copies them into the public table.
 

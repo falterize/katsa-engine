@@ -3,7 +3,7 @@
 -- (user32) and a balloon in the notification area (Shell_NotifyIconW).
 local ffi = require('ffi')
 local Filters = require('./filters')
-local utf8 = require('../core.utf8')
+local utf8 = require('../core.native.utf8')
 
 local Windows = {}
 

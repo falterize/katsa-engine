@@ -25,7 +25,7 @@ function Manager.new(options)
         resources = resources,
         data = Data.new(),
         audio = Audio.new({ clock = clock, resources = resources:scope() }),
-        -- Project-wide named actions (see input/inputMap.lua); scenes read and extend it.
+        -- Project-wide named actions (see input/inputMap/); scenes read and extend it.
         inputMap = require('source.engine.input.inputMap').new(),
     }, Manager)
     -- Development aid (see debug/hotReload.lua); `options.hotReload` carries its settings.

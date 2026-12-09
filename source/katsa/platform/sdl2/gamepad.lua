@@ -82,7 +82,7 @@ return function(Platform)
         self.pads = {}
         self.padOrder = {} -- instance ids, oldest connection first
         if self.sdl.SDL_InitSubSystem(INIT_GAMECONTROLLER) ~= 0 then
-            require('source.katsa.core.log').write(
+            require('source.katsa.core.system.log').write(
                 'warn',
                 'Game controllers are unavailable: ' .. ffi.string(self.sdl.SDL_GetError()),
                 'input',

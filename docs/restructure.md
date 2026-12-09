@@ -163,17 +163,17 @@ Already self-contained (`plugin.lua`, `nodes/`). Only the layout is made uniform
 
 ## Order and progress
 
-- [x] 0. Tools (`moveModule`, `checkRequires`); the dead-module report from a full test run is still to do
+- [x] 0. Tools (`moveModule`, `checkRequires`, `deadModules` fed by `KATSA_LOADED_MODULES`)
 - [x] 1a. `source/runtime`, `devtools/{navigation,editor}`, F4 menu moved to examples `game/runtime/`; `overlay` in `engine/debug`; `engine/scenes/startup.lua`; `conf.lua` `startup` (done, suites green)
 - [x] 1b. `Game` without `controls`, `Overlays`, UP/DOWN buttons and the default pause menu: modules `overlays`, `touchControls`, `freeCamera`, `pauseMenu` that scenes list; done with step 2 (suites green, 47 scenes smoke-tested)
-- [~] 2. `engine/input`: joystick, camera, actions, gamepad walking out and `pointers/` folder (done); `inputMap` split is part of step 10
+- [x] 2. `engine/input`: joystick, camera, actions, gamepad walking out, `pointers/` folder and the `inputMap/` split
 - [x] 3. `engine/core` and `engine/actors`
 - [x] 4. `engine/scenes` (moved into `startup/`, `package/`, `runtime/`; the `bootstrap` and `windowHost` splits are part of step 10)
 - [x] 5. `engine/debug` (`log/`, `console/`, `profile/`, `crash/`; the `profiler` split is part of step 10)
-- [ ] 6. `engine/net`
-- [ ] 7. `engine/animation`, `engine/world`, `engine/ui`, `engine/import`, `engine/composition`
-- [ ] 8. `katsa/core`
-- [ ] 9. `katsa/graphics`
+- [x] 6. `engine/net` (`wire/`, `link/`, `rpc/`, `server/`, `client/`, `replication/`)
+- [x] 7. `engine/animation`, `engine/world`, `engine/ui`, `engine/import`, `engine/composition`
+- [x] 8. `katsa/core` (`system`, `input`, `files`, `compression`, `native`, `window`)
+- [x] 9. `katsa/graphics` (`gl`, `shader`, `objects`, `draw`)
 - [ ] 10. Large-file splits (`inputMap`, `windowNode`, `windowHost`, `bootstrap`, `profiler`,
       `sdl2`, `font`, `mesh`, `texture`, `shader`)
 - [ ] 11. `plugins` layout, docs, changelog, diagrams

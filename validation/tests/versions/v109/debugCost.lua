@@ -67,7 +67,7 @@ function Tests:update() end
 -- One measured stretch of frames in the current state of the scene.
 function Tests:run(host, label)
     local update, draw, submit, calls, finish = 0, 0, 0, 0, 0
-    local gl = require('source.katsa.graphics.core').gl
+    local gl = require('source.katsa.graphics.gl.core').gl
     local stats = host.renderer and host.renderer.stats
     for frame = 1, WARMUP + self.frames do
         local a = katsa.timer.getTime()

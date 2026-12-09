@@ -1,7 +1,7 @@
 -- AnimationTree graphs (Blend1D/2D, TimeScale, StateMachine) on a fake Animator, and clip
 -- retargeting between skeletons with different rest poses and bone names.
 local Tree = require('source.engine.animation.tree')
-local Retarget = require('source.engine.animation.retarget')
+local Retarget = require('source.engine.animation.clips.retarget')
 local Schema = require('source.engine.editor.inspectors.schema')
 
 local Tests = {}

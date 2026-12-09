@@ -26,7 +26,7 @@ function Tests:draw()
         self.host:load()
         local scene = self.host
         self.scene = scene
-        local Sequence = require('source.engine.animation.sequence')
+        local Sequence = require('source.engine.animation.clips.sequence')
         local ramp = scene.world:create('Ramp', {
             mode = 'Animated',
             playbackTime = 4,

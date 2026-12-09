@@ -132,7 +132,7 @@ local function mixer(test)
 end
 
 local function lights(test)
-    local Lights, reference = require('source.engine.world.lights'), fixture('lights')
+    local Lights, reference = require('source.engine.world.rendering.lights'), fixture('lights')
     local V, C = require('source.engine.math.vector3'), require('source.engine.math.color')
 
     local function world()

@@ -141,7 +141,7 @@ function Sim.step(system, e, dt)
             if e.offscreenBehavior == 'Pause' then
                 local visibility = system:visibility()
                 local size = p.size
-                    * require('source.engine.animation.sequence').evaluate(
+                    * require('source.engine.animation.clips.sequence').evaluate(
                         e.lifetimeRamp.bindings.size,
                         p.age / p.life,
                         e.lifetimeRamp.interpolation

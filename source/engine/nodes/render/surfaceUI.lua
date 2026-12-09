@@ -17,7 +17,7 @@ function Class.mount(world, properties, parent)
     properties.className = 'SurfaceUI'
     properties.parent = parent
     properties.face = properties.face or 'Front'
-    require('source.engine.world.surfaces.faces').validate(properties.face)
+    require('source.engine.world.rendering.surfaces.faces').validate(properties.face)
     properties.size = properties.size or { 1, 0, 1, 0 }
     properties.sizeMode = 'World3D'
     properties.canvasSize = properties.canvasSize or { 512, 256 }
@@ -28,11 +28,11 @@ end
 
 function Class:update(world, camera)
     self:resolveCanvas(camera)
-    require('source.engine.world.surfaces.faces').update(self, camera)
+    require('source.engine.world.rendering.surfaces.faces').update(self, camera)
 end
 
 function Class:localPoint(x, y)
-    return require('source.engine.world.surfaces.faces').point(self, self._camera, x, y)
+    return require('source.engine.world.rendering.surfaces.faces').point(self, self._camera, x, y)
 end
 
 function Class:hit(world, camera, x, y)

@@ -74,7 +74,7 @@ client:remote('Buy'):request(function(success, status) end, 'nitro')
 Arguments may be nil, booleans, numbers, strings and tables with string keys or arrays. Never trust
 client arguments: validate them in the server handler.
 
-Both ends read untrusted bytes, so both run every message through `net/guard.lua`. Data that
+Both ends read untrusted bytes, so both run every message through `net/link/guard.lua`. Data that
 breaks the wire format (truncated, a value nested deeper than 32 levels, an unknown tag) is logged
 as a warning and dropped; the receiver keeps running. Every such message adds to the sender's fault
 score, which falls by one per two seconds. Reaching 8 disconnects the player with `Too many

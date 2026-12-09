@@ -18,7 +18,7 @@ end
 function Class.mount(world, properties, parent)
     local node = Node.new('Button3D', properties, parent)
     node._world = world
-    require('source.engine.world.surfaces.support').initialize(node, node._requestedAdornee)
+    require('source.engine.world.rendering.surfaces.support').initialize(node, node._requestedAdornee)
     node._requestedAdornee = nil
     world.buttons3D = world.buttons3D or {}
     world._button3DCount = (world._button3DCount or 0) + 1
@@ -32,7 +32,7 @@ end
 
 function Class:setAdornee(node)
     assert(node == nil or node:isA('Node3D'), 'Button3D Adornee must be a Node3D')
-    return require('source.engine.world.surfaces.support').set(self, node)
+    return require('source.engine.world.rendering.surfaces.support').set(self, node)
 end
 
 function Class:getTarget()

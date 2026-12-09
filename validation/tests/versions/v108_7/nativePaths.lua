@@ -3,7 +3,7 @@
 local Module = {}
 
 function Module.run(self)
-    local Native = require('source.katsa.core.native')
+    local Native = require('source.katsa.core.native.native')
     local source = Native.paths.Katsa
     local bytes = source and katsa.filesystem.read(source)
     if not bytes then

@@ -53,7 +53,7 @@ function Module.run(self)
         #lengthened == 1 and lengthened[1] < 1.4,
         'releasing past the end lengthens the animation once'
     )
-    local Timeline = require('source.engine.animation.rampTimeline')
+    local Timeline = require('source.engine.animation.ramp.rampTimeline')
     local ramp = {
         mode = 'Animated',
         playbackTime = 1,

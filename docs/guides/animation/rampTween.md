@@ -44,7 +44,7 @@ local data = {
     { time = 1, value = 1, incoming = { 0.8, 1 } },
 }
 local easing = world:create('Ramp', { points = data }, object)
-local Tween = require('source.engine.animation.tween')
+local Tween = require('source.engine.animation.values.tween')
 local track = Tween.new(object, {
     playbackTime = 1.5,
     ramp = easing,

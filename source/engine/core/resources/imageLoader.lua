@@ -12,7 +12,7 @@ local DecodeLoader = require('source.engine.core.resources.decodeLoader')
 
 local SCRIPT = [[
 local ffi = require('ffi')
-local nativeLib = require('source.katsa.core.nativeLib')
+local nativeLib = require('source.katsa.core.native.nativeLib')
 local SharedArray = require('source.katsa.thread.sharedArray')
 Actor.on('decode', function(bytes)
     local pixels, width, height = nativeLib.decodeImage(bytes)

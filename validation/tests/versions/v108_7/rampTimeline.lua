@@ -1,7 +1,7 @@
 -- Ramp keyframes in seconds: tracks stay normalized, the duration rescales them so each point
 -- keeps its second, and the last point decides when the animation ends.
-local Timeline = require('source.engine.animation.rampTimeline')
-local Sequence = require('source.engine.animation.sequence')
+local Timeline = require('source.engine.animation.ramp.rampTimeline')
+local Sequence = require('source.engine.animation.clips.sequence')
 
 local Module = {}
 

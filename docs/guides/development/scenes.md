@@ -471,7 +471,7 @@ local Nav = require('./nodes.navMap3D')       -- subfolder: nodes/navMap3D.lua
 - The caller is found from its file, so never tail-call it: write `return (require('./part'))`.
 - Plugin manifests use the same form for their modules (`nodes = { NavMap3D = './nodes.navMap3D' }`),
   relative to the plugin folder.
-- Implementation: `source/katsa/core/relativeRequire.lua`, installed over `require` by the host
+- Implementation: `source/katsa/core/native/relativeRequire.lua`, installed over `require` by the host
   boot and by the standalone katsa test runner.
 
 

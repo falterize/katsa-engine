@@ -69,7 +69,7 @@ function BlendShapes.resplit(state, owner, batches, pieces)
             table.remove(state.draws, i)
         end
     end
-    local MorphTargets = require('source.engine.import.gltf.morphTargets')
+    local MorphTargets = require('source.engine.import.formats.gltf.morphTargets')
     local function add(object, geometry, morph)
         object.blendShapes = state
         state.draws[#state.draws + 1] = {

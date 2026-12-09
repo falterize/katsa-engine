@@ -11,7 +11,7 @@ function Physics2D.new(options)
     options = options or {}
     local units = options.unitsPerMeter or options.units or 64
     assert(type(units) == 'number' and units > 0 and units < math.huge, 'Invalid 2D units')
-    local gravity = require('source.engine.world.gravity').options(options, 2, { 0, -9.81 * units })
+    local gravity = require('source.engine.world.simulation.gravity').options(options, 2, { 0, -9.81 * units })
     -- Do not change katsa.physics.setMeter: that global also affects other worlds.
     local factor = katsa.physics.getMeter() / units
     local self = setmetatable({
@@ -135,7 +135,7 @@ function Physics2D:setGravity(x, y)
         end
     end
     self.gravity[1], self.gravity[2] = x, y
-    require('source.engine.world.gravity').read(self, x, y)
+    require('source.engine.world.simulation.gravity').read(self, x, y)
 end
 
 function Physics2D:getGravity()

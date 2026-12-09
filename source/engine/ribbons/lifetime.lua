@@ -1,7 +1,7 @@
 -- Ramp bindings of a ribbon. The coordinate t runs 0..1 along a Beam3D (attachment0 to attachment1)
 -- and over the age of a point in a Trail3D (0 = newest, 1 = lifetime). Authored in the child Ramp
 -- node named RibbonRamp, exactly like the particle LifetimeRamp.
-local Sequence = require('../animation.sequence')
+local Sequence = require('../animation.clips.sequence')
 
 local Lifetime = {}
 

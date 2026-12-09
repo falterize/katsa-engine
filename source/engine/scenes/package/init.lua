@@ -2,7 +2,7 @@ local Paths = require('source.engine.scenes.package.paths')
 local Archive = require('source.engine.scenes.package.archive')
 local Layout = require('source.engine.scenes.package.layout')
 
-local Relative = require('source.katsa.core.relativeRequire')
+local Relative = require('source.katsa.core.native.relativeRequire')
 
 local Package = {}
 Package.__index = Package
@@ -68,7 +68,7 @@ local function mountFolder(source)
     if type(source) ~= 'string' or inside and virtual then
         return source
     end
-    local kind = require('source.katsa.core.nativeLib').stat(source)
+    local kind = require('source.katsa.core.native.nativeLib').stat(source)
     if kind ~= 'directory' then
         local _, virtualFile = pcall(katsa.filesystem.getInfo, source, 'file')
         assert(kind or virtualFile, 'Cannot find the scene: ' .. source)

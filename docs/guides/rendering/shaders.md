@@ -542,7 +542,7 @@ assets/shaders/engine/
 
 * **Templates** are dialect GLSL (`vec4 position(...)`, `vec4 effect(...)`, `attribute`, `varying`,
   `extern`, `#ifdef STAGE_VERTEX` / `STAGE_PIXEL`), translated for GLSL 330 core and GLSL ES 300 by
-  `source/katsa/graphics/shaderTranslator.lua`.
+  `source/katsa/graphics/shader/shaderTranslator.lua`.
 * **Composer directives** in templates: `#include "path"`, `#specialize <type> <name>` (a `uniform` in the
   general program, a `const` when `options.constants` has a value: this is how variants drop unused
   branches and uniforms), and `#user_code` (the user shaders' uniforms, helpers and wrapped entry points).

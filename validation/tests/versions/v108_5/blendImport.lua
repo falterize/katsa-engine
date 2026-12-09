@@ -1,7 +1,7 @@
 -- .blend import runs Blender once, caches the GLB and prefers a shipped `<file>.blend.glb`. A fake
 -- Blender executable (a shell script that copies a fixture GLB) stands in for the real program.
 local ffi = require('ffi')
-local Blend = require('source.engine.import.blend')
+local Blend = require('source.engine.import.formats.blend')
 local Models = require('source.engine.import.models')
 
 local Module = {}

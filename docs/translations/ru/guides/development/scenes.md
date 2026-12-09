@@ -471,7 +471,7 @@ local Nav = require('./nodes.navMap3D')       -- subfolder: nodes/navMap3D.lua
 - Вызывающий определяется по его файлу, поэтому никогда не делайте хвостовой вызов: пишите `return (require('./part'))`.
 - Манифесты плагинов используют ту же форму для своих модулей (`nodes = { NavMap3D = './nodes.navMap3D' }`)
   относительно папки плагина.
-- Реализация: `source/katsa/core/relativeRequire.lua`, устанавливается поверх `require` загрузкой
+- Реализация: `source/katsa/core/native/relativeRequire.lua`, устанавливается поверх `require` загрузкой
   хоста и автономным запускателем тестов katsa.
 
 

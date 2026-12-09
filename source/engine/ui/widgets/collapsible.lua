@@ -18,7 +18,7 @@ function Collapsible.create(scene, panel, title, position, options)
         maxTextSize = 15,
         zIndex = (panel.zIndex or 0) + 1,
         backgroundColor = { 0.09, 0.2, 0.29 },
-        radius = require('source.engine.ui.theme').corner,
+        radius = require('source.engine.ui.style.theme').corner,
     }, parent)
     toggle:connect('press', function()
         expanded = not expanded

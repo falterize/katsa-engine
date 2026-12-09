@@ -31,7 +31,7 @@ end
 
 -- A path the decoders can open: a real file as it is, otherwise a copy in the save directory.
 function Player.resolveFile(path)
-    local Native = require('source.katsa.core.nativeLib')
+    local Native = require('source.katsa.core.native.nativeLib')
     if Native.stat(path) == 'file' then
         return path
     end

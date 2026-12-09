@@ -1,6 +1,6 @@
 -- Level editor pure logic: the ZIP writer against the engine's own reader, the location format,
 -- the snap and drag math and the undo stack. None of it needs a window.
-local Archive = require('source.katsa.core.archive')
+local Archive = require('source.katsa.core.files.archive')
 local Crc32 = require('game.scenes.levelEditor.scripts.io.crc32')
 local Format = require('game.scenes.levelEditor.scripts.io.locationFormat')
 local LuaText = require('game.scenes.levelEditor.scripts.io.luaText')

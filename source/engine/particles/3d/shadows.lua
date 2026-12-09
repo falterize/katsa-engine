@@ -1,7 +1,7 @@
 local ipairs = require('../../math.array').ipairs
 -- Bounded alpha-tested sprite geometry shares the ordinary shadow atlas.
 local M = require('../../math.math3d')
-local Sequence = require('../../animation.sequence')
+local Sequence = require('../../animation.clips.sequence')
 local CasterProxy = require('../../graphics.shadows.casterProxy')
 local Image = require('../../components.media.image')
 
