@@ -165,8 +165,8 @@ Already self-contained (`plugin.lua`, `nodes/`). Only the layout is made uniform
 
 - [x] 0. Tools (`moveModule`, `checkRequires`); the dead-module report from a full test run is still to do
 - [x] 1a. `source/runtime`, `devtools/{navigation,editor}`, F4 menu moved to examples `game/runtime/`; `overlay` in `engine/debug`; `engine/scenes/startup.lua`; `conf.lua` `startup` (done, suites green)
-- [ ] 1b. `Game` without `controls`, `Overlays`, UP/DOWN buttons and the default pause menu: modules `overlays`, `touchControls`, `freeCamera`, `pauseMenu` that scenes list; together with step 2
-- [ ] 2. `engine/input` (joystick, camera, actions out; `pointers/`, `inputMap` split)
+- [x] 1b. `Game` without `controls`, `Overlays`, UP/DOWN buttons and the default pause menu: modules `overlays`, `touchControls`, `freeCamera`, `pauseMenu` that scenes list; done with step 2 (suites green, 47 scenes smoke-tested)
+- [~] 2. `engine/input`: joystick, camera, actions, gamepad walking out (done); `pointers/` folder and `inputMap` split still to do
 - [ ] 3. `engine/core` and `engine/actors`
 - [ ] 4. `engine/scenes`
 - [ ] 5. `engine/debug`
