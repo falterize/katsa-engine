@@ -431,7 +431,8 @@ function Tests:draw()
                 host.input.runToggled = sprint
                 local streak, landed = 0, false
                 for _ = 1, 360 do
-                    session:update(1 / 60)
+                    session:updateNetwork(1 / 60)
+                    session:updateGameplay(1 / 60)
                     if walker.fsm.name == 'fall' then
                         streak = landed and streak + 1 or streak
                     else
@@ -468,7 +469,8 @@ function Tests:draw()
         local startX = 0 -- where the walker was placed
         for _ = 1, 150 do
             platform.physics:setVelocity({ 3, 0, 0 })
-            session:update(1 / 60)
+            session:updateNetwork(1 / 60)
+            session:updateGameplay(1 / 60)
         end
         local carried = walker.model.x - startX
         local platformMoved = platform.position[1]

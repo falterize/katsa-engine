@@ -108,33 +108,29 @@ end
 
 function Host:update(dt, realDt)
     local started = katsa.timer.getTime()
-    local sceneDt = dt
-    local wallDt = realDt or sceneDt
+    local wallDt = realDt or dt
     self.world.frameRealDelta = wallDt
-    dt = require('source.engine.world.clock').delta(self.world._node, dt)
     self.time:begin(dt, wallDt)
     if self.focused == false then
-        -- An unfocused window runs only the scene's own hooks; the engine's input, camera and audio
-        -- work waits. The hooks decide what to skip with `scene.focused`.
-        self.lifecycle.update2D(self.state, sceneDt)
+        -- An unfocused window runs only the scene's `update`; the engine's HUD, input, camera and
+        -- audio work waits. The hook decides what to skip with `scene.focused`.
         self.lifecycle.update(self.state, dt)
-        self.lifecycle.update3D(self.state, dt)
         return
     end
     self.time:advance()
-    self._ui:update(wallDt, sceneDt)
+    -- The engine's own per-world clocks: the 3D world scales input and cameras itself.
+    local worldDt = self.time:scaled(self.world._node)
+    self._ui:update(wallDt, dt)
     self:updateBillboards(wallDt)
-    self.lifecycle.update2D(self.state, sceneDt)
-    self.input:update(dt)
+    self.input:update(worldDt)
     self.input.actions:updateMove(0, 0, 0, 0)
     self.lifecycle.update(self.state, dt)
-    self.lifecycle.update3D(self.state, dt)
-    self.world:updateCameras(dt)
+    self.world:updateCameras(worldDt)
     if self.camera then
         self.camera:update(katsa.graphics.getDimensions())
     end
     self.audio:update(self.camera)
-    self:emit('update', realDt or dt)
+    self:emit('update', wallDt)
     self.updateMilliseconds = (katsa.timer.getTime() - started) * 1000
 end
 
@@ -147,6 +143,9 @@ function Host:draw()
         katsa.graphics.clear(0.03, 0.04, 0.06, 1)
         self._ui.backgroundCanvas = nil
         self._ui.backgroundRenderer = nil
+    end
+    if self.lifecycle.draw then
+        self.lifecycle.draw(self.state)
     end
     self:emit('beforeUI')
     local started = katsa.timer.getTime()

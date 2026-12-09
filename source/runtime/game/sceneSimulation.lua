@@ -58,23 +58,19 @@ function Game:update(dt, realDt)
     local uiDt = realDt or dt
     -- Wall-clock frame time for throttles (Animator.poseRate) that must not slow with TimeScale.
     self.world.frameRealDelta = uiDt
-    dt = require('source.engine.world.clock').delta(self.world._node, dt)
-    self.time:begin(dt, uiDt)
+    self.time:begin(sceneDt, uiDt)
     if self.focused == false then
-        -- An unfocused window runs only the scene's own hooks; the engine's input, camera and audio
-        -- work waits. The hooks decide what to skip with `scene.focused`.
+        -- An unfocused window runs only the scene's `update`; the engine's HUD, input, camera and
+        -- audio work waits. The hook decides what to skip with `scene.focused`.
         if self.lifecycle then
-            self.lifecycle.update2D(self.demo, sceneDt)
-            self.lifecycle.update(self.demo, dt)
-            self.lifecycle.update3D(self.demo, dt)
+            self.lifecycle.update(self.demo, sceneDt)
         end
         return
     end
+    -- The 3D world's own clock for the engine's input, camera and audio work.
+    dt = self.time:scaled(self.world._node)
     self._ui:update(uiDt, sceneDt)
     self:updateBillboards(uiDt)
-    if self.lifecycle then
-        self.lifecycle.update2D(self.demo, sceneDt)
-    end
     self.time:advance()
     self:emit('update', realDt or dt)
     local inputStamp = profiler:begin()
@@ -82,8 +78,7 @@ function Game:update(dt, realDt)
     profiler:finish('Input', inputStamp)
     local nodesStamp = profiler:begin()
     if self.lifecycle then
-        self.lifecycle.update(self.demo, dt)
-        self.lifecycle.update3D(self.demo, dt)
+        self.lifecycle.update(self.demo, sceneDt)
     else
         if self.demo and self.demo.update then
             self.demo:update(dt)

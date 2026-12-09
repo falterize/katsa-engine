@@ -32,7 +32,7 @@ scene.audio:play('assets/audio/effects/hit.wav', { position = { 4, 0, 2 }, maxDi
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 13, Notes and limits · page 6 of 10
+**Katsa book** · chapter 13, Notes and limits · page 7 of 11
 
 [← Windows: transparency and extra OS windows](../katsa/windows.md) · [Contents](../../book/README.md) · [Code conventions →](codeStyle.md)
 <!-- /book:nav -->

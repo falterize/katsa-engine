@@ -27,7 +27,7 @@ MyGame/
       scenes/start/
         conf.lua                  engine settings: node types, plugins
         menu-settings.lua         id, title, tags for menus and launchers
-        main.lua                  create/update/update3D/update2D/destroy only
+        main.lua                  create/update/destroy only
         assets/                   models/textures/audio/shaders/fonts
         nodes/                    scene-specific custom node modules
         systems/simulation.lua    optional simulation and cube behavior

@@ -239,7 +239,8 @@ manager:pop()                      -- back to the scene below
 
     [Данные сцены: папки и файлы](guides/development/persistence.md)  
     [Данные сохранений](guides/development/saveData.md)  
-    [Фокус окна и масштаб времени](guides/development/focus.md)  
+    [Цикл кадра и время кадра](guides/development/frameLoop.md)  
+    [Фокус окна](guides/development/focus.md)  
 
 </div>
 

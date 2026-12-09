@@ -377,7 +377,7 @@ The geometry lives in `source/katsa/platform/contentScale.lua` (no GL), the draw
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 13, Notes and limits · page 5 of 10
+**Katsa book** · chapter 13, Notes and limits · page 6 of 11
 
 [← katsa runtime layer](platform.md) · [Contents](../../book/README.md) · [Public libraries →](../development/libraries.md)
 <!-- /book:nav -->

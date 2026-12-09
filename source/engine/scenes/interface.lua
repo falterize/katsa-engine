@@ -63,14 +63,14 @@ function Interface:update(dt, realDt)
     if self.focused then
         state.root:find('World3D/World2D'):update(wallDt, wallDt)
     end
-    self.lifecycle.update2D(state, dt)
     self.lifecycle.update(state, dt)
-    self.lifecycle.update3D(state, dt)
 end
 
 function Interface:draw()
     local state = self.state
-    if state.draw then
+    if self.lifecycle.draw then
+        self.lifecycle.draw(state)
+    elseif state.draw then
         state:draw()
     else
         state.root:find('World3D/World2D'):draw()

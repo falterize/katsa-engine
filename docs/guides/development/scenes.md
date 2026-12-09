@@ -124,7 +124,7 @@ them under each scene title and filters by them: the search box matches title, i
 Tags chooser keeps the scenes that have every selected tag. A scene without `tags` shows its old `category`
 as its only tag. Filtering lives in `game/sceneTags.lua`.
 
-The category folders are a convention, not a requirement (empty folders are lost by Git and GitHub ZIPs); `main.lua` must export the five lifecycle hooks `create`, `update`, `update3D`, `update2D` and `destroy`.
+The category folders are a convention, not a requirement (empty folders are lost by Git and GitHub ZIPs); `main.lua` must export the three lifecycle hooks `create`, `update` and `destroy` (`focus` and `draw` are optional).
 
 `version` (optional) is the engine version the scene was made for, written like `Version.release` in
 `source/engine/core/version.lua` (now `1.0.9a`: `MAJOR.MINOR.PATCH` plus `a` alpha, `b` beta or `rc`;
@@ -146,13 +146,14 @@ fallback. Stats reports the actual solver. `kind = 'interface'` selects the came
 | Hook | Responsibility |
 | --- | --- |
 | `create(scene, context)` | Construct and return state; call private builders; discover and register systems |
-| `update(state, dt)` | Dispatch general system updates |
-| `update3D(state, dt)` | Dispatch gameplay, physics, animation and 3D node updates |
-| `update2D(state, dt)` | Dispatch 2D systems (the engine has already updated the World2D and billboard UI) |
+| `update(state, dt)` | Every frame, also without the window focus: dispatch the phases of `scene.systems` and decide what runs unfocused |
 | `destroy(state)` | Release systems and scene-specific state |
 | `focus(state, focused)` | Optional: the window gained or lost focus (see [Window focus](focus.md)) |
+| `draw(state)` | Optional: own drawing between the 3D scene and the UI |
 
-The hooks run every frame, also while the window is unfocused: read `scene.focused` to decide what to skip. Keep a hosted server outside that check.
+`update3D` and `update2D` are no longer hooks: they are *phases of the systems* (`systems:update3D(dt)`,
+`systems:update2D(dt)`) that `update` dispatches. The full description of one frame, `scene.time` and
+the clocks of the 2D and 3D worlds is in [The frame loop and frame times](frameLoop.md).
 
 Use the working `game/scenes/physics/main.lua` as a starting point. It calls
 `scripts.content.new(scene)` for construction, `scene:preparePresentation()` for
@@ -163,22 +164,10 @@ public helper hooks to `main.lua`. Builders belong in categorized `scripts` modu
 A gameplay host supplies `world`, `camera`, `resources`, `audio`, `ui`, `systems`,
 `settings` and `package`. The instance returned by `create` becomes `scene.demo`.
 
-The gameplay frame order is 2D UI, input, general update, 3D update, camera/audio,
-then rendering. General/3D updates use scaled simulation time; UI uses the
-unscaled frame delta. The host updates the scene's World2D and the billboard UI itself, then invokes all update hooks once; `main.lua` only dispatches to `systems`.
-
-### Frame times: `scene.time`
-
-Every hook receives `dt`; the wall-clock time comes from the scene, so no hook takes a second delta:
-
-| Field | Meaning |
-| --- | --- |
-| `scene.time.delta` | simulation delta of this frame (application time scale, pause and the world's TimeScale; the `dt` of `update` and `update3D`) |
-| `scene.time.unscaledDelta` | wall-clock delta, for what must not slow down (network timeouts, UI motion, voice capture) |
-| `scene.time.elapsed` | accumulated simulation time (a number that used to be `scene.time`) |
-| `scene.time.unscaledElapsed` | accumulated wall-clock time |
-
-`update2D(state, dt)` gets the application-scaled delta before the owning world's TimeScale; each World2D applies its own.
+The gameplay frame order is: the engine updates the World2D (HUD, scrolling, 2D physics unless the scene
+steps it) and the billboard UI, then input, then the scene's `update`, then cameras and audio, then
+rendering. `main.lua` only dispatches to `systems`; `scene.time` holds the frame times (see
+[The frame loop and frame times](frameLoop.md)).
 
 The example `systems/simulation.lua` owns the existing content update and world
 update. Physics already has an internal fixed-step accumulator: do not add a

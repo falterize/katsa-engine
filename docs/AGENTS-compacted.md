@@ -43,7 +43,7 @@ Read this first after a context reset; read `AGENTS.md` for anything it does not
 ## Prefabs in one screen
 
 - `world.prefabs:load(src[, { name = }])` → handle `:instantiate(props, parent)`; `src` = folder, archive, FileData, `scene://prefabs/x`. A copy is a `Node3D` holding what the scene's World3D built; its World2D becomes `Copy/World2D`.
-- Scene `main.lua`: `Prefab.define(build, hooks)`; hooks `create/update/update2D/update3D/destroy` + `systems/` run per copy; `scene.world` is a `WorldView` (spatial nodes under the copy, UI/2D into the copy's World2D, resource strings rewritten).
+- Scene `main.lua`: `Prefab.define(build, hooks)`; hooks `create/update/destroy` + `systems/` run per copy; `scene.world` is a `WorldView` (spatial nodes under the copy, UI/2D into the copy's World2D, resource strings rewritten).
 - Paths: `scene://` (also `./`) = this prefab; `../scene://` = the scene that loaded it; `<id>://` or `{ name = }` = a loaded prefab's assets from anywhere in the world (explicit names strict, default names best-effort, `scene`/`shared` reserved). Strings assigned later to an existing node are not rewritten.
 - Reference scene: `replicationLab` (`assets/prefabs/{avatar,player,maps}`). Docs: `docs/guides/development/prefabs.md`.
 

@@ -18,7 +18,7 @@ rotation preference. Press F3 to inspect Stats and export recent metric history.
 - Run `katsa . --smoke-test` for ten startup/render frames.
 - Build a `.katsa` with `python tools/build/packageProject.py --output dist`.
 
-Scene hooks are `create`, `update`, `update3D`, `update2D`, and `destroy`. Systems
+Scene hooks are `create`, `update` and `destroy` (`focus` and `draw` are optional). Systems
 are discovered and ordered by the scene's own `main.lua`. A disabled system does
 not update; the host does not run hidden simulation steps. Saving nodes, native
 objects, functions or an entire live scene is not supported by the data-save API.

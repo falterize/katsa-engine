@@ -267,6 +267,7 @@
       "pages": [
         "docs/guides/development/persistence.md",
         "docs/guides/development/saveData.md",
+        "docs/guides/development/frameLoop.md",
         "docs/guides/development/focus.md",
         "docs/guides/katsa/platform.md",
         "docs/guides/katsa/windows.md",

@@ -7,6 +7,9 @@ function Game:draw()
         -- A scene can set `clearColor` (alpha 0 shows the desktop through a transparent window).
         local clear = self.clearColor or { 0.03, 0.04, 0.06, 1 }
         katsa.graphics.clear(clear[1], clear[2], clear[3], clear[4])
+        if self.lifecycle and self.lifecycle.draw then
+            self.lifecycle.draw(self.demo)
+        end
         self:emit('beforeUI')
         self._ui:draw()
         require('source.engine.graphics.debug.orientation').draw(self)
@@ -26,6 +29,9 @@ function Game:draw()
             self.time.elapsed,
             3
         )
+    end
+    if self.lifecycle and self.lifecycle.draw then
+        self.lifecycle.draw(self.demo)
     end
     self:emit('beforeUI')
     self.input:draw()

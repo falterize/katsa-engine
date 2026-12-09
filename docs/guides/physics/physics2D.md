@@ -220,8 +220,14 @@ unchanged fixtures. Polygon, image, edge and chain authoring is covered in the
 The common scene main pattern is the following; `UI:update(realDelta, simulationDelta)` is called by the engine each focused frame:
 
 ```lua
-function Scene.update2D(state, dt)
-    state.scene.systems:update2D(dt)   -- the engine has already updated the World2D
+function Scene.update(state, dt)
+    local scene = state.scene
+    local dt3D = scene.time:scaled(state.world3D)
+    scene.systems:update(dt3D)
+    if scene.focused then
+        scene.systems:update3D(dt3D)
+        scene.systems:update2D(dt) -- the plain delta: each World2D applies its own timeScale
+    end
 end
 ```
 
@@ -229,7 +235,7 @@ end
 once, while retaining separate wall time for widgets. The second argument is
 the application simulation delta before the owning World3D time scale. World2D applies its own timeScale; zero freezes physics. If
 omitted, the first argument is used with World2D.timeScale. `physics.paused = true`
-pauses only that physical world. Existing scene mains pass both deltas.
+pauses only that physical world. The engine passes both deltas.
 
 <!-- diagram:simulationStep -->
 <p align="center"><picture>

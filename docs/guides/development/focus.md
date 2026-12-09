@@ -1,78 +1,66 @@
-# Window focus and time scale
+# Window focus
 
 A scene is *focused* while its window is in front and *unfocused* when the window is minimised or
-another application has the focus. The engine never freezes a scene on its own: `update`,
-`update3D` and `update2D` of `main.lua` are called every frame. `main.lua` only dispatches to
-`scene.systems`, and the systems decide what to run without the focus.
+another application has the focus. The engine never freezes a scene on its own: the scene's
+`update` hook is called every frame, and **the scene decides, in code, what runs without the
+focus** by reading `scene.focused` (`true` by default). The frame itself is described in
+[The frame loop and frame times](frameLoop.md).
 
 | API | Where | Effect |
 | --- | --- | --- |
-| `scene.focused` | the Host / Game / Interface object (`state.scene`) | `true` while the window has the focus; set by the scene manager, `true` by default |
-| `system.unfocused = true` | a system module instance | the system is still called while the window is unfocused (it checks `scene.focused` itself) |
+| `scene.focused` | the Host / Game / Interface object (`state.scene`) | `true` while the window has the focus; set by the scene manager |
 | `Scene.focus(state, focused)` | optional hook in `main.lua` | called when the focus changes, for every scene on the stack |
-| `systems:update('name', dt)` | `scene.systems` | runs a single system whatever the focus (also `update3D` / `update2D`) |
 
-An unfocused Host or Game runs only the lifecycle hooks (`update2D`, `update`, `update3D`, with
-the scaled `dt`); the engine updates neither the HUD, input, camera nor audio until the focus
-returns. Inside the hooks `systems:update(dt)` skips every system except those with
-`unfocused = true`, so an ordinary scene needs no focus code at all and `main.lua` stays a pure
-dispatcher:
+What the engine does itself: an unfocused scene runs only its `update` hook (with `scene.time.delta`);
+the engine's HUD, input, camera and audio work waits until the focus returns. The input state is
+reset on every change, so no key stays "held" after alt-tab. Without a `focus` hook the top scene's
+audio is paused and resumed automatically; a scene that defines the hook takes over.
+
+Nothing else is filtered: systems have no "run unfocused" flag and `scene.systems` never skips a
+phase. The scene writes the check itself, in one place:
 
 ```lua
--- scenes/<name>/main.lua
 function Scene.update(state, dt)
-    state.scene.systems:update(dt)
-end
-
-function Scene.update3D(state, dt)
-    state.scene.systems:update3D(dt)
-end
-
-function Scene.update2D(state, dt)
-    state.scene.systems:update2D(dt)
+    local scene = state.scene
+    local dt3D = scene.time:scaled(state.world3D)
+    scene.systems:update(dt3D)                 -- phase "always": runs with or without the focus
+    if scene.focused then                      -- everything below waits for the focus
+        scene.systems:update3D(dt3D)
+        scene.systems:update2D(dt)
+    end
 end
 ```
 
-Without a `focus` hook the top scene's audio is paused and resumed automatically; a scene that
-defines the hook takes over. The input state is reset on every change, so no key stays "held"
-after alt-tab.
-
-A **server must not freeze**: a hosting player who alt-tabs would stop the bot, the physics and
-every connected client. Put the network side into a system with `unfocused = true` (the
-`systems/simulation.lua` of the scene) and let it check the focus itself:
+Put work that must continue into the system's `update(dt)` and keep the rest in `update3D` and
+`update2D`. A **server must not freeze**: a hosting player who alt-tabs would stop the bot, the
+physics and every connected client, so the network side lives in `update`:
 
 ```lua
 -- scenes/<name>/systems/simulation.lua
-Simulation.unfocused = true
-
-function Simulation:update(dt)
-    if not self.state.scene.focused then
-        self.state:updateNetwork(dt)      -- unfocused: only the network side
-    end
+function Simulation:update(dt)      -- every frame, focused or not
+    self.state:serveNetwork(dt)
 end
 
-function Simulation:update3D(dt)
-    if not self.state.scene.focused then
-        return
-    end
+function Simulation:update3D(dt)    -- only while focused
     self.state.scene.world:updateNodes(dt)
 end
 ```
 
-`multiplayerCars`, `replicationLab` (server and client connection) and `windowsLab` (the orbiting
-panel windows) work this way. The old `conf.lua` key `runInBackground`, the `updateInBackground`
-hook and the debug menu toggle are gone; `runInBackground` in a `conf.lua` now fails with a
-pointer to this page.
+`multiplayerCars` (hosted server), `replicationLab` (server and client connection) and `windowsLab`
+(the orbiting panel windows) work this way. A system that needs the focus inside `update` can read
+`self.state.scene.focused` itself.
+
+The old `conf.lua` key `runInBackground`, the `updateInBackground` hook and the debug menu toggle
+are gone; `runInBackground` in a `conf.lua` now fails with a pointer to this page.
 
 ## Which delta you receive
 
-* `dt` is the *scaled* delta: real time multiplied by the scene's time scale (the
-  `World3D.TimeScale` / `timeScale` of the world, the debug menu slider and pause). Focused and
-  unfocused updates receive the same kind of value, so a host that sets TimeScale 5 sees the bot
-  move at 5x whether or not the window has focus. It is also `scene.time.delta`.
-* `scene.time.unscaledDelta` is wall-clock time, for things that must not speed up (network
-  timeouts, reconnect timers, voice capture). Hooks take no second delta; see
-  [Frame times](scenes.md) in the scene guide.
+* `dt` / `scene.time.delta` is the *application* delta: real time with the pause and the application
+  time scale applied, the same whether or not the window has focus.
+* `scene.time:scaled(world3D)` adds that world's own `TimeScale` (a host that sets TimeScale 5 sees
+  the bot move at 5x with or without focus). World2D applies its own scale inside.
+* `scene.time.unscaledDelta` is wall-clock time, for what must not speed up (network timeouts,
+  reconnect timers, voice capture).
 
 ## Physics while unfocused
 
@@ -83,13 +71,13 @@ renderer reads `physics.interpolationAlpha` and `node:getRenderWorldMatrix()` (o
 
 ## Checklist for a networked scene
 
-1. Keep the server tick and the physics step it needs in a system with `unfocused = true`.
+1. Keep the server tick and the physics step it needs in a system's `update(dt)`.
 2. Use `scene.time.unscaledDelta` for connection timers; `dt` for gameplay.
 3. Read `scene.focused` (or implement `Scene.focus`) instead of polling window state.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 13, Notes and limits · page 3 of 10
+**Katsa book** · chapter 13, Notes and limits · page 4 of 11
 
-[← Save data](saveData.md) · [Contents](../../book/README.md) · [katsa runtime layer →](../katsa/platform.md)
+[← The frame loop and frame times](frameLoop.md) · [Contents](../../book/README.md) · [katsa runtime layer →](../katsa/platform.md)
 <!-- /book:nav -->

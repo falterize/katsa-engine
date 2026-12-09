@@ -41,7 +41,7 @@ A method named `release` is not automatically a node destruction hook.
 `world:create` automatically registers scene-owned definitions with an update
 method for processing. Low-level or global script classes need explicit
 `node:setProcess(true)` after attachment to their world. Node hooks are `start`
-and `update`; the scene/system hooks `update3D` and `update2D` are separate APIs.
+and `update`; the scene hook `update` and the system phases `update3D` and `update2D` are separate APIs.
 
 `setProcess(false)` suspends start/update scheduling. `enabled = false` suppresses
 behavior updates but does not postpone the first start callback of a scheduled

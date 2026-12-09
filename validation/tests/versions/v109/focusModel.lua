@@ -47,27 +47,16 @@ function Module.run(self)
     })
     systems:update('b', 0.5)
     self:check(ran.a == nil and ran.b == 0.5, 'systems:update(name, dt) runs one system')
-    local gated, kept = 0, 0
+    local phaseRuns = 0
     local owner = { focused = false }
-    local gatedSystems = Systems.new(owner)
-    gatedSystems:add('plain', {
+    local plain = Systems.new(owner)
+    plain:add('walker', {
         update3D = function()
-            gated = gated + 1
+            phaseRuns = phaseRuns + 1
         end,
     })
-    gatedSystems:add('server', {
-        unfocused = true,
-        update3D = function()
-            kept = kept + 1
-        end,
-    })
-    gatedSystems:update3D(0.1)
-    owner.focused = true
-    gatedSystems:update3D(0.1)
-    self:check(
-        gated == 1 and kept == 2,
-        'an unfocused scene skips its systems except those marked unfocused'
-    )
+    plain:update3D(0.1)
+    self:check(phaseRuns == 1, 'Systems never skip a phase; main.lua decides by scene.focused')
     local time = SceneTime.new()
     time:begin(0.5, 0.1)
     time:advance()
@@ -77,7 +66,16 @@ function Module.run(self)
             and time.unscaledDelta == 0.1
             and time.elapsed == 0.5
             and math.abs(time.unscaledElapsed - 0.2) < 1e-9,
-        'scene.time keeps simulation and wall deltas apart'
+        'scene.time keeps application and wall deltas apart'
+    )
+    self:check(
+        math.abs(time:scaled({ timeScale = 4 }) - 2) < 1e-9
+            and time:scaled({ timeScale = 0 }) == 0,
+        'scene.time:scaled(world) applies that world\'s TimeScale to the delta'
+    )
+    self:check(
+        Layout.hooks[#Layout.hooks] == 'destroy' and #Layout.hooks == 3,
+        'A scene lifecycle has create, update and destroy; focus and draw are optional'
     )
     local ok, message = pcall(Layout.validate, 'x', { runInBackground = true })
     self:check(

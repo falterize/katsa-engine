@@ -43,7 +43,7 @@ return Prefab.define(build, {                    -- the hooks are optional
 ```
 
 `build` строит содержимое (всё под `World3D` сцены и в её `World2D`).
-Хуки — обычный жизненный цикл сцены (`create`, `update2D`, `update`, `update3D`, `destroy`) и
+Хуки — обычный жизненный цикл сцены (`create`, `update`, `destroy`) и
 выполняются **для каждой копии** внутри сцены, которая её держит («сцена в сцене»): `scene` — это сцена-хозяин
 со своими `scene.world`, `scene.resources`, `scene.settings`, `scene.package` и
 `scene.node` (Node3D копии); всё остальное (`scene.physics`, `scene.input` ...) принадлежит хозяину.

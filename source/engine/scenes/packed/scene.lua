@@ -10,7 +10,7 @@
 --
 --   define(build, {
 --       create = function(scene, context) return state end,   -- scene.node is the copy's Node3D
---       update = function(state, dt) end, update2D = ..., update3D = ..., destroy = function(state) end,
+--       update = function(state, dt) end, destroy = function(state) end,
 --       systems = { aiSystem = { order = 20 } },              -- order of the modules in systems/
 --   })
 local Prefab = {}
@@ -25,8 +25,6 @@ function Prefab.define(build, hooks)
         scripted = next(hooks) ~= nil,
         create = hooks.create or nothing,
         update = hooks.update or nothing,
-        update2D = hooks.update2D or nothing,
-        update3D = hooks.update3D or nothing,
         destroy = hooks.destroy or nothing,
         systems = hooks.systems,
     }

@@ -52,15 +52,10 @@ function Scene.create(scene, context)
 end
 
 function Scene.update(state, dt)
-    state.scene.systems:update(dt)
-end
-
-function Scene.update3D(state, dt)
-    state.scene.systems:update3D(dt)
-end
-
-function Scene.update2D(state, dt)
-    state.scene.systems:update2D(dt)
+    local systems = state.scene.systems
+    systems:update(dt)
+    systems:update3D(dt)
+    systems:update2D(dt)
 end
 
 function Scene.destroy(state)

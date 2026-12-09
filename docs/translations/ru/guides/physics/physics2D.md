@@ -208,8 +208,14 @@ canQuery, canCollide, isTrigger и collisionGroup. `enabled = false` деакт�
 Общий шаблон main сцены ниже; `UI:update(realDelta, simulationDelta)` движок вызывает сам в каждом кадре в фокусе:
 
 ```lua
-function Scene.update2D(state, dt)
-    state.scene.systems:update2D(dt)   -- World2D движок уже обновил
+function Scene.update(state, dt)
+    local scene = state.scene
+    local dt3D = scene.time:scaled(state.world3D)
+    scene.systems:update(dt3D)
+    if scene.focused then
+        scene.systems:update3D(dt3D)
+        scene.systems:update2D(dt) -- обычная дельта: каждый World2D применяет свой timeScale
+    end
 end
 ```
 
@@ -217,7 +223,7 @@ end
 сохраняя отдельное реальное время для виджетов. Второй аргумент — дельта симуляции приложения до
 масштаба времени охватывающего World3D. World2D применяет свой timeScale; ноль замораживает физику.
 Если он опущен, первый аргумент используется с World2D.timeScale. `physics.paused = true` ставит на паузу
-только этот физический мир. Существующие main сцен передают обе дельты.
+только этот физический мир. Движок передаёт обе дельты.
 
 <!-- diagram:simulationStep -->
 <p align="center"><picture>

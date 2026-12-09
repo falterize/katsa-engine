@@ -11,7 +11,9 @@ local Layout = {
         'scripts',
         'scripts/ui',
     },
-    hooks = { 'create', 'update', 'update3D', 'update2D', 'destroy' },
+    hooks = { 'create', 'update', 'destroy' },
+    -- Optional: `focus(state, focused)` and `draw(state)` (own drawing between 3D scene and UI).
+    optionalHooks = { 'focus', 'draw' },
 }
 
 -- Launcher metadata lives in menu-settings.lua; naming it in conf.lua is a mistake worth reporting.

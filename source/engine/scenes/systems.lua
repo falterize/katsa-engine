@@ -71,10 +71,10 @@ function Systems:isEnabled(name)
     return assert(self.named[name], 'Unknown system: ' .. tostring(name)).enabled
 end
 
--- `systems:update(dt)` runs every enabled system; `systems:update('name', dt)` runs one of them
--- whatever the focus. While the window is unfocused (`scene.focused == false`) the plain form skips
--- every system except those that set `unfocused = true` (a hosted server, a network client): such a
--- system is called in every phase and checks `scene.focused` itself.
+-- `systems:update(dt)` runs every enabled system; `systems:update('name', dt)` runs one of them.
+-- The three phases are separate calls (`update`, `update3D`, `update2D`) made by the scene's
+-- `main.lua`, which decides what runs without the window focus (`scene.focused`); nothing is
+-- skipped here.
 local function run(self, phase, first, second)
     if type(first) == 'string' then
         local entry = assert(self.named[first], 'Unknown system: ' .. first)
@@ -83,12 +83,11 @@ local function run(self, phase, first, second)
         end
         return
     end
-    local focused = self.scene.focused ~= false
     self.updating = true
     for i = 1, #self.ordered do
         local entry = self.ordered[i]
         local system = entry.system
-        if entry.enabled and system[phase] and (focused or system.unfocused == true) then
+        if entry.enabled and system[phase] then
             system[phase](system, first)
         end
     end

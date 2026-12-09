@@ -43,7 +43,7 @@ return Prefab.define(build, {                    -- the hooks are optional
 ```
 
 `build` builds the content (everything under the scene's `World3D` and in its `World2D`).
-The hooks are the usual scene lifecycle (`create`, `update2D`, `update`, `update3D`, `destroy`) and
+The hooks are the usual scene lifecycle (`create`, `update`, `destroy`) and
 run for **every copy**, inside the scene that holds it ("a scene in a scene"): `scene` is the host
 scene with its own `scene.world`, `scene.resources`, `scene.settings`, `scene.package` and
 `scene.node` (the copy's Node3D); everything else (`scene.physics`, `scene.input` ...) is the host's.

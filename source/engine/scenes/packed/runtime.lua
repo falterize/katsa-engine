@@ -5,10 +5,10 @@ local WorldView = require('./worldView')
 
 -- The scripts of a prefab scene running inside the scene that holds a copy ("a scene in a scene").
 -- A prefab scene whose `main.lua` has a `build` hook (see scene.lua) keeps the rest of the usual
--- scene lifecycle for every copy: `create(scene, context)` once, then `update2D`, `update` and
--- `update3D` every frame, `destroy` when the copy is destroyed, plus the modules of its
--- `systems/` folder. `scene` is the host scene with its own `world` (WorldView), `resources`,
--- `settings`, `package`, `systems` and `node` (the copy's Node3D).
+-- scene lifecycle for every copy: `create(scene, context)` once, then `update` every frame,
+-- `destroy` when the copy is destroyed, plus the modules of its `systems/` folder.
+-- `scene` is the host scene with its own `world` (WorldView), `resources`, `settings`, `package`,
+-- `systems` and `node` (the copy's Node3D).
 local Runtime = {}
 Runtime.__index = Runtime
 
@@ -56,12 +56,10 @@ end
 
 function Runtime:update(dt)
     local lifecycle, state, systems = self.lifecycle, self.state, self.scene.systems
-    lifecycle.update2D(state, dt, dt)
-    systems:update2D(dt, dt)
     lifecycle.update(state, dt)
     systems:update(dt)
-    lifecycle.update3D(state, dt)
     systems:update3D(dt)
+    systems:update2D(dt)
 end
 
 function Runtime:release()

@@ -41,7 +41,7 @@ world:create -> Node.create -> inherited Mesh3D.mount -> world:addObject
 `world:create` автоматически регистрирует для обработки определения, принадлежащие сцене и имеющие
 метод update. Низкоуровневые или глобальные классы скриптов требуют явного
 `node:setProcess(true)` после присоединения к их миру. Хуки узла — `start`
-и `update`; хуки сцены и системы `update3D` и `update2D` — отдельные API.
+и `update`; хук сцены `update` и фазы систем `update3D` и `update2D` — отдельные API.
 
 `setProcess(false)` приостанавливает планирование start/update. `enabled = false` подавляет
 обновления поведения, но не откладывает первый колбэк start у запланированного

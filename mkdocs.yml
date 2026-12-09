@@ -254,7 +254,8 @@ nav:
     - 'Notes and limits':
       - 'Scene data: folders and files': guides/development/persistence.md
       - 'Save data': guides/development/saveData.md
-      - 'Window focus and time scale': guides/development/focus.md
+      - 'The frame loop and frame times': guides/development/frameLoop.md
+      - 'Window focus': guides/development/focus.md
       - 'katsa runtime layer': guides/katsa/platform.md
       - 'Windows: transparency and extra OS windows': guides/katsa/windows.md
       - 'Public libraries': guides/development/libraries.md

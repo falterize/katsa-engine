@@ -26,7 +26,7 @@ the example collection's saves automatically.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 13, Notes and limits · page 2 of 10
+**Katsa book** · chapter 13, Notes and limits · page 2 of 11
 
-[← Scene data: folders and files](persistence.md) · [Contents](../../book/README.md) · [Window focus and time scale →](focus.md)
+[← Scene data: folders and files](persistence.md) · [Contents](../../book/README.md) · [The frame loop and frame times →](frameLoop.md)
 <!-- /book:nav -->
