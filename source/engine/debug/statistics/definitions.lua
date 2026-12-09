@@ -269,7 +269,12 @@ function Statistics:sample()
             scene.statsHelp or 'WASD + Q/E; drag to look.'
         )
     end
-    self.panel:sample(self.context, scene.manager.frameTime, scene.showStats)
+    -- `replaced`: another UI (the ImGui Stats window) shows the same numbers.
+    self.panel:sample(
+        self.context,
+        scene.manager.frameTime,
+        scene.showStats and not self.replaced
+    )
 end
 
 return Statistics

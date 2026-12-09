@@ -108,7 +108,7 @@ return function(T)
     local users = {}
     for _, directory in ipairs({
         require('validation.tests.project') .. '/game/scenes',
-        'source/runtime',
+        'game/runtime',
         'validation/tests/fixtures/shaders',
     }) do
         for _, path in ipairs(find(directory)) do

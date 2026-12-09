@@ -32,7 +32,7 @@ def create(source: Path, target: Path, name: str, identity: str | None = None,
         shutil.copytree(source / 'tools/project/templates/game', stage)
         sceneTemplate.install(starter, stage / 'game/scenes', 'start')
         for directory in (
-            'source/engine', 'source/runtime', 'vendor', 'assets/shaders',
+            'source/engine', 'vendor', 'assets/shaders',
             'assets/textures/engine', 'assets/fonts/engine', 'tools/run',
             'tools/build',
         ):

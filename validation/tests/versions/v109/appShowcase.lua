@@ -43,7 +43,7 @@ end
 
 function Module.run(self)
     timeline(self)
-    local scene, err = self.manager:switch(require('source.runtime.game').new, 'appShowcase')
+    local scene, err = self.manager:switch(require('game.runtime.game').new, 'appShowcase')
     assert(scene, err)
     local state = scene.state or scene.package.instance
     local quits = 0
@@ -127,7 +127,7 @@ function Module.run(self)
     katsa.log.warn = warn
     self:check(onButton, 'The real pointer stands on the close button when it is clicked')
     self:check(quits == 1 and warnings == 0, 'The click reaches the close button, which quits once')
-    self.manager:switch(require('source.runtime.menu').new)
+    self.manager:switch(require('game.runtime.menu').new)
     self:check(katsa.window.getOpacity() == 1, 'Leaving the scene restores the opacity')
     self:check(
         katsa.window.getSize() == 520,

@@ -38,7 +38,7 @@ function Tests:draw()
                 return nil, 'forced for the test'
             end
         end
-        self.host = require('source.runtime.application').new(self.manager, 'actorLab')
+        self.host = require('game.runtime.application').new(self.manager, 'actorLab')
         self.host:load()
         self.lab = self.host.demo
         self:check(

@@ -8,7 +8,7 @@
 Фабрика игровых сцен принимает опции, не меняя глобальное значение по умолчанию:
 
 ```lua
-local Game = require('source.runtime.game')
+local Game = require('game.runtime.game')
 manager:switch(Game.new, 'animationPhysicsLab', {
     physicsBackend = 'jolt',
     physics = { workerThreads = 4, parallelThreshold = 64 },

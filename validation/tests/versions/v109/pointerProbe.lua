@@ -16,7 +16,7 @@ function Tests:draw()
         return
     end
     self.done = true
-    local scene = assert(self.manager:switch(require('source.runtime.game').new, 'appShowcase'))
+    local scene = assert(self.manager:switch(require('game.runtime.game').new, 'appShowcase'))
     local state = scene.state or scene.package.instance
     state.onQuit = function() end
     state:start()

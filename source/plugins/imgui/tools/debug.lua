@@ -1,6 +1,6 @@
 -- Debug window (F4): the render, physics and diagnostics switches of the old Debug menu, one tab
 -- per area. Every control reads the live setting each frame, so nothing goes stale when another
--- part of the engine changes it. The legacy overlay is source/engine/debug/menu.lua.
+-- part of the engine changes it. The legacy overlay is game/runtime/debugPanel.lua.
 local Plugins = require('source.engine.plugins')
 local Profiles = require('source.engine.graphics.quality.profiles')
 

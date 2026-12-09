@@ -100,7 +100,7 @@ function Module.run(self)
     katsa.system.setClipboardText = original
     self:check(copiedReport ~= nil and continued == 1, 'The top of the crash report copies the log')
 
-    local Game = require('source.runtime.game')
+    local Game = require('game.runtime.game')
     local scene = assert(self.manager:switch(Game.new, 'physics'))
     for id = 1, 3 do
         scene:pointerpressed(id, 10 * id, 10)

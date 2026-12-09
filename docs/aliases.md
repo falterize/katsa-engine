@@ -78,9 +78,10 @@ of them should go anyway.
 
 ### Duplicate editor UI for builds without ImGui
 
-`devtools/navigation.lua` ("Legacy navigation"), `devtools/overlay.lua` (legacy Stats panel and
-Tools button), `devtools/editor.lua` (legacy Workspace panel and property popups),
-`engine/debug/menu.lua`, `engine/debug/consolePanel.lua`, `editor/inspectors/*`,
+In the examples project, `game/runtime/navigation.lua` ("Legacy navigation"),
+`game/runtime/editor.lua` (legacy Workspace panel and property popups),
+`game/runtime/debugMenu.lua` and `debugPanel.lua` (the F4 menu); in the engine
+`engine/debug/overlay.lua` (legacy Stats panel), `engine/debug/consolePanel.lua`, `editor/inspectors/*`,
 `editor/tree/workspaceRows.lua`, `editor/inspectors/nodeChoices.lua`. They are the fallback when
 the ImGui library is missing (committed binaries cover Linux x64, Windows x64 and Android; macOS has none). Remove them only if ImGui becomes
 mandatory.

@@ -49,18 +49,21 @@ function Toolbar.draw(ig, scene, host)
     ig.setNextWindowBgAlpha(0.92)
     local visible = ig.begin('##katsaToolbar', nil, flags(ig))
     if visible then
-        if ig.button('Menu') then
+        local manager = scene.manager
+        if manager.homeScene and ig.button('Menu') then
             click(scene)
             host:defer(function()
-                scene.manager:switch(require('source.runtime.menu').new)
+                manager:switch(manager.sceneFactory, manager.homeScene)
             end)
+            ig.sameLine()
         end
-        ig.sameLine()
-        if ig.button('Pause') then
-            click(scene)
-            scene.pauseMenu:toggle()
+        if scene.pauseMenu then
+            if ig.button('Pause') then
+                click(scene)
+                scene.pauseMenu:toggle()
+            end
+            ig.sameLine()
         end
-        ig.sameLine()
         if toggle(ig, 'Stats', host:isOpen('stats')) then
             host:toggle('stats')
         end

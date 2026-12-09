@@ -47,7 +47,7 @@ rendering, animation, physics, audio, input and multiplayer to tools and referen
 | Directory | Content |
 | --- | --- |
 | `source/engine/` | Reusable engine services and node APIs |
-| `source/runtime/`, `source/devtools/` | The runtime any scene gets: Workspace, F4 debug menu, pause menu, catalog |
+| `game/runtime/` (examples) | The example project's runtime: `Game`, F4 debug menu, pause menu, navigation, editor |
 | `source/plugins/` | Optional features: `ik`, `pathfinding`, `uiStyler`, `ads`, `imgui` |
 | `validation/` | All tests: integration, performance, fixtures and versioned regression suites (`validation/tests/`) |
 | `native/` | The project's C/C++ sources: one folder per native library in `native/source` |

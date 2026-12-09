@@ -120,6 +120,8 @@ function Bootstrap.install(options)
         katsa.graphics.setDefaultFilter('linear', 'linear')
         manager = Manager.new(options.managerOptions)
         manager.sceneFactory, manager.startScene = createScene, source
+        -- The project's own start scene (not a `--scene` override): where a Menu button returns.
+        manager.homeScene = opened.start
         host = WindowHost.attach(manager, {
             -- What only the main window does around the shared handling of these events.
             focus = function()

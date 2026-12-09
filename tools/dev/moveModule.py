@@ -139,35 +139,18 @@ def build_names(world):
         names[module_of(rel)] = module_of(new_rel)
         names[rel] = new_rel
     for (repo, rel), (new_repo, new_rel) in world.moved.items():
-        if not rel.endswith('.lua') and True:
+        if not rel.endswith('.lua'):
             names[rel] = new_rel
     return names
-
-
-def folder_names(world):
-    """Folder moves also rename every dotted/slash prefix below them."""
-    folders = {}
-    seen = set()
-    for (repo, rel), (new_repo, new_rel) in world.moved.items():
-        old_parts, new_parts = rel.split('/'), new_rel.split('/')
-        # longest common suffix of the file name; the rest is the folder that moved
-        i = 1
-        while i < min(len(old_parts), len(new_parts)) and old_parts[-i - 1] == new_parts[-i - 1]:
-            i += 1
-        old_folder, new_folder = '/'.join(old_parts[:-i]), '/'.join(new_parts[:-i])
-        if old_folder and old_folder != new_folder and (old_folder, new_folder) not in seen:
-            seen.add((old_folder, new_folder))
-            folders[old_folder] = new_folder
-    return folders
 
 
 def rewrite_text(text, rel, world, repo_name, name_map, is_lua):
     pattern_names = sorted(name_map, key=len, reverse=True)
     alt = '|'.join(re.escape(n) for n in pattern_names)
-    combined = re.compile(
-        r"(?P<req>(?<![:\w.])require\(\s*(?P<q>['\"])(?P<spec>[^'\"]+)(?P=q)\s*\))"
-        + (r'|(?<![\w./])(?P<name>' + alt + r')(?![\w])' if alt else '')
-    )
+    names = r'(?<![\w./])(?P<name>' + alt + r')(?![\w])' if alt else None
+    req = r"(?P<req>(?<![:\w.])require\(\s*(?P<q>['\"])(?P<spec>[^'\"]+)(?P=q)\s*\))"
+    # Outside Lua a require() is just text: only the names are replaced.
+    combined = re.compile(req + ('|' + names if names else '') if is_lua else names or r'(?!)')
     new_rel = world.new_location(repo_name, rel)[1]
 
     def replace(match):
@@ -211,11 +194,11 @@ def main():
     moves = parse_plan(args.plan.read_text(encoding='utf-8'), engine, examples)
     world = World(engine, examples, moves)
     name_map = build_names(world)
-    for old_folder, new_folder in folder_names(world).items():
-        # dotted prefixes of whole folders (only for folders whose files are all Lua modules)
-        name_map.setdefault(old_folder.replace('/', '.'), new_folder.replace('/', '.'))
-        name_map.setdefault(old_folder + '/', new_folder + '/')
-        name_map.setdefault(old_folder, new_folder)
+    for (src_repo, src), (dst_repo, dst) in moves:
+        if src.endswith('/'):  # a whole folder: its dotted and slash prefixes follow
+            old, new = src.rstrip('/'), dst.rstrip('/')
+            name_map[old.replace('/', '.')] = new.replace('/', '.')
+            name_map[old] = new
 
     changed = 0
     results = []

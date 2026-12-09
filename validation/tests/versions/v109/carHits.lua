@@ -5,7 +5,7 @@ local Module = {}
 -- Hosts with `collisions`, sits the player in a car and drives it at full throttle towards a
 -- parked server car 14 m ahead. Returns the session, the server car's id and a `frame` function.
 local function setup(self, collisions, port, distance)
-    local scene = require('source.runtime.application').new(self.manager, 'multiplayerCars')
+    local scene = require('game.runtime.application').new(self.manager, 'multiplayerCars')
     scene:load()
     local session = scene.demo
     session:host('Tester', port, { separate = false, collisions = collisions })

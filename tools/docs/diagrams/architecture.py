@@ -21,7 +21,7 @@ def draw(c):
     cols = [72 + i * (w + 15) for i in range(3)]
     layer(c, cols[0], 188, w, 100, 'Project', ['scenes, game code, assets', 'examples: a separate repository'])
     layer(c, cols[1], 188, w, 100, 'Plugins', ['ads, ik, lod, pathfinding,', 'ragdoll, uiStyler, imgui'])
-    layer(c, cols[2], 188, w, 100, 'Runtime and devtools', ['source/runtime, source/devtools'])
+    layer(c, cols[2], 188, w, 100, 'Runtime and devtools', ['game/runtime (examples)'])
     for x in cols:
         c.line(x + w / 2, 292, x + w / 2, 318, t['line'], 2, arrow=True)
     layer(c, 72, 322, 1056, 90, 'Engine  (source/engine)',

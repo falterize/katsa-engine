@@ -67,7 +67,7 @@ Set `startScene` in the project's `conf.lua` to a scene ID, project-relative sce
 archive; a game can start directly in its own scene without any selector. Every folder with a
 `conf.lua` and `main.lua` inside the project's scenes folder is a scene and is known by its id
 (the folder name, or `id` in its `menu-settings.lua`); a direct folder/archive path needs no id.
-Menu metadata comes from each scene's `menu-settings.lua`. The common gameplay host is `source/runtime/game.lua`.
+Menu metadata comes from each scene's `menu-settings.lua`. The common gameplay host is `game/runtime/game.lua`.
 Camera-free menu/pause/catalog scenes use `engine/scenes/interface.lua` instead;
 their implementation still lives inside their own scene folders.
 
@@ -445,8 +445,8 @@ self.manager:thaw('hub')
 
 ## Pause menu
 
-`source/runtime/pauseMenu.lua` is the Esc menu as a module. `Game` attaches it to every scene by
-default; a scene's `main.lua` can call `require('source.runtime.pauseMenu').attach(scene, true)`
+`game/runtime/pauseMenu.lua` is the Esc menu as a module. `Game` attaches it to every scene by
+default; a scene's `main.lua` can call `require('game.runtime.pauseMenu').attach(scene, true)`
 to override it. Opening sets the time scale to 0 and closing restores the previous value; with
 `keepTime = true` the time scale is never touched (hosted multiplayer keeps simulating). The menu is an
 overlay inside the scene, not a separate scene, so the scene keeps updating underneath.

@@ -99,7 +99,7 @@ end
 -- Every mode runs between two baseline stretches, so drift (caches warming up, the machine
 -- slowing down) shows in the baselines instead of being blamed on a debug view.
 function Tests:measure(id)
-    local host = require('source.runtime.application').new(self.manager, id)
+    local host = require('game.runtime.application').new(self.manager, id)
     host:load()
     local world = host.world
     if world.environment and world.environment.render then
