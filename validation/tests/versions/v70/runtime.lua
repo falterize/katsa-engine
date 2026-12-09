@@ -120,13 +120,13 @@ function T:update()
         local joint = scene.demo.constraints[2]
         local old = joint.joint
         joint.enabled = false
-        scene.physics:update(1 / 60)
+        scene.physics3D:update(1 / 60)
         self:check(
             not joint.joint and joint.status == 'Disabled',
             'Disabling a constraint releases its backend joint'
         )
         joint.enabled = true
-        scene.physics:update(1 / 60)
+        scene.physics3D:update(1 / 60)
         self:check(
             joint.joint and joint.joint ~= old,
             'Re-enabling a constraint rebuilds its backend joint'

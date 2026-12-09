@@ -16,7 +16,7 @@ function Editor.open(workspace)
                 and selectedNode
             or selectedNode and selectedNode._plane
             or workspace.scene.root:find('World3D/World2D')
-        return plane.physics2D
+        return plane.physics
     end
 
     local function registry()
@@ -27,7 +27,7 @@ function Editor.open(workspace)
             local physics = physics2D()
             return physics and physics.collisionGroups
         end
-        return workspace.scene.physics and workspace.scene.physics.collisionGroups
+        return workspace.scene.physics3D and workspace.scene.physics3D.collisionGroups
     end
     local render
 
@@ -48,7 +48,7 @@ function Editor.open(workspace)
             mode = 'Collisions'
             selected = 'Default'
             render()
-        end, workspace.scene.physics ~= nil)
+        end, workspace.scene.physics3D ~= nil)
         button('Collisions 2D', 2 / 3, 0, 1 / 3, function()
             mode, selected = 'Collisions 2D', 'Default'
             render()

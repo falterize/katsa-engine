@@ -54,8 +54,8 @@ function Game:draw()
         p:sample('Particles simulation', self.world.particles.stats.updateMilliseconds or 0)
         p:sample('Particles submission', self.world.particles.stats.drawMilliseconds or 0)
     end
-    if self.physics then
-        p:sample('Physics solver', self.physics.stats.solverMilliseconds or 0)
+    if self.physics3D then
+        p:sample('Physics solver', self.physics3D.stats.solverMilliseconds or 0)
     end
 end
 

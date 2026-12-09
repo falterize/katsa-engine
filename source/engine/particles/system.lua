@@ -57,7 +57,7 @@ function S:remove(e)
 end
 
 function S:physics()
-    return self.dimension == 2 and self.world.physics2D or self.world.physics
+    return self.world.physics
 end
 
 function S:visibility()

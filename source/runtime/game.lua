@@ -11,7 +11,7 @@ local SceneTime = require('source.engine.core.sceneTime')
 
 local Game = {}
 require('source.engine.scenes.sceneCamera').install(Game)
-require('source.engine.scenes.billboards').install(Game)
+require('source.engine.scenes.frame').install(Game)
 
 function Game.new(manager, zone, options)
     options = options or {}
@@ -38,7 +38,7 @@ function Game.new(manager, zone, options)
 end
 
 function Game:createPhysics3D(settings)
-    assert(not self.physics, 'Scene physics is already configured')
+    assert(not self.physics3D, 'Scene physics is already configured')
     local merged = {}
     for key, value in pairs(settings or {}) do
         merged[key] = value
@@ -50,8 +50,8 @@ function Game:createPhysics3D(settings)
     if merged.backend == 'auto' then
         merged.backend = nil
     end
-    self.physics = self.world:createPhysics3D(merged)
-    return self.physics
+    self.physics3D = self.world:createPhysics(merged)
+    return self.physics3D
 end
 
 function Game:load()
@@ -306,8 +306,8 @@ function Game:release()
             end
         end,
         function()
-            if self.physics then
-                self.physics:release()
+            if self.physics3D then
+                self.physics3D:release()
             end
         end,
         function()

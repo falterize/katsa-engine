@@ -402,8 +402,8 @@ function Drawing.install(UI)
             if self.particles then
                 self.particles:draw(self.currentCamera)
             end
-            if self.physics2D then
-                self.physics2D:drawDebug()
+            if self.physics then
+                self.physics:drawDebug()
             end
             g.pop()
         end

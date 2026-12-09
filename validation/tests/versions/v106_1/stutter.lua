@@ -74,7 +74,7 @@ function Probe:draw()
             (updated - begin) * 1000,
             (drawn - updated) * 1000,
             (finish - drawn) * 1000,
-            scene.physics.stats.updateMilliseconds or 0,
+            scene.physics3D.stats.updateMilliseconds or 0,
             collectgarbage('count') - memory,
             created,
             uiMilliseconds,

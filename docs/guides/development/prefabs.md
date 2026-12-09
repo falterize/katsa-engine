@@ -46,7 +46,7 @@ return Prefab.define(build, {                    -- the hooks are optional
 The hooks are the usual scene lifecycle (`create`, `update`, `destroy`) and
 run for **every copy**, inside the scene that holds it ("a scene in a scene"): `scene` is the host
 scene with its own `scene.world`, `scene.resources`, `scene.settings`, `scene.package` and
-`scene.node` (the copy's Node3D); everything else (`scene.physics`, `scene.input` ...) is the host's.
+`scene.node` (the copy's Node3D); everything else (`scene.physics3D`, `scene.input` ...) is the host's.
 `scene.world:create` puts spatial nodes under the copy, UI and 2D nodes into the copy's own World2D (`scene:world2d()`, made on first use) and understands the prefab's own resource
 names, and `scene.world.prefabs` resolves paths against the prefab. The modules of the scene's
 `systems/` folder are created per copy (`create(state, scene, context)`) and updated with it

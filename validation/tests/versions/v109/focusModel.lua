@@ -33,20 +33,20 @@ function Module.run(self)
     self:check(updates == 1, 'an unfocused scene is still updated')
     manager:focus(true)
     self:check(scene.focused == true and focusCalls[2] == true, 'focus returns to the scene')
-    local ran = {}
+    local order = {}
     local systems = Systems.new({})
     systems:add('a', {
         update = function(_, dt)
-            ran.a = dt
+            order.a = dt
         end,
     })
     systems:add('b', {
         update = function(_, dt)
-            ran.b = dt
+            order.b = dt
         end,
     })
     systems:update('b', 0.5)
-    self:check(ran.a == nil and ran.b == 0.5, 'systems:update(name, dt) runs one system')
+    self:check(order.a == nil and order.b == 0.5, 'systems:update(name, dt) runs one system')
     local phaseRuns = 0
     local owner = { focused = false }
     local plain = Systems.new(owner)
@@ -74,15 +74,48 @@ function Module.run(self)
         'scene.time:scaled(world) applies that world\'s TimeScale to the delta'
     )
     local UI = require('source.engine.ui')
-    local emitted, followed
+    local emitted, followed, treeDt, treePlane
     local fake = setmetatable({
         particles = { update = function(_, dt) emitted = dt end },
+        _tree = { update = function(_, dt, plane) treeDt, treePlane = dt, plane end },
         currentCamera = { updateFollow = function() followed = true end },
     }, { __index = UI })
     fake:updateNodes(0.5)
     self:check(
-        emitted == 0.5 and followed and UI.updatePhysics == nil and UI.stepPhysics == nil,
-        'World2D:updateNodes steps particles and camera follow; the engine has no physics auto step'
+        emitted == 0.5 and treeDt == 0.5 and treePlane == fake and not followed,
+        'World2D:updateNodes runs its own nodes and particles with the scene delta'
+    )
+    fake:updateCameras()
+    self:check(
+        followed and UI.updatePhysics == nil and UI.stepPhysics == nil,
+        'World2D:updateCameras follows after the scene stepped; there is no automatic physics step'
+    )
+    local Frame = require('source.engine.scenes.frame')
+    local class = {}
+    Frame.install(class)
+    local scene = setmetatable({
+        time = SceneTime.new(),
+        world = { billboards = {} },
+        _ui = { update = function() end },
+        focused = false,
+    }, { __index = class })
+    local wallDt, focused = scene:beginFrame(0.2, 0.5)
+    self:check(
+        wallDt == 0.5 and focused == false and scene.world.frameRealDelta == 0.5
+            and scene.time.delta == 0.2,
+        'Host and Game share one frame start: frame times and the focus gate'
+    )
+    local order = {}
+    local system = require('source.engine.scenes.stateSystem').create({
+        world = { updateNodes = function(_, dt) order[#order + 1] = '3D' .. dt end },
+        world2D = { updateNodes = function(_, dt) order[#order + 1] = '2D' .. dt end },
+        update = function(_, dt) order[#order + 1] = 'state' .. dt end,
+    })
+    system:update3D(1)
+    system:update2D(2)
+    self:check(
+        table.concat(order, ',') == '3D1,state2,2D2',
+        'The shared state system steps both worlds and the state with their own deltas'
     )
     local Runtime = require('source.engine.scenes.packed.runtime')
     local seen = {}

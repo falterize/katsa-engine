@@ -27,11 +27,11 @@ manager:switch(Game.new, 'animationPhysicsLab', {
 ```lua
 local World = require('source.engine.world.world')
 local world = World.new(resources, nil, { physics = { backend = 'oimo' } })
--- Or: local world = World.new(resources); world:createPhysics3D({ backend = 'jolt' })
+-- Or: local world = World.new(resources); world:createPhysics({ backend = 'jolt' })
 ```
 
 Существующие `World.new(resources, lighting)` и прямое `world.physics = Physics.new(...)` остаются
-поддержанными. `createPhysics3D` отклоняет замену уже настроенного мира; чтобы выбрать другой решатель,
+поддержанными. `createPhysics` (и `scene:createPhysics3D`) отклоняет замену уже настроенного мира; чтобы выбрать другой решатель,
 уничтожьте и создайте мир заново. Stats показывает фактический бэкенд и статус автоматического отката;
 см. [историю Stats](../development/statistics.md).
 

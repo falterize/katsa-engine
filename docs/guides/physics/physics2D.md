@@ -232,10 +232,11 @@ function Scene.update(state, dt)
 end
 ```
 
-`UI:update(realDelta, simulationDelta)` only advances what runs in wall time (scrolling, video, camera
-follow) and sets the world's simulation delta for its scripts. It never steps physics or particles:
-the 2D world is stepped by the scene exactly like the 3D one (see below). A zero `timeScale` gives a
-zero delta and freezes physics. `physics.paused = true` pauses only that physical world.
+`UI:update(realDelta, simulationDelta)` only advances what runs in wall time (scrolling, video,
+nested viewports). It never steps physics, nodes or particles: the 2D world is stepped by the scene
+exactly like the 3D one (see below), and the engine then calls `updateCameras()` for the camera
+follow. A zero `timeScale` gives a zero delta and freezes physics. `physics.paused = true` pauses only
+that physical world.
 
 <!-- diagram:simulationStep -->
 <p align="center"><picture>
@@ -245,13 +246,13 @@ zero delta and freezes physics. `physics.paused = true` pauses only that physica
 <!-- /diagram:simulationStep -->
 
 A scene steps its 2D world in the `update2D` phase of `systems/simulation.lua`, the same two calls the
-3D phase makes for `scene.physics` and `world:updateNodes`:
+3D phase makes for `scene.physics3D` and `world:updateNodes`:
 
 ```lua
 function Simulation:update2D(dt)          -- dt: already scaled by this World2D's timeScale
     local ui = self.state.world2D
-    ui.physics2D:update(dt)               -- like scene.physics:update(dt) in 3D
-    ui:updateNodes(dt)                    -- particles, then camera follow, like world:updateNodes(dt)
+    ui.physics:update(dt)                 -- like scene.physics3D:update(dt) in 3D
+    ui:updateNodes(dt)                    -- processed nodes and particles, like world:updateNodes(dt)
 end
 ```
 

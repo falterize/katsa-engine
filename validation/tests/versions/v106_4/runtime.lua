@@ -135,7 +135,7 @@ function Tests:scenePackages()
     )
     local scene = assert(self.manager:switch(Game.new, fixture .. 'basic.zip'))
     self:check(
-        scene.zone == 'packageFixture' and scene.physics.backendName == 'oimo',
+        scene.zone == 'packageFixture' and scene.physics3D.backendName == 'oimo',
         'Archive scene uses its own stable ID and backend'
     )
     self.manager:update(0.01)
@@ -226,7 +226,7 @@ function Tests:allScenes()
                 self.manager:update(1 / 60)
                 scene:draw()
                 self:check(
-                    not scene.physics or scene.physics.backendName == backend,
+                    not scene.physics3D or scene.physics3D.backendName == backend,
                     'Requested solver is preserved'
                 )
                 if entry.id == 'combined' then

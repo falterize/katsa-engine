@@ -97,9 +97,9 @@ Spatial 2D nodes use rigid transforms in logical world units, separately from
 UDim2 widget layout. Camera2D transforms physics rendering; HUD widgets stay in
 screen space. Camera tracking is immediate, without built-in smoothing.
 
-`UI:update(realDelta, simulationDelta)` advances only what runs in wall time (scrolling, video,
-camera follow). Like World3D, the 2D world never steps its own physics: the scene calls
-`physics2D:update(dt)` and `world2D:updateNodes(dt)` from its `update2D` phase. Contact
+`UI:update(realDelta, simulationDelta)` advances only what runs in wall time (scrolling, video). Like World3D, the 2D world never steps itself: the scene calls
+`world2D.physics:update(dt)` and `world2D:updateNodes(dt)` from its `update2D` phase, and the engine
+follows with `world2D:updateCameras()`. Contact
 callbacks are queued until Box2D unlocks. Worlds, nodes and dependent joints own
 and release their native resources explicitly. Box2D's global meter is never
 changed per scene; per-world conversion permits different units concurrently.

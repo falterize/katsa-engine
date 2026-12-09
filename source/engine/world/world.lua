@@ -87,12 +87,12 @@ function World3D.new(resources, lighting, options)
     resources:own(self.geometry.cube.mesh)
     resources:own(self.geometry.plane.mesh)
     if options and options.physics then
-        self:createPhysics3D(options.physics)
+        self:createPhysics(options.physics)
     end
     return self
 end
 
-function World3D:createPhysics3D(settings)
+function World3D:createPhysics(settings)
     assert(not self.physics, 'World physics is already configured')
     local Timing = require('source.engine.import.timing')
     local started = Timing.start()

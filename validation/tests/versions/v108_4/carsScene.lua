@@ -323,7 +323,7 @@ function Tests:draw()
         )
         -- Walker gravity follows the physics world's gravity.
         local g = walker:gravityAcceleration()
-        local _, wy = session.scene.physics:getGravity()
+        local _, wy = session.scene.physics3D:getGravity()
         self:check(
             math.abs(g - math.abs(wy) * walker.settings.gravityMultiplier) < 1e-6,
             'walker gravity follows the world gravity (' .. ('%.2f'):format(g) .. ' m/s2)'
@@ -483,7 +483,7 @@ function Tests:draw()
         local Arena = require('game.scenes.multiplayerCars.scripts.shared.arena')
         local g = Arena.garage
         local out = {}
-        local deck = session.scene.physics:raycast({ -42, 20, -48 }, { -42, -5, -48 }, nil, out)
+        local deck = session.scene.physics3D:raycast({ -42, 20, -48 }, { -42, -5, -48 }, nil, out)
         self:check(
             deck and math.abs(deck.position[2] - g.deckY) < 0.05,
             'the car park deck is solid at its height ('
@@ -523,7 +523,7 @@ function Tests:draw()
         scene.world.environment.debug.pathfinding.enabled = false
         map:destroy()
         for _, x in ipairs({ -24, -18, -12 }) do
-            local ramp = session.scene.physics:raycast({ x, 20, -49 }, { x, -5, -49 }, nil, {})
+            local ramp = session.scene.physics3D:raycast({ x, 20, -49 }, { x, -5, -49 }, nil, {})
             self:check(
                 ramp and math.abs(ramp.position[2] - Arena.deckHeight(x, -49)) < 0.12,
                 'the ramp surface at x='

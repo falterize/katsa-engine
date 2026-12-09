@@ -66,7 +66,9 @@ function C:setCurrentCamera(camera)
     return self._world:setCamera(camera)
 end
 
-function C:update(dt)
+-- A World3D with no scene to step it (a nested viewport): its physics, UI, nodes and cameras by its
+-- own TimeScale. The 2D counterpart is World2D:advance; a scene steps its own worlds itself.
+function C:advance(dt)
     local world = self._world
     local realDt = dt
     world.frameRealDelta = realDt
@@ -78,7 +80,7 @@ function C:update(dt)
     for _, ui in ipairs(world.uis or {}) do
         -- The UI of a frozen Window node stands still with it.
         if not (ui._window and ui._window.enabled == false) then
-            ui:update(realDt, realDt)
+            ui:advance(realDt)
         end
     end
     world:updateNodes(dt)

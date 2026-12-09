@@ -1,5 +1,5 @@
 return function(test, scene)
-    local physics, demo = scene.physics, scene.demo
+    local physics, demo = scene.physics3D, scene.demo
     local enabled = physics.debugEnabled
     physics.debugEnabled = true
     for _, camera in ipairs({ demo.first, demo.third, demo.first, demo.third }) do

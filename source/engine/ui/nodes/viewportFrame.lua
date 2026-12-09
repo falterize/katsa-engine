@@ -50,7 +50,7 @@ end
 function Class:updateContents(dt)
     local world = self:getWorld()
     if world and self.autoUpdate then
-        world._node:update(dt)
+        world._node:advance(dt)
     end
 end
 

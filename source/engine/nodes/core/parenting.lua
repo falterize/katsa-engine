@@ -74,7 +74,7 @@ local function validateSubtree(node, parent, world, screenHierarchy, uiAnchor)
             '2D nodes must retain their World2D owner'
         )
         assert(
-            not node.physics or node.physics == owner.physics2D,
+            not node.physics or node.physics == owner.physics,
             'Constraints cannot cross 2D worlds'
         )
     end

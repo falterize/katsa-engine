@@ -144,7 +144,7 @@ function Statistics.new(scene, parent)
         return c.scene.renderer.stats
     end)
     fields(definitions, 'physics.', physicsFields, function(c)
-        local physics = c.scene.physics or c.scene.world.physics
+        local physics = c.scene.world.physics
         return c.scene.manager.focused ~= false and physics and physics.stats or nil
     end)
     fields(definitions, 'physics2D.', {
@@ -158,8 +158,8 @@ function Statistics.new(scene, parent)
         { 'sleeping', '2D sleeping bodies' },
         { 'droppedTime', '2D dropped time', 's' },
     }, function(c)
-        return c.scene.root:find('World3D/World2D').physics2D
-            and c.scene.root:find('World3D/World2D').physics2D.stats
+        return c.scene.root:find('World3D/World2D').physics
+            and c.scene.root:find('World3D/World2D').physics.stats
     end)
     fields(definitions, 'actors.', {
         { 'pools', 'Actors' },
@@ -249,17 +249,17 @@ function Statistics:sample()
     local scene = self.scene
     if scene.showStats and scene.manager.frameTime >= self.panel.nextRefresh then
         katsa.graphics.getStats(self.graphics)
-        local physics = scene.physics or scene.world.physics
+        local physics = scene.world.physics
         self.panel.exportMetadata = self.panel.exportMetadata or {}
         self.panel.exportMetadata.scene = scene.zone
         self.panel.exportMetadata.backend = (physics and physics.backendName or 'none')
-            .. (scene.root:find('World3D/World2D').physics2D and ' + Box2D (2D)' or '')
+            .. (scene.root:find('World3D/World2D').physics and ' + Box2D (2D)' or '')
         self.panel.header.text = string.format(
             '%s | Physics: %s | requested: %s%s\nRuntime: %s (%s, %s) | Light loop: %s\nClick '
                 .. 'any numeric row for history. %s',
             scene.zone,
             (physics and physics.backendName or 'none')
-                .. (scene.root:find('World3D/World2D').physics2D and ' + Box2D (2D)' or ''),
+                .. (scene.root:find('World3D/World2D').physics and ' + Box2D (2D)' or ''),
             scene.options.physicsBackend or (scene.options.physics or {}).backend or 'default',
             physics and physics.backendFallback and ' (auto fallback)' or '',
             jit and jit.version or _VERSION,

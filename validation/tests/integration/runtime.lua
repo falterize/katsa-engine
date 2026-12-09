@@ -199,16 +199,16 @@ function Runtime:update()
         m:switch(require('source.runtime.game').new, 'physics')
     elseif self.frame == 80 then
         self:check(
-            s.physics
-                and #s.physics.bodies == 23
+            s.physics3D
+                and #s.physics3D.bodies == 23
                 and s.demo.independentBody.physics
                 and s.demo.triggerBody.physics.isTrigger,
             'Physics Lab retains legacy bodies and adds independent body/trigger'
         )
-        s.physics.debugEnabled = true
+        s.physics3D.debugEnabled = true
         self.screenshot = 'physics'
     elseif self.frame == 84 then
-        self:check(s.physics.debugDraw ~= nil, 'Oimo physics debug geometry draws successfully')
+        self:check(s.physics3D.debugDraw ~= nil, 'Oimo physics debug geometry draws successfully')
         m:switch(require('source.runtime.game').new, 'collisionModels')
     elseif self.frame == 92 then
         self:check(
@@ -218,7 +218,7 @@ function Runtime:update()
         local glb = s.world.byName['PhysicalGLB.1']
         self:check(glb ~= nil, 'Physical GLB instance exists')
         for i = 1, 180 do
-            s.physics:update(1 / 60)
+            s.physics3D:update(1 / 60)
         end
         s.world:updateObject(glb)
         self:check(

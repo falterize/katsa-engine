@@ -59,10 +59,10 @@ function T:draw()
             zone,
             #s.world.objects,
             #(s.world.animators or {}),
-            #(s.physics and s.physics.bodies or {})
+            #(s.physics3D and s.physics3D.bodies or {})
         )
-        if s.physics then
-            print('SOLVER', zone, s.physics.stats.solverMilliseconds)
+        if s.physics3D then
+            print('SOLVER', zone, s.physics3D.stats.solverMilliseconds)
         end
         measure('UI submit', function()
             s.root:find('World3D/World2D'):draw()

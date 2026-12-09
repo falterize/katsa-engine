@@ -17,7 +17,7 @@ ball.velocity = { 5, 0, 0 }               -- the common state is also a node pro
 | --- | --- | --- |
 | `node.physics` | The physics object of one node (`Body3D` / `Body2D` class of the engine). | `teleport`, `applyImpulse`, `setVelocity`, `getContacts`, ... |
 | `node.physics.node` | The node that owns this physics object. | From a raycast hit, a contact or a callback back to the scene object. |
-| `node.physics.space` | The physics world this body lives in (3D: `world.physics`, 2D: `ui.physics2D`). | `raycast`, gravity, collision groups, interpolation, stepping. |
+| `node.physics.space` | The physics world this body lives in (3D: `world.physics`, 2D: `ui.physics`). | `raycast`, gravity, collision groups, interpolation, stepping. |
 | `node.physics.raw` | The backend-native body (Oimo / Jolt in 3D, Box2D in 2D). | Rare, backend specific. **Not portable.** |
 
 Reading it as a chain: `node` has a `physics`; that `physics` lives in a `space` and wraps a `raw`
@@ -31,7 +31,7 @@ p.raw                          -- the native Oimo / Jolt / Box2D body
 ```
 
 `node.physics` is `nil` for nodes without a body (a `Folder`, a `Mesh3D` that nobody added a body to).
-`World3D` / `World2D` keep their own *space* in `.physics` / `.physics2D`; that is a physics
+`World3D` / `World2D` keep their own *space* in `.physics`; that is a physics
 **space**, not a body, and it has no `.node`.
 
 ## Where `.node` is available

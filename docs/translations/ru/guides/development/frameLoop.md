@@ -25,10 +25,11 @@
 1. Менеджер сцен измеряет кадр (`dt` с ограничением 0.1 с и реальное время) и применяет часы
    приложения: паузу и `manager.time.scale`.
 2. Заполняется `scene.time` (см. ниже).
-3. Сцена в фокусе: движок обновляет World2D (HUD, прокрутку, видео, 2D-физику, если сцена не шагает
-   её сама) и UI билбордов, затем ввод.
-4. Выполняется `update(state, dt)` сцены.
-5. Движок обновляет камеры и звук, затем рисует (хук `draw`, потом UI).
+3. Сцена в фокусе: движок обновляет то, что идёт в реальном времени (HUD, прокрутку и видео World2D и
+   UI билбордов, который он ведёт сам), затем ввод. Физику, узлы и частицы сцены он не трогает.
+4. Выполняется `update(state, dt)` сцены: она шагает оба мира (см. ниже).
+5. Движок обновляет камеры обоих миров (`world2D:updateCameras()` и `world:updateCameras(dt)`,
+   слежение за движущейся целью) и звук, затем рисует (хук `draw`, потом UI).
 
 Сцена вне фокуса выполняет только шаг 4: остальное в движке стоит, пока фокус не вернётся.
 
@@ -40,22 +41,25 @@
 | `scene.time.unscaledDelta` | реальная дельта: для того, что не должно замедляться или останавливаться (таймауты сети, движение UI, захват голоса) |
 | `scene.time.elapsed` | накопленная `delta` (растёт только в кадрах в фокусе) |
 | `scene.time.unscaledElapsed` | накопленное реальное время |
-| `scene.time:scaled(world)` | `delta * world.timeScale`: дельта этого кадра для одного World3D |
+| `scene.time:scaled(world)` | `delta * world.timeScale`: дельта этого кадра для одного World3D или World2D |
 
 Раньше `scene.time` было числом; теперь это число лежит в `scene.time.elapsed`. Второй дельты у хуков
 больше нет (`realDt` — это `scene.time.unscaledDelta`).
 
-## Почему 2D и 3D различаются
+## 2D и 3D работают одинаково
 
 У каждого World2D и World3D **свой независимый `timeScale`** (от 0 до 100); часы родителя и ребёнка
-никогда не перемножаются. Применяется он в разных местах:
+никогда не перемножаются. Измерения ведутся и называются параллельно (суффикс в общих контекстах, например
+в сцене, и без суффикса внутри мира: `scene.physics3D` / `scene.physics2D`, `world.physics`,
+`world:createPhysics(options)`, `world:updateNodes(dt)`, `world:updateCameras()`):
 
-* Оба измерения работают одинаково. `main.lua` спрашивает `scene.time:scaled(world3D)` и
+* `main.lua` ведёт оба измерения одинаково. `main.lua` спрашивает `scene.time:scaled(world3D)` и
   `scene.time:scaled(world2D)` и отдаёт каждый результат своей фазе, поэтому `update3D(dt)` и
   `update2D(dt)` получают дельту, уже учитывающую `TimeScale` своего мира.
 * Движок ведёт только части World2D, идущие в реальном времени (HUD, прокрутка, видео). Физику и
-  частицы шагает сцена, в обоих измерениях одинаково: `physics:update(dt)` + `world3D:updateNodes(dt)`
-  в 3D, `physics2D:update(dt)` + `world2D:updateNodes(dt)` в 2D. Автоматического шага нет.
+  частицы шагает сцена, в обоих измерениях одинаково: `scene.physics3D:update(dt)` + `world3D:updateNodes(dt)`
+  в 3D, `world2D.physics:update(dt)` + `world2D:updateNodes(dt)` в 2D. Автоматического шага нет. После этого
+  движок вызывает `world:updateCameras(dt)` и `world2D:updateCameras()` для слежения камеры.
 
 ## Стандартный `main.lua`
 
@@ -96,13 +100,13 @@ end
 
 function Simulation:update3D(dt)    -- только кадры в фокусе (решает main.lua)
     local state = self.state
-    state.scene.physics:update(dt)
+    state.scene.physics3D:update(dt)
     state.scene.world:updateNodes(dt)
 end
 
 function Simulation:update2D(dt)    -- уже с TimeScale World2D
     local ui = self.state.world2D
-    ui.physics2D:update(dt)
+    ui.physics:update(dt)
     ui:updateNodes(dt)
 end
 ```

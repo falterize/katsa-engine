@@ -26,7 +26,7 @@ function Tests:drive(detached, steer, netId)
     local last = heading
     for _ = 1, 240 do
         body:step(dt)
-        self.host.physics:update(dt)
+        self.host.physics3D:update(dt)
         body:readState()
         local delta = (model.heading - last + 540) % 360 - 180
         turned, last = turned + delta, model.heading
@@ -103,7 +103,7 @@ function Tests:draw()
     container.scale = { 1.5, 1, 2 }
     local scaled, why = pcall(function()
         together:step(1 / 60)
-        self.host.physics:update(1 / 60)
+        self.host.physics3D:update(1 / 60)
         together:readState()
         view:update(1 / 60)
         self.host.world:updateNodes(1 / 60)

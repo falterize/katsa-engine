@@ -44,7 +44,7 @@ Environment их World2D. Brightness — настройка `Adjustments` в Env
 ## Обновление
 
 Движок сам никогда не шагает частицы World2D. Сцена вызывает `world2D:updateNodes(dt)` ровно один раз
-из `systems/simulation.lua:update2D` после `physics2D:update(dt)` с дельтой, которую получает `update2D`
+из `systems/simulation.lua:update2D` после `physics:update(dt)` с дельтой, которую получает `update2D`
 (уже с timeScale этого World2D). Существующие 3D-частицы продолжают
 идти через `World3D:updateNodes(dt)`. Не продвигайте вручную и систему, и её мир-владельца в одном кадре.
 

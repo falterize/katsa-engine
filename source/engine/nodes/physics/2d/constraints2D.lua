@@ -52,10 +52,10 @@ function Constraint2D.mount(context, properties, parent)
     while owner and not owner:isA('World2D') do
         owner = owner.parent
     end
-    assert(owner and owner.physics2D, 'Constraint2D requires a physical World2D')
+    assert(owner and owner.physics, 'Constraint2D requires a physical World2D')
     local node = Node.new(properties.className or 'Constraint2D', properties, parent)
     node._plane = owner
-    node.physics = owner.physics2D
+    node.physics = owner.physics
     node.physics.constraints[#node.physics.constraints + 1] = node
     node:onDestroy(function()
         node:releaseJoint()

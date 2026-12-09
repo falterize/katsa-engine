@@ -23,14 +23,14 @@ local function physics2D(scene, host)
     local plane = selected and selected.isA and selected:isA('World2D') and selected
         or selected and selected._plane
         or scene.root:find('World3D/World2D')
-    return plane and plane.physics2D
+    return plane and plane.physics
 end
 
 local function registry(scene, host, mode)
     if mode == 1 then
         return scene.world.layerGroups
     elseif mode == 2 then
-        return scene.physics and scene.physics.collisionGroups
+        return scene.physics3D and scene.physics3D.collisionGroups
     end
     local physics = physics2D(scene, host)
     return physics and physics.collisionGroups

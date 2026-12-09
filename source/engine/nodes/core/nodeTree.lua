@@ -61,9 +61,6 @@ function NodeTree:setProcess(node, enabled)
         owner = owner.parent
     end
     record.plane = owner and owner:isA('World2D') and owner or nil
-    if record.plane then
-        self.has2DProcesses = true
-    end
     record.update, record.enabled = node._class.scriptUpdate or node.update, true
     record.engineUpdate = node._class.scriptUpdate
             and node:isA('Body3D')
@@ -71,8 +68,11 @@ function NodeTree:setProcess(node, enabled)
         or nil
 end
 
-function NodeTree:update(dt)
-    if self.released or dt <= 0 and not self.has2DProcesses then
+-- Runs the processed nodes of one world: `plane` is a World2D for the nodes inside it, nil for the
+-- World3D's own. `dt` is that world's delta, already scaled by its TimeScale. Each world is stepped
+-- by its own `updateNodes`, so the two clocks never mix.
+function NodeTree:update(dt, plane)
+    if self.released or dt <= 0 then
         return
     end
     assert(not self.updating, 'NodeTree:update is not reentrant')
@@ -81,23 +81,16 @@ function NodeTree:update(dt)
     local count = #self.records
     for i = 1, count do
         local record = self.records[i]
-        local recordDt = dt
-        if record and record.plane then
-            recordDt = record.plane._simulationDelta
-            if recordDt == nil then
-                recordDt = require('source.engine.world.clock').delta(record.plane, dt)
-            end
-        end
         if
             record
+            and record.plane == plane
             and record.enabled
-            and recordDt > 0
             and not record.node.destroyed
             and record.node._tree == self
         then
             local node = record.node
             local starting = not node._started
-            local ok, message = pcall(process, record, recordDt, self)
+            local ok, message = pcall(process, record, dt, self)
             if not ok then
                 local world = node._world or node._sceneWorld
                 local journal = world and world.resources.store.journal

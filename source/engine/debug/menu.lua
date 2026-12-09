@@ -84,7 +84,7 @@ function Debug.new(scene)
     end
     for _, setting in ipairs({ 'enabled', 'shapes', 'joints', 'centers', 'velocities', 'contacts' }) do
         local button = row('2D physics debug: ' .. setting, function(button)
-            local physics = scene.root:find('World3D/World2D').physics2D
+            local physics = scene.root:find('World3D/World2D').physics
             if physics then
                 physics.debug[setting] = not physics.debug[setting]
                 button.text = '2D physics '
@@ -98,16 +98,16 @@ function Debug.new(scene)
         button._debug2DSetting = setting
     end
     toggle('Pause 2D physics', function()
-        return scene.root:find('World3D/World2D').physics2D ~= nil
-            and scene.root:find('World3D/World2D').physics2D.paused == true
+        return scene.root:find('World3D/World2D').physics ~= nil
+            and scene.root:find('World3D/World2D').physics.paused == true
     end, function()
-        local physics = scene.root:find('World3D/World2D').physics2D
+        local physics = scene.root:find('World3D/World2D').physics
         if physics then
             physics.paused = not physics.paused
         end
     end)
     row('Single 2D physics step', function()
-        local physics = scene.root:find('World3D/World2D').physics2D
+        local physics = scene.root:find('World3D/World2D').physics
         if physics then
             local paused = physics.paused
             physics.paused = false
@@ -196,13 +196,13 @@ function Debug.new(scene)
             return scene.world.environment.shadows.distance
         end,
         ['Gravity Y'] = function()
-            return scene.physics.gravity[2]
+            return scene.physics3D.gravity[2]
         end,
         ['Velocity iterations'] = function()
-            return scene.physics.world:getNumVelocityIterations()
+            return scene.physics3D.world:getNumVelocityIterations()
         end,
         ['Position iterations'] = function()
-            return scene.physics.world:getNumPositionIterations()
+            return scene.physics3D.world:getNumPositionIterations()
         end,
     }
 
@@ -325,8 +325,8 @@ function Debug.new(scene)
         lighting.shadows.distance = v
     end)
     section = '3D Physics'
-    if scene.physics then
-        local physics = scene.physics
+    if scene.physics3D then
+        local physics = scene.physics3D
         toggle('Physics debug', function()
             return physicsDebug.enabled == true
         end, function()
@@ -503,7 +503,7 @@ function Debug.new(scene)
         end)
     end
     overlay:setDebugSection(
-        scene.root:find('World3D/World2D').physics2D and '2D Physics' or 'Rendering'
+        scene.root:find('World3D/World2D').physics and '2D Physics' or 'Rendering'
     )
     overlay._syncDebug = function()
         for _, refresh in ipairs(toggles) do
@@ -512,7 +512,7 @@ function Debug.new(scene)
         for _, item in ipairs(sections) do
             local setting = item.node._debug2DSetting
             if setting then
-                local physics = scene.root:find('World3D/World2D').physics2D
+                local physics = scene.root:find('World3D/World2D').physics
                 item.node.text = physics
                         and (setting .. ': ' .. (physics.debug[setting] and 'ON' or 'OFF'))
                     or 'No Physics2D in this World2D'

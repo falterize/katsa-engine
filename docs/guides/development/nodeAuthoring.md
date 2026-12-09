@@ -153,7 +153,7 @@ calling them again from gameplay can double-update the same work.
 | --- | --- |
 | `World3D:create(name, properties, parent)` | Delegate node creation into this root's owned world. |
 | `World3D:setCurrentCamera(camera)` | Select that world's camera; nil clears it. |
-| `World3D:update(dt)` | Service-managed viewport world step: scaled physics/nodes/cameras and UI. |
+| `World3D:advance(dt)` | Service-managed viewport world step: scaled physics/nodes/cameras and UI. |
 | `Body3D:update(dt)` | Refresh body/collider state; does not replace the world's physics step. |
 | `Collider3D:descriptor(body)` | Build/cache the backend-neutral collider descriptor and signature. |
 | `Collider3D:update(dt)` | Reserved no-op hook in the current implementation. |

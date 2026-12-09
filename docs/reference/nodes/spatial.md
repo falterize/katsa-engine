@@ -163,7 +163,7 @@ Methods:
 
 - `World3D:create(name, properties, parent)`
 - `World3D:setCurrentCamera(camera)`
-- `World3D:update(dt)`
+- `World3D:advance(dt)` — For a World3D with no scene to step it (a nested viewport): its physics, UI, nodes and cameras by its own TimeScale, like `World2D:advance`.
 
 <!-- book:nav -->
 ---

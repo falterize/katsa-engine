@@ -50,7 +50,7 @@ local function ui2D(scene)
 end
 
 local function physics2D(ig, scene)
-    local physics = ui2D(scene).physics2D
+    local physics = ui2D(scene).physics
     if not physics then
         ig.textWrapped('This World2D has no physics.')
         return
@@ -123,7 +123,7 @@ local function selectedBody(ig, state)
 end
 
 local function physics3D(ig, scene, state)
-    local physics = scene.physics
+    local physics = scene.physics3D
     if not physics then
         ig.textWrapped(
             'This scene has no physics world. Open Physics Lab, Collision Models or Night Player.'

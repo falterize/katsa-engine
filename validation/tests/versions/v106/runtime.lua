@@ -72,7 +72,7 @@ function Tests:scenes()
         'World creation accepts explicit physics settings'
     )
     self:check(
-        not pcall(world.createPhysics3D, world, { backend = 'jolt' }),
+        not pcall(world.createPhysics, world, { backend = 'jolt' }),
         'Configured world cannot silently replace a live solver'
     )
     world:release()
@@ -87,7 +87,7 @@ function Tests:scenes()
             physics = { workerThreads = 0 },
         }))
         self:check(
-            scene.physics.backendName == backend and scene.world.physics == scene.physics,
+            scene.physics3D.backendName == backend and scene.world.physics == scene.physics3D,
             'Scene selection overrides the global default: ' .. backend
         )
         local panel = scene.statistics.panel

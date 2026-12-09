@@ -24,7 +24,7 @@ end
 
 function Scene.update(state, dt)
     state.scene.systems:update(dt)
-    state.scene.physics:update(dt)
+    state.scene.physics3D:update(dt)
     state.scene.world:updateNodes(dt)
 end
 

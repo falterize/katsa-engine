@@ -147,7 +147,7 @@ function T:draw()
                         (finished - start) * 1000,
                         r.cacheCheckMilliseconds or 0,
                         r.cullingMilliseconds or 0,
-                        scene.physics and scene.physics.stats.solverMilliseconds or 0,
+                        scene.physics3D and scene.physics3D.stats.solverMilliseconds or 0,
                         r.updatedMeshes or 0,
                         scene.renderer.batches.comparisons or 0,
                         r.mainSubmissionMilliseconds or 0,

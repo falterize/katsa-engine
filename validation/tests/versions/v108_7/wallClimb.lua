@@ -49,7 +49,7 @@ function Tests:crash(dents, seconds, heading, corner)
     local top, startY = -math.huge, nil
     for _ = 1, math.floor(seconds * 60) do
         body:step(dt)
-        self.host.physics:update(dt)
+        self.host.physics3D:update(dt)
         body:readState()
         startY = startY or model.y
         top = math.max(top, model.y)

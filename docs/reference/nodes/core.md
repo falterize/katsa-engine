@@ -186,6 +186,7 @@ Methods:
 
 - `World2D:adaptReference(width, height)`
 - `World2D:add(node, parent)`
+- `World2D:advance(dt)` — For a World2D with no scene to step it (billboards, windows, interface scenes): the wall-time update, then its own physics, nodes and cameras by its own TimeScale.
 - `World2D:bindBillboard(owner)`
 - `World2D:bindWorld(world)`
 - `World2D:blocksWorldClick(x, y, onlyInteractable)`
@@ -232,8 +233,9 @@ Methods:
 - `World2D:slider(settings, parent)`
 - `World2D:text(settings, parent)`
 - `World2D.udim2(scaleX, offsetX, scaleY, offsetY)`
-- `World2D:update(realDt, simulationDt)`
-- `World2D:updateNodes(dt)` (the scene's per-frame step: particles and camera follow; `dt` is scaled by the world TimeScale; step `world2D.physics2D:update(dt)` first)
+- `World2D:update(realDt, simulationDt)` — The wall-time part of a frame (scrolling, video, nested viewports); the engine calls it for the scene's own World2D.
+- `World2D:updateCameras()` — Camera follow after the scene stepped the world; the engine calls it after the scene's `update`, like `World3D:updateCameras`.
+- `World2D:updateNodes(dt)` — The scene's per-frame step of the world's processed nodes and particles; `dt` is scaled by the world TimeScale (`scene.time:scaled(world2D)`); step `world2D.physics:update(dt)` first.
 - `World2D:updateScrolling(dt)`
 - `World2D:validateParent(node, parent)`
 - `World2D:video(settings, parent)`

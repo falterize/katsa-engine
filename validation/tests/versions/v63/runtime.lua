@@ -90,8 +90,8 @@ function Test:update()
             p.y >= 0 and p.vy > 0,
             'Deferred particle collision checks the retained swept path and bounces'
         )
-        scene.physics.collisionGroups:add('Particles')
-        scene.physics.collisionGroups:set('Particles', 'Default', false)
+        scene.physics3D.collisionGroups:add('Particles')
+        scene.physics3D.collisionGroups:set('Particles', 'Default', false)
         e.collisionGroup = 'Particles'
         p.x, p.y, p.z, p.vx, p.vy, p.vz = 0, 1, 70, 0, -100, 0
         p.collisionX, p.collisionY, p.collisionZ = nil, nil, nil

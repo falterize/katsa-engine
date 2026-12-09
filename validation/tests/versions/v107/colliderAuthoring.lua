@@ -129,7 +129,7 @@ function Tests.run(tester)
     timed.physics:setVelocity({ 60, 0 })
     ui:update(1, 1 / 60)
     tester:check(timed.position[1] == 400, 'World2D:update never steps the 2D simulation by itself')
-    ui.physics2D:update(1 / 60)
+    ui.physics:update(1 / 60)
     tester:check(
         math.abs(timed.position[1] - 401) < 0.01,
         'The scene steps the 2D simulation with physics2D:update, like the 3D one'
@@ -139,7 +139,7 @@ function Tests.run(tester)
     for _, backend in ipairs({ 'oimo', 'jolt' }) do
         local resources = tester.manager.resources:scope()
         local world = World.new(resources)
-        world:createPhysics3D({ backend = backend, gravity = { 0, 0, 0 } })
+        world:createPhysics({ backend = backend, gravity = { 0, 0, 0 } })
         local owner = world:create('Body3D', { bodyType = 'Static', position = { 10, 20, 30 } })
         local mesh = Mesh.create(
             world,

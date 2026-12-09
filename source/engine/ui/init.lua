@@ -2,6 +2,7 @@ local ipairs = require('../math.array').ipairs
 local pairs = require('../math.array').pairs
 local unpack = require('../math.array').unpack
 local Node = require('../nodes')
+local Clock = require('../world.clock')
 require('./nodes')
 
 local UI = Node.getClass('World2D')
@@ -278,25 +279,25 @@ end
 -- Nearest hit of a segment against this world's bodies: `hit.node`, `hit.collider`,
 -- `hit.position`, `hit.normal`, `hit.fraction`; nil when nothing was hit.
 function UI:raycast(from, to, filter, out)
-    assert(self.physics2D, 'World2D has no physics; call createPhysics first')
-    return self.physics2D:raycast(from, to, filter, out)
+    assert(self.physics, 'World2D has no physics; call createPhysics first')
+    return self.physics:raycast(from, to, filter, out)
 end
 
 function UI:createPhysics(options)
     assert(not self.owner, 'Physical World2D must be a screen world')
-    assert(not self.physics2D, 'World2D physics is already configured')
+    assert(not self.physics, 'World2D physics is already configured')
     options = options or {}
     if options.debug ~= nil then
         self.environment.debug.physics.enabled = options.debug == true
     end
     options.debugSettings = self.environment.debug.physics
-    self.physics2D = require('source.engine.physics.2d').new(options)
-    self.physics2D.resources = self.resources
-    require('source.engine.world.gravity').bind(self, self.physics2D)
+    self.physics = require('source.engine.physics.2d').new(options)
+    self.physics.resources = self.resources
+    require('source.engine.world.gravity').bind(self, self.physics)
     self:onDestroy(function()
-        self.physics2D:release()
+        self.physics:release()
     end)
-    return self.physics2D
+    return self.physics
 end
 
 -- Resolves a font property such as 'shared://fonts/name' (extension optional) to file data.
@@ -384,24 +385,34 @@ function UI.canInteract(node)
     return true
 end
 
--- The scene's per-frame step of this world, like World3D:updateNodes. `dt` is ALREADY scaled by the
--- world's TimeScale (`scene.time:scaled(world2D)`). Call `physics2D:update(dt)` first, then this:
--- emitter poses are sampled after the bodies have advanced and the camera follows the new poses.
--- The engine never steps physics or particles by itself; it only updates what runs in wall time.
+-- The scene's per-frame step of this world, like World3D:updateNodes: the world's processed nodes
+-- and particles. `dt` is ALREADY scaled by the world's TimeScale (`scene.time:scaled(world2D)`).
+-- Call `physics:update(dt)` first so emitter poses are sampled after the bodies have advanced.
+-- The engine never steps a scene's physics, nodes or particles by itself.
 function UI:updateNodes(dt)
+    if self._tree then
+        self._tree:update(dt, self)
+    end
     if self.particles then
         self.particles:update(dt)
     end
+end
+
+-- Camera follow, after the scene stepped the world: the 2D counterpart of World3D:updateCameras.
+-- Camera2D has no smoothing, so it needs no delta.
+function UI:updateCameras()
     if self.currentCamera then
         self.currentCamera:updateFollow()
     end
 end
 
+-- What runs in wall time (scrolling, video, nested viewports). The engine calls it every focused
+-- frame for the scene's own World2D, before the scene's `update`. `simulationDt` is the application
+-- delta that crosses into nested viewport worlds, which own their own World3D clock.
 function UI:update(realDt, simulationDt)
     self._frame = (self._frame or 0) + 1 -- see UI:layoutOnce
     local sceneDt = simulationDt == nil and realDt or simulationDt
-    self._simulationDelta = require('source.engine.world.clock').delta(self, sceneDt)
-    self.time = self.time + require('source.engine.world.clock').delta(self, realDt)
+    self.time = self.time + Clock.delta(self, realDt)
     if self._moving and next(self._moving) then
         self:updateScrolling(realDt)
     end
@@ -414,12 +425,22 @@ function UI:update(realDt, simulationDt)
             end
         end
     end
-    if self.currentCamera then
-        self.currentCamera:updateFollow()
-    end
     -- Each nested viewport owns a World3D clock; the enclosing UI clock must not
     -- multiply it. Only the application's common simulation delta crosses worlds.
     require('source.engine.ui.spatial.viewportUpdate').update(self.children, sceneDt)
+end
+
+-- A World2D with no scene to step it (billboards, windows, interface scenes): wall-time update,
+-- then its own physics, nodes and cameras by its own TimeScale, like the World3D node's `update`
+-- does for a nested World3D. Scenes call the three steps themselves instead.
+function UI:advance(dt)
+    self:update(dt, dt)
+    local worldDt = Clock.delta(self, dt)
+    if self.physics then
+        self.physics:update(worldDt)
+    end
+    self:updateNodes(worldDt)
+    self:updateCameras()
 end
 
 -- Scroll frames that still glide or spring back are stepped here until they settle.
@@ -439,8 +460,8 @@ function UI:updateScrolling(dt)
 end
 
 function UI:release()
-    if self.physics2D then
-        self.physics2D:release()
+    if self.physics then
+        self.physics:release()
     end
     local destroying = self._destroying
     self._destroying = true

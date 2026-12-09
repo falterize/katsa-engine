@@ -27,11 +27,11 @@ For an engine-only world, create physics before adding Body3D nodes:
 ```lua
 local World = require('source.engine.world.world')
 local world = World.new(resources, nil, { physics = { backend = 'oimo' } })
--- Or: local world = World.new(resources); world:createPhysics3D({ backend = 'jolt' })
+-- Or: local world = World.new(resources); world:createPhysics({ backend = 'jolt' })
 ```
 
 Existing `World.new(resources, lighting)` and direct `world.physics = Physics.new(...)`
-remain supported. `createPhysics3D` rejects replacing an already configured world;
+remain supported. `createPhysics` (and `scene:createPhysics3D`) rejects replacing an already configured world;
 destroy/recreate a world to select another solver. Stats shows the actual backend
 and any auto-fallback status; see [Stats history](../development/statistics.md).
 

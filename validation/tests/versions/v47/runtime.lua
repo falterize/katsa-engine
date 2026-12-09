@@ -49,15 +49,15 @@ function Runtime:update()
         for i = 1, 9 do
             demo:spawn()
         end
-        scene.physics:update(1 / 60)
+        scene.physics3D:update(1 / 60)
         self:check(
             scene.renderer.stats.objects >= 5,
             'Collision box walls stay inside camera draw distance'
         )
-        self:check(#scene.physics.bodies == 14, 'Collision box spawns three real collider types')
+        self:check(#scene.physics3D.bodies == 14, 'Collision box spawns three real collider types')
         demo:reset()
         self:check(
-            #scene.physics.bodies == 5 and #demo.items == 0,
+            #scene.physics3D.bodies == 5 and #demo.items == 0,
             'Reset removes spawned geometry and solver bodies'
         )
         demo:spawn()

@@ -51,7 +51,7 @@ function Tests.run(tester)
         'ParticleEmitter2D uses spatial hierarchy and the common emission pool'
     )
     local function step(dt)
-        ui.physics2D:update(dt)
+        ui.physics:update(dt)
         ui:updateNodes(dt)
     end
     for _ = 1, 40 do

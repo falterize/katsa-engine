@@ -63,7 +63,7 @@ function Probe:update(dt)
             self.pump,
             self.scene.updateMilliseconds or 0,
             self.scene.uiMilliseconds or 0,
-            self.scene.physics.stats.updateMilliseconds or 0,
+            self.scene.physics3D.stats.updateMilliseconds or 0,
             collectgarbage('count'),
         }, ',')
     end

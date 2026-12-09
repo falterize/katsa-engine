@@ -110,7 +110,7 @@ function Tests.run(tester)
                 .. ')'
         )
         tester:check(
-            scene.physics.units == 1 and scene.physics.fixedDelta == 1 / 60,
+            scene.physics3D.units == 1 and scene.physics3D.fixedDelta == 1 / 60,
             'Godot meter units and 60 Hz simulation are preserved'
         )
         tester:check(

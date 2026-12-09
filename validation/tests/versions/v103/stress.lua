@@ -33,7 +33,7 @@ function T:draw()
         math.randomseed(384)
         local scene = assert(self.manager:switch(require('source.runtime.game').new, zone))
         assert(
-            not scene.physics or scene.physics.backendName == 'jolt',
+            not scene.physics3D or scene.physics3D.backendName == 'jolt',
             'Stress must use real Jolt'
         )
         local frames = zone == 'animationPhysicsLab' and 2400
@@ -41,7 +41,7 @@ function T:draw()
             or 360
         for frame = 1, frames do
             self.manager:update(1 / 60)
-            for _, body in ipairs(scene.physics and scene.physics.bodies or {}) do
+            for _, body in ipairs(scene.physics3D and scene.physics3D.bodies or {}) do
                 for i = 1, 3 do
                     local v = body.object.position[i]
                     assert(v == v and math.abs(v) < 100000, 'Divergent body: ' .. body.object.name)
@@ -55,18 +55,18 @@ function T:draw()
                 data:release()
             end
         end
-        if scene.physics then
-            scene.physics.debugEnabled = true
+        if scene.physics3D then
+            scene.physics3D.debugEnabled = true
             self.manager:draw()
             katsa.graphics.present()
-            scene.physics.debugEnabled = false
+            scene.physics3D.debugEnabled = false
         end
         print(
             'PASS JOLT STRESS',
             zone,
             frames,
             'frames',
-            scene.physics and #scene.physics.bodies or 0,
+            scene.physics3D and #scene.physics3D.bodies or 0,
             'bodies'
         )
     end

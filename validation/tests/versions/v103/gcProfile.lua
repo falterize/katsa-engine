@@ -43,7 +43,7 @@ function T:draw()
                 string.format(
                     '%s,%s,%d,%.3f,%.3f',
                     zone,
-                    scene.physics and (scene.physics.backendName or 'oimo') or '-',
+                    scene.physics3D and (scene.physics3D.backendName or 'oimo') or '-',
                     round,
                     allocated,
                     elapsed

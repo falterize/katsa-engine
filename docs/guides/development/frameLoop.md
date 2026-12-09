@@ -24,10 +24,13 @@ dispatches. A system module may define `update(dt)`, `update3D(dt)` and `update2
 1. The scene manager measures the frame (`dt`, clamped to 0.1 s, and the wall time) and applies the
    application clock: pause and `manager.time.scale`.
 2. `scene.time` is filled (see below).
-3. A focused scene: the engine updates the World2D (the HUD, scrolling, video, 2D physics unless the
-   scene steps it itself) and the UI of billboards, then the input.
-4. The scene's `update(state, dt)` runs.
-5. The engine updates the cameras and the audio, then draws (`draw` hook, then the UI).
+3. A focused scene: the engine updates what runs in wall time (the World2D's HUD, scrolling and
+   video, and the UI of billboards, which it advances itself), then the input. The scene's physics,
+   nodes and particles are not touched.
+4. The scene's `update(state, dt)` runs: it steps both worlds (see below).
+5. The engine updates the cameras of both worlds (`world2D:updateCameras()` and
+   `world:updateCameras(dt)`, the follow of a moving target) and the audio, then draws (`draw` hook,
+   then the UI).
 
 An unfocused scene only runs step 4: nothing else of the engine moves until the focus returns.
 
@@ -39,23 +42,26 @@ An unfocused scene only runs step 4: nothing else of the engine moves until the 
 | `scene.time.unscaledDelta` | the wall-clock delta: for what must not slow down or stop (network timeouts, UI motion, voice capture) |
 | `scene.time.elapsed` | the accumulated `delta` (it advances only on focused frames) |
 | `scene.time.unscaledElapsed` | the accumulated wall time |
-| `scene.time:scaled(world)` | `delta * world.timeScale`: this frame's delta for one World3D |
+| `scene.time:scaled(world)` | `delta * world.timeScale`: this frame's delta for one World3D or World2D |
 
 `scene.time` used to be a number; that number is now `scene.time.elapsed`. The hooks take no second
 delta any more (`realDt` is `scene.time.unscaledDelta`).
 
-## Why 2D and 3D differ
+## 2D and 3D work the same way
 
 Each World2D and World3D has an **independent `timeScale`** (0 to 100); parent and child clocks are
-never multiplied. The two kinds apply it in different places:
+never multiplied. The two dimensions are driven in parallel and named in parallel (a suffix in shared
+contexts such as the scene, none inside a world: `scene.physics3D` / `scene.physics2D`, `world.physics`,
+`world:createPhysics(options)`, `world:updateNodes(dt)`, `world:updateCameras()`):
 
-* Both dimensions work the same way. `main.lua` asks `scene.time:scaled(world3D)` and
+* `main.lua` drives both dimensions alike. `main.lua` asks `scene.time:scaled(world3D)` and
   `scene.time:scaled(world2D)` and hands each result to its phase, so `update3D(dt)` and
   `update2D(dt)` receive a delta that already includes the world's own `TimeScale`.
 * The engine itself only drives the parts of a World2D that run in wall time (HUD, scrolling, video).
   Physics and particles are stepped by the scene, in both dimensions the same way:
-  `physics:update(dt)` + `world3D:updateNodes(dt)` in 3D, `physics2D:update(dt)` +
-  `world2D:updateNodes(dt)` in 2D. There is no automatic stepping.
+  `scene.physics3D:update(dt)` + `world3D:updateNodes(dt)` in 3D, `world2D.physics:update(dt)` +
+  `world2D:updateNodes(dt)` in 2D. There is no automatic stepping. Afterwards the engine calls
+  `world:updateCameras(dt)` and `world2D:updateCameras()` for the camera follow.
 
 ## The standard `main.lua`
 
@@ -96,13 +102,13 @@ end
 
 function Simulation:update3D(dt)    -- focused frames only (decided by main.lua)
     local state = self.state
-    state.scene.physics:update(dt)
+    state.scene.physics3D:update(dt)
     state.scene.world:updateNodes(dt)
 end
 
 function Simulation:update2D(dt)    -- already scaled by the World2D TimeScale
     local ui = self.state.world2D
-    ui.physics2D:update(dt)
+    ui.physics:update(dt)
     ui:updateNodes(dt)
 end
 ```

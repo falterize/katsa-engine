@@ -85,8 +85,8 @@ function Comparison:update(dt)
     if previous >= self.warmup then
         if self.manager.focused and katsa.window.hasFocus() then
             self.frameTimes:add(dt)
-            self.physics = self.physics + (self.scene.physics.stats.updateMilliseconds or 0)
-            self.solver = self.solver + (self.scene.physics.stats.solverMilliseconds or 0)
+            self.physics = self.physics + (self.scene.physics3D.stats.updateMilliseconds or 0)
+            self.solver = self.solver + (self.scene.physics3D.stats.solverMilliseconds or 0)
         else
             self.rejected = self.rejected + 1
         end
@@ -95,14 +95,14 @@ function Comparison:update(dt)
         return
     end
     local report = self.frameTimes:summary()
-    report.backend = self.scene.physics.backendName
+    report.backend = self.scene.physics3D.backendName
     report.rejectedFocusFrames = self.rejected
     report.valid = self.rejected == 0
         and report.frames > 0
         and report.frames < self.frameTimes.capacity
     report.physicsMilliseconds = self.physics / math.max(1, report.frames)
     report.solverMilliseconds = self.solver / math.max(1, report.frames)
-    report.configuredWorkers = self.scene.physics.stats.workerThreads or 0
+    report.configuredWorkers = self.scene.physics3D.stats.workerThreads or 0
     local rows = { 'frame,frame_milliseconds' }
     for index, value in ipairs(self.frameTimes.values) do
         rows[#rows + 1] = string.format('%d,%.9f', index, value)

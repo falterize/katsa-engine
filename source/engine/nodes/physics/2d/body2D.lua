@@ -77,8 +77,8 @@ end
 
 function Body2D.mount(context, properties, parent)
     local node = Spatial.mount(context, properties, parent)
-    assert(node._plane.physics2D, 'Call World2D:createPhysics before creating Body2D')
-    node._plane.physics2D:addBody(node, { collider = properties.collider })
+    assert(node._plane.physics, 'Call World2D:createPhysics before creating Body2D')
+    node._plane.physics:addBody(node, { collider = properties.collider })
     return node
 end
 

@@ -221,9 +221,10 @@ end
 ```
 
 `UI:update(realDelta, simulationDelta)` продвигает только то, что идёт в реальном времени (прокрутка,
-видео, слежение камеры), и задаёт дельту симуляции мира для его скриптов. Физику и частицы он никогда
-не шагает: 2D-мир шагает сцена, точно так же, как 3D (см. ниже). Нулевой `timeScale` даёт нулевую дельту
-и замораживает физику. `physics.paused = true` ставит на паузу только этот физический мир.
+видео, вложенные viewport). Физику, узлы и частицы он никогда не шагает: 2D-мир шагает сцена, точно так
+же, как 3D (см. ниже), а затем движок вызывает `updateCameras()` для слежения камеры. Нулевой
+`timeScale` даёт нулевую дельту и замораживает физику. `physics.paused = true` ставит на паузу только
+этот физический мир.
 
 <!-- diagram:simulationStep -->
 <p align="center"><picture>
@@ -233,13 +234,13 @@ end
 <!-- /diagram:simulationStep -->
 
 Сцена шагает свой 2D-мир в фазе `update2D` файла `systems/simulation.lua` теми же двумя вызовами, что
-3D-фаза делает для `scene.physics` и `world:updateNodes`:
+3D-фаза делает для `scene.physics3D` и `world:updateNodes`:
 
 ```lua
 function Simulation:update2D(dt)          -- dt: уже с timeScale этого World2D
     local ui = self.state.world2D
-    ui.physics2D:update(dt)               -- как scene.physics:update(dt) в 3D
-    ui:updateNodes(dt)                    -- частицы, затем слежение камеры, как world:updateNodes(dt)
+    ui.physics:update(dt)                 -- как scene.physics3D:update(dt) в 3D
+    ui:updateNodes(dt)                    -- обрабатываемые узлы и частицы, как world:updateNodes(dt)
 end
 ```
 

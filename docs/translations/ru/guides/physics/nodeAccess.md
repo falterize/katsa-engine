@@ -17,7 +17,7 @@ ball.velocity = { 5, 0, 0 }               -- the common state is also a node pro
 | --- | --- | --- |
 | `node.physics` | Физический объект одного узла (класс движка `Body3D` / `Body2D`). | `teleport`, `applyImpulse`, `setVelocity`, `getContacts`, ... |
 | `node.physics.node` | Узел, которому принадлежит этот физический объект. | От попадания луча, контакта или обратного вызова обратно к объекту сцены. |
-| `node.physics.space` | Физический мир, в котором живёт это тело (3D: `world.physics`, 2D: `ui.physics2D`). | `raycast`, гравитация, группы столкновений, интерполяция, шаги. |
+| `node.physics.space` | Физический мир, в котором живёт это тело (3D: `world.physics`, 2D: `ui.physics`). | `raycast`, гравитация, группы столкновений, интерполяция, шаги. |
 | `node.physics.raw` | Нативное тело бэкенда (Oimo / Jolt в 3D, Box2D в 2D). | Редко, зависит от бэкенда. **Не переносимо.** |
 
 Читая как цепочку: у `node` есть `physics`; этот `physics` живёт в `space` и оборачивает `raw`-тело;
@@ -31,7 +31,7 @@ p.raw                          -- the native Oimo / Jolt / Box2D body
 ```
 
 `node.physics` равно `nil` у узлов без тела (`Folder`, `Mesh3D`, которому никто не добавил тело).
-`World3D` / `World2D` хранят собственное *пространство* в `.physics` / `.physics2D`; это физическое
+`World3D` / `World2D` хранят собственное *пространство* в `.physics`; это физическое
 **пространство**, а не тело, и у него нет `.node`.
 
 ## Где доступен `.node`

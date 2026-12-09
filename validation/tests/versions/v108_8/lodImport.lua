@@ -54,7 +54,7 @@ function Module.run(self)
 
     local world = World.new(self.manager.resources:scope())
     Plugins.activate(world, { 'lod' })
-    world:createPhysics3D({ backend = 'oimo', gravity = { 0, 0, 0 } })
+    world:createPhysics({ backend = 'oimo', gravity = { 0, 0, 0 } })
     local holder = world:create('Node3D', { name = 'Holder', position = { 10, 0, 0 } })
     local model, objects = fakeModel(world, {
         { name = 'Tree-lod0-col', parent = holder, position = { 1, 0, 0 } },

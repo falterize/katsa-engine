@@ -21,7 +21,7 @@ function Tests.run(tester)
     local b = other:create('Body2D', { position = { 100, 100 }, linearDamping = 0 })
     a.physics:setVelocity({ 60, 0 })
     b.physics:setVelocity({ 60, 0 })
-    world:createPhysics3D({ backend = 'oimo', gravity = { 0, 0, 0 } })
+    world:createPhysics({ backend = 'oimo', gravity = { 0, 0, 0 } })
     local spatial = world:create('Body3D', { position = { 0, 0, 0 }, linearDamping = 0 })
     spatial.physics:setVelocity({ 1, 0, 0 })
     world:registerNodeType('ClockScript2D', {
@@ -32,12 +32,20 @@ function Tests.run(tester)
     })
     local scriptA = ui:create('ClockScript2D', {})
     local scriptB = other:create('ClockScript2D', {})
+    -- One scene frame: the wall-time update, then each world steps with its own scaled delta.
+    local function frame(dt)
+        for _, plane in ipairs({ ui, other }) do
+            local planeDt = Clock.delta(plane, dt)
+            plane:update(dt, dt)
+            plane.physics:update(planeDt)
+            plane:updateNodes(planeDt)
+        end
+        world.physics:update(Clock.delta(world._node, dt))
+        world:updateNodes(Clock.delta(world._node, dt))
+    end
     world._node.timeScale = 0
     for _ = 1, 60 do
-        ui:update(1 / 60, 1 / 60)
-        other:update(1 / 60, 1 / 60)
-        world.physics:update(Clock.delta(world._node, 1 / 60))
-        world:updateNodes(Clock.delta(world._node, 1 / 60))
+        frame(1 / 60)
     end
     tester:check(
         math.abs(a.position[1] - 160) < 0.1,
@@ -55,10 +63,7 @@ function Tests.run(tester)
     world._node.timeScale, ui.timeScale, other.timeScale = 1, 0, 2
     local time = ui.time
     for _ = 1, 60 do
-        ui:update(1 / 60, 1 / 60)
-        other:update(1 / 60, 1 / 60)
-        world.physics:update(Clock.delta(world._node, 1 / 60))
-        world:updateNodes(Clock.delta(world._node, 1 / 60))
+        frame(1 / 60)
     end
     tester:check(
         math.abs(a.position[1] - 160) < 0.1 and ui.time == time,
@@ -72,6 +77,30 @@ function Tests.run(tester)
     tester:check(
         math.abs(scriptA.elapsed - 1) < 0.01 and math.abs(scriptB.elapsed - 2.5) < 0.01,
         'Changing World2D time scales affects scripts without changing other worlds'
+    )
+    ui.timeScale, other.timeScale, world._node.timeScale = 1, 1, 1
+    spatial.physics:setVelocity({ 1, 0, 0 })
+    a.physics:setVelocity({ 60, 0 })
+    ui.physics.paused, world.physics.paused = true, true
+    local ax, sx = a.position[1], spatial.position[1]
+    for _ = 1, 30 do
+        frame(1 / 60)
+    end
+    tester:check(
+        a.position[1] == ax and spatial.position[1] == sx,
+        'physics.paused freezes the bodies of a 2D and a 3D world alike'
+    )
+    tester:check(
+        ui.physics.stats.steps == 0 and world.physics.stats.steps == 0,
+        'A paused 2D and 3D physics both report zero solver steps'
+    )
+    ui.physics.paused, world.physics.paused = false, false
+    for _ = 1, 30 do
+        frame(1 / 60)
+    end
+    tester:check(
+        a.position[1] > ax and spatial.position[1] > sx,
+        'Unpausing resumes the 2D and the 3D simulation'
     )
     world:registerNodeType('ClockScriptNode', {
         base = 'Node',

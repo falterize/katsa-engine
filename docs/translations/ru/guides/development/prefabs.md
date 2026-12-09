@@ -46,7 +46,7 @@ return Prefab.define(build, {                    -- the hooks are optional
 Хуки — обычный жизненный цикл сцены (`create`, `update`, `destroy`) и
 выполняются **для каждой копии** внутри сцены, которая её держит («сцена в сцене»): `scene` — это сцена-хозяин
 со своими `scene.world`, `scene.resources`, `scene.settings`, `scene.package` и
-`scene.node` (Node3D копии); всё остальное (`scene.physics`, `scene.input` ...) принадлежит хозяину.
+`scene.node` (Node3D копии); всё остальное (`scene.physics3D`, `scene.input` ...) принадлежит хозяину.
 `scene.world:create` помещает пространственные узлы под копию, а узлы UI и 2D — в собственный World2D копии (`scene:world2d()`, создаётся при первом использовании) и понимает собственные имена
 ресурсов префаба, а `scene.world.prefabs` разрешает пути относительно префаба. Модули папки
 `systems/` сцены создаются для каждой копии (`create(state, scene, context)`) и обновляются вместе с ней

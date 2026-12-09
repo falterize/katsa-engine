@@ -13,7 +13,7 @@ local Modules = require('./modules')
 -- Scene scripts own content, systems and gameplay; the host owns engine resources.
 local Host = {}
 require('./sceneCamera').install(Host)
-require('./billboards').install(Host)
+require('./frame').install(Host)
 
 function Host.new(manager, package, options)
     return setmetatable({
@@ -96,35 +96,30 @@ function Host:createPhysics2D(options, ui)
 end
 
 function Host:createPhysics3D(options)
-    assert(not self.physics, 'Scene physics is already configured')
+    assert(not self.physics3D, 'Scene physics is already configured')
     local merged = Loader.configure(options or {}, self.options.physics)
     merged.backend = self.options.physicsBackend or merged.backend
     if merged.backend == 'auto' then
         merged.backend = nil
     end
-    self.physics = self.world:createPhysics3D(merged)
-    return self.physics
+    self.physics3D = self.world:createPhysics(merged)
+    return self.physics3D
 end
 
 function Host:update(dt, realDt)
     local started = katsa.timer.getTime()
-    local wallDt = realDt or dt
-    self.world.frameRealDelta = wallDt
-    self.time:begin(dt, wallDt)
-    if self.focused == false then
-        -- An unfocused window runs only the scene's `update`; the engine's HUD, input, camera and
-        -- audio work waits. The hook decides what to skip with `scene.focused`.
+    local wallDt, focused = self:beginFrame(dt, realDt)
+    if not focused then
         self.lifecycle.update(self.state, dt)
         return
     end
-    self.time:advance()
     -- The engine's own per-world clocks: the 3D world scales input and cameras itself.
     local worldDt = self.time:scaled(self.world._node)
-    self._ui:update(wallDt, dt)
-    self:updateBillboards(wallDt)
+    self:updateWallTime(wallDt, dt)
     self.input:update(worldDt)
     self.input.actions:updateMove(0, 0, 0, 0)
     self.lifecycle.update(self.state, dt)
+    self._ui:updateCameras()
     self.world:updateCameras(worldDt)
     if self.camera then
         self.camera:update(katsa.graphics.getDimensions())

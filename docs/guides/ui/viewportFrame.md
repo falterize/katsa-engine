@@ -42,7 +42,7 @@ renderScale is 0.25..2; target pixels are ceil(resolved frame pixels * scale).
 World2D resolves against these target dimensions. Display and pointer coordinates
 use the same scale; reducing renderScale also changes pixel-offset widget sizes.
 autoUpdate defaults true. Visible, enabled frames tick their world using their
-owning UI's dt. With autoUpdate=false, call root:update(dt) explicitly. Hidden or
+owning UI's dt. With autoUpdate=false, call root:advance(dt) explicitly. Hidden or
 disabled frames suspend automatic updates. Hidden frames do not draw; disabled
 widgets retain the existing UI rendering semantics.
 

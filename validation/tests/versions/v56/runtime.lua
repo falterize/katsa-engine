@@ -98,7 +98,7 @@ function R:update()
             position = { origin[1], origin[2] + 15, origin[3] - 30 },
         })
         scene.world:create('Collider3D', { shape = 'Box', size = { 60, 80, 4 } }, wall)
-        scene.physics:update(1 / 60)
+        scene.physics3D:update(1 / 60)
         third._controller:update(0, true)
         local p = third:getWorldPosition()
         self:check(

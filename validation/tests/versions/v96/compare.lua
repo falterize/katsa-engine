@@ -75,7 +75,7 @@ function T:draw()
                     end
                     local poseLines = {}
                     local bodies = {}
-                    for _, body in ipairs(scene.physics.bodies) do
+                    for _, body in ipairs(scene.physics3D.bodies) do
                         bodies[#bodies + 1] = body
                     end
                     table.sort(bodies, function(a, b)
