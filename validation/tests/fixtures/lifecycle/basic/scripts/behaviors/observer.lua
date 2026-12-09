@@ -19,9 +19,9 @@ function Observer:update3D(dt)
     self.three = (self.three or 0) + 1
 end
 
-function Observer:update2D(dt, realDt)
+function Observer:update2D(dt)
     self.two = (self.two or 0) + 1
-    self.uiDelta = realDt
+    self.uiDelta = self.state.scene.time.unscaledDelta
 end
 
 function Observer:release()

@@ -217,12 +217,11 @@ unchanged fixtures. Polygon, image, edge and chain authoring is covered in the
 
 ## Simulation time
 
-The common scene main pattern is:
+The common scene main pattern is the following; `UI:update(realDelta, simulationDelta)` is called by the engine each focused frame:
 
 ```lua
-function Scene.update2D(state, dt, realDt)
-    state.scene.root:find('World3D/World2D'):update(realDt or dt, dt)
-    state.scene.systems:update2D(dt, realDt)
+function Scene.update2D(state, dt)
+    state.scene.systems:update2D(dt)   -- the engine has already updated the World2D
 end
 ```
 

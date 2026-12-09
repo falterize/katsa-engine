@@ -148,7 +148,7 @@ fallback. Stats reports the actual solver. `kind = 'interface'` selects the came
 | `create(scene, context)` | Construct and return state; call private builders; discover and register systems |
 | `update(state, dt)` | Dispatch general system updates |
 | `update3D(state, dt)` | Dispatch gameplay, physics, animation and 3D node updates |
-| `update2D(state, dt, realDt)` | Update screen/world UI and dispatch 2D systems |
+| `update2D(state, dt)` | Dispatch 2D systems (the engine has already updated the World2D and billboard UI) |
 | `destroy(state)` | Release systems and scene-specific state |
 | `focus(state, focused)` | Optional: the window gained or lost focus (see [Window focus](focus.md)) |
 
@@ -165,7 +165,21 @@ A gameplay host supplies `world`, `camera`, `resources`, `audio`, `ui`, `systems
 
 The gameplay frame order is 2D UI, input, general update, 3D update, camera/audio,
 then rendering. General/3D updates use scaled simulation time; UI uses the
-unscaled frame delta passed by the host. The host invokes all update hooks once.
+unscaled frame delta. The host updates the scene's World2D and the billboard UI itself, then invokes all update hooks once; `main.lua` only dispatches to `systems`.
+
+### Frame times: `scene.time`
+
+Every hook receives `dt`; the wall-clock time comes from the scene, so no hook takes a second delta:
+
+| Field | Meaning |
+| --- | --- |
+| `scene.time.delta` | simulation delta of this frame (application time scale, pause and the world's TimeScale; the `dt` of `update` and `update3D`) |
+| `scene.time.unscaledDelta` | wall-clock delta, for what must not slow down (network timeouts, UI motion, voice capture) |
+| `scene.time.elapsed` | accumulated simulation time (a number that used to be `scene.time`) |
+| `scene.time.unscaledElapsed` | accumulated wall-clock time |
+
+`update2D(state, dt)` gets the application-scaled delta before the owning world's TimeScale; each World2D applies its own.
+
 The example `systems/simulation.lua` owns the existing content update and world
 update. Physics already has an internal fixed-step accumulator: do not add a
 second fixed-step loop or update the same physics/world service again in another
@@ -208,7 +222,7 @@ return Movement
 ```
 
 Instances may provide `start(owner)`, `update(dt)`, `update3D(dt)`,
-`update2D(dt, realDt)` and `release()`. Each update phase preserves registration
+`update2D(dt)` and `release()`. Each update phase preserves registration
 order. `start` runs once when first enabled. Disabled systems receive neither
 `start` nor updates, but their module and constructor are still loaded so they can
 be enabled later; keep side effects in `start` when startup must be deferred.

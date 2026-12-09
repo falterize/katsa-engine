@@ -7,9 +7,11 @@ local Renderer = require('source.engine.graphics.pipeline.renderer')
 local UI = require('source.engine.ui')
 local Input = require('source.engine.input.input')
 local Modules = require('source.engine.scenes.modules')
+local SceneTime = require('source.engine.core.sceneTime')
 
 local Game = {}
 require('source.engine.scenes.sceneCamera').install(Game)
+require('source.engine.scenes.billboards').install(Game)
 
 function Game.new(manager, zone, options)
     options = options or {}
@@ -25,7 +27,7 @@ function Game.new(manager, zone, options)
         data = manager.data,
         zone = zone or 'original',
         options = options,
-        time = 0,
+        time = SceneTime.new(),
         demoAnimations = false,
         billboardMotion = true,
         billboardsVisible = true,

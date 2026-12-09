@@ -116,18 +116,18 @@ function Runtime:update()
     elseif self.frame == 20 then
         self:check(s.world.byName.SpinningCube.rotation[1] ~= 0, 'Object animation updates')
         self:check(#s.audio.voices > 0, 'Spatial sound creates a voice')
-        self.savedTime = s.time
+        self.savedTime = s.time.elapsed
         m:dispatch('keypressed', 'escape')
     elseif self.frame == 24 then
         self:check(
-            s.pauseMenu:isOpen() and m.time.scale == 0 and s.time == self.savedTime,
+            s.pauseMenu:isOpen() and m.time.scale == 0 and s.time.elapsed == self.savedTime,
             'Pause freezes game update'
         )
         self.screenshot = 'pause'
         m:dispatch('keypressed', 'escape')
     elseif self.frame == 27 then
         self:check(
-            not s.pauseMenu:isOpen() and m.time.scale == 1 and s.time > self.savedTime,
+            not s.pauseMenu:isOpen() and m.time.scale == 1 and s.time.elapsed > self.savedTime,
             'Resume updates game'
         )
         m:switch(require('source.runtime.game').new, 'models')

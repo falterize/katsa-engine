@@ -59,13 +59,8 @@ function Scene.update3D(state, dt)
     state.scene.systems:update3D(dt)
 end
 
-function Scene.update2D(state, dt, realDt)
-    local scene = state.scene
-    scene.root:find('World3D/World2D'):update(realDt or dt)
-    for _, board in ipairs(scene.world.billboards) do
-        board.ui:update(realDt or dt)
-    end
-    scene.systems:update2D(dt, realDt)
+function Scene.update2D(state, dt)
+    state.scene.systems:update2D(dt)
 end
 
 function Scene.destroy(state)

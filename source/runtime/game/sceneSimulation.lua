@@ -59,25 +59,23 @@ function Game:update(dt, realDt)
     -- Wall-clock frame time for throttles (Animator.poseRate) that must not slow with TimeScale.
     self.world.frameRealDelta = uiDt
     dt = require('source.engine.world.clock').delta(self.world._node, dt)
+    self.time:begin(dt, uiDt)
     if self.focused == false then
         -- An unfocused window runs only the scene's own hooks; the engine's input, camera and audio
         -- work waits. The hooks decide what to skip with `scene.focused`.
         if self.lifecycle then
-            self.lifecycle.update2D(self.demo, sceneDt, realDt or uiDt)
+            self.lifecycle.update2D(self.demo, sceneDt)
             self.lifecycle.update(self.demo, dt)
             self.lifecycle.update3D(self.demo, dt)
         end
         return
     end
+    self._ui:update(uiDt, sceneDt)
+    self:updateBillboards(uiDt)
     if self.lifecycle then
-        self.lifecycle.update2D(self.demo, sceneDt, realDt or uiDt)
-    else
-        self._ui:update(uiDt, sceneDt)
-        for _, board in ipairs(self.world.billboards) do
-            board.ui:update(realDt or dt)
-        end
+        self.lifecycle.update2D(self.demo, sceneDt)
     end
-    self.time = self.time + dt
+    self.time:advance()
     self:emit('update', realDt or dt)
     local inputStamp = profiler:begin()
     self.input:update(self:consume('blocksInput') and 0 or dt)

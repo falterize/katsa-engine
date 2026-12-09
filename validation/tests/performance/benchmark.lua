@@ -26,7 +26,7 @@ function Benchmark:draw()
         -- Readback synchronizes the GPU; this is a render workload comparison, not device FPS.
         local start = katsa.timer.getTime()
         for i = 1, 3 do
-            self.scene.renderer:draw(self.scene.world, self.scene.camera, self.scene.time)
+            self.scene.renderer:draw(self.scene.world, self.scene.camera, self.scene.time.elapsed)
         end
         local pixels = self.scene.renderer.canvas:newImageData()
         pixels:release()

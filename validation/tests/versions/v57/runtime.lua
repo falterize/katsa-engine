@@ -182,7 +182,7 @@ function R:update()
         rig.pitch = math.deg(math.atan2(dy, math.sqrt(dx * dx + dz * dz)))
         rig.yaw = math.deg(math.atan2(dx, dz))
         rig:update(0, true)
-        scene.renderer:prepare(scene.world, scene.camera, scene.time)
+        scene.renderer:prepare(scene.world, scene.camera, scene.time.elapsed)
         local enabled = scene.demo.flashlight.enabled
         scene.input:trigger('Interact')
         scene.input:update(0)

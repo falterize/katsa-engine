@@ -13,7 +13,7 @@ function Game:draw()
         self:emit('afterUI')
         return
     end
-    self.renderer:draw(self.world, self.camera, self.time)
+    self.renderer:draw(self.world, self.camera, self.time.elapsed)
     self._ui.backgroundCanvas = self.renderer.canvas
     -- Shader2D scene hints (depth, velocity, layer passes) read the renderer that drew the 3D.
     self._ui.backgroundRenderer = self.renderer
@@ -23,7 +23,7 @@ function Game:draw()
             self.renderer,
             self.world,
             self.camera,
-            self.time,
+            self.time.elapsed,
             3
         )
     end

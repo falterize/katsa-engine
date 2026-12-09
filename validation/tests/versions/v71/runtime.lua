@@ -20,7 +20,7 @@ end
 
 function T:image(scene, general)
     scene.renderer.forceGeneralShader = general
-    scene.renderer:draw(scene.world, scene.camera, scene.time)
+    scene.renderer:draw(scene.world, scene.camera, scene.time.elapsed)
     return scene.renderer.canvas:newImageData()
 end
 
@@ -99,7 +99,7 @@ function T:update()
             'Single traversal preserves inherited opacity'
         )
         parent.visible = false
-        scene.renderer:prepare(scene.world, scene.camera, scene.time)
+        scene.renderer:prepare(scene.world, scene.camera, scene.time.elapsed)
         self:check(
             not mesh._renderVisible and not mesh._surfaceAppearance,
             'Hidden ancestor excludes material work immediately'

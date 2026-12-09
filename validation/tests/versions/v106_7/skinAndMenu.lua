@@ -16,7 +16,7 @@ local function capture(scene, name)
     g.push('all')
     g.setCanvas(canvas)
     g.clear(0, 0, 0, 1)
-    local image = scene.renderer:draw(scene.world, scene.camera, scene.time, true)
+    local image = scene.renderer:draw(scene.world, scene.camera, scene.time.elapsed, true)
     g.setColor(1, 1, 1, 1)
     g.draw(image)
     scene.root:find('World3D/World2D').backgroundCanvas = image

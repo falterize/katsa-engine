@@ -23,13 +23,13 @@ function T:draw()
         for _, all in ipairs({ true, false }) do
             masks.forceAll = all
             for i = 1, 3 do
-                s.renderer:draw(s.world, s.camera, s.time)
+                s.renderer:draw(s.world, s.camera, s.time.elapsed)
                 local p = s.renderer.canvas:newImageData()
                 p:release()
             end
             local t = katsa.timer.getTime()
             for i = 1, 10 do
-                s.renderer:draw(s.world, s.camera, s.time)
+                s.renderer:draw(s.world, s.camera, s.time.elapsed)
                 local p = s.renderer.canvas:newImageData()
                 p:release()
             end

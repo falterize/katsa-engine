@@ -71,63 +71,40 @@ function Systems:isEnabled(name)
     return assert(self.named[name], 'Unknown system: ' .. tostring(name)).enabled
 end
 
--- `systems:update(dt)` runs every enabled system; `systems:update('name', dt)` runs one of them, so
--- a scene can keep a single system (a hosted server) going while the rest waits.
-function Systems:update(first, second)
+-- `systems:update(dt)` runs every enabled system; `systems:update('name', dt)` runs one of them
+-- whatever the focus. While the window is unfocused (`scene.focused == false`) the plain form skips
+-- every system except those that set `unfocused = true` (a hosted server, a network client): such a
+-- system is called in every phase and checks `scene.focused` itself.
+local function run(self, phase, first, second)
     if type(first) == 'string' then
         local entry = assert(self.named[first], 'Unknown system: ' .. first)
-        if entry.enabled and entry.system.update then
-            entry.system:update(second)
+        if entry.enabled and entry.system[phase] then
+            entry.system[phase](entry.system, second)
         end
         return
     end
-    local dt = first
+    local focused = self.scene.focused ~= false
     self.updating = true
     for i = 1, #self.ordered do
         local entry = self.ordered[i]
-        if entry.enabled and entry.system.update then
-            entry.system:update(dt)
+        local system = entry.system
+        if entry.enabled and system[phase] and (focused or system.unfocused == true) then
+            system[phase](system, first)
         end
     end
     self.updating = false
+end
+
+function Systems:update(first, second)
+    run(self, 'update', first, second)
 end
 
 function Systems:update3D(first, second)
-    if type(first) == 'string' then
-        local entry = assert(self.named[first], 'Unknown system: ' .. first)
-        if entry.enabled and entry.system.update3D then
-            entry.system:update3D(second)
-        end
-        return
-    end
-    local dt = first
-    self.updating = true
-    for i = 1, #self.ordered do
-        local entry = self.ordered[i]
-        if entry.enabled and entry.system.update3D then
-            entry.system:update3D(dt)
-        end
-    end
-    self.updating = false
+    run(self, 'update3D', first, second)
 end
 
-function Systems:update2D(first, second, third)
-    if type(first) == 'string' then
-        local entry = assert(self.named[first], 'Unknown system: ' .. first)
-        if entry.enabled and entry.system.update2D then
-            entry.system:update2D(second, third)
-        end
-        return
-    end
-    local dt, realDt = first, second
-    self.updating = true
-    for i = 1, #self.ordered do
-        local entry = self.ordered[i]
-        if entry.enabled and entry.system.update2D then
-            entry.system:update2D(dt, realDt)
-        end
-    end
-    self.updating = false
+function Systems:update2D(first, second)
+    run(self, 'update2D', first, second)
 end
 
 function Systems:release()

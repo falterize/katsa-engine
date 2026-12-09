@@ -33,7 +33,7 @@ function T:update()
 
     local function render(mode)
         scene.world.environment.render.lightLoop = mode
-        scene.renderer:draw(scene.world, scene.camera, scene.time)
+        scene.renderer:draw(scene.world, scene.camera, scene.time.elapsed)
         return scene.renderer.canvas:newImageData()
     end
     local a, b = render('Direct'), render('Masked')

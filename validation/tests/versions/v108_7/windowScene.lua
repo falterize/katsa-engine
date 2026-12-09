@@ -40,11 +40,11 @@ function Module.run(self)
     local scene = second:runScene('objects', { fps = 1000 })
     self:check(scene:isOpen() and scene:getScene() ~= nil, 'A scene loads into its own window')
     local hosted = scene:getScene()
-    local before = hosted.time
+    local before = hosted.time.elapsed
     for _ = 1, 5 do
         scene:step(0.02)
     end
-    self:check(hosted.time > before, 'The window scene is updated by its own manager')
+    self:check(hosted.time.elapsed > before, 'The window scene is updated by its own manager')
     self:check(hosted ~= self.manager.stack[#self.manager.stack], 'It is not the main scene')
     second:setSize(520, 340)
     scene:step(0.02)

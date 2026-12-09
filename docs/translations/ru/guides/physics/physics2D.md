@@ -205,12 +205,11 @@ canQuery, canCollide, isTrigger и collisionGroup. `enabled = false` деакт�
 
 ## Время симуляции
 
-Общий шаблон main сцены:
+Общий шаблон main сцены ниже; `UI:update(realDelta, simulationDelta)` движок вызывает сам в каждом кадре в фокусе:
 
 ```lua
-function Scene.update2D(state, dt, realDt)
-    state.scene.root:find('World3D/World2D'):update(realDt or dt, dt)
-    state.scene.systems:update2D(dt, realDt)
+function Scene.update2D(state, dt)
+    state.scene.systems:update2D(dt)   -- World2D движок уже обновил
 end
 ```
 

@@ -124,18 +124,18 @@ function Module.run(self)
     local hosted = scened:getHost():getScene()
     scened.enabled = false
     world:updateNodes(0.02)
-    local time = hosted.time
+    local time = hosted.time.elapsed
     scened:getHost():step(0.1)
     scened:getHost():handle('keypressed', 'a', 'a', false)
     self:check(
-        scened:getHost().frozen and hosted.time == time,
+        scened:getHost().frozen and hosted.time.elapsed == time,
         'A frozen window does not update its scene'
     )
     scened.enabled = true
     world:updateNodes(0.02)
     scened:getHost():step(0.1)
     self:check(
-        not scened:getHost().frozen and hosted.time > time,
+        not scened:getHost().frozen and hosted.time.elapsed > time,
         'A thawed window updates it again'
     )
     local sceneWindow = scened:getWindow()

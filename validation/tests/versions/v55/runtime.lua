@@ -229,7 +229,7 @@ function R:update()
         assert(scene, err)
         self.scene = scene
         scene.renderer.maxMeshDistance = 1
-        scene.renderer:prepare(scene.world, scene.camera, scene.time)
+        scene.renderer:prepare(scene.world, scene.camera, scene.time.elapsed)
         self:check(
             scene.renderer.stats.distanceCulled > 0,
             'Mesh3D distance budget culls distant bounds'
@@ -271,7 +271,7 @@ function R:update()
             self.scene.renderer,
             self.scene.world,
             self.scene.camera,
-            self.scene.time,
+            self.scene.time.elapsed,
             1
         )
         self:check(

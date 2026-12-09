@@ -2,6 +2,7 @@ local Loader = require('./loader')
 local Systems = require('./systems')
 local RootNode = require('./rootNode')
 local Cleanup = require('../core.cleanup')
+local SceneTime = require('../core.sceneTime')
 local World = require('../world.world')
 local Renderer = require('../graphics.pipeline.renderer')
 local UI = require('../ui')
@@ -12,13 +13,14 @@ local Modules = require('./modules')
 -- Scene scripts own content, systems and gameplay; the host owns engine resources.
 local Host = {}
 require('./sceneCamera').install(Host)
+require('./billboards').install(Host)
 
 function Host.new(manager, package, options)
     return setmetatable({
         manager = manager,
         data = manager.data,
         package = package,
-        time = 0,
+        time = SceneTime.new(),
         showStats = false,
         focused = true,
         runtime = 'standalone',
@@ -107,18 +109,22 @@ end
 function Host:update(dt, realDt)
     local started = katsa.timer.getTime()
     local sceneDt = dt
-    self.world.frameRealDelta = realDt or sceneDt
+    local wallDt = realDt or sceneDt
+    self.world.frameRealDelta = wallDt
     dt = require('source.engine.world.clock').delta(self.world._node, dt)
+    self.time:begin(dt, wallDt)
     if self.focused == false then
         -- An unfocused window runs only the scene's own hooks; the engine's input, camera and audio
         -- work waits. The hooks decide what to skip with `scene.focused`.
-        self.lifecycle.update2D(self.state, sceneDt, realDt or sceneDt)
+        self.lifecycle.update2D(self.state, sceneDt)
         self.lifecycle.update(self.state, dt)
         self.lifecycle.update3D(self.state, dt)
         return
     end
-    self.time = self.time + dt
-    self.lifecycle.update2D(self.state, sceneDt, realDt or sceneDt)
+    self.time:advance()
+    self._ui:update(wallDt, sceneDt)
+    self:updateBillboards(wallDt)
+    self.lifecycle.update2D(self.state, sceneDt)
     self.input:update(dt)
     self.input.actions:updateMove(0, 0, 0, 0)
     self.lifecycle.update(self.state, dt)
@@ -134,7 +140,7 @@ end
 
 function Host:draw()
     if self.world.activeCamera then
-        self.renderer:draw(self.world, self.camera, self.time)
+        self.renderer:draw(self.world, self.camera, self.time.elapsed)
         self._ui.backgroundCanvas = self.renderer.canvas
         self._ui.backgroundRenderer = self.renderer
     else

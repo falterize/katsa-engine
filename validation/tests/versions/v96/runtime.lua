@@ -31,10 +31,10 @@ local function extra(test)
     )
     for i = 1, 4 do
         test.manager:update(1 / 60)
-        r:draw(w, c, scene.time, true)
+        r:draw(w, c, scene.time.elapsed, true)
         local expected = pixels(r)
         r:invalidate()
-        r:draw(w, c, scene.time, true)
+        r:draw(w, c, scene.time.elapsed, true)
         test:check(
             expected == pixels(r),
             'Incremental dynamic frame matches forced preparation ' .. i
@@ -80,11 +80,11 @@ local function extra(test)
         'Destroying the cache owner releases its physical subtree'
     )
     local other = require('source.engine.graphics.pipeline.renderer').new(scene.resources)
-    other:draw(w, c, scene.time, true)
+    other:draw(w, c, scene.time.elapsed, true)
     local floor = w.byName.PracticeFloorVisual
     floor.rotation.Y = floor.rotation.Y + 5
-    r:draw(w, c, scene.time, true)
-    other:draw(w, c, scene.time, true)
+    r:draw(w, c, scene.time.elapsed, true)
+    other:draw(w, c, scene.time.elapsed, true)
     test:check(
         r._frameCache.nodes[floor].chainChanged and other._frameCache.nodes[floor].chainChanged,
         'Two renderers independently observe edits in an animated physical world'

@@ -144,7 +144,7 @@ function Runtime:update(dt)
         self:check(panel.visible, 'Lab toggle expands content')
     elseif scene.zone == 'collisionBox' then
         scene.demo.focusButton:press()
-        scene.renderer:prepare(scene.world, scene.camera, scene.time)
+        scene.renderer:prepare(scene.world, scene.camera, scene.time.elapsed)
         local board = scene.demo.board
         self:check(
             board.sizeMode == 'World3D'
@@ -172,7 +172,7 @@ function Runtime:update(dt)
         local p = board.worldPosition
         scene.camera.position = { p[1], p[2], p[3] - 140 }
         scene.camera.rotation = { 0, 0, 0 }
-        scene.renderer:prepare(scene.world, scene.camera, scene.time)
+        scene.renderer:prepare(scene.world, scene.camera, scene.time.elapsed)
         local wx, wy, wz =
             require('source.engine.math.math3d').transform(board.matrix, 0, 0.5 - 74 / 180, 0)
         local x, y = scene.camera:project({ wx, wy, wz })

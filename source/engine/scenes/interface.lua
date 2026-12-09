@@ -1,5 +1,6 @@
 local Package = require('./package')
 local Cleanup = require('../core.cleanup')
+local SceneTime = require('../core.sceneTime')
 
 local Interface = {}
 Interface.__index = function(self, key)
@@ -35,7 +36,7 @@ local events = {
 function Interface.new(manager, source)
     local package = type(source) == 'table' and source or Package.open(source)
     return setmetatable(
-        { manager = manager, data = manager.data, package = package, simulation = false, focused = true },
+        { manager = manager, data = manager.data, package = package, simulation = false, focused = true, time = SceneTime.new() },
         Interface
     )
 end
@@ -55,7 +56,14 @@ end
 
 function Interface:update(dt, realDt)
     local state = self.state
-    self.lifecycle.update2D(state, dt, realDt)
+    local wallDt = realDt or dt
+    self.time:begin(dt, wallDt)
+    self.time:advance()
+    -- An interface scene has no simulation (dt is 0), but its UI keeps moving in wall time.
+    if self.focused then
+        state.root:find('World3D/World2D'):update(wallDt, wallDt)
+    end
+    self.lifecycle.update2D(state, dt)
     self.lifecycle.update(state, dt)
     self.lifecycle.update3D(state, dt)
 end

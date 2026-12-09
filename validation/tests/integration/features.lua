@@ -24,10 +24,10 @@ return function(test, scene)
         scene.input:release('feature-button')
     end
     press('boards')
-    scene.renderer:prepare(scene.world, scene.camera, scene.time)
+    scene.renderer:prepare(scene.world, scene.camera, scene.time.elapsed)
     test:check(#scene.renderer.top == 0, 'Billboards OFF removes all visible panels')
     press('boards')
-    scene.renderer:prepare(scene.world, scene.camera, scene.time)
+    scene.renderer:prepare(scene.world, scene.camera, scene.time.elapsed)
     test:check(#scene.renderer.top > 0, 'Billboards ON restores panels')
     scene.toolsPanel.visible = false
     local board = scene.boards.fixed
@@ -37,7 +37,7 @@ return function(test, scene)
     )
     local canvas = board.canvas
     board.subtitle.text = 'Direct text edit'
-    scene.renderer:prepare(scene.world, scene.camera, scene.time)
+    scene.renderer:prepare(scene.world, scene.camera, scene.time.elapsed)
     test:check(
         board.uiRevision == board.ui.revision and board.canvas == canvas,
         'Direct UI text edit refreshes and reuses billboard canvas'
@@ -120,13 +120,13 @@ return function(test, scene)
     scene.audio:update()
     test:check(close(voice.gain, full), 'Spatial audio has full volume inside minimum distance')
     press('time')
-    local elapsed = scene.time
+    local elapsed = scene.time.elapsed
     local startZ = scene.camera.position[3]
     scene.input.axisY = 1
     scene.manager:update(0.2)
     scene.input.axisY = 0
     test:check(
-        close(scene.time - elapsed, 0.1)
+        close(scene.time.elapsed - elapsed, 0.1)
             and close(scene.camera.position[3] - startZ, scene.controls.speed * 0.1),
         'Half time slows game clock and player movement together'
     )
@@ -135,10 +135,10 @@ return function(test, scene)
         'Half time slows music and spatial sound pitch'
     )
     press('time')
-    elapsed = scene.time
+    elapsed = scene.time.elapsed
     scene.manager:update(0.2)
     test:check(
-        scene.time == elapsed and not music:isPlaying(),
+        scene.time.elapsed == elapsed and not music:isPlaying(),
         'Zero time freezes simulation and pauses scaled sound'
     )
     local uiVoice =
@@ -160,7 +160,7 @@ return function(test, scene)
     scene.camera.position = { 0, 0, 0 }
     scene.camera.rotation = { 0, 0, 0 }
     press('effects')
-    scene.renderer:draw(scene.world, scene.camera, scene.time)
+    scene.renderer:draw(scene.world, scene.camera, scene.time.elapsed)
     test:check(
         scene.effectTarget.material == scene.objectEffect
             and scene.buttons.effects.material == scene.uiEffect,

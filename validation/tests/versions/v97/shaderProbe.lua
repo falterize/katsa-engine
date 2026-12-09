@@ -82,7 +82,7 @@ function T:draw()
             local function sample(shader, values, index)
                 r.shader = shader
                 local started = katsa.timer.getTime()
-                r:draw(scene.world, scene.camera, scene.time, true)
+                r:draw(scene.world, scene.camera, scene.time.elapsed, true)
                 local image = r.canvas:newImageData()
                 local elapsed = (katsa.timer.getTime() - started) * 1000
                 images[index] = image:getString()
