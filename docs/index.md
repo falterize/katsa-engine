@@ -239,7 +239,7 @@ manager:pop()                      -- back to the scene below
 
     [Scene data: folders and files](guides/development/persistence.md)  
     [Save data](guides/development/saveData.md)  
-    [Background execution and time scale](guides/development/backgroundExecution.md)  
+    [Window focus and time scale](guides/development/focus.md)  
 
 </div>
 

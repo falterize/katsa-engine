@@ -107,7 +107,7 @@ local function resumeScene(scene, manager)
     if scene.world and scene.world.invalidateRender then
         scene.world:invalidateRender()
     end
-    if scene.audio and scene.audio.resume and (manager.focused or manager:runsInBackground()) then
+    if scene.audio and scene.audio.resume and manager.focused then
         scene.audio:resume()
     end
     if scene.resume then
@@ -240,6 +240,7 @@ function Manager:push(factory, ...)
     if old and old.input then
         old.input:reset()
     end
+    scene.focused = self.focused
     self.stack[#self.stack + 1] = scene
     return scene
 end
@@ -307,17 +308,6 @@ function Manager:requestSwitch(factory, ...)
     self.pendingSwitch = { factory = factory, arguments = { ... } }
 end
 
--- Whether the top scene keeps its full update while the window is unfocused or minimised. The
--- debug menu sets `backgroundOverride` (true/false) for the current run; otherwise the scene's
--- `runInBackground` setting decides (default false).
-function Manager:runsInBackground()
-    if self.backgroundOverride ~= nil then
-        return self.backgroundOverride
-    end
-    local scene = self.stack[#self.stack]
-    return scene ~= nil and scene.settings ~= nil and scene.settings.runInBackground == true
-end
-
 function Manager:update(dt, realDt)
     if self.hotReload and not self._busy then
         self.hotReload:update(realDt or dt)
@@ -337,29 +327,16 @@ function Manager:update(dt, realDt)
     self.inputMap:pollGamepads(katsa.gamepad)
     self.inputMap:update()
     local scene = self.stack[#self.stack]
-    if scene and (self.focused or self:runsInBackground()) and scene.update then
+    -- The scene is always updated: an unfocused or minimised window does not freeze it. The scene's
+    -- own code decides what to skip (`scene.focused`, see docs/guides/development/focus.md), so a
+    -- hosted server can keep answering while the gameplay waits.
+    if scene and scene.update then
         self._busy = true
         local ok, err =
             pcall(scene.update, scene, self.time:update(dt, scene.simulation == false), dt)
         self._busy = false
         if not ok then
             self.journal:record('Scene update', err, nil, 'scene.update')
-            error(err, 0)
-        end
-    elseif scene and not self.focused and scene.updateInBackground then
-        -- An unfocused or minimised window freezes its scene. A scene that must keep serving
-        -- something (a hosted game answering the network) does that work here instead.
-        self._busy = true
-        local ok, err = pcall(
-            scene.updateInBackground,
-            scene,
-            -- Same scaled step as a focused update, so the debug timeScale still applies.
-            self.time:update(dt, scene.simulation == false),
-            dt
-        )
-        self._busy = false
-        if not ok then
-            self.journal:record('Scene background update', err, nil, 'scene.updateInBackground')
             error(err, 0)
         end
     end
@@ -410,9 +387,26 @@ function Manager:flushTransitions()
     end
 end
 
+-- Tells a scene that the window gained or lost focus: its `focus(state, focused)` hook, if the
+-- scene's main.lua has one. Returns whether the scene handled it.
+local function notifyFocus(manager, scene, focused)
+    local lifecycle = scene.lifecycle
+    local hook = lifecycle and lifecycle.focus
+    if type(hook) ~= 'function' then
+        return false
+    end
+    local ok, err = pcall(hook, scene.state or scene.demo, focused)
+    if not ok then
+        manager.journal:record('Scene focus', err, nil, 'scene.focus')
+    end
+    return true
+end
+
 function Manager:focus(focused)
     self.focused = focused
-    for _, scene in ipairs(self.stack) do
+    local handled
+    for index, scene in ipairs(self.stack) do
+        scene.focused = focused
         if focused and scene.world then
             scene.world:invalidateRender()
             for _, node in ipairs(scene.world._node:getDescendants()) do
@@ -424,10 +418,15 @@ function Manager:focus(focused)
         if scene.input then
             scene.input:reset()
         end
+        local result = notifyFocus(self, scene, focused)
+        if index == #self.stack then
+            handled = result
+        end
     end
+    -- A top scene without a focus hook gets the default: its audio follows the window.
     local top = self.stack[#self.stack]
-    if top and top.audio then
-        if focused or self:runsInBackground() then
+    if top and top.audio and not handled then
+        if focused then
             top.audio:resume()
         else
             top.audio:pause()

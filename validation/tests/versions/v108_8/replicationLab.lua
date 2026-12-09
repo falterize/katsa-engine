@@ -29,9 +29,9 @@ function Module.run(self)
     -- Unfocused: the hosted server and the connection keep ticking (the window is in the background).
     local clockBefore, platformBefore0 =
         state.host.rounds.clock, session:node('Platform').position[1]
-    for _ = 1, 120 do
-        scene:updateInBackground(1 / 60, 1 / 60)
-    end
+    scene.focused = false
+    frames(scene, 120)
+    scene.focused = true
     self:check(
         state.host.rounds.clock < clockBefore
             and session:node('Platform').position[1] ~= platformBefore0,

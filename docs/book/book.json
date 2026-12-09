@@ -267,7 +267,7 @@
       "pages": [
         "docs/guides/development/persistence.md",
         "docs/guides/development/saveData.md",
-        "docs/guides/development/backgroundExecution.md",
+        "docs/guides/development/focus.md",
         "docs/guides/katsa/platform.md",
         "docs/guides/katsa/windows.md",
         "docs/guides/development/libraries.md",

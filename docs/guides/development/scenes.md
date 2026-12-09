@@ -150,6 +150,9 @@ fallback. Stats reports the actual solver. `kind = 'interface'` selects the came
 | `update3D(state, dt)` | Dispatch gameplay, physics, animation and 3D node updates |
 | `update2D(state, dt, realDt)` | Update screen/world UI and dispatch 2D systems |
 | `destroy(state)` | Release systems and scene-specific state |
+| `focus(state, focused)` | Optional: the window gained or lost focus (see [Window focus](focus.md)) |
+
+The hooks run every frame, also while the window is unfocused: read `scene.focused` to decide what to skip. Keep a hosted server outside that check.
 
 Use the working `game/scenes/physics/main.lua` as a starting point. It calls
 `scripts.content.new(scene)` for construction, `scene:preparePresentation()` for

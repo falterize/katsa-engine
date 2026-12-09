@@ -30,6 +30,7 @@ function Game.new(manager, zone, options)
         billboardMotion = true,
         billboardsVisible = true,
         showStats = false,
+        focused = true,
         runtime = 'game',
     }, Game)
 end

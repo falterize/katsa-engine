@@ -71,7 +71,17 @@ function Systems:isEnabled(name)
     return assert(self.named[name], 'Unknown system: ' .. tostring(name)).enabled
 end
 
-function Systems:update(dt)
+-- `systems:update(dt)` runs every enabled system; `systems:update('name', dt)` runs one of them, so
+-- a scene can keep a single system (a hosted server) going while the rest waits.
+function Systems:update(first, second)
+    if type(first) == 'string' then
+        local entry = assert(self.named[first], 'Unknown system: ' .. first)
+        if entry.enabled and entry.system.update then
+            entry.system:update(second)
+        end
+        return
+    end
+    local dt = first
     self.updating = true
     for i = 1, #self.ordered do
         local entry = self.ordered[i]
@@ -82,7 +92,15 @@ function Systems:update(dt)
     self.updating = false
 end
 
-function Systems:update3D(dt)
+function Systems:update3D(first, second)
+    if type(first) == 'string' then
+        local entry = assert(self.named[first], 'Unknown system: ' .. first)
+        if entry.enabled and entry.system.update3D then
+            entry.system:update3D(second)
+        end
+        return
+    end
+    local dt = first
     self.updating = true
     for i = 1, #self.ordered do
         local entry = self.ordered[i]
@@ -93,7 +111,15 @@ function Systems:update3D(dt)
     self.updating = false
 end
 
-function Systems:update2D(dt, realDt)
+function Systems:update2D(first, second, third)
+    if type(first) == 'string' then
+        local entry = assert(self.named[first], 'Unknown system: ' .. first)
+        if entry.enabled and entry.system.update2D then
+            entry.system:update2D(second, third)
+        end
+        return
+    end
+    local dt, realDt = first, second
     self.updating = true
     for i = 1, #self.ordered do
         local entry = self.ordered[i]

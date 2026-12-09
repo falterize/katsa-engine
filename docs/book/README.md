@@ -193,7 +193,7 @@ Saved data, platform layer, conventions, limits and licenses.
 
 1. [Scene data: folders and files](../guides/development/persistence.md)
 2. [Save data](../guides/development/saveData.md)
-3. [Background execution and time scale](../guides/development/backgroundExecution.md)
+3. [Window focus and time scale](../guides/development/focus.md)
 4. [katsa runtime layer](../guides/katsa/platform.md)
 5. [Windows: transparency and extra OS windows](../guides/katsa/windows.md)
 6. [Public libraries](../guides/development/libraries.md)

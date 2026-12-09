@@ -31,6 +31,7 @@ local REMOVED_KEYS = {
     assets = 'call scene.resources:define(name, { path = ... })',
     enabled = 'enable systems in main.lua',
     gammacorrect = 'it never did anything',
+    runInBackground = 'check `scene.focused` in main.lua (docs/guides/development/focus.md)',
 }
 
 function Layout.validate(root, settings)
@@ -46,10 +47,6 @@ function Layout.validate(root, settings)
     assert(
         settings.server == nil or type(settings.server) == 'string',
         'conf.lua `server` must name a module such as server.main'
-    )
-    assert(
-        settings.runInBackground == nil or type(settings.runInBackground) == 'boolean',
-        'runInBackground must be a boolean'
     )
     if settings.frameRateLimit ~= nil then
         require('source.engine.core.runtime').validateFrameRateLimit(settings.frameRateLimit)

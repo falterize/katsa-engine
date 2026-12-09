@@ -42,7 +42,6 @@ return {
     nodes = { 'vehicle' },             -- node types private to the scene
     plugins = { ik = true, pathfinding = false }, -- project: for every scene; scene: true adds,
                                        -- false removes a project plugin for this scene
-    runInBackground = false,           -- keep updating when the window loses focus
     server = 'server.main',            -- dedicated server entry (`--server`)
 }
 ```

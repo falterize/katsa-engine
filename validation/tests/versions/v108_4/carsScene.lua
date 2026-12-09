@@ -100,19 +100,14 @@ function Tests:draw()
     end
     if frame == 200 then
         self:check(session.mode == 'playing', 'hosting connects the local client')
-        self:check(
-            type(host.updateInBackground) == 'function',
-            'a hosted game has a background update for when its window loses focus'
-        )
         local Manager = require('source.engine.core.sceneManager')
-        local updated = 0
+        local seen
         local stub = setmetatable({
             focused = false,
             stack = {
                 {
-                    update = function() end,
-                    updateInBackground = function()
-                        updated = updated + 1
+                    update = function(_, dt)
+                        seen = dt
                     end,
                 },
             },
@@ -121,50 +116,17 @@ function Tests:draw()
             flushTransitions = function() end,
             time = {
                 update = function(_, dt)
-                    return dt
+                    return dt * 5
                 end,
             },
             journal = {},
         }, Manager)
         stub.update(stub, 0.01)
-        self:check(updated == 1, 'the scene manager runs updateInBackground for an unfocused scene')
-        local seen
-        stub.time = {
-            update = function(_, dt)
-                return dt * 5
-            end,
-        }
-        stub.stack[1].updateInBackground = function(_, dt)
-            seen = dt
-            updated = updated + 1
-        end
-        stub.update(stub, 0.01)
         self:check(
             seen and math.abs(seen - 0.05) < 1e-9,
-            'the background update gets the time-scaled step, so timeScale applies to a hosted game'
+            'the scene manager updates an unfocused scene with the time-scaled step'
         )
-        stub.time = {
-            update = function(_, dt)
-                return dt
-            end,
-        }
-        local full = 0
-        stub.stack[1].update = function()
-            full = full + 1
-        end
-        stub.stack[1].settings = { runInBackground = true }
-        stub.update(stub, 0.01)
-        self:check(full == 1, 'runInBackground in the scene conf keeps the full update')
-        stub.stack[1].settings = { runInBackground = false }
-        stub.backgroundOverride = true
-        stub.update(stub, 0.01)
-        self:check(full == 2, 'the debug menu override keeps the full update')
-        stub.backgroundOverride = nil
-        stub.update(stub, 0.01)
-        self:check(
-            full == 2 and updated == 3,
-            'without the setting an unfocused scene only updates in background'
-        )
+        self:check(host.focused == true, 'a scene created outside the manager starts focused')
         host.pauseMenu:open()
         self:check(
             host.pauseMenu:isOpen() and self.manager.time.scale == 1,
@@ -437,17 +399,19 @@ function Tests:draw()
         session.hud.root.interactable = true
         -- World TimeScale also paces the server while the window is unfocused.
         local seenStep
-        local original = session.updateInBackground
-        session.updateInBackground = function(_, dt)
+        local original = session.updateNetwork
+        session.updateNetwork = function(_, dt)
             seenStep = dt
         end
         host.world._node.timeScale = 5
-        host:updateInBackground(0.1, 0.1)
+        host.focused = false
+        host:update(0.1, 0.1)
+        host.focused = true
         host.world._node.timeScale = 1
-        session.updateInBackground = original
+        session.updateNetwork = original
         self:check(
             seenStep and math.abs(seenStep - 0.5) < 1e-9,
-            'the background step is scaled by the world TimeScale'
+            'the unfocused step is scaled by the world TimeScale and runs only the network'
         )
         self:shot('walking')
         host.input.actions.keys.w = nil

@@ -328,22 +328,6 @@ local function diagnostics(ig, scene, _, host)
     end, function()
         host:toggle('profiler')
     end)
-    local manager = scene.manager
-    if manager then
-        toggle(ig, 'Keep running when the window is unfocused', function()
-            return manager:runsInBackground()
-        end, function(value)
-            manager.backgroundOverride = value
-            -- Audio follows the same rule the next time the focus changes.
-            if not manager.focused and scene.audio then
-                if value then
-                    scene.audio:resume()
-                else
-                    scene.audio:pause()
-                end
-            end
-        end)
-    end
     if scene.statistics and ig.button('Export Stats CSV (F6, last 30 s)') then
         scene.statistics:export(30)
     end

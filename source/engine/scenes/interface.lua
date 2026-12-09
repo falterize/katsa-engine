@@ -35,7 +35,7 @@ local events = {
 function Interface.new(manager, source)
     local package = type(source) == 'table' and source or Package.open(source)
     return setmetatable(
-        { manager = manager, data = manager.data, package = package, simulation = false },
+        { manager = manager, data = manager.data, package = package, simulation = false, focused = true },
         Interface
     )
 end
@@ -50,18 +50,6 @@ function Interface:load()
                 return method(self.state, ...)
             end
         end
-    end
-end
-
--- Runs instead of update while the window is unfocused or minimised, if the scene defines it.
-function Interface:updateInBackground(dt, realDt)
-    local state = self.state
-    if state and state.updateInBackground then
-        local world = state.world
-        if world and world._node then
-            dt = require('source.engine.world.clock').delta(world._node, dt)
-        end
-        return state:updateInBackground(dt, realDt)
     end
 end
 

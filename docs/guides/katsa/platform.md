@@ -166,5 +166,5 @@ closes through the button's own handler.
 ---
 **Katsa book** · chapter 13, Notes and limits · page 4 of 10
 
-[← Background execution and time scale](../development/backgroundExecution.md) · [Contents](../../book/README.md) · [Windows: transparency and extra OS windows →](windows.md)
+[← Window focus and time scale](../development/focus.md) · [Contents](../../book/README.md) · [Windows: transparency and extra OS windows →](windows.md)
 <!-- /book:nav -->

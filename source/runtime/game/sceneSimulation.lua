@@ -2,18 +2,6 @@ local ipairs = require('source.engine.math.array').ipairs
 
 local Game = {}
 
--- Runs instead of update while the window is unfocused or minimised, if the scene defines it.
--- Only the scene's own hook runs: no UI, animation, camera or rendering work.
-function Game:updateInBackground(dt, realDt)
-    local demo = self.demo
-    if demo and demo.updateInBackground then
-        -- The world's TimeScale applies exactly as in a focused update: a hosted server keeps
-        -- its pace when the window loses focus.
-        local scaled = require('source.engine.world.clock').delta(self.world._node, dt)
-        return demo:updateInBackground(scaled, realDt)
-    end
-end
-
 -- Moves the on-screen joystick to the nearest spot no scene UI covers (a scene's own panels may sit
 -- over the default corner). Runs once, on the second frame, when the scene UI exists.
 function Game:clearJoystickSpot()
@@ -71,6 +59,16 @@ function Game:update(dt, realDt)
     -- Wall-clock frame time for throttles (Animator.poseRate) that must not slow with TimeScale.
     self.world.frameRealDelta = uiDt
     dt = require('source.engine.world.clock').delta(self.world._node, dt)
+    if self.focused == false then
+        -- An unfocused window runs only the scene's own hooks; the engine's input, camera and audio
+        -- work waits. The hooks decide what to skip with `scene.focused`.
+        if self.lifecycle then
+            self.lifecycle.update2D(self.demo, sceneDt, realDt or uiDt)
+            self.lifecycle.update(self.demo, dt)
+            self.lifecycle.update3D(self.demo, dt)
+        end
+        return
+    end
     if self.lifecycle then
         self.lifecycle.update2D(self.demo, sceneDt, realDt or uiDt)
     else

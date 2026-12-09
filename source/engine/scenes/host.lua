@@ -20,6 +20,7 @@ function Host.new(manager, package, options)
         package = package,
         time = 0,
         showStats = false,
+        focused = true,
         runtime = 'standalone',
         options = options or {},
         statsHelp = 'F3: toggle Stats',
@@ -108,6 +109,14 @@ function Host:update(dt, realDt)
     local sceneDt = dt
     self.world.frameRealDelta = realDt or sceneDt
     dt = require('source.engine.world.clock').delta(self.world._node, dt)
+    if self.focused == false then
+        -- An unfocused window runs only the scene's own hooks; the engine's input, camera and audio
+        -- work waits. The hooks decide what to skip with `scene.focused`.
+        self.lifecycle.update2D(self.state, sceneDt, realDt or sceneDt)
+        self.lifecycle.update(self.state, dt)
+        self.lifecycle.update3D(self.state, dt)
+        return
+    end
     self.time = self.time + dt
     self.lifecycle.update2D(self.state, sceneDt, realDt or sceneDt)
     self.input:update(dt)

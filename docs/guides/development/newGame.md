@@ -52,7 +52,7 @@ The starter scene lives in the examples project at `game/scenes/starterGame`. Ru
 canonical scene to `game/scenes/start` when you create an independent game
 (`python tools/project/createProject.py <folder> --name my-game`).
 
-Scene `conf.lua.runInBackground = true` keeps the scene's full update running while the window is unfocused or minimised (default `false`: the scene freezes). The debug menu has a matching toggle for the current run. A scene can instead define `updateInBackground(dt, realDt)` in its state to run only that work (network, physics) while frozen.
+A scene is always updated; its `main.lua` reads `scene.focused` to skip the work that should wait while the window is unfocused or minimised, and keeps a hosted server running (see [Window focus](focus.md)).
 
 Scene `conf.lua.frameRateLimit` is optional: `0` is uncapped, and a positive
 integer requests a frame ceiling. The scene file controls the chosen value. The loop waits until
