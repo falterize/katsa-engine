@@ -4,7 +4,7 @@ From the engine source directory, run:
 
 ```text
 python tools/project/createProject.py ../MyGame --name my-game
-katsa ../MyGame
+luajit tools/dev/katsa.lua ../MyGame
 ```
 
 The destination must not exist and must be outside the engine source directory.
@@ -12,9 +12,13 @@ The name accepts lowercase ASCII letters, digits and hyphens, starting with a
 letter. Creation stages a complete project before publishing the directory.
 It never overwrites an existing project.
 
-The result contains the engine, pinned dependencies/licenses, required shared
-rendering assets, build/run tools and one scene. It does not copy the example
+The result is only the project: `conf.lua`, the starter scene in `game/scenes/start` and the empty
+asset folders. The engine is not copied; the engine checkout opens the project. Add
+`--bundle-engine` for a self-contained folder that also holds the engine, pinned
+dependencies/licenses, required shared rendering assets and build/run tools (it then has a
+`main.lua` and runs with `katsa .`). It does not copy the example
 browser, other gameplay scenes, their models/audio, or the historical test suites.
+The following tree shows the bundled form (`--bundle-engine`); without it `main.lua`, `source`, `vendor`, `tools` and the engine's shared assets are absent.
 The existing project remains the canonical source for engine and example edits.
 
 ```text

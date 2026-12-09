@@ -2,7 +2,8 @@
 
 A standalone game project built with Katsa.
 
-Run `katsa .`. The start scene displays a rotating cube, saved score and a saved
+Open it with the engine checkout: `luajit tools/dev/katsa.lua ../MyGame` (or `katsa .` in a project that
+bundles the engine, see `createProject.py --bundle-engine`). The start scene displays a rotating cube, saved score and a saved
 rotation preference. Press F3 to inspect Stats and export recent metric history.
 
 - Configure title, unique save identity and first scene in `conf.lua`.

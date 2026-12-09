@@ -1,4 +1,9 @@
-"""Create an independent game with the engine, one scene and no demonstration browser."""
+"""Create a game project: conf.lua, one starter scene and the asset folders.
+
+The engine is not copied: open the project with the engine checkout
+(`luajit tools/dev/katsa.lua ../MyGame`). `--bundle-engine` also copies the engine, its
+dependencies and the build tools into the project, for a self-contained folder.
+"""
 
 from pathlib import Path
 import argparse
@@ -10,7 +15,7 @@ import sceneTemplate
 
 
 def create(source: Path, target: Path, name: str, identity: str | None = None,
-           examples: Path | None = None):
+           examples: Path | None = None, bundle_engine: bool = False):
     if not re.fullmatch(r'[a-z][a-z0-9-]{0,59}', name):
         raise ValueError('Use a lowercase game name containing letters, digits and hyphens')
     identity = identity or 'katsa-' + name
@@ -31,19 +36,23 @@ def create(source: Path, target: Path, name: str, identity: str | None = None,
         stage = Path(temporary) / 'game'
         shutil.copytree(source / 'tools/project/templates/game', stage)
         sceneTemplate.install(starter, stage / 'game/scenes', 'start')
-        for directory in (
-            'source/engine', 'vendor', 'assets/shaders',
-            'assets/textures/engine', 'assets/fonts/engine', 'tools/run',
-            'tools/build',
-        ):
-            shutil.copytree(source / directory, stage / directory,
-                            ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
-        for name_on_disk in ('LICENSE', 'stylua.toml', '.styluaignore', '.editorconfig'):
-            shutil.copy2(source / name_on_disk, stage / name_on_disk)
-        (stage / 'docs').mkdir(exist_ok=True)
-        shutil.copy2(source / 'docs/AGENTS.md', stage / 'docs/AGENTS.md')
+        if bundle_engine:
+            for directory in (
+                'source/engine', 'vendor', 'assets/shaders',
+                'assets/textures/engine', 'assets/fonts/engine', 'tools/run',
+                'tools/build',
+            ):
+                shutil.copytree(source / directory, stage / directory,
+                                ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
+            for name_on_disk in ('LICENSE', 'stylua.toml', '.styluaignore', '.editorconfig'):
+                shutil.copy2(source / name_on_disk, stage / name_on_disk)
+            (stage / 'docs').mkdir(exist_ok=True)
+            shutil.copy2(source / 'docs/AGENTS.md', stage / 'docs/AGENTS.md')
+        else:
+            # A project the engine checkout opens; main.lua belongs to the bundled form only.
+            (stage / 'main.lua').unlink()
         for category in ('models', 'textures', 'audio', 'shaders', 'fonts'):
-            (stage / 'assets' / category).mkdir(exist_ok=True)
+            (stage / 'assets' / category).mkdir(parents=True, exist_ok=True)
         shutil.copy2(source / 'assets/branding/icon.png', stage / 'assets' / 'icon.png')
         project = stage / 'conf.lua'
         settings = project.read_text(encoding='utf-8')
@@ -60,9 +69,11 @@ def main():
     parser.add_argument('--name', required=True)
     parser.add_argument('--identity', help='Stable application save identity, reused across game updates')
     parser.add_argument('--examples', type=Path, help='The katsa-engine-examples folder (default: next to the engine)')
+    parser.add_argument('--bundle-engine', action='store_true',
+                        help='Also copy the engine, dependencies and build tools into the project')
     args = parser.parse_args()
     print(create(Path(__file__).resolve().parents[2], args.destination, args.name, args.identity,
-                 args.examples))
+                 args.examples, args.bundle_engine))
 
 
 if __name__ == '__main__':
