@@ -184,7 +184,6 @@ Base class and inherited properties: [Node](core.md#node).
 
 Methods:
 
-- `World2D:adaptReference(width, height)`
 - `World2D:add(node, parent)`
 - `World2D:advance(dt)` — For a World2D with no scene to step it (billboards, windows, interface scenes): the wall-time update, then its own physics, nodes and cameras by its own TimeScale.
 - `World2D:bindBillboard(owner)`

@@ -1,4 +1,4 @@
--- One scene class: the host runs the project's module list and the reference UI layout, calls the
+-- One scene class: the host runs the project's module list, calls the
 -- frame hooks of its modules in order, hands wheel and pointer events to the scene state, and
 -- announces the presentation once.
 local Application = require('game.runtime.application')
@@ -8,8 +8,8 @@ function Module.run(self)
     local scene = Application.new(self.manager, 'physics2D')
     scene:load()
     self:check(
-        scene:module('referenceLayout') ~= nil and scene._ui.layoutMode == 'Viewport',
-        'The project module converts the 1280x720 pixel UI to the viewport'
+        scene._ui.adaptReference == nil,
+        'UI offsets stay real pixels: there is no reference-layout conversion'
     )
     local order = {}
     scene.moduleList[#scene.moduleList + 1] = {

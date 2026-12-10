@@ -254,49 +254,6 @@ function Arrangement.install(UI)
         self.offsetY = math.floor(y + (h - self.height * self.scale) / 2 + 0.5)
         self:setDensity(self.scale * katsa.graphics.getDPIScale())
     end
-    -- Convert an authored reference layout once; offsets retain their pixel meaning thereafter.
-    -- Scrolled rows keep their vertical pixel positions, while columns follow their parent.
-    function UI:adaptReference(width, height)
-        self.width, self.height = width, height
-        self:layout()
-
-        local function visit(list, pw, ph, scrolled, preserve)
-            for _, node in ipairs(list) do
-                if node:isA('UINode') then
-                    local w, h = node._width, node._height
-                    local keep = preserve or node._viewportAuthored
-                    if not node.modifier and not keep then
-                        local pos, size = node.position, node.size
-                        if pos and not node.positionRelativeTo and not node.relativeTo then
-                            node.position = {
-                                pos[1] + pos[2] / math.max(1, pw),
-                                0,
-                                scrolled and pos[3] or pos[3] + pos[4] / math.max(1, ph),
-                                scrolled and pos[4] or 0,
-                            }
-                        end
-                        if size and not node.sizeRelativeTo and not node.relativeTo then
-                            node.size = {
-                                size[1] + size[2] / math.max(1, pw),
-                                0,
-                                scrolled and size[3] or size[3] + size[4] / math.max(1, ph),
-                                scrolled and size[4] or 0,
-                            }
-                        end
-                        if node.text and node.textScaled == nil then
-                            node.textScaled = true
-                            node.maxTextSize = node.fontSize or 22
-                            node.minTextSize = 8
-                        end
-                    end
-                    visit(node.children, w, h, node.scrollable, keep)
-                end
-            end
-        end
-        visit(self.children, width, height, false)
-        self.layoutMode = 'Viewport'
-        self:invalidate()
-    end
 end
 
 return Arrangement

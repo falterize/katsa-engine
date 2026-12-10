@@ -8,7 +8,7 @@ function Debug.new(scene)
     local ui = scene.root:find('World3D/World2D')
     local overlay = ui:create('Frame', {
         position = { 0, 0, 0, 0 },
-        size = { 0, 1280, 0, 720 },
+        size = { 1, 0, 1, 0 },
         name = 'DebugMenu',
 
         capture = true,
@@ -17,7 +17,8 @@ function Debug.new(scene)
         backgroundTransparency = 0.3,
     }, Overlays.layer(scene))
     local panel = ui:create('ScrollFrame', {
-        position = { 0, 270, 0, 145 },
+        position = { 0.5, 0, 0.5, 45 },
+        anchorPoint = { 0.5, 0.5 },
         size = { 0, 740, 0, 520 },
 
         canvasSize = { 0, 0, 0, 1700 },
@@ -494,7 +495,7 @@ function Debug.new(scene)
     }) do
         tabs[name] = ui:labelButton({
             name = 'DebugTab' .. index,
-            position = { 0, 270 + (index - 1) * 148, 0, 95 },
+            position = { 0.5, -370 + (index - 1) * 148, 0.5, -265 },
             size = { 0, 144, 0, 42 },
             text = name,
             fontSize = 16,

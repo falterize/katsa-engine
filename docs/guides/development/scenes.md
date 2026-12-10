@@ -83,9 +83,10 @@ modules of the enabled plugins (see [plugins](plugins.md)).
 | `keyreleased`, `mousebutton`, `pointerreleased`, `pointercancelled` | notifications |
 
 The scene state may implement `pointerpressed`, `pointermoved`, `pointerreleased` and
-`wheelmoved` itself. The host lays the UI out over the viewport. The example scenes are authored in
-pixels of a 1280x720 canvas, so the example project lists a `referenceLayout` module (last) that
-converts that UI to viewport fractions after `created`; new scenes use fractions and anchors.
+`wheelmoved` itself. The host lays the UI out over the viewport with Roblox UDim2 semantics: Offset
+is always real pixels, Scale is a fraction of the parent, `anchorPoint` is 0..1. Elements that hug a
+right/bottom edge or the centre use Scale + Offset + `anchorPoint`; text that must fit its box sets
+`textScaled = true` (and `maxTextSize`) on the node.
 
 ## Starting a game
 

@@ -136,7 +136,6 @@ function Build.nodes(world, template, parent)
     end
     for _, item in ipairs(later) do
         local node, entry = item.node, item.entry
-        node._viewportAuthored = entry.viewportAuthored
         for key, value in pairs(item.deferred) do
             node[key] = (resolve(value, nodes))
         end

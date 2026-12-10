@@ -83,6 +83,10 @@ local entries = {
         module = 'validation.tests.versions.v108_7.uiStylerNode',
         mode = 'default',
     },
+    ['--test-v109.uishots'] = {
+        module = 'validation.tests.versions.v109.uiShots',
+        mode = 'default',
+    },
     ['--test-v108.7.menushots'] = {
         module = 'validation.tests.versions.v108_7.menuShots',
         mode = 'default',

@@ -34,7 +34,6 @@ function Panel.new(ui, parent, definitions)
     end
     self.scroll = ui:scroll({
         name = 'Statistics',
-        _viewportAuthored = true,
         position = { 0.5, 0, 1, -12 },
         size = { 0, 560, 0, 180 },
         anchorPoint = { 0.5, 1 },
@@ -57,7 +56,6 @@ function Panel.new(ui, parent, definitions)
     end
     self.popup = ui:container({
         name = 'StatisticsHistory',
-        _viewportAuthored = true,
         position = { 0.5, 0, 0.5, 0 },
         size = { 0, 680, 0, 350 },
         anchorPoint = { 0.5, 0.5 },
@@ -118,14 +116,12 @@ end
 function Panel:buildExport(parent)
     self.exportBlocker = self.ui:container({
         size = { 1, 0, 1, 0 },
-        _viewportAuthored = true,
         capture = true,
         visible = false,
         zIndex = 19,
     }, parent)
     self.exportDialog = self.ui:container({
         name = 'StatisticsExport',
-        _viewportAuthored = true,
         position = { 0.5, 0, 0.5, 0 },
         size = { 0, 470, 0, 300 },
         anchorPoint = { 0.5, 0.5 },

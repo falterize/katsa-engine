@@ -24,7 +24,6 @@ function Panel.new(ui, parent)
     }, Panel)
     self.root = ui:container({
         name = 'Console',
-        _viewportAuthored = true,
         position = { 0, 12, 0, 12 },
         size = { 1, -24, 0.45, 0 },
         capture = true,

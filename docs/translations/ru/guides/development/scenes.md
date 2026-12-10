@@ -83,9 +83,10 @@ game/scenes/exampleScene/
 | `keyreleased`, `mousebutton`, `pointerreleased`, `pointercancelled` | уведомления |
 
 Состояние сцены может само реализовать `pointerpressed`, `pointermoved`, `pointerreleased` и
-`wheelmoved`. Хост раскладывает UI по окну. Сцены примеров написаны в пикселях холста 1280x720,
-поэтому проект примеров ставит модуль `referenceLayout` (последним), который после `created`
-переводит этот UI в доли окна; новые сцены используют доли и якоря.
+`wheelmoved`. Хост раскладывает UI по окну по семантике Roblox UDim2: Offset — всегда реальные
+пиксели, Scale — доля родителя, `anchorPoint` — 0..1. Элементы у правого/нижнего края или по центру
+задаются через Scale + Offset + `anchorPoint`; текст, который должен вмещаться в рамку, получает
+`textScaled = true` (и `maxTextSize`) на самом узле.
 
 ## Запуск игры
 

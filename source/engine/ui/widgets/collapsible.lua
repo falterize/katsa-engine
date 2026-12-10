@@ -9,7 +9,6 @@ function Collapsible.create(scene, panel, title, position, options)
     local expanded = panel.visible ~= false
     local toggle
     toggle = ui:labelButton({
-        _viewportAuthored = true,
         name = title .. 'Toggle',
         position = position or { 0, 12, 0, 66 },
         size = { 0, 180, 0, 38 },

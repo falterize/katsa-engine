@@ -171,14 +171,12 @@ function Test:update()
         )
         local ui = scene.root:find('World3D/World2D')
         self.testBackground = ui:container({
-            _viewportAuthored = true,
             position = { 0, 330, 0, 440 },
             size = { 0, 180, 0, 50 },
             zIndex = 70,
             backgroundColor = { 1, 0, 0 },
         }, ui.content)
         self.testEffect = ui:create('Shader2D', {
-            _viewportAuthored = true,
             position = { 0, 330, 0, 440 },
             size = { 0, 90, 0, 50 },
             zIndex = 71,
@@ -186,7 +184,6 @@ function Test:update()
             shaderPath = 'validation/tests/fixtures/shaders/invert.glsl',
         }, ui.content)
         self.upperEffect = ui:create('Shader2D', {
-            _viewportAuthored = true,
             position = { 0, 330, 0, 440 },
             size = { 0, 90, 0, 50 },
             zIndex = 72,

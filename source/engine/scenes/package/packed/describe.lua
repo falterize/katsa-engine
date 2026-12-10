@@ -58,7 +58,6 @@ local function describeNode(node, context, ids)
         properties = properties,
         attributes = describeAttributes(node, context),
         tags = node:getTags(),
-        viewportAuthored = node._viewportAuthored,
         children = {},
     }
     local source = node._modelSource

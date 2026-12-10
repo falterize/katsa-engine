@@ -20,7 +20,7 @@ function DebugMenu:created()
     scene.debugOverlay = DebugPanel.new(scene)
     local controls = ui:canvasGroup({
         position = { 0, 0, 0, 0 },
-        size = { 0, 1280, 0, 720 },
+        size = { 1, 0, 1, 0 },
         name = 'DebugControls',
         zIndex = 200,
     })
@@ -32,7 +32,6 @@ function DebugMenu:created()
         maxTextSize = 16,
         name = 'DebugToggle',
         visible = not self.hidden,
-        _viewportAuthored = true,
         text = 'Debug / F4',
         fontSize = 22,
         backgroundColor = { 0.08, 0.16, 0.25 },

@@ -27,7 +27,6 @@ function Module.run(self)
     scene:update(1 / 60, 1 / 60)
     local ui = scene.root:find('World3D/World2D')
     local effect = ui:create('Shader2D', {
-        _viewportAuthored = true,
         position = { 0, 0, 0, 0 },
         size = { 1, 0, 1, 0 },
         zIndex = 500,

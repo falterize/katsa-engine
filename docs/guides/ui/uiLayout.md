@@ -11,9 +11,10 @@ the same conversion. Platforms already exposing logical coordinates retain their
 normal DPI path without a second scale. Moving between Windows monitors refits UI
 when the DPI changes. Relative UDim2 sizing adapts to different aspect ratios;
 consistent logical control sizes do not force identical layouts on every screen.
-Example scenes authored in the 1280x720 reference retain `Fit`, which
-maps a 1280x720 reference canvas into the safe area. The UI gallery uses Viewport.
-Do not confuse reference pixels in Fit with physical display pixels.
+Offset is never converted: it is always real pixels, and only Scale follows the parent.
+`textScaled` is a plain per-node setting (default off) with `minTextSize`/`maxTextSize`.
+Scenes that keep a fixed 1280x720 canvas set `Fit` on their World2D, which maps that
+reference canvas into the safe area; do not confuse its reference pixels with display pixels.
 
 ```lua
 local frame = ui:create('Frame', {
