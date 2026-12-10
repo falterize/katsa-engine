@@ -19,6 +19,11 @@ if map:justPressed('jump') then character:jump() end
 local move = map:getVector('left', 'right', 'forward', 'back')  -- Vector2, a stick or WASD
 ```
 
+Код сцены читает действия, а не устройства: используйте `map:isDown` / `map:justPressed` вместо опроса
+`katsa.keyboard.isDown`, чтобы любую клавишу можно было переназначить, сохранить и разрулить приоритетом.
+Сцены примеров объявляют свои в `conf.lua` (движение `voxelWorld`, выход `appShowcase`, клавиши демо
+`windowsLab`, модификатор стирания `tileMapLab`, рация `multiplayerCars`, отмена `levelEditor`).
+
 ## Привязки
 
 У действия есть список привязок; срабатывает **любая одна** из них. Привязка — это одно событие или

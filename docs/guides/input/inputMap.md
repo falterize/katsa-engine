@@ -19,6 +19,11 @@ if map:justPressed('jump') then character:jump() end
 local move = map:getVector('left', 'right', 'forward', 'back')  -- Vector2, a stick or WASD
 ```
 
+Scene code reads actions, not devices: use `map:isDown` / `map:justPressed` instead of polling
+`katsa.keyboard.isDown`, so every key can be rebound, saved and arbitrated by priority. The example
+scenes declare theirs in `conf.lua` (`voxelWorld` movement, `appShowcase` quit, `windowsLab` demo
+keys, `tileMapLab` erase modifier, `multiplayerCars` push-to-talk, `levelEditor` cancel).
+
 ## Bindings
 
 An action has a list of bindings; **any one** of them triggers it. A binding is one event or a

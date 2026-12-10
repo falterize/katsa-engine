@@ -75,6 +75,7 @@ tested directly (`validation/tests/versions/v108_9/levelEditorLogic.lua`).
 | `editorUndo/Redo` | `Ctrl+Z` / `Ctrl+Y` |
 | `editorDuplicate/Cut/Copy/Paste/Delete` | `Ctrl+D` (Clone) / `Ctrl+X` / `Ctrl+C` / `Ctrl+V` / `Delete` |
 | `editorSave/Open` | `Ctrl+S` / `Ctrl+O` |
+| `editorCancel` | `Esc` (closes the popup and the colour picker) |
 
 ## Content creation and import (stage d)
 

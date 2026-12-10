@@ -75,6 +75,7 @@ game/scenes/levelEditor/
 | `editorUndo/Redo` | `Ctrl+Z` / `Ctrl+Y` |
 | `editorDuplicate/Cut/Copy/Paste/Delete` | `Ctrl+D` (Clone) / `Ctrl+X` / `Ctrl+C` / `Ctrl+V` / `Delete` |
 | `editorSave/Open` | `Ctrl+S` / `Ctrl+O` |
+| `editorCancel` | `Esc` (закрывает всплывающее окно и выбор цвета) |
 
 ## Создание содержимого и импорт (этап d)
 
