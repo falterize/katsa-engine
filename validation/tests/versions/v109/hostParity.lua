@@ -8,8 +8,8 @@ function Module.run(self)
     local scene = Application.new(self.manager, 'physics2D')
     scene:load()
     self:check(
-        scene:uiReference()[1] == 1280 and scene._ui.layoutMode == 'Viewport' and scene._ui.width > 0,
-        'The project gives a scene the 1280x720 reference layout, converted to the viewport'
+        scene:module('referenceLayout') ~= nil and scene._ui.layoutMode == 'Viewport',
+        'The project module converts the 1280x720 pixel UI to the viewport'
     )
     local order = {}
     scene.moduleList[#scene.moduleList + 1] = {

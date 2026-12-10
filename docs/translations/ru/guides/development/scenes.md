@@ -83,9 +83,9 @@ game/scenes/exampleScene/
 | `keyreleased`, `mousebutton`, `pointerreleased`, `pointercancelled` | уведомления |
 
 Состояние сцены может само реализовать `pointerpressed`, `pointermoved`, `pointerreleased` и
-`wheelmoved`. Сцена, рассчитанная на опорный размер, задаёт `uiReference = { 1280, 720 }` (проект
-примеров передаёт его всем сценам; `false` в conf даёт раскладку по окну); её UI после `created`
-переводится в доли окна.
+`wheelmoved`. Хост раскладывает UI по окну. Сцены примеров написаны в пикселях холста 1280x720,
+поэтому проект примеров ставит модуль `referenceLayout` (последним), который после `created`
+переводит этот UI в доли окна; новые сцены используют доли и якоря.
 
 ## Запуск игры
 

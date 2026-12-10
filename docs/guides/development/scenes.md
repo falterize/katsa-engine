@@ -83,9 +83,9 @@ modules of the enabled plugins (see [plugins](plugins.md)).
 | `keyreleased`, `mousebutton`, `pointerreleased`, `pointercancelled` | notifications |
 
 The scene state may implement `pointerpressed`, `pointermoved`, `pointerreleased` and
-`wheelmoved` itself. A scene authored against a reference size sets `uiReference = { 1280, 720 }`
-(the example project passes it for every scene; `false` in a conf gives the viewport layout); its UI
-is converted to viewport fractions after `created`.
+`wheelmoved` itself. The host lays the UI out over the viewport. The example scenes are authored in
+pixels of a 1280x720 canvas, so the example project lists a `referenceLayout` module (last) that
+converts that UI to viewport fractions after `created`; new scenes use fractions and anchors.
 
 ## Starting a game
 

@@ -73,10 +73,7 @@ function Host:load()
     self.renderer = not prefab and Renderer.new(self.resources) or nil
     self._ui = UI.new(1280, 720, self.resources):bindWorld(self.world)
     self._ui.parent = self.world._node
-    -- A scene authored against a reference size (`uiReference = { 1280, 720 }`) is laid out in a
-    -- fitted frame and converted to viewport fractions after `created`; the default is the viewport.
-    local reference = self:uiReference()
-    self._ui.layoutMode = reference and 'Fit' or 'Viewport'
+    self._ui.layoutMode = 'Viewport'
     self.input = Input.new(self)
     self.systems = Systems.new(self)
     Modules.install(
@@ -106,9 +103,6 @@ function Host:load()
     mark('Scene create script')
     self:emit('created')
     if not prefab then
-        if reference then
-            self._ui:adaptReference(reference[1], reference[2])
-        end
         self:emit('ready')
         self:preparePresentation()
     end
@@ -120,17 +114,6 @@ function Host:load()
 end
 
 Modules.extend(Host)
-
--- The reference size the scene's UI was authored in, or nil for a viewport layout. The scene's
--- own `uiReference` wins (false switches the project default off); a project supplies its default
--- as `options.uiReference`.
-function Host:uiReference()
-    local reference = self.settings.uiReference
-    if reference == nil then
-        reference = self.options.uiReference
-    end
-    return reference or nil
-end
 
 -- Announces that the scene's content is built so modules can attach their UI ('presentation').
 -- The host does it after `create`; a scene whose private UI must come first calls it from `create`
