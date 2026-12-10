@@ -79,7 +79,7 @@ function Module.run(self)
         console ~= nil and not console.root.visible,
         'Standalone scenes own a hidden console'
     )
-    scene:keypressed('f1')
+    require('validation.tests.helpers.toolKeys').press(scene, 'f1')
     log.warn('visible warning', 'test', true)
     log.error('visible error', 'test', true)
     scene:update(1 / 60, 1 / 60)

@@ -10,6 +10,7 @@ local get = Actions.get
 -- Publishes the edges collected since the last call and runs the listeners. Call once per frame,
 -- before gameplay reads the map.
 function InputMap:update()
+    self.frame = self.frame + 1
     self.pressedNow, self.pressedNext = self.pressedNext, self.pressedNow
     self.releasedNow, self.releasedNext = self.releasedNext, self.releasedNow
     for name in pairs(self.pressedNext) do

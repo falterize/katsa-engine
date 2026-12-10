@@ -187,7 +187,7 @@ function Tests:draw()
         end
     end
     if self.frame == 70 and os.getenv('KATSA_EXPORT') and scene then
-        scene:keypressed('f6')
+        require('validation.tests.helpers.toolKeys').press(scene, 'f6')
         local files = katsa.filesystem.getDirectoryItems('stats-logs')
         print('EXPORT files', #files, files[#files], 'showStats', tostring(scene.showStats))
     end

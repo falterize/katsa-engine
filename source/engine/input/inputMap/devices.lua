@@ -16,9 +16,56 @@ local function partValue(self, part)
     return part.pad and state[part.pad] or part.pad == nil and state.any or 0
 end
 
+-- Strength of a binding: a chord is as strong as its weakest part.
+local function bindingValue(self, binding)
+    local value = 1
+    for _, part in ipairs(binding.parts) do
+        local partStrength = partValue(self, part)
+        if partStrength < value then
+            value = partStrength
+        end
+    end
+    return value
+end
+
+local function isDown(self, binding)
+    local value = bindingValue(self, binding)
+    return value > 0 and value >= (binding.deadzone or binding.action.deadzone)
+end
+
+-- `a` outranks `b`: the higher priority of its action, then the longer chord.
+local function outranks(a, b)
+    local first, second = a.action.priority, b.action.priority
+    if first ~= second then
+        return first > second
+    end
+    return #a.parts > #b.parts
+end
+
+-- True when a consuming action that outranks `binding` is holding one of its events.
+local function consumed(self, binding)
+    local index = self.index or buildIndex(self)
+    if not self.claims then
+        return false
+    end
+    for _, part in ipairs(binding.parts) do
+        for _, other in ipairs(index[part.atom] or {}) do
+            if
+                other.action ~= binding.action
+                and other.action.consume
+                and outranks(other, binding)
+                and isDown(self, other)
+            then
+                return true
+            end
+        end
+    end
+    return false
+end
+
 -- Recomputes an action from its bindings (the strongest wins) and records the edge when it
--- changed. A chord is as strong as its weakest part; `raw` ignores the deadzone.
-function InputMap:refresh(action)
+-- changed. `raw` ignores the deadzone.
+local function recompute(self, action)
     local raw, strength = 0, 0
     local function consider(value, deadzone)
         if value > raw then
@@ -32,14 +79,9 @@ function InputMap:refresh(action)
         end
     end
     for _, binding in ipairs(action.bindings) do
-        local value = 1
-        for _, part in ipairs(binding.parts) do
-            local partStrength = partValue(self, part)
-            if partStrength < value then
-                value = partStrength
-            end
+        if not consumed(self, binding) then
+            consider(bindingValue(self, binding), binding.deadzone or action.deadzone)
         end
-        consider(value, binding.deadzone or action.deadzone)
     end
     if action.virtual then
         consider(action.virtual, action.deadzone)
@@ -54,6 +96,32 @@ function InputMap:refresh(action)
             self.releasedNext[action.name] = true
         end
     end
+end
+
+-- Refreshes an action; a consuming one also refreshes the actions that share its events, because
+-- it may have just taken them (or given them back).
+function InputMap:refresh(action)
+    recompute(self, action)
+    if action.consume then
+        local index = self.index or buildIndex(self)
+        for _, binding in ipairs(action.bindings) do
+            for _, part in ipairs(binding.parts) do
+                for _, other in ipairs(index[part.atom] or {}) do
+                    if other.action ~= action then
+                        recompute(self, other.action)
+                    end
+                end
+            end
+        end
+    end
+end
+
+-- After a priority or consume change: every action is recomputed against the new ranking.
+function InputMap:rearbitrate()
+    for _, action in pairs(self.actions) do
+        recompute(self, action)
+    end
+    return self
 end
 
 -- Device input: `strength` 0 releases the event, 1 is a plain press, axes pass their travel.

@@ -2,6 +2,7 @@
 local ipairs = require('source.engine.math.array').ipairs
 local pairs = require('source.engine.math.array').pairs
 local InputMap = require('./class')
+local Actions = require('./actions')
 local DEFAULT_DEADZONE = require('./events').DEFAULT_DEADZONE
 
 -- Releases everything (focus loss, scene change) without publishing release edges.
@@ -19,8 +20,9 @@ function InputMap:reset()
     self.capture = nil
 end
 
--- Plain data for save files: { jump = { 'key:space', 'pad:a' }, aim = { events = {...}, deadzone = 0.4 } };
--- a binding with its own deadzone is `{ 'axis:leftx.left', deadzone = 0.4 }`.
+-- Plain data for save files: { jump = { 'key:space', 'pad:a' }, aim = { events = {...}, deadzone = 0.4,
+-- priority = 10, consume = true } }; settings at their defaults are left out. A binding with its own
+-- deadzone is `{ 'axis:leftx.left', deadzone = 0.4 }`.
 function InputMap:toData()
     local data = {}
     for _, name in ipairs(self.order) do
@@ -30,10 +32,14 @@ function InputMap:toData()
             events[i] = binding.deadzone and { binding.text, deadzone = binding.deadzone }
                 or binding.text
         end
-        if action.deadzone == DEFAULT_DEADZONE then
-            data[name] = events
+        local deadzone = action.deadzone ~= DEFAULT_DEADZONE and action.deadzone or nil
+        local priority = action.priority ~= 0 and action.priority or nil
+        local consume = action.consume or nil
+        if deadzone or priority or consume then
+            data[name] =
+                { events = events, deadzone = deadzone, priority = priority, consume = consume }
         else
-            data[name] = { events = events, deadzone = action.deadzone }
+            data[name] = events
         end
     end
     return data
@@ -49,18 +55,11 @@ function InputMap:loadData(data)
     end
     table.sort(names)
     for _, name in ipairs(names) do
-        local entry = data[name]
-        local events, deadzone = entry, nil
-        if type(entry) == 'table' and entry.events then
-            events, deadzone = entry.events, entry.deadzone
-        end
+        local events, options = Actions.split(data[name])
         if self.actions[name] then
-            self:setEvents(name, events)
-            if deadzone then
-                self:setDeadzone(name, deadzone)
-            end
+            self:setEvents(name, events):configure(name, options)
         else
-            self:addAction(name, events, deadzone)
+            self:addAction(name, events, options)
         end
     end
     return self

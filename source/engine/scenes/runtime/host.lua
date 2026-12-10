@@ -8,6 +8,7 @@ local Renderer = require('../../graphics.pipeline.renderer')
 local UI = require('../../ui')
 local Input = require('../../input.input')
 local TextFocus = require('../../ui.widgets.textFocus')
+local ToolKey = require('../../debug.toolKey')
 local Modules = require('./modules')
 
 -- The scene host: it owns the engine resources of a scene (world, renderer, UI, input, audio, clock)
@@ -143,6 +144,7 @@ end
 -- The scene's lifecycle: the first frames of every scene go through the same stages, timed by the
 -- profiler (`Input`, `Node/gameplay/physics update`, `Audio`, `Scene update`).
 function Host:update(dt, realDt)
+    ToolKey.poll(self)
     local profiler = self.manager.profiler
     local updateStamp = profiler:begin() or (self.showStats and katsa.timer.getTime())
     local wallDt, focused = self:beginFrame(dt, realDt)

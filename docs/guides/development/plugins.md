@@ -76,9 +76,12 @@ entry `'@plugins'`; a list without it installs none. The modules of the plugins 
 conf removes the tool bar from that scene. The standard host uses `{ '@plugins' }` when a project
 names no list.
 
-Tool hotkeys are handled in the host's `keypressed` stage, before the InputMap sees the key, so F1,
-F3 and F4 beat a game action bound to the same key (the InputMap has no priorities of its own). They
-yield to text typing and to the scene's own menu key. The tool bar buttons come from
+Tool hotkeys (F1 Console, F2 Editor, F3 Stats, F4 Debug, F6 Stats export, F10 ImGui menu) are
+InputMap actions named `tool.<id>` (`source/engine/debug/toolKey.lua`): the player can rebind them
+like any action, and they have priority 1000 and `consume`, so a game action on the same key does not
+fire with them (give that action a higher priority to win the key). A tool binds its key with
+`ToolKey.bind(scene, id, key, handler)`; a legacy panel passes `fallback = true` and gives way to
+the ImGui window. They yield to text typing and to the scene's own menu key. The tool bar buttons come from
 `host:addToolbarItem({ id, label, order, tool | onClick, active })`; a project adds its own
 (the examples add Menu and Pause from the pause menu module).
 

@@ -8,12 +8,14 @@ local DEFAULT_DEADZONE, parseBinding = Events.DEFAULT_DEADZONE, Events.parseBind
 
 function InputMap.new(definitions)
     local self = setmetatable({
-        actions = {}, -- name -> { bindings, deadzone, raw, strength, down, virtual }
+        actions = {}, -- name -> { bindings, deadzone, priority, consume, raw, strength, down, virtual }
         order = {}, -- names in definition order
         atoms = {}, -- event -> { any = strength, [pad] = strength }
         index = nil, -- event -> bindings that use it, rebuilt when a binding changes
+        claims = false, -- some action consumes events (priority arbitration is needed)
         axes = {}, -- gamepad axes some action listens to (read by pollGamepads)
         polledPads = 0,
+        frame = 0, -- counts `update` calls (consumers that must act once per published frame)
         pressedNow = {},
         releasedNow = {},
         pressedNext = {},
@@ -38,9 +40,39 @@ local function entryList(events)
     return events or {}
 end
 
--- Defines an action. `deadzone` (0..1, default 0.2) is how far an axis must travel before the
--- binding counts as down. Defining a name twice is an error: use `setEvents` to rebind.
-function InputMap:addAction(name, events, deadzone)
+-- The two shapes an action takes in data: a binding list, or `{ events = {...}, deadzone = n,
+-- priority = n, consume = bool }`. Returns the events and the options table.
+local function split(entry)
+    if type(entry) == 'table' and entry.events then
+        return entry.events, entry
+    end
+    return entry, nil
+end
+
+-- Applies the options of an action: `deadzone` (0..1, default 0.2) is how far an axis must travel
+-- before a binding counts as down; `priority` (default 0) and `consume` (default false) decide who
+-- gets an event that several actions share (see `setPriority`). A bare number is the deadzone.
+function InputMap:configure(name, options)
+    if type(options) == 'number' then
+        options = { deadzone = options }
+    end
+    if options then
+        if options.deadzone ~= nil then
+            self:setDeadzone(name, options.deadzone)
+        end
+        if options.priority ~= nil then
+            self:setPriority(name, options.priority)
+        end
+        if options.consume ~= nil then
+            self:setConsume(name, options.consume)
+        end
+    end
+    return self
+end
+
+-- Defines an action; `options` is described at `configure`. Defining a name twice is an error:
+-- use `setEvents` to rebind.
+function InputMap:addAction(name, events, options)
     assert(type(name) == 'string' and name ~= '', 'Input action name must be a non-empty string')
     assert(not self.actions[name], 'Input action "' .. name .. '" already exists')
     local action = {
@@ -50,12 +82,12 @@ function InputMap:addAction(name, events, deadzone)
         strength = 0,
         down = false,
         deadzone = DEFAULT_DEADZONE,
+        priority = 0,
+        consume = false,
     }
     self.actions[name], self.order[#self.order + 1] = action, name
-    if deadzone then
-        self:setDeadzone(name, deadzone)
-    end
-    return self:setEvents(name, events)
+    self:setEvents(name, events)
+    return self:configure(name, options)
 end
 
 -- Adds the actions of `definitions` (the toData format) that do not exist yet and returns their
@@ -64,11 +96,7 @@ function InputMap:addMissing(definitions)
     local added = {}
     for name, entry in pairs(definitions or {}) do
         if not self.actions[name] then
-            local events, deadzone = entry, nil
-            if type(entry) == 'table' and entry.events then
-                events, deadzone = entry.events, entry.deadzone
-            end
-            self:addAction(name, events, deadzone)
+            self:addAction(name, split(entry))
             added[#added + 1] = name
         end
     end
@@ -102,6 +130,30 @@ end
 
 function InputMap:getDeadzone(name)
     return get(self, name).deadzone
+end
+
+-- When several actions are bound to the same event, a *consuming* action takes it from every
+-- action that ranks lower: the higher `priority` wins, and at equal priority the longer chord
+-- (`ctrl+s` beats `s`). Actions that do not consume are never blocked by their own settings, so by
+-- default nothing changes; priority only matters against a consuming action.
+function InputMap:setPriority(name, priority)
+    assert(type(priority) == 'number', 'priority must be a number')
+    get(self, name).priority = priority
+    return self:rearbitrate()
+end
+
+function InputMap:getPriority(name)
+    return get(self, name).priority
+end
+
+function InputMap:setConsume(name, consume)
+    get(self, name).consume = consume and true or false
+    self.index = nil
+    return self:rearbitrate()
+end
+
+function InputMap:getConsume(name)
+    return get(self, name).consume
 end
 
 function InputMap:hasAction(name)
@@ -177,8 +229,9 @@ end
 
 -- Rebuilds event -> bindings, and the list of gamepad axes the owner has to read.
 local function buildIndex(self)
-    local index, axes = {}, {}
+    local index, axes, claims = {}, {}, false
     for _, action in pairs(self.actions) do
+        claims = claims or action.consume
         for _, binding in ipairs(action.bindings) do
             for _, part in ipairs(binding.parts) do
                 local list = index[part.atom]
@@ -194,8 +247,8 @@ local function buildIndex(self)
             end
         end
     end
-    self.index, self.axes = index, axes
+    self.index, self.axes, self.claims = index, axes, claims
     return index
 end
 
-return { get = get, buildIndex = buildIndex }
+return { get = get, buildIndex = buildIndex, split = split }

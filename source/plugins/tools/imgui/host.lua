@@ -4,6 +4,7 @@ local ControlPanels = require('./controlPanels')
 local Editors = require('./editors')
 local Toolbar = require('./toolbar')
 local Tools = require('./tools')
+local ToolKey = require('source.engine.debug.toolKey')
 
 -- The ImGui side of a scene: owns the context, draws the engine's tool windows and every
 -- ImGuiLayer of the scene's world, and sits between the scene's input events and ImGui.
@@ -29,7 +30,15 @@ function Host.attach(scene, options)
     }, Host)
     for _, tool in ipairs(Tools) do
         self.state[tool.id] = tool.new()
+        if tool.key then
+            ToolKey.bind(scene, tool.id, tool.key, function()
+                self:toggle(tool.id)
+            end)
+        end
     end
+    ToolKey.bind(scene, 'menu', 'f10', function()
+        self.menuVisible = not self.menuVisible
+    end)
     return self
 end
 
@@ -180,28 +189,10 @@ function Host:draw()
     end
 end
 
--- Tool hotkeys; F10 shows the Tools menu bar. Returns true when the key was used.
+-- ImGui takes the keys it needs for typing; the tool hotkeys are `ToolKey` actions (bound in
+-- `attach`). Returns true when ImGui used the key.
 function Host:keypressed(key)
-    local captured = self.backend:key(key, true)
-    if captured then
-        return true
-    end
-    -- The scene's own menu key (InputMap / Input.menuKey) keeps priority over tool hotkeys.
-    local input = self.scene.input
-    if input and input.menuKey == key then
-        return false
-    end
-    if key == 'f10' then
-        self.menuVisible = not self.menuVisible
-        return true
-    end
-    for _, tool in ipairs(Tools) do
-        if tool.key == key then
-            self:toggle(tool.id)
-            return true
-        end
-    end
-    return false
+    return self.backend:key(key, true)
 end
 
 function Host:keyreleased(key)

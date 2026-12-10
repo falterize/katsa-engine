@@ -40,9 +40,12 @@ function DebugMenu:created()
     scene.debugButton:connect('press', function()
         self:toggle()
     end)
+    ToolKey.bind(scene, 'debug', 'f4', function()
+        self:toggle()
+    end, true)
 end
 
--- Same path for the button and F4: the ImGui Debug window when it is attached.
+-- Same path for the button and the F4 tool key: the ImGui Debug window when it is attached.
 function DebugMenu:toggle()
     local scene = self.scene
     if not scene:consume('toggleDebug') then
@@ -55,14 +58,6 @@ function DebugMenu:update()
     if debugOverlay and debugOverlay.visible and debugOverlay._syncDebug then
         debugOverlay._syncDebug()
     end
-end
-
-function DebugMenu:keypressed(key)
-    if key == 'f4' and ToolKey.allowed(self.scene, key) then
-        self:toggle()
-        return true
-    end
-    return false
 end
 
 -- The Debug button hides while the editor panel is open.

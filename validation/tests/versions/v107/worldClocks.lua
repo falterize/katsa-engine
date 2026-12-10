@@ -172,14 +172,14 @@ function Tests.run(tester)
             name .. ': the standard Workspace and Debug are installed'
         )
         local editor = scene:module('editor')
-        scene:keypressed('f2')
+        require('validation.tests.helpers.toolKeys').press(scene, 'f2')
         -- The ImGui Explorer window stands in for the Workspace panel when the library loads.
         tester:check(
             editor.imgui and editor.imgui.open.explorer or scene.workspace.opened,
             name .. ': F2 opens the editor'
         )
-        scene:keypressed('f2')
-        scene:keypressed('f4')
+        require('validation.tests.helpers.toolKeys').press(scene, 'f2')
+        require('validation.tests.helpers.toolKeys').press(scene, 'f4')
         -- The ImGui Debug window takes over F4 when the library loads; the overlay is the fallback.
         local imgui = editor.imgui
         local opened = imgui and imgui.open.debug or scene.debugOverlay.visible

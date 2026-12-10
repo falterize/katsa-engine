@@ -121,10 +121,30 @@ map:clearEvents('jump')
 map:listenForEvent(function(event) map:addEvent('jump', event) end)   -- event = 'key:q', 'pad:leftstick' ...
 ```
 
+### Приоритет и поглощение
+
+Если несколько действий делят событие, *поглощающее* действие забирает его у всех действий ниже
+рангом: побеждает больший `priority` (по умолчанию 0), а при равенстве — более длинный аккорд
+(`ctrl+s` сильнее `s`). `consume` по умолчанию выключен, поэтому ничего не меняется, пока действие
+само не попросит.
+
+```lua
+map:addAction('back', { 'key:s' })
+map:addAction('save', { 'key:ctrl+key:s' }, { consume = true })   -- ctrl+s больше не вызывает 'back'
+map:addAction('menu', { 'key:f1' }, { priority = 2000, consume = true })  -- сильнее горячей клавиши tool.console
+map:setPriority('save', 10); map:getPriority('save')
+map:setConsume('save', false); map:getConsume('save')
+```
+
+Параметры `addAction`: `{ deadzone, priority, consume }` (число — это мёртвая зона); те же ключи
+работают в `conf.lua` и в сохранённых данных. Горячие клавиши инструментов движка (F1, F2, F3, F4,
+F6, F10) — действия `tool.<id>` с приоритетом 1000 и `consume`; `map:getActions()` перечисляет их как
+любые другие, поэтому экран переназначения их показывает.
+
 ### Сохранение
 
 ```lua
-local data = map:toData()   -- { jump = { 'key:space', 'pad:a' }, aim = { events = {...}, deadzone = 0.4 } }
+local data = map:toData()   -- { jump = { 'key:space', 'pad:a' }, aim = { events = {...}, deadzone = 0.4, priority = 10, consume = true } }
 map:loadData(data)          -- defines or rebinds every action in data; others stay as they are
 ```
 

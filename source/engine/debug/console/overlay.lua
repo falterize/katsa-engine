@@ -1,4 +1,4 @@
--- The Stats and Console overlays (F3 / F6 / F1, three fingers on a phone). Scene-independent: it
+-- The Stats and Console overlays (F3 / F6 / F1 through `ToolKey`, three fingers on a phone). Scene-independent: it
 -- is installed by a runtime's module list and adds only its own layer to the scene UI.
 local ToolKey = require('../toolKey')
 
@@ -24,6 +24,15 @@ function Overlay:created()
     scene.statistics = Statistics.new(scene, layer)
     scene.statistics.replaced = self.replaced
     scene.console = Console.new(ui, layer)
+    ToolKey.bind(scene, 'console', 'f1', function()
+        scene.console:toggle()
+    end, true)
+    ToolKey.bind(scene, 'stats', 'f3', function()
+        scene.showStats = not scene.showStats
+    end)
+    ToolKey.bind(scene, 'statsExport', 'f6', function()
+        scene.statistics:export(30)
+    end)
 end
 
 function Overlay:resize()
@@ -50,24 +59,6 @@ function Overlay:pointerreleased(id)
 end
 
 Overlay.pointercancelled = Overlay.pointerreleased
-
--- Runs in the consume stage, before game actions see the key (the InputMap has no priorities).
-function Overlay:keypressed(key)
-    local scene = self.scene
-    if not ToolKey.allowed(scene, key) then
-        return false
-    end
-    if key == 'f3' then
-        scene.showStats = not scene.showStats
-    elseif key == 'f6' then
-        scene.statistics:export(30)
-    elseif key == 'f1' then
-        scene.console:toggle()
-    else
-        return false
-    end
-    return true
-end
 
 -- The ImGui Stats window replaces the legacy panel.
 function Overlay:imguiAttached()

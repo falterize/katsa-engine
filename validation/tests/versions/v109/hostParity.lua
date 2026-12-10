@@ -43,6 +43,25 @@ function Module.run(self)
     }
     scene:preparePresentation()
     self:check(presented == 0, 'The presentation is announced only once')
+    -- Tool hotkeys are InputMap actions that outrank (and consume) a game action on the same key.
+    local map = scene.input.map
+    local fired = 0
+    map:addAction('f1Game', { 'key:f1' })
+    map:onPressed('f1Game', function()
+        fired = fired + 1
+    end)
+    local hits = 0
+    require('source.engine.debug.toolKey').bind(scene, 'console', 'f1', function()
+        hits = hits + 1
+    end)
+    scene:keypressed('f1')
+    scene:keyreleased('f1')
+    map:update()
+    scene:update(1 / 60, 1 / 60)
+    self:check(
+        map:getPriority('tool.console') > 0 and hits == 1 and fired == 0,
+        'F1 is the tool.console action and a game action on F1 does not fire with it'
+    )
     scene:release()
 end
 

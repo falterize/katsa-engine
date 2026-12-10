@@ -14,8 +14,9 @@ function Module.run(self)
     local host = scene:module('editor').imgui
     self:check(host ~= nil, 'A scene attaches the ImGui host')
 
-    scene:keypressed('f4')
-    scene:keypressed('f1')
+    local press = require('validation.tests.helpers.toolKeys').press
+    press(scene, 'f4')
+    press(scene, 'f1')
     self:check(
         host.open.debug and host.open.console,
         'F4 opens the Debug window and F1 the Console'

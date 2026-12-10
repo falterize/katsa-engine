@@ -121,10 +121,29 @@ map:clearEvents('jump')
 map:listenForEvent(function(event) map:addEvent('jump', event) end)   -- event = 'key:q', 'pad:leftstick' ...
 ```
 
+### Priority and consume
+
+When several actions share an event, a *consuming* action takes it from every action that ranks
+lower: the higher `priority` wins (default 0) and at equal priority the longer chord does
+(`ctrl+s` beats `s`). `consume` is off by default, so nothing changes until an action asks for it.
+
+```lua
+map:addAction('back', { 'key:s' })
+map:addAction('save', { 'key:ctrl+key:s' }, { consume = true })   -- ctrl+s no longer also fires 'back'
+map:addAction('menu', { 'key:f1' }, { priority = 2000, consume = true })  -- beats the tool.console hotkey
+map:setPriority('save', 10); map:getPriority('save')
+map:setConsume('save', false); map:getConsume('save')
+```
+
+The options of `addAction` are `{ deadzone, priority, consume }` (a bare number is the deadzone) and
+the same keys work in `conf.lua` and in saved data. The tool hotkeys of the engine (F1, F2, F3, F4,
+F6, F10) are actions named `tool.<id>` with priority 1000 and `consume`; `map:getActions()` lists
+them like any other action, so a rebinding screen shows them.
+
 ### Saving
 
 ```lua
-local data = map:toData()   -- { jump = { 'key:space', 'pad:a' }, aim = { events = {...}, deadzone = 0.4 } }
+local data = map:toData()   -- { jump = { 'key:space', 'pad:a' }, aim = { events = {...}, deadzone = 0.4, priority = 10, consume = true } }
 map:loadData(data)          -- defines or rebinds every action in data; others stay as they are
 ```
 

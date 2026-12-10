@@ -103,6 +103,9 @@ end
 
 function Editor:ready()
     local scene = self.scene
+    ToolKey.bind(scene, 'editor', 'f2', function()
+        self:toggleEditor()
+    end)
     scene.workspace = require('source.engine.editor.workspace').new(scene)
     local presentation = scene.settings.presentation
     if self.imgui or presentation and presentation.navigation == false then
@@ -163,9 +166,6 @@ function Editor:keypressed(key)
     if self.imgui and self.imgui:keypressed(key) then
         return true
     end
-    if self:keypressedTool(key) then
-        return true
-    end
     -- The runtime's menu key goes to gameplay input, not to the Workspace.
     if
         scene.input.menuKey
@@ -175,14 +175,6 @@ function Editor:keypressed(key)
         return false
     end
     return scene.workspace:keypressed(key)
-end
-
-function Editor:keypressedTool(key)
-    if key == 'f2' and ToolKey.allowed(self.scene, key) then
-        self:toggleEditor()
-        return true
-    end
-    return false
 end
 
 function Editor:keyreleased(key)
