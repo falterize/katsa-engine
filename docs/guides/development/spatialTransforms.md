@@ -49,8 +49,10 @@ listener orientation follows the active camera. Dedicated Sound nodes are pendin
 | `setWorldTransform(pose)` | Full position/rotation, optional scale defaulting to 1; resolves parent |
 | `setLocalMatrix(matrix)`, `setWorldMatrix(matrix)` | Decomposes and assigns a representable TRS pose |
 | `getWorldCFrame()` | Rigid world pose, excludes geometry dimensions and spatial scale |
+| `getCFrame()` | Local rigid pose, no scale |
 | `setCFrame(frame)` | Local rigid pose; preserves local scale |
 | `setWorldCFrame(frame)` | World3D rigid pose; preserves current world scale |
+| `node.cframe`, `node.worldCFrame` | The same poses as properties (`node.worldCFrame = CFrame.new(0, 5, 0)`); writing keeps the scale |
 | `pointToWorldSpace(point, out?)`, `pointToLocalSpace(point, out?)` | Affine point conversion, including translation |
 | `vectorToWorldSpace(vector, out?)`, `vectorToLocalSpace(vector, out?)` | Linear vector/direction conversion, no translation; retains scale |
 | `setParent(parent, {keepWorldTransform=true})` | Preserves world matrix; validates new local pose before committing |
@@ -58,6 +60,7 @@ listener orientation follows the active camera. Dedicated Sound nodes are pendin
 Vectors use the existing three-component arrays/Vector3. Normalize converted
 vectors explicitly if a unit direction is required. Getter/setter TRS operations
 may return equivalent Euler angles rather than the original numeric angles.
+To detach a part and leave it where it is, use `part:setParent(world, { keepWorldTransform = true })`.
 Direct `parent = newParent` and `setParent(newParent)` preserve the local pose.
 A `parentChanged` listener observes the final preserved pose. Ownership/cycle/
 body/UI rules from `nodeLifecycle.md` still apply.

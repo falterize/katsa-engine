@@ -49,6 +49,8 @@ BillboardUI сохраняет своё прежнее поведение `inher
 | `setWorldTransform(pose)` | Полные position/rotation, необязательный scale по умолчанию 1; разрешается через родителя |
 | `setLocalMatrix(matrix)`, `setWorldMatrix(matrix)` | Раскладывает и присваивает представимую позу TRS |
 | `getWorldCFrame()` | Жёсткая мировая поза, без размеров геометрии и пространственного масштаба |
+| `getCFrame()` | Локальная жёсткая поза, без масштаба |
+| `node.cframe`, `node.worldCFrame` | Те же позы как свойства (`node.worldCFrame = CFrame.new(0, 5, 0)`); запись сохраняет масштаб |
 | `setCFrame(frame)` | Локальная жёсткая поза; сохраняет локальный масштаб |
 | `setWorldCFrame(frame)` | Жёсткая поза World3D; сохраняет текущий мировой масштаб |
 | `pointToWorldSpace(point, out?)`, `pointToLocalSpace(point, out?)` | Аффинное преобразование точки, включая перенос |

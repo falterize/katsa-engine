@@ -125,6 +125,8 @@ may expose cached engine matrices: copy before modifying them.
 | `getWorldPosition(out)` | Exact world position. |
 | `getRenderWorldPosition(out)` | Interpolated visual world position. |
 | `getWorldCFrame()` | World position/orientation without scale. |
+| `getCFrame()` / `node.cframe` | Local position/orientation without scale. |
+| `node.worldCFrame` | Property form of `getWorldCFrame` / `setWorldCFrame`. |
 | `setCFrame(frame)` | Set local position/orientation while retaining scale. |
 | `setWorldCFrame(frame)` | Set world position/orientation while retaining current world scale. |
 | `pointToWorldSpace(point, out)` | Local point to world, including translation. |

@@ -290,10 +290,19 @@ function Node3D:getWorldPosition(out)
     return out
 end
 
-function Node3D:getWorldCFrame()
+-- The rigid part of a matrix (no scale) as a CFrame.
+local function frameOf(matrix)
     local CFrame = require('source.engine.math.cframe')
-    local m = Affine.withoutScale(self:getWorldMatrix())
+    local m = Affine.withoutScale(matrix)
     return CFrame.fromMatrix({ m[4], m[8], m[12] }, { m[1], m[5], m[9] }, { m[2], m[6], m[10] })
+end
+
+function Node3D:getWorldCFrame()
+    return frameOf(self:getWorldMatrix())
+end
+
+function Node3D:getCFrame()
+    return frameOf(self:getLocalMatrix())
 end
 
 function Node3D:setCFrame(frame)
@@ -304,5 +313,18 @@ function Node3D:setCFrame(frame)
     return self:setLocalTransform({ position = p, rotation = r })
 end
 require('./transformApi').install(Node3D)
+
+-- Pose properties in the style of Roblox: `node.cframe` is the local rigid pose and
+-- `node.worldCFrame` the world one. Writing keeps the scale (setCFrame / setWorldCFrame).
+Node3D.computed = {
+    cframe = {
+        get = Node3D.getCFrame,
+        set = Node3D.setCFrame,
+    },
+    worldCFrame = {
+        get = Node3D.getWorldCFrame,
+        set = Node3D.setWorldCFrame,
+    },
+}
 
 return Node3D
