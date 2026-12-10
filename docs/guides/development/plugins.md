@@ -34,7 +34,39 @@ project: they are packed into `.katsa` archives and fused executables with every
 | `lod` | `LODGroup` node (level of detail by distance or screen size, fade, billboard level), grouping of `-lodN` model nodes, quality-profile bias (`docs/guides/rendering/lod.md`) |
 | `ik` | `InverseKinematics3D` node with TwoBone, CCD, FABRIK, Jacobian, Spline, LookAt and FK types (`docs/guides/animation/ik.md`) |
 | `ffmpeg` | Video formats beyond Ogg Theora for `VideoFrame` (WebM, MKV, MP4 ...), **Windows bundled; Linux and macOS need system FFmpeg; no Android**: adds an entry to the `videoDecoder` extension point; the Windows `katsa_video.dll` lives in the plugin (`docs/guides/ui/video.md`) |
+| `devTools` | The developer tool bar of a scene (Console F1, Debug F4, Explorer, Properties), the ImGui windows behind it and the in-scene Debug menu for machines without ImGui. A tool provider: no nodes; its scene modules are installed where a runtime's module list says `'@plugins'` |
 | `imgui` | Dear ImGui through the LuaJIT FFI: the `ImGuiLayer` node and the engine's Stats, Debug, Profiler, Console, Explorer and Properties windows; a template for binding native libraries (`docs/guides/development/imgui.md`) |
+
+## Plugin folders and groups
+
+A folder with a `plugin.lua` is a plugin, named by its folder. A folder without one is a group: the
+loader searches it for plugins (up to four levels), so `source/plugins/` can be sorted into any number
+of category folders and every plugin is still found by its plain name. Two plugins with the same name
+anywhere in the tree are refused.
+
+```text
+source/plugins/tools/devTools/plugin.lua    -- plugin 'devTools'; `tools` is only a group
+```
+
+## Scene modules (`sceneModules`)
+
+A plugin that works on the scene host itself (tool bars, overlays) lists modules in its manifest:
+
+```lua
+sceneModules = { './editor', './debugMenu' },   -- each returns { install = function(scene) ... end }
+```
+
+A runtime installs them where its module list (`game/runtime/modules.lua` in the examples) has the
+entry `'@plugins'`; a list without it installs none. The modules of the plugins a scene runs with
+(project `plugins` plus the scene's own) are used, so `plugins = { devTools = false }` in a scene
+conf removes the tool bar from that scene. The standard host uses `{ '@plugins' }` when a project
+names no list.
+
+Tool hotkeys are handled in the host's `keypressed` stage, before the InputMap sees the key, so F1,
+F3 and F4 beat a game action bound to the same key (the InputMap has no priorities of its own). They
+yield to text typing and to the scene's own menu key. The tool bar buttons come from
+`host:addToolbarItem({ id, label, order, tool | onClick, active })`; a project adds its own
+(the examples add Menu and Pause from the pause menu module).
 
 ## Enabling a plugin in a scene
 

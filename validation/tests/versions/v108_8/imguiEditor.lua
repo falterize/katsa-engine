@@ -29,15 +29,14 @@ function Module.run(self)
     local host = scene:module('editor').imgui
 
     self:check(
-        scene.navigation.visible == false
-            and scene.debugButton.visible == false
+        scene.debugButton.visible == false
             and scene.workspace.tab.visible == false,
-        'With ImGui the legacy header, Debug button and WS tab are hidden'
+        'With ImGui the Debug button and WS tab are hidden'
     )
     scene:emit('immersion', false)
     self:check(
-        scene.navigation.visible == false,
-        'Showing the navigation keeps the legacy header hidden'
+        scene.debugButton.visible == false,
+        'Showing the navigation keeps the legacy Debug button hidden'
     )
 
     host:toggle('explorer')

@@ -6,6 +6,7 @@
 -- the hooks the runtime emits (`created`, `resize`, `update`, `keypressed`, ...). Hooks run in
 -- list order; `consume` stops at the first hook that returns true.
 local Array = require('../../math.array')
+local Plugins = require('../../plugins')
 
 local ipairs, pairs = Array.ipairs, Array.pairs
 
@@ -13,9 +14,27 @@ local Modules = { methods = {} }
 local Methods = Modules.methods
 local EMPTY = {}
 
+-- The module paths a scene installs: the runtime's list, with the scene modules of the plugins the
+-- scene runs with (`plugins` in conf.lua, project defaults included) put where the list says
+-- '@plugins'. A list without it gets none.
+function Modules.collect(scene, paths)
+    local plugins = Plugins.sceneModules(Plugins.forScene(scene.settings and scene.settings.plugins))
+    local list = {}
+    for _, path in ipairs(paths or EMPTY) do
+        if path == '@plugins' then
+            for _, module in ipairs(plugins) do
+                list[#list + 1] = module
+            end
+        else
+            list[#list + 1] = path
+        end
+    end
+    return list
+end
+
 function Modules.install(scene, paths)
     scene.moduleList, scene.moduleMap = {}, {}
-    for _, path in ipairs(paths or EMPTY) do
+    for _, path in ipairs(Modules.collect(scene, paths)) do
         local module = require(path).install(scene)
         if module then
             scene.moduleList[#scene.moduleList + 1] = module

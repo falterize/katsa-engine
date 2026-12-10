@@ -114,7 +114,8 @@ function Tests.run(tester)
             'Godot meter units and 60 Hz simulation are preserved'
         )
         tester:check(
-            not state.retro.enabled and not scene.navigation.visible,
+            not state.retro.enabled
+                and not require('validation.tests.helpers.navigation').visible(scene),
             'Original presentation hides test navigation and retro effect'
         )
         local clips, extended, weight = {}, 0, 0

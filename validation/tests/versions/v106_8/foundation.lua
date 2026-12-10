@@ -196,8 +196,8 @@ function Tests.starter(tester)
         'Starter scene loads its own content through the standalone host'
     )
     tester:check(
-        not scene.workspace and not scene.navigation and not scene.demo,
-        'Standalone games do not instantiate example navigation or tools'
+        not scene.workspace and not scene:module('editor') and not scene.demo,
+        'Standalone games do not install the devTools modules'
     )
     for _ = 1, 10 do
         tester.manager:update(1 / 60)

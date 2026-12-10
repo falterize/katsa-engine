@@ -168,8 +168,8 @@ function Tests.run(tester)
         local scene = Application.new(tester.manager, name)
         scene:load()
         tester:check(
-            scene.workspace and scene.navigation and scene.toolsPanel and scene.debugOverlay,
-            name .. ': the standard Workspace, navigation, Tools and Debug are installed'
+            scene.workspace and scene.debugOverlay,
+            name .. ': the standard Workspace and Debug are installed'
         )
         local editor = scene:module('editor')
         scene:keypressed('f2')

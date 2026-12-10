@@ -165,7 +165,7 @@ Starter folder; no second engine loop or copy of the scene is stored there.
 
 In the example collection, `runtime = 'standalone'` selects the reusable engine
 scene host: world, camera, renderer, UI, input, audio and lifecycle only. It does
-not attach demonstration Workspace/Tools/navigation behavior. When runtime is
+not attach demonstration pause or navigation behavior; the tool bar is the `devTools` plugin. When runtime is
 omitted, the collection uses its existing demonstration host. This field does not choose LuaJIT,
 physics backend or frame rate. Generated games use the standalone host directly.
 

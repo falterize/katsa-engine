@@ -57,6 +57,57 @@ function Host:toggle(id)
     end
 end
 
+-- Adds (or replaces, by id) a button of the main bar: { id, label, order?, tool? = a tool window id
+-- it toggles, onClick? = function(host, scene), active? = function(host) -> boolean }. Buttons are
+-- laid out by `order` (default 100), then by the order they were added.
+function Host:addToolbarItem(item)
+    assert(
+        type(item.id) == 'string' and type(item.label) == 'string',
+        'Toolbar item needs id and label'
+    )
+    self.toolbar = self.toolbar or {}
+    for index, existing in ipairs(self.toolbar) do
+        if existing.id == item.id then
+            table.remove(self.toolbar, index)
+            break
+        end
+    end
+    self.toolbarCount = (self.toolbarCount or 0) + 1
+    item.sequence = self.toolbarCount
+    self.toolbar[#self.toolbar + 1] = item
+    self.toolbarSorted = nil
+end
+
+function Host:removeToolbarItem(id)
+    for index, existing in ipairs(self.toolbar or {}) do
+        if existing.id == id then
+            table.remove(self.toolbar, index)
+            self.toolbarSorted = nil
+            return true
+        end
+    end
+    return false
+end
+
+-- The bar's buttons in display order.
+function Host:toolbarItems()
+    if not self.toolbarSorted then
+        local list = {}
+        for index, item in ipairs(self.toolbar or {}) do
+            list[index] = item
+        end
+        table.sort(list, function(a, b)
+            local left, right = a.order or 100, b.order or 100
+            if left ~= right then
+                return left < right
+            end
+            return a.sequence < b.sequence
+        end)
+        self.toolbarSorted = list
+    end
+    return self.toolbarSorted
+end
+
 function Host:close(id)
     if id == 'stats' then
         self.scene.showStats = false

@@ -120,14 +120,14 @@ function Tests.run(tester)
         #menu.resources.owned == owned,
         'Several seconds of idle Menu polling retain a bounded resource set'
     )
-    menu.tagButton.text = 'Changed tag label'
+    menu.state.tagButton.text = 'Changed tag label'
     tester:check(not menu:canReuseWindowFrame(), 'Direct text edits invalidate the presented Menu')
     menu:draw()
-    menu.tagChooser.visible = true
+    menu.state.tagChooser.visible = true
     tester:check(not menu:canReuseWindowFrame(), 'Opening the tag chooser requests a repaint')
     menu:draw()
-    menu.tagChooser.visible = false
-    menu.setTags({ physics = true })
+    menu.state.tagChooser.visible = false
+    menu.state.setTags({ physics = true })
     local shown = #menu.root:find('World3D/World2D'):find('LevelList', true).children
     tester:check(not menu:canReuseWindowFrame(), 'Tag changes rebuild and repaint the scene list')
     menu:draw()
@@ -135,7 +135,7 @@ function Tests.run(tester)
         shown > 0 and shown < 20,
         'Selecting the physics tag narrows the scene list (' .. shown .. ')'
     )
-    menu.setTags({})
+    menu.state.setTags({})
     menu:draw()
     local list = menu.root:find('World3D/World2D'):find('LevelList', true)
     menu.root:find('World3D/World2D'):scrollBy(list, 48)

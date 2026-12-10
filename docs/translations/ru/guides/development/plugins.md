@@ -34,7 +34,38 @@ Plugins.manifest('pathfinding')                      -- manifest table, or nil
 | `lod` | Узел `LODGroup` (уровень детализации по расстоянию или размеру на экране, плавный переход, уровень-билборд), группировка узлов модели `-lodN`, смещение по профилю качества (`docs/guides/rendering/lod.md`) |
 | `ik` | Узел `InverseKinematics3D` с типами TwoBone, CCD, FABRIK, Jacobian, Spline, LookAt и FK (`docs/guides/animation/ik.md`) |
 | `ffmpeg` | Видеоформаты помимо Ogg Theora для `VideoFrame` (WebM, MKV, MP4 ...), **в Windows поставляется; для Linux и macOS нужен системный FFmpeg; для Android нет**: добавляет запись в точку расширения `videoDecoder`; `katsa_video.dll` для Windows лежит в плагине (`docs/guides/ui/video.md`) |
+| `devTools` | Панель инструментов сцены (Console F1, Debug F4, Explorer, Properties), окна ImGui за ней и встроенное меню Debug для машин без ImGui. Поставщик инструментов: узлов нет; его модули сцены ставятся там, где в списке модулей рантайма стоит `'@plugins'` |
 | `imgui` | Dear ImGui через LuaJIT FFI: узел `ImGuiLayer` и окна движка Stats, Debug, Profiler, Console, Explorer и Properties; шаблон для привязки нативных библиотек (`docs/guides/development/imgui.md`) |
+
+## Папки и группы плагинов
+
+Папка с `plugin.lua` — это плагин, его имя — имя папки. Папка без него — группа: загрузчик ищет в
+ней плагины (до четырёх уровней), поэтому `source/plugins/` можно раскладывать на любое число папок
+по категориям, а каждый плагин всё равно находится по простому имени. Два плагина с одним именем в
+любом месте дерева запрещены.
+
+```text
+source/plugins/tools/devTools/plugin.lua    -- плагин 'devTools'; `tools` — только группа
+```
+
+## Модули сцены (`sceneModules`)
+
+Плагин, который работает на самом хосте сцены (панели, оверлеи), перечисляет модули в манифесте:
+
+```lua
+sceneModules = { './editor', './debugMenu' },   -- каждый возвращает { install = function(scene) ... end }
+```
+
+Рантайм ставит их там, где в его списке модулей (`game/runtime/modules.lua` в примерах) есть запись
+`'@plugins'`; в списке без неё модулей плагинов нет. Берутся модули плагинов, с которыми запущена
+сцена (`plugins` проекта плюс свои), поэтому `plugins = { devTools = false }` в conf сцены убирает
+панель инструментов. Стандартный хост использует `{ '@plugins' }`, если проект не задал список.
+
+Горячие клавиши инструментов обрабатываются на стадии `keypressed` хоста, до того как InputMap увидит
+клавишу: F1, F3 и F4 важнее игрового действия на той же клавише (у самого InputMap приоритетов нет).
+Они уступают вводу текста и клавише меню сцены. Кнопки панели берутся из
+`host:addToolbarItem({ id, label, order, tool | onClick, active })`; проект добавляет свои (в примерах
+Menu и Pause добавляет модуль паузы).
 
 ## Включение плагина в сцене
 

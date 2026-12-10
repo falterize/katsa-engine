@@ -1,4 +1,5 @@
--- Plugin loader. A plugin is an optional add-on in `source/plugins/<name>/` with a `plugin.lua`
+-- Plugin loader. A plugin is an optional add-on in a folder under `source/plugins/` (directly or in
+-- any group folder) with a `plugin.lua`
 -- manifest and an `init.lua` entry returning its public API. The core engine never requires a
 -- plugin; scenes and games opt in, so unused plugins cost nothing and can be left out of builds.
 --
@@ -9,15 +10,47 @@ local Extensions = require('./extensions')
 local Plugins = {}
 
 local ROOT = 'source/plugins'
+local PREFIX = 'source.plugins'
+local MAX_DEPTH = 4
 local loaded, manifests = {}, {}
+local index
+
+-- Finds every plugin under `root`: a folder that holds a `plugin.lua` is a plugin (named by its
+-- folder), any other folder is only a group and is searched deeper, to `MAX_DEPTH` levels, so plugins
+-- can be sorted into folders freely. Returns `name -> module prefix` ('source.plugins.group.name').
+function Plugins.scan(root, prefix, found, depth)
+    found, depth = found or {}, depth or 1
+    for _, entry in ipairs(katsa.filesystem.getDirectoryItems(root)) do
+        local path = root .. '/' .. entry
+        if entry:sub(1, 1) ~= '.' and katsa.filesystem.getInfo(path, 'directory') then
+            local module = prefix .. '.' .. entry
+            if katsa.filesystem.getInfo(path .. '/plugin.lua', 'file') then
+                assert(not found[entry], 'Two plugins are named ' .. entry .. ': ' .. path)
+                found[entry] = module
+            elseif depth < MAX_DEPTH then
+                Plugins.scan(path, module, found, depth + 1)
+            end
+        end
+    end
+    return found
+end
+
+local function modules()
+    if not index then
+        index = Plugins.scan(ROOT, PREFIX)
+    end
+    return index
+end
+
+-- The module name of a plugin's folder ('source.plugins.group.name'), nil for an unknown plugin.
+function Plugins.module(name)
+    return modules()[name]
+end
 
 local function manifest(name)
     if manifests[name] == nil then
-        local ok, result = pcall(require, 'source.plugins.' .. name .. '.plugin')
-        manifests[name] = ok and result or false
-        if not ok and not tostring(result):find('not found', 1, true) then
-            error(result, 0)
-        end
+        local prefix = modules()[name]
+        manifests[name] = prefix and require(prefix .. '.plugin') or false
     end
     return manifests[name] or nil
 end
@@ -30,13 +63,11 @@ function Plugins.manifest(name)
     return manifest(name)
 end
 
--- Names of the plugin folders present in this build, sorted.
+-- Names of the plugins present in this build (in any folder under source/plugins), sorted.
 function Plugins.names()
     local names = {}
-    for _, entry in ipairs(katsa.filesystem.getDirectoryItems(ROOT)) do
-        if katsa.filesystem.getInfo(ROOT .. '/' .. entry, 'directory') then
-            names[#names + 1] = entry
-        end
+    for name in pairs(modules()) do
+        names[#names + 1] = name
     end
     table.sort(names)
     return names
@@ -61,7 +92,7 @@ function Plugins.require(name)
     for _, dependency in ipairs(info.requires or {}) do
         Plugins.require(dependency)
     end
-    local api = require('source.plugins.' .. name)
+    local api = require(modules()[name])
     loaded[name] = api
     return api
 end
@@ -96,7 +127,7 @@ end
 -- A manifest names its modules relative to the plugin folder ('./nodes.navMap3D') or absolutely.
 local function absolute(name, path)
     if path:sub(1, 2) == './' then
-        return 'source.plugins.' .. name .. '.' .. path:sub(3)
+        return modules()[name] .. '.' .. path:sub(3)
     end
     return path
 end
@@ -117,6 +148,19 @@ end
 
 local function load(name, path)
     return require(absolute(name, path))
+end
+
+-- The scene modules (absolute names) of the given plugins, in plugin order: what a scene host
+-- installs where its module list says '@plugins'. A manifest lists them as `sceneModules`.
+function Plugins.sceneModules(names)
+    local list = {}
+    for _, name in ipairs(names or {}) do
+        local info = assert(manifest(name), 'Unknown plugin: ' .. tostring(name))
+        for _, path in ipairs(info.sceneModules or {}) do
+            list[#list + 1] = absolute(name, path)
+        end
+    end
+    return list
 end
 
 -- The project's `plugins = { ik = true }` apply to every scene; a scene's own `plugins` table is laid

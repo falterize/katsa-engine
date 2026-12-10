@@ -1,5 +1,6 @@
 -- The ImGui main bar keeps its buttons on one row in every frame, not only in the frame where
--- Menu is clicked (a sameLine inside the click branch wrapped them under Menu and cut them off).
+-- the first one is clicked (a sameLine inside the click branch wrapped them under it and cut them
+-- off). The buttons come from the host's toolbar item list, ordered by `order`.
 local Module = {}
 
 function Module.run(self)
@@ -29,28 +30,39 @@ function Module.run(self)
                 end
             end,
         })
-        local host = {
+        local clicks = 0
+        local host = setmetatable({
             hidden = false,
             isOpen = function()
                 return false
             end,
             toggle = function() end,
             defer = function() end,
-        }
-        local scene = {
-            manager = { homeScene = 'menu' },
-            pauseMenu = { toggle = function() end },
-            audio = { play = function() end },
-        }
+        }, { __index = require('source.plugins.imgui.host') })
+        host:addToolbarItem({ id = 'b', label = 'Debug', order = 50, tool = 'debug' })
+        host:addToolbarItem({
+            id = 'a',
+            label = 'Menu',
+            order = 10,
+            onClick = function()
+                clicks = clicks + 1
+            end,
+        })
+        host:addToolbarItem({ id = 'c', label = 'Explorer', tool = 'explorer' })
+        local scene = {}
         Toolbar.draw(ig, scene, host)
-        return table.concat(log, ' ')
+        return table.concat(log, ' '), clicks
     end
     local quiet = frame(nil)
     self:check(
-        quiet == 'Menu | Pause | Stats | Debug | Explorer | Properties',
+        quiet == 'Menu | Debug | Explorer',
         'The main bar buttons share one row while nothing is clicked'
     )
-    self:check(frame('Menu') == quiet, 'A click on Menu does not change the layout')
+    local layout, clicks = frame('Menu')
+    self:check(
+        layout == quiet and clicks == 1,
+        'A click on the first button runs its action and does not change the layout'
+    )
 end
 
 return Module

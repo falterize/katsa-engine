@@ -1,5 +1,7 @@
 -- The Stats and Console overlays (F3 / F6 / F1, three fingers on a phone). Scene-independent: it
 -- is installed by a runtime's module list and adds only its own layer to the scene UI.
+local ToolKey = require('../toolKey')
+
 local Overlay = { name = 'overlay' }
 Overlay.__index = Overlay
 
@@ -49,8 +51,12 @@ end
 
 Overlay.pointercancelled = Overlay.pointerreleased
 
-function Overlay:keyUnhandled(key)
+-- Runs in the consume stage, before game actions see the key (the InputMap has no priorities).
+function Overlay:keypressed(key)
     local scene = self.scene
+    if not ToolKey.allowed(scene, key) then
+        return false
+    end
     if key == 'f3' then
         scene.showStats = not scene.showStats
     elseif key == 'f6' then

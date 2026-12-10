@@ -59,7 +59,7 @@ function Host:load()
     self._ui.layoutMode = 'Viewport'
     self.input = Input.new(self)
     self.systems = Systems.new(self)
-    Modules.install(self, not prefab and self.options.modules or nil)
+    Modules.install(self, not prefab and (self.options.modules or { '@plugins' }) or nil)
     mark('World, renderer and UI')
     self.package:registerNodes(self.world, self.settings.nodes or {})
     require('source.engine.plugins').activateFor(self.world, self.settings.plugins)
@@ -82,6 +82,10 @@ function Host:load()
     end
     mark('Scene create script')
     self:emit('created')
+    if not prefab then
+        self:emit('ready')
+        self:emit('presentation')
+    end
     self:resize(katsa.graphics.getDimensions())
     mark('Overlays and layout')
     if not prefab then
@@ -116,7 +120,7 @@ function Host:update(dt, realDt)
     -- The engine's own per-world clocks: the 3D world scales input and cameras itself.
     local worldDt = self.time:scaled(self.world._node)
     self:updateWallTime(wallDt, dt)
-    self.input:update(worldDt)
+    self.input:update(self:consume('blocksInput') and 0 or worldDt)
     self.lifecycle.update(self.state, dt)
     self._ui:updateCameras()
     self.world:updateCameras(worldDt)
@@ -146,6 +150,7 @@ function Host:draw()
     self._ui:draw()
     self._paintRevision = self._ui.revision
     require('source.engine.graphics.debug.orientation').draw(self)
+    self:emit('afterUI')
     self.uiMilliseconds = (katsa.timer.getTime() - started) * 1000
 end
 
@@ -169,11 +174,16 @@ function Host:resize(width, height)
 end
 
 function Host:pointerpressed(id, x, y)
-    self:emit('pointerpressed', id, x, y)
+    if self:consume('pointerpressed', id, x, y) then
+        return
+    end
     self.input:press(id, x, y)
 end
 
 function Host:pointermoved(id, x, y, dx, dy)
+    if self:consume('pointermoved', id, x, y) then
+        return
+    end
     self.input:move(id, x, y, dx, dy)
 end
 
@@ -188,6 +198,11 @@ function Host:pointercancelled(id)
 end
 
 function Host:keypressed(key)
+    -- Module hotkeys (devTools F1/F2/F4, Stats) come first, so a game action bound to the same
+    -- key never sees it.
+    if self:consume('keypressed', key) then
+        return
+    end
     if self.pauseMenu and self.pauseMenu:keypressed(key) then
         return
     end
@@ -198,18 +213,25 @@ function Host:keypressed(key)
 end
 
 function Host:textinput(text)
-    self.input:textinput(text)
+    if not self:consume('textinput', text) then
+        self.input:textinput(text)
+    end
 end
 
 function Host:keyreleased(key)
+    self:emit('keyreleased', key)
     self.input:keyreleased(key)
 end
 
 function Host:mousebutton(button, down)
+    self:emit('mousebutton', button, down)
     self.input:mapMouseButton(button, down)
 end
 
 function Host:wheelmoved(x, y)
+    if self:consume('wheelmoved', x, y) then
+        return
+    end
     self.input:mapWheel(x, y)
     self._ui:wheel(katsa.mouse.getX(), katsa.mouse.getY(), y, x)
 end
