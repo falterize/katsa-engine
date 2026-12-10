@@ -21,13 +21,15 @@ function Manager.new(options)
         frameTime = 0,
         time = clock,
         journal = journal,
-        profiler = require('source.engine.debug.profile.profiler').new(),
+        -- The null object until the `profiler` plugin installs the real one (plugins/init.lua).
+        profiler = require('source.engine.debug.profile.nullProfiler'),
         resources = resources,
         data = Data.new(),
         audio = Audio.new({ clock = clock, resources = resources:scope() }),
         -- Project-wide named actions (see input/inputMap/); scenes read and extend it.
         inputMap = require('source.engine.input.inputMap').new(),
     }, Manager)
+    require('source.engine.plugins').installServices(self)
     -- Development aid (see debug/hotReload.lua); `options.hotReload` carries its settings.
     if options.hotReload then
         self.hotReload = require('source.engine.debug.hotReload').new(self, options.hotReload)

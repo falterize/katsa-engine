@@ -9,7 +9,7 @@ local Module = {}
 function Module.run(self)
     local list = Plugins.sceneModules({ 'devTools' })
     self:check(
-        #list == 2 and list[1] == 'source.plugins.tools.devTools.editor',
+        #list == 3 and list[1] == 'source.plugins.tools.devTools.editor',
         'A plugin names its scene modules in the manifest'
     )
     local paths = Modules.collect({ settings = { plugins = { devTools = true } } }, {

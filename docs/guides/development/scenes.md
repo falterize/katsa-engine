@@ -77,7 +77,7 @@ modules of the enabled plugins (see [plugins](plugins.md)).
 | --- | --- |
 | `created`, `ready`, `presentation` | after `create`; `presentation` once (`scene:preparePresentation()` brings it forward) |
 | `update(dt)`, `beforeUpdate(dt)`, `afterUpdate(dt)` | every frame: before input, before the scene update, after the cameras |
-| `beforeUI`, `afterUI`, `resize`, `pause`, `exit`, `release` | draw and lifecycle |
+| `afterRender`, `beforeUI`, `afterUI`, `resize`, `pause`, `exit`, `release` | draw and lifecycle (`afterRender`: right after the 3D pass, only in frames that render) |
 | `keypressed`, `pointerpressed`, `pointermoved`, `textinput`, `wheelmoved`, `gamepadpressed`, `blocksInput` | consumed: the first module that returns `true` stops the event, before the input system |
 | `keyUnhandled`, `wheelUnhandled` | the input system or the UI did not take the key or wheel |
 | `keyreleased`, `mousebutton`, `pointerreleased`, `pointercancelled` | notifications |

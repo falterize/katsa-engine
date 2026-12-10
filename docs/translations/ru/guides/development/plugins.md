@@ -35,6 +35,7 @@ Plugins.manifest('pathfinding')                      -- manifest table, or nil
 | `ik` | Узел `InverseKinematics3D` с типами TwoBone, CCD, FABRIK, Jacobian, Spline, LookAt и FK (`docs/guides/animation/ik.md`) |
 | `ffmpeg` | Видеоформаты помимо Ogg Theora для `VideoFrame` (WebM, MKV, MP4 ...), **в Windows поставляется; для Linux и macOS нужен системный FFmpeg; для Android нет**: добавляет запись в точку расширения `videoDecoder`; `katsa_video.dll` для Windows лежит в плагине (`docs/guides/ui/video.md`) |
 | `devTools` | Панель инструментов сцены (Console F1, Debug F4, Explorer, Properties), окна ImGui за ней и встроенное меню Debug для машин без ImGui. Поставщик инструментов: узлов нет; его модули сцены ставятся там, где в списке модулей рантайма стоит `'@plugins'` |
+| `profiler` | CPU-профайлер: этапы кадра, перцентили, фазы загрузки, записи сессий (JSON/CSV) и выборка статистики рендерера. Плагин-сервис: заменяет пустой профайлер менеджера (`docs/guides/performance/profiling.md`) |
 | `imgui` | Dear ImGui через LuaJIT FFI: узел `ImGuiLayer` и окна движка Stats, Debug, Profiler, Console, Explorer и Properties; шаблон для привязки нативных библиотек (`docs/guides/development/imgui.md`) |
 
 ## Папки и группы плагинов
@@ -47,6 +48,19 @@ Plugins.manifest('pathfinding')                      -- manifest table, or nil
 ```text
 source/plugins/tools/devTools/plugin.lua    -- плагин 'devTools'; `tools` — только группа
 ```
+
+## Сервисы (`services`)
+
+Некоторые части движка вызываются всегда, но осмысленны только с плагином: менеджер сцен стартует
+с пустым `profiler` (все методы есть и ничего не делают). Плагин его заменяет:
+
+```lua
+services = { profiler = './profiler' },   -- модуль с new(manager), возвращающий сервис
+```
+
+Слот должен существовать у менеджера (опечатка — ошибка). Сервисы ставятся один раз на менеджер из
+включённых плагинов проекта. Плагин с `requires` приводит с собой и требуемые: включение `devTools`
+включает `imgui` и `profiler`.
 
 ## Модули сцены (`sceneModules`)
 

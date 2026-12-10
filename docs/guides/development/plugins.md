@@ -35,6 +35,7 @@ project: they are packed into `.katsa` archives and fused executables with every
 | `ik` | `InverseKinematics3D` node with TwoBone, CCD, FABRIK, Jacobian, Spline, LookAt and FK types (`docs/guides/animation/ik.md`) |
 | `ffmpeg` | Video formats beyond Ogg Theora for `VideoFrame` (WebM, MKV, MP4 ...), **Windows bundled; Linux and macOS need system FFmpeg; no Android**: adds an entry to the `videoDecoder` extension point; the Windows `katsa_video.dll` lives in the plugin (`docs/guides/ui/video.md`) |
 | `devTools` | The developer tool bar of a scene (Console F1, Debug F4, Explorer, Properties), the ImGui windows behind it and the in-scene Debug menu for machines without ImGui. A tool provider: no nodes; its scene modules are installed where a runtime's module list says `'@plugins'` |
+| `profiler` | The CPU profiler: frame stages, percentiles, load phases, session recordings (JSON/CSV) and the renderer-statistics sampling. A service plugin: it replaces the manager's null profiler (`docs/guides/performance/profiling.md`) |
 | `imgui` | Dear ImGui through the LuaJIT FFI: the `ImGuiLayer` node and the engine's Stats, Debug, Profiler, Console, Explorer and Properties windows; a template for binding native libraries (`docs/guides/development/imgui.md`) |
 
 ## Plugin folders and groups
@@ -47,6 +48,19 @@ anywhere in the tree are refused.
 ```text
 source/plugins/tools/devTools/plugin.lua    -- plugin 'devTools'; `tools` is only a group
 ```
+
+## Services (`services`)
+
+Some engine parts are always called but only meaningful with a plugin: the scene manager starts
+with a null `profiler` (every method exists and does nothing). A plugin replaces it:
+
+```lua
+services = { profiler = './profiler' },   -- module with new(manager) returning the service
+```
+
+The slot must exist on the manager (a typo is an error). Services are installed once per manager
+from the project's enabled plugins. A plugin that `requires` others brings them in: enabling
+`devTools` enables `imgui` and `profiler`.
 
 ## Scene modules (`sceneModules`)
 

@@ -77,7 +77,7 @@ game/scenes/exampleScene/
 | --- | --- |
 | `created`, `ready`, `presentation` | после `create`; `presentation` один раз (`scene:preparePresentation()` вызывает его раньше) |
 | `update(dt)`, `beforeUpdate(dt)`, `afterUpdate(dt)` | каждый кадр: до ввода, до обновления сцены, после камер |
-| `beforeUI`, `afterUI`, `resize`, `pause`, `exit`, `release` | отрисовка и жизненный цикл |
+| `afterRender`, `beforeUI`, `afterUI`, `resize`, `pause`, `exit`, `release` | отрисовка и жизненный цикл (`afterRender` — сразу после 3D-прохода, только в кадрах с рендером) |
 | `keypressed`, `pointerpressed`, `pointermoved`, `textinput`, `wheelmoved`, `gamepadpressed`, `blocksInput` | с поглощением: первый модуль, вернувший `true`, останавливает событие до системы ввода |
 | `keyUnhandled`, `wheelUnhandled` | систему ввода или UI клавиша/колесо не заняли |
 | `keyreleased`, `mousebutton`, `pointerreleased`, `pointercancelled` | уведомления |

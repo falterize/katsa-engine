@@ -5,6 +5,7 @@
 local DevTools = {
     Editor = require('./editor'),
     DebugMenu = require('./debugMenu'),
+    ShadowProbe = require('./shadowProbe'),
 }
 
 return DevTools

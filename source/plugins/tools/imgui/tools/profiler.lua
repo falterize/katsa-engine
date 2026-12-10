@@ -152,12 +152,17 @@ function Profiler.draw(ig, scene, state, host)
     local visible, open = ig.begin('Profiler', true)
     if visible then
         local profile, journal = scene.manager.profiler, scene.manager.journal
-        controls(ig, scene, profile, journal, state)
-        ig.separator()
-        local summary = profile:summary()
-        loading(ig, profile)
-        frames(ig, profile, summary)
-        stages(ig, summary)
+        if profile.isNull then
+            ig.text('The profiler plugin is off.')
+            ig.text("Enable it with plugins = { profiler = true } in conf.lua.")
+        else
+            controls(ig, scene, profile, journal, state)
+            ig.separator()
+            local summary = profile:summary()
+            loading(ig, profile)
+            frames(ig, profile, summary)
+            stages(ig, summary)
+        end
         errors(ig, journal)
     end
     ig.finish()

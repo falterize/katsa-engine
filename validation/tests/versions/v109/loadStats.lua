@@ -2,7 +2,7 @@
 local Module = {}
 
 function Module.run(self)
-    local profiler = require('source.engine.debug.profile.profiler').new()
+    local profiler = require('source.plugins.tools.profiler.profiler').new()
     profiler:beginLoad('statsScene')
     self:check(type(katsa.loadNote) == 'function', 'A load opens the note hook for lower layers')
     katsa.loadNote('model', 5, 'a.glb')

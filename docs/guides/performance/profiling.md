@@ -1,7 +1,10 @@
 # Profiling and budgets
 
-Open Debug / F4 → CPU profiler / error journal. The profiler is disabled by default and
-costs nothing while off.
+Open Debug / F4 → CPU profiler / error journal. The profiler is the `profiler` plugin
+(`source/plugins/tools/profiler`, enabled by `plugins = { profiler = true }` in `conf.lua`, and
+by `devTools`, which requires it). Without the plugin the manager holds a null profiler: every
+call exists and does nothing. With the plugin it is disabled until switched on and costs nothing
+while off.
 
 ## Panel
 

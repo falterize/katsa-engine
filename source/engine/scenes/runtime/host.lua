@@ -193,23 +193,6 @@ function Host:update(dt, realDt)
     profiler:finish('Scene update', updateStamp)
 end
 
--- Frame statistics of the renderer, sampled into the profiler after a 3D frame.
-local function sampleRenderer(self)
-    local p, r = self.manager.profiler, self.renderer.stats
-    p:sample('Render prepare', r.cullingMilliseconds or 0)
-    p:sample('Occlusion culling', r.occlusionMilliseconds or 0)
-    p:sample('Light selection', r.lightSelectionMilliseconds or 0)
-    p:sample('Main submission', r.mainSubmissionMilliseconds or 0)
-    p:sample('Shadow build', r.shadowBuildMilliseconds or 0)
-    if self.world.particles then
-        p:sample('Particles simulation', self.world.particles.stats.updateMilliseconds or 0)
-        p:sample('Particles submission', self.world.particles.stats.drawMilliseconds or 0)
-    end
-    if self.physics3D then
-        p:sample('Physics solver', self.physics3D.stats.solverMilliseconds or 0)
-    end
-end
-
 function Host:draw()
     local rendered = self.world.activeCamera ~= nil
     if rendered then
@@ -217,16 +200,7 @@ function Host:draw()
         self._ui.backgroundCanvas = self.renderer.canvas
         -- Shader2D scene hints (depth, velocity, layer passes) read the renderer that drew the 3D.
         self._ui.backgroundRenderer = self.renderer
-        if self.pendingShadowProbe then
-            self.pendingShadowProbe = nil
-            self.shadowProbe = require('source.engine.graphics.debug.shadowProbe').measure(
-                self.renderer,
-                self.world,
-                self.camera,
-                self.time.elapsed,
-                3
-            )
-        end
+        self:emit('afterRender')
     else
         -- A scene can set `clearColor` (alpha 0 shows the desktop through a transparent window).
         local clear = self.clearColor or { 0.03, 0.04, 0.06, 1 }
@@ -251,9 +225,6 @@ function Host:draw()
         self.uiMilliseconds = (katsa.timer.getTime() - uiStamp) * 1000
     end
     profiler:finish('Screen UI', uiStamp)
-    if rendered then
-        sampleRenderer(self)
-    end
 end
 
 -- A scene whose state has `canReuseWindowFrame()` (a static menu) lets the loop present the last

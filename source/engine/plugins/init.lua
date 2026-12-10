@@ -163,6 +163,19 @@ function Plugins.sceneModules(names)
     return list
 end
 
+-- Services replace what the engine keeps as a null object on the scene manager (`profiler`): a
+-- manifest names `services = { profiler = './profiler' }`, a module whose `new(manager)` returns the
+-- service. Installed once per manager from the project's enabled plugins; a slot the manager does
+-- not have is an error. Without the plugin the null object stays and costs nothing.
+function Plugins.installServices(manager)
+    for _, name in ipairs(Plugins.forScene()) do
+        for slot, path in pairs(manifest(name).services or {}) do
+            assert(manager[slot] ~= nil, 'Plugin ' .. name .. ' names an unknown service: ' .. slot)
+            manager[slot] = load(name, path).new(manager)
+        end
+    end
+end
+
 -- The project's `plugins = { ik = true }` apply to every scene; a scene's own `plugins` table is laid
 -- over them (`name = false` switches one off for that scene).
 local defaults = {}
@@ -192,11 +205,27 @@ function Plugins.forScene(plugins)
     for name, value in pairs(Plugins.checked(plugins, 'Scene plugins')) do
         merged[name] = value
     end
-    local names = {}
-    for name, enabled in pairs(merged) do
-        if enabled then
-            names[#names + 1] = name
+    -- A plugin brings the ones it `requires`.
+    local enabled, names = {}, {}
+    local function enable(name)
+        if enabled[name] then
+            return
         end
+        enabled[name] = true
+        names[#names + 1] = name
+        for _, dependency in ipairs(assert(manifest(name), 'Unknown plugin: ' .. name).requires or {}) do
+            enable(dependency)
+        end
+    end
+    local requested = {}
+    for name, value in pairs(merged) do
+        if value then
+            requested[#requested + 1] = name
+        end
+    end
+    table.sort(requested)
+    for _, name in ipairs(requested) do
+        enable(name)
     end
     table.sort(names)
     return names

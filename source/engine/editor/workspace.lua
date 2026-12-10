@@ -193,12 +193,14 @@ function Workspace.new(scene)
             },
         },
     }
-    self.settingsRoot.children[#self.settingsRoot.children + 1] = {
-        name = 'CPU profiler',
-        className = 'Settings',
-        _editorTarget = scene.manager.profiler,
-        children = {},
-    }
+    if not scene.manager.profiler.isNull then
+        self.settingsRoot.children[#self.settingsRoot.children + 1] = {
+            name = 'CPU profiler',
+            className = 'Settings',
+            _editorTarget = scene.manager.profiler,
+            children = {},
+        }
+    end
     if scene.world.particles then
         self.settingsRoot.children[#self.settingsRoot.children + 1] = {
             name = 'Particle budgets',

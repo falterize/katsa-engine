@@ -1,7 +1,7 @@
 -- Frame statistics, session recording and export (JSON or CSV in logs/).
 local Json = require('vendor.json')
-local Csv = require('../log.csv')
-local Version = require('../../core.version')
+local Csv = require('source.engine.debug.log.csv')
+local Version = require('source.engine.core.version')
 local Loading = require('./loading')
 
 local Recording = {}
