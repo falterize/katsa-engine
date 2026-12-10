@@ -1,4 +1,4 @@
-local Game = require('game.runtime.game')
+local Game = require('game.runtime.application')
 local Application = require('game.runtime.application')
 
 local Tests = {}
@@ -55,9 +55,9 @@ local function extendedDepth(tester, scene)
         })
     end
     -- The LOD demo's alpha-masked billboards are not eligible for the depth prepass (by design).
-    scene.demo.lod.groups[1].parent.visible = false
-    scene.demo.orbit.distance = 4
-    scene.demo.orbit:update()
+    scene.state.lod.groups[1].parent.visible = false
+    scene.state.orbit.distance = 4
+    scene.state.orbit:update()
     frames(scene.manager, 15)
     scene.camera:update(katsa.graphics.getDimensions())
     scene.world:invalidateRender()
@@ -70,7 +70,7 @@ local function extendedDepth(tester, scene)
             .. scene.renderer.lights.count
             .. ' lights)'
     )
-    for _, object in ipairs(scene.demo.player.model.objects) do
+    for _, object in ipairs(scene.state.player.model.objects) do
         if object.geometry.eightWeights then
             assert(
                 object.geometry.mesh:isAttributeEnabled('instanceRow1')
@@ -91,7 +91,7 @@ function Tests.run(tester)
             physicsBackend = backend,
             package = os.getenv('KATSA_STARE_SCENE'),
         }))
-        local state = scene.demo
+        local state = scene.state
         local player, input = state.player, scene.input
         input.captureMouse = false
         katsa.mouse.setRelativeMode(false)

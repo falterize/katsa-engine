@@ -7,7 +7,7 @@ local Module = {}
 local function setup(self, collisions, port, distance)
     local scene = require('game.runtime.application').new(self.manager, 'multiplayerCars')
     scene:load()
-    local session = scene.demo
+    local session = scene.state
     session:host('Tester', port, { separate = false, collisions = collisions })
     session.server.game.bot.sightRadius = 0
     local function frame()

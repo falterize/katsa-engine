@@ -125,7 +125,7 @@ function Tests.run(tester)
     local platformScene = Application.new(tester.manager, 'physics2D')
     platformScene:load()
     local locked, free =
-        platformScene.demo.platformParticles[1], platformScene.demo.platformParticles[2]
+        platformScene.state.platformParticles[1], platformScene.state.platformParticles[2]
     tester:check(
         locked.parent:isA('Attachment2D')
             and free.parent:isA('Attachment2D')
@@ -138,7 +138,7 @@ function Tests.run(tester)
     local math3d = require('source.engine.math.math3d')
     local beforeX, beforeY = math3d.transform(locked:getWorldMatrix(), lp.x, lp.y, 0)
     local freeX, freeY = fp.x, fp.y
-    platformScene.demo.motorArm.physics:teleport(1080, -440, 90)
+    platformScene.state.motorArm.physics:teleport(1080, -440, 90)
     local afterX, afterY = math3d.transform(locked:getWorldMatrix(), lp.x, lp.y, 0)
     tester:check(
         lp.space == 'Local' and (beforeX - afterX) ^ 2 + (beforeY - afterY) ^ 2 > 100,
@@ -152,12 +152,12 @@ function Tests.run(tester)
     local scene = Application.new(tester.manager, 'uiGallery')
     scene:load()
     tester:check(
-        scene.demo.textBox:isA('TextBox') and scene.demo.multilineTextBox.multiline,
+        scene.state.textBox:isA('TextBox') and scene.state.multilineTextBox.multiline,
         'UI Gallery includes single-line and multiline TextBox examples'
     )
-    scene.demo.root.visible = false
+    scene.state.root.visible = false
     for _, key in ipairs({ 'billboardTextBox', 'surfaceTextBox' }) do
-        local box = scene.demo[key]
+        local box = scene.state[key]
         local board = box.ui.owner
         board.visible = true
         if key == 'surfaceTextBox' then
@@ -217,15 +217,15 @@ function Tests.run(tester)
         )
     end
 
-    scene.demo.emitter.simulationSpace = 'Local'
-    scene.demo.emitter:emit(1)
+    scene.state.emitter.simulationSpace = 'Local'
+    scene.state.emitter:emit(1)
     tester:check(
-        scene.demo.emitter.particles[#scene.demo.emitter.particles].space == 'Local',
+        scene.state.emitter.particles[#scene.state.emitter.particles].space == 'Local',
         'ParticleEmitter3D exposes the same Local locked-particle setting'
     )
-    scene.demo.emitter.simulationSpace = 'World'
+    scene.state.emitter.simulationSpace = 'World'
     for _, mode in ipairs({ 'Tiles', 'XML' }) do
-        local emitter = scene.demo.emitter
+        local emitter = scene.state.emitter
         emitter.imageMode = mode
         if mode == 'XML' then
             emitter.xml = 'game/scenes/abilityRunner2D/assets/animations/player.xml'

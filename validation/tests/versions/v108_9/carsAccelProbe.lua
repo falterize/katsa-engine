@@ -24,7 +24,7 @@ end
 function Module.run(self)
     local scene = require('game.runtime.application').new(self.manager, 'multiplayerCars')
     scene:load()
-    local Session = getmetatable(scene.demo).__index
+    local Session = getmetatable(scene.state).__index
     local host = Session.ServerHost.new(
         scene.world.resources,
         { port = 47900 + math.floor(os.clock() * 1000) % 90, name = 'Probe', bot = false }
@@ -75,7 +75,7 @@ end
 -- The same in the player's own process: the hosted server and the client simulate in two worlds.
 function Module.runClient(self, scene, keepScale)
     local host = scene
-    local session = host.demo
+    local session = host.state
     session:host('Tester', 47990 + math.floor(os.clock() * 100) % 9, { separate = false })
     session.server.game.bot.sightRadius = 0
     local frames = 0

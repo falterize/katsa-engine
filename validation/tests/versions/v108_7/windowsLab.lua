@@ -2,7 +2,7 @@
 local Module = {}
 
 function Module.run(self)
-    local scene, err = self.manager:switch(require('game.runtime.game').new, 'windowsLab')
+    local scene, err = self.manager:switch(require('game.runtime.application').new, 'windowsLab')
     assert(scene, err)
     local state = scene.instance or scene.state
     scene:update(0.1, 0.1)

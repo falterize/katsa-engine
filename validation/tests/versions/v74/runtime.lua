@@ -41,7 +41,7 @@ function T:draw()
         self:check(menu.category == 'Legacy', 'Last category selects the matching scene')
     end
     katsa.window.setMode(640, 360, { vsync = 0, depth = 24, stencil = 8 })
-    local s = self.manager:switch(require('game.runtime.game').new, 'combined')
+    local s = self.manager:switch(require('game.runtime.application').new, 'combined')
     local r, w, c = s.renderer, s.world, s.camera
     w.environment.shadows.enabled = false
     w.environment.debug.gizmos.enabled = false

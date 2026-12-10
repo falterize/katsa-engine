@@ -44,13 +44,13 @@ local cases = {
         name = 'multiplayerCars: on foot',
         scene = 'multiplayerCars',
         prepare = function(host)
-            host.demo:host('Perf', 47900 + math.floor(os.clock() * 100) % 90, { separate = false })
+            host.state:host('Perf', 47900 + math.floor(os.clock() * 100) % 90, { separate = false })
         end,
         followUp = {
             name = 'multiplayerCars: in car',
             prepare = function(host)
-                host.demo.server.game.bot.sightRadius = 0
-                host.demo:changeCar()
+                host.state.server.game.bot.sightRadius = 0
+                host.state:changeCar()
             end,
         },
     },

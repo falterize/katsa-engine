@@ -1,4 +1,4 @@
-local Game = require('game.runtime.game')
+local Game = require('game.runtime.application')
 
 local Tests = {}
 
@@ -20,7 +20,7 @@ function Tests.run(tester)
     local manager = tester.manager
     for _, timeScale in ipairs({ 1, 0.5, 0.1 }) do
         local scene = assert(manager:switch(Game.new, 'stareShooter', { physicsBackend = 'jolt' }))
-        local player = scene.demo.player
+        local player = scene.state.player
         scene.input.captureMouse = false
         scene.input.playing = function()
             return true

@@ -29,7 +29,7 @@ function Tests:draw()
     if frame == 1 then
         self.host = require('game.runtime.application').new(self.manager, 'multiplayerCars')
         self.host:load()
-        self.session = self.host.demo
+        self.session = self.host.state
         self.session:host('Tester', 47940 + math.floor(os.clock() * 100) % 9, { separate = false })
     end
     self.host:update(1 / 60, 1 / 60)

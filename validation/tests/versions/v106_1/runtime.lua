@@ -1,7 +1,7 @@
 local History = require('source.engine.debug.profile.statistics.history')
 local Export = require('source.engine.debug.profile.statistics.export')
 local Text = require('source.engine.ui.drawing.text')
-local Game = require('game.runtime.game')
+local Game = require('game.runtime.application')
 local Runtime = require('source.engine.core.loop.runtime')
 
 local Tests = {}

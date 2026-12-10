@@ -97,7 +97,7 @@ function Tests.scenes(tester)
         local scene = Application.new(tester.manager, name)
         scene:load()
         tester:check(
-            scene.demo.controlsPanel and not scene.demo.controlsPanel.visible,
+            scene.state.controlsPanel and not scene.state.controlsPanel.visible,
             name .. ': scene controls start inside the common collapsible panel'
         )
         tester:check(
@@ -111,7 +111,7 @@ function Tests.scenes(tester)
                 name .. ': inactive 3D camera movement buttons stay hidden'
             )
         end
-        local object = scene.demo.ball or scene.demo.player
+        local object = scene.state.ball or scene.state.player
         object.physics:teleport(100, 300)
         object.physics:setVelocity({ 30, 0 })
         scene.systems:setEnabled('simulation', false)
@@ -133,7 +133,7 @@ function Tests.scenes(tester)
     end
     local scene = Application.new(tester.manager, 'abilityRunner2D')
     scene:load()
-    local state, controller = scene.demo, scene.demo.controller
+    local state, controller = scene.state, scene.state.controller
     local Image = require('source.engine.components.media.image')
     local Schema = require('source.engine.editor.inspectors.schema')
     tester:check(

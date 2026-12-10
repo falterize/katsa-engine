@@ -164,7 +164,7 @@ function Tests:draw()
     if frame == 1 then
         self.host = require('game.runtime.application').new(self.manager, 'multiplayerCars')
         self.host:load()
-        self.session = self.host.demo
+        self.session = self.host.state
         self.port = 47960 + math.floor(os.clock() * 100) % 9
         self.session:host('Tester', self.port, { separate = false })
         self.host.world.environment.debug.physics.enabled = true

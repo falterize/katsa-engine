@@ -26,7 +26,7 @@ function Runtime:update()
     local manager = self.manager
     local scene = manager.stack[#manager.stack]
     if self.frame == 2 then
-        manager:switch(require('game.runtime.game').new, 'audioNodes')
+        manager:switch(require('game.runtime.application').new, 'audioNodes')
     elseif self.frame == 3 then
         scene.renderer.renderDensity = 2
     elseif self.frame == 4 then
@@ -35,17 +35,17 @@ function Runtime:update()
             'Native render targets follow requested density with bounded MSAA'
         )
         self:check(
-            scene.zone == 'audioNodes' and scene.demo.status ~= nil,
+            scene.zone == 'audioNodes' and scene.state.status ~= nil,
             'Whole sound scene loads with controls and modifiers'
         )
-        scene.demo:choose('Reverb', 'SoundReverb')
+        scene.state:choose('Reverb', 'SoundReverb')
         scene.audio:update(scene.camera)
-        self:check(scene.demo.sound:isPlaying(), 'Listening preset starts a native source')
+        self:check(scene.state.sound:isPlaying(), 'Listening preset starts a native source')
         self:capture('audio')
     elseif self.frame == 6 then
-        manager:switch(require('game.runtime.game').new, 'collisionBox')
+        manager:switch(require('game.runtime.application').new, 'collisionBox')
     elseif self.frame == 8 then
-        local demo = scene.demo
+        local demo = scene.state
         for i = 1, 9 do
             demo:spawn()
         end
@@ -63,9 +63,9 @@ function Runtime:update()
         demo:spawn()
         self:capture('collisions')
     elseif self.frame == 10 then
-        manager:switch(require('game.runtime.game').new, 'surfaceGallery')
+        manager:switch(require('game.runtime.application').new, 'surfaceGallery')
     elseif self.frame == 12 then
-        local panel = scene.demo.panels[1]
+        local panel = scene.state.panels[1]
         self:check(
             #scene.world.billboards == 8 and #scene.world.decals == 2,
             'Surface gallery creates six faces, attachment, onTop and Decal3D nodes'
@@ -104,7 +104,7 @@ function Runtime:update()
         scene:pointerpressed('surface-test', x, y)
         scene:pointerreleased('surface-test', x, y)
         self:check(
-            scene.demo.clicks == 1
+            scene.state.clicks == 1
                 and released
                 and math.abs(released[2] - 0.68 * panel.canvasSize[2]) < 0.01,
             'Surface touch press/release stays in UI coordinates and avoids camera capture'
@@ -162,9 +162,9 @@ function Runtime:update()
         board:destroy()
         self:capture('surfaces')
     elseif self.frame == 14 then
-        manager:switch(require('game.runtime.game').new, 'uiGallery')
+        manager:switch(require('game.runtime.application').new, 'uiGallery')
     elseif self.frame == 16 then
-        local demo = scene.demo
+        local demo = scene.state
         scene.root:find('World3D/World2D'):layout()
         self:check(demo.button._width > 100, 'UDim2 gallery resolves scale dimensions')
         demo.button:press()
@@ -191,7 +191,7 @@ function Runtime:update()
         scene.root:find('World3D/World2D'):layout()
         self:capture('ui')
     elseif self.frame == 18 then
-        manager:switch(require('game.runtime.game').new, 'combined')
+        manager:switch(require('game.runtime.application').new, 'combined')
     elseif self.frame == 20 then
         scene.world.lighting.shadows.enabled = true
         scene.world.lighting.shadows.distance = 40

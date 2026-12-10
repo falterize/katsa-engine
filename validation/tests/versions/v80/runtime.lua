@@ -27,7 +27,7 @@ function T:draw()
     self.done = true
     katsa.window.setMode(640, 360, { vsync = 0, depth = 24, stencil = 8 })
     print('RENDERER', katsa.graphics.getRendererInfo())
-    local scene = self.manager:switch(require('game.runtime.game').new, 'occlusion')
+    local scene = self.manager:switch(require('game.runtime.application').new, 'occlusion')
     local renderer, world, camera = scene.renderer, scene.world, scene.camera
     world.environment.render.frameCache = false
     world.environment.shadows.sourceFadeSeconds = 0
@@ -93,24 +93,24 @@ function T:draw()
     end
     camera.position, camera.rotation = { 0, 25, -90 }, { 0, 0, 0 }
     for i = 1, 5 do
-        scene.demo.wall.position[1] = (i - 3) * 80
-        scene.demo.wall.rotation[2] = (i - 3) * 12
+        scene.state.wall.position[1] = (i - 3) * 80
+        scene.state.wall.rotation[2] = (i - 3) * 12
         target.position[3] = i % 2 == 0 and -50 or 80
         compare('Moving wall and object pose ' .. i)
     end
-    scene.demo.wall.position, scene.demo.wall.rotation = { 0, 28, 10 }, { 0, 0, 0 }
+    scene.state.wall.position, scene.state.wall.rotation = { 0, 28, 10 }, { 0, 0, 0 }
     target.position[3] = 80
-    scene.demo.wall.transparency = 0.5
+    scene.state.wall.transparency = 0.5
     compare('Transparent wall')
     local wallOccluder = false
     for _, polygon in ipairs(renderer.occlusionState.polygons or {}) do
-        wallOccluder = wallOccluder or polygon.object == scene.demo.wall
+        wallOccluder = wallOccluder or polygon.object == scene.state.wall
     end
     self:check(not wallOccluder, 'Transparent wall is never an occluder')
-    scene.demo.wall.transparency = 0
-    scene.demo.wall.alphaCutoff = 1
+    scene.state.wall.transparency = 0
+    scene.state.wall.alphaCutoff = 1
     compare('Discarded wall')
-    scene.demo.wall.alphaCutoff = 0
+    scene.state.wall.alphaCutoff = 0
     camera.position[3] = 10
     compare('Near-plane crossing wall')
     camera.position[3] = -90
@@ -121,7 +121,7 @@ function T:draw()
         'Wireframe performs no occlusion preparation'
     )
     world.debug.wireframe = false
-    scene.demo.wall.visible = false
+    scene.state.wall.visible = false
     local meshHelper = require('source.engine.world.builders.mesh')
     local left = meshHelper.create(world, {
         name = 'DoorwayLeft',
@@ -143,7 +143,7 @@ function T:draw()
     self:check(retained, 'Object behind the doorway gap remains in the main draw list')
     left:destroy()
     right:destroy()
-    scene.demo.wall.visible = true
+    scene.state.wall.visible = true
     world.environment.render.frameCache = true
     draw(true)
     draw(true)
@@ -222,8 +222,8 @@ function T:draw()
         doubleSided = true,
         lightInfluence = 0,
     })
-    scene.demo.wall.size = { 80, 100, 6 }
-    scene.demo.wall.position = { 0, 28, 10 }
+    scene.state.wall.size = { 80, 100, 6 }
+    scene.state.wall.position = { 0, 28, 10 }
     camera.position, camera.rotation = { 0, 25, -90 }, { 0, 0, 0 }
     compare('Partially covered mesh')
     self:check(
@@ -246,10 +246,10 @@ function T:draw()
     )
     for i = 1, 4 do
         panel.rotation[2] = (i - 2) * 7
-        scene.demo.wall.position[1] = (i - 2) * 20
+        scene.state.wall.position[1] = (i - 2) * 20
         compare('Dynamic triangle mask ' .. i)
     end
-    panel.rotation[2], scene.demo.wall.position[1] = 0, 0
+    panel.rotation[2], scene.state.wall.position[1] = 0, 0
     panel.transparency = 0.5
     compare('Transparent partially covered target')
     self:check(
@@ -285,14 +285,14 @@ function T:draw()
         renderer.stats.shadowTriangles == shadowTriangles,
         'Triangle masks do not reduce shadow geometry'
     )
-    scene.demo.wall.visible = false
+    scene.state.wall.visible = false
     local exposed = draw(true)
     self:check(
         renderer.occlusionMeshes[panel] == nil,
         'Removed wall restores all panel triangles immediately'
     )
     self:check(exposed == draw(false), 'Exposed panel matches culling OFF')
-    scene.demo.wall.visible = true
+    scene.state.wall.visible = true
     local map = {}
     for i = 1, #vertices do
         map[i] = i

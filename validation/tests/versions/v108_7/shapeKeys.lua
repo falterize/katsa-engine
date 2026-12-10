@@ -20,7 +20,7 @@ function Tests:draw()
     if self.frame == 1 then
         self.host = require('game.runtime.application').new(self.manager, 'shapeKeysLab')
         self.host:load()
-        self.lab = self.host.demo
+        self.lab = self.host.state
         local mesh = self.lab.mesh
         self:check(mesh and mesh:getBlendShapeCount() == 4, 'the blob exposes four shape keys')
         self:check(mesh:findBlendShapeByName('Squash') == 1, 'shape names come from targetNames')

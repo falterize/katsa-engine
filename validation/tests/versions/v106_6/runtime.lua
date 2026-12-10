@@ -73,7 +73,7 @@ function Tests:systems()
     self:check(scene ~= nil, 'TAR root directory and empty categories load: ' .. tostring(message))
     self.manager:update(1 / 60)
     self:check(
-        scene.demo.steps == 1,
+        scene.state.steps == 1,
         'TAR scene lifecycle remains active without directory markers'
     )
     scene:draw()

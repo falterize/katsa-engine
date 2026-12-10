@@ -6,7 +6,7 @@ function Module.run(self)
     -- The scene package provides the `scene.` modules the car game requires.
     local scene = require('game.runtime.application').new(self.manager, 'multiplayerCars')
     scene:load()
-    local Session = getmetatable(scene.demo).__index
+    local Session = getmetatable(scene.state).__index
     local ServerHost, GameClient, ArenaStatics =
         Session.ServerHost, Session.GameClient, Session.ArenaStatics
     local World3D = require('source.engine.world.world')

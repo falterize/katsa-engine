@@ -11,7 +11,7 @@ the same conversion. Platforms already exposing logical coordinates retain their
 normal DPI path without a second scale. Moving between Windows monitors refits UI
 when the DPI changes. Relative UDim2 sizing adapts to different aspect ratios;
 consistent logical control sizes do not force identical layouts on every screen.
-Existing Menu/Game/Pause scenes explicitly retain `Fit`, which
+Example scenes authored in the 1280x720 reference retain `Fit`, which
 maps a 1280x720 reference canvas into the safe area. The UI gallery uses Viewport.
 Do not confuse reference pixels in Fit with physical display pixels.
 

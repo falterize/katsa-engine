@@ -28,7 +28,7 @@ function Preview:update()
             self.scene = self.manager:switch(require('game.scenes.' .. entry[1]).new)
         else
             self.scene = self.manager:switch(
-                require('game.runtime.game').new,
+                require('game.runtime.application').new,
                 entry[1] == 'workspace' and 'audioNodes'
                     or entry[1] == 'palette' and 'uiGallery'
                     or entry[1]
@@ -37,8 +37,8 @@ function Preview:update()
                 local ws = self.scene.workspace
                 ws:toggle(true)
                 ws:update(0.3)
-                local target = entry[1] == 'palette' and self.scene.demo.button
-                    or self.scene.demo.sound
+                local target = entry[1] == 'palette' and self.scene.state.button
+                    or self.scene.state.sound
                 ws:select(target)
                 if entry[1] == 'palette' then
                     for _, field in ipairs(ws.fields) do

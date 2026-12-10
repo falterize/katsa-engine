@@ -40,7 +40,8 @@ function Module.run(self)
         names[#names + 1] = event[1]
     end
     self:check(
-        table.concat(names, ',') == 'mousemoved,mousepressed,mousereleased',
+        -- The real pointer may add a motion event of its own to the same spot afterwards.
+        table.concat(names, ','):find('^mousemoved,mousepressed,mousereleased') ~= nil,
         'click() moves, presses and releases: ' .. table.concat(names, ',')
     )
     local pressed = events[2]

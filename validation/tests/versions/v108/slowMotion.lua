@@ -1,4 +1,4 @@
-local Game = require('game.runtime.game')
+local Game = require('game.runtime.application')
 
 local Tests = {}
 
@@ -25,7 +25,7 @@ end
 function Tests.stareShooter(tester, backend)
     local manager = tester.manager
     local scene = assert(manager:switch(Game.new, 'stareShooter', { physicsBackend = backend }))
-    local state = scene.demo
+    local state = scene.state
     local player = state.player
     scene.input.captureMouse = false
     scene.input.playing = function()

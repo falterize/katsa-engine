@@ -71,7 +71,7 @@ function Tests:draw()
     if frame == 1 then
         self.host = require('game.runtime.application').new(self.manager, 'multiplayerCars')
         self.host:load()
-        self.session = self.host.demo
+        self.session = self.host.state
         self.manager.profiler:startRecording({ scene = 'multiplayerCars' })
         self:check(self.session.mode == 'menu', 'cars scene starts at the menu')
         local ground

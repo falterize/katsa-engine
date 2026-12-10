@@ -19,7 +19,7 @@ function T:check(ok, label)
 end
 
 function T:load(route)
-    local scene, err = self.manager:switch(require('game.runtime.game').new, route)
+    local scene, err = self.manager:switch(require('game.runtime.application').new, route)
     assert(scene, err)
     self.scene = scene
     return scene
@@ -30,12 +30,12 @@ function T:update()
     if self.frame == 1 then
         local scene = self:load('animationPhysicsLab')
         scene:update(1 / 60, 1 / 60)
-        self:check(#scene.demo.constraints == 10, 'Ten attachment constraint nodes mount')
+        self:check(#scene.state.constraints == 10, 'Ten attachment constraint nodes mount')
         self:check(
-            scene.demo.handRope and scene.demo.handRope.status == 'Active',
+            scene.state.handRope and scene.state.handRope.status == 'Active',
             'Animated bone attachment drives a physical rope endpoint'
         )
-        for _, constraint in ipairs(scene.demo.constraints) do
+        for _, constraint in ipairs(scene.state.constraints) do
             self:check(constraint.status == 'Active', 'Constraint active: ' .. constraint.className)
         end
         local body = scene.world:create(
@@ -88,8 +88,8 @@ function T:update()
             assert(field.key ~= 'shadowRevision', 'Internal ShadowRevision leaked')
         end
         self:check(true, 'ShadowRevision is hidden from public properties')
-        local walk = scene.demo.tracks.walk
-        local wave = scene.demo.tracks.wave
+        local walk = scene.state.tracks.walk
+        local wave = scene.state.tracks.wave
         wave:stop(0)
         wave:play(0.5)
         local weight = wave._blendWeight
@@ -114,10 +114,10 @@ function T:update()
             'Live animation Order and Speed are accepted'
         )
         self:check(
-            scene.demo.tracks.idle.order == 0 and scene.demo.tracks.walk.order == 3,
+            scene.state.tracks.idle.order == 0 and scene.state.tracks.walk.order == 3,
             'Prepared animation tracks expose Order'
         )
-        local joint = scene.demo.constraints[2]
+        local joint = scene.state.constraints[2]
         local old = joint.joint
         joint.enabled = false
         scene.physics3D:update(1 / 60)
@@ -170,7 +170,7 @@ function T:update()
         end
         self:check(true, 'Constraint showcase remains finite during two seconds of simulation')
         local scene = self:load('particles')
-        local emitter = scene.demo.emitter
+        local emitter = scene.state.emitter
         self:check(emitter.quality == nil, 'Particle Quality has been removed')
         emitter.rate = 120
         emitter.maxParticles = 500
@@ -225,12 +225,12 @@ function T:update()
         )
         local scene = self.graphics
         self:check(
-            scene.demo.emitter._shadowProxy and scene.demo.emitter._shadowProxy.geometry.mesh,
+            scene.state.emitter._shadowProxy and scene.state.emitter._shadowProxy.geometry.mesh,
             'Particles produce bounded shadow-caster geometry'
         )
-        local proxy = scene.demo.emitter._shadowProxy
-        scene.demo.emitter.castShadow = false
-        scene.demo.emitter.receiveShadow = false
+        local proxy = scene.state.emitter._shadowProxy
+        scene.state.emitter.castShadow = false
+        scene.state.emitter.receiveShadow = false
         require('source.engine.particles.3d.shadows').prepare(scene.world, scene.camera)
         self:check(not proxy.geometry.mesh, 'Disabling particle shadows releases caster buffers')
         local shadows = scene.renderer.shadows
@@ -251,18 +251,18 @@ function T:update()
     elseif self.frame == 5 then
         local scene = self:load('shaderLab')
         self.shaderScene = scene
-        scene.demo.preset = 'Clean'
-        scene.demo:sync()
-        scene.demo.preview.timeScale = 0
-        scene.demo.original.timeScale = 0
+        scene.state.preset = 'Clean'
+        scene.state:sync()
+        scene.state.preview.timeScale = 0
+        scene.state.original.timeScale = 0
     elseif self.frame == 6 then
         assert(self.clean, 'Clean screenshot was not captured')
-        self.shaderScene.demo.preset = 'Pixel'
-        self.shaderScene.demo:sync()
+        self.shaderScene.state.preset = 'Pixel'
+        self.shaderScene.state:sync()
     elseif self.frame == 7 then
         local scene = self.shaderScene
         local data = scene.root:find('World3D/World2D')._sceneCanvas:newImageData()
-        local node = scene.demo.pixel
+        local node = scene.state.pixel
         local difference = 0
         local samples = 0
         for y = math.floor(node._y) + 4, math.floor(node._y + node._height) - 4, 7 do
@@ -279,12 +279,12 @@ function T:update()
             'Pixel effect visibly changes rendered viewport pixels'
         )
         data:release()
-        scene.demo.preset = 'CRT'
-        scene.demo:sync()
+        scene.state.preset = 'CRT'
+        scene.state:sync()
     elseif self.frame == 8 then
         local scene = self.shaderScene
         local data = scene.root:find('World3D/World2D')._sceneCanvas:newImageData()
-        local node = scene.demo.tv
+        local node = scene.state.tv
         local difference, samples = 0, 0
         for y = math.floor(node._y) + 4, math.floor(node._y + node._height) - 4, 7 do
             for x = math.floor(node._x) + 4, math.floor(node._x + node._width) - 4, 7 do

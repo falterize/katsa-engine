@@ -19,7 +19,7 @@ function Module.run(self)
     self.stats, self.seed, self.note, self.random = {}, 4242, Probe.note, Probe.random
     local host = require('game.runtime.application').new(self.manager, 'multiplayerCars')
     host:load()
-    local session = host.demo
+    local session = host.state
     self.session, self.port = session, 47940 + math.floor(os.clock() * 100) % 9
     session:host('Tester', self.port, { separate = false })
     host.world.environment.debug.physics.enabled = true

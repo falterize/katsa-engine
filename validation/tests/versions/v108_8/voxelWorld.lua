@@ -99,7 +99,7 @@ function Module.run(self)
 
     local scene = Application.new(self.manager, 'voxelWorld')
     scene:load()
-    local state = scene.demo
+    local state = scene.state
     local frames = 0
     while frames < 900 and not state.spawned do
         scene:update(1 / 60, 1 / 60)

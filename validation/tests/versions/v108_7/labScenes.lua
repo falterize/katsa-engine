@@ -9,7 +9,7 @@ end
 
 function Module.run(self)
     local window, scene, hosted = open('animationTreeLab')
-    local lab = hosted.demo
+    local lab = hosted.state
     scene:step(0.05)
     lab:setSpeed(1)
     lab:jump()
@@ -27,7 +27,7 @@ function Module.run(self)
     window:close()
 
     window, scene, hosted = open('navMeshLab')
-    lab = hosted.demo
+    lab = hosted.state
     local starts = {}
     for index, agent in ipairs(lab.agents) do
         local at = agent:getWorldPosition()
@@ -128,7 +128,7 @@ function Module.run(self)
 
     -- Painting: a click on the TileMap puts the selected brush into the cell under the pointer.
     window, scene, hosted = open('tileMapLab', 1280, 720)
-    lab = hosted.demo
+    lab = hosted.state
     scene:step(0.05)
     scene:step(0.05)
     self:check(

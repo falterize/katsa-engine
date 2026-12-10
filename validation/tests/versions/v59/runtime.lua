@@ -15,10 +15,10 @@ function R:update()
     self.frame = self.frame + 1
     if self.frame == 1 then
         katsa.window.setMode(960, 540, { vsync = 0, depth = 24, stencil = 8 })
-        local scene, err = self.manager:switch(require('game.runtime.game').new, 'viewports')
+        local scene, err = self.manager:switch(require('game.runtime.application').new, 'viewports')
         assert(scene, err)
         self.scene = scene
-        local a, b = scene.demo.views[1], scene.demo.views[2]
+        local a, b = scene.state.views[1], scene.state.views[2]
         self:check(
             a.root.parent == a.frame and a.world ~= b.world and a.root._tree == a.world.nodeTree,
             'Viewport worlds retain independent ownership and update trees'
@@ -108,7 +108,7 @@ function R:update()
         end
         self.capture = 'viewports'
     elseif self.frame == 2 then
-        local a, b = self.scene.demo.views[1], self.scene.demo.views[2]
+        local a, b = self.scene.state.views[1], self.scene.state.views[2]
         self:check(
             a.world.renderer.canvas ~= b.world.renderer.canvas
                 and a.world.renderer.width == a.frame._width,
@@ -140,7 +140,7 @@ function R:update()
         a.frame.canvasSize = { 0.5, 0, 0.5, 0 }
         self.capture = 'viewports-second-frame'
     elseif self.frame == 3 then
-        local a = self.scene.demo.views[1]
+        local a = self.scene.state.views[1]
         self:check(
             a.world.renderer.width == math.ceil(a.frame._width * 0.5),
             'Viewport renderScale changes target dimensions'
@@ -152,22 +152,22 @@ function R:update()
             world._node.destroyed and world.resources.released and renderer.canvas == nil,
             'Removing ViewportFrame destroys its world and releases target/resources'
         )
-        local scene, err = self.manager:switch(require('game.runtime.game').new, 'particles')
+        local scene, err = self.manager:switch(require('game.runtime.application').new, 'particles')
         assert(scene, err)
         self.scene = scene
-        scene.demo.selected = 3
-        scene.demo.emitter = scene.demo.emitters[3]
-        scene.demo.syncControls = true
+        scene.state.selected = 3
+        scene.state.emitter = scene.state.emitters[3]
+        scene.state.syncControls = true
         scene:update(1 / 60, 1 / 60)
         self:check(
-            scene.demo.buttons.Enabled.text == 'Emitting: ON'
-                and scene.demo.sliders.gravity.node.value == scene.demo.emitter.gravityScale,
+            scene.state.buttons.Enabled.text == 'Emitting: ON'
+                and scene.state.sliders.gravity.node.value == scene.state.emitter.gravityScale,
             'Particle controls show the selected effect state and actual gravity multiplier'
         )
-        scene.demo.buttons.Attraction:press()
+        scene.state.buttons.Attraction:press()
         scene:update(1 / 60, 1 / 60)
         self:check(
-            scene.demo.buttons.Attraction.text == 'Attraction: ON',
+            scene.state.buttons.Attraction.text == 'Attraction: ON',
             'Particle controls update state labels immediately'
         )
         self.capture = 'particle-controls'

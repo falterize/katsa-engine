@@ -34,7 +34,7 @@ function Runtime:update(dt)
             .. scene.root:find('World3D/World2D').height
         if scene.zone == 'uiGallery' then
             local ws = scene.workspace
-            ws:select(scene.demo.fitImage)
+            ws:select(scene.state.fitImage)
             local props = require('source.engine.editor.inspectors.properties')
             local field
             for _, f in ipairs(ws.fields) do
@@ -42,7 +42,7 @@ function Runtime:update(dt)
                     field = f
                 end
             end
-            props.set(scene, scene.demo.fitImage, field, 'Tile')
+            props.set(scene, scene.state.fitImage, field, 'Tile')
             ws:toggle(true)
             ws:update(0)
             local found = false
@@ -55,7 +55,7 @@ function Runtime:update(dt)
                 found,
                 'Workspace refreshes conditional fields immediately after changing FitMode'
             )
-            props.set(scene, scene.demo.fitImage, field, 'Fit')
+            props.set(scene, scene.state.fitImage, field, 'Fit')
             ws:update(0)
             found = false
             for _, f in ipairs(ws.fields) do

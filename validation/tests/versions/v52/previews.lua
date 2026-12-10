@@ -23,15 +23,15 @@ function Preview:update()
             return
         end
         katsa.window.setMode(stage[2], stage[3], { depth = 24, stencil = 8, vsync = 0 })
-        self.scene = self.manager:switch(require('game.runtime.game').new, stage[1])
+        self.scene = self.manager:switch(require('game.runtime.application').new, stage[1])
         if stage[1] == 'physics' then
             self.scene.workspace:toggle(true)
             self.scene.workspace:update(0.3)
-            self.scene.workspace:select(self.scene.demo.independentBody)
+            self.scene.workspace:select(self.scene.state.independentBody)
         elseif stage[1] == 'shadows' then
-            self.scene.demo.directionalShadow.enabled = true
+            self.scene.state.directionalShadow.enabled = true
         elseif stage[1] == 'uiGallery' then
-            for _, node in ipairs(self.scene.demo.root:getDescendants()) do
+            for _, node in ipairs(self.scene.state.root:getDescendants()) do
                 if node:isA('Ramp') and node.target == 'Text' then
                     for _, stop in ipairs(node.colorStops) do
                         stop.transparency = 1
@@ -42,7 +42,7 @@ function Preview:update()
                 end
             end
             self.scene.root:find('World3D/World2D'):layout()
-            self.scene.root:find('World3D/World2D'):scrollBy(self.scene.demo.left, 115)
+            self.scene.root:find('World3D/World2D'):scrollBy(self.scene.state.left, 115)
         end
     elseif self.frame % 5 == 4 then
         self.capture = true

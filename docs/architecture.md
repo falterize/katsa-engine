@@ -23,7 +23,7 @@ The dependency direction is project → engine → katsa → vendor. The engine 
 | `engine/core/resources` (actor pool, loaders), `engine/net`, `engine/persistence` | Worker threads, replication and networking services, save data |
 | `engine/editor` | Runtime Workspace tree, inspectors, curves and panels |
 | `engine/scenes` | Package loading, archive mounts, resource namespaces and named systems |
-| `game/runtime` | The collection host (`Game`), startup adapter, scene catalog, pause menu and the module list for debug and editor tools |
+| `game/runtime` | The project's scene factory (`application.lua`: the engine `Host` with the project's module list), startup adapter, scene catalog, pause menu, touch and camera modules |
 | `source/plugins` | Optional features with a `plugin.lua` manifest (`ads`, `ffmpeg`, `ik`, `imgui`, `lod`, `pathfinding`, `ragdoll`, `uiStyler`) |
 | Project (`game/` in a project) | Scene packages with `conf.lua`, `main.lua` and private assets/scripts; they come from the project, not from this repository |
 
@@ -69,7 +69,7 @@ with scene lifecycle dispatch. Node lifecycle hooks are a separate instance API.
 
 The root `main.lua` installs `engine/scenes/startup/bootstrap.lua`, which owns the katsa
 callbacks once. Collection-specific startup is an adapter in `game/runtime/startup.lua`;
-standalone games use the default scene host. Both share
+standalone games use the default scene host. Both run scenes on the same `Host` and share
 `katsa/host/windowConfig.lua`. Project metadata lives in `conf.lua`, which is one
 format (`source/katsa/core/system/conf.lua` merges the engine's base with the project's table). With no
 start scene the engine shows a window message and logs the reason. Generator resources belong under `tools/project`.
@@ -117,7 +117,7 @@ still available as a separately labeled override.
 The new physics examples use the same collection runtime, Workspace, navigation,
 Tools and Debug as existing scenes. Their main modules conditionally call the
 presentation adapter, allowing the same scene folders to run in a minimal
-standalone Host when exported to an independent game.
+`Host` when exported to an independent game.
 
 ## Spatial 2D authoring
 

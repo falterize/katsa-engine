@@ -18,7 +18,7 @@ function Test:check(ok, message)
 end
 
 function Test:load(zone)
-    local scene, err = self.manager:switch(require('game.runtime.game').new, zone)
+    local scene, err = self.manager:switch(require('game.runtime.application').new, zone)
     assert(scene, err)
     self.scene = scene
     scene:update(0.016, 0.016)
@@ -92,7 +92,7 @@ function Test:update()
                 position = Sequence.linear({ 0, 0, 0 }, { 10, 0, 0 }),
                 rotation = Sequence.linear({ 0, 0, 0 }, { 0, 90, 0 }),
             },
-        }, scene.demo.body)
+        }, scene.state.body)
         self.ramp = ramp
         self:check(
             findField(ramp, 'interpolation') == nil,
@@ -125,8 +125,8 @@ function Test:update()
         ramp:play()
         scene.world:updateNodes(0.25)
         self:check(
-            math.abs(scene.demo.body.position[1] - 2.5) < 0.001
-                and scene.demo.body.rotation[2] < 22.5,
+            math.abs(scene.state.body.position[1] - 2.5) < 0.001
+                and scene.state.body.rotation[2] < 22.5,
             'Tween evaluates mixed Linear and Curve goal timelines independently'
         )
         ramp:stop()
@@ -173,7 +173,7 @@ function Test:update()
         scene.input:press('shader-background', 959, 539)
         scene.input:release('shader-background', 959, 539)
         self:check(
-            scene.demo.preview._world._node ~= scene.root:find('World3D'),
+            scene.state.preview._world._node ~= scene.root:find('World3D'),
             'Shader viewport worlds remain independent after input fix'
         )
     elseif self.frame == 3 then

@@ -29,7 +29,7 @@ end
 function Module.run(self)
     local window = assert(katsa.window.create(480, 300, { title = 'graphNodes' }))
     local scene = window:runScene('animationTreeLab', { fps = 1000 })
-    local lab = scene:getScene().demo
+    local lab = scene:getScene().state
     scene:step(0.05)
     local tree = lab.tree
     self:check(

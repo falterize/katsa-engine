@@ -45,7 +45,7 @@ function Tests:draw()
     if frame == 1 then
         self.host = require('game.runtime.application').new(self.manager, 'multiplayerCars')
         self.host:load()
-        self.session = self.host.demo
+        self.session = self.host.state
         self.session:host('Tester', 47980 + math.floor(os.clock() * 100) % 9, { separate = false })
     end
     -- A long frame in the middle of each spawn (the game's own, then the player's car change),

@@ -192,11 +192,11 @@ function Tests.starter(tester)
     local path = 'starterGame'
     local scene = assert(tester.manager:switch(Application.new, path))
     tester:check(
-        scene.settings.runtime == 'standalone' and scene.world.byName.Cube,
-        'Starter scene loads its own content through the standalone host'
+        scene.settings.modules ~= nil and scene.world.byName.Cube,
+        'Starter scene loads its own content through its own module list'
     )
     tester:check(
-        not scene.workspace and not scene:module('editor') and not scene.demo,
+        not scene.workspace and not scene:module('editor'),
         'Standalone games do not install the devTools modules'
     )
     for _ = 1, 10 do

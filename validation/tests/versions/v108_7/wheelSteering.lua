@@ -12,7 +12,7 @@ function Tests:update() end
 -- Drives a fresh car 4 s with full throttle and the given steering; returns heading change and
 -- distance travelled.
 function Tests:drive(detached, steer, netId)
-    local Session = getmetatable(self.host.demo).__index
+    local Session = getmetatable(self.host.state).__index
     local PhysicsCar = Session.PhysicsCar
     local spawn = { -12, -40, 0 }
     local model = self.host.package
@@ -60,7 +60,7 @@ function Tests:draw()
     self:check(noRearDistance < wholeDistance * 0.5, 'A car without rear wheels is not driven')
     -- The hull is a few Collider3D pieces under the Body (visible in the Explorer); a front hit
     -- pulls the nose of the front piece in while an untouched piece keeps its points.
-    local Session = getmetatable(self.host.demo).__index
+    local Session = getmetatable(self.host.state).__index
     local model = self.host.package
         :require('scripts.game.carEntity')
         .create(nil, { x = -12, z = -40, heading = 0 })

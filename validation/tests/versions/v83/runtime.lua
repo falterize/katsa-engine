@@ -261,7 +261,7 @@ function T:draw()
         'viewports',
         'nightPlayer',
     }) do
-        local scene, err = self.manager:switch(require('game.runtime.game').new, zone)
+        local scene, err = self.manager:switch(require('game.runtime.application').new, zone)
         assert(scene, err)
         scene.world.environment.shadows.resolution = 64
         scene.world.environment.shadows.maxUpdateFaces = 195
@@ -270,12 +270,12 @@ function T:draw()
             scene.root:find('World3D/World2D'):draw()
         end
         if zone == 'shadows' then
-            scene.demo.directionalShadow.enabled = true
-            scene.demo.directionalFill.enabled = true
+            scene.state.directionalShadow.enabled = true
+            scene.state.directionalFill.enabled = true
             scene.renderer.lights.nextSelection = 0
             scene.renderer:draw(scene.world, scene.camera, 1, true)
             self:check(
-                scene.demo.directionalShadow.selected and scene.demo.directionalFill.selected,
+                scene.state.directionalShadow.selected and scene.state.directionalFill.selected,
                 'Shadows example exposes two simultaneously working directional sources'
             )
         end

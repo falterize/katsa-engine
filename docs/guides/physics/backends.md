@@ -7,8 +7,8 @@ The scene engine uses `source.engine.physics`. Each world selects `oimo`, `jolt`
 The game scene factory accepts options without changing the global default:
 
 ```lua
-local Game = require('game.runtime.game')
-manager:switch(Game.new, 'animationPhysicsLab', {
+local Application = require('game.runtime.application')
+manager:switch(Application.new, 'animationPhysicsLab', {
     physicsBackend = 'jolt',
     physics = { workerThreads = 4, parallelThreshold = 64 },
 })

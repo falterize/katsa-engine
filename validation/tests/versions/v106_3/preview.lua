@@ -1,4 +1,4 @@
-local Game = require('game.runtime.game')
+local Game = require('game.runtime.application')
 local Preview = {}
 Preview.__index = Preview
 

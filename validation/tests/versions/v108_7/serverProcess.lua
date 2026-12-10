@@ -16,7 +16,7 @@ end
 function Module.run(self)
     local scene = require('game.runtime.application').new(self.manager, 'multiplayerCars')
     scene:load()
-    local Session = getmetatable(scene.demo).__index
+    local Session = getmetatable(scene.state).__index
     local ServerProcess, GameClient, ArenaStatics =
         Session.ServerProcess, Session.GameClient, Session.ArenaStatics
     if not ServerProcess.isSupported() then
@@ -96,7 +96,7 @@ function Module.run(self)
     world._node:destroy()
 
     -- The menu's Host button: the Session starts the process, joins it and ends it again.
-    local session = scene.demo
+    local session = scene.state
     session:host('Ann', port + 1, { console = false })
     self:check(
         session.mode == 'starting' and session.serverProcess ~= nil,

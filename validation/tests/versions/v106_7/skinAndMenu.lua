@@ -1,4 +1,4 @@
-local Game = require('game.runtime.game')
+local Game = require('game.runtime.application')
 local Application = require('game.runtime.application')
 local Limits = require('source.engine.animation.skeleton.skinLimits')
 local Schema = require('source.engine.editor.inspectors.schema')
@@ -64,13 +64,13 @@ function Tests.run(tester)
     for _, backend in ipairs({ 'jolt', 'oimo' }) do
         local scene =
             assert(tester.manager:switch(Game.new, 'stareShooter', { physicsBackend = backend }))
-        local input, player = scene.input, scene.demo.player
+        local input, player = scene.input, scene.state.player
         input.captureMouse = false
         for _ = 1, 6 do
             tester.manager:update(1 / 60)
         end
-        scene.demo.orbit.distance = 4
-        scene.demo.orbit:update()
+        scene.state.orbit.distance = 4
+        scene.state.orbit:update()
         scene:draw()
         local owner = player.model.objects[1]
         for _, mesh in ipairs(player.model.objects) do
@@ -94,7 +94,7 @@ function Tests.run(tester)
             not ok and owner.maxBoneInfluences == 8,
             'Fractional influence limits are rejected'
         )
-        scene.demo.hud.visible = false
+        scene.state.hud.visible = false
         capture(scene, backend .. '-skin-full')
         owner.maxBoneInfluences, owner.bonePaletteLimit = 1, 8
         scene:draw()
@@ -192,7 +192,7 @@ function Tests.run(tester)
             owner.maxBoneInfluences, owner.bonePaletteLimit = 8, 32
             scene:draw()
         end
-        scene.demo.hud.visible = true
+        scene.state.hud.visible = true
         tester:check(
             not scene.workspace.tab.visible
                 and not scene.debugButton.visible

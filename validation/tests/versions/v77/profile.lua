@@ -18,7 +18,7 @@ function T:draw()
     local modes = { 'Idle', 'Camera', 'Cube', 'Lights', 'All' }
     local output = os.getenv('KATSA_PROFILE_OUTPUT')
     for _, zone in ipairs({ 'combined', 'shadows' }) do
-        local s = self.manager:switch(require('game.runtime.game').new, zone)
+        local s = self.manager:switch(require('game.runtime.application').new, zone)
         local r, w, c = s.renderer, s.world, s.camera
         w.environment.debug.gizmos.enabled = false
         s.showStats = false
@@ -78,10 +78,10 @@ function T:draw()
         for _, kind in ipairs(cases) do
             w.environment.shadows.enabled = kind ~= 'Off'
             if zone == 'shadows' then
-                s.demo.directionalShadow.enabled = kind == 'Sun'
+                s.state.directionalShadow.enabled = kind == 'Sun'
                 for _, l in ipairs(w.lights) do
-                    l.castShadow = (kind == 'Spot' and l == s.demo.shadowSpot)
-                        or (kind == 'Point' and l == s.demo.shadowPoint)
+                    l.castShadow = (kind == 'Spot' and l == s.state.shadowSpot)
+                        or (kind == 'Point' and l == s.state.shadowPoint)
                 end
             end
             for _, mode in ipairs(modes) do

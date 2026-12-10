@@ -8,7 +8,7 @@ function Module.run(self)
     local Application = require('game.runtime.application')
     local scene = Application.new(self.manager, 'replicationLab')
     scene:load()
-    local player = scene.demo.player.body
+    local player = scene.state.player.body
     for _ = 1, 20 do
         scene:update(1 / 60, 1 / 60)
     end

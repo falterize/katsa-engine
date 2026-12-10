@@ -190,7 +190,7 @@ function Tests.run(tester)
         end
         scene.root:find('World3D').timeScale = 0
         scene.root:find('World3D/World2D').timeScale = 1
-        local ball = scene.demo.ball
+        local ball = scene.state.ball
         ball.physics:teleport(700, 400)
         ball.physics:setVelocity({ 60, 0 })
         for _ = 1, 10 do

@@ -15,11 +15,11 @@ function R:update()
     self.frame = self.frame + 1
     if self.frame == 1 then
         katsa.window.setMode(960, 540, { vsync = 0, depth = 24, stencil = 8 })
-        local scene, err = self.manager:switch(require('game.runtime.game').new, 'particles')
+        local scene, err = self.manager:switch(require('game.runtime.application').new, 'particles')
         assert(scene, err)
         self.scene = scene
         local world = scene.world
-        local e = scene.demo.emitters[1]
+        local e = scene.state.emitters[1]
         local system = world.particles
         self:check(
             world._node.className == 'World3D'
@@ -106,7 +106,7 @@ function R:update()
             self:check(e.particles[1].x == e.particles[1].x, 'Finite spawn for ' .. shape)
         end
         system.settings.collisionBudget = 2
-        for _, emitter in ipairs(scene.demo.emitters) do
+        for _, emitter in ipairs(scene.state.emitters) do
             emitter.collisionEnabled = true
             emitter:emit(10)
         end
@@ -124,13 +124,13 @@ function R:update()
             #system.emitters == n - 1 and temp.liveCount == 0,
             'Destroy removes emitter registration, particles and signals'
         )
-        for _, emitter in ipairs(scene.demo.emitters) do
-            scene.demo:restorePreset(emitter)
+        for _, emitter in ipairs(scene.state.emitters) do
+            scene.state:restorePreset(emitter)
         end
         for i = 1, 90 do
             scene:update(1 / 60, 1 / 60)
         end
-        scene.demo.panel.visible = false
+        scene.state.panel.visible = false
         self.capture = 'particles'
     elseif self.frame == 2 then
         self:check(
@@ -138,13 +138,13 @@ function R:update()
                 and self.scene.world.particles.stats.rendered > 0,
             'Particle meshes render with the real depth canvas and atlas shader'
         )
-        self.scene.demo.emitters[2].blendMode = 'Multiply'
-        self.scene.demo.emitters[3].orientation = 'Axes'
+        self.scene.state.emitters[2].blendMode = 'Multiply'
+        self.scene.state.emitters[3].orientation = 'Axes'
     elseif self.frame == 3 then
-        local scene, err = self.manager:switch(require('game.runtime.game').new, 'nightPlayer')
+        local scene, err = self.manager:switch(require('game.runtime.application').new, 'nightPlayer')
         assert(scene, err)
         self.scene = scene
-        local rig = scene.demo.firstController
+        local rig = scene.state.firstController
         for _, yaw in ipairs({ 89, 91, 135, 179, 181, 225, 270, 359, 450, -135 }) do
             rig.yaw = yaw
             rig.pitch = 25
@@ -158,10 +158,10 @@ function R:update()
                 'Upright follow camera at yaw ' .. yaw
             )
         end
-        scene.demo.thirdController.pitch, scene.demo.thirdController.yaw = rig.pitch, rig.yaw
+        scene.state.thirdController.pitch, scene.state.thirdController.yaw = rig.pitch, rig.yaw
         for i = 1, 6 do
             scene.camera =
-                scene.world:setCamera(i % 2 == 0 and scene.demo.first or scene.demo.third, 0.25)
+                scene.world:setCamera(i % 2 == 0 and scene.state.first or scene.state.third, 0.25)
             scene:update(0.016, 0.016)
         end
         for i = 1, 30 do
@@ -172,40 +172,40 @@ function R:update()
             'Interrupted camera transitions retain upright orientation'
         )
         self:check(
-            scene.demo.interactCube:findByType('Button3D') ~= nil,
+            scene.state.interactCube:findByType('Button3D') ~= nil,
             'Night Player has an explicit Interact target'
         )
         local eye, cube =
-            scene.demo.head:getWorldPosition(), scene.demo.interactCube:getWorldPosition()
+            scene.state.head:getWorldPosition(), scene.state.interactCube:getWorldPosition()
         local dx, dy, dz = cube[1] - eye[1], cube[2] - eye[2], cube[3] - eye[3]
-        scene.world:setCamera(scene.demo.first)
+        scene.world:setCamera(scene.state.first)
         rig.pitch = math.deg(math.atan2(dy, math.sqrt(dx * dx + dz * dz)))
         rig.yaw = math.deg(math.atan2(dx, dz))
         rig:update(0, true)
         scene.renderer:prepare(scene.world, scene.camera, scene.time.elapsed)
-        local enabled = scene.demo.flashlight.enabled
+        local enabled = scene.state.flashlight.enabled
         scene.input:trigger('Interact')
         scene.input:update(0)
         self:check(
-            scene.demo.flashlight.enabled ~= enabled,
+            scene.state.flashlight.enabled ~= enabled,
             'Real Interact action ray toggles the aimed orange cube flashlight'
         )
         local row
         for _, child in
-            ipairs(require('source.engine.editor.tree.traversal').children(scene.demo.player))
+            ipairs(require('source.engine.editor.tree.traversal').children(scene.state.player))
         do
             if child.className == 'Body3D' then
                 row = child
             end
         end
-        scene.workspace:select(scene.demo.player)
+        scene.workspace:select(scene.state.player)
         scene.workspace:select(row)
         self:check(
             scene.workspace.parentPathText == nil and #scene.workspace.fields > 0,
             'Renamed virtual Body3D remains editable without stale Parent state'
         )
     elseif self.frame == 4 then
-        local scene, err = self.manager:switch(require('game.runtime.game').new, 'surfaceGallery')
+        local scene, err = self.manager:switch(require('game.runtime.application').new, 'surfaceGallery')
         assert(scene, err)
         self:check(
             scene.zone == 'surfaceGallery',

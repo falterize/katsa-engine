@@ -43,7 +43,7 @@ end
 function Module.run(self)
     local scene = Application.new(self.manager, 'stareShooter')
     scene:load()
-    local demo = scene.demo.lod
+    local demo = scene.state.lod
     local hard, fade = 0, 0
     for _, group in ipairs(demo.groups) do
         hard = hard + (group.fadeTime == 0 and 1 or 0)

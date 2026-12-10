@@ -40,7 +40,7 @@ end
 function Module.run(self)
     local scene = Application.new(self.manager, 'levelEditor')
     scene:load()
-    local state = scene.demo
+    local state = scene.state
     for _ = 1, 3 do
         frame(scene)
     end

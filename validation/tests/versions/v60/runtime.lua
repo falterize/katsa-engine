@@ -18,7 +18,7 @@ function Test:check(ok, message)
 end
 
 function Test:load(zone)
-    local scene, err = self.manager:switch(require('game.runtime.game').new, zone)
+    local scene, err = self.manager:switch(require('game.runtime.application').new, zone)
     assert(scene, err)
     self.scene = scene
     return scene
@@ -46,7 +46,7 @@ function Test:update()
             'Bezier time inversion and handles'
         )
         local scene = self:load('animationLab')
-        local ramp = scene.demo.ramp
+        local ramp = scene.state.ramp
         self:check(
             ramp.mode == 'Animated' and ramp.track == nil,
             'Prepared Ramp waits for explicit play'
@@ -59,18 +59,18 @@ function Test:update()
         end
         ramp:play()
         scene:update(0.4, 0.4)
-        local x = scene.demo.body.position[1]
+        local x = scene.state.body.position[1]
         self:check(x > -35 and x < 35, 'Animated multi-property Ramp moves kinematic body')
         ramp:pause()
         scene:update(0.2, 0.2)
-        self:check(scene.demo.body.position[1] == x, 'Pause holds animation pose')
+        self:check(scene.state.body.position[1] == x, 'Pause holds animation pose')
         ramp:resume()
         ramp:stop()
         self:check(events.Started and events.Stopped and events.Resumed, 'Ramp lifecycle dispatch')
         ramp:play()
         scene.root:find('World3D').timeScale = 0
         scene:update(0.5, 0.5)
-        self:check(scene.demo.body.position[1] == x, 'World TimeScale zero pauses simulation')
+        self:check(scene.state.body.position[1] == x, 'World TimeScale zero pauses simulation')
         scene.root:find('World3D').timeScale = 1
         scene:update(0.1, 0.1)
         scene.workspace:toggle(true)
@@ -130,7 +130,7 @@ function Test:update()
         self.capture = 'animation'
     elseif self.frame == 2 then
         local scene = self:load('shaderLab')
-        local demo = scene.demo
+        local demo = scene.state
         local resolver = require('source.engine.graphics.shaders.materialResolver')
         local shaderWorld = demo.preview._world
         local defaultScope =
@@ -207,14 +207,14 @@ function Test:update()
     elseif self.frame == 3 then
         self.upperEffect.enabled = false
         local scene = self.scene
-        local preview = scene.demo.preview._world
+        local preview = scene.state.preview._world
         self:check(
             preview.renderer and preview.renderer.stats.objects > 0,
             'Viewport descendants render through Shader2D'
         )
         local renderer = preview.renderer
         local frame = renderer.frame
-        scene.demo.preview.currentCamera = nil
+        scene.state.preview.currentCamera = nil
         scene:update(0.1, 0.1)
         self.capture = 'camera-free'
         self.renderer, self.rendererFrame = renderer, frame
@@ -224,7 +224,7 @@ function Test:update()
             'No CurrentCamera skips all 3D render passes'
         )
         self:check(
-            self.scene.demo.preview._world.uis[1].width > 0,
+            self.scene.state.preview._world.uis[1].width > 0,
             'Camera-free viewport retains World2D overlay'
         )
         local scene = self:load('uiGallery')
@@ -245,15 +245,15 @@ function Test:update()
                 and linear:getFilter() == 'linear',
             'Pixelate variants are isolated'
         )
-        scene.demo.fitImage.imageMode = 'Atlas'
-        scene.demo.fitImage.atlasGrid = { 2, 2 }
-        scene.demo.fitImage.atlasFrame = 1
+        scene.state.fitImage.imageMode = 'Atlas'
+        scene.state.fitImage.atlasGrid = { 2, 2 }
+        scene.state.fitImage.atlasFrame = 1
         self.capture = 'images'
     elseif self.frame == 5 then
         local scene = self:load('particles')
         scene:update(0.1, 0.1)
         self:check(
-            scene.demo.emitter.lifetimeRamp:isA('Ramp'),
+            scene.state.emitter.lifetimeRamp:isA('Ramp'),
             'Particle appearance uses shared lifetime Ramp'
         )
         self.capture = 'particles'

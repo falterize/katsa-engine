@@ -18,7 +18,7 @@ function Test:check(ok, message)
 end
 
 function Test:load(zone)
-    local scene, err = self.manager:switch(require('game.runtime.game').new, zone)
+    local scene, err = self.manager:switch(require('game.runtime.application').new, zone)
     assert(scene, err)
     self.scene = scene
     scene:update(0.016, 0.016)
@@ -30,19 +30,19 @@ function Test:update()
     if self.frame == 1 then
         katsa.window.setMode(960, 540, { vsync = 0, stencil = 8, depth = 24 })
         local scene = self:load('animationLab')
-        local ramp = scene.demo.ramp
+        local ramp = scene.state.ramp
         ramp.playing = true
         scene.world:updateNodes(0.25)
-        local pose = scene.demo.body.position[1]
+        local pose = scene.state.body.position[1]
         ramp.enabled = false
         scene.world:updateNodes(0.25)
         self:check(
-            ramp.playing and scene.demo.body.position[1] == pose and ramp.track.elapsed > 0.25,
+            ramp.playing and scene.state.body.position[1] == pose and ramp.track.elapsed > 0.25,
             'Disabled Ramp advances time without applying target properties'
         )
         ramp.enabled = true
         self:check(
-            scene.demo.body.position[1] ~= pose,
+            scene.state.body.position[1] ~= pose,
             'Re-enabling Ramp applies current timeline value immediately'
         )
         ramp.playing = false
@@ -69,7 +69,7 @@ function Test:update()
             'Sound Playing controls playback separately'
         )
         local scene = self:load('particles')
-        local e = scene.demo.emitters[3]
+        local e = scene.state.emitters[3]
         local system = scene.world.particles
         for _, emitter in ipairs(system.emitters) do
             emitter.rate = 0
@@ -100,7 +100,7 @@ function Test:update()
         self.capture = 'particles'
     elseif self.frame == 2 then
         local scene = self:load('modelLab')
-        local model = scene.demo.model
+        local model = scene.state.model
         self:check(
             model.root:isA('Node3D') and #model.skins == 2 and #model.skins[1].joints == 65,
             'XBot imports as named hierarchy with original skin joints'
@@ -110,7 +110,7 @@ function Test:update()
             'Original multi-mesh names are accessible through the model tree'
         )
         self:check(
-            #model.animations == 6 and scene.demo.attachment.parent:isA('Bone3D'),
+            #model.animations == 6 and scene.state.attachment.parent:isA('Bone3D'),
             'Procedural states and bone Attachment are instantiated'
         )
         local skin = model.objects[1].skin
@@ -159,7 +159,7 @@ function Test:update()
             'Animation compatibility rejects foreign skeleton node references'
         )
         self:check(
-            #scene.demo.multi.objects == 2 and #scene.demo.colliders == 2,
+            #scene.state.multi.objects == 2 and #scene.state.colliders == 2,
             'Cube and floating triangle share one asset with separate mesh bodies'
         )
         local root, ribbon = scene.world:loadModel(
@@ -240,22 +240,22 @@ function Test:update()
         self.capture = 'models'
     elseif self.frame == 3 then
         local scene = self.scene
-        scene.demo.animator:transition('Demo Run', 0.2)
+        scene.state.animator:transition('Demo Run', 0.2)
         scene:update(0.35, 0.35)
         self:check(
-            scene.demo.track.state == 'Stopped',
+            scene.state.track.state == 'Stopped',
             'Animation transition fades the previous track out'
         )
         self:check(
             scene.renderer.stats.objects > 0 and scene.world.lighting.shadows.enabled,
             'Skinned main and shadow shaders render the demonstration'
         )
-        scene.demo.animator.tracks[#scene.demo.animator.tracks]:pause()
+        scene.state.animator.tracks[#scene.state.animator.tracks]:pause()
         scene.world:updateNodes(0.04)
-        local revision = scene.demo.model.objects[1].shadowRevision
+        local revision = scene.state.model.objects[1].shadowRevision
         scene.world:updateNodes(0.04)
         self:check(
-            revision == scene.demo.model.objects[1].shadowRevision,
+            revision == scene.state.model.objects[1].shadowRevision,
             'Paused skeleton does not repeatedly dirty its shadow geometry'
         )
         self.capture = 'transition'

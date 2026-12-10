@@ -31,7 +31,7 @@ function T:draw()
     for _, zone in ipairs(zones) do
         katsa.math.setRandomSeed(384)
         math.randomseed(384)
-        local scene = assert(self.manager:switch(require('game.runtime.game').new, zone))
+        local scene = assert(self.manager:switch(require('game.runtime.application').new, zone))
         assert(
             not scene.physics3D or scene.physics3D.backendName == 'jolt',
             'Stress must use real Jolt'

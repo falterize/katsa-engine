@@ -40,7 +40,7 @@ function Tests:draw()
         end
         self.host = require('game.runtime.application').new(self.manager, 'actorLab')
         self.host:load()
-        self.lab = self.host.demo
+        self.lab = self.host.state
         self:check(
             self.lab and self.lab.actor and self.lab.actor:isRunning(),
             'actorLab starts its Actor node'

@@ -8,7 +8,7 @@ end
 function Module.run(self)
     local host = require('game.runtime.application').new(self.manager, 'flyingAudio')
     host:load()
-    local flying = host.demo.flying
+    local flying = host.state.flying
     local maxSpeed = 0
     for _, dt in ipairs({ 1e-9, 1e-7, 0, 1 / 240 }) do
         host:update(dt, dt)

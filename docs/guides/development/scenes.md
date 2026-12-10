@@ -61,14 +61,40 @@ under `panels`, `previews`, `examples` or `world` according to their purpose.
 `systems/` retains direct executable modules because the visible `main.lua` loop
 loads them. Helpers used by those modules belong under categorized `scripts/`.
 
+## The scene host and its modules
+
+Every scene runs on one class, `source/engine/scenes/runtime/host.lua`. The host owns the world,
+renderer, camera, UI, input routing, audio, clock and teardown; the scene's `create` returns its
+state and gameplay lives there. Everything optional (tool bar, pause menu, touch controls, the
+Console overlay) is a module installed from a list. The list is, in order of priority: the runtime's
+`options.modules` (the project's `game/runtime/application.lua` passes `game/runtime/modules.lua`),
+the scene's `modules = { ... }` in `conf.lua`, then the engine default
+`{ '@plugins', 'source.engine.debug.console.overlay' }`. A module is a table returned by
+`install(scene)`; it implements the hooks it cares about, and `'@plugins'` stands for the scene
+modules of the enabled plugins (see [plugins](plugins.md)).
+
+| Hook | When |
+| --- | --- |
+| `created`, `ready`, `presentation` | after `create`; `presentation` once (`scene:preparePresentation()` brings it forward) |
+| `update(dt)`, `beforeUpdate(dt)`, `afterUpdate(dt)` | every frame: before input, before the scene update, after the cameras |
+| `beforeUI`, `afterUI`, `resize`, `pause`, `exit`, `release` | draw and lifecycle |
+| `keypressed`, `pointerpressed`, `pointermoved`, `textinput`, `wheelmoved`, `gamepadpressed`, `blocksInput` | consumed: the first module that returns `true` stops the event, before the input system |
+| `keyUnhandled`, `wheelUnhandled` | the input system or the UI did not take the key or wheel |
+| `keyreleased`, `mousebutton`, `pointerreleased`, `pointercancelled` | notifications |
+
+The scene state may implement `pointerpressed`, `pointermoved`, `pointerreleased` and
+`wheelmoved` itself. A scene authored against a reference size sets `uiReference = { 1280, 720 }`
+(the example project passes it for every scene; `false` in a conf gives the viewport layout); its UI
+is converted to viewport fractions after `created`.
+
 ## Starting a game
 
 Set `startScene` in the project's `conf.lua` to a scene ID, project-relative scene directory or
 archive; a game can start directly in its own scene without any selector. Every folder with a
 `conf.lua` and `main.lua` inside the project's scenes folder is a scene and is known by its id
 (the folder name, or `id` in its `menu-settings.lua`); a direct folder/archive path needs no id.
-Menu metadata comes from each scene's `menu-settings.lua`. The common gameplay host is `game/runtime/game.lua`.
-Camera-free menu/catalog scenes run on the standalone host (`runtime = 'standalone'`): without a
+Menu metadata comes from each scene's `menu-settings.lua`. The scene host is `source/engine/scenes/runtime/host.lua` (see below).
+Camera-free menu/catalog scenes run on it with their own short module list: without a
 camera the host skips the 3D pass and draws only the UI. A state that has `canReuseWindowFrame()`
 lets a static menu present the last image while nothing changed.
 

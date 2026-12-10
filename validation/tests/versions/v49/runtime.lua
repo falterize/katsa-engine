@@ -28,7 +28,7 @@ function Runtime:update()
     if scene.zone == 'uiGallery' then
         ws:toggle(true)
         ws:update(0.3)
-        ws:select(scene.demo.button)
+        ws:select(scene.state.button)
 
         local function field(key)
             for _, f in ipairs(ws.fields) do
@@ -48,12 +48,12 @@ function Runtime:update()
                 and popup.panel._x + popup.panel._width <= ui.width,
             'color popup fits viewport'
         )
-        local original = { unpack(scene.demo.button.backgroundColor) }
+        local original = { unpack(scene.state.button.backgroundColor) }
         popup:setRGB({ 1, 0.5, 0 })
-        self:check(scene.demo.button.backgroundColor[1] == 1, 'RGB preview updates live UI')
+        self:check(scene.state.button.backgroundColor[1] == 1, 'RGB preview updates live UI')
         popup:close(false)
         self:check(
-            scene.demo.button.backgroundColor[1] == original[1],
+            scene.state.button.backgroundColor[1] == original[1],
             'Cancel restores original RGB'
         )
         ws:openPopup(f)
@@ -65,7 +65,7 @@ function Runtime:update()
         ws:textinput('#123456')
         ws:commit()
         self:check(
-            math.abs(scene.demo.button.backgroundColor[1] - 18 / 255) < 1e-8,
+            math.abs(scene.state.button.backgroundColor[1] - 18 / 255) < 1e-8,
             'touch HEX entry updates normalized RGB'
         )
         popup:close(true)
@@ -78,23 +78,23 @@ function Runtime:update()
         scene.input:press('enum', x + 5, y + 5)
         scene.input:release('enum')
         self:check(
-            scene.demo.button.relativeTo == 'XX' and not ws.popup,
+            scene.state.button.relativeTo == 'XX' and not ws.popup,
             'touch dropdown selects and closes'
         )
-        scene.demo.button.relativeTo = 'XY'
+        scene.state.button.relativeTo = 'XY'
         ws:openPopup(field('size'))
         popup = ws.popup
-        local old = scene.demo.button.size[2]
+        local old = scene.state.button.size[2]
         require('source.engine.editor.inspectors.properties').set(
             scene,
-            scene.demo.button,
+            scene.state.button,
             field('size'),
             '0',
             2
         )
         ws:keypressed('escape')
         self:check(
-            scene.demo.button.size[2] == old and not ws.popup,
+            scene.state.button.size[2] == old and not ws.popup,
             'Escape cancels vector preview'
         )
         ws:openPopup(field('backgroundColor'))
@@ -103,14 +103,14 @@ function Runtime:update()
         scene.input:release('outside')
         self:check(not ws.popup, 'outside touch dismisses popup')
         ui:layout()
-        ui:scrollBy(scene.demo.left, 100000)
+        ui:scrollBy(scene.state.left, 100000)
         self:check(
-            scene.demo.left.scrollY
-                == math.max(0, scene.demo.left.canvasSize[4] - scene.demo.left._height),
+            scene.state.left.scrollY
+                == math.max(0, scene.state.left.canvasSize[4] - scene.state.left._height),
             'UDim2 scroll ends at resolved content limit'
         )
         self:check(
-            scene.demo.button.x == nil and scene.demo.button.width == nil,
+            scene.state.button.x == nil and scene.state.button.width == nil,
             'legacy pixel fields are removed after load'
         )
         ws:toggle(false)

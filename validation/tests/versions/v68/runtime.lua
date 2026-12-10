@@ -21,10 +21,10 @@ function T:update()
     self.frame = self.frame + 1
     if self.frame == 1 then
         katsa.window.setMode(960, 540, { vsync = 0, depth = 24, stencil = 8 })
-        local scene, err = self.manager:switch(require('game.runtime.game').new, 'platformer')
+        local scene, err = self.manager:switch(require('game.runtime.application').new, 'platformer')
         assert(scene, err)
         self.scene = scene
-        local demo = scene.demo
+        local demo = scene.state
         self:check(
             demo.animator and demo.collider.shape == 'Capsule',
             'Rig, physics and ability scene load'
@@ -188,7 +188,7 @@ function T:update()
     elseif self.frame >= 4 and self.frame <= 6 then
         local routes = { 'modelLab', 'animationLab', 'shaderLab' }
         local route = routes[self.frame - 3]
-        local scene, err = self.manager:switch(require('game.runtime.game').new, route)
+        local scene, err = self.manager:switch(require('game.runtime.application').new, route)
         assert(scene, err)
         for _, size in ipairs({ { 640, 360 }, { 390, 844 } }) do
             katsa.window.setMode(size[1], size[2], { vsync = 0, depth = 24, stencil = 8 })
@@ -197,17 +197,17 @@ function T:update()
             scene.root:find('World3D/World2D'):layout()
             if route == 'shaderLab' then
                 assert(
-                    scene.demo.clean._width > 0 and scene.demo.clean._height > 0,
+                    scene.state.clean._width > 0 and scene.state.clean._height > 0,
                     'Shader preview collapsed'
                 )
                 assert(
-                    scene.demo.controls._x + scene.demo.controls._width <= scene.demo.views._x,
+                    scene.state.controls._x + scene.state.controls._width <= scene.state.views._x,
                     'Shader controls overlap previews'
                 )
             else
                 local panel = route == 'modelLab'
                         and scene.root:find('World3D/World2D'):find('ModelControls', true)
-                    or scene.demo.panel
+                    or scene.state.panel
                 local joystick = scene.controls.joystick
                 assert(
                     panel._y + panel._height < joystick.y - joystick.radius,

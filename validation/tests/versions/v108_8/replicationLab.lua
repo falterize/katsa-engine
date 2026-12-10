@@ -13,7 +13,7 @@ end
 function Module.run(self)
     local scene = Application.new(self.manager, 'replicationLab')
     scene:load()
-    local state = scene.demo
+    local state = scene.state
     frames(scene, 90)
     local session = state.session
     local round = session:node('Round')

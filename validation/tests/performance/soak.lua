@@ -1,5 +1,5 @@
 local Application = require('game.runtime.application')
-local Game = require('game.runtime.game')
+local Game = require('game.runtime.application')
 local Runtime = require('source.engine.core.loop.runtime')
 local Json = require('vendor.json')
 

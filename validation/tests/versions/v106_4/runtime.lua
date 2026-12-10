@@ -1,4 +1,4 @@
-local Game = require('game.runtime.game')
+local Game = require('game.runtime.application')
 local Application = require('game.runtime.application')
 local Package = require('source.engine.scenes.package')
 local Loader = require('source.engine.scenes.package.loader')
@@ -139,14 +139,14 @@ function Tests:scenePackages()
         'Archive scene uses its own stable ID and backend'
     )
     self.manager:update(0.01)
-    self:check(scene.demo.counter.ticks > 0, 'main.lua starts the registered system')
-    local previous = scene.demo.counter.ticks
+    self:check(scene.state.counter.ticks > 0, 'main.lua starts the registered system')
+    local previous = scene.state.counter.ticks
     scene.systems:setEnabled('counter', false)
     self.manager:update(0.01)
-    self:check(scene.demo.counter.ticks == previous, 'Disabled system receives no updates')
+    self:check(scene.state.counter.ticks == previous, 'Disabled system receives no updates')
     scene.systems:setEnabled('counter', true)
     self.manager:update(0.01)
-    self:check(scene.demo.counter.ticks > previous, 'System can be enabled again')
+    self:check(scene.state.counter.ticks > previous, 'System can be enabled again')
     scene:draw()
     local other = Game.new(self.manager, fixture .. 'basic.zip')
     other:load()
@@ -156,10 +156,10 @@ function Tests:scenePackages()
     )
     other:release()
     self:check(
-        not scene.demo.system.released,
+        not scene.state.system.released,
         'Releasing another instance preserves the active system'
     )
-    local system, root = scene.demo.system, scene.package.root
+    local system, root = scene.state.system, scene.package.root
     assert(self.manager:switch(Game.new, 'physics'))
     self:check(
         system.released and not katsa.filesystem.getInfo(root .. '/conf.lua'),

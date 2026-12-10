@@ -30,14 +30,14 @@ function Preview:update()
         katsa.window.setMode(entry[2], entry[3], { depth = 24, stencil = 8, vsync = 0 })
         local special = entry[1] == 'group' or entry[1] == 'gradient' or entry[1] == 'corner'
         self.scene = self.manager:switch(
-            require('game.runtime.game').new,
+            require('game.runtime.application').new,
             special and 'uiGallery' or entry[1]
         )
         if entry[1] == 'gradient' or entry[1] == 'corner' then
             local ws = self.scene.workspace
             ws:toggle(true)
             ws:update(0.3)
-            for _, node in ipairs(self.scene.demo.root:getDescendants()) do
+            for _, node in ipairs(self.scene.state.root:getDescendants()) do
                 if node:isA(entry[1] == 'gradient' and 'Ramp' or 'UICorner') then
                     ws:select(node)
                     if entry[1] == 'gradient' then
@@ -54,8 +54,8 @@ function Preview:update()
     elseif self.frame % 4 == 3 then
         if stages[self.index][1] == 'group' then
             self.scene.root:find('World3D/World2D'):layout()
-            self.scene.root:find('World3D/World2D'):scrollBy(self.scene.demo.left, 470)
-            self.scene.demo.opacityGroup.transparency = 0.001
+            self.scene.root:find('World3D/World2D'):scrollBy(self.scene.state.left, 470)
+            self.scene.state.opacityGroup.transparency = 0.001
         end
         self.capture = true
     end

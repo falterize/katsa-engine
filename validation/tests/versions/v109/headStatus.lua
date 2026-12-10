@@ -23,7 +23,7 @@ function Module.run(self)
     self:check(r == 1 and g == 0 and b == 0, 'A red frame stays red after the 1-byte encoding')
     self:check(not WebcamShare.decode('short', decoded), 'A packet of the wrong size is refused')
 
-    local solid = assert(self.manager:switch(require('game.runtime.game').new, 'objects'))
+    local solid = assert(self.manager:switch(require('game.runtime.application').new, 'objects'))
     local world = solid.root:find('World3D')
     local parent = world:create('Node3D', { name = 'Walker' })
     local status = HeadStatus.new(world, parent, 'Status')

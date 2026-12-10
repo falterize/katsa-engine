@@ -130,7 +130,7 @@ function Runtime:update()
             not s.pauseMenu:isOpen() and m.time.scale == 1 and s.time.elapsed > self.savedTime,
             'Resume updates game'
         )
-        m:switch(require('game.runtime.game').new, 'models')
+        m:switch(require('game.runtime.application').new, 'models')
     elseif self.frame == 34 then
         self:check(
             #s.model.nodes == 2 and #s.model.animations == 1,
@@ -155,12 +155,12 @@ function Runtime:update()
         s.mixerOverlay.visible = false
         s.buttons.effects:press()
     elseif self.frame == 38 then
-        m:switch(require('game.runtime.game').new, 'objects')
+        m:switch(require('game.runtime.application').new, 'objects')
     elseif self.frame == 42 then
         self:check(#s.world.objects == 401, '400 object test zone')
         self.screenshot = 'objects'
     elseif self.frame == 46 then
-        m:switch(require('game.runtime.game').new, 'lights')
+        m:switch(require('game.runtime.application').new, 'lights')
     elseif self.frame == 50 then
         self:check(
             #s.world.lights == 64 and s.renderer.stats.lights == 32,
@@ -168,7 +168,7 @@ function Runtime:update()
         )
         self.screenshot = 'lights'
     elseif self.frame == 54 then
-        m:switch(require('game.runtime.game').new, 'combined')
+        m:switch(require('game.runtime.application').new, 'combined')
     elseif self.frame == 59 then
         self:check(#s.world.objects == 401 and s.renderer.stats.lights == 32, 'Combined test zone')
         self.screenshot = 'combined'
@@ -196,20 +196,20 @@ function Runtime:update()
         require('validation.tests.integration.lightSelection')(self)
         require('validation.tests.integration.classSystem')(self)
         require('validation.tests.integration.nodesPhysics')(self)
-        m:switch(require('game.runtime.game').new, 'physics')
+        m:switch(require('game.runtime.application').new, 'physics')
     elseif self.frame == 80 then
         self:check(
             s.physics3D
                 and #s.physics3D.bodies == 23
-                and s.demo.independentBody.physics
-                and s.demo.triggerBody.physics.isTrigger,
+                and s.state.independentBody.physics
+                and s.state.triggerBody.physics.isTrigger,
             'Physics Lab retains legacy bodies and adds independent body/trigger'
         )
         s.physics3D.debugEnabled = true
         self.screenshot = 'physics'
     elseif self.frame == 84 then
         self:check(s.physics3D.debugDraw ~= nil, 'Oimo physics debug geometry draws successfully')
-        m:switch(require('game.runtime.game').new, 'collisionModels')
+        m:switch(require('game.runtime.application').new, 'collisionModels')
     elseif self.frame == 92 then
         self:check(
             s.world.byName['Pyramid.detailed'].physics.type == 'static',
@@ -227,16 +227,16 @@ function Runtime:update()
         )
         self.screenshot = 'collision-models'
     elseif self.frame == 94 then
-        m:switch(require('game.runtime.game').new, 'flyingAudio')
+        m:switch(require('game.runtime.application').new, 'flyingAudio')
     elseif self.frame == 102 then
         self:check(
-            s.demo.voice:isPlaying() and #s.demo.voice.sources == 2,
+            s.state.voice:isPlaying() and #s.state.voice.sources == 2,
             'Flying emitter continuously plays a spatial stereo pair'
         )
-        self:check(s.demo.board.worldPosition[1] ~= 0, 'BillboardUI follows moving attachment')
+        self:check(s.state.board.worldPosition[1] ~= 0, 'BillboardUI follows moving attachment')
         self.screenshot = 'flying-audio'
     elseif self.frame == 104 then
-        m:switch(require('game.runtime.game').new, 'nightPlayer')
+        m:switch(require('game.runtime.application').new, 'nightPlayer')
     elseif self.frame == 112 then
         require('validation.tests.integration.cameraDebug')(self, s)
         s.input:press(
@@ -259,61 +259,61 @@ function Runtime:update()
         )
         s.input:release('look')
         m.time:setScale(1)
-        s.world:setCamera(s.demo.third)
+        s.world:setCamera(s.state.third)
         s.character.camera = s.camera
-        s.demo.third.rotation = { unpack(s.demo.first.rotation) }
+        s.state.third.rotation = { unpack(s.state.first.rotation) }
         s:update(1 / 60, 1 / 60)
         self:check(
-            s.camera.layers == 3 and s.demo.player.layers == 2,
+            s.camera.layers == 3 and s.state.player.layers == 2,
             'Third-person camera renders the player layer'
         )
         self:check(
-            s.demo.flashlight:getWorldPosition()[2] > s.demo.player.position[2],
+            s.state.flashlight:getWorldPosition()[2] > s.state.player.position[2],
             'Flashlight stays centered at head attachment'
         )
         s.input.axisY = 1
-        local start = s.demo.player.position[3]
+        local start = s.state.player.position[3]
         for i = 1, 60 do
             s:update(1 / 60, 1 / 60)
         end
         s.input.axisY = 0
         self:check(
-            s.demo.player.position[3] > start + 50,
+            s.state.player.position[3] > start + 50,
             'Capsule player walks through physical velocity controller'
         )
         s.character:jump()
         s:update(1 / 60, 1 / 60)
         self:check(
-            s.demo.player.physics:getVelocity()[2] > 50,
+            s.state.player.physics:getVelocity()[2] > 50,
             'Grounded capsule player jumps with gravity'
         )
         self.screenshot = 'night-player'
     elseif self.frame == 113 then
-        s.demo:setTimeOfDay(12)
+        s.state:setTimeOfDay(12)
         self:check(
             s.world.lighting.sun.enabled and s.world.lighting.sky.brightness > 0.9,
             'Noon slider configuration lights the player scene'
         )
         s.root:find('World3D/World2D'):pointer(
-            s.demo.daySlider,
+            s.state.daySlider,
             'press',
-            (s.demo.daySlider._x + 12) * s.root:find('World3D/World2D').scale
+            (s.state.daySlider._x + 12) * s.root:find('World3D/World2D').scale
                 + s.root:find('World3D/World2D').offsetX,
-            (s.demo.daySlider._y + 20) * s.root:find('World3D/World2D').scale
+            (s.state.daySlider._y + 20) * s.root:find('World3D/World2D').scale
                 + s.root:find('World3D/World2D').offsetY,
             'day'
         )
         self:check(
-            not s.world.lighting.sun.enabled and s.demo.dayHour == 0,
+            not s.world.lighting.sun.enabled and s.state.dayHour == 0,
             'time-of-day slider changes actual lighting'
         )
-        local body = s.demo.player.physics
+        local body = s.state.player.physics
         body:teleport({ -55, 45, 60 })
         body:setVelocity({ 0, -5, 0 })
         s.character:setMove(0, 0)
         local launched = false
         for i = 1, 80 do
-            s.demo:update(1 / 60)
+            s.state:update(1 / 60)
             if body:getVelocity()[2] > 140 then
                 launched = true
                 break
@@ -323,7 +323,7 @@ function Runtime:update()
         body:teleport({ 55, 40, 70 })
         body:setVelocity({ 0, -5, 0 })
         for i = 1, 90 do
-            s.demo:update(1 / 60)
+            s.state:update(1 / 60)
             if m.pendingSwitch then
                 break
             end
@@ -339,10 +339,10 @@ function Runtime:update()
             'Deferred contact transition releases the previous physics scene'
         )
     elseif self.frame == 114 then
-        m:switch(require('game.runtime.game').new, 'nodes')
+        m:switch(require('game.runtime.application').new, 'nodes')
     elseif self.frame == 122 then
         self:check(
-            s.demo.satellite.parent == s.demo.pivot and s.demo.socket.parent == s.demo.satellite,
+            s.state.satellite.parent == s.state.pivot and s.state.socket.parent == s.state.satellite,
             'Mesh3D and Attachment3D use shared node hierarchy'
         )
         self:check(#s.world.cameras == 2, 'Multiple camera nodes are scene-owned')
@@ -351,14 +351,14 @@ function Runtime:update()
         s.debugOverlay.visible = true
         self.screenshot = 'debug-menu'
     elseif self.frame == 126 then
-        m:switch(require('game.runtime.game').new, 'shadows')
+        m:switch(require('game.runtime.application').new, 'shadows')
     elseif self.frame == 128 then
         self:check(s.renderer.shadows.generation > 0, 'Shadow demo renders readable depth maps')
         self.screenshot = 'shadows-spot'
     elseif self.frame == 129 then
         require('validation.tests.integration.shadows')(self)
-        s.demo.shadowSpot.castShadow = false
-        s.demo.shadowPoint.castShadow = true
+        s.state.shadowSpot.castShadow = false
+        s.state.shadowPoint.castShadow = true
         s.renderer.shadows.nextUpdate = 0
         self.screenshot = 'shadows-point'
     elseif self.frame == 130 then

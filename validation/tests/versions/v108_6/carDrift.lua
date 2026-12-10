@@ -28,7 +28,7 @@ end
 function Module.run(self)
     local host = require('game.runtime.application').new(self.manager, 'multiplayerCars')
     host:load()
-    local session = host.demo
+    local session = host.state
     session:host('Tester', 47930 + math.floor(os.clock() * 100) % 9, { separate = false })
     for _ = 1, 400 do
         frames(host, 1)

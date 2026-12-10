@@ -100,7 +100,7 @@ function Module.run(self)
     katsa.system.setClipboardText = original
     self:check(copiedReport ~= nil and continued == 1, 'The top of the crash report copies the log')
 
-    local Game = require('game.runtime.game')
+    local Game = require('game.runtime.application')
     local scene = assert(self.manager:switch(Game.new, 'physics'))
     for id = 1, 3 do
         scene:pointerpressed(id, 10 * id, 10)
@@ -124,7 +124,7 @@ function Module.run(self)
     local _, screenHeight = katsa.graphics.getDimensions()
     manager:dispatch('pointerpressed', 1, 10, screenHeight * 0.9)
     manager:update(0.01)
-    self:check(manager.stack[1].runtime == 'game', 'Continue on the crash report starts the scene')
+    self:check(manager.stack[1].zone == 'physics', 'Continue on the crash report starts the scene')
 end
 
 return Module

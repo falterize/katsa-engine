@@ -20,7 +20,7 @@ function Module.run(self)
         'An unknown layer group in viewLayers is an error'
     )
 
-    local effect = scene.demo.outline
+    local effect = scene.state.outline
     self:check(effect.viewLayers == 'Outlined', 'The outline shader sees the Outlined group')
 
     effect.enabled = true

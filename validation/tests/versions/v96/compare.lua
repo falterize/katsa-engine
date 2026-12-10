@@ -23,7 +23,7 @@ function T:draw()
     for _, zone in ipairs({ 'combined', 'animationPhysicsLab', 'viewports', 'occlusion' }) do
         katsa.math.setRandomSeed(384)
         math.randomseed(384)
-        local scene = assert(self.manager:switch(require('game.runtime.game').new, zone))
+        local scene = assert(self.manager:switch(require('game.runtime.application').new, zone))
         scene.world.debug.bones = false
         for _, a in ipairs(scene.world.animators or {}) do
             a.debugEnabled = false
@@ -34,7 +34,7 @@ function T:draw()
         -- Shadow deadlines use wall time. Force equal comparison cadence and
         -- disable only source fade for pixel tests, never for performance runs.
         local worlds = { scene.world }
-        for _, view in ipairs(scene.demo and scene.demo.views or {}) do
+        for _, view in ipairs(scene.state and scene.state.views or {}) do
             worlds[#worlds + 1] = view.world
         end
         for _, world in ipairs(worlds) do
@@ -116,7 +116,7 @@ function T:draw()
                         )
                     )
                     numbers = {}
-                    for _, node in ipairs(scene.demo.model.nodes) do
+                    for _, node in ipairs(scene.state.model.nodes) do
                         for i = 1, 16 do
                             add(node.world[i])
                         end
@@ -145,7 +145,7 @@ function T:draw()
                     )
                 end
                 if zone == 'viewports' then
-                    for index, view in ipairs(scene.demo.views) do
+                    for index, view in ipairs(scene.state.views) do
                         for _, kind in ipairs({ 'world', 'overlay' }) do
                             local canvas = kind == 'world' and view.world.renderer.canvas
                                 or view.world.overlayCanvas

@@ -7,15 +7,33 @@ local World = require('../../world.world')
 local Renderer = require('../../graphics.pipeline.renderer')
 local UI = require('../../ui')
 local Input = require('../../input.input')
+local TextFocus = require('../../ui.widgets.textFocus')
 local Modules = require('./modules')
 
--- A game scene host without the demonstration menu, tools or example behavior.
--- Scene scripts own content, systems and gameplay; the host owns engine resources.
+-- The scene host: it owns the engine resources of a scene (world, renderer, UI, input, audio, clock)
+-- and routes frames and events to the scene's lifecycle and to the installed modules. Scene scripts
+-- own content, systems and gameplay; everything optional (tools, pause menu, touch controls) is a
+-- module installed from a module list (see modules.lua).
+--
+-- A scene's state (what `create` returns) may implement `pointerpressed`, `pointermoved`,
+-- `pointerreleased` and `wheelmoved`; they run before the input system sees the event.
 local Host = {}
 require('./sceneCamera').install(Host)
 require('./frame').install(Host)
 
+-- The modules a scene gets when neither the runtime nor its conf names a list: the enabled
+-- plugins' modules (devTools) and the Stats/Console overlay. A conf lists `modules = { ... }` to
+-- replace it.
+local DEFAULT_MODULES = { '@plugins', 'source.engine.debug.console.overlay' }
+
+local BACKENDS = { jolt = true, oimo = true, auto = true }
+
 function Host.new(manager, package, options)
+    options = options or {}
+    assert(
+        options.physicsBackend == nil or BACKENDS[options.physicsBackend],
+        'Scene physicsBackend must be jolt, oimo or auto'
+    )
     return setmetatable({
         manager = manager,
         data = manager.data,
@@ -23,8 +41,7 @@ function Host.new(manager, package, options)
         time = SceneTime.new(),
         showStats = false,
         focused = true,
-        runtime = 'standalone',
-        options = options or {},
+        options = options,
         statsHelp = 'F3: toggle Stats',
     }, Host)
 end
@@ -56,10 +73,16 @@ function Host:load()
     self.renderer = not prefab and Renderer.new(self.resources) or nil
     self._ui = UI.new(1280, 720, self.resources):bindWorld(self.world)
     self._ui.parent = self.world._node
-    self._ui.layoutMode = 'Viewport'
+    -- A scene authored against a reference size (`uiReference = { 1280, 720 }`) is laid out in a
+    -- fitted frame and converted to viewport fractions after `created`; the default is the viewport.
+    local reference = self:uiReference()
+    self._ui.layoutMode = reference and 'Fit' or 'Viewport'
     self.input = Input.new(self)
     self.systems = Systems.new(self)
-    Modules.install(self, not prefab and (self.options.modules or { '@plugins' }) or nil)
+    Modules.install(
+        self,
+        not prefab and (self.options.modules or self.settings.modules or DEFAULT_MODULES) or nil
+    )
     mark('World, renderer and UI')
     self.package:registerNodes(self.world, self.settings.nodes or {})
     require('source.engine.plugins').activateFor(self.world, self.settings.plugins)
@@ -83,8 +106,11 @@ function Host:load()
     mark('Scene create script')
     self:emit('created')
     if not prefab then
+        if reference then
+            self._ui:adaptReference(reference[1], reference[2])
+        end
         self:emit('ready')
-        self:emit('presentation')
+        self:preparePresentation()
     end
     self:resize(katsa.graphics.getDimensions())
     mark('Overlays and layout')
@@ -94,6 +120,27 @@ function Host:load()
 end
 
 Modules.extend(Host)
+
+-- The reference size the scene's UI was authored in, or nil for a viewport layout. The scene's
+-- own `uiReference` wins (false switches the project default off); a project supplies its default
+-- as `options.uiReference`.
+function Host:uiReference()
+    local reference = self.settings.uiReference
+    if reference == nil then
+        reference = self.options.uiReference
+    end
+    return reference or nil
+end
+
+-- Announces that the scene's content is built so modules can attach their UI ('presentation').
+-- The host does it after `create`; a scene whose private UI must come first calls it from `create`
+-- itself. Only the first call counts.
+function Host:preparePresentation()
+    if not self.presented then
+        self.presented = true
+        self:emit('presentation')
+    end
+end
 
 function Host:createPhysics2D(options, ui)
     return require('source.engine.scenes.runtime.physics2D').create(self, options, ui)
@@ -110,8 +157,11 @@ function Host:createPhysics3D(options)
     return self.physics3D
 end
 
+-- The scene's lifecycle: the first frames of every scene go through the same stages, timed by the
+-- profiler (`Input`, `Node/gameplay/physics update`, `Audio`, `Scene update`).
 function Host:update(dt, realDt)
-    local started = katsa.timer.getTime()
+    local profiler = self.manager.profiler
+    local updateStamp = profiler:begin() or (self.showStats and katsa.timer.getTime())
     local wallDt, focused = self:beginFrame(dt, realDt)
     if not focused then
         self.lifecycle.update(self.state, dt)
@@ -120,25 +170,67 @@ function Host:update(dt, realDt)
     -- The engine's own per-world clocks: the 3D world scales input and cameras itself.
     local worldDt = self.time:scaled(self.world._node)
     self:updateWallTime(wallDt, dt)
+    self:emit('update', realDt or worldDt)
+    local inputStamp = profiler:begin()
     self.input:update(self:consume('blocksInput') and 0 or worldDt)
+    profiler:finish('Input', inputStamp)
+    self:emit('beforeUpdate', dt)
+    local nodesStamp = profiler:begin()
     self.lifecycle.update(self.state, dt)
+    profiler:finish('Node/gameplay/physics update', nodesStamp)
     self._ui:updateCameras()
     self.world:updateCameras(worldDt)
+    self:emit('afterUpdate', dt)
     if self.camera then
         self.camera:update(katsa.graphics.getDimensions())
     end
+    local audioStamp = profiler:begin()
     self.audio:update(self.camera)
-    self:emit('update', wallDt)
-    self.updateMilliseconds = (katsa.timer.getTime() - started) * 1000
+    profiler:finish('Audio', audioStamp)
+    if updateStamp then
+        self.updateMilliseconds = (katsa.timer.getTime() - updateStamp) * 1000
+    end
+    profiler:finish('Scene update', updateStamp)
+end
+
+-- Frame statistics of the renderer, sampled into the profiler after a 3D frame.
+local function sampleRenderer(self)
+    local p, r = self.manager.profiler, self.renderer.stats
+    p:sample('Render prepare', r.cullingMilliseconds or 0)
+    p:sample('Occlusion culling', r.occlusionMilliseconds or 0)
+    p:sample('Light selection', r.lightSelectionMilliseconds or 0)
+    p:sample('Main submission', r.mainSubmissionMilliseconds or 0)
+    p:sample('Shadow build', r.shadowBuildMilliseconds or 0)
+    if self.world.particles then
+        p:sample('Particles simulation', self.world.particles.stats.updateMilliseconds or 0)
+        p:sample('Particles submission', self.world.particles.stats.drawMilliseconds or 0)
+    end
+    if self.physics3D then
+        p:sample('Physics solver', self.physics3D.stats.solverMilliseconds or 0)
+    end
 end
 
 function Host:draw()
-    if self.world.activeCamera then
+    local rendered = self.world.activeCamera ~= nil
+    if rendered then
         self.renderer:draw(self.world, self.camera, self.time.elapsed)
         self._ui.backgroundCanvas = self.renderer.canvas
+        -- Shader2D scene hints (depth, velocity, layer passes) read the renderer that drew the 3D.
         self._ui.backgroundRenderer = self.renderer
+        if self.pendingShadowProbe then
+            self.pendingShadowProbe = nil
+            self.shadowProbe = require('source.engine.graphics.debug.shadowProbe').measure(
+                self.renderer,
+                self.world,
+                self.camera,
+                self.time.elapsed,
+                3
+            )
+        end
     else
-        katsa.graphics.clear(0.03, 0.04, 0.06, 1)
+        -- A scene can set `clearColor` (alpha 0 shows the desktop through a transparent window).
+        local clear = self.clearColor or { 0.03, 0.04, 0.06, 1 }
+        katsa.graphics.clear(clear[1], clear[2], clear[3], clear[4])
         self._ui.backgroundCanvas = nil
         self._ui.backgroundRenderer = nil
     end
@@ -146,12 +238,22 @@ function Host:draw()
         self.lifecycle.draw(self.state)
     end
     self:emit('beforeUI')
-    local started = katsa.timer.getTime()
+    if rendered then
+        self.input:draw()
+    end
+    local profiler = self.manager.profiler
+    local uiStamp = profiler:begin() or (self.showStats and katsa.timer.getTime())
     self._ui:draw()
     self._paintRevision = self._ui.revision
     require('source.engine.graphics.debug.orientation').draw(self)
     self:emit('afterUI')
-    self.uiMilliseconds = (katsa.timer.getTime() - started) * 1000
+    if uiStamp then
+        self.uiMilliseconds = (katsa.timer.getTime() - uiStamp) * 1000
+    end
+    profiler:finish('Screen UI', uiStamp)
+    if rendered then
+        sampleRenderer(self)
+    end
 end
 
 -- A scene whose state has `canReuseWindowFrame()` (a static menu) lets the loop present the last
@@ -165,6 +267,12 @@ function Host:canReuseWindowFrame()
         and state:canReuseWindowFrame()
 end
 
+function Host:enter()
+    if self.camera then
+        self.camera:update(katsa.graphics.getDimensions())
+    end
+end
+
 function Host:resize(width, height)
     self._ui:fit(width, height)
     if self.camera then
@@ -173,10 +281,20 @@ function Host:resize(width, height)
     self:emit('resize', width, height)
 end
 
+-- The scene state's own handler for an event, when it has one.
+local function stateHook(self, name, ...)
+    local state = self.state
+    local hook = state and state[name]
+    if hook then
+        return hook(state, ...)
+    end
+end
+
 function Host:pointerpressed(id, x, y)
     if self:consume('pointerpressed', id, x, y) then
         return
     end
+    stateHook(self, 'pointerpressed', id, x, y)
     self.input:press(id, x, y)
 end
 
@@ -184,11 +302,13 @@ function Host:pointermoved(id, x, y, dx, dy)
     if self:consume('pointermoved', id, x, y) then
         return
     end
+    stateHook(self, 'pointermoved', id, x, y, dx, dy)
     self.input:move(id, x, y, dx, dy)
 end
 
 function Host:pointerreleased(id, x, y)
     self:emit('pointerreleased', id, x, y)
+    stateHook(self, 'pointerreleased', id, x, y)
     self.input:release(id, x, y)
 end
 
@@ -198,12 +318,15 @@ function Host:pointercancelled(id)
 end
 
 function Host:keypressed(key)
-    -- Module hotkeys (devTools F1/F2/F4, Stats) come first, so a game action bound to the same
-    -- key never sees it.
-    if self:consume('keypressed', key) then
+    local menuKey = self.input.menuKey
+    -- The scene's own menu key goes straight to its input, before any tool or module sees it.
+    if menuKey and key == menuKey and not TextFocus.current then
+        self.input:keypressed(key)
         return
     end
-    if self.pauseMenu and self.pauseMenu:keypressed(key) then
+    -- Module hotkeys (devTools F1/F2/F4, the pause menu) come first, so a game action bound to the
+    -- same key never sees it.
+    if self:consume('keypressed', key) then
         return
     end
     if self.input:keypressed(key) then
@@ -228,12 +351,49 @@ function Host:mousebutton(button, down)
     self.input:mapMouseButton(button, down)
 end
 
+function Host:gamepadpressed(pad, button)
+    if not self:consume('gamepadpressed', pad, button) then
+        self.input:gamepadpressed(pad, button)
+    end
+end
+
+function Host:gamepadreleased(pad, button)
+    self.input:gamepadreleased(pad, button)
+end
+
 function Host:wheelmoved(x, y)
     if self:consume('wheelmoved', x, y) then
         return
     end
     self.input:mapWheel(x, y)
-    self._ui:wheel(katsa.mouse.getX(), katsa.mouse.getY(), y, x)
+    -- A scene with its own wheel handling (camera zoom) goes first, then the input controller.
+    if stateHook(self, 'wheelmoved', x, y) then
+        return
+    end
+    if self.input.wheelmoved and self.input:wheelmoved(x, y) then
+        return
+    end
+    if not self._ui:wheel(katsa.mouse.getX(), katsa.mouse.getY(), y, x) then
+        self:consume('wheelUnhandled', x, y)
+    end
+end
+
+function Host:pause()
+    self:emit('pause')
+    self.input:reset()
+    self.audio:pause()
+end
+
+function Host:resume()
+    self.audio:resume()
+end
+
+-- Leaving the scene: modules close their panels, input and audio stop, application time resets.
+function Host:exit()
+    self:emit('exit')
+    self.input:reset()
+    self.audio:stop()
+    self.manager.time:setScale(1)
 end
 
 function Host:release()
@@ -241,9 +401,6 @@ function Host:release()
         return
     end
     self.released = true
-    if self.pauseMenu then
-        self.pauseMenu:close()
-    end
     self:emit('release')
     Cleanup.run({
         function()

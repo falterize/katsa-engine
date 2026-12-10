@@ -25,7 +25,7 @@ function Tests:draw()
     self.host:update(1 / 60, 1 / 60)
     self.host:draw()
     local dir = os.getenv('KATSA_SHOT') or '/tmp'
-    local scene = self.host.instance or self.host.demo
+    local scene = self.host.instance or self.host.state
     if frame % 60 == 0 then
         local videos = scene and scene.videos or {}
         local parts = {}

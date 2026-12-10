@@ -395,7 +395,7 @@ local function notifyFocus(manager, scene, focused)
     if type(hook) ~= 'function' then
         return false
     end
-    local ok, err = pcall(hook, scene.state or scene.demo, focused)
+    local ok, err = pcall(hook, scene.state, focused)
     if not ok then
         manager.journal:record('Scene focus', err, nil, 'scene.focus')
     end

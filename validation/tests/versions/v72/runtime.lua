@@ -23,7 +23,7 @@ function T:update()
         return
     end
     self.done = true
-    local scene = assert(self.manager:switch(require('game.runtime.game').new, 'combined'))
+    local scene = assert(self.manager:switch(require('game.runtime.application').new, 'combined'))
     scene.world.environment.shadows.enabled = false
     scene.world.environment.debug.gizmos.enabled = false
     self:check(

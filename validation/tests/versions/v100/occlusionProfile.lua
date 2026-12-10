@@ -57,15 +57,15 @@ function T:draw()
         then
             katsa.math.setRandomSeed(384)
             math.randomseed(384)
-            local scene = assert(self.manager:switch(require('game.runtime.game').new, case[2]))
+            local scene = assert(self.manager:switch(require('game.runtime.application').new, case[2]))
             scene.showStats = false
             local env = scene.world.environment
             env.shadows.enabled = false
             env.debug.gizmos.enabled = false
             env.render.occlusionCulling = case[3]
             if case[4] == 'partial' then
-                scene.demo.partialPanel.visible = true
-                scene.demo.wall.size[1] = 80
+                scene.state.partialPanel.visible = true
+                scene.state.wall.size[1] = 80
             end
             local samples = {}
             for i = 1, 11 do
@@ -75,7 +75,7 @@ function T:draw()
             local memory = 0
             for frame = 1, 90 do
                 if case[4] == 'wall' then
-                    scene.demo.wall.position[1] = math.sin(frame / 30) * 180
+                    scene.state.wall.position[1] = math.sin(frame / 30) * 180
                 else
                     scene.camera.position[1] = x + math.sin(frame / 45) * 30
                     scene.camera.rotation[2] = yaw + math.sin(frame / 60) * 5

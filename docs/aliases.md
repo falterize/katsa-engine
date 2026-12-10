@@ -50,7 +50,7 @@ value-type API used by scenes and both backends) and the field names of `math/ve
 | ScrollFrame `length`, `automaticLength`, `contentHeight` | `canvasSize` (`list.canvasSize[4] = y`), `automaticCanvasSize = 'Y'` |
 | Camera3D `focalLength`, `Camera3D:syncLens`, `focalFromFov`, `fovFromFocal` | `fov` only; `camera.focal` is the derived pixel focal length |
 | `model:play(index)` and `legacyTrack` | `model.animator:load(index)` and `track:play()` |
-| `Game.new(manager, zone, sampleType, options)` sample type and `prepareSample` | `Game.new(manager, zone, options)` |
+| `Game.new(manager, zone, sampleType, options)` sample type and `prepareSample` | `Application.new(manager, zone, options)` |
 | Ramp stop RGBA colours | `colorStops` with an RGB `color` and `transparency` |
 | `ui:font(size)` (logical-unit font) | `ui:rasterFont(size)` and its returned scale; the orientation overlay uses it |
 | `katsa.data.encode/decode/decompress/pack` `container` argument | `katsa.data.encode('hex', data)` |

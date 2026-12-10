@@ -18,7 +18,7 @@ function Test:check(ok, message)
 end
 
 function Test:load(zone)
-    local scene, err = self.manager:switch(require('game.runtime.game').new, zone)
+    local scene, err = self.manager:switch(require('game.runtime.application').new, zone)
     assert(scene, err)
     self.scene = scene
     scene:update(0.016, 0.016)
@@ -49,7 +49,7 @@ function Test:update()
         katsa.window.setMode(960, 540, { vsync = 0, stencil = 8, depth = 24 })
         local scene = self:load('animationLab')
         local ramp =
-            scene.world:create('Ramp', { mode = 'Animated', playbackTime = 0.2 }, scene.demo.body)
+            scene.world:create('Ramp', { mode = 'Animated', playbackTime = 0.2 }, scene.state.body)
         self:check(
             ramp.application == nil and ramp.propertySchema.application == nil,
             'Applications removed from public Ramp API'
@@ -80,7 +80,7 @@ function Test:update()
         self.ramp:addGoal('position', goal):play()
         scene.world:updateNodes(0.2)
         self:check(
-            math.abs(scene.demo.body.position[1] - 9) < 1e-3,
+            math.abs(scene.state.body.position[1] - 9) < 1e-3,
             'Added multi-component goal plays through Tween'
         )
         scene.workspace:select(self.ramp)
@@ -155,7 +155,7 @@ function Test:update()
         self.capture = 'ui'
     elseif self.frame == 4 then
         local scene = self:load('shaderLab')
-        local demo = scene.demo
+        local demo = scene.state
         demo.default.enabled = true
         demo.wave.enabled = true
         demo.pixel3D.enabled = true
@@ -172,25 +172,25 @@ function Test:update()
     elseif self.frame == 5 then
         local scene = self.scene
         self:check(
-            scene.demo.preview._world.renderer.stats.objects > 0,
+            scene.state.preview._world.renderer.stats.objects > 0,
             'Processed viewport renders its own 3D world'
         )
-        scene.demo.preset = 'Both'
-        scene.demo:sync()
+        scene.state.preset = 'Both'
+        scene.state:sync()
         scene.showStats = true
         scene:update(0.016, 0.016)
-        scene.demo.default.enabled = false
-        scene.demo.wave.enabled = false
-        scene.demo.pixel3D.enabled = false
+        scene.state.default.enabled = false
+        scene.state.wave.enabled = false
+        scene.state.pixel3D.enabled = false
         self.capture = 'stats'
     elseif self.frame == 6 then
         local scene = self:load('particles')
         self:check(
-            scene.demo.emitter.lifetimeRamp:isLifetime(),
+            scene.state.emitter.lifetimeRamp:isLifetime(),
             'Particle lifetime Ramp is inferred from its owner'
         )
         local candidates =
-            require('source.engine.animation.ramp.rampGoals').candidates(scene.demo.emitter.lifetimeRamp)
+            require('source.engine.animation.ramp.rampGoals').candidates(scene.state.emitter.lifetimeRamp)
         self:check(
             #candidates == 4,
             'Lifetime Goals exposes size, color, transparency and rotation'
@@ -199,11 +199,11 @@ function Test:update()
     elseif self.frame == 7 then
         katsa.window.setMode(400, 760, { vsync = 0, stencil = 8, depth = 24 })
         local scene = self:load('shaderLab')
-        scene.demo.preset = 'CRT'
-        scene.demo:sync()
+        scene.state.preset = 'CRT'
+        scene.state:sync()
         scene:update(0.016, 0.016)
         self:check(
-            scene.demo.pixel._width > 0 and scene.demo.pixel._height > 0,
+            scene.state.pixel._width > 0 and scene.state.pixel._height > 0,
             'Portrait showcase retains positive comparison viewport sizes'
         )
         self.capture = 'portrait'

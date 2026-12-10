@@ -63,7 +63,7 @@ function Runtime:update()
             size[2],
             { resizable = true, depth = 24, stencil = 8, highdpi = true, vsync = 0 }
         )
-        self.scene = self.manager:switch(require('game.runtime.game').new, zone)
+        self.scene = self.manager:switch(require('game.runtime.application').new, zone)
     elseif self.frame % 3 == 0 then
         local scene = self.scene
         local ui = scene.root:find('World3D/World2D')
@@ -126,7 +126,7 @@ function Runtime:update()
             )
         end
         if scene.zone == 'surfaceGallery' then
-            local decal = scene.demo.litter
+            local decal = scene.state.litter
             local before = decal.worldWidth
             decal.size = { 0.4, 0, 0.4, 0 }
             decal:update(scene.world, scene.camera)
@@ -140,9 +140,9 @@ function Runtime:update()
             end
         end
         if scene.zone == 'uiGallery' then
-            ws:select(scene.demo.button)
+            ws:select(scene.state.button)
             local fields =
-                require('source.engine.editor.inspectors.properties').list(scene.demo.button)
+                require('source.engine.editor.inspectors.properties').list(scene.state.button)
             for _, field in ipairs(fields) do
                 assert(not ({
                     width = true,
@@ -153,7 +153,7 @@ function Runtime:update()
                     color = true,
                 })[field.key], 'Legacy UI inspector field')
             end
-            self:check(#scene.demo.button.position == 4, 'Inspector UI coordinate schema')
+            self:check(#scene.state.button.position == 4, 'Inspector UI coordinate schema')
         end
         if self.index == 15 or self.index == 16 or self.index == 21 or self.index == 46 then
             katsa.graphics.captureScreenshot(function(img)

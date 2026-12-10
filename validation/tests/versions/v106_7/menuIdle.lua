@@ -156,8 +156,8 @@ function Tests.run(tester)
         not menu:canReuseWindowFrame(),
         'Resizing invalidates the previous Menu presentation'
     )
-    local game = assert(tester.manager:switch(require('game.runtime.game').new, 'original'))
-    tester:check(not game.canReuseWindowFrame, 'Gameplay does not opt into Menu idle pacing')
+    local game = assert(tester.manager:switch(require('game.runtime.application').new, 'original'))
+    tester:check(not game:canReuseWindowFrame(), 'Gameplay does not opt into Menu idle pacing')
     menu = assert(tester.manager:switch(Application.new, 'menu'))
     tester:check(
         not menu:canReuseWindowFrame(),

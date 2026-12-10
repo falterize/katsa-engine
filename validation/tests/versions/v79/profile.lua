@@ -20,7 +20,7 @@ function T:draw()
     )
     local rows = {}
     for _, zone in ipairs({ 'occlusion', 'combined' }) do
-        local scene = self.manager:switch(require('game.runtime.game').new, zone)
+        local scene = self.manager:switch(require('game.runtime.application').new, zone)
         local renderer, world, camera = scene.renderer, scene.world, scene.camera
         local environment = world.environment
         environment.debug.gizmos.enabled = false
@@ -106,7 +106,7 @@ function T:draw()
                         camera.rotation[2] = baseYaw
                             + ((motion == 'Camera' or motion == 'All') and math.sin(t) * 15 or 0)
                         if zone == 'occlusion' then
-                            scene.demo.wall.position[1] = (motion == 'All')
+                            scene.state.wall.position[1] = (motion == 'All')
                                     and math.sin(t * 2) * 150
                                 or 0
                             cube.position[2] = cubeY

@@ -26,7 +26,7 @@ function Runtime:update(dt)
     local ws = scene.workspace
     local ui = scene.root:find('World3D/World2D')
     if scene.zone == 'uiGallery' then
-        for _, node in ipairs(scene.demo.root:getDescendants()) do
+        for _, node in ipairs(scene.state.root:getDescendants()) do
             if node.modifier then
                 ws:select(node)
                 self:check(
@@ -88,7 +88,7 @@ function Runtime:update(dt)
         end
     elseif scene.zone == 'physics' or scene.zone == 'collisionModels' then
         self:check(
-            #scene.demo.toolbar.children >= 3,
+            #scene.state.toolbar.children >= 3,
             'Lab panel contains real controls and explanatory content'
         )
         local mesh = scene.world.objects[2]
@@ -131,8 +131,8 @@ function Runtime:update(dt)
                 end
             end
         end
-        local panel = scene.demo.toolbar
-        local toggle = scene.demo.toolbarToggle
+        local panel = scene.state.toolbar
+        local toggle = scene.state.toolbarToggle
         -- When a scene module presents the controls in its own window (the `controlPanel` hook)
         -- the engine panel and its toggle are hidden; the toggle is only exercised otherwise.
         if toggle.visible then
@@ -147,9 +147,9 @@ function Runtime:update(dt)
             self:check(panel.visible, 'Lab toggle expands content')
         end
     elseif scene.zone == 'collisionBox' then
-        scene.demo.focusButton:press()
+        scene.state.focusButton:press()
         scene.renderer:prepare(scene.world, scene.camera, scene.time.elapsed)
-        local board = scene.demo.board
+        local board = scene.state.board
         self:check(
             board.sizeMode == 'World3D'
                 and board.screenX - board.screenWidth * 0.5 >= 0
@@ -157,7 +157,7 @@ function Runtime:update(dt)
             'Collision controls remain world-sized and can be focused in portrait'
         )
     elseif scene.zone == 'surfaceGallery' then
-        ws:select(scene.demo.attachmentBoard)
+        ws:select(scene.state.attachmentBoard)
         for _, field in ipairs(ws.fields) do
             if field.key == 'adornee' then
                 ws:openPopup(field)
@@ -169,10 +169,10 @@ function Runtime:update(dt)
             end
         end
         self:check(
-            scene.demo.attachmentBoard.adornee == scene.demo.attachment,
+            scene.state.attachmentBoard.adornee == scene.state.attachment,
             'Moving example uses an independent Attachment3D support'
         )
-        local board = scene.demo.attachmentBoard
+        local board = scene.state.attachmentBoard
         local p = board.worldPosition
         scene.camera.position = { p[1], p[2], p[3] - 140 }
         scene.camera.rotation = { 0, 0, 0 }
@@ -180,13 +180,13 @@ function Runtime:update(dt)
         local wx, wy, wz =
             require('source.engine.math.math3d').transform(board.matrix, 0, 0.5 - 74 / 180, 0)
         local x, y = scene.camera:project({ wx, wy, wz })
-        local old = scene.demo.attachmentClicks
+        local old = scene.state.attachmentClicks
         scene.input:press('mouse', x, y)
         scene.input:release('mouse', x, y)
         scene.input:press('touch-probe', x, y)
         scene.input:release('touch-probe', x, y)
         self:check(
-            scene.demo.attachmentClicks == old + 2,
+            scene.state.attachmentClicks == old + 2,
             'Moving Attachment3D BillboardUI accepts mouse and touch through scene input'
         )
     end

@@ -50,14 +50,14 @@ function T:update()
     end
     local zone = zones[self.frame]
     if zone then
-        local scene, err = self.manager:switch(require('game.runtime.game').new, zone)
+        local scene, err = self.manager:switch(require('game.runtime.application').new, zone)
         assert(scene, err)
         self.scene = scene
         scene:update(0.02, 0.02)
         self:check(#self.manager.journal.entries == 0, 'Scene loads and updates: ' .. zone)
         if zone == 'modelLab' then
-            local mesh = scene.demo.multi.objects[1]
-            local a = scene.demo.appearance
+            local mesh = scene.state.multi.objects[1]
+            local a = scene.state.appearance
             self:check(
                 mesh._imageSource == nil and mesh.texture == nil,
                 'Mesh has no direct image source'

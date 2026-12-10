@@ -76,10 +76,9 @@ It calls UI construction explicitly in `create`, then dispatches the existing
 general, 3D and 2D update hooks. Disable `simulation` there to stop that system;
 the host does not secretly step physics or nodes a second time.
 
-The standalone host owns world, renderer, camera, UI, input routing, audio and
-resource teardown. Scene state owns gameplay. It is selected by
-`runtime = 'standalone'` and is also available for direct scene previews in the
-example collection:
+The scene host owns world, renderer, camera, UI, input routing, audio and
+resource teardown. Scene state owns gameplay. Every scene, in a generated game and in the
+example collection, runs on it; a scene's conf can give it its own `modules` list:
 
 ```text
 katsa . --scene starterGame
@@ -161,13 +160,14 @@ Generator-only resources live in `tools/project/templates/game`, not a root
 metadata and the generated game's README. Scene code comes from the canonical
 Starter folder; no second engine loop or copy of the scene is stored there.
 
-## Scene runtime selection
+## Scene modules
 
-In the example collection, `runtime = 'standalone'` selects the reusable engine
-scene host: world, camera, renderer, UI, input, audio and lifecycle only. It does
-not attach demonstration pause or navigation behavior; the tool bar is the `devTools` plugin. When runtime is
-omitted, the collection uses its existing demonstration host. This field does not choose LuaJIT,
-physics backend or frame rate. Generated games use the standalone host directly.
+All scenes run on the engine's scene host (`source/engine/scenes/runtime/host.lua`). What a scene
+gets beyond world, camera, renderer, UI, input, audio and lifecycle is a module list: the example
+project passes its own (`game/runtime/modules.lua`: touch controls, free camera, pause menu, the
+`devTools` plugin and the Console overlay), a scene's `modules = { ... }` replaces it (the menu,
+the node catalog and the starter scene use a short one), and a project that names none gets the
+engine default. There is no `runtime` setting any more. Generated games use the default.
 
 <!-- book:nav -->
 ---

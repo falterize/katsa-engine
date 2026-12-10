@@ -13,7 +13,7 @@ function Tests:update() end
 -- Drives a car at a wall for `seconds` (heading in degrees); returns the highest chassis height
 -- above its start and the distance to the wall at the end.
 function Tests:crash(dents, seconds, heading, corner)
-    local Session = getmetatable(self.host.demo).__index
+    local Session = getmetatable(self.host.state).__index
     local world = self.host.world
     local spawn = { -12, -40 }
     local ground = self.host.package:require('scripts.game.arena').ground

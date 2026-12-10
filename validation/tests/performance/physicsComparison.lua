@@ -1,4 +1,4 @@
-local Game = require('game.runtime.game')
+local Game = require('game.runtime.application')
 local FrameTimes = require('source.engine.debug.profile.statistics.frameTimes')
 local Json = require('vendor.json')
 

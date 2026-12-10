@@ -40,11 +40,11 @@ function Tests:draw()
             katsa.graphics.newCanvas(katsa.graphics.getWidth(), katsa.graphics.getHeight())
         return
     end
-    local lab = self.host.instance or self.host.demo
+    local lab = self.host.instance or self.host.state
     local g = katsa.graphics
     local function render(changing)
-        if changing and self.host.demo and self.host.demo.status then
-            self.host.demo.status.text = 'frame ' .. frame
+        if changing and self.host.state and self.host.state.status then
+            self.host.state.status.text = 'frame ' .. frame
         end
         self.host:update(1 / 60, 1 / 60)
         g.setCanvas(self.canvas)

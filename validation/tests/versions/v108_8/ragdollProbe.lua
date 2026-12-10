@@ -20,9 +20,9 @@ function Tests:draw()
     for _ = 1, 30 do
         scene:update(1 / 60, 1 / 60)
     end
-    local ragdoll = scene.demo.ragdoll
-    local body = scene.demo.player.body.node
-    scene.demo.player.body:setVelocity({ 0, 0, tonumber(os.getenv('SPEED') or 9) })
+    local ragdoll = scene.state.ragdoll
+    local body = scene.state.player.body.node
+    scene.state.player.body:setVelocity({ 0, 0, tonumber(os.getenv('SPEED') or 9) })
     ragdoll:toggle()
     local names = {
         'Hips',

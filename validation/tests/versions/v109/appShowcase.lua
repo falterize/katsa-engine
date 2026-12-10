@@ -43,7 +43,7 @@ end
 
 function Module.run(self)
     timeline(self)
-    local scene, err = self.manager:switch(require('game.runtime.game').new, 'appShowcase')
+    local scene, err = self.manager:switch(require('game.runtime.application').new, 'appShowcase')
     assert(scene, err)
     local state = scene.state or scene.package.instance
     local quits = 0

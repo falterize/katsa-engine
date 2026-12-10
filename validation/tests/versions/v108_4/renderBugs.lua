@@ -64,7 +64,7 @@ function Tests:draw()
         open(self, phase == 1 and 'graphicsLab' or phase == 2 and 'particles' or 'objects')
         if phase == 2 then
             self.host.world.environment.shadows.enabled = true
-            for _, emitter in ipairs(self.host.demo.emitters or {}) do
+            for _, emitter in ipairs(self.host.state.emitters or {}) do
                 emitter.castShadow, emitter.receiveShadow = true, true
             end
         end

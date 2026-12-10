@@ -1,6 +1,6 @@
 local Previous = require('validation.tests.versions.v106_4.runtime')
 local Application = require('game.runtime.application')
-local Game = require('game.runtime.game')
+local Game = require('game.runtime.application')
 local Package = require('source.engine.scenes.package')
 local Layout = require('source.engine.scenes.package.layout')
 local Nodes = require('source.engine.nodes')
@@ -71,7 +71,7 @@ function Tests:systems()
     }) do
         local scene, message = self.manager:switch(Application.new, fixtures .. suffix)
         self:check(scene ~= nil, 'Modern package starts: ' .. suffix .. ' ' .. tostring(message))
-        local state, systems = scene.demo, scene.systems
+        local state, systems = scene.state, scene.systems
         self:check(#systems.ordered == 5, 'main.lua discovers every system module once')
         self:check(
             state.zeta.starts == 1 and state.alpha.starts == 1 and state.disabled.starts == 0,

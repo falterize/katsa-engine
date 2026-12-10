@@ -36,7 +36,7 @@ function Tests:draw()
     self.host:update(1 / 60, 1 / 60)
     self.host:draw()
     local step = STEPS[self.frame]
-    local lab = self.host.demo or self.host:getScene().demo
+    local lab = self.host.state or self.host:getScene().state
     if type(step) == 'function' then
         step(lab)
     elseif step == 'end' then

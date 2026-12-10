@@ -19,7 +19,7 @@ end
 
 function T:load(zone)
     local start = katsa.timer.getTime()
-    local scene, err = self.manager:switch(require('game.runtime.game').new, zone)
+    local scene, err = self.manager:switch(require('game.runtime.application').new, zone)
     assert(scene, err)
     self.scene = scene
     scene:update(0.02, 0.02)
@@ -69,7 +69,7 @@ function T:update()
         r:release()
         collectgarbage()
         local scene = self:load('modelLab')
-        local multi = scene.demo.multi
+        local multi = scene.state.multi
         self:check(
             multi.animator == nil and multi.controller == nil,
             'Static model creates no Animator or controller'
@@ -84,8 +84,8 @@ function T:update()
             'Imported triangle also preserves its mesh node identity'
         )
         self:check(
-            scene.demo.model.packed
-                and rawget(scene.demo.model.objects[1].geometry, 'vertices') == nil,
+            scene.state.model.packed
+                and rawget(scene.state.model.objects[1].geometry, 'vertices') == nil,
             'Rig scene uses cached palettes/envelopes without CPU geometry expansion'
         )
         local mesh = multi.objects[1]
@@ -96,8 +96,8 @@ function T:update()
             math.abs(mesh._renderOpacity - 0.3) < 1e-6 and mesh.transparency == 0.4,
             'Node3D transparency multiplies child alpha without overwriting it'
         )
-        if scene.demo.appearance then
-            scene.demo.appearance:destroy()
+        if scene.state.appearance then
+            scene.state.appearance:destroy()
         end
         local appearance = scene.world:create('SurfaceAppearance3D', {
             normalMap = 'assets/textures/materials/normal.png',
@@ -129,16 +129,16 @@ function T:update()
         scene:update(0.02, 0.02)
         self.capture = 'surface'
     elseif self.frame == 2 then
-        local mesh = self.scene.demo.multi.objects[1]
+        local mesh = self.scene.state.multi.objects[1]
         self:check(
             mesh._surfaceAppearance.normalMap ~= '' and self.scene.renderer.stats.objects > 0,
             'Surface normal/roughness/metal/emission shaders render'
         )
-        self.scene.demo.multi.root.transparency = 1
+        self.scene.state.multi.root.transparency = 1
         self.scene:update(0.02, 0.02)
-        self.scene.world:updateObject(self.scene.demo.multi.objects[1])
+        self.scene.world:updateObject(self.scene.state.multi.objects[1])
         self:check(
-            self.scene.demo.multi.objects[1]._renderOpacity == 0,
+            self.scene.state.multi.objects[1]._renderOpacity == 0,
             'Fully transparent group removes its visible mesh contribution'
         )
     elseif self.frame == 3 then

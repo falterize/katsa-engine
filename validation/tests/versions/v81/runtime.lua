@@ -27,7 +27,7 @@ function T:draw()
     self.done = true
     katsa.window.setMode(640, 360, { vsync = 0, depth = 24, stencil = 8 })
     local Opacity = require('source.engine.graphics.materials.opacity')
-    local scene = self.manager:switch(require('game.runtime.game').new, 'occlusion')
+    local scene = self.manager:switch(require('game.runtime.application').new, 'occlusion')
     local world, renderer, camera = scene.world, scene.renderer, scene.camera
     world.environment.render.frameCache = false
     world.environment.shadows.enabled = false
@@ -98,7 +98,7 @@ function T:draw()
         image:release()
         return bytes
     end
-    scene.demo.wall.visible = false
+    scene.state.wall.visible = false
     local most = 0
     for i = 1, 3 do
         camera.position, camera.rotation = { -6 + (i - 1) * 12, 5, -10 }, { 0, (i - 1) * 8, 0 }
@@ -163,7 +163,7 @@ function T:draw()
         'Identical masks share a draw mesh'
     )
     Masks.release(state)
-    scene = self.manager:switch(require('game.runtime.game').new, 'combined')
+    scene = self.manager:switch(require('game.runtime.application').new, 'combined')
     world, renderer, camera = scene.world, scene.renderer, scene.camera
     world.environment.render.frameCache = false
     world.environment.shadows.sourceFadeSeconds = 0

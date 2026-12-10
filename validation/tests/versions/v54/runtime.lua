@@ -27,7 +27,7 @@ function R:update(dt)
             katsa.event.quit()
             return
         end
-        self.scene = self.manager:switch(require('game.runtime.game').new, name)
+        self.scene = self.manager:switch(require('game.runtime.application').new, name)
         if name == 'physics' then
             self.scene.workspace:toggle(true)
             self.scene.workspace:update(0.3)
@@ -44,7 +44,7 @@ function R:update(dt)
                 'Group editor switches to a populated table view'
             )
         elseif name == 'nightPlayer' then
-            self.scene.world:setCamera(self.scene.demo.third, 0.2)
+            self.scene.world:setCamera(self.scene.state.third, 0.2)
             local old = self.scene.camera
             local p = { old.position[1], old.position[2], old.position[3] }
             local debug = require('source.engine.cameras.debugCamera')
