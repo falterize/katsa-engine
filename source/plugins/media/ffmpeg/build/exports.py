@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prints a .def file exporting exactly the FFmpeg functions that source/plugins/ffmpeg/binding/libav.lua
+"""Prints a .def file exporting exactly the FFmpeg functions that source/plugins/media/ffmpeg/binding/libav.lua
 declares, so ffmpeg_merged.dll can drop everything else (see .github/workflows/ffmpeg.yml)."""
 import pathlib
 import re

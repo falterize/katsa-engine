@@ -1,6 +1,6 @@
 -- IK plugin: quaternion helpers, bone pose access, the four solvers, influence blending,
 -- modifier ordering and the Animator hook (fake rigs for exact maths, xbot for integration).
-local Quat = require('source.plugins.ik.core.quat')
+local Quat = require('source.plugins.animation.ik.core.quat')
 local IK = require('source.engine.plugins').require('ik')
 
 local Module = {}

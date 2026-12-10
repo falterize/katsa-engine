@@ -29,7 +29,7 @@ function Module.run(self)
         kinds.drawCells == 'boolean' and kinds.drawDistance == 'number',
         'Debug settings have editable kinds'
     )
-    local Debug = require('source.plugins.pathfinding').Debug
+    local Debug = require('source.plugins.world.pathfinding').Debug
     Debug.setRoute(world, 'bot1', { points = { { 0, 0, 0 } } })
     Debug.setRoute(world, 'bot2', { points = { { 1, 0, 1 } } })
     local count = 0

@@ -1,6 +1,6 @@
 -- Ads plugin: provider selection, mock rewarded flow, and unavailable native bridges.
 return function(T)
-    local Ads = require('source.plugins.ads')
+    local Ads = require('source.plugins.services.ads')
     Ads.configure({ provider = 'mock', mockDuration = 0.5 })
     T.check(not Ads.isRewardedReady(), 'ads: nothing is ready before loading')
     local result = {}

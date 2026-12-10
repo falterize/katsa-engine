@@ -1,7 +1,7 @@
 -- InverseKinematics3D node: type-dependent inspector fields, bone lists, solving through the
 -- model's Animator, plus the Jacobian, Spline and FK solvers on exact fake rigs.
 local IK = require('source.engine.plugins').require('ik')
-local Quat = require('source.plugins.ik.core.quat')
+local Quat = require('source.plugins.animation.ik.core.quat')
 local Schema = require('source.engine.editor.inspectors.schema')
 
 local Module = {}

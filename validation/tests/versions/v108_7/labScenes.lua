@@ -154,7 +154,7 @@ function Module.run(self)
     -- The node catalog lists plugin nodes in their own tab and filters by search text.
     window, scene, hosted = open('nodeCatalog', 800, 700)
     scene:step(0.05)
-    local catalog = hosted
+    local catalog = hosted.state
     catalog.tab = 'Plugins'
     catalog:refill()
     local link = false

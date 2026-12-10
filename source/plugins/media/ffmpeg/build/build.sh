@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Builds ffmpeg_merged.dll for Windows x64: FFmpeg + dav1d statically merged into ONE DLL that
-# exports only the functions source/plugins/ffmpeg/binding/libav.lua declares (exports.py).
+# exports only the functions source/plugins/media/ffmpeg/binding/libav.lua declares (exports.py).
 #
 # Needs a Linux (or WSL) shell with: mingw-w64, nasm, meson, ninja, make, curl, xz, python3.
-#   source/plugins/ffmpeg/build/build.sh <output-dir> [patented]
+#   source/plugins/media/ffmpeg/build/build.sh <output-dir> [patented]
 #
 # By default only royalty-free decoders are built (VP8, VP9, AV1 via dav1d, Theora; Vorbis, Opus,
 # FLAC, MP3). `patented` adds H.264, H.265, MPEG-4, MPEG-2 and AAC. The result is LGPL: keep

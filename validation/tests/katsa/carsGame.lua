@@ -9,7 +9,7 @@ return function(T)
     katsa = katsa or require('source.katsa')
     local GameServer = load('multiplayerCars', 'scene.server.scripts.gameServer')
     local GameClient = load('multiplayerCars', 'scene.scripts.game.gameClient')
-    local Ads = require('source.plugins.ads')
+    local Ads = require('source.plugins.services.ads')
     Ads.configure({ provider = 'mock', mockDuration = 0.1 })
     Ads.load()
 

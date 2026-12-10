@@ -102,7 +102,7 @@ python tools\native\build.py windows
 
 Результат в `build\native\windows\`: `katsa_native.dll`, `katsa_box2d.dll`, `katsa_net.dll` и
 `katsa_threads.dll`. `katsa_video.dll` — встроенный декодер видео. DLL FFmpeg плагина `ffmpeg` здесь не
-собирается: она живёт в плагине (`source/plugins/ffmpeg/native/`), как у ImGui. Предупреждение от `stb_vorbis`
+собирается: она живёт в плагине (`source/plugins/media/ffmpeg/native/`), как у ImGui. Предупреждение от `stb_vorbis`
 безвредно. Чтобы пересобрать только некоторые, назовите их: `python tools\native\build.py windows net threads`
 ([справочник](#buildpy-reference)).
 

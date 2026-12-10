@@ -14,7 +14,7 @@ function Module.run(self)
     self:check(found.group == nil and found.deeper == nil, 'A group folder is not a plugin')
     local names = Plugins.names()
     self:check(
-        Plugins.module('imgui') == 'source.plugins.imgui' and #names >= 8,
+        Plugins.module('imgui') == 'source.plugins.tools.imgui' and #names >= 8,
         'The real plugins are still found with their module names'
     )
     local ok, message = pcall(function()

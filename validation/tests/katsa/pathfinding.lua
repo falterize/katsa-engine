@@ -1,5 +1,5 @@
 -- Pathfinding plugin: grid and graph A*, smoothing, weights, limits and path following.
-local P = require('source.plugins.pathfinding')
+local P = require('source.plugins.world.pathfinding')
 local SQRT2 = math.sqrt(2)
 
 local function near(a, b)

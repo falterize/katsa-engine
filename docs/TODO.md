@@ -196,8 +196,8 @@ Goal: make `layout()` nearly free when nothing changed.
     - `source/katsa/notification/android.lua`
     - `source/katsa/platform/headlessEgl.lua`
     - `source/katsa/thread/worker.lua`
-    - `source/plugins/ffmpeg/binding/libav.lua`
-    - `source/plugins/ffmpeg/decoder.lua`
+    - `source/plugins/media/ffmpeg/binding/libav.lua`
+    - `source/plugins/media/ffmpeg/decoder.lua`
 
 - **mediaDevices on real hardware** (2026-12-09): the plugin is done and tested on test devices; still to try on real machines: microphone switching on Windows, the V4L2 webcam on Linux (YUYV and Motion-JPEG), permission prompts. Webcam backends for Windows (Media Foundation) and macOS (AVFoundation) do not exist yet; `getWebcams()` is empty there.
 

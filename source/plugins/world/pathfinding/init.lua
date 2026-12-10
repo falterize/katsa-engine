@@ -9,12 +9,12 @@
 -- NavMesh = baked polygon mesh with straight paths, dynamic obstacles and crowds (navmesh/).
 -- Layered = several floors joined by portals (ramps), with 3D routes; see layered.lua.
 return {
-    Grid = require('source.plugins.pathfinding.search.grid'),
-    Graph = require('source.plugins.pathfinding.search.graph'),
-    Layered = require('source.plugins.pathfinding.search.layered'),
-    NavMesh = require('source.plugins.pathfinding.navmesh'),
-    Path = require('source.plugins.pathfinding.search.path'),
-    Debug = require('source.plugins.pathfinding.debug'),
-    AStar = require('source.plugins.pathfinding.search.astar'),
-    RemotePlanner = require('source.plugins.pathfinding.remote'),
+    Grid = require('source.plugins.world.pathfinding.search.grid'),
+    Graph = require('source.plugins.world.pathfinding.search.graph'),
+    Layered = require('source.plugins.world.pathfinding.search.layered'),
+    NavMesh = require('source.plugins.world.pathfinding.navmesh'),
+    Path = require('source.plugins.world.pathfinding.search.path'),
+    Debug = require('source.plugins.world.pathfinding.debug'),
+    AStar = require('source.plugins.world.pathfinding.search.astar'),
+    RemotePlanner = require('source.plugins.world.pathfinding.remote'),
 }

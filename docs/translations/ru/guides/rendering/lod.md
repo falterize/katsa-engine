@@ -1,9 +1,9 @@
 # Уровни детализации: LODGroup
 
-Уровни детализации — это плагин `lod` (`source/plugins/lod`). Включите его в настройках сцены через
+Уровни детализации — это плагин `lod` (`source/plugins/world/lod`). Включите его в настройках сцены через
 `plugins = { lod = true }`; без него нет узла `LODGroup`, а файлы моделей не группируются.
 
-`LODGroup` (`source/plugins/lod/nodes/lodGroup.lua`) — это `Node3D`, который показывает **одного потомка за
+`LODGroup` (`source/plugins/world/lod/nodes/lodGroup.lua`) — это `Node3D`, который показывает **одного потомка за
 раз**. Потомки — это уровни по порядку: первый самый детальный (уровень 0), следующие грубее. Группа задаёт
 `visible` своих потомков, поэтому не давайте ей ничего другого для показа или скрытия. Скрытые уровни не
 рисуются и не отбрасывают тени.
@@ -144,7 +144,7 @@ world:loadModel('assets/models/forest.glb', {
 уровнем. Имя без суффикса LOD — отдельный меш, поэтому `Tree` и `Tree-col` остаются двумя разными мешами; чтобы
 сделать `Tree-col` уровнем 0 группы, напишите `Tree-lod0-col`.
 
-Созданные группы перечислены в `model.lodGroups`. Импортёр — `source/plugins/lod/autoLod.lua` (имена читает
+Созданные группы перечислены в `model.lodGroups`. Импортёр — `source/plugins/world/lod/autoLod.lua` (имена читает
 `import/modelNodes.lua` движка, общий с `autoCollision`); выбор уровня — простые функции в `select.lua`;
 перетекание, тени и билборд — `level.lua` и `billboard.lua` рядом.
 

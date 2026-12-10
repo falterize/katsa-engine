@@ -5,7 +5,7 @@ local Module = {}
 function Module.run(self)
     local Plugins = require('source.engine.plugins')
     local Devices = Plugins.require('mediaDevices')
-    local V4L2 = require('source.plugins.mediaDevices.webcam.backends.v4l2')
+    local V4L2 = require('source.plugins.media.mediaDevices.webcam.backends.v4l2')
 
     Devices.enableTestDevices(true)
     local names = Devices.getMicrophoneNames()

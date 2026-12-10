@@ -1,11 +1,11 @@
 # Плагины
 
-Плагин — необязательное дополнение, живущее в `source/plugins/<name>/`. Ядро движка никогда не
+Плагин — необязательное дополнение, живущее в `source/plugins/<группа>/<name>/` (группы — просто папки: `tools`, `media`, `animation`, `world`, `ui`, `services`). Ядро движка никогда не
 подключает плагин, поэтому сборка или игра, которая его не использует, ничего не платит и может не включать
 папку. Pathfinding и ads — поставляемые плагины; остальные дополнения следуют той же раскладке.
 
 ```text
-source/plugins/pathfinding/
+source/plugins/world/pathfinding/
   plugin.lua    manifest (see below)
   init.lua      entry; returns the plugin API
   nodes/        node types the plugin adds (one module per node)
@@ -122,7 +122,7 @@ return {
 `source/engine/nodes/core/extensions.lua`:
 
 ```lua
--- source/plugins/pathfinding/extensions/body3D.lua
+-- source/plugins/world/pathfinding/extensions/body3D.lua
 return {
     properties = {                        -- new settings, shown in the inspector with defaults
         navWalkable = { default = true, hint = 'NavMap3D baking takes this collider into account.' },
@@ -378,7 +378,7 @@ local walkable = map:bake()  -- one ray per cell; returns the number of walkable
 
 # Плагин Ads
 
-Нейтральная к провайдерам вознаграждаемая видеореклама (`source/plugins/ads`):
+Нейтральная к провайдерам вознаграждаемая видеореклама (`source/plugins/services/ads`):
 
 ```lua
 local Ads = Plugins.require('ads')

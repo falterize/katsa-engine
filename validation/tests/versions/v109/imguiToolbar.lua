@@ -4,7 +4,7 @@
 local Module = {}
 
 function Module.run(self)
-    local Toolbar = require('source.plugins.imgui.toolbar')
+    local Toolbar = require('source.plugins.tools.imgui.toolbar')
     local function frame(clicked)
         local log = {}
         local ig = setmetatable({
@@ -38,7 +38,7 @@ function Module.run(self)
             end,
             toggle = function() end,
             defer = function() end,
-        }, { __index = require('source.plugins.imgui.host') })
+        }, { __index = require('source.plugins.tools.imgui.host') })
         host:addToolbarItem({ id = 'b', label = 'Debug', order = 50, tool = 'debug' })
         host:addToolbarItem({
             id = 'a',

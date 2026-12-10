@@ -196,7 +196,7 @@ end
 -- The Controls window shows the translated text of nodes that have a `textKey`, although those
 -- nodes are hidden (never drawn) once their panel is mirrored.
 function Module.shownText(self)
-    local shown = require('source.plugins.imgui.controlPanels').shown
+    local shown = require('source.plugins.tools.imgui.controlPanels').shown
     local Localization = require('source.engine.localization')
     local original = Localization.get
     Localization.get = function()
@@ -239,7 +239,7 @@ function Module.run(self)
     local World = require('source.engine.world.world')
     local world = World.new(self.manager.resources:scope())
     require('source.engine.plugins').activate(world, { 'ffmpeg' })
-    local plugin = require('source.plugins.ffmpeg')
+    local plugin = require('source.plugins.media.ffmpeg')
     self:check(
         require('source.engine.plugins.extensions').get('videoDecoder', 'ffmpeg'),
         'The ffmpeg plugin adds its videoDecoder extension'

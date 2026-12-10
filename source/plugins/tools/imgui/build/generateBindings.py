@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Regenerates binding/cimgui.ffi.h, the LuaJIT cdef of the cimgui C API.
 
-Needs gcc. Run from anywhere: python3 source/plugins/imgui/build/generateBindings.py
+Needs gcc. Run from anywhere: python3 source/plugins/tools/imgui/build/generateBindings.py
 The preprocessor expands cimgui.h (structs and enums included) with small stub headers instead of
 the system ones, and the visibility attribute is stripped so ffi.cdef accepts the result.
 """

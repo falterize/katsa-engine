@@ -6,13 +6,13 @@
 --
 -- Order: the plugin's own binary in `native/<os>-<arch>/` (copied to a content-addressed cache in
 -- the save directory, because a library inside an archive cannot be loaded), then the system's
--- libraries. Binaries come from source/plugins/ffmpeg/build (see README.md of the plugin).
+-- libraries. Binaries come from source/plugins/media/ffmpeg/build (see README.md of the plugin).
 local ffi = require('ffi')
 local Native = require('source.katsa.core.native.native')
 
 local Library = {}
 
-local ROOT = 'source/plugins/ffmpeg/'
+local ROOT = 'source/plugins/media/ffmpeg/'
 
 -- Separate system libraries, newest first: 8.x, 7.x, 6.x, 5.1.
 local SYSTEM = {

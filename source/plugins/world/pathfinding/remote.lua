@@ -14,7 +14,7 @@ local RemotePlanner = {}
 RemotePlanner.__index = RemotePlanner
 
 local SCRIPT = [[
-local Layered = require('source.plugins.pathfinding.search.layered')
+local Layered = require('source.plugins.world.pathfinding.search.layered')
 local nav
 Actor.on('map', function(snapshot)
     nav = Layered.fromSnapshot(snapshot)

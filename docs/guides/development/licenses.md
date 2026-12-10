@@ -8,7 +8,7 @@
 | Haxe standard-library helpers in generated Lua | MIT; vendor/oimoPhysics/Haxe-Standard-Library-LICENSE |
 | Box2D 2.3.1, vendored in vendor/box2d and built into katsa_box2d | zlib license in vendor/box2d/LICENSE.txt; one local patch: polygon welding compares squared distances (as Box2D 2.4 does) so thin polygons stay valid |
 | ENet 1.3.18, vendored in vendor/enet and built into katsa_net | MIT; vendor/enet/LICENSE.txt |
-| Dear ImGui 1.93.0 and cimgui (docking), vendored in source/plugins/imgui/vendor/cimgui, compiled into native/<os>-<arch>/ | MIT; LICENSE and imgui/LICENSE.txt there; pins in UPSTREAM.md; no local changes |
+| Dear ImGui 1.93.0 and cimgui (docking), vendored in source/plugins/tools/imgui/vendor/cimgui, compiled into native/<os>-<arch>/ | MIT; LICENSE and imgui/LICENSE.txt there; pins in UPSTREAM.md; no local changes |
 | Blender, external conversion tool | GPL; executable not bundled |
 | Godot 4.7.1, external asset export/reference tool | MIT; executable and Godot project not bundled in the engine |
 

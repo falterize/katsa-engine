@@ -12,7 +12,7 @@
 -- its time in seconds, or nil at the end of the file. Audio decoded on the way goes to the callback
 -- (pcm is a Lua string of `frames` interleaved int16 frames, `channels` per frame).
 local ffi = require('ffi')
-local Libav = require('source.plugins.ffmpeg.binding.libav')
+local Libav = require('source.plugins.media.ffmpeg.binding.libav')
 
 local Decoder = {}
 Decoder.__index = Decoder

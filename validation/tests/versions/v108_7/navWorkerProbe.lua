@@ -16,7 +16,7 @@ function Tests:draw()
         name = 'probe',
         script = [[
         Actor.on('go', function()
-            local Layered = require('source.plugins.pathfinding.search.layered')
+            local Layered = require('source.plugins.world.pathfinding.search.layered')
             local nav = Layered.new(10, 10, { levels = 1, cellSize = 2, origin = { 0, 0 } })
             nav:bake(function() return false end, function() return 0 end)
             local path = nav:findPath(1, 0, 1, 15, 0, 15)

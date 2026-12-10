@@ -6,8 +6,8 @@ binding/libav.lua declares. The recipe is build.sh; this script runs it the way 
 buildNative.py runs its compiler: nothing outside this plugin is touched, and the result is
 committed. Needs a Linux or WSL shell with mingw-w64, nasm, meson, ninja, make, curl, xz.
 
-    python source/plugins/ffmpeg/build/buildNative.py             royalty-free decoders only
-    python source/plugins/ffmpeg/build/buildNative.py --patented  adds H.264, H.265, MPEG-4, MPEG-2, AAC
+    python source/plugins/media/ffmpeg/build/buildNative.py             royalty-free decoders only
+    python source/plugins/media/ffmpeg/build/buildNative.py --patented  adds H.264, H.265, MPEG-4, MPEG-2, AAC
 
 Other platforms use the system's FFmpeg until a binary is added under native/<os>-<arch>/.
 """

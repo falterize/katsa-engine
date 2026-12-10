@@ -102,10 +102,10 @@ end
 -- A manifest can extend the engine for the scenes that opt in with `plugins = { name = true }` in
 -- their conf.lua. Nothing is added for scenes that do not list the plugin.
 --
---   nodes = { NavMap3D = 'source.plugins.pathfinding.nodes.navMap3D' }
+--   nodes = { NavMap3D = 'source.plugins.world.pathfinding.nodes.navMap3D' }
 --       Node types, registered in the scene's world exactly like `world:registerNodeType`
 --       (the module returns the definition table).
---   extend = { Body3D = 'source.plugins.pathfinding.extensions.body3D' }
+--   extend = { Body3D = 'source.plugins.world.pathfinding.extensions.body3D' }
 --       Settings and methods added to existing node classes (see nodes/core/extensions.lua).
 --   importers = { lodGroups = './autoLod' }
 --       Modules run after every model instantiation in worlds that activated the plugin. A module
@@ -117,7 +117,7 @@ end
 --   quality = { Low = { lodBias = 1.5 }, High = { lodBias = 1 } }
 --       Extra Environment.render values a quality profile (Low / Medium / High) sets.
 --   debug = { key = 'pathfinding', title = 'Pathfinding', defaults = { enabled = false, ... },
---             draw = 'source.plugins.pathfinding.debug' }
+--             draw = 'source.plugins.world.pathfinding.debug' }
 --       (or a list of such tables for several independent sections)
 --       A section `Environment.debug.<key>` seeded from `defaults`, listed in the editor and the
 --       debug menu. When `enabled` is true the module's `draw(world, camera, settings)` runs

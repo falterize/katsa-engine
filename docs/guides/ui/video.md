@@ -53,7 +53,7 @@ There are two decoders, chosen by the file:
 royalty-free. Pictures are decoded at their own size (`maxHeight` is ignored), and seeking restarts
 the file and skips to the time, which is instant for short clips.
 
-FFmpeg is **not part of the core**: it is the `ffmpeg` plugin (`source/plugins/ffmpeg`). Enable it in
+FFmpeg is **not part of the core**: it is the `ffmpeg` plugin (`source/plugins/media/ffmpeg`). Enable it in
 `conf.lua` (`plugins = { ffmpeg = true }`) or per scene; activation adds its decoder to the player's
 `videoDecoder` extension point, so a game that only uses `.ogv` ships no FFmpeg at all.
 Without the plugin, other formats draw the checker and the console prints
@@ -61,10 +61,10 @@ Without the plugin, other formats draw the checker and the console prints
 With the plugin but no binaries, the message says which library is missing.
 
 The binaries live in the plugin, like ImGui's: on Windows one file,
-`source/plugins/ffmpeg/native/win-x64/ffmpeg_merged.dll` (a small LGPL build with avformat, avcodec,
+`source/plugins/media/ffmpeg/native/win-x64/ffmpeg_merged.dll` (a small LGPL build with avformat, avcodec,
 swscale, swresample and avutil merged), committed to the repository and copied to a cache in the save directory at the first use.
 `tools/native/build.py` does not build it. To rebuild it, run
-`python source/plugins/ffmpeg/build/buildNative.py` (`--patented` adds the patent-encumbered
+`python source/plugins/media/ffmpeg/build/buildNative.py` (`--patented` adds the patent-encumbered
 decoders) in a Linux or WSL shell; the recipe is `build/build.sh`, which the `ffmpeg` GitHub
 workflow also runs. A build for another platform goes into `native/<os>-<arch>/`
 (`libffmpeg_merged.so`, `libffmpeg_merged.dylib`); when the plugin has none, Linux and macOS use the

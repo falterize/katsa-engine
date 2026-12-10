@@ -1,7 +1,7 @@
 # ImGui plugin
 
 `imgui` puts [Dear ImGui](https://github.com/ocornut/imgui) (docking branch, 1.93) into scenes. It
-is a plugin that stays inside `source/plugins/imgui`: the sources, the binaries, the LuaJIT FFI
+is a plugin that stays inside `source/plugins/tools/imgui`: the sources, the binaries, the LuaJIT FFI
 binding and the katsa backend live there, and the core never requires it. The engine's own tools
 (Stats, Debug, Profiler, Console) are ImGui windows when the library loads; without it
 the old panels (Stats, Tools, the Debug menu, the console) remain. Only the Workspace and the
@@ -58,7 +58,7 @@ Scenes opt in with `plugins = { imgui = true }`, or take the host that `Game` at
 
 <details><summary>Adding an engine tool window</summary><br>
 
-A tool is a file in `source/plugins/imgui/tools/` listed in `source/plugins/imgui/tools/init.lua`:
+A tool is a file in `source/plugins/tools/imgui/tools/` listed in `source/plugins/tools/imgui/tools/init.lua`:
 `{ id, title, key?, new(), draw(ig, scene, state, host) }`. `new` returns the tool's private
 state, `key` is the hotkey, `draw` runs every frame while the tool is open (`host:close(id)` closes
 it). `stats.lua` and `debug.lua` are the references. Tools read the scene through its public
@@ -94,10 +94,10 @@ loading (the same approach as the Jolt backend), and Android loads the library p
 Binaries are committed for Linux x64, Windows x64 and the three Android ABIs (built by the `imgui` workflow). macOS has none yet: build it on that platform:
 
 ```sh
-python3 source/plugins/imgui/build/buildNative.py                      # Linux, macOS (g++)
-python3 source/plugins/imgui/build/buildNative.py                      # Windows: from an MSYS2 MinGW-w64 shell
-ANDROID_NDK_HOME=/path/to/ndk python3 source/plugins/imgui/build/buildNative.py --android-abi arm64-v8a
-python3 source/plugins/imgui/build/generateBindings.py                 # after updating vendor/cimgui
+python3 source/plugins/tools/imgui/build/buildNative.py                      # Linux, macOS (g++)
+python3 source/plugins/tools/imgui/build/buildNative.py                      # Windows: from an MSYS2 MinGW-w64 shell
+ANDROID_NDK_HOME=/path/to/ndk python3 source/plugins/tools/imgui/build/buildNative.py --android-abi arm64-v8a
+python3 source/plugins/tools/imgui/build/generateBindings.py                 # after updating vendor/cimgui
 ```
 
 The `imgui` GitHub Actions workflow (`.github/workflows/imgui.yml`, also runnable by hand) builds

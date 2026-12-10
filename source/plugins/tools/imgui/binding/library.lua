@@ -10,7 +10,7 @@ local ffi = require('ffi')
 
 local Library = {}
 
-local ROOT = 'source/plugins/imgui/'
+local ROOT = 'source/plugins/tools/imgui/'
 local state
 
 local function loadBinary()

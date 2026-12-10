@@ -48,7 +48,7 @@ rendering, animation, physics, audio, input and multiplayer to tools and referen
 | --- | --- |
 | `source/engine/` | Reusable engine services and node APIs |
 | `game/runtime/` (examples) | The example project's runtime: `Game`, F4 debug menu, pause menu, navigation, editor |
-| `source/plugins/` | Optional features: `ik`, `pathfinding`, `uiStyler`, `ads`, `imgui` |
+| `source/plugins/` | Optional features in category folders: `tools` (`devTools`, `imgui`), `media` (`ffmpeg`, `mediaDevices`), `animation` (`ik`, `ragdoll`), `world` (`lod`, `pathfinding`), `ui` (`uiStyler`), `services` (`ads`) |
 | `validation/` | All tests: integration, performance, fixtures and versioned regression suites (`validation/tests/`) |
 | `native/` | The project's C/C++ sources: one folder per native library in `native/source` |
 | `assets/` | Only what the engine itself needs: shaders, the default font, fallback textures, the click sound |
@@ -66,7 +66,7 @@ Build an archive with `python tools/build/packageProject.py --output dist`
 ## Credits
 
 Katsa is built on the work of others. Each library keeps its own license next to its sources
-(`vendor/`, `assets/fonts/engine`, `source/plugins/imgui/vendor`).
+(`vendor/`, `assets/fonts/engine`, `source/plugins/tools/imgui/vendor`).
 
 | Component | Author | Used for |
 | --- | --- | --- |

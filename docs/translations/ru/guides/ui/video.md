@@ -55,17 +55,17 @@ local video = ui:video({
 лицензионных отчислений. Картинки декодируются в собственном размере (`maxHeight` игнорируется), а перемотка
 перезапускает файл и пропускает до нужного времени, что мгновенно для коротких клипов.
 
-FFmpeg **не входит в ядро**: это плагин `ffmpeg` (`source/plugins/ffmpeg`). Включите его в `conf.lua`
+FFmpeg **не входит в ядро**: это плагин `ffmpeg` (`source/plugins/media/ffmpeg`). Включите его в `conf.lua`
 (`plugins = { ffmpeg = true }`) или для сцены; активация добавляет его декодер в точку расширения
 `videoDecoder` проигрывателя, поэтому игра, использующая только `.ogv`, вообще не поставляет FFmpeg. Без плагина
 другие форматы рисуют шахматку, а консоль один раз печатает `VideoFrame: Only Ogg Theora .ogv plays without a
 video decoder plugin ...`. С плагином, но без бинарных файлов сообщение говорит, какой библиотеки не хватает.
 
 Бинарные файлы живут в плагине, как у ImGui: в Windows один файл,
-`source/plugins/ffmpeg/native/win-x64/ffmpeg_merged.dll` (небольшая LGPL-сборка с объединёнными avformat,
+`source/plugins/media/ffmpeg/native/win-x64/ffmpeg_merged.dll` (небольшая LGPL-сборка с объединёнными avformat,
 avcodec, swscale, swresample и avutil), закоммиченный в репозиторий и копируемый в кэш в каталоге сохранений при
 первом использовании. `tools/native/build.py` его не собирает. Чтобы пересобрать, запустите
-`python source/plugins/ffmpeg/build/buildNative.py` (`--patented` добавляет декодеры, обременённые патентами) в
+`python source/plugins/media/ffmpeg/build/buildNative.py` (`--patented` добавляет декодеры, обременённые патентами) в
 оболочке Linux или WSL; рецепт — `build/build.sh`, который также запускает workflow `ffmpeg` на GitHub. Сборка
 для другой платформы кладётся в `native/<os>-<arch>/` (`libffmpeg_merged.so`, `libffmpeg_merged.dylib`); когда у
 плагина её нет, Linux и macOS используют системные библиотеки (`libavformat`, `libavcodec`, `libswscale`,

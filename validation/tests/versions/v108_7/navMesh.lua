@@ -1,5 +1,5 @@
 -- NavMesh: polygons from cells, funnel paths, dynamic obstacles and crowd steering.
-local NavMesh = require('source.plugins.pathfinding.navmesh')
+local NavMesh = require('source.plugins.world.pathfinding.navmesh')
 
 local Tests = {}
 

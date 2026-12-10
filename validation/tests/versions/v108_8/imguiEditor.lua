@@ -106,7 +106,7 @@ function Module.run(self)
     )
     Properties.set(scene, body, { key = 'bodyType', kind = 'string' }, 'Dynamic')
 
-    local text = require('source.plugins.imgui.tools.properties').readOnlyText
+    local text = require('source.plugins.tools.imgui.tools.properties').readOnlyText
     self:check(
         text({ 1, 2.5, 0 }, {}) == '1.000, 2.500, 0.000',
         'Read-only vectors such as velocity show their numbers'
@@ -236,7 +236,7 @@ function Module.dialogs(self)
     search(scene.root)
     self:check(ramp ~= nil, 'The animation lab has a Ramp to edit')
 
-    local Editors = require('source.plugins.imgui.editors')
+    local Editors = require('source.plugins.tools.imgui.editors')
     local name, request = Editors.forField(ramp, { kind = 'sequence', key = 'points' })
     local dialog = host:openDialog(name, request)
     frames(host, 3)

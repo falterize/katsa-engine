@@ -1,9 +1,9 @@
 # Level of detail: LODGroup
 
-Level of detail is the `lod` plugin (`source/plugins/lod`). Enable it in the scene settings with
+Level of detail is the `lod` plugin (`source/plugins/world/lod`). Enable it in the scene settings with
 `plugins = { lod = true }`; without it there is no `LODGroup` node and model files are not grouped.
 
-`LODGroup` (`source/plugins/lod/nodes/lodGroup.lua`) is a `Node3D` that shows **one of its children at
+`LODGroup` (`source/plugins/world/lod/nodes/lodGroup.lua`) is a `Node3D` that shows **one of its children at
 a time**. The children are the levels, in order: the first is the most detailed (level 0), the next ones
 are coarser. The group sets the `visible` of its children, so give it nothing else to show or hide. Hidden
 levels are not drawn and do not cast shadows.
@@ -146,7 +146,7 @@ shape, add a hidden `Tree-colonly` mesh: it becomes the collider (attached to le
 level. A name without a LOD suffix is its own mesh, so `Tree` and `Tree-col` stay two separate meshes; to
 make `Tree-col` the level 0 of a group, write `Tree-lod0-col`.
 
-The created groups are listed in `model.lodGroups`. The importer is `source/plugins/lod/autoLod.lua`
+The created groups are listed in `model.lodGroups`. The importer is `source/plugins/world/lod/autoLod.lua`
 (names are read by the engine's `import/modelNodes.lua`, shared with `autoCollision`); the choice of the
 level is plain functions in `select.lua`; fading, shadows and the billboard are `level.lua` and
 `billboard.lua` beside it.

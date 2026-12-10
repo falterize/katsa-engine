@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['v1[0-9][0-9]*']
-    paths: ['source/plugins/imgui/vendor/**', 'source/plugins/imgui/build/**', '.github/workflows/imgui.yml']
+    paths: ['source/plugins/tools/imgui/vendor/**', 'source/plugins/tools/imgui/build/**', '.github/workflows/imgui.yml']
 env:
   PYTHONUNBUFFERED: '1'
 jobs:
@@ -19,11 +19,11 @@ jobs:
           msystem: MINGW64
           install: mingw-w64-x86_64-gcc python
       - name: Build cimgui.dll
-        run: python source/plugins/imgui/build/buildNative.py
+        run: python source/plugins/tools/imgui/build/buildNative.py
       - uses: actions/upload-artifact@v4
         with:
           name: imgui-win-x64
-          path: source/plugins/imgui/native/win-x64/cimgui.dll
+          path: source/plugins/tools/imgui/native/win-x64/cimgui.dll
   android:
     runs-on: ubuntu-latest
     strategy:
@@ -34,12 +34,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build libcimgui.so
         # The runner image ships an NDK; ANDROID_NDK_HOME points at it.
-        run: python3 source/plugins/imgui/build/buildNative.py --android-abi ${{ matrix.abi }}
+        run: python3 source/plugins/tools/imgui/build/buildNative.py --android-abi ${{ matrix.abi }}
       - uses: actions/upload-artifact@v4
         with:
           name: imgui-android-${{ matrix.abi }}
-          path: source/plugins/imgui/native/android-*/libcimgui.so
-  # Commits the built libraries into the branch, so the engine finds them in source/plugins/imgui/native
+          path: source/plugins/tools/imgui/native/android-*/libcimgui.so
+  # Commits the built libraries into the branch, so the engine finds them in source/plugins/tools/imgui/native
   # (the packager ships that folder) without anyone downloading artifacts by hand.
   publish:
     needs: [windows, android]
@@ -56,12 +56,12 @@ jobs:
       - name: Copy the libraries into native/
         run: |
           set -e
-          mkdir -p source/plugins/imgui/native/win-x64
-          cp artifacts/imgui-win-x64/cimgui.dll source/plugins/imgui/native/win-x64/cimgui.dll
+          mkdir -p source/plugins/tools/imgui/native/win-x64
+          cp artifacts/imgui-win-x64/cimgui.dll source/plugins/tools/imgui/native/win-x64/cimgui.dll
           for dir in artifacts/imgui-android-*; do
             [ -d "$dir" ] || continue
             find "$dir" -name libcimgui.so | while read -r lib; do
-              target="source/plugins/imgui/native/$(basename "$(dirname "$lib")")"
+              target="source/plugins/tools/imgui/native/$(basename "$(dirname "$lib")")"
               mkdir -p "$target" && cp "$lib" "$target/libcimgui.so"
             done
           done
@@ -69,5 +69,5 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
-          git add -f source/plugins/imgui/native
+          git add -f source/plugins/tools/imgui/native
           git diff --cached --quiet || (git commit -m "imgui: native libraries built by CI" && git pull --rebase && git push)

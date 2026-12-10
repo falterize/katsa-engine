@@ -1,7 +1,7 @@
 # Плагин ImGui
 
 `imgui` вводит [Dear ImGui](https://github.com/ocornut/imgui) (ветка docking, 1.93) в сцены. Это
-плагин, остающийся внутри `source/plugins/imgui`: там живут исходники, бинарные файлы, биндинг LuaJIT FFI
+плагин, остающийся внутри `source/plugins/tools/imgui`: там живут исходники, бинарные файлы, биндинг LuaJIT FFI
 и бэкенд katsa, а ядро никогда его не подключает. Собственные инструменты движка
 (Stats, Debug, Profiler, Console) — окна ImGui, когда библиотека загружается; без неё
 остаются старые панели (Stats, Tools, меню Debug, консоль). Только Workspace и
@@ -58,7 +58,7 @@ end)
 
 <details><summary>Добавление окна инструмента движка</summary><br>
 
-Инструмент — это файл в `source/plugins/imgui/tools/`, перечисленный в `source/plugins/imgui/tools/init.lua`:
+Инструмент — это файл в `source/plugins/tools/imgui/tools/`, перечисленный в `source/plugins/tools/imgui/tools/init.lua`:
 `{ id, title, key?, new(), draw(ig, scene, state, host) }`. `new` возвращает приватное
 состояние инструмента, `key` — горячая клавиша, `draw` выполняется каждый кадр, пока инструмент открыт (`host:close(id)` закрывает
 его). Образцы — `stats.lua` и `debug.lua`. Инструменты читают сцену через её публичные
@@ -94,10 +94,10 @@ end)
 Бинарные файлы закоммичены для Linux x64, Windows x64 и трёх ABI Android (собираются workflow `imgui`). Для macOS их пока нет: соберите на этой платформе:
 
 ```sh
-python3 source/plugins/imgui/build/buildNative.py                      # Linux, macOS (g++)
-python3 source/plugins/imgui/build/buildNative.py                      # Windows: from an MSYS2 MinGW-w64 shell
-ANDROID_NDK_HOME=/path/to/ndk python3 source/plugins/imgui/build/buildNative.py --android-abi arm64-v8a
-python3 source/plugins/imgui/build/generateBindings.py                 # after updating vendor/cimgui
+python3 source/plugins/tools/imgui/build/buildNative.py                      # Linux, macOS (g++)
+python3 source/plugins/tools/imgui/build/buildNative.py                      # Windows: from an MSYS2 MinGW-w64 shell
+ANDROID_NDK_HOME=/path/to/ndk python3 source/plugins/tools/imgui/build/buildNative.py --android-abi arm64-v8a
+python3 source/plugins/tools/imgui/build/generateBindings.py                 # after updating vendor/cimgui
 ```
 
 Workflow GitHub Actions `imgui` (`.github/workflows/imgui.yml`, его можно запускать и вручную) собирает

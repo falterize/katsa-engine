@@ -1,11 +1,11 @@
 # Plugins
 
-A plugin is an optional add-on that lives in `source/plugins/<name>/`. The core engine never
-requires a plugin, so a build or game that does not use one pays nothing and can leave the
+A plugin is an optional add-on that lives in `source/plugins/<group>/<name>/` (the groups are only folders: `tools`, `media`, `animation`, `world`, `ui`, `services`). The core
+engine never requires a plugin, so a build or game that does not use one pays nothing and can leave the
 folder out. Pathfinding and ads are the shipped plugins; further add-ons follow the same layout.
 
 ```text
-source/plugins/pathfinding/
+source/plugins/world/pathfinding/
   plugin.lua    manifest (see below)
   init.lua      entry; returns the plugin API
   nodes/        node types the plugin adds (one module per node)
@@ -123,7 +123,7 @@ The module returns an extension spec; it is applied through
 `source/engine/nodes/core/extensions.lua`:
 
 ```lua
--- source/plugins/pathfinding/extensions/body3D.lua
+-- source/plugins/world/pathfinding/extensions/body3D.lua
 return {
     properties = {                        -- new settings, shown in the inspector with defaults
         navWalkable = { default = true, hint = 'NavMap3D baking takes this collider into account.' },
@@ -380,7 +380,7 @@ a smaller one lets the body scrape walls.
 
 # Ads plugin
 
-Provider-neutral rewarded video ads (`source/plugins/ads`):
+Provider-neutral rewarded video ads (`source/plugins/services/ads`):
 
 ```lua
 local Ads = Plugins.require('ads')

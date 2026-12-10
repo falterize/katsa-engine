@@ -107,7 +107,7 @@ python tools\native\build.py windows
 ```
 
 Result in `build\native\windows\`: `katsa_native.dll`, `katsa_box2d.dll`, `katsa_net.dll`,
-and `katsa_threads.dll`. `katsa_video.dll` is the built-in video decoder. The FFmpeg DLL of the `ffmpeg` plugin is not built here: it lives in the plugin (`source/plugins/ffmpeg/native/`), like ImGui's. A warning from `stb_vorbis` is harmless. To rebuild only some of them, name them:
+and `katsa_threads.dll`. `katsa_video.dll` is the built-in video decoder. The FFmpeg DLL of the `ffmpeg` plugin is not built here: it lives in the plugin (`source/plugins/media/ffmpeg/native/`), like ImGui's. A warning from `stb_vorbis` is harmless. To rebuild only some of them, name them:
 `python tools\native\build.py windows net threads` ([reference](#buildpy-reference)).
 
 **3. Add SDL2 and OpenAL Soft**
