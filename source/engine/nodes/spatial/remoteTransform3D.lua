@@ -1,17 +1,24 @@
--- RemoteTransform3D: pushes the pose of this node onto another node every frame, so the target
--- follows without becoming a child (the Godot node of the same name).
+-- RemoteTransform3D: pushes a pose onto another node every frame, so the target follows without
+-- becoming a child (the Godot node of the same name). The pose is the one of this node, or of
+-- `source` when that is set, so the node can live anywhere in the tree.
 --
 --   world:create('RemoteTransform3D', {
 --       target = camera,           -- any Node3D of the same world
 --       updateScale = false,       -- copy only position and rotation
 --       useGlobal = true,          -- false copies the local pose instead
---   }, bone)
+--   }, bone)                       -- or: source = bone, created anywhere
 --
--- Only the selected components are written; the others keep the target's own values.
+-- Only the selected components are written; the others keep the target's own values. It runs
+-- after the other processed nodes (lateUpdate), so it never lags behind bodies or animators.
 local Node = require('../core.baseNode')
 
 local Class = Node.define('RemoteTransform3D', 'Node3D')
+Class.lateUpdate = true
 Class.propertySchema = {
+    source = {
+        kind = 'node',
+        nodeClass = 'Node3D',
+    },
     target = {
         kind = 'node',
         nodeClass = 'Node3D',
@@ -61,32 +68,38 @@ local function merge(self, source, result)
     return changed
 end
 
--- The target must be a live node of the same world that is neither this node nor one of its
--- ancestors (an ancestor would move this node in turn and the pose would never settle).
-local function usable(self, target)
-    return target
-        and target._node
-        and not target.destroyed
-        and target ~= self
-        and not self:isDescendantOf(target)
-        and (target._world or target._sceneWorld) == (self._world or self._sceneWorld)
+local function live(node, world)
+    return node ~= nil
+        and node._node ~= nil
+        and not node.destroyed
+        and (node._world or node._sceneWorld) == world
+end
+
+-- Both ends must be live nodes of this world, and the target must be neither the source nor one
+-- of its ancestors (an ancestor would move the source in turn and the pose would never settle).
+local function usable(self, source, target)
+    local world = self._world or self._sceneWorld
+    return live(source, world)
+        and live(target, world)
+        and target ~= source
+        and not source:isDescendantOf(target)
 end
 
 -- Copies the pose now. Returns true when the target moved.
 function Class:apply()
-    local target = self.target
-    if not self.enabled or not usable(self, target) then
+    local source, target = self.source or self, self.target
+    if not self.enabled or not usable(self, source, target) then
         return false
     end
     if self.useGlobal then
         local pose = target:getWorldTransform()
-        if merge(self, self:getWorldTransform(), pose) then
+        if merge(self, source:getWorldTransform(), pose) then
             target:setWorldTransform(pose)
             return true
         end
     else
         local pose = target:getLocalTransform()
-        if merge(self, self:getLocalTransform(), pose) then
+        if merge(self, source:getLocalTransform(), pose) then
             target:setLocalTransform(pose)
             return true
         end
@@ -94,8 +107,6 @@ function Class:apply()
     return false
 end
 
--- Runs in the node tree order, so create this node after the one whose pose it reads (a Body3D,
--- an Animator model) to follow it in the same frame.
 function Class:update()
     self:apply()
 end

@@ -10,7 +10,9 @@ return {
     },
     RemoteTransform3D = {
         enabled = 'Off: the target keeps its own pose.',
-        target = 'Node3D that receives the pose of this node. It stays where it is in the '
+        source = 'Node3D whose pose is copied. Empty: this node itself, so the node can sit '
+            .. 'under the source or anywhere else.',
+        target = 'Node3D that receives the pose. It stays where it is in the '
             .. 'hierarchy; it must not be this node or one of its ancestors.',
         updatePosition = 'Copy the position to the target.',
         updateRotation = 'Copy the rotation to the target.',

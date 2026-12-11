@@ -52,6 +52,36 @@ function Module.run(self)
         'Local mode copies the selected local components only'
     )
 
+    -- A source elsewhere in the tree: the node itself no longer matters.
+    local other = world:create('Node3D', { position = { 0, 0, 40 } })
+    local free = world:create('RemoteTransform3D', {
+        source = other,
+        target = follower,
+        updateRotation = false,
+        updateScale = false,
+    })
+    world:updateNodes(1 / 60)
+    self:check(
+        near(follower:getWorldPosition(), { 0, 0, 40 }),
+        'A source node replaces the pose of the RemoteTransform3D itself'
+    )
+
+    -- The late pass: a processed node created later still moves before the copy is made.
+    local mover = world:create('Node3D', { position = { 0, 0, 0 } })
+    local late = world:create('RemoteTransform3D', { source = mover, target = other })
+    mover.update = function(node)
+        node.position = { 7, 8, 9 }
+    end
+    mover:setProcess(true)
+    free.enabled, remote.enabled = false, false
+    world:updateNodes(1 / 60)
+    self:check(
+        near(other:getWorldPosition(), { 7, 8, 9 }),
+        'The copy runs after the other processed nodes, so it is not a frame late'
+    )
+    late:destroy()
+
+    remote.enabled = true
     remote.target = arm
     self:check(remote:apply() == false, 'An ancestor is refused as a target')
     remote.target = remote

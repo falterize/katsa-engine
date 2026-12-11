@@ -77,12 +77,15 @@ world:create('RemoteTransform3D', {
 }, handSocket)
 ```
 
-`useGlobal` (default true) copies the world pose; false copies the local pose.
+The pose copied is the node's own, or the one of `source` when it is set: with `source = bone` the
+node can be created anywhere (the node itself then only carries the settings). `useGlobal`
+(default true) copies the world pose; false copies the local pose.
 `updatePosition`, `updateRotation` and `updateScale` choose the components, the others
 keep the target's own values. `enabled = false` stops it, and `remote:apply()` copies once
-on demand. The node never accepts itself or one of its ancestors as target. It runs in
-node-tree order, so create it after the node it reads (a Body3D, a model) to follow in
-the same frame. A target that is a Body3D is teleported; its scale cannot change.
+on demand. The target can be neither the source nor one of its ancestors. The node runs
+after all other processed nodes (a late pass), so it never lags a frame behind a Body3D or
+an animated model, whatever the creation order. A target that is a Body3D is teleported;
+its scale cannot change.
 
 Direct `parent = newParent` and `setParent(newParent)` preserve the local pose.
 A `parentChanged` listener observes the final preserved pose. Ownership/cycle/

@@ -148,13 +148,14 @@ Methods:
 
 ### RemoteTransform3D
 
-Pushes its pose onto another node every frame, so the target follows without becoming a child (like the Godot node of the same name).
+Pushes its pose (or the pose of `source`) onto another node every frame, so the target follows without becoming a child (like the Godot node of the same name).
 
 Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core.md#node).
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `target` | node | — | — | Node3D that receives the pose of this node. It stays where it is in the hierarchy; it must not be this node or one of its ancestors. |
+| `source` | node | — | — | Node3D whose pose is copied. Empty: this node itself, so the node can sit under the source or anywhere else. |
+| `target` | node | — | — | Node3D that receives the pose. It stays where it is in the hierarchy; it must not be this node or one of its ancestors. |
 | `enabled` | boolean | `true` | — | Off: the target keeps its own pose. |
 | `useGlobal` | boolean | `true` | — | On: the world pose is copied (the target ends up at the same place in the world). Off: the local pose is copied. |
 | `updatePosition` | boolean | `true` | — | Copy the position to the target. |

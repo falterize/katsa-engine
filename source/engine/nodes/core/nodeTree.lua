@@ -62,6 +62,7 @@ function NodeTree:setProcess(node, enabled)
     end
     record.plane = owner and owner:isA('World2D') and owner or nil
     record.update, record.enabled = node._class.scriptUpdate or node.update, true
+    record.late = node._class.lateUpdate == true
     record.engineUpdate = node._class.scriptUpdate
             and node:isA('Body3D')
             and require('source.engine.nodes').getClass('Body3D').update
@@ -79,37 +80,43 @@ function NodeTree:update(dt, plane)
     self.updating = true
     local firstError
     local count = #self.records
-    for i = 1, count do
-        local record = self.records[i]
-        if
-            record
-            and record.plane == plane
-            and record.enabled
-            and not record.node.destroyed
-            and record.node._tree == self
-        then
-            local node = record.node
-            local starting = not node._started
-            local ok, message = pcall(process, record, dt, self)
-            if not ok then
-                local world = node._world or node._sceneWorld
-                local journal = world and world.resources.store.journal
-                if journal then
-                    local info = debug.getinfo(record.update, 'S')
-                    journal:record('Node update', message, node, info and info.short_src)
+    -- Nodes of a `lateUpdate` class run after all the others, so they read poses that
+    -- bodies, animators and scripts have already written this frame.
+    for pass = 1, 2 do
+        local late = pass == 2
+        for i = 1, count do
+            local record = self.records[i]
+            if
+                record
+                and record.plane == plane
+                and (record.late == true) == late
+                and record.enabled
+                and not record.node.destroyed
+                and record.node._tree == self
+            then
+                local node = record.node
+                local starting = not node._started
+                local ok, message = pcall(process, record, dt, self)
+                if not ok then
+                    local world = node._world or node._sceneWorld
+                    local journal = world and world.resources.store.journal
+                    if journal then
+                        local info = debug.getinfo(record.update, 'S')
+                        journal:record('Node update', message, node, info and info.short_src)
+                    end
+                    if starting then
+                        node._startFailed, record.enabled = true, false
+                    end
+                    firstError = firstError
+                        or (
+                            'Node '
+                            .. tostring(node.name)
+                            .. ' ('
+                            .. node.className
+                            .. ') update: '
+                            .. tostring(message)
+                        )
                 end
-                if starting then
-                    node._startFailed, record.enabled = true, false
-                end
-                firstError = firstError
-                    or (
-                        'Node '
-                        .. tostring(node.name)
-                        .. ' ('
-                        .. node.className
-                        .. ') update: '
-                        .. tostring(message)
-                    )
             end
         end
     end
