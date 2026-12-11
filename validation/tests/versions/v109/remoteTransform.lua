@@ -22,7 +22,10 @@ function Module.run(self)
         near(follower:getWorldPosition(), hand:getWorldPosition()) and follower.parent ~= hand,
         'The target follows the world position without becoming a child'
     )
-    self:check(near(follower.scale, { 2, 2, 2 }), 'A component that is not selected keeps its value')
+    self:check(
+        near(follower.scale, { 2, 2, 2 }),
+        'A component that is not selected keeps its value'
+    )
 
     arm.position = { 20, 0, 0 }
     world:updateNodes(1 / 60)
