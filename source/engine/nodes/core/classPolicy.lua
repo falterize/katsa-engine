@@ -32,6 +32,7 @@ local omit = {
     NavArea3D = { 'transparency', 'layerGroup', 'shadowGroup', 'visible' },
     NavObstacle3D = { 'transparency', 'layerGroup', 'shadowGroup', 'visible' },
     Attachment3D = { 'transparency', 'layerGroup', 'shadowGroup' },
+    RemoteTransform3D = { 'transparency', 'layerGroup', 'shadowGroup', 'visible' },
     PointLight3D = { 'transparency', 'scale', 'inheritScale', 'rotation' },
     SpotLight3D = { 'transparency', 'scale', 'inheritScale' },
     DirectionalLight3D = { 'transparency', 'scale', 'inheritScale', 'position' },

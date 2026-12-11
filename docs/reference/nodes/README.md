@@ -16,7 +16,7 @@ Tree, container, worker and window nodes, plus the two world roots.
 
 Node2D/Node3D groups, attachments and the cameras.
 
-`Attachment2D`, `Attachment3D`, `Camera2D`, `Camera3D`, `Node2D`, `Node3D`, `World3D`
+`Attachment2D`, `Attachment3D`, `Camera2D`, `Camera3D`, `Node2D`, `Node3D`, `RemoteTransform3D`, `World3D`
 
 ## [Rendering nodes](rendering.md)
 

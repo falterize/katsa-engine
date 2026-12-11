@@ -8,4 +8,14 @@ return {
         script = 'Lua file the worker threads run. It registers handlers with Actor.on(topic, fn).',
         workers = 'Worker threads running the script. Requests go to the least busy one.',
     },
+    RemoteTransform3D = {
+        enabled = 'Off: the target keeps its own pose.',
+        target = 'Node3D that receives the pose of this node. It stays where it is in the '
+            .. 'hierarchy; it must not be this node or one of its ancestors.',
+        updatePosition = 'Copy the position to the target.',
+        updateRotation = 'Copy the rotation to the target.',
+        updateScale = 'Copy the scale to the target. Body3D scale cannot change after creation.',
+        useGlobal = 'On: the world pose is copied (the target ends up at the same place in '
+            .. 'the world). Off: the local pose is copied.',
+    },
 }

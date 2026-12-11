@@ -3,7 +3,7 @@
 Node2D/Node3D groups, attachments and the cameras.
 
 
-Node index: [Attachment2D](#attachment2d), [Attachment3D](#attachment3d), [Camera2D](#camera2d), [Camera3D](#camera3d), [Node2D](#node2d), [Node3D](#node3d), [World3D](#world3d)
+Node index: [Attachment2D](#attachment2d), [Attachment3D](#attachment3d), [Camera2D](#camera2d), [Camera3D](#camera3d), [Node2D](#node2d), [Node3D](#node3d), [RemoteTransform3D](#remotetransform3d), [World3D](#world3d)
 
 ### Attachment2D
 
@@ -145,6 +145,25 @@ Methods:
 - `Node3D:setWorldTransform(transform)`
 - `Node3D:vectorToLocalSpace(vector, out)`
 - `Node3D:vectorToWorldSpace(vector, out)`
+
+### RemoteTransform3D
+
+Pushes its pose onto another node every frame, so the target follows without becoming a child (like the Godot node of the same name).
+
+Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core.md#node).
+
+| Property | Type | Default | Range / options | Description |
+| --- | --- | --- | --- | --- |
+| `target` | node | — | — | Node3D that receives the pose of this node. It stays where it is in the hierarchy; it must not be this node or one of its ancestors. |
+| `enabled` | boolean | `true` | — | Off: the target keeps its own pose. |
+| `useGlobal` | boolean | `true` | — | On: the world pose is copied (the target ends up at the same place in the world). Off: the local pose is copied. |
+| `updatePosition` | boolean | `true` | — | Copy the position to the target. |
+| `updateRotation` | boolean | `true` | — | Copy the rotation to the target. |
+| `updateScale` | boolean | `true` | — | Copy the scale to the target. Body3D scale cannot change after creation. |
+
+Methods:
+
+- `RemoteTransform3D:apply()` — Copies the pose now; returns true when the target moved.
 
 ### World3D
 

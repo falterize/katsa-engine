@@ -61,6 +61,29 @@ Vectors use the existing three-component arrays/Vector3. Normalize converted
 vectors explicitly if a unit direction is required. Getter/setter TRS operations
 may return equivalent Euler angles rather than the original numeric angles.
 To detach a part and leave it where it is, use `part:setParent(world, { keepWorldTransform = true })`.
+### Following without parenting: RemoteTransform3D
+
+`RemoteTransform3D` copies its own pose to a `target` node every frame, so the target
+follows a bone, a body or a socket while staying in another branch of the hierarchy
+(a camera, a light or an effect that must survive the source being destroyed, scaled or
+re-parented). Place it under the source and name the target:
+
+```lua
+world:create('RemoteTransform3D', {
+    target = marker,      -- any Node3D of the same world
+    position = { 0, 12, 0 },
+    updateRotation = false,
+    updateScale = false,
+}, handSocket)
+```
+
+`useGlobal` (default true) copies the world pose; false copies the local pose.
+`updatePosition`, `updateRotation` and `updateScale` choose the components, the others
+keep the target's own values. `enabled = false` stops it, and `remote:apply()` copies once
+on demand. The node never accepts itself or one of its ancestors as target. It runs in
+node-tree order, so create it after the node it reads (a Body3D, a model) to follow in
+the same frame. A target that is a Body3D is teleported; its scale cannot change.
+
 Direct `parent = newParent` and `setParent(newParent)` preserve the local pose.
 A `parentChanged` listener observes the final preserved pose. Ownership/cycle/
 body/UI rules from `nodeLifecycle.md` still apply.
