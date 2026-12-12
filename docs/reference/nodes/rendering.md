@@ -35,7 +35,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `maxDistance` | number | `500` | — | Beyond this distance from the camera the node is hidden. 0 means no limit. |
 | `interactable` | boolean | `true` | — | Allow mouse/touch input in this branch. False cancels captures without stopping visual material updates or modifier work. |
 | `clip` | boolean | `false` | — | Clip descendant UI to this container rectangle. False allows descendants outside its bounds; ancestor clips still apply. |
-| `clipMode` | string | — | `inherit`, `ignore` | inherit keeps the clips of the ancestors; ignore drops them (a popup that may leave its containers) but never leaves a ScrollFrame window. The node can still clip its own descendants with clip. |
+| `clipMode` | string | — | `Inherit`, `Ignore` | inherit keeps the clips of the ancestors; ignore drops them (a popup that may leave its containers) but never leaves a ScrollFrame window. The node can still clip its own descendants with clip. |
 | `zIndex` | number | `0` | — | Draw order among siblings; larger draws on top. |
 | `doubleSided` | boolean | — | — | Draw both faces of every triangle. |
 | `pixelate` | boolean | — | — | Draw with nearest-neighbour sampling instead of smoothing. |

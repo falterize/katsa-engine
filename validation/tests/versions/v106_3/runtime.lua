@@ -35,8 +35,8 @@ function Tests:typography(ui, density)
         minTextSize = 13,
         maxTextSize = 13,
         padding = 0,
-        align = 'left',
-        verticalAlign = 'top',
+        align = 'Left',
+        verticalAlign = 'Top',
     }, ui.content)
     local a = katsa.graphics.newCanvas(480 * density, 80 * density, { dpiscale = 1 })
     local b = katsa.graphics.newCanvas(480 * density, 80 * density, { dpiscale = 1 })

@@ -18,7 +18,7 @@ local Graph = require('../../animation.tree.graph')
 local Class = Node.define('AnimationGraphNode', 'Node')
 
 local KINDS = Graph.types
-local CURVES = { 'Default', 'linear', 'smooth', 'easeIn', 'easeOut' }
+local CURVES = { 'Default', 'Linear', 'Smooth', 'EaseIn', 'EaseOut' }
 
 local function only(...)
     return { key = 'type', oneOf = { ... } }
@@ -118,7 +118,7 @@ Class.propertySchema = {
     filter = { visibleWhen = only('Blend', 'Add2', 'Add3', 'Sub2', 'OneShot') },
     filterChildren = { visibleWhen = only('Blend', 'Add2', 'Add3', 'Sub2', 'OneShot') },
     reference = {
-        options = { 'firstFrame', 'rest' },
+        options = { 'FirstFrame', 'Rest' },
         visibleWhen = only('Add2', 'Add3', 'Sub2', 'OneShot'),
     },
     request = { visibleWhen = only('OneShot') },
@@ -152,7 +152,7 @@ function Class.initialize(self)
     self.sync = self.sync == true
     self.filter = self.filter or ''
     self.filterChildren = self.filterChildren == true
-    self.reference = self.reference or 'firstFrame'
+    self.reference = self.reference or 'FirstFrame'
     self.request = self.request or ''
     self.abort = self.abort or ''
     self.fadeIn = self.fadeIn or 0.1

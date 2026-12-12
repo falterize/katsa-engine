@@ -34,7 +34,7 @@ Class.propertySchema = {
     advance = { options = { 'Auto', 'Disabled' } },
     priority = {},
     fade = { min = -1 },
-    curve = { options = { 'Default', 'linear', 'smooth', 'easeIn', 'easeOut' } },
+    curve = { options = { 'Default', 'Linear', 'Smooth', 'EaseIn', 'EaseOut' } },
     reset = {},
 }
 

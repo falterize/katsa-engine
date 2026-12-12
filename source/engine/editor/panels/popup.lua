@@ -48,7 +48,7 @@ function Popup.new(workspace, field)
         size = { 1, -24, 0, 30 },
         text = field.key,
         fontSize = 18,
-        align = 'left',
+        align = 'Left',
     }, self.panel)
     self.body = self.ui:scroll(
         { position = { 0, 8, 0, 42 }, size = { 1, -16, 1, -102 }, canvasSize = { 0, 0, 0, 300 } },
@@ -61,7 +61,7 @@ function Popup.new(workspace, field)
         textScaled = true,
         maxTextSize = 11,
         text = '',
-        align = 'left',
+        align = 'Left',
     }, self.panel)
     do
         local node = self.ui:labelButton({
@@ -169,7 +169,7 @@ function Popup:input(label, value, y, callback)
         fontSize = 13,
         textScaled = true,
         maxTextSize = 13,
-        align = 'left',
+        align = 'Left',
     }, self.body)
     local node
     node = self.ui:create('TextBox', {

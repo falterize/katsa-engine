@@ -139,12 +139,12 @@ function WorkspaceRows.install(Workspace)
                 item.name = self.ui:text({
                     size = { 0, 10, 0, ROW - 6 },
                     fontSize = 14,
-                    align = 'left',
+                    align = 'Left',
                 }, self.tree)
                 item.class = self.ui:text({
                     size = { 0, 10, 0, ROW - 6 },
                     fontSize = 12,
-                    align = 'left',
+                    align = 'Left',
                     textColor = { 0.5, 0.6, 0.7 },
                 }, self.tree)
                 self.ui:create('UICorner', { radius = { 0, 6 } }, item.background)

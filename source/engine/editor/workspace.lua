@@ -44,7 +44,7 @@ function Workspace.new(scene)
         size = { 1, -215, 0, 32 },
         text = 'Workspace',
         fontSize = 24,
-        align = 'left',
+        align = 'Left',
         textColor = { 0.75, 0.92, 1 },
     }, self.panel)
     -- Accent line under the header.
@@ -90,7 +90,7 @@ function Workspace.new(scene)
         size = { 1, -24, 0, 34 },
         text = 'Search nodes…',
         fontSize = 16,
-        align = 'left',
+        align = 'Left',
         backgroundColor = buttonColor,
     }, self.panel)
     self.search:connect('press', function()
@@ -121,7 +121,7 @@ function Workspace.new(scene)
         size = { 1, -24, 0, 26 },
         fontSize = 13,
         text = 'Select a node',
-        align = 'left',
+        align = 'Left',
         textScaled = true,
         maxTextSize = 13,
     }, self.panel)
@@ -131,7 +131,7 @@ function Workspace.new(scene)
         text = '',
         visible = false,
         fontSize = 16,
-        align = 'left',
+        align = 'Left',
         backgroundColor = buttonColor,
         onTextChanged = function(node)
             self.buffer = node.text

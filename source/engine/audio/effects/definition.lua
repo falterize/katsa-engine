@@ -79,7 +79,8 @@ function Definition.define(audio, node)
             changed = true
             values[key] = value
         end
-        settings[key] = value
+        -- katsa.audio names the waveform in lower case
+        settings[key] = key == 'waveform' and type(value) == 'string' and value:lower() or value
     end
     if changed then
         local ok, result = pcall(katsa.audio.setEffect, node._effectName, settings)

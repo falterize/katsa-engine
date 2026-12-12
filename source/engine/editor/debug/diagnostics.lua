@@ -116,7 +116,7 @@ function D.open(workspace)
             size = { 1, -16, 0, 16 * #lines },
             text = table.concat(lines, '\n'),
             fontSize = 12,
-            align = 'left',
+            align = 'Left',
         }, popup.body)
         y = y + 16 * #lines + 6
     end
@@ -141,7 +141,7 @@ function D.open(workspace)
                 or ''
         ),
         fontSize = 12,
-        align = 'left',
+        align = 'Left',
     }, popup.body)
     y = y + 78
     -- Last frames as bars (red above the 60 Hz budget).
@@ -173,7 +173,7 @@ function D.open(workspace)
             text = string.format('RUNNING  %s  %.2f s', task.name, task.seconds),
             fontSize = 13,
             textColor = { 1, 0.82, 0.4 },
-            align = 'left',
+            align = 'Left',
         }, popup.body)
         y = y + 24
     end
@@ -191,7 +191,7 @@ function D.open(workspace)
                 stage.share * 100
             ),
             fontSize = 12,
-            align = 'left',
+            align = 'Left',
         }, popup.body)
         popup.ui:container({
             position = { 0, 8, 0, y + 34 },
@@ -217,7 +217,7 @@ function D.open(workspace)
                 .. e.message,
             textScaled = true,
             maxTextSize = 12,
-            align = 'left',
+            align = 'Left',
         }, popup.body)
         y = y + 100
     end

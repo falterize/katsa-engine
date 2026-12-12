@@ -70,7 +70,7 @@ function PopupColor.install(Popup)
                 text = label,
                 fontSize = 13,
                 padding = 0,
-                align = 'left',
+                align = 'Left',
             }, self.body)
             self.channels[i] = self.ui:slider({
                 position = { 0.08, 4, 0, y },

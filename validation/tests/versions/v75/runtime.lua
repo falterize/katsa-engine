@@ -177,7 +177,7 @@ function T:draw()
             end
             g.draw = function(object, x, y, ...)
                 if label._textDrawables.mode == 'fixed' and object == label._textDrawables[1] then
-                    g.printf(label.text, x, y, label._wrapWidth, label.align or 'center')
+                    g.printf(label.text, x, y, label._wrapWidth, (label.align or 'Center'):lower())
                 elseif lookup[object] then
                     g.print(lookup[object].text, x, y)
                 else
@@ -192,9 +192,9 @@ function T:draw()
         target:release()
         return data
     end
-    for _, mode in ipairs({ 'left', 'center', 'right', 'justify', 'rich', 'scaled' }) do
+    for _, mode in ipairs({ 'Left', 'Center', 'Right', 'Justify', 'rich', 'scaled' }) do
         label.richText, label.textScaled = mode == 'rich', mode == 'scaled'
-        label.align = (mode == 'rich' or mode == 'scaled') and 'left' or mode
+        label.align = (mode == 'rich' or mode == 'scaled') and 'Left' or mode
         if mode == 'rich' then
             label.text = '<b>Bold</b> <i>Italic</i> <u>Line</u> Hello \226\156\147'
         end

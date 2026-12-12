@@ -18,7 +18,7 @@ local function normalize(filter)
 end
 
 -- Everything under `node` goes through `options`: { boost = n, filter = {...}, additive = true, subtract = true,
--- reference = 'firstFrame' | 'rest', children = true }.
+-- reference = 'FirstFrame' | 'Rest', children = true }.
 function Layers.apply(node, options)
     local leaves = {}
     node:collect(leaves)

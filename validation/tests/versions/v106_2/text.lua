@@ -16,7 +16,7 @@ function Checks.run(tests, scene)
         minTextSize = 8,
         maxTextSize = 24,
         fontSize = 18,
-        align = 'left',
+        align = 'Left',
     }, ui.content)
     local a, b = katsa.graphics.newCanvas(320, 160), katsa.graphics.newCanvas(320, 160)
     local contents = {

@@ -25,7 +25,7 @@ local keys = {
         .. 'its bounds; ancestor clips still apply.',
     groupColor = 'Colour multiplied into the whole group picture (white keeps it unchanged). A tinted '
         .. 'group renders into its own canvas like a translucent one.',
-    clipMode = 'inherit keeps the clips of the ancestors; ignore drops them (a popup that may leave '
+    clipMode = 'Inherit keeps the clips of the ancestors; Ignore drops them (a popup that may leave '
         .. 'its containers) but never leaves a ScrollFrame window. The node can still clip its own '
         .. 'descendants with clip.',
     depthPrepass = 'Automatic early depth for dense, fully opaque built-in mesh scenes with 4+ '

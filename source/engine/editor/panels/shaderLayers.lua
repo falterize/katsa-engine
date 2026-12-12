@@ -88,7 +88,7 @@ function Editor.open(workspace)
                     text = a,
                     textScaled = true,
                     maxTextSize = 12,
-                    align = 'left',
+                    align = 'Left',
                 }, popup.body)
                 for i = 1, columns do
                     local b = names[first + i - 1]

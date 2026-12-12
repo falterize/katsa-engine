@@ -128,7 +128,7 @@ function Tests:ui()
         minTextSize = 12,
         maxTextSize = 16,
         text = 'Frame 1',
-        align = 'left',
+        align = 'Left',
     }, ui.content)
     ui:layout()
     passes = ui.layoutPasses

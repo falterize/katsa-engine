@@ -73,7 +73,7 @@ Base class and inherited properties: [SoundEffect](audio.md#soundeffect) → [No
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `waveform` | string | — | `sine`, `triangle` | Waveform of the modulation. |
+| `waveform` | string | — | `Sine`, `Triangle` | Waveform of the modulation. |
 | `rate` | number | `1.1` | — | Particles emitted per second. |
 | `depth` | number | `0.3` | — | Depth of the effect. |
 | `feedback` | number | `0.2` | — | Amount fed back into the effect. |
@@ -124,7 +124,7 @@ Base class and inherited properties: [SoundEffect](audio.md#soundeffect) → [No
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `filterType` | string | — | `lowpass`, `highpass`, `bandpass` | Low-pass, high-pass or band-pass. |
+| `filterType` | string | — | `Lowpass`, `Highpass`, `Bandpass` | Low-pass, high-pass or band-pass. |
 | `gain` | number | — | — | Gain of the effect. |
 | `highgain` | number | `0.15` | — | Gain of the high frequencies. |
 | `lowgain` | number | `1` | — | Gain of the low frequencies. |

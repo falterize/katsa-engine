@@ -138,9 +138,9 @@ function Text.draw(ui, node, dx, dy, outline, exactOffsets)
     local lines, height = Text.prepare(ui, node)
     local padding = node.padding or 6
     local width = node._width - 2 * padding
-    local top = node.verticalAlign == 'top' and node._y + padding
+    local top = node.verticalAlign == 'Top' and node._y + padding
         or node._y + (node._height - height) / 2
-    if node.verticalAlign == 'bottom' then
+    if node.verticalAlign == 'Bottom' then
         top = node._y + node._height - padding - height
     end
     local color = Style.color(node, 'text')
@@ -148,8 +148,8 @@ function Text.draw(ui, node, dx, dy, outline, exactOffsets)
         local x = node._x
             + padding
             + (
-                node.align == 'left' and 0
-                or node.align == 'right' and width - line.width
+                node.align == 'Left' and 0
+                or node.align == 'Right' and width - line.width
                 or (width - line.width) / 2
             )
         for _, run in ipairs(line.runs) do
@@ -213,20 +213,20 @@ function Text.drawLabel(ui, node)
                 glyphs[1] = nil
             end
             glyphs[1] = glyphs[1] or g.newText(font)
-            glyphs[1]:setf(node.text, width, node.align or 'center')
+            glyphs[1]:setf(node.text, width, (node.align or 'Center'):lower())
             node._textAlign = node.align
             local _, lines = font:getWrap(node.text, width)
             node._textHeight = #lines * font:getHeight() * font:getLineHeight()
             node._text, node._font, node._wrapWidth = node.text, font, width
         end
-        local y = node.verticalAlign == 'top' and node._y + padding
+        local y = node.verticalAlign == 'Top' and node._y + padding
             or node._y + (node._height - node._textHeight) / 2
-        if node.verticalAlign == 'bottom' then
+        if node.verticalAlign == 'Bottom' then
             y = node._y + node._height - padding - node._textHeight
         end
         local function draw(dx, dy)
             if exactOffsets then
-                g.printf(node.text, node._x + padding + dx, y + dy, width, node.align or 'center')
+                g.printf(node.text, node._x + padding + dx, y + dy, width, (node.align or 'Center'):lower())
             else
                 g.draw(glyphs[1], node._x + padding + dx, y + dy)
             end

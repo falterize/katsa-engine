@@ -1,5 +1,5 @@
 -- Sub2: `base` minus `sub` scaled by `amount`: the difference of the clips of `sub` to a reference
--- pose (first frame, or the rest pose with `reference = 'rest'`) is removed from the pose. The
+-- pose (first frame, or the rest pose with `reference = 'Rest'`) is removed from the pose. The
 -- opposite of Add2; `filter` and `filterChildren` limit the bones. Typical use: take a breathing
 -- or a lean out of a clip that already has it.
 local Params = require('../params')

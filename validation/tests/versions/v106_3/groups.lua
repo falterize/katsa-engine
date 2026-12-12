@@ -11,8 +11,8 @@ function Groups.run(tests, ui, density)
         text = 'Workspace 12345',
         fontSize = 13,
         padding = 0,
-        align = 'left',
-        verticalAlign = 'top',
+        align = 'Left',
+        verticalAlign = 'Top',
     }, group)
     local a = katsa.graphics.newCanvas(480 * density, 80 * density, { dpiscale = 1 })
     local b = katsa.graphics.newCanvas(480 * density, 80 * density, { dpiscale = 1 })

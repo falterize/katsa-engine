@@ -192,7 +192,7 @@ function T:update()
         local filter = {
             enabled = true,
             effectType = 'filter',
-            filterType = 'lowpass',
+            filterType = 'Lowpass',
             volume = 1,
             lowgain = 1,
             highgain = 0.15,

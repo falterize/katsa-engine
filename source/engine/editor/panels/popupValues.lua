@@ -65,7 +65,7 @@ function PopupValues.install(Popup)
             size = { 1, -12, 0, height },
             text = text,
             fontSize = 16,
-            align = 'left',
+            align = 'Left',
             padding = 0,
         }, self.body)
         self.body.canvasSize[4] = height + 12

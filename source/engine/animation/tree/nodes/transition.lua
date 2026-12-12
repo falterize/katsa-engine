@@ -1,7 +1,7 @@
 -- Transition: plays one of several inputs, chosen by a parameter, and crossfades when the choice
 -- changes. A light switch for a few poses where a whole StateMachine would be too much.
 --
---   { type = 'Transition', param = 'stance', fade = 0.25, curve = 'smooth',
+--   { type = 'Transition', param = 'stance', fade = 0.25, curve = 'Smooth',
 --     inputs = { { 'Stand', standNode }, { 'Crouch', crouchNode }, { 'Prone', proneNode } } }
 --   tree:set('stance', 'Crouch')      -- an input name, or its 1-based index
 --

@@ -2,24 +2,24 @@
 local Curves = {}
 
 local named = {
-    linear = function(t)
+    Linear = function(t)
         return t
     end,
-    smooth = function(t)
+    Smooth = function(t)
         return t * t * (3 - 2 * t)
     end,
-    easeIn = function(t)
+    EaseIn = function(t)
         return t * t
     end,
-    easeOut = function(t)
+    EaseOut = function(t)
         return 1 - (1 - t) * (1 - t)
     end,
 }
 
-Curves.names = { 'linear', 'smooth', 'easeIn', 'easeOut' }
+Curves.names = { 'Linear', 'Smooth', 'EaseIn', 'EaseOut' }
 
 function Curves.get(curve)
-    curve = curve or 'linear'
+    curve = curve or 'Linear'
     if type(curve) == 'function' then
         return curve
     end

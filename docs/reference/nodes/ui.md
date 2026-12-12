@@ -73,8 +73,8 @@ Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uin
 | `richText` | boolean | — | — | Interpret markup in `text`. |
 | `minTextSize` | number | — | — | Smallest size when `textScaled` is on. |
 | `maxTextSize` | number | — | — | Largest size when `textScaled` is on. |
-| `align` | string | — | `left`, `center`, `right` | Horizontal text alignment. |
-| `verticalAlign` | string | — | `top`, `center`, `bottom` | Vertical text alignment. |
+| `align` | string | — | `Left`, `Center`, `Right`, `Justify` | Horizontal text alignment. |
+| `verticalAlign` | string | — | `Top`, `Center`, `Bottom` | Vertical text alignment. |
 | `padding` | number | `6` | — | Space between the node edge and its content. |
 
 Methods:
@@ -266,7 +266,7 @@ Base class and inherited properties: [Node](core.md#node).
 | `backgroundColor` | color | — | — | Background colour. |
 | `backgroundTransparency` | number | — | — | Background transparency, 0 opaque to 1 invisible. |
 | `clip` | boolean | — | — | Clip descendant UI to this container rectangle. False allows descendants outside its bounds; ancestor clips still apply. |
-| `clipMode` | string | — | `inherit`, `ignore` | inherit keeps the clips of the ancestors; ignore drops them (a popup that may leave its containers) but never leaves a ScrollFrame window. The node can still clip its own descendants with clip. |
+| `clipMode` | string | — | `Inherit`, `Ignore` | inherit keeps the clips of the ancestors; ignore drops them (a popup that may leave its containers) but never leaves a ScrollFrame window. The node can still clip its own descendants with clip. |
 | `layoutStatus` | string | — | — | Read-only layout diagnostics. |
 | `layerGroup` | string | `Default` | `Default`, `Player`, `SceneCamera` | Named visibility group chosen from the scene matrix. Legacy internal mask: camera.layers and shadow masks test shared bits. Not a physics collision group. Example: 1, 2 or 3 (both). |
 

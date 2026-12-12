@@ -1,5 +1,5 @@
 -- Add2: `base` plus `add` scaled by `amount`. The clips of `add` are additive: their difference to
--- a reference pose (first frame, or the rest pose with `reference = 'rest'`) is added on top.
+-- a reference pose (first frame, or the rest pose with `reference = 'Rest'`) is added on top.
 -- `filter` (bone names, or bone = weight) limits the bones, `filterChildren = true` adds their
 -- descendants. Typical use: a lean or a breathing clip over any locomotion.
 local Params = require('../params')

@@ -134,7 +134,7 @@ function Inspector.install(Workspace)
                         size = { 1, -12, 0, 30 },
                         text = (self.categoryCollapsed[name] and '+ ' or '- ') .. name,
                         fontSize = 15,
-                        align = 'left',
+                        align = 'Left',
                         backgroundColor = buttonColor,
                     }, self.properties)
                     node:connect('press', function()
@@ -154,7 +154,7 @@ function Inspector.install(Workspace)
                                 fontSize = 13,
                                 textScaled = true,
                                 maxTextSize = 13,
-                                align = 'left',
+                                align = 'Left',
                             }, self.properties)
                             y = y + 48
                         else
@@ -177,7 +177,7 @@ function Inspector.install(Workspace)
                                     fontSize = 13,
                                     textScaled = true,
                                     maxTextSize = 13,
-                                    align = 'left',
+                                    align = 'Left',
                                 }, self.properties)
                                 node:connect('press', function()
                                     if blockedHint then

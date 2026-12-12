@@ -10,8 +10,8 @@ local function text(ui, parent, y, height, size)
         position = { 0, 12, 0, y },
         size = { 1, -24, 0, height },
         fontSize = size or 13,
-        align = 'left',
-        verticalAlign = 'top',
+        align = 'Left',
+        verticalAlign = 'Top',
         _fixedTextLayout = true,
     }, parent)
 end
@@ -234,7 +234,7 @@ function Panel:ensureRows()
             textScaled = true,
             minTextSize = 10,
             maxTextSize = 13,
-            align = 'left',
+            align = 'Left',
             backgroundTransparency = 0.6,
         }, self.scroll)
         self.rows[index]:connect('press', function()

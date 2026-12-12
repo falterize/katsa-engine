@@ -1,4 +1,4 @@
--- clipMode = 'ignore': a node escapes the clips of its ancestors (a popup), but not a ScrollFrame
+-- clipMode = 'Ignore': a node escapes the clips of its ancestors (a popup), but not a ScrollFrame
 -- window, and still clips its own descendants.
 local Node = require('source.engine.nodes')
 local Resources = require('source.engine.core.resources')
@@ -84,7 +84,7 @@ local function roundedPixels(mode)
 end
 
 function Module.run(self)
-    local ui, popup = build('ignore')
+    local ui, popup = build('Ignore')
     ui:layout()
     local limit = popup._clip
     self:check(
@@ -97,7 +97,7 @@ function Module.run(self)
         'An ignoring node receives input outside its clipping parent'
     )
 
-    ui, popup = build('inherit')
+    ui, popup = build('Inherit')
     ui:layout()
     self:check(
         popup._clip ~= nil and red(ui, 200, 45) < 0.1,
@@ -105,7 +105,7 @@ function Module.run(self)
     )
 
     -- A ScrollFrame window stays a hard limit.
-    ui, popup = build('ignore', true)
+    ui, popup = build('Ignore', true)
     ui:layout()
     self:check(
         popup._clip ~= nil and red(ui, 200, 45) < 0.1,
@@ -127,7 +127,7 @@ function Module.run(self)
         size = { 0, 200, 0, 30 },
         backgroundColor = { 1, 0, 0 },
         interactive = true,
-        clipMode = 'ignore',
+        clipMode = 'Ignore',
     }, group)
     ui:layout()
     local c = inner._clip
@@ -137,7 +137,7 @@ function Module.run(self)
         'Input stops at the CanvasGroup edge too'
     )
 
-    local masked, free = roundedPixels('inherit'), roundedPixels('ignore')
+    local masked, free = roundedPixels('Inherit'), roundedPixels('Ignore')
     self:check(
         not masked.outside and not masked.corner and masked.center,
         'A rounded clipping ancestor masks a child by default'

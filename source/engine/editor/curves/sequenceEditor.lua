@@ -80,7 +80,7 @@ function Editor.open(popup, property)
         size = { 1, -16, 0, 24 },
         text = '',
         fontSize = 13,
-        align = 'left',
+        align = 'Left',
     }, popup.body)
     local timeInput, values = {}, {}
 

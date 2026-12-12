@@ -84,11 +84,11 @@ function Tests.run(tester)
     )
 
     tree, tracks =
-        build({ type = 'Add2', amount = 0.5, base = 'Walk', add = 'Breathe', reference = 'rest' })
+        build({ type = 'Add2', amount = 0.5, base = 'Walk', add = 'Breathe', reference = 'Rest' })
     tree:update(0.1)
     tester:check(
         tracks.Breathe.additive
-            and tracks.Breathe.additiveReference == 'rest'
+            and tracks.Breathe.additiveReference == 'Rest'
             and near(tracks.Breathe.weight, 0.5),
         'Add2 scales an additive clip by its amount'
     )

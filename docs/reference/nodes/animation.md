@@ -25,7 +25,7 @@ Base class and inherited properties: [Node](core.md#node).
 | `abort` | string | `''` | — | Trigger name that fades the shot out early. *Shown when `type` is one of `OneShot`.* |
 | `blendMode` | string | `Interpolated` | `Interpolated`, `Discrete`, `Carry` | Interpolated mixes the neighbours, Discrete plays the nearest clip, Carry also keeps the phase. *Shown when `type` is one of `Blend1D`, `Blend2D`.* |
 | `clip` | string | `''` | — | Animation clip of the model this tree drives. *Shown when `type` is one of `Animation`.* |
-| `curve` | string | `Default` | `Default`, `linear`, `smooth`, `easeIn`, `easeOut` | Shape of the crossfade; Default is linear. *Shown when `type` is one of `Transition`, `StateMachine`.* |
+| `curve` | string | `Default` | `Default`, `Linear`, `Smooth`, `EaseIn`, `EaseOut` | Shape of the crossfade; Default is linear. *Shown when `type` is one of `Transition`, `StateMachine`.* |
 | `endTime` | number | `0` | 0… | Seconds where the played part ends (0 = clip end). *Shown when `type` is one of `Animation`.* |
 | `fade` | number | `0.2` | 0… | Crossfade seconds when the active input or state changes. *Shown when `type` is one of `Transition`, `StateMachine`.* |
 | `fadeIn` | number | `0.1` | 0… | Seconds the shot takes to fade in. *Shown when `type` is one of `OneShot`.* |
@@ -39,7 +39,7 @@ Base class and inherited properties: [Node](core.md#node).
 | `playMode` | string | `Forward` | `Forward`, `Backward` | Forward, or Backward from the end of the part. *Shown when `type` is one of `Animation`.* |
 | `pointX` | number | `0` | — | Position of this input on the first axis of the blend space. *Shown when the node state allows it.* |
 | `pointY` | number | `0` | — | Position of this input on the second axis of the blend space. *Shown when the node state allows it.* |
-| `reference` | string | `firstFrame` | `firstFrame`, `rest` | Pose the additive clips are measured against: their first frame, or the rest pose. *Shown when `type` is one of `Add2`, `Add3`, `Sub2`, `OneShot`.* |
+| `reference` | string | `FirstFrame` | `FirstFrame`, `Rest` | Pose the additive clips are measured against: their first frame, or the rest pose. *Shown when `type` is one of `Add2`, `Add3`, `Sub2`, `OneShot`.* |
 | `request` | string | `''` | — | Trigger name that starts the shot (tree:trigger). *Shown when `type` is one of `OneShot`.* |
 | `reset` | boolean | `true` | — | Restart the chosen input when it becomes active. *Shown when `type` is one of `Transition`.* |
 | `restartOnRequest` | boolean | `false` | — | Restart the shot when it is requested while playing. *Shown when `type` is one of `OneShot`.* |
@@ -61,7 +61,7 @@ Base class and inherited properties: [Node](core.md#node).
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
 | `additive` | boolean | — | — | Adds the track on top of other tracks. |
-| `additiveReference` | string | — | `firstFrame`, `rest` | Reference pose used by additive tracks. |
+| `additiveReference` | string | — | `FirstFrame`, `Rest` | Reference pose used by additive tracks. |
 | `boneMask` | table | `{}` | — | Bones the track affects. Empty means all. |
 | `endTime` | number | — | 0… | End of the played part of the clip, in seconds. |
 | `fadeIn` | number | `0` | 0… | Seconds to fade the track in. |
@@ -96,7 +96,7 @@ Base class and inherited properties: [Node](core.md#node).
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
 | `advance` | string | `Auto` | `Auto`, `Disabled` | Auto fires by itself; Disabled is only used by travel. |
-| `curve` | string | `Default` | `Default`, `linear`, `smooth`, `easeIn`, `easeOut` | Shape of the crossfade; Default uses the state machine curve. |
+| `curve` | string | `Default` | `Default`, `Linear`, `Smooth`, `EaseIn`, `EaseOut` | Shape of the crossfade; Default uses the state machine curve. |
 | `expression` | string | `''` | — | Condition over the parameters, for example speed > 0.5 and not grounded. |
 | `fade` | number | `-1` | -1… | Crossfade seconds; -1 uses the state machine fade. |
 | `from` | string | `*` | `*`, `AnimationGraphNode43` | State the transition leaves; * is any state. |

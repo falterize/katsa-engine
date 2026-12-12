@@ -58,7 +58,7 @@ local function common(node, definition)
         definition.filter = filter
         definition.filterChildren = node.filterChildren
     end
-    if node.reference ~= 'firstFrame' then
+    if node.reference ~= 'FirstFrame' then
         definition.reference = node.reference
     end
     return definition

@@ -104,8 +104,8 @@ function Panel.new(ui, parent)
         position = { 0, 8 + #buttons * 88, 0, 8 },
         size = { 1, -(16 + #buttons * 88), 0, 26 },
         fontSize = 12,
-        align = 'left',
-        verticalAlign = 'center',
+        align = 'Left',
+        verticalAlign = 'Center',
         _fixedTextLayout = true,
     }, self.root)
     self.scroll = ui:scroll({
@@ -118,8 +118,8 @@ function Panel.new(ui, parent)
         position = { 0, 6, 0, 4 },
         size = { 1, -12, 0, 380 },
         fontSize = 12,
-        align = 'left',
-        verticalAlign = 'top',
+        align = 'Left',
+        verticalAlign = 'Top',
         _fixedTextLayout = true,
     }, self.scroll)
     self.unsubscribe = katsa.log.subscribe(function()

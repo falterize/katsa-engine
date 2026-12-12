@@ -20,13 +20,13 @@ function Filter.apply(voice, effects)
             local ok, value
             if filter then
                 local settings = {
-                    type = filter.filterType,
+                    type = filter.filterType:lower(), -- katsa.audio names the filter in lower case
                     volume = filter.volume,
                 }
-                if filter.filterType ~= 'lowpass' then
+                if filter.filterType ~= 'Lowpass' then
                     settings.lowgain = filter.lowgain
                 end
-                if filter.filterType ~= 'highpass' then
+                if filter.filterType ~= 'Highpass' then
                     settings.highgain = filter.highgain
                 end
                 ok, value = pcall(source.setFilter, source, settings)

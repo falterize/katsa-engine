@@ -214,7 +214,7 @@ function Debug.new(scene)
             size = { 0, 265, 0, 44 },
             text = string.format('%s %.2f', label, value),
             fontSize = 21,
-            align = 'left',
+            align = 'Left',
         }, panel)
         local control = ui:create('Slider', {
             position = { 0, 290, 0, y },

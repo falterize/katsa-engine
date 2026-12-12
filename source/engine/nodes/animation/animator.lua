@@ -222,7 +222,7 @@ end
 
 -- Additive tracks (`track.additive`) add the difference between their pose and a reference on
 -- top of the mixed pose: the clip's first frame (default) or the rest pose
--- (`additiveReference = 'rest'`). Rotations compose (`out * reference^-1 * pose`, scaled by the
+-- (`additiveReference = 'Rest'`). Rotations compose (`out * reference^-1 * pose`, scaled by the
 -- weight), translations and scales add. A `subtract` track removes the difference instead.
 local function addDelta(track, node, path, out, rest, weight)
     local lookup = track.clip._lookup[node]
@@ -233,7 +233,7 @@ local function addDelta(track, node, path, out, rest, weight)
     local value = Pose.sample(channel, track.timePosition, track._buffers[channel])
     track._buffers[channel] = value
     local reference = rest
-    if track.additiveReference ~= 'rest' then
+    if track.additiveReference ~= 'Rest' then
         track._references = track._references or {}
         reference = track._references[channel]
         if not reference then

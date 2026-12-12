@@ -1,6 +1,6 @@
 -- StateMachine: named states (each a graph node) joined by transitions that crossfade.
 --
---   { type = 'StateMachine', start = 'Idle', fade = 0.2, curve = 'smooth',
+--   { type = 'StateMachine', start = 'Idle', fade = 0.2, curve = 'Smooth',
 --     states = { Idle = idleNode, Run = runNode, Jump = { clip = 'Player_Jump', loop = false } },
 --     transitions = {
 --         { from = 'Idle', to = 'Run', when = function(p) return p.speed > 0.1 end },

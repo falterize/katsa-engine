@@ -281,9 +281,9 @@ function Drawing.install(UI)
             return
         end
         local g = katsa.graphics
-        -- `clipMode = 'ignore'`: the ancestors' scissor is replaced by the clip computed at layout
+        -- `clipMode = 'Ignore'`: the ancestors' scissor is replaced by the clip computed at layout
         -- (the scrollable window or none), not narrowed by it.
-        local ignoring = rawget(n, 'clipMode') == 'ignore'
+        local ignoring = rawget(n, 'clipMode') == 'Ignore'
         local lifted, liftedLevel
         if ignoring then
             g.push('all')

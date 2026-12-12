@@ -26,8 +26,8 @@ local function extra(test)
         position = { 0, 10.3, 0, 12.7 },
         size = { 0, 240, 0, 50 },
         text = 'Pixel origin',
-        align = 'left',
-        verticalAlign = 'top',
+        align = 'Left',
+        verticalAlign = 'Top',
         fontSize = 18,
     }, ui.content)
     ui:layout()

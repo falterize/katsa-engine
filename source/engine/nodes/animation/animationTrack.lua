@@ -17,7 +17,7 @@ Track.propertySchema = {
     loopMode = { options = { 'Linear', 'PingPong' } },
     additive = {},
     subtract = {},
-    additiveReference = { options = { 'firstFrame', 'rest' } },
+    additiveReference = { options = { 'FirstFrame', 'Rest' } },
 }
 
 function Track.initialize(self)

@@ -14,9 +14,9 @@ function Arrangement.install(UI)
     -- radius, gradients) of a node whose rectangle (`_x/_y/_width/_height`) is already set. The
     -- owner of a BillboardUI/SurfaceUI goes through the same code as any container.
     -- `hard` is the clip of the nearest scrollable ancestor (or the canvas owner): a node with
-    -- `clipMode = 'ignore'` drops every other ancestor clip but never leaves that window.
+    -- `clipMode = 'Ignore'` drops every other ancestor clip but never leaves that window.
     local function place(n, clip, hard)
-        if rawget(n, 'clipMode') == 'ignore' then
+        if rawget(n, 'clipMode') == 'Ignore' then
             clip = hard
         end
         n._clip = clip
