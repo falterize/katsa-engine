@@ -12,3 +12,15 @@ Status: open / fixed. Add a line when something is found; move to the changelog 
 | F-6 | hints | 169 hints name a class other than the one that shows them (shared by property name); 1279 of 1901 property rows have no hint at all (the reference pages carry hand written text). Button3D shows `visible`/`enabled` hints that are about UI. | open |
 | F-7 | `ui/init.lua` | `UI:container/text/image/video/slider/scroll/canvasGroup` are one line wrappers of `create` (second way to do one thing; ~100 uses in examples). Owner decision needed. | open |
 | F-8 | `enabled` hint | One generic hint for ~99 classes (`Node.enabled`); classes whose `enabled` means something else (lights, sounds, colliders, constraints, emitters) need their own text. Verify per class. | open |
+
+## F-9 Audio effect property names (fixed)
+`SoundReverb/Echo/Filter` used the lower case OpenAL names (`decaytime`, `tapdelay`, `highgain`,
+`lowgain`) as node properties, against the camelCase rule. Properties are now `decayTime`,
+`tapDelay`, `highGain`, `lowGain`; `effects/definition.lua` lower-cases them for
+`katsa.audio.setEffect`. Tests, example scene and docs updated. Also fixed the wrong `density`
+reference text for `SoundReverb` (it was the physics text).
+
+## F-10 Per-class hints (fixed)
+`enabled`, `offset`, `radius`, `includeDescendants` had one shared hint that was wrong for several
+classes; they now have class specific entries. Remaining shared hints in `hints/common.lua` are
+listed by F-6; the next pass is to split `color`, `size`, `status`, `density`, `shape`.
