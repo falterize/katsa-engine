@@ -12,9 +12,7 @@ local Project = {}
 Project.root = '_project'
 
 local function isScene(path)
-    local FS = katsa.filesystem
-    return FS.getInfo(path .. '/conf.lua', 'file') ~= nil
-        and FS.getInfo(path .. '/main.lua', 'file') ~= nil
+    return katsa.filesystem.getInfo(path .. '/main.lua', 'file') ~= nil
 end
 
 local function sceneId(path)

@@ -19,7 +19,7 @@ world.prefabs:instantiate('scene://prefabs/enemy', { name = 'Grunt' })  -- load 
 
 `load` принимает то, чем обычно является сцена: папку, архив (`.zip`/`.katsa`), `FileData` или
 путь `scene://` / `shared://` к ресурсам текущей сцены. Сцена-префаб обычно лежит рядом со
-сценой, которая её использует, в `assets/prefabs/<name>/` (`conf.lua`, `main.lua`, `scripts/`, собственные
+сценой, которая её использует, в `assets/prefabs/<name>/` (`main.lua`, `scripts/`, `systems/`, собственные
 `assets/`). Обычные относительные пути тоже работают (`game/scenes/x`, `context.root .. '/../avatar'`);
 префабы могут создавать другие префабы.
 
@@ -31,9 +31,10 @@ local Prefab = {}
 
 -- Выполняется один раз при упаковке сцены: созданное и есть префаб.
 function Prefab.build(scene, context)
-    local crate = scene.world:create('Mesh3D', { name = 'Crate', size = { 1, 1, 1 } })
-    scene.world:create('SurfaceAppearance3D', { colorMap = './scene://textures/wood.png' }, crate)
-    scene.world:create('BillboardUI', { name = 'Plate' }, crate) -- BillboardUI, SurfaceUI, World2D ...
+    local world = scene.root:find({ className = 'World3D' })
+    local crate = world:create('Mesh3D', { name = 'Crate', size = { 1, 1, 1 } })
+    world:create('SurfaceAppearance3D', { colorMap = './scene://textures/wood.png' }, crate)
+    world:create('BillboardUI', { name = 'Plate' }, crate) -- BillboardUI, SurfaceUI, World2D ...
 end
 
 -- Хуки ниже необязательны; ненужные можно не писать.
@@ -51,10 +52,10 @@ return Prefab
 `build` строит содержимое (всё под `World3D` сцены и в её `World2D`).
 Хуки — обычный жизненный цикл сцены (`create`, `update`, `destroy`) и
 выполняются **для каждой копии** внутри сцены, которая её держит («сцена в сцене»): `scene` — это сцена-хозяин
-со своими `scene.world`, `scene.resources`, `scene.settings`, `scene.package` и
-`scene.node` (Node3D копии); всё остальное (`scene.physics3D`, `scene.input` ...) принадлежит хозяину.
-`scene.world:create` помещает пространственные узлы под копию, а узлы UI и 2D — в собственный World2D копии (`scene:world2d()`, создаётся при первом использовании) и понимает собственные имена
-ресурсов префаба, а `scene.world.prefabs` разрешает пути относительно префаба. Модули папки
+со своими `scene.resources`, `scene.settings`, `scene.package`, `scene.prefabs` и
+`scene.node` (Node3D копии); всё остальное (`scene.physics3D`, `scene.input` ...) принадлежит хозяину, кроме `scene.world`, который копия не видит.
+`scene.node:create` (и `:create` любого узла внутри копии) помещает пространственные узлы под копию, а узлы UI и 2D — в собственный World2D копии (`scene:world2d()`, создаётся при первом использовании) и понимает собственные имена
+ресурсов префаба, а `scene.prefabs` разрешает пути относительно префаба. Модули папки
 `systems/` сцены создаются для каждой копии (`create(state, scene, context)`) и обновляются вместе с ней
 (порядок через `Prefab.systems = { name = { order = 20 } }`). Копии обновляются
 через `world:updateNodes(dt)`, как пользовательские типы узлов (`update3D` копии получает масштабированную
@@ -70,7 +71,7 @@ return Prefab
 загружается через `'../scene://prefabs/avatar'` из префаба игрока. Алиасы манифеста
 `settings.assets` префаба тоже работают.
 
-Пути переписываются при построении узла (хук `build`, `scene.world:create`). Строка, которую
+Пути переписываются при построении узла (хук `build`, `scene.node:create`). Строка, которую
 скрипт позже присваивает уже существующему узлу (`node.colorMap = 'scene://x.png'`), не переписывается,
 потому что узел не знает, какая сцена её записала, и `scene://` тогда означает сцену, которая держит
 мир. Для этого и для использования ресурсов префаба извне каждый загруженный префаб отзывается

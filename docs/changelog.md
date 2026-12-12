@@ -3,6 +3,8 @@
 Per-version notes. Test results and logs for each release live in Git history and tags.
 
 ## v109.2 (source restructure, breaking)
+- `conf.lua` is optional for every scene (a prefab usually has none). A prefab copy's scripts create nodes with `scene.node:create(...)` (resource names of the prefab are rewritten, UI and 2D nodes go to the copy's World2D) and load nested prefabs through `scene.prefabs`; the `WorldView` proxy and `scene.world` in prefabs are gone. Example prefabs follow the scene layout (`main.lua` + `scripts/content.lua`).
+- Example scenes require their own modules with `scene.<path>` instead of `../` chains.
 - Object names may repeat: `world.byName[name]` is the first live object with the name, `Clone` keeps names (`Clone.uniqueName` stays for tools that want `_2` names) and prefab models no longer need temporary unique names.
 - One scale: `unitsPerMeter` defaults to 1 in 2D and 3D (it was 64 and 20), the 2D option `units` is removed (use `unitsPerMeter`), the default gravity of every world is 9.81 and `Character` defaults (speed, jump, radius, height, accelerations) are in metres times `unitsPerMeter`. Example scenes declare their own `unitsPerMeter`.
 - More PascalCase values: animation `curve` (`Linear`, `Smooth`, `EaseIn`, `EaseOut`) and `reference`/`additiveReference` (`FirstFrame`, `Rest`), audio `waveform` (`Sine`, `Triangle`) and `filterType` (`Lowpass`, `Highpass`, `Bandpass`), `clipMode` (`Inherit`, `Ignore`), text `align` (`Left`, `Center`, `Right`, `Justify`) and `verticalAlign` (`Top`, `Center`, `Bottom`).

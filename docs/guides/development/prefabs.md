@@ -19,8 +19,8 @@ world.prefabs:instantiate('scene://prefabs/enemy', { name = 'Grunt' })  -- load 
 
 `load` takes what a scene normally is: a folder, an archive (`.zip`/`.katsa`), a `FileData`, or a
 `scene://` / `shared://` path of the current scene's assets. A prefab scene usually lives next to
-the scene that uses it, in `assets/prefabs/<name>/` (`conf.lua`, `main.lua`, `scripts/`, its own
-`assets/`). Plain relative paths work too (`game/scenes/x`, `context.root .. '/../avatar'`);
+the scene that uses it, in `assets/prefabs/<name>/` (`main.lua`, `scripts/`, `systems/`, its own
+`assets/`; `conf.lua` is optional, as for every scene). Plain relative paths work too (`game/scenes/x`, `context.root .. '/../avatar'`);
 prefabs can instantiate other prefabs.
 
 ## Writing a prefab scene
@@ -31,9 +31,10 @@ local Prefab = {}
 
 -- Runs once, when the scene is packed: what it creates is the prefab.
 function Prefab.build(scene, context)
-    local crate = scene.world:create('Mesh3D', { name = 'Crate', size = { 1, 1, 1 } })
-    scene.world:create('SurfaceAppearance3D', { colorMap = './scene://textures/wood.png' }, crate)
-    scene.world:create('BillboardUI', { name = 'Plate' }, crate) -- BillboardUI, SurfaceUI, World2D ...
+    local world = scene.root:find({ className = 'World3D' })
+    local crate = world:create('Mesh3D', { name = 'Crate', size = { 1, 1, 1 } })
+    world:create('SurfaceAppearance3D', { colorMap = './scene://textures/wood.png' }, crate)
+    world:create('BillboardUI', { name = 'Plate' }, crate) -- BillboardUI, SurfaceUI, World2D ...
 end
 
 -- The hooks below are optional; leave out the ones you do not need.
@@ -51,10 +52,10 @@ return Prefab
 `Prefab.build` builds the content (everything under the scene's `World3D` and in its `World2D`).
 The hooks are the usual scene lifecycle (`create`, `update`, `destroy`) and
 run for **every copy**, inside the scene that holds it ("a scene in a scene"): `scene` is the host
-scene with its own `scene.world`, `scene.resources`, `scene.settings`, `scene.package` and
-`scene.node` (the copy's Node3D); everything else (`scene.physics3D`, `scene.input` ...) is the host's.
-`scene.world:create` puts spatial nodes under the copy, UI and 2D nodes into the copy's own World2D (`scene:world2d()`, made on first use) and understands the prefab's own resource
-names, and `scene.world.prefabs` resolves paths against the prefab. The modules of the scene's
+scene with its own `scene.resources`, `scene.settings`, `scene.package`, `scene.prefabs` and
+`scene.node` (the copy's Node3D); everything else (`scene.physics3D`, `scene.input` ...) is the host's, except `scene.world`, which a copy does not see.
+`scene.node:create` (and `:create` on any node inside the copy) puts spatial nodes under the copy, UI and 2D nodes into the copy's own World2D (`scene:world2d()`, made on first use) and understands the prefab's own resource
+names, and `scene.prefabs` resolves paths against the prefab. The modules of the scene's
 `systems/` folder are created per copy (`create(state, scene, context)`) and updated with it
 (order through `Prefab.systems = { name = { order = 20 } }`). Copies are updated by
 `world:updateNodes(dt)`, like custom node types (a copy's `update3D` gets that world's scaled `dt`, its
@@ -70,7 +71,7 @@ ignored: as with Lua module paths). A prefab inside a prefab uses the same: the 
 loaded by `'../scene://prefabs/avatar'` from the player prefab. Manifest aliases of the prefab's
 `settings.assets` work too.
 
-Paths are rewritten when a node is built (the `build` hook, `scene.world:create`). A string a
+Paths are rewritten when a node is built (the `build` hook, `scene.node:create`). A string a
 script assigns to an existing node later (`node.colorMap = 'scene://x.png'`) is not rewritten,
 because the node does not know which scene wrote it, and `scene://` then means the scene that holds
 the world. For that, and for using a prefab's assets from outside it, every loaded prefab answers

@@ -9,8 +9,7 @@ Package.__index = Package
 local mounts = {}
 
 local function rootAt(path)
-    return katsa.filesystem.getInfo(path .. '/conf.lua', 'file')
-        and katsa.filesystem.getInfo(path .. '/main.lua', 'file')
+    return katsa.filesystem.getInfo(path .. '/main.lua', 'file')
 end
 
 local function sceneRoot(mount)
@@ -25,7 +24,7 @@ local function sceneRoot(mount)
             found = path
         end
     end
-    return assert(found, 'Scene requires conf.lua and main.lua at its root or one enclosing folder')
+    return assert(found, 'Scene requires main.lua at its root or one enclosing folder')
 end
 
 local function mountArchive(source)
@@ -90,8 +89,11 @@ function Package.open(source)
     local self =
         setmetatable({ root = root, archive = archive, modules = {}, references = 1 }, Package)
     local ok, message = pcall(function()
-        assert(rootAt(root), 'Scene requires conf.lua and main.lua: ' .. root)
-        self.settings = self:require('conf')
+        assert(rootAt(root), 'Scene requires main.lua: ' .. root)
+        -- conf.lua is optional: a scene (or prefab) without settings has none.
+        self.settings = katsa.filesystem.getInfo(root .. '/conf.lua', 'file')
+                and self:require('conf')
+            or {}
         assert(type(self.settings) == 'table', 'Scene conf.lua must return a table')
         -- menu-settings.lua holds what only launchers and menus read (id, title, tags ...).
         self.menu = self:loadMenu()

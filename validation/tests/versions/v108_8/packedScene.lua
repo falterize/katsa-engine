@@ -5,6 +5,7 @@ local Paths = require('source.engine.scenes.package.paths')
 local Module = {}
 
 local FOLDER = 'validation/tests/fixtures/prefabs/crate'
+local OUTER = 'validation/tests/fixtures/prefabs/outer'
 local ARCHIVE = 'validation/tests/fixtures/prefabs/crateArchive.zip'
 
 function Module.run(self)
@@ -148,10 +149,9 @@ function Module.run(self)
         'A loaded prefab answers to "<id>://" for its assets from anywhere in the world'
     )
     prefabs:load(FOLDER, { name = 'box' })
-    local outerPath = 'validation/tests/fixtures/prefabs/outer'
-    local clash = pcall(prefabs.load, prefabs, outerPath, { name = 'box' })
-    local reserved = pcall(prefabs.load, prefabs, outerPath, { name = 'shared' })
-        or pcall(prefabs.load, prefabs, outerPath, { name = 'scene' })
+    local clash = pcall(prefabs.load, prefabs, OUTER, { name = 'box' })
+    local reserved = pcall(prefabs.load, prefabs, OUTER, { name = 'shared' })
+        or pcall(prefabs.load, prefabs, OUTER, { name = 'scene' })
     self:check(
         world.resources:canonical('box://textures/dot.png')
                 == world.resources:canonical('crate://textures/dot.png')
@@ -159,11 +159,15 @@ function Module.run(self)
             and not reserved,
         'A prefab may take its own name; reserved names and one name for two scenes are errors'
     )
-    local outer = prefabs:instantiate('validation/tests/fixtures/prefabs/outer', { name = 'Outer' })
+    local outer = prefabs:instantiate(OUTER, { name = 'Outer' })
     self:check(
         outer:find('Inner/Tile/Skin').colorMap
             == 'validation/tests/fixtures/prefabs/outer/assets/textures/outer.png',
         'Nested prefabs: "../scene://" points at the scene that loaded the prefab'
+    )
+    self:check(
+        outer:find('Inner') ~= nil and katsa.filesystem.getInfo(OUTER .. '/conf.lua') == nil,
+        'A scene without conf.lua loads as a prefab'
     )
     outer:destroy()
     local fromArchive = prefabs:instantiate(ARCHIVE, { name = 'C' })

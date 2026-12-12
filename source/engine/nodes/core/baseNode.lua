@@ -189,11 +189,20 @@ end
 -- `world:create('Mesh3D', {...}):create('Decal', {...})`. The nearest World3D/World2D above (the
 -- node itself for a world) builds it, so 2D and 3D classes get the right owner and defaults.
 function Node:create(className, properties)
-    local owner = self
+    local owner, scope = self, nil
     while owner and not (owner:isA('World3D') or owner:isA('World2D')) do
         owner = owner.parent
     end
     assert(owner, 'Node:create needs a node inside a World3D or World2D: ' .. self:getFullName())
+    -- A prefab copy (packed/scope.lua) rewrites its resource names and picks parents for UI nodes.
+    local node = self
+    while node and not scope do
+        scope = node._creationScope
+        node = node.parent
+    end
+    if scope then
+        return scope.create(owner, className, properties, self)
+    end
     return owner:create(className, properties, self)
 end
 

@@ -2,14 +2,15 @@ local Cleanup = require('source.engine.core.util.cleanup')
 local Clock = require('source.engine.world.simulation.clock')
 local Loader = require('../loader')
 local Systems = require('../../runtime.systems')
-local WorldView = require('./worldView')
+local Scope = require('./scope')
 
 -- The scripts of a prefab scene running inside the scene that holds a copy ("a scene in a scene").
 -- A prefab scene whose `main.lua` has a `build` hook (docs/guides/development/prefabs.md) keeps the rest of the usual
 -- scene lifecycle for every copy: `create(scene, context)` once, then `update` every frame,
 -- `destroy` when the copy is destroyed, plus the modules of its `systems/` folder.
--- `scene` is the host scene with its own `world` (WorldView), `resources`, `settings`, `package`,
--- `systems` and `node` (the copy's Node3D).
+-- `scene` is the host scene with its own `resources`, `settings`, `package`, `systems`, `prefabs`
+-- and `node` (the copy's Node3D, where `scene.node:create(...)` makes the copy's nodes). The host's
+-- `world` is hidden: a copy reaches the rest of the world through `scene.node`.
 local Runtime = {}
 Runtime.__index = Runtime
 
@@ -22,6 +23,7 @@ function Runtime.start(packed, world, node, host, ui)
     local resources = world.resources:scope({}, package.paths)
     local scope
     scope = {
+        world = world,
         node = node,
         world2d = function()
             if not ui or ui.destroyed then
@@ -35,14 +37,23 @@ function Runtime.start(packed, world, node, host, ui)
         paths = package.paths,
         context = { resources = resources, id = package.id, aliases = {} },
     }
+    node._creationScope = {
+        create = function(owner, className, properties, parent)
+            return Scope.create(scope, owner, className, properties, parent)
+        end,
+    }
     local scene = setmetatable({
-        world = WorldView.new(world, scope),
         resources = resources,
         settings = package.settings,
         package = package,
+        prefabs = Scope.prefabs(world, scope),
         node = node,
         host = host,
-    }, { __index = host or {} })
+    }, {
+        __index = function(_, key)
+            return key ~= 'world' and host and host[key] or nil
+        end,
+    })
     -- `scene:world2d()`: the copy's own World2D (HUD and 2D nodes), made on first use.
     scene.world2d = function()
         return scope.world2d()

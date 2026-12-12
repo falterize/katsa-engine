@@ -39,7 +39,7 @@ function Module.run(self)
     box:destroy()
 
     -- A prefab copy brings its own World2D; it must draw too (and only what the prefab put in it).
-    local copy = scene.world.prefabs:instantiate(FOLDER, { name = 'Framed' })
+    local copy = scene.root:find({ className = 'World3D' }).prefabs:instantiate(FOLDER, { name = 'Framed' })
     local own = copy:find('World2D')
     local _, _, _, button = render(own):getPixel(20, 10)
     local _, _, _, away = render(own):getPixel(400, 300)

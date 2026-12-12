@@ -2,7 +2,7 @@ local Prefab = {}
 
 -- Content built once when the scene is packed.
 function Prefab.build(scene)
-    local world = scene.world
+    local world = scene.root:find({ className = 'World3D' })
     scene.resources:define('stone', { path = 'shared://textures/surfaces/stone.png', filter = 'nearest' })
     local crate = world:create('Mesh3D', { name = 'Crate', size = { 1, 1, 1 } })
     world:create('SurfaceAppearance3D', { name = 'Skin', colorMap = 'stone' }, crate)
@@ -26,8 +26,8 @@ end
 -- Scripts that run for every copy.
 function Prefab.create(scene)
     scene.node:setAttribute('Created', true)
-    scene.world:create('Mesh3D', { name = 'Made', size = { 1, 1, 1 } }) -- lands under the copy
-    scene.world:create('Label', { name = 'Hello', text = 'hi' }) -- lands in the copy's World2D
+    scene.node:create('Mesh3D', { name = 'Made', size = { 1, 1, 1 } }) -- lands under the copy
+    scene.node:create('Label', { name = 'Hello', text = 'hi' }) -- lands in the copy's World2D
     scene.node:setAttribute('Icon', scene.resources:canonical('./scene://textures/dot.png'))
     return { frames = 0 }
 end
