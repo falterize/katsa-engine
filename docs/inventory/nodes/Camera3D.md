@@ -7,7 +7,7 @@ Base chain: Node3D → Node
 | key | type | default | min | max | options | visible when | hint |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | name | string | 'Probe' | — | — |  |  | NO HINT |
-| visible | function | function: 0x7feb5cabad20 | — | — |  |  | Hide this node and descendants; hidden branches do not receive input or contribute to automatic scroll length. |
+| visible | function | function: 0x7faa3dd76678 | — | — |  |  | Hide this node and descendants; hidden branches do not receive input or contribute to automatic scroll length. |
 | enabled | nil | — | — | — |  |  | Suspend input and material time in this UI branch; modifiers stop applying. BillboardUI retains its last canvas. Visible content remains displayed. |
 | replicated | boolean | false | — | — |  |  | NO HINT |
 | position | userdata | Vector3(0, 0, 0) | — | — |  |  | NO HINT |

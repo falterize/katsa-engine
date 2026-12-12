@@ -14,6 +14,7 @@ function Tests:draw()
     end
     self.done = true
     require('tools.docs.inventory.nodes').run(self)
+    require('tools.docs.inventory.modules').run()
     katsa.event.quit()
 end
 

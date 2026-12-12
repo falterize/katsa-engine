@@ -17,7 +17,7 @@ Base chain: Node3D → Node
 | breakDistance | number | 10 | 0 | — |  |  | A jump longer than this (teleport) clears the trail instead of stretching it. 0 disables. |
 | brightness | number | 1 | 0 | — |  |  | Colour multiplier applied after lighting. 1 keeps the colour, 0 is black, values above 1 brighten. |
 | castShadow | boolean | false | — | — |  |  | Writes this node into the shadow maps as alpha tested geometry. |
-| color | userdata | userdata: 0x7feb5ceb4fa8 | — | — |  |  | NO HINT |
+| color | userdata | userdata: 0x7faa3db30770 | — | — |  |  | NO HINT |
 | fitMode | string | 'Stretch' | — | — | Fit, Crop, Stretch | imageMode in Decal/Atlas/XML | NO HINT |
 | imageMode | string | 'Decal' | — | — | Decal, Texture, Tiles, Atlas, XML |  | NO HINT |
 | lifetime | number | 1.5 | 0.01 | — |  |  | Seconds a point of the trail lives. |

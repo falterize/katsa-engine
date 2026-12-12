@@ -17,7 +17,7 @@ Base chain: Node3D → Node
 | attachment1 | nil | — | — | — |  |  | End of the beam: any Node3D. |
 | brightness | number | 1 | 0 | — |  |  | Colour multiplier applied after lighting. 1 keeps the colour, 0 is black, values above 1 brighten. |
 | castShadow | boolean | false | — | — |  |  | Writes this node into the shadow maps as alpha tested geometry. |
-| color | userdata | userdata: 0x7feb5cadce68 | — | — |  |  | NO HINT |
+| color | userdata | userdata: 0x7faa3d6d57e8 | — | — |  |  | NO HINT |
 | curveSize0 | number | 0 | — | — |  |  | Distance of the first Bezier control point along attachment0 X axis. |
 | curveSize1 | number | 0 | — | — |  |  | Distance of the second Bezier control point along attachment1 X axis. |
 | faceCamera | boolean | true | — | — |  |  | On: the ribbon always turns its width toward the camera. Off: a flat strip that keeps the orientation of its attachments. |

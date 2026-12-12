@@ -1,0 +1,35 @@
+# engine.import.models
+
+Engine module `source.engine.import.models`.
+
+## `decode`
+
+Source: source/engine/import/models.lua:25
+
+    function Models.decode(path, resources)
+
+NO COMMENT
+
+## `instantiate`
+
+Source: source/engine/import/models.lua:117
+
+    function Models.instantiate(world, model, settings)
+
+`world` is the World3D node or its runtime world; both create nodes the same way.
+
+## `load`
+
+Source: source/engine/import/models.lua:67
+
+    function Models.load(path, resources)
+
+NO COMMENT
+
+## `supports`
+
+Source: source/engine/import/models.lua:21
+
+    function Models.supports(path)
+
+NO COMMENT

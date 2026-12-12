@@ -12,7 +12,7 @@ Base chain: Node3D → Node
 | replicated | boolean | false | — | — |  |  | NO HINT |
 | position | userdata | Vector3(0, 0, 0) | — | — |  |  | NO HINT |
 | layerGroup | nil | — | — | — | Default, Player, SceneCamera |  | Named visibility group chosen from the scene matrix. Legacy internal mask: camera.layers and shadow masks test shared bits. Not a physics collision group. Example: 1, 2 or 3 (both). |
-| color | userdata | userdata: 0x7feb5ce1e0e8 | — | — |  |  | NO HINT |
+| color | userdata | userdata: 0x7faa3daa6628 | — | — |  |  | NO HINT |
 | brightness | number | 3 | — | — |  |  | Nonnegative RGB multiplier. 1 preserves content brightness. Does not change alpha, emit light or generate bloom. |
 | range | number | 100 | — | — |  |  | NO HINT |
 | radius | number | 5 | — | — |  |  | UICorner: Vector2 Scale/Offset relative to the shorter side, clamped to half that side. Button3D: world-unit distance from interaction source to Mesh3D origin. |
