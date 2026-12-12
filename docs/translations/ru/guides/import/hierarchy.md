@@ -117,7 +117,7 @@ Animator принадлежит корню модели. `animator:load(index/na
 
 ```lua
 clip.markers = { { time = 0.25, name = 'Footstep', value = 'Left' } } -- Time in seconds.
-track:connect('Marker:Footstep', function(side)
+track:connect('marker:Footstep', function(side)
     footstepSound:play()
 end)
 ```

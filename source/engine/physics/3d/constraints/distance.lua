@@ -85,7 +85,7 @@ function Distance.step(self, a, b, p0, p1, m0, m1, dt)
     if self.breakForce > 0 and math.abs(impulse) / dt > self.breakForce then
         self.enabled = false
         self.status = 'Broken'
-        self:emit('Broken', self)
+        self:emit('broken', self)
         return
     end
     self._impulse = self._impulse or {}

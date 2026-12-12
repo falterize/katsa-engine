@@ -192,7 +192,7 @@ local car = world:create('Node3D', { name = 'Car' })          -- many meshes bel
 local detector = world:create('Button3D', { radius = 20, priority = 1 }, car)
 detector:connect('press', function(id) print('pressed by', id) end)
 detector:connect('release', function(id) print('released') end)
-detector:connect('click', function(id, target) openDoor() end)
+detector:connect('click', function(button, id, target) openDoor() end)
 detector:connect('cancel', function(id) print('finger left') end)
 
 detector:click()          -- from code: no distance or visibility check

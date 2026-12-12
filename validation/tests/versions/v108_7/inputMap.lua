@@ -240,7 +240,7 @@ function Tests.run(tester)
     tester:check(Picking.before(whole, part), 'equal priorities run in creation order')
     local log = {}
     for _, name in ipairs({ 'press', 'release', 'click', 'cancel' }) do
-        whole:connect(name, function(id)
+        whole:connect(name, function(_, id)
             log[#log + 1] = name .. ':' .. tostring(id)
         end)
     end

@@ -11,7 +11,7 @@
 
 `Button3D` добавляет `adornee` (клик по другому узлу), `radius` и `positionSource` (расстояние от
 источника взаимодействия). Сигналы у обеих: `press`, `release`, `click`, `cancel`, каждый с
-`(pointerId, target)`. Код может вызывать `press(id)`, `release(id)`, `cancel(id)` и `click(id)`.
+`(button, pointerId, target)`. Код может вызывать `press(id)`, `release(id)`, `cancel(id)` и `click(id)`.
 
 ```lua
 -- A text button: `ui:labelButton` builds a Label with the theme button look, a Button2D inside
@@ -20,7 +20,7 @@ local quit = ui:labelButton({ text = 'Quit' }, ui.content)
 
 -- The same by hand:
 local play = ui:create('Label', { text = 'Play', size = { 0, 160, 0, 48 } }, ui.content)
-ui:create('Button2D', {}, play):connect('click', function(id, target)
+ui:create('Button2D', {}, play):connect('click', function(button, id, target)
     startGame()
 end)
 

@@ -79,7 +79,7 @@ function Class:connect()
         self.tree:set(name, value)
     end
     self.tree.onStateChanged = function(machine, from, to)
-        self:emit('StateChanged', machine.name, from, to)
+        self:emit('stateChanged', machine.name, from, to)
     end
     self:onDestroy(function()
         if self.tree then

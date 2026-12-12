@@ -14,7 +14,7 @@
 --       local action = agent:getNextAction()       -- '' or 'jump', 'climb', 'door' ...
 --       local landing = agent:getActionTarget()    -- where that action ends (or nil)
 --   end
---   agent:connect('Arrived', f)  -- also 'PathFailed' and 'LinkReached' (link)
+--   agent:connect('arrived', f)  -- also 'pathFailed' and 'linkReached' (link)
 --
 -- Actions: a NavLink3D on the route shows up as `getNextAction()` while the agent is on its way to
 -- the link's start and during the action itself; `getNextPathPosition()` is the link start until
@@ -374,15 +374,15 @@ function Definition:update(dt)
     end
     if agent.crossed ~= self._crossed then
         self._crossed = agent.crossed
-        self:emit('LinkReached', agent.lastLink)
+        self:emit('linkReached', agent.lastLink)
     end
     -- The crowd runs from the NavMap3D node's own update; report only changes of its state.
     if agent.state ~= self.state then
         self.state = agent.state
         if agent.state == 'arrived' then
-            self:emit('Arrived')
+            self:emit('arrived')
         elseif agent.state == 'failed' then
-            self:emit('PathFailed')
+            self:emit('pathFailed')
         end
     end
 end

@@ -168,7 +168,7 @@ function Test:update()
         )
         local marker = false
         local track = ribbon.animator:load('Bend')
-        track:connect('Marker:Quarter', function()
+        track:connect('marker:Quarter', function()
             marker = true
         end)
         track:play()

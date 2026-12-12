@@ -23,7 +23,7 @@ function Tween.new(target, options, goals)
         direction = 1,
         delay = 0,
     }, Tween)
-    for _, name in ipairs({ 'Started', 'Completed', 'Stopped', 'Resumed' }) do
+    for _, name in ipairs({ 'started', 'completed', 'stopped', 'resumed' }) do
         self[name] = Signal.new()
     end
     local world = target._world or target._sceneWorld or target.ui and target.ui._sceneWorld
@@ -71,7 +71,7 @@ function Tween:play()
     self.elapsed, self.cycles, self.direction, self.delay = 0, 0, 1, self.options.delayTime or 0
     self.state = 'Playing'
     self.scheduler:add(self)
-    self.Started:emit(self)
+    self.started:emit(self)
     return self
 end
 
@@ -86,7 +86,7 @@ function Tween:resume()
     if self.state == 'Paused' then
         self.state = 'Playing'
         self.scheduler:add(self)
-        self.Resumed:emit(self)
+        self.resumed:emit(self)
     end
     return self
 end
@@ -94,7 +94,7 @@ end
 function Tween:stop()
     if self.state == 'Playing' or self.state == 'Paused' then
         self.state = 'Stopped'
-        self.Stopped:emit(self)
+        self.stopped:emit(self)
     end
     return self
 end
@@ -165,7 +165,7 @@ function Tween:update(dt)
                     and self.cycles > (self.options.repeatCount or 0)
                 then
                     self.state = 'Completed'
-                    self.Completed:emit(self)
+                    self.completed:emit(self)
                 else
                     self.direction = 1
                     self.delay = self.options.repeatDelay or 0
@@ -180,7 +180,7 @@ function Tween:destroy()
         return
     end
     self.state = 'Destroyed'
-    for _, name in ipairs({ 'Started', 'Completed', 'Stopped', 'Resumed' }) do
+    for _, name in ipairs({ 'started', 'completed', 'stopped', 'resumed' }) do
         self[name]:release()
     end
 end

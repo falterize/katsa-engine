@@ -92,3 +92,11 @@ Note: `physicsMixed/main.lua` copies the discovery loop by hand instead of calli
 See `docs/guides/development/prefabs.md`; `build(scene, package)` runs once at pack time on a
 private Host (`options.prefab`), `create/update/destroy` + `systems/` run per copy with `scene.node`,
 `scene.prefabs`, `scene.resources`; `scene.world` is hidden for copies.
+
+## `scene.` prefix versus relative requires
+
+`require('scene.scripts.x')` resolves against the scene package that is *running the file*, so it only
+works for files loaded by the scene itself (`context:require`, other scene modules). A scene module
+that something outside the scene loads with a plain dotted name (`require('game.scenes.x.scripts.y')`
+from a test or a tool) has no package: such a module, and everything it requires, must use relative
+requires (`./part`, `../part`). Relative requires work in both places.

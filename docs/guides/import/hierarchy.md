@@ -106,8 +106,8 @@ supported, including time-scaled cubic tangents and normalized cubic rotations.
 `fade(weight, seconds)` control playback. Stop fades toward rest/lower tracks;
 pause retains its weighted pose. `timePosition` can be assigned to seek. A non-loop
 track emits Completed and holds its last weighted pose. Destroy it or stop it to
-remove that contribution. `Started`, `Stopped`, `Completed`, `Marker` and
-`Marker:name` use the existing node event API.
+remove that contribution. `started`, `stopped`, `completed`, `marker` and
+`marker:name` use the existing node event API.
 
 `animator:transition(name, seconds)` crossfades prepared states and reuses each
 state track. Calling it again for the already playing state keeps playback intact.
@@ -123,7 +123,7 @@ Author markers in glTF `animation.extras.markers` or a clip's Lua `markers` arra
 
 ```lua
 clip.markers = { { time = 0.25, name = 'Footstep', value = 'Left' } } -- Time in seconds.
-track:connect('Marker:Footstep', function(side)
+track:connect('marker:Footstep', function(side)
     footstepSound:play()
 end)
 ```

@@ -74,7 +74,7 @@ function Track:play(fade, speed, weight)
     rawset(self, '_playing', true)
     self._animator._rootTrack = nil
     self:fade(self.weight, fade or 0)
-    self:emit('Started', self)
+    self:emit('started', self)
     return self
 end
 
@@ -95,7 +95,7 @@ function Track:stop(fade)
     rawset(self, '_playing', false)
     self:fade(0, fade or 0)
     self.state = (fade or 0) > 0 and 'Fading' or 'Stopped'
-    self:emit('Stopped', self)
+    self:emit('stopped', self)
     return self
 end
 
@@ -164,8 +164,8 @@ function Track:advance(dt)
             hits = 1
         end
         for _ = 1, math.min(64, math.abs(hits)) do
-            self:emit('Marker', marker.name, marker.value, self)
-            self:emit('Marker:' .. marker.name, marker.value, self)
+            self:emit('marker', marker.name, marker.value, self)
+            self:emit('marker:' .. marker.name, marker.value, self)
         end
     end
     self._loops = (self._loops or 0) + loops
@@ -176,7 +176,7 @@ function Track:advance(dt)
     then
         self.state = 'Paused'
         rawset(self, '_playing', false)
-        self:emit('Completed', self)
+        self:emit('completed', self)
     end
 end
 

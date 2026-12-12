@@ -11,7 +11,7 @@ settings and signals, so 2D and 3D code reads the same.
 
 `Button3D` adds `adornee` (click another node), `radius` and `positionSource` (distance from
 the interaction source). Signals on both: `press`, `release`, `click`, `cancel`, each with
-`(pointerId, target)`. Code can call `press(id)`, `release(id)`, `cancel(id)` and `click(id)`.
+`(button, pointerId, target)`. Code can call `press(id)`, `release(id)`, `cancel(id)` and `click(id)`.
 
 ```lua
 -- A text button: `ui:labelButton` builds a Label with the theme button look, a Button2D inside
@@ -20,7 +20,7 @@ local quit = ui:labelButton({ text = 'Quit' }, ui.content)
 
 -- The same by hand:
 local play = ui:create('Label', { text = 'Play', size = { 0, 160, 0, 48 } }, ui.content)
-ui:create('Button2D', {}, play):connect('click', function(id, target)
+ui:create('Button2D', {}, play):connect('click', function(button, id, target)
     startGame()
 end)
 

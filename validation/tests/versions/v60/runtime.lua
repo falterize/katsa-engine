@@ -52,7 +52,7 @@ function Test:update()
             'Prepared Ramp waits for explicit play'
         )
         local events = {}
-        for _, event in ipairs({ 'Started', 'Stopped', 'Resumed' }) do
+        for _, event in ipairs({ 'started', 'stopped', 'resumed' }) do
             ramp:connect(event, function()
                 events[event] = true
             end)
@@ -66,7 +66,7 @@ function Test:update()
         self:check(scene.state.body.position[1] == x, 'Pause holds animation pose')
         ramp:resume()
         ramp:stop()
-        self:check(events.Started and events.Stopped and events.Resumed, 'Ramp lifecycle dispatch')
+        self:check(events.started and events.stopped and events.resumed, 'Ramp lifecycle dispatch')
         ramp:play()
         scene.root:find('World3D').timeScale = 0
         scene:update(0.5, 0.5)
@@ -118,7 +118,7 @@ function Test:update()
             visual
         )
         local completed = false
-        goal:connect('Completed', function()
+        goal:connect('completed', function()
             completed = true
         end)
         goal:play()

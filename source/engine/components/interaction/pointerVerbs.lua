@@ -1,6 +1,6 @@
 -- The pointer verbs shared by Button2D and Button3D. A pointer `id` ('mouse', a touch id, or
 -- 'code') presses, then either releases (a `click` follows) or is cancelled (it left the object or
--- turned into a camera drag). Signals: press, release, click, cancel; each gets (pointerId, target).
+-- turned into a camera drag). Signals: press, release, click, cancel; each gets (button, pointerId, target), the button first like every UI signal.
 -- `checked` = true also requires the class's `canActivate()` (radius, visibility, ...), like a
 -- player's click; calls from code skip it by default. The class provides `getTarget()`.
 local PointerVerbs = {}
@@ -17,7 +17,7 @@ function PointerVerbs.install(Class)
         end
         self._held = self._held or {}
         self._held[id] = true
-        self:emit('press', id, self:getTarget())
+        self:emit('press', self, id, self:getTarget())
         return true
     end
 
@@ -27,8 +27,8 @@ function PointerVerbs.install(Class)
             return false
         end
         self._held[id] = nil
-        self:emit('release', id, self:getTarget())
-        self:emit('click', id, self:getTarget())
+        self:emit('release', self, id, self:getTarget())
+        self:emit('click', self, id, self:getTarget())
         return true
     end
 
@@ -38,7 +38,7 @@ function PointerVerbs.install(Class)
             return false
         end
         self._held[id] = nil
-        self:emit('cancel', id, self:getTarget())
+        self:emit('cancel', self, id, self:getTarget())
         return true
     end
 

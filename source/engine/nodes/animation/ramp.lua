@@ -253,9 +253,9 @@ function Ramp:play()
         bindings = self.bindings,
         owner = self,
     }, self.goals)
-    for _, event in ipairs({ 'Started', 'Completed', 'Stopped', 'Resumed' }) do
+    for _, event in ipairs({ 'started', 'completed', 'stopped', 'resumed' }) do
         self.track[event]:connect(function(track)
-            if event == 'Completed' or event == 'Stopped' then
+            if event == 'completed' or event == 'stopped' then
                 rawset(self, '_playing', false)
             end
             self:emit(event, track)

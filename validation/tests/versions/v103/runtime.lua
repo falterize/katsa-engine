@@ -288,7 +288,7 @@ function T:draw()
         { attachment0 = aa, attachment1 = bb, breakForce = 0.0001 }
     )
     local broken = false
-    constraint:connect('Broken', function()
+    constraint:connect('broken', function()
         broken = true
     end)
     step(w, 2)

@@ -314,7 +314,7 @@ function Constraints:checkBreaks(dt)
                 if owner and not owner.destroyed then
                     owner.enabled = false
                     owner.status = 'Broken'
-                    owner:emit('Broken', owner)
+                    owner:emit('broken', owner)
                 end
             end
         end

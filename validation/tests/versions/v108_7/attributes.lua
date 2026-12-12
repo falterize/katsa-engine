@@ -28,7 +28,7 @@ function Tests.run(tester)
     a:setAttribute('spawn', { 1, 2, 3 })
     a:setAttribute('target', b)
     local seen, named = {}, 0
-    a:connect('AttributeChanged', function(name, value)
+    a:connect('attributeChanged', function(name, value)
         seen[#seen + 1] = name .. '=' .. tostring(value)
     end)
     a:onAttributeChanged('health', function()

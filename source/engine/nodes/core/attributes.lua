@@ -9,7 +9,7 @@ local pairs = require('../../math.array').pairs
 --   node:setAttribute('target', otherNode)   node:getAttribute('target')        --> otherNode
 --   node:setAttribute('health', nil)         -- removes it
 --   node:onAttributeChanged('health', function(value) ... end)
---   node:connect('AttributeChanged', function(name, value) ... end)
+--   node:connect('attributeChanged', function(name, value) ... end)
 --
 -- A reference to a node that was destroyed reads as nil. `setAttributeReference(name, node)` keeps
 -- an empty node slot while the value is nil (the inspector uses it for "None").
@@ -29,8 +29,8 @@ local function changed(self, name, value)
     if name:find('haderDepth.', 1, true) then
         require('source.engine.graphics.shaders.tags').changed(self, name)
     end
-    self:emit('AttributeChanged', name, value)
-    self:emit('AttributeChanged:' .. name, value)
+    self:emit('attributeChanged', name, value)
+    self:emit('attributeChanged:' .. name, value)
 end
 
 function Attributes.set(self, name, value)
@@ -125,7 +125,7 @@ end
 
 function Attributes.onChanged(self, name, callback)
     assert(type(name) == 'string' and name ~= '', 'Attribute name must be a nonempty string')
-    return self:connect('AttributeChanged:' .. name, callback)
+    return self:connect('attributeChanged:' .. name, callback)
 end
 
 -- A table whose fields read and write the attributes (for editors that expect a container).

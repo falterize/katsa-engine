@@ -21,7 +21,7 @@ local ramp = world:create('Ramp', {
     repeatDelay = 0.5,
     goals = { position = { 40, 10, 0 }, rotation = { 0, 90, 0 } },
 }, object)
-ramp:connect('Completed', function()
+ramp:connect('completed', function()
     print('Motion complete')
 end)
 ramp:play() -- No automatic start at scene creation.
@@ -51,8 +51,8 @@ local track = Tween.new(object, {
     reverses = true,
     repeatCount = 0,
 }, { position = { 20, 5, 30 }, transparency = 0.5 })
-track.Started:connect(function()
-    print('Started')
+track.started:connect(function()
+    print('started')
 end)
 track:play()
 ```

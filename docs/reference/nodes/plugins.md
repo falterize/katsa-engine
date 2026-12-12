@@ -129,7 +129,7 @@ if not agent:isNavigationFinished() then
     local action = agent:getNextAction()       -- '' or 'jump', 'climb', 'door' ...
     local landing = agent:getActionTarget()    -- where that action ends (or nil)
 end
-agent:connect('Arrived', f)  -- also 'PathFailed' and 'LinkReached' (link)
+agent:connect('arrived', f)  -- also 'pathFailed' and 'linkReached' (link)
 ```
 
 Base class and inherited properties: [Node](core.md#node).

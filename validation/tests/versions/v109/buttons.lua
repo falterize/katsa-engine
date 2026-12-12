@@ -39,11 +39,11 @@ function Module.run(self)
     ui:layout()
     self:check(ui:hit(15, 15) == label, 'a title Label inside a button does not take the press')
     local seen = 0
-    button:connect('click', function(id, target)
+    button:connect('click', function(_, id, target)
         seen = seen + (target == label and id == 'code' and 1 or 0)
     end)
     label:click()
-    self:check(seen == 1, 'Button2D emits click with (pointer id, target) like Button3D')
+    self:check(seen == 1, 'Button2D emits click with (button, pointer id, target) like Button3D')
     button.enabled = false
     ui:invalidate()
     ui:layout()
