@@ -178,21 +178,25 @@ function Workspace.new(scene)
         self:toggle()
     end)
     self.settingsRoot = { name = 'Debug / Input', className = 'Settings', children = {} }
-    scene.controls.joystick._inputKind = 'Joystick'
-    scene.controls._inputKind = 'Input'
-    self.settingsRoot.children[#self.settingsRoot.children + 1] = {
-        name = 'Mobile input',
-        className = 'Settings',
-        _editorTarget = scene.controls,
-        children = {
-            {
-                name = 'Joystick',
-                className = 'Settings',
-                _editorTarget = scene.controls.joystick,
-                children = {},
+    -- Mobile input settings exist only in a project that has the on-screen controls (a joystick).
+    local controls = scene.controls
+    if controls and controls.joystick then
+        controls.joystick._inputKind = 'Joystick'
+        controls._inputKind = 'Input'
+        self.settingsRoot.children[#self.settingsRoot.children + 1] = {
+            name = 'Mobile input',
+            className = 'Settings',
+            _editorTarget = controls,
+            children = {
+                {
+                    name = 'Joystick',
+                    className = 'Settings',
+                    _editorTarget = controls.joystick,
+                    children = {},
+                },
             },
-        },
-    }
+        }
+    end
     if not scene.manager.profiler.isNull then
         self.settingsRoot.children[#self.settingsRoot.children + 1] = {
             name = 'CPU profiler',
