@@ -290,11 +290,8 @@ function Node3D:getWorldPosition(out)
     return out
 end
 
--- The rigid part of a matrix (no scale) as a CFrame.
 local function frameOf(matrix)
-    local CFrame = require('source.engine.math.cframe')
-    local m = Affine.withoutScale(matrix)
-    return CFrame.fromMatrix({ m[4], m[8], m[12] }, { m[1], m[5], m[9] }, { m[2], m[6], m[10] })
+    return require('source.engine.math.cframe').fromAffine(matrix)
 end
 
 function Node3D:getWorldCFrame()

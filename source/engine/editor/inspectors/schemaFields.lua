@@ -5,6 +5,7 @@ local groups = {
     Environment = { 'ambient', 'toneMapping', 'exposure' },
     ViewportFrame = { 'canvasSize', 'autoUpdate' },
     Node3D = { 'transparency', 'position', 'rotation', 'scale', 'inheritScale', 'layerGroup' },
+    Bone3D = { 'transformPosition', 'transformRotation' },
     Mesh3D = {
         'maxDistance',
         'geometry',

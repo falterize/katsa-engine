@@ -225,6 +225,10 @@ function Models.instantiate(world, model, settings)
                     restRotation = n.rest.rotation,
                     restScale = n.rest.scale,
                 }, parent)
+                if n.isBone then
+                    -- Bone3D.transform edits this skeleton node (animation/skeleton/boneOffsets).
+                    rawset(n.instance, '_skeletonNode', n)
+                end
                 for j, entry in ipairs(entries) do
                     mesh(entry.part, entry.index, n.instance, n.name .. '_Part' .. j)
                 end

@@ -2,6 +2,7 @@ local Array = require('./array')
 -- Rigid transforms: row-major matrices, column vectors, positive Z forward.
 -- Scale belongs to Node3D.scale, never to a CFrame. Angles in this API are radians.
 local Math = require('./math3d')
+local Affine = require('./affine')
 local V = require('./vector3')
 
 local CFrame = {}
@@ -46,6 +47,12 @@ function CFrame.fromMatrix(position, right, up, forward)
         0,
         1,
     })
+end
+
+-- The rigid part (position and rotation, no scale) of an affine matrix.
+function CFrame.fromAffine(matrix)
+    local m = Affine.withoutScale(matrix)
+    return CFrame.fromMatrix({ m[4], m[8], m[12] }, { m[1], m[5], m[9] }, { m[2], m[6], m[10] })
 end
 
 function CFrame.angles(x, y, z)
@@ -165,6 +172,9 @@ local function quaternion(m)
     end
     return q
 end
+
+-- Quaternion {x, y, z, w} of the rotation part of a matrix (rotation assumed, scale not).
+CFrame.matrixToQuaternion = quaternion
 
 function CFrame:lerp(other, t)
     local a, b = quaternion(self.matrix), quaternion(other.matrix)

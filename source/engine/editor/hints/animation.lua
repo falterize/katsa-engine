@@ -2,6 +2,12 @@
 -- Editor text only: the classes carry no hint of their own.
 -- Shape: { ClassName = { property = 'text' } }; a subclass inherits its base class entries.
 return {
+    Bone3D = {
+        transformPosition = 'Offset of the bone from its animated pose, in the bone frame '
+            .. '(model units). It bends the skin. Zero together with the rotation costs nothing.',
+        transformRotation = 'Rotation offset of the bone from its animated pose, in degrees, in '
+            .. 'the bone frame. It bends the skin.',
+    },
     AnimationTree = {
         active = 'Drives the Animator when on. Turn off to freeze the blend weights.',
         liveEdit = 'When the graph is built from AnimationGraphNode children, rebuild it as soon as they are edited.',

@@ -173,6 +173,8 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
+| `transformPosition` | vector | — | — | Offset of the bone from its animated pose, in the bone frame (model units). It bends the skin. Zero together with the rotation costs nothing. |
+| `transformRotation` | vector | — | — | Rotation offset of the bone from its animated pose, in degrees, in the bone frame. It bends the skin. |
 | `restPosition` | vector | — | — | Rest-pose position. |
 | `restRotation` | table | — | — | Rest-pose rotation. |
 | `restScale` | vector | — | — | Rest-pose scale. |

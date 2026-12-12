@@ -30,6 +30,27 @@ show the immutable imported TRS. Rotation offsets are degrees; rest rotation is 
 X/Y/Z/W quaternion. Source translations are preserved in source units. glTF is Y-up;
 the engine camera faces +Z, so explicitly rotate assets authored with -Z forward.
 
+### Posing bones: Bone3D.transform
+
+Position/Rotation/Scale of a Bone3D move the node and what is parented to it, but not the
+skin: the skin follows the skeleton. To bend the mesh, set the bone's `transform`, a CFrame offset
+on top of the animated pose in the bone's own frame (the same idea as Roblox `Bone.Transform`):
+
+```lua
+local head = model.byNodeName['mixamorig:Head'].instance
+head.transform = CFrame.angles(0, math.rad(35), 0)   -- turn the head over the animation
+head.transformPosition = { 0, 1, 0 }                 -- the same offset as inspector fields
+head.transform = CFrame.new(0, 0, 0)                 -- back to the pure animation
+```
+
+`transformPosition` (model units) and `transformRotation` (degrees) are the two parts of
+`transform` and show in the inspector. Reading `cframe` / `worldCFrame` of the bone returns the
+current pose, offset included. The offset is applied once per pose evaluation (see
+`Animator.poseRate`) right after sampling and before IK modifiers, so IK sees it and it never
+accumulates. Cost: only bones with a non-zero offset are processed; the Animator carries the
+offset modifier only while at least one bone has an offset, so a skeleton without offsets pays
+nothing. Scale is not offset (no shear). The bone needs the Animator of its skinned model.
+
 Runtime supports OBJ/basic MTL, GLB and external glTF with one binary buffer. Static
 materials retain base color/texture, alpha modes and double-sided state. This is a
 diffuse renderer, not a complete PBR implementation. Required extensions, compression,
