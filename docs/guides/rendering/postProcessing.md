@@ -7,7 +7,7 @@ same until it opts in. In the Workspace the sections are the rows `Glow`, `SSAO`
 `screenSpaceAA` in `Rendering`. Volumetric fog is a mode of the scene `Fog` (below).
 
 ```lua
-local e = scene.world.environment
+local e = world3D.environment
 e.glow.enabled = true
 e.ssao.enabled, e.ssao.radius = true, 12      -- radius in world units
 e.depthOfField.enabled, e.depthOfField.farDistance = true, 600

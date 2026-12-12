@@ -41,7 +41,7 @@ function Simulation:update(dt)      -- каждый кадр, с фокусом 
 end
 
 function Simulation:update3D(dt)    -- только в фокусе
-    self.state.scene.world:updateNodes(dt)
+    self.state.world3D:updateNodes(dt)
 end
 ```
 

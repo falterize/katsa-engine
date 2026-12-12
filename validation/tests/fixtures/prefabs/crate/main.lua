@@ -1,13 +1,14 @@
-local Prefab = require('source.engine.scenes.package.packed.scene')
+local Prefab = {}
 
 -- Content built once when the scene is packed.
-local function build(scene)
+function Prefab.build(scene)
     local world = scene.world
     scene.resources:define('stone', { path = 'shared://textures/surfaces/stone.png', filter = 'nearest' })
     local crate = world:create('Mesh3D', { name = 'Crate', size = { 1, 1, 1 } })
     world:create('SurfaceAppearance3D', { name = 'Skin', colorMap = 'stone' }, crate)
     world:create('SurfaceAppearance3D', { name = 'Dot', colorMap = './scene://textures/dot.png' }, crate)
     local lid = world:create('Mesh3D', { name = 'Lid', position = { 0, 0.6, 0 }, size = { 1, 0.2, 1 } }, crate)
+    world:create('Mesh3D', { name = 'Ball', shape = 'Sphere', size = { 0.5, 0.5, 0.5 } }, crate)
     crate:setAttribute('Weight', 12)
     crate:setAttributeReference('Lid', lid)
     lid:addTag('Openable')
@@ -23,18 +24,20 @@ local function build(scene)
 end
 
 -- Scripts that run for every copy.
-return Prefab.define(build, {
-    create = function(scene)
-        scene.node:setAttribute('Created', true)
-        scene.world:create('Mesh3D', { name = 'Made', size = { 1, 1, 1 } }) -- lands under the copy
-        scene.world:create('Label', { name = 'Hello', text = 'hi' }) -- lands in the copy's World2D
-        scene.node:setAttribute('Icon', scene.resources:canonical('./scene://textures/dot.png'))
-        return { frames = 0 }
-    end,
-    update = function(state, dt)
-        state.frames = state.frames + 1
-    end,
-    destroy = function(state)
-        _G.CRATE_DESTROYED = (_G.CRATE_DESTROYED or 0) + 1
-    end,
-})
+function Prefab.create(scene)
+    scene.node:setAttribute('Created', true)
+    scene.world:create('Mesh3D', { name = 'Made', size = { 1, 1, 1 } }) -- lands under the copy
+    scene.world:create('Label', { name = 'Hello', text = 'hi' }) -- lands in the copy's World2D
+    scene.node:setAttribute('Icon', scene.resources:canonical('./scene://textures/dot.png'))
+    return { frames = 0 }
+end
+
+function Prefab.update(state, dt)
+    state.frames = state.frames + 1
+end
+
+function Prefab.destroy(state)
+    _G.CRATE_DESTROYED = (_G.CRATE_DESTROYED or 0) + 1
+end
+
+return Prefab

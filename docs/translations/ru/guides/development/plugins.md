@@ -350,9 +350,9 @@ map:removeObstacle(obstacle)
 
 ```lua
 -- conf.lua: plugins = { pathfinding = true }
-local map = scene.world:create('NavMap3D', { areaSize = { 100, 100 }, cellSize = 2 })
+local map = world3D:create('NavMap3D', { areaSize = { 100, 100 }, cellSize = 2 })
 map:bake()
-scene.world.environment.debug.pathfinding.enabled = true
+world3D.environment.debug.pathfinding.enabled = true
 local path = map:findPath({ -30, 0, -30 }, { 30, 0, 30 })
 -- steer an agent: local tx, ty, tz = path:target(agent.x, agent.y, agent.z, 3)
 ```

@@ -453,7 +453,7 @@ Default). Активные более высокие слои Shader3D могу�
 его поддерева.
 
 ```lua
-local glow = scene.world:create('Shader3D', { shaderPath = 'shared://shaders/glow.glsl' })
+local glow = world3D:create('Shader3D', { shaderPath = 'shared://shaders/glow.glsl' })
 glow:addTag('#shader-glow')
 model:addTag('#shader-glow')                  -- the whole model glows
 eyes:addTag('#noshader-glow')                 -- ... except the eyes and what is inside them

@@ -35,6 +35,11 @@ function Module.run(self)
             and a:find('Crate') ~= nil,
         "The scene's own Environment is not copied; its World2D is, inside the copy"
     )
+    local ball = a:find('Crate/Ball')
+    self:check(
+        ball and ball.shape == 'Sphere' and ball.geometry ~= world.geometry.Box,
+        'A packed Mesh3D keeps its shape: a sphere stays a sphere in every copy'
+    )
     local crateNode = a:find('Crate')
     self:check(
         crateNode:getAttribute('Weight') == 12

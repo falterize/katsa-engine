@@ -65,13 +65,12 @@ Methods:
 - `Node:attributeView()` — A table whose fields read and write the attributes (for editors that expect a container).
 - `Node:clone(properties, parent)` — Deep copy of this node and its descendants; `properties` overrides the copy's fields (for example { Name = 'Copy' }) and `parent` defaults to this node's parent.
 - `Node:connect(event, callback)`
+- `Node:create(className, properties)` — Creates a node as a child of this one and returns the child, so calls chain: `mesh:create('Decal', {...})`. The nearest World3D/World2D above builds it.
 - `Node:destroy()`
 - `Node:emit(event)`
-- `Node:find(name, recursive)` — `find(name)` / `find(path)`: direct children only. With `recursive` the first step is searched in the whole subtree (depth first) and the rest follows child by child.
+- `Node:find(nameOrFilter, recursive)` — `find(name)` / `find(path)`, or `find({ name, className, tag })` with the same filter as findAll (first match): direct children only. With `recursive` the first step is searched in the whole subtree (depth first) and the rest follows child by child.
 - `Node:findAll(filter, recursive)`
 - `Node:findAncestor(filter)` — The nearest ancestor with this name, or matching a filter table like findAll's (`{ className = 'World3D' }`, `{ tag = 'Level' }`, `{ name = 'Map' }`).
-- `Node:findByTag(tag, recursive)`
-- `Node:findByType(className, recursive)`
 - `Node:getAttribute(name, default)`
 - `Node:getAttributeNames()` — Names in a stable order (empty node slots included), for editors.
 - `Node:getAttributes()` — A fresh { name = value } table of the live attributes.

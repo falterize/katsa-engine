@@ -48,7 +48,10 @@ function Module.run(self)
         hit and hit.node == floor and hit.node == floor,
         'world:raycast returns the hit node'
     )
-    self:check(world._node.physics == nil, 'Nodes without a body have no physics object')
+    self:check(
+        world:create('Folder', {}).physics == nil and world._node.physics == world.physics,
+        'Nodes without a body have no physics object; the World3D node reaches the solver'
+    )
     world:release()
     resources:release()
 

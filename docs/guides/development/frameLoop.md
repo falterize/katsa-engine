@@ -103,7 +103,7 @@ end
 function Simulation:update3D(dt)    -- focused frames only (decided by main.lua)
     local state = self.state
     state.scene.physics3D:update(dt)
-    state.scene.world:updateNodes(dt)
+    state.world3D:updateNodes(dt)
 end
 
 function Simulation:update2D(dt)    -- already scaled by the World2D TimeScale

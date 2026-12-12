@@ -6,7 +6,7 @@ local Storage = require('../../net.replication.storage')
 local RootNode = {}
 
 function RootNode.create(world)
-    local root = Node.create('Root', { name = 'Root' }, nil, world)
+    local root = Node.instantiate('Root', { name = 'Root' }, nil, world)
     world._node._worldBoundary = true
     world._node.parent = root
     Storage.install(world, true)

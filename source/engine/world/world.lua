@@ -73,7 +73,7 @@ function World3D.new(resources, lighting, options)
     self:initializeLayerGroups()
     self._node._world = self
     self._node._sceneWorld = self
-    Node.create('Environment', lighting, self._node, self)
+    Node.instantiate('Environment', lighting, self._node, self)
     self.prefabs = require('source.engine.scenes.runtime.prefabs').new(self)
     self.decals = {}
     self.directionalLights = {}
@@ -181,7 +181,7 @@ function World3D:create(className, properties, parent)
         end
         c = c.base
     end
-    local node = Node.create(className, properties, parent or self._node, context)
+    local node = Node.instantiate(className, properties, parent or self._node, context)
     if node._class.registrationWorld and node._class.scriptUpdate then
         node:setProcess(true)
     end

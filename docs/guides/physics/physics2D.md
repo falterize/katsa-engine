@@ -424,17 +424,17 @@ Parent visual visibility still gates its subtree. Material-layer filtering selec
 contributions without hiding the Mesh3D itself; its fallback material remains available.
 
 ```lua
-scene.world.layerGroups:add('Effects')
-scene.world.layerGroups:add('HUDViewer')
+world3D.layerGroups:add('Effects')
+world3D.layerGroups:add('HUDViewer')
 scene.root:find('World3D/World2D').layerGroup = 'HUDViewer'
 label.layerGroup = 'Effects'
-scene.world.layerGroups:set('HUDViewer', 'Effects', false)
+world3D.layerGroups:set('HUDViewer', 'Effects', false)
 ```
 
 Open Debug / F4 and enable **2D orientation axes** and/or **3D orientation axes**.
 The center indicators show X in red, Y in green and Z in blue for 3D; they rotate with
 the active cameras. A depth-aligned axis uses a circle. Without an active 3D camera,
-its indicator is explicitly labelled. Code can set `scene.world.debug.orientation2D`
+its indicator is explicitly labelled. Code can set `world3D.environment.debug.orientation2D`
 and `orientation3D`. Both start disabled and do not change simulation or scene transforms.
 
 Spatial 2D coordinates now use Y up, so downward gravity is `{ 0, -1 }` in 2D and

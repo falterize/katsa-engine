@@ -4,11 +4,11 @@ local Node = require('source.engine.nodes')
 local Module = {}
 
 local function make(name, parent)
-    return Node.create('Folder', { name = name }, parent)
+    return Node.instantiate('Folder', { name = name }, parent)
 end
 
 function Module.run(self)
-    local root = Node.create('Root', { name = 'Root' })
+    local root = Node.instantiate('Root', { name = 'Root' })
     local map = make('Map', make('World3D', root))
     local house = make('House', map)
     local odd = make('Test/odd', map)

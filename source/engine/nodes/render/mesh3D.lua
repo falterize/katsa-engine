@@ -31,9 +31,17 @@ function Class.initialize(self)
     self.skinDrawCount = 0
 end
 
+-- `surfaceAppearance = { ... }` in the properties creates the SurfaceAppearance3D child (the
+-- material is always a real child node, never a Mesh3D property).
 function Class.mount(world, properties, parent)
+    local surface = properties.surfaceAppearance
+    properties.surfaceAppearance = nil
     properties.parent = parent
-    return world:addObject(properties)
+    local mesh = world:addObject(properties)
+    if surface then
+        world:create('SurfaceAppearance3D', surface, mesh)
+    end
+    return mesh
 end
 
 -- Blend shapes (Blender Shape Keys). Names follow Godot's MeshInstance3D; indices are 1-based.

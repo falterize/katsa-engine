@@ -18,7 +18,7 @@ resources inside a mounted scene archive. glTF external buffers/textures remain
 relative to the glTF file. Existing importer restrictions and sidecars still apply.
 
 ```lua
-local collider = scene.world:create('Collider3D', {
+local collider = world3D:create('Collider3D', {
     shape = 'Geometry',
     geometrySource = 'shared://models/examples/pyramid.obj',
     size = { 2, 2, 2 },

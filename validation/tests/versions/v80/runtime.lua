@@ -122,14 +122,13 @@ function T:draw()
     )
     world.debug.wireframe = false
     scene.state.wall.visible = false
-    local meshHelper = require('source.engine.world.builders.mesh')
-    local left = meshHelper.create(world, {
+    local left = world:create('Mesh3D', {
         name = 'DoorwayLeft',
         position = { -85, 28, 10 },
         size = { 100, 100, 6 },
         surfaceAppearance = { alphaMode = 'Opaque', colorMap = 'stone' },
     })
-    local right = meshHelper.create(world, {
+    local right = world:create('Mesh3D', {
         name = 'DoorwayRight',
         position = { 85, 28, 10 },
         size = { 100, 100, 6 },

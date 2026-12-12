@@ -37,10 +37,9 @@ local function capture(scene, name)
 end
 
 local function extendedDepth(tester, scene)
-    local Mesh = require('source.engine.world.builders.mesh')
     scene.world.environment.render.msaa = 0
     for i = 1, 64 do
-        Mesh.create(scene.world, {
+        scene.world:create('Mesh3D', {
             name = 'SkinDepthProbe' .. i,
             position = { (i - 1) % 8 * 0.15 - 0.6, 0.4, math.floor((i - 1) / 8) * 0.15 + 1 },
             size = { 0.08, 0.08, 0.08 },

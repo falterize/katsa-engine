@@ -18,7 +18,7 @@ Box/Sphere/Capsule/Cylinder остаются доступны.
 файлы по-прежнему действуют.
 
 ```lua
-local collider = scene.world:create('Collider3D', {
+local collider = world3D:create('Collider3D', {
     shape = 'Geometry',
     geometrySource = 'shared://models/examples/pyramid.obj',
     size = { 2, 2, 2 },

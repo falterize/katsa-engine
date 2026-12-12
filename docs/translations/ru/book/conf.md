@@ -135,7 +135,7 @@ end
 | `physics = { backend = 'jolt' }` | `scene:createPhysics3D({ backend = 'jolt' })` |
 | `physics2D = { ... }` | `scene:createPhysics2D({ ... })` |
 | `gravity`, `gravityDirection` | параметры `createPhysics2D` / `createPhysics3D` |
-| `world = { sky = ..., ambient = ... }` | `scene.world:configure({ sky = { enabled = false } })` |
+| `world = { sky = ..., ambient = ... }` | `world3D:configure({ sky = { enabled = false } })` |
 | `assets = { stone = { path = ... } }` | `scene.resources:define('stone', { path = ... })` |
 | `layoutVersion`, `catalog`, `enabled`, `gammacorrect` | убраны |
 

@@ -6,7 +6,7 @@
 экранное сглаживание — `screenSpaceAA` в `Rendering`. Объёмный туман — режим сцены `Fog` (ниже).
 
 ```lua
-local e = scene.world.environment
+local e = world3D.environment
 e.glow.enabled = true
 e.ssao.enabled, e.ssao.radius = true, 12      -- radius in world units
 e.depthOfField.enabled, e.depthOfField.farDistance = true, 600

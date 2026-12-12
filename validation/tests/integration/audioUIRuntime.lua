@@ -6,13 +6,13 @@ return function(test)
     local root = Node.new('World3D', {})
     local world = { audio = audio, root = root }
     root._world = world
-    local group = Node.create('SoundGroup', { volume = 0.5 }, root, world)
-    local sound = Node.create('Sound', {
+    local group = Node.instantiate('SoundGroup', { volume = 0.5 }, root, world)
+    local sound = Node.instantiate('Sound', {
         source = 'game/scenes/audioNodes/assets/audio/effectProbe.wav',
         looped = true,
         volume = 0.6,
     }, group, world)
-    local effect = Node.create('SoundReverb', { decaytime = 2 }, sound, world)
+    local effect = Node.instantiate('SoundReverb', { decaytime = 2 }, sound, world)
     sound:play()
     sound:pause()
     sound:seek(0.25)

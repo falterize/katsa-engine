@@ -1,4 +1,8 @@
+local function noop() end
+
 local Layout = {
+    -- Stands in for the hooks a prefab leaves out; a prefab whose hooks are all this runs no scripts.
+    noop = noop,
     directories = {
         'assets',
         'assets/models',
@@ -70,6 +74,10 @@ function Layout.lifecycle(package, forced)
     local main = package:require(name)
     assert(type(main) == 'table', 'Scene ' .. name .. ' must return a named module')
     for _, hook in ipairs(Layout.hooks) do
+        if forced and main.build and main[hook] == nil then
+            -- A prefab with a `build` hook may leave out the hooks it has no use for.
+            main[hook] = Layout.noop
+        end
         assert(type(main[hook]) == 'function', 'Scene lifecycle hook is missing: ' .. hook)
     end
     return main

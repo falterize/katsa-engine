@@ -27,19 +27,25 @@ world.prefabs:instantiate('scene://prefabs/enemy', { name = 'Grunt' })  -- load 
 
 ```lua
 -- assets/prefabs/crate/main.lua
-local Prefab = require('source.engine.scenes.package.packed.scene')
+local Prefab = {}
 
-local function build(scene, context)             -- runs once, when the scene is packed
+-- Выполняется один раз при упаковке сцены: созданное и есть префаб.
+function Prefab.build(scene, context)
     local crate = scene.world:create('Mesh3D', { name = 'Crate', size = { 1, 1, 1 } })
     scene.world:create('SurfaceAppearance3D', { colorMap = './scene://textures/wood.png' }, crate)
     scene.world:create('BillboardUI', { name = 'Plate' }, crate) -- BillboardUI, SurfaceUI, World2D ...
 end
 
-return Prefab.define(build, {                    -- the hooks are optional
-    create = function(scene, context) return { hits = 0 } end,   -- once per copy
-    update = function(state, dt) end,                            -- every frame, per copy
-    destroy = function(state) end,                               -- when the copy is destroyed
-})
+-- Хуки ниже необязательны; ненужные можно не писать.
+function Prefab.create(scene, context)             -- один раз на копию
+    return { hits = 0 }
+end
+
+function Prefab.update(state, dt) end              -- каждый кадр, для каждой копии
+
+function Prefab.destroy(state) end                 -- когда копию уничтожают
+
+return Prefab
 ```
 
 `build` строит содержимое (всё под `World3D` сцены и в её `World2D`).
@@ -50,7 +56,7 @@ return Prefab.define(build, {                    -- the hooks are optional
 `scene.world:create` помещает пространственные узлы под копию, а узлы UI и 2D — в собственный World2D копии (`scene:world2d()`, создаётся при первом использовании) и понимает собственные имена
 ресурсов префаба, а `scene.world.prefabs` разрешает пути относительно префаба. Модули папки
 `systems/` сцены создаются для каждой копии (`create(state, scene, context)`) и обновляются вместе с ней
-(порядок через `define(build, { systems = { name = { order = 20 } } })`). Копии обновляются
+(порядок через `Prefab.systems = { name = { order = 20 } }`). Копии обновляются
 через `world:updateNodes(dt)`, как пользовательские типы узлов (`update3D` копии получает масштабированную
 `dt` этого мира, `update2D` — дельту приложения, масштабированную World2D самой копии, как в сцене), которые сцена-префаб тоже может объявлять
 (`settings.nodes`, `settings.plugins`). Сцена без хука `build` упаковывается выполнением её

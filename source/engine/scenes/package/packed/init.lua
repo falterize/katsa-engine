@@ -1,4 +1,5 @@
 local Loader = require('../loader')
+local Layout = require('../layout')
 local Host = require('../../runtime.host')
 local Describe = require('./describe')
 local Build = require('./build')
@@ -33,7 +34,9 @@ function Packed.load(source, manager, shared, parent)
     local lifecycle = package:require('main')
     local scripted = lifecycle.build ~= nil
         and (
-            lifecycle.scripted
+            lifecycle.create ~= Layout.noop
+            or lifecycle.update ~= Layout.noop
+            or lifecycle.destroy ~= Layout.noop
             or katsa.filesystem.getInfo(package.root .. '/systems', 'directory') ~= nil
         )
     host:release()

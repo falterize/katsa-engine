@@ -19,10 +19,11 @@ return function(test)
     local descendants = folder:getDescendants()
     check(descendants[1] == one and descendants[2] == two, 'Descendants use deterministic preorder')
     check(
-        folder:findByType('Node3D', true) == one and folder:findByType('Attachment3D', true) == two,
+        folder:find({ className = 'Node3D' }, true) == one
+            and folder:find({ className = 'Attachment3D' }, true) == two,
         'Type queries respect class inheritance'
     )
-    check(folder:findByTag('socket', true) == two, 'Tag query follows descendants')
+    check(folder:find({ tag = 'socket' }, true) == two, 'Tag query follows descendants')
     check(
         #folder:findAll({ className = 'Node3D', tag = 'enemy' }, true) == 1,
         'Combined query filters work'
@@ -234,7 +235,7 @@ return function(test)
     end
     local mounted = {}
     check(
-        not pcall(Node.create, 'TestFailedMount', mounted, folder, {})
+        not pcall(Node.instantiate, 'TestFailedMount', mounted, folder, {})
             and mounted.destroyed
             and mounted.parent == nil
             and failedRelease == 2,

@@ -265,7 +265,7 @@ function PropertyRead.install(Properties)
                 key = 'tags',
                 kind = 'string',
                 value = table.concat(target:getTags(), ', '),
-                hint = 'Tags separated by commas (Node:findByTag). #shader-<group> binds a Shader3D/Shader2D to the nodes carrying the same tag.',
+                hint = 'Tags separated by commas (Node:find({ tag = ... })). #shader-<group> binds a Shader3D/Shader2D to the nodes carrying the same tag.',
             }
         end
         if target._node and target.getAttributeNames then

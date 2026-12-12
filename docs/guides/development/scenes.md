@@ -125,7 +125,7 @@ function Scene.create(scene, context)
     local world3D = scene.root:find('World3D')
     world3D.currentCamera = world3D:create('Camera3D', { position = { 0, 20, -60 } })
     scene.resources:define('portrait', 'scene://textures/portrait.jpg')
-    scene.world:configure({ ambient = { 120, 120, 135 } })
+    world3D:configure({ ambient = { 120, 120, 135 } })
     scene:createPhysics3D({ backend = 'jolt', unitsPerMeter = 20 })
     ...
 end
@@ -308,11 +308,16 @@ end)
 
 A nested `World3D` (inside a `ViewportFrame`) is the same kind of node: its descendants are its own inner world, and `node:create` / `node:find` on it work as on the main one.
 
-`scene.world` is not a node. It is the service object of the main world: `create`, `raycast`,
-`loadModel`, layers, quality profile, lights, audio and physics access. Scripts reach the nodes
-through `scene.root`: there is no `scene.ui` and no `world.root`; the main UI is
-`scene.root:find('World3D/World2D')` and the world node is `scene.root:find('World3D')`. A script
-that uses the UI often keeps it in a local: `local ui = scene.root:find('World3D/World2D')`.
+Scripts reach the worlds through the nodes: there is no `scene.ui` and no `world.root`. The world
+node is `scene.root:find({ className = 'World3D' })` and the main UI is
+`scene.root:find('World3D/World2D')`; a script keeps them in locals
+(`local world3D = scene.root:find({ className = 'World3D' })`). The `World3D` node creates children
+(`world3D:create`), steps them (`world3D:updateNodes(dt)`), and exposes `environment`, `physics`,
+`prefabs`, `byName`, `lights`, `particles`, `shaderLayers`, `layerGroups`, `configure`,
+`setCurrentCamera` and `setInteractionSource`. Any node can create children too:
+`world3D:create('Mesh3D', {...}):create('Decal', {...})`. `scene.world` is the engine's internal
+runtime service of the main world (and the prefab-scoped one inside prefab scripts); scene code
+does not need it.
 
 <details><summary>Fields and methods of `scene`<br>
 </summary>
@@ -320,7 +325,7 @@ that uses the UI often keeps it in a local: `local ui = scene.root:find('World3D
 | Field | What it is |
 | --- | --- |
 | `root` | the `Root` node described above |
-| `world` | the world service (see above) |
+| `world` | internal world service; use the `World3D` node (see above) |
 | `camera` | the default 3D camera |
 | `physics`, `audio`, `resources`, `renderer` | services owned by the scene |
 | `settings`, `package` | the scene's `conf.lua` and archive/folder package |

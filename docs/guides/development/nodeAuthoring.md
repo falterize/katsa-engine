@@ -14,7 +14,7 @@ collections, so creating a Lua instance alone is not sufficient for every type.
 | `Node.define(name, base, registry)` | Lower-level class factory used by engine node modules; defaults to the global registry. |
 | `Node.getClass(name, context)` | Resolve aliases and look up a class; context-local types take precedence. |
 | `world:create(name, properties, parent)` | Choose the owning service/context and parent, create/mount the node and enable custom processing when needed. |
-| `Node.create(name, properties, parent, context)` | Dispatch to the class's inherited/custom mount, or fall back to Node.new. |
+| `Node.instantiate(name, properties, parent, context)` | Dispatch to the class's inherited/custom mount, or fall back to Node.new. |
 | `Class.mount(context, properties, parent)` | Type-specific service constructor; return a mounted node. Context is usually World3D or a UI service, not the new instance. |
 | `Node.adopt(table, className)` | Convert the existing table into a node: class/metatable, initializers, typed properties, cleanup and optional existing parent. Return the same table. Already adopted nodes are returned unchanged, even with a different className argument. |
 | `Node.new(name, properties, parent)` | Adopt the supplied table and assign the parent; does not run class.mount or independently insert the instance into renderer/audio/physics collections. |
@@ -27,7 +27,7 @@ collections, so creating a Lua instance alone is not sufficient for every type.
 A typical mounted Mesh3D follows:
 
 ```text
-world:create -> Node.create -> inherited Mesh3D.mount -> world:addObject
+world:create -> Node.instantiate -> inherited Mesh3D.mount -> world:addObject
              -> Node.adopt -> base/custom initialize -> parent/service registration
              -> custom setProcess(true) -> start/update on a later world update
 ```
@@ -57,13 +57,12 @@ Names use `:` because the instance is passed as self.
 | Method | Meaning |
 | --- | --- |
 | `setParent(parent)` | Reparent, or detach with nil. Validate ownership, cycles and boundaries first; preserve the local pose. Assignment to parent uses the same path. |
-| `find(name, recursive)` | First matching child name, or descendant if recursive is true; nil if absent. |
+| `find(nameOrFilter, recursive)` | First match: a child name or `a/b` path, or a filter table `{ name, className, tag }` (AND, inherited classes count); descendants too when recursive is true; nil if absent. |
 | `isA(typeName)` | Test this type or any base type; recognizes engine aliases. |
+| `create(className, properties)` | Create a child node and return it (chains: `world:create('Mesh3D', {...}):create('Decal', {...})`). |
 | `getChildren()` | Snapshot array of immediate children. |
 | `getDescendants()` | Depth-first snapshot of all descendants; does not include self. |
 | `findAll(filter, recursive)` | All children/descendants matching name, className and/or tag; combined filters use AND. |
-| `findByType(typeName, recursive)` | First match including inherited types. |
-| `findByTag(tag, recursive)` | First matching tagged child/descendant. |
 | `addTag(tag)` | Add a nonempty string tag; return self. |
 | `removeTag(tag)` | Remove a tag; return self. |
 | `hasTag(tag)` | Return a boolean. |
@@ -287,7 +286,7 @@ nodes = { 'spinner' },
 Then create an instance from your content builder:
 
 ```lua
-local spinner = scene.world:create('Spinner', {
+local spinner = world3D:create('Spinner', {
     name = 'SpinningCube',
     size = { 20, 20, 20 },
     position = { 0, 20, 40 },

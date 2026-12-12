@@ -338,7 +338,7 @@ return function(test)
     data:release()
     -- Compare glyph footprint against a solid fill to ensure interior is carved out.
     label.textTransparency = 0
-    local stroke = label:findByType('UIStroke')
+    local stroke = label:find({ className = 'UIStroke' })
     stroke.enabled = false
     data = draw()
     local inside = {}

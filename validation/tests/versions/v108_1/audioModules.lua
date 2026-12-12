@@ -119,7 +119,7 @@ function Module.run(self)
         local world = { audio = audio, root = root }
         root._world = world
         local function create(kind, props, parent)
-            return Node.create(kind, props, parent or root, world)
+            return Node.instantiate(kind, props, parent or root, world)
         end
         local manager = audio.manager
         self:check(manager and manager.audio == audio, 'Audio scope owns a SoundManager')

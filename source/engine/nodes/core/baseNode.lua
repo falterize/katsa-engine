@@ -22,7 +22,7 @@ function Node.getClass(name, context)
     )
 end
 
-function Node.create(className, properties, parent, context)
+function Node.instantiate(className, properties, parent, context)
     local class = Node.getClass(className, context)
     properties = properties or {}
     properties._registeredClass = class
@@ -166,8 +166,6 @@ for _, key in ipairs({
     'isDescendantOf',
     'getFullName',
     'waitFor',
-    'findByType',
-    'findByTag',
     'addTag',
     'removeTag',
     'hasTag',
@@ -187,6 +185,18 @@ function Node:clone(properties, parent)
     return require('source.engine.nodes.core.clone').node(self, properties, parent)
 end
 
+-- Creates a node as a child of this one and returns the child, so calls chain:
+-- `world:create('Mesh3D', {...}):create('Decal', {...})`. The nearest World3D/World2D above (the
+-- node itself for a world) builds it, so 2D and 3D classes get the right owner and defaults.
+function Node:create(className, properties)
+    local owner = self
+    while owner and not (owner:isA('World3D') or owner:isA('World2D')) do
+        owner = owner.parent
+    end
+    assert(owner, 'Node:create needs a node inside a World3D or World2D: ' .. self:getFullName())
+    return owner:create(className, properties, self)
+end
+
 function Node:attachment(properties)
     return Node.new('Attachment3D', properties or {}, self)
 end
@@ -201,6 +211,7 @@ for _, key in ipairs({
     'onDestroy',
     'destroy',
     'attachment',
+    'create',
     'clone',
     'connect',
     'hasConnections',
@@ -216,8 +227,6 @@ for _, key in ipairs({
     'isDescendantOf',
     'getFullName',
     'waitFor',
-    'findByType',
-    'findByTag',
     'addTag',
     'removeTag',
     'hasTag',

@@ -117,10 +117,10 @@ function Tests:nodeAuthoring()
         'adopt is idempotent and does not reclassify an existing node'
     )
     raw:setParent(world._node)
-    local child = Node.create('Folder', { name = 'GuideChild' }, raw, world)
+    local child = Node.instantiate('Folder', { name = 'GuideChild' }, raw, world)
     child:addTag('Guide')
     self:check(
-        raw:find('GuideChild') == child and world._node:findByTag('Guide', true) == child,
+        raw:find('GuideChild') == child and world._node:find({ tag = 'Guide' }, true) == child,
         'Hierarchy and tag queries find the authored node'
     )
     local snapshot = raw:getChildren()

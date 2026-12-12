@@ -28,7 +28,7 @@ end)
 ```
 
 World3D roots expose create(type, properties, parent), currentCamera and update(dt).
-The world service stays available as `scene.world`. Only a live Camera3D
+The World3D node carries the same members as the main one. Only a live Camera3D
 belonging to that same world can be assigned. Assign nil to suspend 3D drawing
 while retaining World2D overlays. Workspace uses a camera node selector.
 

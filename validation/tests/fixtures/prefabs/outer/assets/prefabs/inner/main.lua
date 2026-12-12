@@ -1,5 +1,10 @@
-return require('source.engine.scenes.package.packed.scene').define(function(scene)
+local Prefab = {}
+
+-- Runs once, when the scene is packed; what it creates is the prefab.
+function Prefab.build(scene)
     local tile = scene.world:create('Mesh3D', { name = 'Tile', size = { 1, 1, 1 } })
     -- '../scene://' is an asset of the scene that loaded this one (outer).
     scene.world:create('SurfaceAppearance3D', { name = 'Skin', colorMap = '../scene://textures/outer.png' }, tile)
-end)
+end
+
+return Prefab

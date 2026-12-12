@@ -2,7 +2,7 @@
 
 Public properties, methods and compound filenames use lowerCamelCase; class names use PascalCase; namespaces and directories use lowercase. This follows the v38 convention. Code, comments and documentation are English.
 
-`source.engine.nodes` registers the built-in classes. `Node.define(name, base)` defines a class with shared methods and inherited initialize hooks. `Node.create` mounts resource-backed classes through their owner; `Node.new` creates lightweight nodes. Use World3D:create for world-owned meshes, lights and cameras, and UI:create for UI widgets.
+`source.engine.nodes` registers the built-in classes. `Node.define(name, base)` defines a class with shared methods and inherited initialize hooks. `Node.instantiate` mounts resource-backed classes through their owner; `Node.new` creates lightweight nodes. Use World3D:create for world-owned meshes, lights and cameras, and UI:create for UI widgets.
 
 World3D organizes top-level nodes under Geometry, Lights, Cameras, Billboards and Scripts. Explicit parent arguments preserve attachments and custom hierarchy. Folder contributes no transform. Node3D inherits the nearest spatial ancestor; scale supplies spatial scale while size supplies geometry dimensions, and rotation uses degrees.
 

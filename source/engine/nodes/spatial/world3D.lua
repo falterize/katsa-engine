@@ -9,6 +9,36 @@ C.propertySchema = {
     },
 }
 
+-- The world's services are reached through the node, never through a second "world" object:
+-- `world3D.environment`, `world3D.physics = physics3D`, `world3D.byName.Cube`, `world3D.lights`.
+local function forward(key)
+    return {
+        readOnly = true,
+        get = function(self)
+            return self._world[key]
+        end,
+    }
+end
+
+C.computed = {
+    environment = forward('environment'),
+    prefabs = forward('prefabs'),
+    byName = forward('byName'),
+    lights = forward('lights'),
+    particles = forward('particles'),
+    shaderLayers = forward('shaderLayers'),
+    layerGroups = forward('layerGroups'),
+    audio = forward('audio'),
+    physics = {
+        get = function(self)
+            return self._world.physics
+        end,
+        set = function(self, value)
+            self._world.physics = value
+        end,
+    },
+}
+
 function C.initialize(self)
     require('source.engine.world.simulation.gravity').initialize(self, 3)
     self.timeScale = self.timeScale or 1
@@ -64,12 +94,24 @@ function C:updateNodes(dt)
     return self._world:updateNodes(dt)
 end
 
-function C:setCurrentCamera(camera)
+-- `seconds` blends from the previous camera when it has a controller.
+function C:setCurrentCamera(camera, seconds)
     if camera == nil then
         self._world.activeCamera = nil
         return
     end
-    return self._world:setCamera(camera)
+    return self._world:setCamera(camera, seconds)
+end
+
+-- Merges lighting/environment settings (`{ sky = { enabled = false } }`) into this world.
+function C:configure(values)
+    self._world:configure(values)
+    return self
+end
+
+-- The Node3D whose interaction (pick/hover) range is measured from, for example the player.
+function C:setInteractionSource(node)
+    return self._world:setInteractionSource(node)
 end
 
 -- A World3D with no scene to step it (a nested viewport): its physics, UI, nodes and cameras by its

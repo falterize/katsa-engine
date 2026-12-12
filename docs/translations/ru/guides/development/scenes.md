@@ -125,7 +125,7 @@ function Scene.create(scene, context)
     local world3D = scene.root:find('World3D')
     world3D.currentCamera = world3D:create('Camera3D', { position = { 0, 20, -60 } })
     scene.resources:define('portrait', 'scene://textures/portrait.jpg')
-    scene.world:configure({ ambient = { 120, 120, 135 } })
+    world3D:configure({ ambient = { 120, 120, 135 } })
     scene:createPhysics3D({ backend = 'jolt', unitsPerMeter = 20 })
     ...
 end
@@ -308,11 +308,14 @@ end)
 
 Вложенный `World3D` (внутри `ViewportFrame`) — такой же узел: его потомки образуют его собственный внутренний мир, а `node:create` / `node:find` работают на нём так же, как на главном.
 
-`scene.world` — не узел. Это сервисный объект главного мира: `create`, `raycast`,
-`loadModel`, слои, профиль качества, свет, звук и доступ к физике. Скрипты добираются до узлов
-через `scene.root`: ни `scene.ui`, ни `world.root` нет; главный UI —
-`scene.root:find('World3D/World2D')`, а узел мира — `scene.root:find('World3D')`. Скрипт,
-который использует UI, часто хранит его в локальной переменной: `local ui = scene.root:find('World3D/World2D')`.
+К мирам добираются через узлы: ни `scene.ui`, ни `world.root` нет. Узел мира —
+`scene.root:find({ className = 'World3D' })`, главный UI — `scene.root:find('World3D/World2D')`;
+скрипт хранит их в локальных переменных (`local world3D = scene.root:find({ className = 'World3D' })`).
+Узел `World3D` создаёт потомков (`world3D:create`), обновляет их (`world3D:updateNodes(dt)`) и
+отдаёт `environment`, `physics`, `prefabs`, `byName`, `lights`, `particles`, `shaderLayers`,
+`layerGroups`, `configure`, `setCurrentCamera` и `setInteractionSource`. Потомков создаёт и любой
+узел: `world3D:create('Mesh3D', {...}):create('Decal', {...})`. `scene.world` — внутренний сервис
+главного мира движка (и сервис, привязанный к копии, внутри скриптов префабов); коду сцены он не нужен.
 
 <details><summary>Поля и методы `scene`<br>
 </summary>
@@ -320,7 +323,7 @@ end)
 | Поле | Что это |
 | --- | --- |
 | `root` | узел `Root`, описанный выше |
-| `world` | сервис мира (см. выше) |
+| `world` | внутренний сервис мира; используйте узел `World3D` (см. выше) |
 | `camera` | 3D-камера по умолчанию |
 | `physics`, `audio`, `resources`, `renderer` | сервисы, которыми владеет сцена |
 | `settings`, `package` | `conf.lua` сцены и её пакет-архив или папка |

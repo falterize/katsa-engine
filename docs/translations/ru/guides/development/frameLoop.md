@@ -101,7 +101,7 @@ end
 function Simulation:update3D(dt)    -- только кадры в фокусе (решает main.lua)
     local state = self.state
     state.scene.physics3D:update(dt)
-    state.scene.world:updateNodes(dt)
+    state.world3D:updateNodes(dt)
 end
 
 function Simulation:update2D(dt)    -- уже с TimeScale World2D

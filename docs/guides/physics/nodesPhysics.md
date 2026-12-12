@@ -21,7 +21,7 @@ UI visible controls drawing; enabled controls interaction. Disabling a CanvasGro
 ```lua
 local ball = world:create('Body3D', { position = { 0, 20, 0 }, size = { 2, 2, 2 }, restitution = 0.4 })
 world:create('Collider3D', { shape = 'Sphere', radius = 1, size = { 2, 2, 2 } }, ball)
-require('source.engine.world.builders.mesh').create(world, { shape = 'Sphere', size = { 2, 2, 2 } }, ball)   -- the visual rides the body
+world:create('Mesh3D', { shape = 'Sphere', size = { 2, 2, 2 } }, ball)   -- the visual rides the body
 
 local zone = world:create('Body3D', { bodyType = 'Static', position = { 0, 1, 0 } })
 zone:addCollider({ shape = 'Box', size = { 6, 2, 6 }, isTrigger = true })

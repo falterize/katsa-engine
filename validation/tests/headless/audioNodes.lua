@@ -142,7 +142,7 @@ local world = { audio = audio, root = root }
 root._world = world
 
 local function create(kind, props, parent)
-    return Node.create(kind, props, parent or root, world)
+    return Node.instantiate(kind, props, parent or root, world)
 end
 local group = create('SoundGroup', { volume = 0.5 })
 local sound = create('Sound', { source = 'probe.wav', volume = 0.8, looped = true }, group)

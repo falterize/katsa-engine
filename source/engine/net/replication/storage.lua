@@ -17,7 +17,7 @@ local function ensure(world, name)
     -- A scene's world hangs from its Root node; the containers become its siblings. A headless
     -- world (a dedicated server, a test) has no Root node and keeps them as roots.
     local top = world._node.parent
-    local container = Node.create(
+    local container = Node.instantiate(
         'StorageFolder',
         { name = name, visible = false, storageContainer = true },
         top and top:isA('Root') and top or nil,

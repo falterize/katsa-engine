@@ -68,7 +68,7 @@ scene.root:find('World3D/World2D'):create('Collider2D', {
 ## Ручные точки Collider3D
 
 ```lua
-local collider = scene.world:create('Collider3D', {
+local collider = world3D:create('Collider3D', {
     shape = 'Points',
     collisionLevel = 'Single Convex',
     points = {

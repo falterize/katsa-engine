@@ -470,7 +470,7 @@ the same tag **and on their descendants**, wherever they are in the tree. `#nosh
 node switches the group off for that node and its subtree.
 
 ```lua
-local glow = scene.world:create('Shader3D', { shaderPath = 'shared://shaders/glow.glsl' })
+local glow = world3D:create('Shader3D', { shaderPath = 'shared://shaders/glow.glsl' })
 glow:addTag('#shader-glow')
 model:addTag('#shader-glow')                  -- the whole model glows
 eyes:addTag('#noshader-glow')                 -- ... except the eyes and what is inside them

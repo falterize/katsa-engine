@@ -14,7 +14,7 @@
 | `Node.define(name, base, registry)` | Низкоуровневая фабрика классов, используемая модулями узлов движка; по умолчанию работает с глобальным реестром. |
 | `Node.getClass(name, context)` | Разрешить алиасы и найти класс; типы, локальные для контекста, имеют приоритет. |
 | `world:create(name, properties, parent)` | Выбрать владеющий сервис, контекст и родителя, создать и смонтировать узел и при необходимости включить пользовательскую обработку. |
-| `Node.create(name, properties, parent, context)` | Передать управление унаследованному или собственному монтированию класса либо вернуться к Node.new. |
+| `Node.instantiate(name, properties, parent, context)` | Передать управление унаследованному или собственному монтированию класса либо вернуться к Node.new. |
 | `Class.mount(context, properties, parent)` | Конструктор сервиса для конкретного типа; вернуть смонтированный узел. Контекст — обычно World3D или сервис UI, а не новый экземпляр. |
 | `Node.adopt(table, className)` | Превратить существующую таблицу в узел: класс и метатаблица, инициализаторы, типизированные свойства, очистка и необязательный существующий родитель. Возвращает ту же таблицу. Уже принятые узлы возвращаются без изменений, даже если указан другой className. |
 | `Node.new(name, properties, parent)` | Принять переданную таблицу и назначить родителя; не вызывает class.mount и сам по себе не вставляет экземпляр в коллекции рендерера, звука и физики. |
@@ -27,7 +27,7 @@
 Типичный смонтированный Mesh3D проходит так:
 
 ```text
-world:create -> Node.create -> inherited Mesh3D.mount -> world:addObject
+world:create -> Node.instantiate -> inherited Mesh3D.mount -> world:addObject
              -> Node.adopt -> base/custom initialize -> parent/service registration
              -> custom setProcess(true) -> start/update on a later world update
 ```
@@ -57,13 +57,12 @@ world:create -> Node.create -> inherited Mesh3D.mount -> world:addObject
 | Метод | Значение |
 | --- | --- |
 | `setParent(parent)` | Сменить родителя или отсоединить через nil. Сначала проверяются владение, циклы и границы; локальная поза сохраняется. Присваивание parent идёт тем же путём. |
-| `find(name, recursive)` | Первый потомок с подходящим именем, а при recursive true — любой потомок; nil, если нет. |
+| `find(nameOrFilter, recursive)` | Первое совпадение: имя потомка, путь `a/b` или таблица-фильтр `{ name, className, tag }` (по И, унаследованные классы учитываются); при recursive true — среди всех потомков; nil, если нет. |
 | `isA(typeName)` | Проверить этот тип или любой базовый; распознаёт алиасы движка. |
+| `create(className, properties)` | Создать дочерний узел и вернуть его (цепочки: `world:create('Mesh3D', {...}):create('Decal', {...})`). |
 | `getChildren()` | Массив-снимок непосредственных потомков. |
 | `getDescendants()` | Снимок всех потомков в глубину; не включает сам узел. |
 | `findAll(filter, recursive)` | Все потомки, подходящие по имени, className и/или тегу; комбинированные фильтры объединяются по И. |
-| `findByType(typeName, recursive)` | Первое совпадение, включая унаследованные типы. |
-| `findByTag(tag, recursive)` | Первый потомок с данным тегом. |
 | `addTag(tag)` | Добавить непустой строковый тег; вернуть self. |
 | `removeTag(tag)` | Удалить тег; вернуть self. |
 | `hasTag(tag)` | Вернуть булево значение. |
@@ -285,7 +284,7 @@ nodes = { 'spinner' },
 Затем создайте экземпляр из билдера содержимого:
 
 ```lua
-local spinner = scene.world:create('Spinner', {
+local spinner = world3D:create('Spinner', {
     name = 'SpinningCube',
     size = { 20, 20, 20 },
     position = { 0, 20, 40 },

@@ -405,17 +405,17 @@ Workspace, Tools и Debug, что и старые сцены. F2 открыва�
 его запасной материал остаётся доступен.
 
 ```lua
-scene.world.layerGroups:add('Effects')
-scene.world.layerGroups:add('HUDViewer')
+world3D.layerGroups:add('Effects')
+world3D.layerGroups:add('HUDViewer')
 scene.root:find('World3D/World2D').layerGroup = 'HUDViewer'
 label.layerGroup = 'Effects'
-scene.world.layerGroups:set('HUDViewer', 'Effects', false)
+world3D.layerGroups:set('HUDViewer', 'Effects', false)
 ```
 
 Откройте Debug / F4 и включите **2D orientation axes** и/или **3D orientation axes**. Центральные
 индикаторы показывают X красным, Y зелёным и Z синим для 3D; они вращаются вместе с активными камерами.
 Ось, направленная вдоль глубины, рисуется кругом. Без активной 3D-камеры её индикатор явно подписан.
-Код может задавать `scene.world.debug.orientation2D` и `orientation3D`. Оба по умолчанию выключены и не
+Код может задавать `world3D.environment.debug.orientation2D` и `orientation3D`. Оба по умолчанию выключены и не
 меняют симуляцию или преобразования сцены.
 
 Пространственные 2D-координаты теперь используют Y вверх, поэтому гравитация вниз — `{ 0, -1 }` в 2D и

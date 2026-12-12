@@ -25,17 +25,20 @@ function Hierarchy.getDescendants(self)
     return result
 end
 
+-- A filter table combines `name`, `className` (inherited classes count) and `tag` with AND.
+local function matches(node, filter)
+    return (not filter.name or node.name == filter.name)
+        and (not filter.className or node:isA(filter.className))
+        and (not filter.tag or node:hasTag(filter.tag))
+end
+
 function Hierarchy.findAll(self, filter, recursive)
     assert(Array.is(filter), 'findAll expects a name/className/tag filter')
     local result = {}
 
     local function visit(node)
         for _, child in ipairs(node.children) do
-            if
-                (not filter.name or child.name == filter.name)
-                and (not filter.className or child:isA(filter.className))
-                and (not filter.tag or child:hasTag(filter.tag))
-            then
+            if matches(child, filter) then
                 result[#result + 1] = child
             end
             if recursive then
@@ -78,7 +81,23 @@ end
 
 -- `find(name)` / `find(path)`: direct children only. With `recursive` the first step is searched
 -- in the whole subtree (depth first) and the rest follows child by child.
+-- `find({ className = 'World3D' })` takes the same filter table as findAll and returns the
+-- first match (direct children, or the whole subtree with `recursive`).
 function Hierarchy.find(self, name, recursive)
+    if type(name) == 'table' then
+        local function search(node)
+            for _, child in ipairs(node.children) do
+                if matches(child, name) then
+                    return child
+                end
+                local found = recursive and search(child)
+                if found then
+                    return found
+                end
+            end
+        end
+        return search(self)
+    end
     if type(name) ~= 'string' or not name:find('/', 1, true) then
         for _, child in ipairs(self.children) do
             if child.name == name then
@@ -121,11 +140,7 @@ function Hierarchy.findAncestor(self, filter)
             if ancestor.name == filter then
                 return ancestor
             end
-        elseif
-            (not filter.name or ancestor.name == filter.name)
-            and (not filter.className or ancestor:isA(filter.className))
-            and (not filter.tag or ancestor:hasTag(filter.tag))
-        then
+        elseif matches(ancestor, filter) then
             return ancestor
         end
         ancestor = ancestor.parent
@@ -203,14 +218,6 @@ function Hierarchy.announce(node, parent)
         end
         ancestor = ancestor.parent
     end
-end
-
-function Hierarchy.findByType(self, className, recursive)
-    return self:findAll({ className = className }, recursive)[1]
-end
-
-function Hierarchy.findByTag(self, tag, recursive)
-    return self:findAll({ tag = tag }, recursive)[1]
 end
 
 function Hierarchy.addTag(self, tag)

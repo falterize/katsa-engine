@@ -96,7 +96,7 @@ function Module.run(self)
     local tagged = serverWorld:create('Folder', { name = 'Tagged' })
     tagged:addTag('#shader-fx')
     self:check(
-        tagged:hasTag('#shader-fx') and serverWorld._node:findByTag('#shader-fx', true) == tagged,
+        tagged:hasTag('#shader-fx') and serverWorld._node:find({ tag = '#shader-fx' }, true) == tagged,
         'A tag may start with # (engine-interpreted tags such as #shader-fx)'
     )
     tagged:removeTag('#shader-fx')

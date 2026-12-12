@@ -43,7 +43,7 @@ function Simulation:update(dt)      -- every frame, focused or not
 end
 
 function Simulation:update3D(dt)    -- only while focused
-    self.state.scene.world:updateNodes(dt)
+    self.state.world3D:updateNodes(dt)
 end
 ```
 

@@ -172,7 +172,7 @@ function R:update()
             'Interrupted camera transitions retain upright orientation'
         )
         self:check(
-            scene.state.interactCube:findByType('Button3D') ~= nil,
+            scene.state.interactCube:find({ className = 'Button3D' }) ~= nil,
             'Night Player has an explicit Interact target'
         )
         local eye, cube =

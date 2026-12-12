@@ -1,5 +1,4 @@
 local World = require('source.engine.world.world')
-local Mesh = require('source.engine.world.builders.mesh')
 
 local Tests = {}
 
@@ -141,8 +140,7 @@ function Tests.run(tester)
         local world = World.new(resources)
         world:createPhysics({ backend = backend, gravity = { 0, 0, 0 } })
         local owner = world:create('Body3D', { bodyType = 'Static', position = { 10, 20, 30 } })
-        local mesh = Mesh.create(
-            world,
+        local mesh = world:create('Mesh3D',
             { name = 'ExtractionSource', position = { 2, 0, 0 }, size = { 4, 2, 2 } },
             owner
         )

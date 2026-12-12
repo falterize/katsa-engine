@@ -27,22 +27,28 @@ prefabs can instantiate other prefabs.
 
 ```lua
 -- assets/prefabs/crate/main.lua
-local Prefab = require('source.engine.scenes.package.packed.scene')
+local Prefab = {}
 
-local function build(scene, context)             -- runs once, when the scene is packed
+-- Runs once, when the scene is packed: what it creates is the prefab.
+function Prefab.build(scene, context)
     local crate = scene.world:create('Mesh3D', { name = 'Crate', size = { 1, 1, 1 } })
     scene.world:create('SurfaceAppearance3D', { colorMap = './scene://textures/wood.png' }, crate)
     scene.world:create('BillboardUI', { name = 'Plate' }, crate) -- BillboardUI, SurfaceUI, World2D ...
 end
 
-return Prefab.define(build, {                    -- the hooks are optional
-    create = function(scene, context) return { hits = 0 } end,   -- once per copy
-    update = function(state, dt) end,                            -- every frame, per copy
-    destroy = function(state) end,                               -- when the copy is destroyed
-})
+-- The hooks below are optional; leave out the ones you do not need.
+function Prefab.create(scene, context)             -- once per copy
+    return { hits = 0 }
+end
+
+function Prefab.update(state, dt) end              -- every frame, per copy
+
+function Prefab.destroy(state) end                 -- when the copy is destroyed
+
+return Prefab
 ```
 
-`build` builds the content (everything under the scene's `World3D` and in its `World2D`).
+`Prefab.build` builds the content (everything under the scene's `World3D` and in its `World2D`).
 The hooks are the usual scene lifecycle (`create`, `update`, `destroy`) and
 run for **every copy**, inside the scene that holds it ("a scene in a scene"): `scene` is the host
 scene with its own `scene.world`, `scene.resources`, `scene.settings`, `scene.package` and
@@ -50,7 +56,7 @@ scene with its own `scene.world`, `scene.resources`, `scene.settings`, `scene.pa
 `scene.world:create` puts spatial nodes under the copy, UI and 2D nodes into the copy's own World2D (`scene:world2d()`, made on first use) and understands the prefab's own resource
 names, and `scene.world.prefabs` resolves paths against the prefab. The modules of the scene's
 `systems/` folder are created per copy (`create(state, scene, context)`) and updated with it
-(order through `define(build, { systems = { name = { order = 20 } } })`). Copies are updated by
+(order through `Prefab.systems = { name = { order = 20 } }`). Copies are updated by
 `world:updateNodes(dt)`, like custom node types (a copy's `update3D` gets that world's scaled `dt`, its
 `update2D` gets the application delta scaled by the copy's own World2D, as in a scene), which a prefab scene may also declare
 (`settings.nodes`, `settings.plugins`). A scene without a `build` hook is packed by running its

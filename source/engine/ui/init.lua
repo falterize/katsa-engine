@@ -34,7 +34,7 @@ function UI.new(width, height, resources)
     end
     self._clearStencil = function() end
     Node.adopt(self, 'World2D')
-    Node.create('Environment', {}, self, self)
+    Node.instantiate('Environment', {}, self, self)
     self.content = self:canvasGroup({ name = 'HUD', size = { 1, 0, 1, 0 } })
     return self
 end
@@ -241,7 +241,7 @@ function UI:create(className, properties, parent)
     if class._types.Node2D or class._types.Constraint2D then
         parent = parent or self
     end
-    local node = Node.create(className, properties, parent, self)
+    local node = Node.instantiate(className, properties, parent, self)
     if node._class.registrationWorld and node._class.scriptUpdate then
         node:setProcess(true)
     end
