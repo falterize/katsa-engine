@@ -128,6 +128,52 @@ vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) {
         'A wrong attribute step keeps its error message'
     )
 
+    -- A grown instance buffer replaces a released one, and the driver may hand out the same buffer
+    -- id again: the vertex array cached for the old buffer must not be reused for the new one
+    -- (instances past the eighth of a Mesh3D group stopped moving and disappeared).
+    local instanced = katsa.graphics.newShader([[
+#pragma language glsl3
+#ifdef STAGE_VERTEX
+attribute vec2 Offset;
+vec4 position(mat4 transformProjection, vec4 vertexPosition) {
+    return transformProjection * (vertexPosition + vec4(Offset, 0.0, 0.0));
+}
+#endif
+#ifdef STAGE_PIXEL
+vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) {
+    return vec4(1.0);
+}
+#endif]])
+    local quad = katsa.graphics.newMesh({ { 'VertexPosition', 'float', 2 } }, {
+        { 0, 0 },
+        { 2, 0 },
+        { 0, 2 },
+        { 2, 0 },
+        { 0, 2 },
+        { 2, 2 },
+    }, 'triangles')
+    local function lit()
+        katsa.graphics.setCanvas(canvas)
+        katsa.graphics.clear(0, 0, 0, 1)
+        katsa.graphics.setShader(instanced)
+        katsa.graphics.drawInstanced(quad, 1)
+        katsa.graphics.setShader()
+        katsa.graphics.setCanvas()
+        local data = canvas:newImageData()
+        return data:getPixel(1, 1) > 0.9, data:getPixel(5, 5) > 0.9
+    end
+    local offsets = katsa.graphics.newMesh({ { 'Offset', 'float', 2 } }, { { 0, 0 } }, 'points')
+    quad:attachAttribute('Offset', offsets, 'perinstance')
+    local first = lit()
+    offsets:release()
+    offsets = katsa.graphics.newMesh({ { 'Offset', 'float', 2 } }, { { 4, 4 } }, 'points')
+    quad:attachAttribute('Offset', offsets, 'perinstance')
+    local atOrigin, moved = lit()
+    self:check(
+        first and moved and not atOrigin,
+        'A replaced instance buffer is drawn, not its predecessor'
+    )
+
     -- Closing an extra window waits for queued GL work first (llvmpipe threads still draw into it).
     local window = katsa.window.create(64, 48, { title = 'Settle' })
     katsa.graphics.rectangle('fill', 0, 0, 8, 8)

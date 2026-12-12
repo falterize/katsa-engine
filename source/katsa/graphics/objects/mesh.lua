@@ -57,6 +57,10 @@ local function dataPointer(source)
     end
 end
 
+-- A GL buffer id is reused by the driver after a buffer is deleted, so cached vertex arrays are
+-- keyed by this number, which is never reused (see vertexArrays.lua).
+local nextIdentity = 0
+
 function Mesh.new(...)
     local args = { ... }
     local format = Mesh.defaultFormat
@@ -90,9 +94,11 @@ function Mesh.new(...)
         _usage = usage,
         _data = ffi.new('uint8_t[?]', count * stride),
         _buffer = id[0],
+        _identity = nextIdentity + 1,
         _attached = {},
         _disabled = {},
     }, Methods)
+    nextIdentity = self._identity
     self._res = { buffers = { id[0] } }
     self._floats = ffi.cast('float*', self._data)
     Core.track(self, self._res)

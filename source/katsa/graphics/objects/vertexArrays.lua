@@ -100,11 +100,13 @@ local keyParts, disabledParts = {}, {}
 local function attributeKey(self)
     local count = 0
     for name, attached in pairs(self._attached) do
-        -- The text of a part only changes with the attached buffer or step; keep it on the record.
-        local buffer = attached.mesh._buffer
-        if attached.partBuffer ~= buffer or attached.partStep ~= attached.step then
-            attached.part = name .. '=' .. buffer .. ':' .. attached.step
-            attached.partBuffer, attached.partStep = buffer, attached.step
+        -- The text of a part only changes with the attached mesh or step; keep it on the record.
+        -- The mesh identity, not the GL buffer id: the driver hands a deleted id to the next buffer
+        -- (a grown instance buffer), and a vertex array built for the old one would be reused.
+        local identity = attached.mesh._identity
+        if attached.partBuffer ~= identity or attached.partStep ~= attached.step then
+            attached.part = name .. '=' .. identity .. ':' .. attached.step
+            attached.partBuffer, attached.partStep = identity, attached.step
         end
         count = count + 1
         keyParts[count] = attached.part
