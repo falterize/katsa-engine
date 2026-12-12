@@ -20,6 +20,14 @@ end
 
 local function installSearcher(FS)
     local function searcher(name)
+        if name:find('[/\\]') then
+            -- A path where a module name belongs; the dotted name is what the loader looks up.
+            return "\n\tmodule names use dots, not slashes: require('"
+                .. name:gsub('[/\\]', '.')
+                .. "') instead of require('"
+                .. name
+                .. "')"
+        end
         local path = name:gsub('%.', '/')
         local file = path .. '.lua'
         local note = katsa and katsa.loadNote

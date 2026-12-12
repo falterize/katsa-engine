@@ -3,6 +3,7 @@ local ipairs = require('../../math.array').ipairs
 local Time = require('./time')
 local Audio = require('../../audio')
 local Data = require('../../persistence.data')
+local Traceback = require('../util.traceback')
 
 local Manager = {}
 Manager.__index = Manager
@@ -64,7 +65,7 @@ function Manager:prepare(factory, ...)
     local arguments = { ... }
     local argumentCount = select('#', ...)
     local scene
-    local ok, err = pcall(function()
+    local ok, err = xpcall(function()
         scene = factory(self, unpack(arguments, 1, argumentCount))
         if scene.load then
             scene:load()
@@ -72,7 +73,7 @@ function Manager:prepare(factory, ...)
         if scene.enter then
             scene:enter()
         end
-    end)
+    end, Traceback.handler)
     self._transitioning = false
     if not ok then
         if scene and scene.release then
@@ -334,8 +335,9 @@ function Manager:update(dt, realDt)
     -- hosted server can keep answering while the gameplay waits.
     if scene and scene.update then
         self._busy = true
-        local ok, err =
-            pcall(scene.update, scene, self.time:update(dt, scene.simulation == false), dt)
+        local ok, err = xpcall(function()
+            scene:update(self.time:update(dt, scene.simulation == false), dt)
+        end, Traceback.handler)
         self._busy = false
         if not ok then
             self.journal:record('Scene update', err, nil, 'scene.update')
@@ -358,7 +360,10 @@ function Manager:dispatch(event, ...)
     local scene = self.stack[#self.stack]
     if scene and scene[event] then
         self._busy = true
-        local ok, result = pcall(scene[event], scene, ...)
+        local arguments, count = { ... }, select('#', ...)
+        local ok, result = xpcall(function()
+            return scene[event](scene, unpack(arguments, 1, count))
+        end, Traceback.handler)
         self._busy = false
         if not ok then
             error(result, 0)

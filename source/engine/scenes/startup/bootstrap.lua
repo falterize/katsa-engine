@@ -12,7 +12,7 @@ function Bootstrap.install(options)
     local project = katsa.projectConfig or {}
     katsa.errorhandler = function(message)
         return require('source.engine.debug.crash.errorScreen').create(
-            debug.traceback(tostring(message), 2)
+            require('source.engine.core.util.traceback').report(message)
         )
     end
     Runtime.initialize()
@@ -172,8 +172,8 @@ function Bootstrap.install(options)
                 })
             end
         end
-        -- No scene, no start scene or a scene that fails to load leaves a window with a short
-        -- message; the reason is in the console. Test and smoke runs fail instead.
+        -- No scene or no start scene leaves a window with a short message; a scene that fails to
+        -- load is an error like any other (the crash screen). Test and smoke runs fail instead.
         local function showFailure(reason)
             assert(not (testing or smoke), reason)
             local scene, message = manager:switch(function(owner)
@@ -213,9 +213,8 @@ function Bootstrap.install(options)
         else
             local scene, message = manager:switch(createScene, source)
             if not scene then
-                showFailure(
-                    'Could not start scene "' .. tostring(source) .. '": ' .. tostring(message)
-                )
+                -- The red crash screen with the full report, like any other error.
+                error('Could not start scene "' .. tostring(source) .. '": ' .. tostring(message), 0)
             end
         end
         if options.registry then
@@ -358,7 +357,7 @@ function Bootstrap.install(options)
     end
 
     function katsa.errorhandler(message)
-        local traceback = debug.traceback(tostring(message), 2)
+        local traceback = require('source.engine.core.util.traceback').report(message)
         if manager and manager.journal then
             manager.journal:record('Runtime', traceback, nil, 'errorhandler')
         else

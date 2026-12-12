@@ -85,7 +85,12 @@ function Class.initialize(self)
 end
 
 function Class.mount(world, properties, parent)
-    assert(parent and parent:isA('Body3D'), 'Collider3D requires a Body3D parent')
+    assert(
+        parent and parent:isA('Body3D'),
+        'Collider3D requires a Body3D parent, but its parent is '
+            .. (parent and (parent.className .. ' "' .. tostring(parent.name) .. '"') or 'nothing')
+            .. ' (Body3D > Collider3D)'
+    )
     local node = Node.new('Collider3D', properties, parent)
     node:onDestroy(function()
         if not parent.destroyed and not parent._destroying then

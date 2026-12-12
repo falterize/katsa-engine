@@ -1,0 +1,66 @@
+-- Error reports: a caught-and-rethrown error keeps the stack of its origin, and a duplicate object
+-- name says which objects clash.
+local Traceback = require('source.engine.core.util.traceback')
+local Module = {}
+
+local function deep()
+    error('probe failure', 0)
+end
+
+local function middle()
+    deep()
+end
+
+function Module.run(self)
+    local ok, err = xpcall(middle, Traceback.handler)
+    self:check(
+        not ok and err:find('probe failure', 1, true) and err:find('deep', 1, true),
+        'A handled error keeps the stack of the place that raised it'
+    )
+    local twice = Traceback.handler(err)
+    self:check(twice == err, 'The stack is added once, however many handlers see the error')
+    local report = Traceback.report(err .. '\nstack traceback:\n\trethrow site')
+    self:check(
+        not report:find('rethrow site', 1, true),
+        'The report cuts the second stack of a rethrow'
+    )
+
+    local Resources = require('source.engine.core.resources')
+    local World3D = require('source.engine.world.world')
+    local world =
+        World3D.new(
+            Resources.new(require('validation.tests.fixtures.manifest')),
+            require('source.engine.graphics.lighting.defaults').create()
+        )
+    world:create('Mesh3D', { name = 'Ball', shape = 'sphere' })
+    local created, message = pcall(world.create, world, 'Mesh3D', { name = 'Ball' })
+    self:check(
+        not created and message:find('"Ball" is already used by Mesh3D "Ball"', 1, true),
+        'A duplicate object name names both objects'
+    )
+
+    world.physics = require('source.engine.physics.3d').new()
+    world.resources.store = world.resources.store or {}
+    world.resources.store.journal = world.resources.store.journal
+        or require('source.engine.debug.log.journal').new()
+    local mesh = world:create('Mesh3D', { name = 'Holder', shape = 'box' })
+    world:create('Body3D', { name = 'Misplaced' }, mesh)
+    local logged = katsa.log.tail(5)
+    local text = logged[#logged] and logged[#logged].message or ''
+    self:check(
+        text:find('child of Mesh3D "Holder"', 1, true),
+        'A Body3D under a Mesh3D warns where the Mesh3D belongs'
+    )
+    local made, why = pcall(world.create, world, 'Collider3D', { shape = 'Box' }, mesh)
+    self:check(
+        not made and why:find('its parent is Mesh3D "Holder"', 1, true),
+        'A Collider3D outside a Body3D names its parent'
+    )
+    local found, searched = pcall(require, 'scene/scripts/none')
+    self:check(
+        not found and searched:find("require('scene.scripts.none')", 1, true),
+        'A module name with slashes suggests the dotted name'
+    )
+end
+
+return Module

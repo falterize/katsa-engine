@@ -38,6 +38,16 @@ crashes/crash-01.log through crash-10.log, newest first, each with the last 50 c
 `last-error.log` is a copy of the newest report. See the [console and logs guide](console.md). Automated test/smoke modes still exit
 on failure. A native driver/process fault cannot be kept alive by Lua's handler.
 
+
+## Error reports
+
+Every error carries the stack of the place that raised it, even when the scene manager caught and rethrew it (`engine/core/util/traceback.lua`: catch with `xpcall(fn, Traceback.handler)`). The red crash screen shows that stack once, with the message above it, and saves it to `crashes/crash-01.log` (last ten kept).
+
+- A scene that fails to load or run ends on the crash screen, like any other error.
+- A duplicate object name names both objects: `Object name must be unique per World3D: "Ball" is already used by Mesh3D "Ball" (parent: ...); refused: ...`.
+- A `Body3D` created under a `Mesh3D` warns and says to build `Body3D > Mesh3D + Collider3D`. A `Collider3D` outside a `Body3D` names its actual parent.
+- `require('scene/scripts/x')` fails with a hint to write `require('scene.scripts.x')`: module names use dots.
+
 <!-- book:nav -->
 ---
 **Katsa book** · chapter 10, Tools and workflow · page 6 of 13

@@ -5,16 +5,38 @@ local Validate = require('../core.util.validate')
 local Node = require('../nodes')
 local Objects = {}
 
+local function describe(node)
+    local parent = node.parent and (node.parent.name or node.parent.className) or 'none'
+    local class = node.className or 'Mesh3D'
+    return class .. ' "' .. tostring(node.name) .. '" (parent: ' .. tostring(parent) .. ')'
+end
+
+-- Names are the keys of `World3D.byName`, so one name belongs to one object per world. The
+-- message names both objects: the one already registered and the one that was refused.
+local function checkName(world, o)
+    assert(o.name, 'A ' .. (o.className or 'Mesh3D') .. ' needs a name (World3D.byName key)')
+    local existing = world.byName[o.name]
+    if existing then
+        error(
+            'Object name must be unique per World3D: "'
+                .. tostring(o.name)
+                .. '" is already used by '
+                .. describe(existing)
+                .. '; refused: '
+                .. describe(o)
+                .. '. Give the second one another name.',
+            0
+        )
+    end
+end
+
 function Objects.install(World3D)
     function World3D:addObject(o)
         assert(
             o.texture == nil and o.image == nil and o.pixelate == nil,
             'Mesh3D image properties were removed; create SurfaceAppearance3D under the mesh'
         )
-        assert(
-            o.name and not self.byName[o.name],
-            'Object name must be unique: ' .. tostring(o.name)
-        )
+        checkName(self, o)
         assert(not o._world or o._world == self, 'Object belongs to another World3D')
         assert(o.material == nil, 'Mesh3D.material was removed; use a Shader3D node')
         o._world = self
@@ -25,10 +47,7 @@ function Objects.install(World3D)
         o:onDestroy(function()
             self:removeObject(o._registryName or o.name)
         end)
-        assert(
-            o.name and not self.byName[o.name],
-            'Object name must be unique: ' .. tostring(o.name)
-        )
+        checkName(self, o)
         o.position = o.position or { 0, 0, 0 }
         o.rotation = o.rotation or { 0, 0, 0 }
         o.size = o.size or { 1, 1, 1 }

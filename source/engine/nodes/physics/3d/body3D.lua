@@ -79,6 +79,20 @@ function Class.mount(world, properties, parent)
     end
     local node = Node.new('Body3D', properties, parent)
     node._world = world
+    if parent and parent:isA('Mesh3D') then
+        -- The body is placed by the solver in world space; a mesh above it does not carry it.
+        local store = world.resources and world.resources.store
+        if store and store.journal then
+            store.journal:warn(
+                'Physics',
+                'is a child of Mesh3D "'
+                    .. tostring(parent.name)
+                    .. '"; put the Mesh3D under the Body3D (Body3D > Mesh3D + Collider3D) so the '
+                    .. 'mesh follows the body',
+                node
+            )
+        end
+    end
     local settings = {
         type = node.bodyType,
         -- Until Collider3D children say otherwise the body is a box of its `size`.
