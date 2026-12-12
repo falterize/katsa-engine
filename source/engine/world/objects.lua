@@ -5,6 +5,11 @@ local Validate = require('../core.util.validate')
 local Node = require('../nodes')
 local Objects = {}
 
+-- Mesh3D.shape names and the generator of each one (engine/graphics/geometry/primitives.lua).
+local factories = { Box = 'cube', Sphere = 'sphere', Capsule = 'capsule', Plane = 'plane', Quad = 'quad' }
+-- The old lowercase names of `kind`, for the hint of the error that reports a leftover `kind`.
+local shapeNames = { cube = 'Box', sphere = 'Sphere', capsule = 'Capsule', plane = 'Plane', quad = 'Quad' }
+
 local function describe(node)
     local parent = node.parent and (node.parent.name or node.parent.className) or 'none'
     local class = node.className or 'Mesh3D'
@@ -66,13 +71,24 @@ function Objects.install(World3D)
         o.visible = o.visible ~= false
         require('source.engine.components.rendering.renderRange').normalize(o, 0)
         require('source.engine.components.rendering.tint').normalize(o, 'Object')
-        if not o.geometry and not self.geometry[o.kind or 'cube'] then
-            local factory = Geometry[o.kind]
-            assert(type(factory) == 'function', 'Unknown geometry: ' .. tostring(o.kind))
-            self.geometry[o.kind] = factory()
-            self.resources:own(self.geometry[o.kind].mesh)
+        assert(
+            o.kind == nil,
+            'Mesh3D.kind was renamed to shape (Box, Sphere, Capsule, Plane or Quad): '
+                .. 'use shape = "'
+                .. (shapeNames[tostring(o.kind)] or 'Box')
+                .. '"'
+        )
+        o.shape = o.shape or 'Box'
+        if not o.geometry and not self.geometry[o.shape] then
+            local factory = Geometry[factories[o.shape]]
+            assert(
+                type(factory) == 'function',
+                'Unknown Mesh3D.shape "' .. tostring(o.shape) .. '": use Box, Sphere, Capsule, Plane or Quad'
+            )
+            self.geometry[o.shape] = factory()
+            self.resources:own(self.geometry[o.shape].mesh)
         end
-        o.geometry = o.geometry or assert(self.geometry[o.kind or 'cube'], 'Unknown geometry')
+        o.geometry = o.geometry or self.geometry[o.shape]
         o.image = self.resources:image('white')
         o.matrix = M.identity()
         o.normal = {}

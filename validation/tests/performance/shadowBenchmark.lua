@@ -38,7 +38,7 @@ function Benchmark.new(manager)
     world:setCamera(camera)
     world:create('Mesh3D', {
         name = 'Floor',
-        kind = 'plane',
+        shape = 'Plane',
         position = { 0, -12, 120 },
         size = { 800, 0, 800 },
         texture = 'white',

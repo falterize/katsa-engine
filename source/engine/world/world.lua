@@ -82,10 +82,10 @@ function World3D.new(resources, lighting, options)
     self._node._world = self
     self.nodeTree = NodeTree.new(self._node)
     self._node._nodeTree = self.nodeTree
-    self.geometry.cube = Geometry.cube()
-    self.geometry.plane = Geometry.plane()
-    resources:own(self.geometry.cube.mesh)
-    resources:own(self.geometry.plane.mesh)
+    self.geometry.Box = Geometry.cube()
+    self.geometry.Plane = Geometry.plane()
+    resources:own(self.geometry.Box.mesh)
+    resources:own(self.geometry.Plane.mesh)
     if options and options.physics then
         self:createPhysics(options.physics)
     end

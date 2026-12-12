@@ -15,18 +15,14 @@ import sceneTemplate
 
 
 def create(source: Path, target: Path, name: str, identity: str | None = None,
-           examples: Path | None = None, bundle_engine: bool = False):
+           bundle_engine: bool = False):
     if not re.fullmatch(r'[a-z][a-z0-9-]{0,59}', name):
         raise ValueError('Use a lowercase game name containing letters, digits and hyphens')
     identity = identity or 'katsa-' + name
     if not re.fullmatch(r'[A-Za-z0-9_-]{1,80}', identity):
         raise ValueError('Use a stable save identity with letters, digits, underscores or hyphens')
     source, target = source.resolve(), target.resolve()
-    # The starter scene lives in the examples project (a sibling checkout by default).
-    examples = (examples or source.parent / 'katsa-engine-examples').resolve()
-    starter = examples / 'game/scenes/starterGame'
-    if not starter.is_dir():
-        raise FileNotFoundError(f'Starter scene not found, pass --examples <folder>: {starter}')
+    starter = source / 'tools/project/templates/scene'
     if target.exists():
         raise FileExistsError(f'Destination already exists: {target}')
     if target.is_relative_to(source):
@@ -68,12 +64,11 @@ def main():
     parser.add_argument('destination', type=Path)
     parser.add_argument('--name', required=True)
     parser.add_argument('--identity', help='Stable application save identity, reused across game updates')
-    parser.add_argument('--examples', type=Path, help='The katsa-engine-examples folder (default: next to the engine)')
     parser.add_argument('--bundle-engine', action='store_true',
                         help='Also copy the engine, dependencies and build tools into the project')
     args = parser.parse_args()
     print(create(Path(__file__).resolve().parents[2], args.destination, args.name, args.identity,
-                 args.examples, args.bundle_engine))
+                 args.bundle_engine))
 
 
 if __name__ == '__main__':

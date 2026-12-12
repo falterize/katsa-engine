@@ -34,9 +34,10 @@ MyGame/
         main.lua                  create/update/destroy only
         assets/                   models/textures/audio/shaders/fonts
         nodes/                    scene-specific custom node modules
-        systems/simulation.lua    optional simulation and cube behavior
-        scripts/content.lua       content composition and saved data
-        scripts/ui/interface.lua  scene interface
+        systems/                  your own systems (empty at first)
+        scripts/game.lua          steps the player, the physics and the nodes each frame
+        scripts/level.lua         the sun, sky, shadows and the platforms
+        scripts/player.lua        the capsule, its input and the follow camera
   assets/                         shared rendering assets and empty content categories
   vendor/                         pinned dependencies and license notices
   tools/                          run and build helpers
@@ -51,10 +52,17 @@ MyGame/
 
 ## Изменение сцены
 
-Стартовая сцена лежит в проекте с примерами в `game/scenes/starterGame`. Запустите примеры
-(`katsa ../katsa-engine-examples`) и выберите Starter Game в меню. Генератор копирует эту
-каноническую сцену в `game/scenes/start`, когда вы создаёте независимую игру
-(`python tools/project/createProject.py <folder> --name my-game`).
+Стартовая сцена — шаблон внутри движка (`tools/project/templates/scene`), поэтому для новой игры
+нужен только репозиторий движка. Это первая игра, по которой можно ходить: капсула, которая
+двигается по WASD, стрелкам или стику и прыгает по пробелу, земля, две платформы, солнце, небо и
+тени. Она собрана только из узлов (`Body3D` с дочерними `Collider3D` и `Mesh3D`,
+`DirectionalLight3D`, `Camera3D`), без сервисного API.
+
+Читайте в таком порядке: `main.lua` (только запускает), `scripts/game.lua` (один кадр),
+`scripts/level.lua` (мир), `scripts/player.lua` (персонаж). Действия, которые она читает
+(`moveLeft`, `moveRight`, `moveForward`, `moveBack`, `jump`), объявлены в `conf.lua` сцены;
+переназначайте их там. Физика идёт в метрах (`unitsPerMeter = 1`, `gravity = 9.81`); по умолчанию
+в движке 20 единиц на метр и гравитация 196,2, поэтому меняйте обе вместе.
 
 Сцена обновляется всегда; её `main.lua` читает `scene.focused`, чтобы пропустить работу, которая должна ждать, пока окно не в фокусе или свёрнуто, и не останавливает хостящийся сервер (см. [Фокус окна](focus.md)).
 
@@ -65,23 +73,20 @@ Windows и проверенный переносимый запасной вар
 меняет VSync. Значение по умолчанию для проекта поддерживается автономным загрузчиком; явная
 настройка сцены переопределяет его. Короткие ожидания не считаются точными.
 
-Узлы компонуйте в `scripts/content.lua`, а интерфейс — в `scripts/ui/interface.lua`.
-Пример показывает вращающийся куб, кнопку, сохраняющую счёт, и сохранённую
-настройку вращения. Нажмите F3 для общего кликабельного интерфейса Stats, истории и экспорта.
-В нём нет селектора примеров, демонстрационной панели, Workspace и принудительного меню паузы.
-Добавьте инструменты движка явно, если они нужны вашей игре.
+Нажмите F3 для общего кликабельного интерфейса Stats, истории и экспорта. В шаблоне нет селектора
+примеров, демонстрационной панели, Workspace и принудительного меню паузы. Добавьте инструменты
+движка явно, если они нужны вашей игре.
 
-`main.lua` содержит перечисление каталога систем и настройки порядка и включения.
-Он явно вызывает построение интерфейса в `create`, затем рассылает существующие
-общие обработчики обновления, 3D и 2D. Отключите там `simulation`, чтобы остановить эту систему;
-хост не делает тайком второй шаг физики или узлов.
+`main.lua` только передаёт `create`, `update` и `destroy` в `scripts/game.lua`. Игра шагает
+игроком, затем физикой, затем узлами, по одному разу за кадр: хост не делает тайком второй шаг
+физики или узлов.
 
 Хост сцены владеет миром, рендерером, камерой, интерфейсом, маршрутизацией ввода, звуком и
 освобождением ресурсов. Состояние сцены владеет геймплеем. Все сцены — и в сгенерированной игре, и в
 коллекции примеров — работают на нём; conf сцены может задать свой список `modules`:
 
 ```text
-katsa . --scene starterGame
+katsa . --scene start
 ```
 
 Загрузчик сгенерированной игры загружает настроенную сцену напрямую. Добавьте ещё одну
@@ -89,7 +94,7 @@ katsa . --scene starterGame
 используйте `katsa . --scene another-scene`. ZIP-пакеты сцен используют ту же
 раскладку. Вызовите `scene:createPhysics3D({ backend = 'jolt' })` (или `oimo`, `auto`) при создании сцены,
 когда физика действительно нужна.
-Пример с кубом не создаёт физический мир без необходимости.
+Шаблон создаёт физику в `scripts/game.lua`.
 
 Ссылки на изображения, звук и модели могут использовать `scene://...` и `shared://...`; вторые
 разрешаются через `sharedAssets` в `conf.lua`. См. [пакеты сцен](scenes.md),
@@ -104,17 +109,13 @@ python tools/project/createScene.py ../MyGame --name myLevel
 katsa ../MyGame --scene myLevel
 ```
 
-Новая сцена — копия Starter-сцены (`game/scenes/starterGame` проекта примеров;
-`--examples <папка>`, если он не лежит рядом). Она создаётся в папке сцен, заданной `scenes`
+Новая сцена — копия стартового шаблона (`tools/project/templates/scene`). Она создаётся в папке сцен, заданной `scenes`
 в `conf.lua` игры (по умолчанию `game/scenes`; `--scenes <папка>` переопределяет её).
 
 - Структура совпадает с [описанием сцены](scenes.md): `conf.lua`, `menu-settings.lua`, `main.lua`,
-  `scripts/content.lua`, `scripts/ui/interface.lua` и все десять обязательных категорий
+  `scripts/game.lua`, `level.lua`, `player.lua` и все десять обязательных категорий
   (`assets/models`, `textures`, `audio`, `shaders`, `fonts`, `nodes`, `systems`, `scripts`,
   `scripts/ui`), в том числе пустые.
-- В `systems/simulation.lua` уже есть `update3D(dt)` и `update2D(dt)`: 3D шагает физикой (если
-  сцена её создала) и `world:updateNodes(dt)`, 2D вызывает `world2D:updateNodes(dt)`. Если сцена
-  использует 2D-физику, добавьте `world2D.physics:update(dt)` перед ним. См. [цикл кадра](frameLoop.md).
 - `id` и `title` в меню берутся из имени (`myLevel` станет «My Level»).
 - **Ничего не перезаписывается.** Если `myLevel` уже есть, команда создаст `myLevel2` (затем
   `myLevel3` и т. д.) и напечатает использованное имя. Ваша сцена остаётся нетронутой.
@@ -154,10 +155,11 @@ python tools/build/packageProject.py --output dist
 настройки окна одна реализация. Логические размеры окна и необязательные переопределения помещаются в
 `window` в `conf.lua` (см. [conf.lua](../../book/conf.md)).
 
-Ресурсы только для генератора лежат в `tools/project/templates/game`, а не в корневой папке
-`templates`. Они содержат только крошечную обёртку входа, начальные метаданные проекта
-и README сгенерированной игры. Код сцены берётся из канонической папки Starter;
-второго цикла движка или копии сцены там нет.
+Ресурсы только для генератора лежат в `tools/project/templates`, а не в корневой папке
+`templates`: `game` содержит крошечную обёртку входа, начальные метаданные проекта и README
+сгенерированной игры, а `scene` — стартовую сцену, которую копируют `createProject.py` и
+`createScene.py`. Второго цикла движка там нет. Генератор сцен проверяет
+`python tools/testing/checkSceneTemplate.py`.
 
 ## Модули сцены
 

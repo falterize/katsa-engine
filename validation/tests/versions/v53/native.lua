@@ -82,7 +82,7 @@ return function(test)
     )
     world:create('Mesh3D', {
         name = 'InterpolationGround',
-        kind = 'plane',
+        shape = 'Plane',
         position = { 0, -5, 80 },
         size = { 100, 1, 100 },
         texture = 'white',

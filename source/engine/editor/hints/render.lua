@@ -25,6 +25,8 @@ return {
         maxBoneInfluences = 'Strongest weights retained per vertex (1..8), then normalized. '
             .. 'Imported data stays intact.',
         maxDistance = Common.shared.renderRange,
+        shape = 'Built-in geometry: Box, Sphere, Capsule, Plane or Quad. Ignored when `geometry` is '
+            .. 'set.',
         skinDrawCount = 'Draw pieces after applying skin limits.',
     },
     SurfaceAppearance3D = {

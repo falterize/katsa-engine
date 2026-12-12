@@ -3,6 +3,7 @@ local Node = require('../core.baseNode')
 local Class = Node.define('Mesh3D', 'Node3D')
 
 Class.propertySchema = {
+    shape = { options = { 'Box', 'Sphere', 'Capsule', 'Plane', 'Quad' } },
     maxBoneInfluences = {
         min = 1,
         max = 8,

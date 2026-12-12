@@ -108,6 +108,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
+| `shape` | string | `Box` | `Box`, `Sphere`, `Capsule`, `Plane`, `Quad` | Built-in geometry of the mesh. Ignored when `geometry` is set. |
 | `maxDistance` | number | `0` | 0… | Render cutoff distance from the camera in world units; 0 disables it. |
 | `geometry` | table | `table` | — | Shape or geometry source of the mesh. |
 | `size` | vector3 | `{1, 1, 1}` | — | Size of the node. UI nodes use a UDim2 (scale and pixels). |

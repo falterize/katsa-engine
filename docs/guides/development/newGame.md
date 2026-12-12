@@ -34,9 +34,10 @@ MyGame/
         main.lua                  create/update/destroy only
         assets/                   models/textures/audio/shaders/fonts
         nodes/                    scene-specific custom node modules
-        systems/simulation.lua    optional simulation and cube behavior
-        scripts/content.lua       content composition and saved data
-        scripts/ui/interface.lua  scene interface
+        systems/                  your own systems (empty at first)
+        scripts/game.lua          steps the player, the physics and the nodes each frame
+        scripts/level.lua         the sun, sky, shadows and the platforms
+        scripts/player.lua        the capsule, its input and the follow camera
   assets/                         shared rendering assets and empty content categories
   vendor/                         pinned dependencies and license notices
   tools/                          run and build helpers
@@ -51,10 +52,17 @@ the same save directory.
 
 ## Change the scene
 
-The starter scene lives in the examples project at `game/scenes/starterGame`. Run the examples
-(`katsa ../katsa-engine-examples`) and choose Starter Game in the menu. The generator copies this
-canonical scene to `game/scenes/start` when you create an independent game
-(`python tools/project/createProject.py <folder> --name my-game`).
+The starter scene is a template inside the engine (`tools/project/templates/scene`), so a new
+game needs nothing but the engine checkout. It is a first game you can walk through: a capsule that
+moves with WASD, the arrow keys or a stick and jumps with Space, a ground, two platforms, a sun, a
+sky and shadows. It is made of nodes only (`Body3D` with `Collider3D` and `Mesh3D` children,
+`DirectionalLight3D`, `Camera3D`), with no service API.
+
+Read it in this order: `main.lua` (only starts things), `scripts/game.lua` (one frame),
+`scripts/level.lua` (the world), `scripts/player.lua` (the character). The actions it reads
+(`moveLeft`, `moveRight`, `moveForward`, `moveBack`, `jump`) are declared in the scene's `conf.lua`;
+rebind them there. Physics runs in metres (`unitsPerMeter = 1`, `gravity = 9.81`); the engine
+default is 20 units per metre with a gravity of 196.2, so set both together when you change one.
 
 A scene is always updated; its `main.lua` reads `scene.focused` to skip the work that should wait while the window is unfocused or minimised, and keeps a hosted server running (see [Window focus](focus.md)).
 
@@ -65,23 +73,20 @@ versions and a checked portable fallback elsewhere. It does not busy-spin or
 change VSync. A project default is supported by the standalone bootstrap; an
 explicit scene setting overrides it. Short waits are not assumed to be exact.
 
-Compose nodes in `scripts/content.lua` and UI in `scripts/ui/interface.lua`.
-The example displays a rotating cube, a button that saves a score, and a saved
-rotation preference. Press F3 for the shared clickable Stats/history/export UI.
-It has no example selector, demonstration toolbar, Workspace or forced pause menu.
-Add the engine tools explicitly if your own game needs them.
+Press F3 for the shared clickable Stats/history/export UI. The template has no example selector,
+demonstration toolbar, Workspace or forced pause menu. Add the engine tools explicitly if your own
+game needs them.
 
-`main.lua` contains the system-directory enumeration and order/enabled settings.
-It calls UI construction explicitly in `create`, then dispatches the existing
-general, 3D and 2D update hooks. Disable `simulation` there to stop that system;
-the host does not secretly step physics or nodes a second time.
+`main.lua` only forwards `create`, `update` and `destroy` to `scripts/game.lua`. The game steps the
+player, then the physics, then the nodes, once each per frame: the host does not secretly step
+physics or nodes a second time.
 
 The scene host owns world, renderer, camera, UI, input routing, audio and
 resource teardown. Scene state owns gameplay. Every scene, in a generated game and in the
 example collection, runs on it; a scene's conf can give it its own `modules` list:
 
 ```text
-katsa . --scene starterGame
+katsa . --scene start
 ```
 
 The generated game's bootstrap loads its configured scene directly. Add another
@@ -89,7 +94,7 @@ scene with the command below, then change `startScene` in `conf.lua`, or
 use `katsa . --scene another-scene`. Scene ZIP packages use the
 same layout. Call `scene:createPhysics3D({ backend = 'jolt' })` (or `oimo`, `auto`) in scene creation
 when physics is actually needed.
-The example cube does not create a physics world unnecessarily.
+The template creates its physics in `scripts/game.lua`.
 
 Image/audio/model references can use `scene://...` and `shared://...`; the latter
 resolves from `conf.lua sharedAssets`. See [scene packages](scenes.md),
@@ -104,18 +109,13 @@ python tools/project/createScene.py ../MyGame --name myLevel
 katsa ../MyGame --scene myLevel
 ```
 
-The new scene is a copy of the Starter scene (`game/scenes/starterGame` of the examples project,
-`--examples <folder>` if it is not a sibling checkout). It goes to the scenes folder named by
+The new scene is a copy of the starter template (`tools/project/templates/scene`). It goes to the scenes folder named by
 `scenes` in the game's `conf.lua` (`game/scenes` by default; `--scenes <folder>` overrides it).
 
 - It has the layout of [scene authoring](scenes.md): `conf.lua`, `menu-settings.lua`, `main.lua`,
-  `scripts/content.lua`, `scripts/ui/interface.lua`, and all ten required categories
+  `scripts/game.lua`, `level.lua`, `player.lua`, and all ten required categories
   (`assets/models`, `textures`, `audio`, `shaders`, `fonts`, `nodes`, `systems`, `scripts`,
   `scripts/ui`), including the empty ones.
-- `systems/simulation.lua` already has `update3D(dt)` and `update2D(dt)`: the 3D one steps
-  the physics (when the scene created it) and `world:updateNodes(dt)`, the 2D one steps
-  `world2D:updateNodes(dt)`. Add `world2D.physics:update(dt)` before it when the scene uses 2D
-  physics. See [the frame loop](frameLoop.md).
 - Its menu `id` and `title` come from the name (`myLevel` becomes "My Level").
 - **Nothing is overwritten.** If `myLevel` already exists, the command creates `myLevel2` (then
   `myLevel3`, ...) and prints the name it used. Your own scene is left untouched.
@@ -155,10 +155,10 @@ The engine turns `conf.lua` into the window with `source.katsa.host.windowConfig
 configuration has one implementation. Logical window dimensions and optional overrides go in
 `window` of `conf.lua` (see [conf.lua](../../book/conf.md)).
 
-Generator-only resources live in `tools/project/templates/game`, not a root
-`templates` folder. They contain only a tiny entry wrapper, initial project
-metadata and the generated game's README. Scene code comes from the canonical
-Starter folder; no second engine loop or copy of the scene is stored there.
+Generator-only resources live in `tools/project/templates`, not a root `templates` folder:
+`game` holds a tiny entry wrapper, initial project metadata and the generated game's README, and
+`scene` is the starter scene that `createProject.py` and `createScene.py` copy. Neither stores a
+second engine loop. `python tools/testing/checkSceneTemplate.py` checks the scene generator.
 
 ## Scene modules
 

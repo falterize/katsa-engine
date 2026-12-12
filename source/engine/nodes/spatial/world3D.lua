@@ -58,6 +58,12 @@ function C:create(name, properties, parent)
     return self._world:create(name, properties, parent)
 end
 
+-- Steps the world's scripts, animations, particles and other processed nodes by `dt` (seconds,
+-- already scaled by this world's TimeScale). A scene calls it once per frame after the physics.
+function C:updateNodes(dt)
+    return self._world:updateNodes(dt)
+end
+
 function C:setCurrentCamera(camera)
     if camera == nil then
         self._world.activeCamera = nil

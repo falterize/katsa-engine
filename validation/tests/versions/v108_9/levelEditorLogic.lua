@@ -71,7 +71,7 @@ function Module.format(self)
                 {
                     class = 'Mesh3D',
                     name = 'Floor',
-                    properties = { kind = 'cube', color = { 1, 0.5, 0.25 }, visible = true },
+                    properties = { shape = 'Box', color = { 1, 0.5, 0.25 }, visible = true },
                     children = {},
                 },
             },

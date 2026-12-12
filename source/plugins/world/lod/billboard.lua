@@ -9,7 +9,7 @@ local CUTOFF = 0.5
 function Billboard.create(world, group, image)
     local quad = world:create('Mesh3D', {
         name = group.name .. 'Billboard',
-        kind = 'quad',
+        shape = 'Quad',
         doubleSided = true,
         castShadow = false,
         receiveShadow = false,

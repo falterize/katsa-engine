@@ -7,6 +7,7 @@ local groups = {
     Node3D = { 'transparency', 'position', 'rotation', 'scale', 'inheritScale', 'layerGroup' },
     Bone3D = { 'transformPosition', 'transformRotation' },
     Mesh3D = {
+        'shape',
         'maxDistance',
         'geometry',
         'size',

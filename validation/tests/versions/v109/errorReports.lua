@@ -32,18 +32,29 @@ function Module.run(self)
             Resources.new(require('validation.tests.fixtures.manifest')),
             require('source.engine.graphics.lighting.defaults').create()
         )
-    world:create('Mesh3D', { name = 'Ball', shape = 'sphere' })
+    world:create('Mesh3D', { name = 'Ball', shape = 'Sphere' })
     local created, message = pcall(world.create, world, 'Mesh3D', { name = 'Ball' })
     self:check(
         not created and message:find('"Ball" is already used by Mesh3D "Ball"', 1, true),
         'A duplicate object name names both objects'
     )
 
+    local capsule = world:create('Mesh3D', { name = 'Pill', shape = 'Capsule' })
+    self:check(
+        capsule.shape == 'Capsule' and capsule.geometry == world.geometry.Capsule,
+        'Mesh3D.shape picks the built-in geometry'
+    )
+    local old, hint = pcall(world.create, world, 'Mesh3D', { name = 'Old', kind = 'cube' })
+    self:check(
+        not old and hint:find('shape = "Box"', 1, true),
+        'The removed Mesh3D.kind fails with the new name'
+    )
+
     world.physics = require('source.engine.physics.3d').new()
     world.resources.store = world.resources.store or {}
     world.resources.store.journal = world.resources.store.journal
         or require('source.engine.debug.log.journal').new()
-    local mesh = world:create('Mesh3D', { name = 'Holder', shape = 'box' })
+    local mesh = world:create('Mesh3D', { name = 'Holder', shape = 'Box' })
     world:create('Body3D', { name = 'Misplaced' }, mesh)
     local logged = katsa.log.tail(5)
     local text = logged[#logged] and logged[#logged].message or ''

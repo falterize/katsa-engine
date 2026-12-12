@@ -66,7 +66,7 @@
 
 ```lua
 local Mesh = require('source.engine.world.builders.mesh')
-local ball = Mesh.create(world, { kind = 'sphere', size = { 1, 1, 1 }, position = { -6, 2, 0 } })
+local ball = Mesh.create(world, { shape = 'Sphere', size = { 1, 1, 1 }, position = { -6, 2, 0 } })
 world:create('Trail3D', {          -- Single: put it under the moving node
     trailMode = 'Single',
     texture = 'scene://textures/trail.png',

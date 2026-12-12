@@ -175,13 +175,13 @@ function Tests.picking(tester)
     })
     local left = world:create('Mesh3D', {
         name = 'LeftCube',
-        geometry = world.geometry.cube,
+        geometry = world.geometry.Box,
         position = { -3, 0, 20 },
         size = { 2, 2, 2 },
     })
     local right = world:create('Mesh3D', {
         name = 'RightCube',
-        geometry = world.geometry.cube,
+        geometry = world.geometry.Box,
         position = { 3, 0, 5 },
         size = { 2, 2, 2 },
     })

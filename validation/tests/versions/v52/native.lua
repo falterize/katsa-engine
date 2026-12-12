@@ -245,7 +245,7 @@ return function(test)
     light.enabled = true
     world:create('Mesh3D', {
         name = 'ShadowReceiver',
-        kind = 'plane',
+        shape = 'Plane',
         position = { 0, -12, 80 },
         size = { 180, 1, 180 },
         texture = 'white',

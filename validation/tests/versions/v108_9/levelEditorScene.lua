@@ -448,7 +448,7 @@ function Module.run(self)
     )
     state.ops:create('Mesh3D', {
         name = 'RoundInner',
-        kind = 'cube',
+        shape = 'Box',
         position = { 1, 1, 1 },
         size = { 1, 2, 3 },
         color = { 0.1, 0.2, 0.3 },

@@ -3,14 +3,13 @@
 A standalone game project built with Katsa.
 
 Open it with the engine checkout: `luajit tools/dev/katsa.lua ../MyGame` (or `katsa .` in a project that
-bundles the engine, see `createProject.py --bundle-engine`). The start scene displays a rotating cube, saved score and a saved
-rotation preference. Press F3 to inspect Stats and export recent metric history.
+bundles the engine, see `createProject.py --bundle-engine`). The start scene is a capsule you walk (WASD or a stick) and jump (Space) over a few platforms,
+under a sun and a sky with shadows. Press F3 to inspect Stats.
 
 - Configure title, unique save identity and first scene in `conf.lua`.
-- Configure `frameRateLimit` in `game/scenes/start/settings.lua`: `0` is
-  uncapped and a positive integer is an optional ceiling. VSync stays off.
-- Compose content in `game/scenes/start/scripts/content.lua`.
-- Configure systems directly in the scene's lifecycle-only `main.lua`.
+- `game/scenes/start/main.lua` only starts things; `scripts/game.lua` steps the game, `scripts/level.lua`
+  builds the world and `scripts/player.lua` is the character and its camera.
+- The input actions (`moveLeft`, `jump`, ...) are listed in the scene's `conf.lua`.
 - Keep UI code in `scripts/ui`, custom nodes in `nodes`, and scene assets in `assets`.
 - Use `scene://...` for local assets and `shared://...` for the shared `assets` folder.
 - Use `local data = scene.data:scope('game')`, then
