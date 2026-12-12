@@ -1,0 +1,28 @@
+# RemoteTransform3D
+
+Base chain: Node3D → Node
+
+## Properties (13)
+
+| key | type | default | min | max | options | visible when | hint |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| name | string | 'Probe' | — | — |  |  | NO HINT |
+| enabled | boolean | true | — | — |  |  | Off: the target keeps its own pose. |
+| replicated | boolean | false | — | — |  |  | NO HINT |
+| position | userdata | Vector3(0, 0, 0) | — | — |  |  | NO HINT |
+| rotation | userdata | Vector3(0, 0, 0) | — | — |  |  | NO HINT |
+| scale | userdata | Vector3(1, 1, 1) | — | — |  |  | NO HINT |
+| inheritScale | nil | — | — | — |  |  | Include spatial parent scale in this node frame and local translation. False strips parent scale; descendants inherit the resulting frame according to their own setting. Attachment3D defaults false. |
+| source | nil | — | — | — |  |  | Node3D whose pose is copied. Empty: this node itself, so the node can sit under the source or anywhere else. |
+| target | nil | — | — | — |  |  | Node3D that receives the pose. It stays where it is in the hierarchy; it must not be this node or one of its ancestors. |
+| updatePosition | boolean | true | — | — |  |  | Copy the position to the target. |
+| updateRotation | boolean | true | — | — |  |  | Copy the rotation to the target. |
+| updateScale | boolean | true | — | — |  |  | Copy the scale to the target. Body3D scale cannot change after creation. |
+| useGlobal | boolean | true | — | — |  |  | On: the world pose is copied (the target ends up at the same place in the world). Off: the local pose is copied. |
+
+## Own methods
+
+- `apply` — source/engine/nodes/spatial/remoteTransform3D.lua:89
+- `initialize` — source/engine/nodes/spatial/remoteTransform3D.lua:40
+- `mount` — source/engine/nodes/spatial/remoteTransform3D.lua:48
+- `update` — source/engine/nodes/spatial/remoteTransform3D.lua:110
