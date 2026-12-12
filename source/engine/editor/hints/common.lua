@@ -31,8 +31,8 @@ local keys = {
     depthPrepass = 'Automatic early depth for dense, fully opaque built-in mesh scenes with 4+ '
         .. 'lights. Skips unknown alpha, custom materials and MSAA; preserves normal shading and '
         .. 'depth ordering.',
-    enabled = 'Suspend input and material time in this UI branch; modifiers stop applying. '
-        .. 'BillboardUI retains its last canvas. Visible content remains displayed.',
+    enabled = 'Off: the node is skipped by the per-frame update (update, update3D, update2D). '
+        .. 'Its children are not disabled by it.',
     extentsOffset = 'Panel displacement along camera Right/Up/Forward, in half dimensions of '
         .. 'the camera-aligned support bounds. Does not move the anchor.',
     extentsOffsetWorldSpace = 'Panel displacement along world X/Y/Z, in half dimensions of '
@@ -65,8 +65,7 @@ local keys = {
     occlusionMinArea = 'Minimum projected candidate AABB area in logical pixels squared.',
     occlusionTriangleBudget = 'Maximum actual occluder triangles inspected for coverage per '
         .. 'rendered frame. No GPU depth readback or previous-frame visibility.',
-    offset = 'BillboardUI anchor translation on support-local X/Y/Z axes, in world units. '
-        .. 'Ramp instead uses UDim2: Scale relative to the content area plus pixels.',
+
     offsetWorldSpace = 'BillboardUI anchor translation on world X/Y/Z axes, in world units.',
     poseMode = 'Collision debug pose. Render: where the visuals are drawn (interpolated between '
         .. 'physics steps). Solver: the newest physics step, which contacts and queries use. Both: '
@@ -74,13 +73,11 @@ local keys = {
     priority = 'Ranking when nodes compete for one role (the main sun among directional lights, the '
         .. 'detectors answering one click): higher goes first, equal priorities fall back to the '
         .. 'usual order.',
-    includeDescendants = 'Button3D: the whole model below the target is clickable, not only the '
-        .. 'target node. Button2D: descendants overflowing the parent rectangle also count.',
+
     positionSource = 'Player position source for the Radius check, not the clicked target. None '
         .. 'uses World3D.interactionSource. The target is Parent Mesh3D; distance is measured to '
         .. 'its origin. No camera fallback.',
-    radius = 'UICorner: Vector2 Scale/Offset relative to the shorter side, clamped to half that '
-        .. 'side. Button3D: world-unit distance from interaction source to Mesh3D origin.',
+
     receiveShadow = 'Shadows from other objects darken this node. It only shows when the node '
         .. 'is lit (see its light settings).',
     restitution = 'Bounce coefficient (dimensionless, >=0). Usually 0..1; >1 adds energy. '

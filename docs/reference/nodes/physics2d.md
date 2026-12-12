@@ -58,7 +58,7 @@ Base class and inherited properties: [Node2D](spatial.md#node2d) → [Node](core
 | `loop` | boolean | — | — | — |
 | `maxFixtures` | number | — | 1…16384 | — |
 | `points` | table | — | — | Polygon points in local coordinates. |
-| `radius` | number | — | 0.001… | UICorner: Vector2 Scale/Offset relative to the shorter side, clamped to half that side. Button3D: world-unit distance from interaction source to Mesh3D origin. |
+| `radius` | number | — | 0.001… | Radius of the Circle shape, in world units. |
 | `restitution` | number | — | 0… | Bounce coefficient (dimensionless, >=0). Usually 0..1; >1 adds energy. Example: 0.7 for a bouncing ball. Contact uses both materials. |
 | `shape` | string | — | `Box`, `Circle`, `Polygon`, `Image`, `Edge`, `Chain` | Shape of the collider or emitter. |
 | `vertices` | table | — | — | — |

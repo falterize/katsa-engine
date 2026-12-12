@@ -8,9 +8,9 @@ Base chain: Node
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | name | string | 'Probe' | — | — |  |  | NO HINT |
 | visible | nil | — | — | — |  |  | Hide this node and descendants; hidden branches do not receive input or contribute to automatic scroll length. |
-| enabled | boolean | true | — | — |  |  | Suspend input and material time in this UI branch; modifiers stop applying. BillboardUI retains its last canvas. Visible content remains displayed. |
+| enabled | boolean | true | — | — |  |  | Off: the node is skipped by the per-frame update (update, update3D, update2D). Its children are not disabled by it. |
 | replicated | boolean | false | — | — |  |  | NO HINT |
-| includeDescendants | boolean | true | — | — |  |  | Button3D: the whole model below the target is clickable, not only the target node. Button2D: descendants overflowing the parent rectangle also count. |
+| includeDescendants | boolean | true | — | — |  |  | Descendants of the parent that overflow its rectangle also count as part of the button. |
 | priority | number | 0 | — | — |  |  | Ranking when nodes compete for one role (the main sun among directional lights, the detectors answering one click): higher goes first, equal priorities fall back to the usual order. |
 
 ## Own methods

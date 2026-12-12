@@ -194,8 +194,8 @@ function T:update()
             effectType = 'filter',
             filterType = 'Lowpass',
             volume = 1,
-            lowgain = 1,
-            highgain = 0.15,
+            lowGain = 1,
+            highGain = 0.15,
         }
         require('source.engine.audio.effects.routing').apply(
             scene.audio,

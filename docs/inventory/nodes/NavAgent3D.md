@@ -7,7 +7,7 @@ Base chain: Node
 | key | type | default | min | max | options | visible when | hint |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | name | string | 'Probe' | — | — |  |  | NO HINT |
-| enabled | boolean | true | — | — |  |  | Suspend input and material time in this UI branch; modifiers stop applying. BillboardUI retains its last canvas. Visible content remains displayed. |
+| enabled | boolean | true | — | — |  |  | Off: the node is skipped by the per-frame update (update, update3D, update2D). Its children are not disabled by it. |
 | replicated | boolean | false | — | — |  |  | NO HINT |
 | action | string | '' | — | — |  |  | Action ahead on the route (jump, climb ...), empty otherwise. |
 | actionCosts | string | '' | — | — |  |  | Cost of link actions, e.g. 'jump = 3, climb = off'. Defaults: jump 2, others 1; 'off' forbids. |

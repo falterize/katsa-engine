@@ -11,7 +11,7 @@ function Filter.apply(voice, effects)
     end
     local signature = filter
             and table.concat(
-                { filter.filterType, filter.volume, filter.lowgain, filter.highgain },
+                { filter.filterType, filter.volume, filter.lowGain, filter.highGain },
                 ':'
             )
         or 'none'
@@ -24,10 +24,10 @@ function Filter.apply(voice, effects)
                     volume = filter.volume,
                 }
                 if filter.filterType ~= 'Lowpass' then
-                    settings.lowgain = filter.lowgain
+                    settings.lowgain = filter.lowGain
                 end
                 if filter.filterType ~= 'Highpass' then
-                    settings.highgain = filter.highgain
+                    settings.highgain = filter.highGain
                 end
                 ok, value = pcall(source.setFilter, source, settings)
             else

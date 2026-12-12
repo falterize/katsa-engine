@@ -29,7 +29,7 @@ Base class and inherited properties: [Node2D](spatial.md#node2d) → [Node](core
 | `followTarget` | node | — | — | Node the camera follows. |
 | `fov` | number | `60` | 1…179 | Field of view in degrees. |
 | `layerGroup` | string | `Default` | `Default`, `Player`, `SceneCamera` | Named visibility group chosen from the scene matrix. Legacy internal mask: camera.layers and shadow masks test shared bits. Not a physics collision group. Example: 1, 2 or 3 (both). |
-| `offset` | table | `{0, 0}` | — | BillboardUI anchor translation on support-local X/Y/Z axes, in world units. Ramp instead uses UDim2: Scale relative to the content area plus pixels. |
+| `offset` | table | `{0, 0}` | — | Added to the followed position, in world units {x, y}: the camera looks this far from its target (or from its own position without a target). |
 | `referenceHeight` | number | `720` | 1… | Height in pixels that corresponds to a zoom of 1. |
 | `zoom` | number | `1` | 0.001… | Zoom factor, 1 is no zoom. |
 

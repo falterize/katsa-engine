@@ -7,7 +7,7 @@ Base chain: Node2D → Node
 | key | type | default | min | max | options | visible when | hint |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | name | string | 'Probe' | — | — |  |  | NO HINT |
-| enabled | boolean | true | — | — |  |  | Suspend input and material time in this UI branch; modifiers stop applying. BillboardUI retains its last canvas. Visible content remains displayed. |
+| enabled | boolean | true | — | — |  |  | Off: the node is skipped by the per-frame update (update, update3D, update2D). Its children are not disabled by it. |
 | replicated | boolean | false | — | — |  |  | NO HINT |
 | position | userdata | Vector2(0, 0) | — | — |  |  | NO HINT |
 | rotation | number | 0 | — | — |  |  | NO HINT |
@@ -17,7 +17,7 @@ Base chain: Node2D → Node
 | followTarget | nil | — | — | — |  |  | NO HINT |
 | fov | number | 60 | 1 | 179 |  |  | NO HINT |
 | layerGroup | string | 'Default' | — | — | Default, Player, SceneCamera |  | Named visibility group chosen from the scene matrix. Legacy internal mask: camera.layers and shadow masks test shared bits. Not a physics collision group. Example: 1, 2 or 3 (both). |
-| offset | table | {0, 0} | — | — |  |  | BillboardUI anchor translation on support-local X/Y/Z axes, in world units. Ramp instead uses UDim2: Scale relative to the content area plus pixels. |
+| offset | table | {0, 0} | — | — |  |  | Added to the followed position, in world units {x, y}: the camera looks this far from its target (or from its own position without a target). |
 | referenceHeight | number | 720 | 1 | — |  |  | NO HINT |
 | zoom | number | 1 | 0.001 | — |  |  | NO HINT |
 

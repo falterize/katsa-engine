@@ -48,7 +48,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `color` | color | `{255, 255, 255}` | — | Colour of the node. |
 | `brightness` | number | `3` | — | Nonnegative RGB multiplier. 1 preserves content brightness. Does not change alpha, emit light or generate bloom. |
 | `range` | number | `100` | — | Distance at which the light fades out. |
-| `radius` | number | `5` | — | UICorner: Vector2 Scale/Offset relative to the shorter side, clamped to half that side. Button3D: world-unit distance from interaction source to Mesh3D origin. |
+| `radius` | number | `5` | — | Radius of the full-strength core, in world units: inside it the light is not attenuated, from there it fades linearly to nothing at `range`. |
 | `castShadow` | boolean | `true` | — | Writes this node into the shadow maps as alpha tested geometry. |
 | `shadowGroup` | string | `Default` | `Default`, `Player`, `SceneCamera` | Layer group that decides which lights this node casts into and receives from. *Shown when the node state allows it.* |
 | `rainbow` | boolean | — | — | Cycles the light colour over time. |
@@ -65,7 +65,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `color` | color | `{255, 255, 255}` | — | Colour of the node. |
 | `brightness` | number | `3` | — | Nonnegative RGB multiplier. 1 preserves content brightness. Does not change alpha, emit light or generate bloom. |
 | `range` | number | `100` | — | Distance at which the light fades out. |
-| `radius` | number | `5` | — | UICorner: Vector2 Scale/Offset relative to the shorter side, clamped to half that side. Button3D: world-unit distance from interaction source to Mesh3D origin. |
+| `radius` | number | `5` | — | Radius of the lit disc at distance `range`, in world units: with `range` it sets the cone (half angle atan(radius / range)); the edge softens over the outer quarter. |
 | `castShadow` | boolean | `true` | — | Writes this node into the shadow maps as alpha tested geometry. |
 | `shadowGroup` | string | `Default` | `Default`, `Player`, `SceneCamera` | Layer group that decides which lights this node casts into and receives from. *Shown when the node state allows it.* |
 | `rainbow` | boolean | — | — | Cycles the light colour over time. |

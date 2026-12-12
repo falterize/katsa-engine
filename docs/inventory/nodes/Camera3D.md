@@ -7,8 +7,8 @@ Base chain: Node3D → Node
 | key | type | default | min | max | options | visible when | hint |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | name | string | 'Probe' | — | — |  |  | NO HINT |
-| visible | function | function: 0x7f058f4bf060 | — | — |  |  | Hide this node and descendants; hidden branches do not receive input or contribute to automatic scroll length. |
-| enabled | nil | — | — | — |  |  | Suspend input and material time in this UI branch; modifiers stop applying. BillboardUI retains its last canvas. Visible content remains displayed. |
+| visible | function | function: 0x7f53fe6f5c30 | — | — |  |  | Hide this node and descendants; hidden branches do not receive input or contribute to automatic scroll length. |
+| enabled | nil | — | — | — |  |  | Off: the node is skipped by the per-frame update (update, update3D, update2D). Its children are not disabled by it. |
 | replicated | boolean | false | — | — |  |  | NO HINT |
 | position | userdata | Vector3(0, 0, 0) | — | — |  |  | NO HINT |
 | rotation | userdata | Vector3(0, 0, 0) | — | — |  |  | NO HINT |

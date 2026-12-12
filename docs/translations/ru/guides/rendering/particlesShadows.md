@@ -50,7 +50,7 @@ Roblox по настройке ScrollingFrame: https://create.roblox.com/docs/ui
 
 ## Звук и инспектор
 
-Low-pass пропускает только highgain; high-pass — только lowgain; band-pass поддерживает оба. Сбои нативных
+Low-pass пропускает только highGain; high-pass — только lowGain; band-pass поддерживает оба. Сбои нативных
 фильтров сообщают причину. Поддержка фильтров по-прежнему зависит от бэкенда katsa/OpenAL. Числовые метки
 Debug инициализируются сразу и обновляются, пока видимы. Выделение обновляет значения Properties. У бюджетов
 частиц есть запись в Workspace.

@@ -12,7 +12,7 @@ return function(test)
         looped = true,
         volume = 0.6,
     }, group, world)
-    local effect = Node.instantiate('SoundReverb', { decaytime = 2 }, sound, world)
+    local effect = Node.instantiate('SoundReverb', { decayTime = 2 }, sound, world)
     sound:play()
     sound:pause()
     sound:seek(0.25)

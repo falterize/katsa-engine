@@ -2,6 +2,21 @@
 -- Editor text only: the classes carry no hint of their own.
 -- Shape: { ClassName = { property = 'text' } }; a subclass inherits its base class entries.
 return {
+    Camera2D = {
+        offset = 'Added to the followed position, in world units {x, y}: the camera looks this far '
+            .. 'from its target (or from its own position without a target).',
+    },
+    Button2D = {
+        enabled = 'Off: the button ignores pointer input.',
+        includeDescendants = 'Descendants of the parent that overflow its rectangle also count as '
+            .. 'part of the button.',
+    },
+    Button3D = {
+        enabled = 'Off: the button ignores pointer input.',
+        includeDescendants = 'The whole model below the target is clickable, not only the target node.',
+        radius = 'Largest distance, in world units, from the interaction source to the target\'s '
+            .. 'origin for a click to count.',
+    },
     Actor = {
         autoStart = 'Start the workers when the node is created.',
         messagesPerFrame = 'Largest number of results delivered per worker per frame.',

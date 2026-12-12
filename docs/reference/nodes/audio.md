@@ -99,7 +99,7 @@ Base class and inherited properties: [SoundEffect](audio.md#soundeffect) → [No
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
 | `delay` | number | `0.15` | — | Delay in seconds. |
-| `tapdelay` | number | `0.1` | — | Delay of the second echo tap in seconds. |
+| `tapDelay` | number | `0.1` | — | Delay of the second echo tap in seconds. |
 | `damping` | number | `0.5` | — | Damping of the soft constraint. |
 | `feedback` | number | `0.4` | — | Amount fed back into the effect. |
 | `spread` | number | `-1` | — | Cone angle of the emission in degrees. |
@@ -126,8 +126,8 @@ Base class and inherited properties: [SoundEffect](audio.md#soundeffect) → [No
 | --- | --- | --- | --- | --- |
 | `filterType` | string | — | `Lowpass`, `Highpass`, `Bandpass` | Low-pass, high-pass or band-pass. |
 | `gain` | number | — | — | Gain of the effect. |
-| `highgain` | number | `0.15` | — | Gain of the high frequencies. |
-| `lowgain` | number | `1` | — | Gain of the low frequencies. |
+| `highGain` | number | `0.15` | — | Gain of the high frequencies. |
+| `lowGain` | number | `1` | — | Gain of the low frequencies. |
 
 ### SoundGroup
 
@@ -159,9 +159,9 @@ Base class and inherited properties: [SoundEffect](audio.md#soundeffect) → [No
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
 | `gain` | number | `0.35` | — | Gain of the effect. |
-| `density` | number | `1` | — | Mass per area (2D) or volume (3D). |
+| `density` | number | `1` | — | Reverb density: how thickly the late reverb is packed with modes (1 is the full effect). |
 | `diffusion` | number | `1` | — | Echo density of the reverb. |
-| `decaytime` | number | `1.8` | — | Reverb decay time in seconds. |
+| `decayTime` | number | `1.8` | — | Reverb decay time in seconds. |
 
 <!-- book:nav -->
 ---

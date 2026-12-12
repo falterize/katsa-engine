@@ -1,24 +1,25 @@
 local ipairs = require('../../math.array').ipairs
 local pairs = require('../../math.array').pairs
--- Cached EFX definitions: collects node properties and (re)defines the driver effect.
+-- Cached EFX definitions: collects node properties (camelCase) and (re)defines the driver effect
+-- (katsa.audio parameters are the lower case OpenAL names).
 local Definition = {}
 local keys = {
     'volume',
     'gain',
-    'gainhf',
+    'gainHf',
     'density',
     'diffusion',
-    'decaytime',
-    'decayhfratio',
-    'reflectionsdelay',
-    'reflectionsgain',
-    'latedelay',
-    'lategain',
-    'airabsorptiongainhf',
-    'roomrollofffactor',
-    'decayhflimit',
+    'decayTime',
+    'decayHfRatio',
+    'reflectionsDelay',
+    'reflectionsGain',
+    'lateDelay',
+    'lateGain',
+    'airAbsorptionGainHf',
+    'roomRolloffFactor',
+    'decayHfLimit',
     'delay',
-    'tapdelay',
+    'tapDelay',
     'damping',
     'feedback',
     'spread',
@@ -27,7 +28,7 @@ local keys = {
     'depth',
     'phase',
     'edge',
-    'lowcut',
+    'lowCut',
     'center',
     'bandwidth',
 }
@@ -79,8 +80,9 @@ function Definition.define(audio, node)
             changed = true
             values[key] = value
         end
-        -- katsa.audio names the waveform in lower case
-        settings[key] = key == 'waveform' and type(value) == 'string' and value:lower() or value
+        -- katsa.audio names its effect parameters (and the waveform) in lower case
+        settings[key:lower()] = key == 'waveform' and type(value) == 'string' and value:lower()
+            or value
     end
     if changed then
         local ok, result = pcall(katsa.audio.setEffect, node._effectName, settings)

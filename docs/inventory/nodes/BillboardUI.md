@@ -8,7 +8,7 @@ Base chain: Node3D → Node
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | name | string | 'Probe' | — | — |  |  | NO HINT |
 | visible | boolean | true | — | — |  |  | Hide this node and descendants; hidden branches do not receive input or contribute to automatic scroll length. |
-| enabled | boolean | true | — | — |  |  | Suspend input and material time in this UI branch; modifiers stop applying. BillboardUI retains its last canvas. Visible content remains displayed. |
+| enabled | boolean | true | — | — |  |  | Off: the node is skipped by the per-frame update (update, update3D, update2D). Its children are not disabled by it. |
 | replicated | boolean | false | — | — |  |  | NO HINT |
 | transparency | number | 0 | — | — |  |  | NO HINT |
 | position | userdata | Vector3(0, 0, 0) | — | — |  |  | NO HINT |
@@ -19,7 +19,7 @@ Base chain: Node3D → Node
 | supportStatus | string | 'Ready' | — | — |  |  | NO HINT |
 | brightness | number | 1 | — | — |  |  | Nonnegative RGB multiplier. 1 preserves content brightness. Does not change alpha, emit light or generate bloom. |
 | supportSize | table | {1, 1, 1} | — | — |  |  | Local bounding dimensions for non-Mesh3D support (including Attachment3D), default 1 x 1 x 1 world unit before support scale. |
-| offset | userdata | Vector3(0, 0, 0) | — | — |  |  | BillboardUI anchor translation on support-local X/Y/Z axes, in world units. Ramp instead uses UDim2: Scale relative to the content area plus pixels. |
+| offset | userdata | Vector3(0, 0, 0) | — | — |  |  | Anchor translation on the support-local X/Y/Z axes, in world units. |
 | offsetWorldSpace | userdata | Vector3(0, 0, 0) | — | — |  |  | BillboardUI anchor translation on world X/Y/Z axes, in world units. |
 | extentsOffset | userdata | Vector3(0, 0, 0) | — | — |  |  | Panel displacement along camera Right/Up/Forward, in half dimensions of the camera-aligned support bounds. Does not move the anchor. |
 | extentsOffsetWorldSpace | userdata | Vector3(0, 0, 0) | — | — |  |  | Panel displacement along world X/Y/Z, in half dimensions of world-aligned support bounds. Does not move the anchor. |

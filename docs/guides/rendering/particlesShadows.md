@@ -51,7 +51,7 @@ https://create.roblox.com/docs/ui/scrolling-frames
 
 ## Audio and inspector
 
-Low-pass passes highgain only; high-pass passes lowgain only; band-pass supports both.
+Low-pass passes highGain only; high-pass passes lowGain only; band-pass supports both.
 Native filter failures report the underlying reason. Filter support still depends on
 the katsa/OpenAL backend. Numeric Debug labels initialize immediately and refresh while
 visible. Selection updates Properties values. Particle budgets have a Workspace entry.

@@ -54,7 +54,7 @@ Base class and inherited properties: [Node](core.md#node).
 | --- | --- | --- | --- | --- |
 | `shape` | string | `Box` | `Box`, `Sphere`, `Capsule`, `Cylinder`, `Cone`, `Geometry`, `Points` | Shape of the collider or emitter. |
 | `size` | table | `{1, 1, 1}` | — | Size of the node. UI nodes use a UDim2 (scale and pixels). |
-| `radius` | number | `0.5` | — | UICorner: Vector2 Scale/Offset relative to the shorter side, clamped to half that side. Button3D: world-unit distance from interaction source to Mesh3D origin. |
+| `radius` | number | `0.5` | — | Radius of the Sphere, Capsule, Cylinder and Cone shapes, in world units. |
 | `height` | number | `1` | — | Height of the shape. |
 | `position` | table | `{0, 0, 0}` | — | Position in the parent space (Y up). For UI nodes see the UDim2 position of the layout. |
 | `rotation` | table | `{0, 0, 0}` | — | Rotation in degrees. |

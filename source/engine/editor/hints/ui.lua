@@ -4,6 +4,14 @@
 local Common = require('./common')
 
 return {
+    UINode = {
+        enabled = 'Suspend input and material time in this UI branch; modifiers stop applying. '
+            .. 'BillboardUI retains its last canvas. Visible content remains displayed.',
+    },
+    UICorner = {
+        radius = 'Corner radius as {scale, offset}: scale is a share of the parent\'s shorter side, '
+            .. 'offset is in pixels; clamped to half the shorter side.',
+    },
     ImageRect = {
         image = Common.shared.optionalImage,
     },

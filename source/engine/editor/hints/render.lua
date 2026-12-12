@@ -4,6 +4,17 @@
 local Common = require('./common')
 
 return {
+    BillboardUI = {
+        offset = 'Anchor translation on the support-local X/Y/Z axes, in world units.',
+    },
+    PointLight3D = {
+        radius = 'Radius of the full-strength core, in world units: inside it the light is not '
+            .. 'attenuated, from there it fades linearly to nothing at `range`.',
+    },
+    SpotLight3D = {
+        radius = 'Radius of the lit disc at distance `range`, in world units: with `range` it sets '
+            .. 'the cone (half angle atan(radius / range)); the edge softens over the outer quarter.',
+    },
     Camera3D = {
         far = 'Far clip distance; must be above near.',
         fov = 'Vertical field of view in degrees.',

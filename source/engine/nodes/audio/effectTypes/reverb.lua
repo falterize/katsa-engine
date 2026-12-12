@@ -5,7 +5,7 @@ return {
     category = 'space',
     defaults = {
         gain = 0.35,
-        decaytime = 1.8,
+        decayTime = 1.8,
         density = 1,
         diffusion = 1,
     },

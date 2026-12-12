@@ -8,7 +8,7 @@ Base chain: Node3D → Node
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | name | string | 'Probe' | — | — |  |  | NO HINT |
 | visible | nil | — | — | — |  |  | Hide this node and descendants; hidden branches do not receive input or contribute to automatic scroll length. |
-| enabled | boolean | true | — | — |  |  | Suspend input and material time in this UI branch; modifiers stop applying. BillboardUI retains its last canvas. Visible content remains displayed. |
+| enabled | boolean | true | — | — |  |  | Off: the node is skipped by the per-frame update (update, update3D, update2D). Its children are not disabled by it. |
 | replicated | boolean | false | — | — |  |  | NO HINT |
 | position | userdata | Vector3(0, 0, 0) | — | — |  |  | NO HINT |
 | rotation | userdata | Vector3(0, 0, 0) | — | — |  |  | NO HINT |
@@ -16,7 +16,7 @@ Base chain: Node3D → Node
 | color | userdata | {255, 255, 255} | — | — |  |  | NO HINT |
 | brightness | number | 3 | — | — |  |  | Nonnegative RGB multiplier. 1 preserves content brightness. Does not change alpha, emit light or generate bloom. |
 | range | number | 100 | — | — |  |  | NO HINT |
-| radius | number | 5 | — | — |  |  | UICorner: Vector2 Scale/Offset relative to the shorter side, clamped to half that side. Button3D: world-unit distance from interaction source to Mesh3D origin. |
+| radius | number | 5 | — | — |  |  | NO HINT |
 | castShadow | boolean | true | — | — |  |  | Writes this node into the shadow maps as alpha tested geometry. |
 | shadowGroup | string | 'Default' | — | — | Default, Player, SceneCamera | function | Layer group that decides which lights this node casts into and receives from. |
 | rainbow | nil | — | — | — |  |  | NO HINT |

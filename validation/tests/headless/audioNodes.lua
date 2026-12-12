@@ -146,7 +146,7 @@ local function create(kind, props, parent)
 end
 local group = create('SoundGroup', { volume = 0.5 })
 local sound = create('Sound', { source = 'probe.wav', volume = 0.8, looped = true }, group)
-local reverb = create('SoundReverb', { decaytime = 2 }, sound)
+local reverb = create('SoundReverb', { decayTime = 2 }, sound)
 local echo = create('SoundEcho', {}, group)
 local pitch = create('SoundPitch', { playbackSpeed = 0.5 }, sound)
 sound:play()
@@ -173,7 +173,7 @@ katsa.audio.setEffect = function(...)
 end
 audio:update()
 check(definitionsCount == 0, 'Unchanged definitions are not recreated each frame')
-reverb.decaytime = 3
+reverb.decayTime = 3
 audio:update()
 check(
     definitionsCount == 1 and definitions[reverb._effectName].decaytime == 3,

@@ -55,7 +55,7 @@ Base class of everything in the tree: a name, a parent, ordered children, signal
 | --- | --- | --- | --- | --- |
 | `name` | string | `Node` | — | Name of the node. Used by `FindFirstChild`-style lookups and paths; need not be unique. |
 | `visible` | boolean | — | — | Hide this node and descendants; hidden branches do not receive input or contribute to automatic scroll length. |
-| `enabled` | boolean | — | — | Suspend input and material time in this UI branch; modifiers stop applying. BillboardUI retains its last canvas. Visible content remains displayed. |
+| `enabled` | boolean | — | — | Off: the node is skipped by the per-frame update (`update`, `update3D`, `update2D`). Its children are not disabled by it. UI nodes also take no pointer input and apply no modifiers while off. |
 | `replicated` | boolean | `false` | — | Whether the node is sent to clients by `katsa.net` replication. |
 
 Methods:

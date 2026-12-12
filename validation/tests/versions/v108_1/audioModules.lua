@@ -175,7 +175,7 @@ function Module.run(self)
             child._voice.source.position[2] == 5,
             'A spatial Sound follows its Node3D ancestor'
         )
-        local reverb = create('SoundReverb', { decaytime = 1 }, source)
+        local reverb = create('SoundReverb', { decayTime = 1 }, source)
         self:check(reverb.parent == source, 'Sound effects can be children of a Sound')
         self:check(manager:getVoiceCount() == 2, 'SoundManager counts voices')
         source.position = { 40, 0, 0 }

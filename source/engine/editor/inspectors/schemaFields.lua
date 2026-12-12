@@ -269,12 +269,12 @@ local groups = {
     AudioListener = { 'enabled', 'status' },
     SoundGroup = { 'volume', 'muted' },
     SoundEffect = { 'enabled', 'volume', 'effectType', 'status' },
-    SoundReverb = { 'gain', 'density', 'diffusion', 'decaytime' },
-    SoundEcho = { 'delay', 'tapdelay', 'damping', 'feedback', 'spread' },
+    SoundReverb = { 'gain', 'density', 'diffusion', 'decayTime' },
+    SoundEcho = { 'delay', 'tapDelay', 'damping', 'feedback', 'spread' },
     SoundChorus = { 'waveform', 'rate', 'depth', 'feedback', 'delay' },
     SoundDistortion = { 'gain', 'edge' },
     SoundPitch = { 'playbackSpeed' },
-    SoundFilter = { 'filterType', 'gain', 'highgain', 'lowgain' },
+    SoundFilter = { 'filterType', 'gain', 'highGain', 'lowGain' },
 }
 local enum = {
     bodyType = { 'Static', 'Dynamic', 'Kinematic' },

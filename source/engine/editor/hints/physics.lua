@@ -2,11 +2,15 @@
 -- Editor text only: the classes carry no hint of their own.
 -- Shape: { ClassName = { property = 'text' } }; a subclass inherits its base class entries.
 return {
+    Collider2D = {
+        radius = 'Radius of the Circle shape, in world units.',
+    },
     Body3D = {
         mass = 'Mass in kg. Shows density-derived mass until an explicit override is authored; '
             .. 'effective only for dynamic bodies.',
     },
     Collider3D = {
+        radius = 'Radius of the Sphere, Capsule, Cylinder and Cone shapes, in world units.',
         collisionLevel = 'Trimesh: exact triangles (static bodies). Single Convex: one hull for '
             .. 'the whole source. Simplified Convex: one hull with few vertices. Multiple Convex: '
             .. 'several hulls that follow a concave model (cars, rooms, arches). Bounding Box: one '

@@ -20,7 +20,7 @@ local sound = world:create('Sound', {
     minDistance = 20,
     maxDistance = 300,
 }, speaker)
-world:create('SoundReverb', { decaytime = 1.8, gain = 0.35 }, sound)
+world:create('SoundReverb', { decayTime = 1.8, gain = 0.35 }, sound)
 sound:play()
 ```
 
@@ -65,12 +65,12 @@ World3D:create. У них есть enabled, volume и диагностическ
 
 | Узел | Важные настройки | Обработка |
 | --- | --- | --- |
-| SoundReverb | gain, decaytime, density, diffusion | Нативная мокрая отправка реверберации |
-| SoundEcho | delay, tapdelay, damping, feedback, spread | Нативная мокрая отправка эха |
+| SoundReverb | gain, decayTime, density, diffusion | Нативная мокрая отправка реверберации |
+| SoundEcho | delay, tapDelay, damping, feedback, spread | Нативная мокрая отправка эха |
 | SoundChorus | waveform, rate, depth, feedback, delay | Нативная мокрая отправка хоруса |
 | SoundDistortion | gain, edge | Нативная мокрая отправка дисторшна |
 | SoundPitch | playbackSpeed | Множитель скорости воспроизведения источника |
-| SoundFilter | filterType, highgain, lowgain, volume | Сухой фильтр источника |
+| SoundFilter | filterType, highGain, lowGain, volume | Сухой фильтр источника |
 
 Эффекты корневой группы идут перед эффектами групп-потомков, затем идут прямые эффекты Sound
 в порядке потомков. Нативные мокрые эффекты — параллельные отправки, добавляемые к сухому сигналу;
@@ -79,7 +79,7 @@ World3D:create. У них есть enabled, volume и диагностическ
 Неподдерживаемые или отклонённые определения и отправки сохраняют сухое воспроизведение и сообщают статус.
 Определения и настройки кэшируются; неизменные кадры не пересоздают нативные эффекты.
 SoundFilter принимает lowpass/highpass/bandpass; побеждает последний включённый ближайший или прямой
-фильтр. highgain/lowgain — нормализованные регуляторы усиления, а не частоты среза в Гц.
+фильтр. highGain/lowGain — нормализованные регуляторы усиления, а не частоты среза в Гц.
 
 Эффекты SoundGroup делят один нативный слот эффекта. Общие хвосты реверберации и эха могут сохраняться
 до затухания, когда один звук останавливается; уничтожение или отключение эффекта удаляет его

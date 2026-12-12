@@ -5,7 +5,7 @@ return {
     category = 'tone',
     defaults = {
         filterType = 'Lowpass',
-        highgain = 0.15,
-        lowgain = 1,
+        highGain = 0.15,
+        lowGain = 1,
     },
 }

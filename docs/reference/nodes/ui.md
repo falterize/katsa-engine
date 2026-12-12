@@ -240,7 +240,7 @@ Base class and inherited properties: [UINode](ui.md#uinode) → [Node](core.md#n
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `radius` | vector2 | `{0, 12}` | — | UICorner: Vector2 Scale/Offset relative to the shorter side, clamped to half that side. Button3D: world-unit distance from interaction source to Mesh3D origin. |
+| `radius` | vector2 | `{0, 12}` | — | Corner radius as {scale, offset}: scale is a share of the parent's shorter side, offset is in pixels; clamped to half the shorter side. |
 
 Methods:
 

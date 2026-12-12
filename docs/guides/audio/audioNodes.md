@@ -20,7 +20,7 @@ local sound = world:create('Sound', {
     minDistance = 20,
     maxDistance = 300,
 }, speaker)
-world:create('SoundReverb', { decaytime = 1.8, gain = 0.35 }, sound)
+world:create('SoundReverb', { decayTime = 1.8, gain = 0.35 }, sound)
 sound:play()
 ```
 
@@ -65,12 +65,12 @@ settings below use katsa's names, not an invented DSP API.
 
 | Node | Important settings | Processing |
 | --- | --- | --- |
-| SoundReverb | gain, decaytime, density, diffusion | Native reverb wet send |
-| SoundEcho | delay, tapdelay, damping, feedback, spread | Native echo wet send |
+| SoundReverb | gain, decayTime, density, diffusion | Native reverb wet send |
+| SoundEcho | delay, tapDelay, damping, feedback, spread | Native echo wet send |
 | SoundChorus | waveform, rate, depth, feedback, delay | Native chorus wet send |
 | SoundDistortion | gain, edge | Native distortion wet send |
 | SoundPitch | playbackSpeed | Source playback rate multiplier |
-| SoundFilter | filterType, highgain, lowgain, volume | Dry Source filter |
+| SoundFilter | filterType, highGain, lowGain, volume | Dry Source filter |
 
 Root group effects precede descendant group effects, then direct Sound effects,
 in child order. Native wet effects are parallel sends added to the dry signal;
@@ -79,7 +79,7 @@ At most the device's getMaxSourceEffects() sends are attached to each source.
 Unsupported/rejected definitions or sends retain dry playback and report status.
 Definitions/settings are cached; unchanged frames do not recreate native effects.
 SoundFilter accepts lowpass/highpass/bandpass; the last enabled nearest/direct
-filter wins. highgain/lowgain are normalized gain controls, not cutoff Hz.
+filter wins. highGain/lowGain are normalized gain controls, not cutoff Hz.
 
 SoundGroup effects share a native effect slot. Shared reverb/echo tails can persist
 until decay when one sound stops; destroying/disabling the effect removes its
