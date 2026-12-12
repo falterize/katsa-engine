@@ -22,6 +22,11 @@ function Module.run(self)
         Plugins.scan('validation/tests/fixtures/plugins', 'b', clash)
     end)
     self:check(not ok and tostring(message):find('Two plugins are named', 1, true), 'A duplicate name is refused')
+    local created, report = pcall(require('source.engine.nodes').getClass, 'InverseKinematics3D')
+    self:check(
+        not created and tostring(report):find('plugin "ik"', 1, true) and not tostring(report):find('plugin.lua', 1, true),
+        'An unknown class of a plugin that is not enabled names the plugin to enable'
+    )
 end
 
 return Module

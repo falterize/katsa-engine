@@ -3,6 +3,7 @@
 Per-version notes. Test results and logs for each release live in Git history and tags.
 
 ## v109.2 (source restructure, breaking)
+- An unknown node class that belongs to a plugin that is not enabled says which plugin to enable (`plugins = { ik = true }` in conf.lua).
 - `conf.lua` is optional for every scene (a prefab usually has none). A prefab copy's scripts create nodes with `scene.node:create(...)` (resource names of the prefab are rewritten, UI and 2D nodes go to the copy's World2D) and load nested prefabs through `scene.prefabs`; the `WorldView` proxy and `scene.world` in prefabs are gone. Example prefabs follow the scene layout (`main.lua` + `scripts/content.lua`).
 - Example scenes require their own modules with `scene.<path>` instead of `../` chains.
 - Object names may repeat: `world.byName[name]` is the first live object with the name, `Clone` keeps names (`Clone.uniqueName` stays for tools that want `_2` names) and prefab models no longer need temporary unique names.

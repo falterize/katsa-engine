@@ -16,9 +16,23 @@ local inheritInitializers = ClassPolicy.initialize
 require('./classDefinition').install(Node)
 
 function Node.getClass(name, context)
-    return assert(
-        context and context.nodeTypes and context.nodeTypes[name] or Node.classes[name],
-        'Unknown node class: ' .. tostring(name) .. '. Define the class before creating instances.'
+    local class = context and context.nodeTypes and context.nodeTypes[name] or Node.classes[name]
+    if class then
+        return class
+    end
+    local plugin = type(name) == 'string' and require('source.engine.plugins').owner(name)
+    error(
+        'Unknown node class: '
+            .. tostring(name)
+            .. (
+                plugin
+                    and ('. It belongs to the plugin "%s": enable it with `plugins = { %s = true }` in conf.lua.'):format(
+                        plugin,
+                        plugin
+                    )
+                or '. Define the class before creating instances.'
+            ),
+        0
     )
 end
 

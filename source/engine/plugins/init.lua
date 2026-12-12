@@ -81,6 +81,17 @@ function Plugins.list()
     return list
 end
 
+-- The plugin whose manifest declares the node class (`nodes`) or extends it (`extend`), nil when
+-- no plugin does. Used to say which plugin to enable when a class is unknown.
+function Plugins.owner(className)
+    for _, name in ipairs(Plugins.names()) do
+        local info = manifest(name)
+        if (info.nodes and info.nodes[className]) or (info.extend and info.extend[className]) then
+            return name
+        end
+    end
+end
+
 -- Loads (once) and returns the plugin API. Dependencies listed in `requires` load first.
 function Plugins.require(name)
     if loaded[name] then
