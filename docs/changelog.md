@@ -4,6 +4,7 @@ Per-version notes. Test results and logs for each release live in Git history an
 
 ## v109.2 (source restructure, breaking)
 - Signal names are camelCase everywhere: `started`, `stopped`, `resumed`, `completed` (Ramp, Tween, AnimationTrack), `marker` and `marker:name`, `stateChanged`, `attributeChanged` and `attributeChanged:name`, `broken` (3D constraints now match 2D joints), `arrived`, `pathFailed`, `linkReached`. `Button2D` and `Button3D` signals (`press`, `release`, `click`, `cancel`) get `(button, pointerId, target)`, the button first like UI node signals. Enum values (`state = 'Stopped'`) stay PascalCase.
+- Module names accept slashes wherever dots work (`require('./scripts/test/script')`, `require('scene/scripts/x')`, `context:require('scripts/ui/menu')`); both spellings load the same module once.
 - An unknown node class that belongs to a plugin that is not enabled says which plugin to enable (`plugins = { ik = true }` in conf.lua).
 - `conf.lua` is optional for every scene (a prefab usually has none). A prefab copy's scripts create nodes with `scene.node:create(...)` (resource names of the prefab are rewritten, UI and 2D nodes go to the copy's World2D) and load nested prefabs through `scene.prefabs`; the `WorldView` proxy and `scene.world` in prefabs are gone. Example prefabs follow the scene layout (`main.lua` + `scripts/content.lua`).
 - Example scenes require their own modules with `scene.<path>` instead of `../` chains.

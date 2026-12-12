@@ -497,7 +497,7 @@ local Nav = require('./nodes.navMap3D')       -- subfolder: nodes/navMap3D.lua
 ```
 
 - `./` is the folder of the calling file, each `../` goes one folder up; the remainder is an
-  ordinary dotted name. Use absolute `source.*` names for modules more than two folders away.
+  ordinary dotted name. A slash works wherever a dot does (`./scripts/test/script` is `./scripts.test.script`, `require('scene/scripts/x')` is `require('scene.scripts.x')`). Use absolute `source.*` names for modules more than two folders away.
 - Inside a scene the base is the scene root (the same tree `require('scene.…')` addresses), so a
   scene stays valid wherever it is packed. Engine modules are still required absolutely.
 - Put relative requires at the top of the file. A relative name finds its caller with `debug.getinfo` on every call, so inside functions that run often use the absolute name (`source.…`, or `scene.…` in a scene).

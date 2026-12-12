@@ -85,8 +85,8 @@ function Module.run(self)
     )
     local found, searched = pcall(require, 'scene/scripts/none')
     self:check(
-        not found and searched:find("require('scene.scripts.none')", 1, true),
-        'A module name with slashes suggests the dotted name'
+        not found and searched:find("no file 'scene/scripts/none.lua'", 1, true),
+        'A missing module written with slashes names the file it looked for'
     )
 end
 

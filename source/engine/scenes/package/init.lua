@@ -132,6 +132,8 @@ end
 
 function Package:require(name)
     assert(self.references > 0, 'Scene package is released')
+    -- `scripts/ui/menu` is `scripts.ui.menu`: a slash works wherever a dot does.
+    name = type(name) == 'string' and name:gsub('/', '.') or name
     assert(
         type(name) == 'string' and name:match('^[%w_]+[%.%w_]*$') and not name:find('..', 1, true),
         'Use a dotted scene module name'
@@ -157,6 +159,9 @@ function Package:require(name)
         local import = require
         self.environment = setmetatable({
             require = function(module)
+                if type(module) == 'string' and not Relative.isRelative(module) then
+                    module = module:gsub('/', '.')
+                end
                 -- './part' and '../part' are relative to the calling file inside the scene.
                 if Relative.isRelative(module) then
                     local path = Relative.callerPath(2)

@@ -1,7 +1,8 @@
 -- Relative module names: `require('./sibling')` is a module in the caller's folder,
 -- `require('../other.module')` one folder up, `require('../../x')` two up. The rest after the
 -- leading `./` / `../` parts is an ordinary dotted name (`./nodes.navMap3D` is nodes/navMap3D.lua).
--- Moving a folder then keeps every require inside it valid.
+-- Moving a folder then keeps every require inside it valid. A slash works wherever a dot does:
+-- `./scripts/test/script` is `./scripts.test.script`.
 --
 -- The caller is found from its chunk name, so a relative require must not be a tail call:
 -- write `return (require('./part'))`, not `return require('./part')`.
@@ -37,7 +38,8 @@ function Relative.resolve(name, path)
             break
         end
     end
-    assert(rest ~= '' and not rest:find('/', 1, true), 'Invalid relative require: ' .. name)
+    rest = rest:gsub('/', '.')
+    assert(rest ~= '' and not rest:find('..', 1, true), 'Invalid relative require: ' .. name)
     return folder == '' and rest or (folder:gsub('/', '.') .. '.' .. rest)
 end
 
@@ -58,6 +60,9 @@ end
 function Relative.wrap(base)
     local resolved = {}
     return function(name, ...)
+        if type(name) == 'string' and not Relative.isRelative(name) and name:find('/', 1, true) then
+            name = name:gsub('/', '.')
+        end
         if Relative.isRelative(name) then
             local path = Relative.callerPath(2)
             local names = resolved[path]
