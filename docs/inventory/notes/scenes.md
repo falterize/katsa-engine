@@ -15,7 +15,7 @@ optional hooks `update(state, dt)`, `destroy(state)`, `focus(state, focused)`, `
 `context.settings` (conf.lua), `context.id`. Modules are required by dotted names from the scene root
 (`context:require('scripts.content')`, or `require('scene.scripts.content')` anywhere inside the
 scene); `./part` and `../part` are relative to the calling file. A folder module is `name/init.lua`.
-Slashes in require names are an error with a hint.
+Slashes in require names are an error: `require` says "module names use dots, not slashes" (boot.lua), `context:require` says "Use a dotted scene module name".
 
 The server entry of a scene is the module named by `conf.lua` `server` (used by `--server`).
 Legacy: `Loader.create` still accepts a `main` with `new(scene, context)` + `buildUI` (marked in the

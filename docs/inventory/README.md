@@ -19,7 +19,7 @@ the diff: a changed default or a new property is a documentation change.
 | Area | Notes | Status |
 | --- | --- | --- |
 | Scene host, lifecycle, systems, modules, time | `notes/scenes.md` | done |
-| Input (InputMap, pointers, controller) | `notes/input.md` | in progress |
+| Input (InputMap, pointers, clicks) | `notes/input.md` | done (a few semantics to verify by running) |
 | UI nodes, layout, events | — | not started |
 | Spatial nodes, cameras, worlds | — | not started |
 | Rendering nodes, lighting, environment | — | not started |
