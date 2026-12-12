@@ -62,8 +62,10 @@ function Server:define(kind, definition)
 end
 
 -- The simulated network conditions of every connection (Conditions: latency, jitter, loss).
--- Turns on node replication for `world` (see replication/init.lua). Call before start().
+-- Turns on node replication for `world` (the World3D node or its runtime world; see
+-- replication/init.lua). Call before start().
 function Server:replicate(world, options)
+    world = world._world or world
     self.replication = Replication.Server.new(self, world, options)
     return self.replication
 end

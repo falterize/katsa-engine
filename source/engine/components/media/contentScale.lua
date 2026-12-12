@@ -8,16 +8,16 @@ local Component = {}
 
 local DESCRIPTORS = {
     contentAspect = {
-        default = 'keep',
+        default = 'Keep',
         options = Geometry.ASPECTS,
-        hint = 'What happens when the shape of the area differs from the base size: ignore '
-            .. 'distorts, keep adds bars, keepWidth/keepHeight keep one side and show more of the '
-            .. 'other, expand grows both.',
+        hint = 'What happens when the shape of the area differs from the base size: Ignore '
+            .. 'distorts, Keep adds bars, KeepWidth/KeepHeight keep one side and show more of the '
+            .. 'other, Expand grows both.',
     },
     contentScaleMode = {
-        default = 'fractional',
+        default = 'Fractional',
         options = Geometry.SCALE_MODES,
-        hint = 'integer rounds the scale down so every pixel is the same size.',
+        hint = 'Integer rounds the scale down so every pixel is the same size.',
     },
     contentFactor = {
         default = 1,
@@ -60,7 +60,7 @@ function Component.fit(node, width, height, areaWidth, areaHeight)
     local config = Geometry.normalize({
         width = math.floor(width),
         height = math.floor(height),
-        mode = 'viewport',
+        mode = 'Viewport',
         aspect = node.contentAspect,
         scaleMode = node.contentScaleMode,
         factor = node.contentFactor,

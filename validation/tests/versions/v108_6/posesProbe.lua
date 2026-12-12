@@ -63,7 +63,7 @@ function Tests:startRemote(host)
         physics = { unitsPerMeter = 1, gravity = { 0, -9.81, 0 }, backend = 'jolt' },
     })
     local Session = getmetatable(self.session).__index
-    Session.ArenaStatics.build({ world = world })
+    Session.ArenaStatics.build(world)
     local remote = { world = world, throttle = 0 }
     remote.client = Session.GameClient.new({}, {
         address = '127.0.0.1',

@@ -296,7 +296,7 @@ local function run(host)
             platform:close()
             return 1
         end
-        -- conf.lua: t.window.content = { width = 256, height = 320, mode = 'viewport', ... }
+        -- conf.lua: t.window.content = { width = 256, height = 320, mode = 'Viewport', ... }
         if window.content then
             katsa.window.setContentScale(window.content)
         end

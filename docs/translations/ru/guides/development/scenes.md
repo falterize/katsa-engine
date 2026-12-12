@@ -312,7 +312,7 @@ end)
 `scene.root:find({ className = 'World3D' })`, главный UI — `scene.root:find('World3D/World2D')`;
 скрипт хранит их в локальных переменных (`local world3D = scene.root:find({ className = 'World3D' })`).
 Узел `World3D` создаёт потомков (`world3D:create`), обновляет их (`world3D:updateNodes(dt)`) и
-отдаёт `environment`, `physics`, `prefabs`, `byName`, `lights`, `particles`, `shaderLayers`,
+отдаёт `environment`, `resources`, `physics`, `registerNodeType`, `prefabs`, `byName`, `lights`, `particles`, `shaderLayers`,
 `layerGroups`, `configure`, `setCurrentCamera` и `setInteractionSource`. Потомков создаёт и любой
 узел: `world3D:create('Mesh3D', {...}):create('Decal', {...})`. `scene.world` — внутренний сервис
 главного мира движка (и сервис, привязанный к копии, внутри скриптов префабов); коду сцены он не нужен.

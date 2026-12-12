@@ -133,7 +133,7 @@ function Window:_create()
     if self.opacity ~= 1 then
         window:setOpacity(self.opacity)
     end
-    if self.contentWidth > 0 or self.contentMode ~= 'disabled' or self.contentFactor ~= 1 then
+    if self.contentWidth > 0 or self.contentMode ~= 'Disabled' or self.contentFactor ~= 1 then
         window:setContentScale(contentOptions(self))
     end
     if self.fullscreen then

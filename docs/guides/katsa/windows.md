@@ -350,23 +350,23 @@ Every window, the main one included, can draw its game in a size of its own and 
 ```lua
 katsa.window.get('main'):setContentScale({
     width = 256, height = 320,   -- the base size the game is made for
-    mode = 'viewport',           -- 'disabled' | 'canvasItems' | 'viewport'
-    aspect = 'keep',             -- 'ignore' | 'keep' | 'keepWidth' | 'keepHeight' | 'expand'
-    scaleMode = 'integer',       -- 'fractional' | 'integer'
+    mode = 'Viewport',           -- 'Disabled' | 'CanvasItems' | 'Viewport'
+    aspect = 'Keep',             -- 'Ignore' | 'Keep' | 'KeepWidth' | 'KeepHeight' | 'Expand'
+    scaleMode = 'Integer',       -- 'Fractional' | 'Integer'
     factor = 1,                  -- zoom
-    filter = 'nearest',          -- 'nearest' | 'linear'
+    filter = 'Nearest',          -- 'Nearest' | 'Linear'
 })
 ```
 
-In `conf.lua`: `t.window.content = { width = 256, height = 320, mode = 'viewport', aspect = 'keep', scaleMode = 'integer' }`. The `Window` node has the same settings as properties.
+In `conf.lua`: `t.window.content = { width = 256, height = 320, mode = 'Viewport', aspect = 'Keep', scaleMode = 'Integer' }`. The `Window` node has the same settings as properties.
 
 | Setting | Meaning |
 | --- | --- |
-| `mode = 'disabled'` | No stretching. `factor = 2` makes every unit 2x2 pixels. |
-| `mode = 'canvasItems'` | The base size is stretched over the window and drawn at the window's own resolution (sharp text and 2D). |
-| `mode = 'viewport'` | The game is drawn at the base size and that picture is scaled into the window; pixel art keeps its pixels (use `integer` and `nearest`). |
-| `aspect` | `ignore` fills the window and may distort, `keep` keeps the base size with black bars, `keepWidth`/`keepHeight` keep one side and show more of the other, `expand` grows both. |
-| `scaleMode` | `integer` rounds the scale down (never below 1 unless the window is smaller than the base size) so every pixel has one size. |
+| `mode = 'Disabled'` | No stretching. `factor = 2` makes every unit 2x2 pixels. |
+| `mode = 'CanvasItems'` | The base size is stretched over the window and drawn at the window's own resolution (sharp text and 2D). |
+| `mode = 'Viewport'` | The game is drawn at the base size and that picture is scaled into the window; pixel art keeps its pixels (use `Integer` and `Nearest`). |
+| `aspect` | `Ignore` fills the window and may distort, `Keep` keeps the base size with black bars, `KeepWidth`/`KeepHeight` keep one side and show more of the other, `Expand` grows both. |
+| `scaleMode` | `Integer` rounds the scale down (never below 1 unless the window is smaller than the base size) so every pixel has one size. |
 | `factor` | Zooms the content: the game sees a size divided by it. |
 | `displayScale` | `true` keeps the display's UI scale (Windows display scaling) for the game's layout, as in an ordinary window; `false` (default) makes the game's units its own. `setOverscan` sets it. |
 | `layoutScale` | Multiplies the scale of the game's UI layout (default 1): the UI is laid out in size / `layoutScale` units, so a coarse picture of a full-size layout uses 1 / pixelation. It is not the Window node's `uiScale`, which makes the UI of a window larger or smaller on screen. |

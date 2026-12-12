@@ -2,20 +2,20 @@
 -- is laid out and drawn in its own size (the base size, say 256x320) and shown in a window of any
 -- size. This module is the geometry only (no GL, no SDL), so it can be tested alone.
 --
---   mode       'disabled'    no stretching; `factor` makes one unit factor x factor pixels
---              'canvasItems' the base size is stretched over the window and drawn at the window's
+--   mode       'Disabled'    no stretching; `factor` makes one unit factor x factor pixels
+--              'CanvasItems' the base size is stretched over the window and drawn at the window's
 --                            own resolution (sharp text and 2D; pixels are not 1:1 with the art)
---              'viewport'    the game is drawn in the base size and that picture is scaled to the
+--              'Viewport'    the game is drawn in the base size and that picture is scaled to the
 --                            window (pixel art keeps its pixels)
---   aspect     'ignore'      fill the window, the picture may be distorted
---              'keep'        keep the base size, black bars where the shapes differ
---              'keepWidth'   keep the width; a taller window shows more below, a wider one has bars
---              'keepHeight'  keep the height; a wider window shows more at the sides
---              'expand'      keep neither: the area grows where the window is larger
---   scaleMode  'fractional'  any scale   |   'integer' the scale is rounded down (never below 1
+--   aspect     'Ignore'      fill the window, the picture may be distorted
+--              'Keep'        keep the base size, black bars where the shapes differ
+--              'KeepWidth'   keep the width; a taller window shows more below, a wider one has bars
+--              'KeepHeight'  keep the height; a wider window shows more at the sides
+--              'Expand'      keep neither: the area grows where the window is larger
+--   scaleMode  'Fractional'  any scale   |   'Integer' the scale is rounded down (never below 1
 --                            unless the window is smaller than the base size)
 --   factor     zooms the content: the game sees a size divided by it (default 1)
---   filter     'nearest' | 'linear' for the picture scaled into the window ('viewport' mode)
+--   filter     'Nearest' | 'Linear' for the picture scaled into the window ('Viewport' mode)
 --   displayScale  true: the display's UI scale (Windows DPI scaling) still applies to the game's
 --              layout, as in a window without content scaling; false (default): the game's units
 --              are its own and the display scale is ignored (a 256x320 pixel game)
@@ -24,26 +24,26 @@
 --              1 / pixelation
 local ContentScale = {}
 
-local MODES = { disabled = true, canvasItems = true, viewport = true }
-local ASPECTS = { ignore = true, keep = true, keepWidth = true, keepHeight = true, expand = true }
-local SCALE_MODES = { fractional = true, integer = true }
-local FILTERS = { nearest = true, linear = true }
+local MODES = { Disabled = true, CanvasItems = true, Viewport = true }
+local ASPECTS = { Ignore = true, Keep = true, KeepWidth = true, KeepHeight = true, Expand = true }
+local SCALE_MODES = { Fractional = true, Integer = true }
+local FILTERS = { Nearest = true, Linear = true }
 
-ContentScale.MODES = { 'disabled', 'canvasItems', 'viewport' }
-ContentScale.ASPECTS = { 'ignore', 'keep', 'keepWidth', 'keepHeight', 'expand' }
-ContentScale.SCALE_MODES = { 'fractional', 'integer' }
-ContentScale.FILTERS = { 'nearest', 'linear' }
+ContentScale.MODES = { 'Disabled', 'CanvasItems', 'Viewport' }
+ContentScale.ASPECTS = { 'Ignore', 'Keep', 'KeepWidth', 'KeepHeight', 'Expand' }
+ContentScale.SCALE_MODES = { 'Fractional', 'Integer' }
+ContentScale.FILTERS = { 'Nearest', 'Linear' }
 
 -- A complete, validated copy of `options` over `previous` (or the defaults).
 function ContentScale.normalize(options, previous)
     local out = {
         width = 0,
         height = 0,
-        mode = 'disabled',
-        aspect = 'keep',
-        scaleMode = 'fractional',
+        mode = 'Disabled',
+        aspect = 'Keep',
+        scaleMode = 'Fractional',
         factor = 1,
-        filter = 'nearest',
+        filter = 'Nearest',
         displayScale = false,
         layoutScale = 1,
     }
@@ -56,13 +56,13 @@ function ContentScale.normalize(options, previous)
         end
         out[key] = value
     end
-    assert(MODES[out.mode], 'Content scale mode must be disabled, canvasItems or viewport')
+    assert(MODES[out.mode], 'Content scale mode must be Disabled, CanvasItems or Viewport')
     assert(
         ASPECTS[out.aspect],
-        'Content scale aspect must be ignore, keep, keepWidth, keepHeight or expand'
+        'Content scale aspect must be Ignore, Keep, KeepWidth, KeepHeight or Expand'
     )
-    assert(SCALE_MODES[out.scaleMode], 'Content scale mode must be fractional or integer')
-    assert(FILTERS[out.filter], 'Content scale filter must be nearest or linear')
+    assert(SCALE_MODES[out.scaleMode], 'Content scale scaleMode must be Fractional or Integer')
+    assert(FILTERS[out.filter], 'Content scale filter must be Nearest or Linear')
     out.width, out.height =
         math.max(0, math.floor(out.width + 0.5)), math.max(0, math.floor(out.height + 0.5))
     out.factor = math.max(0.1, tonumber(out.factor) or 1)
@@ -72,14 +72,14 @@ end
 
 -- Whether the settings need a content canvas at all.
 function ContentScale.isActive(config)
-    if config.mode == 'disabled' then
+    if config.mode == 'Disabled' then
         return config.factor ~= 1
     end
     return config.width > 0 and config.height > 0
 end
 
 local function floorScale(scale, config)
-    if config.scaleMode == 'integer' and scale >= 1 then
+    if config.scaleMode == 'Integer' and scale >= 1 then
         return math.floor(scale + 1e-9)
     end
     return scale
@@ -97,7 +97,7 @@ function ContentScale.layout(config, rawW, rawH, drawW, drawH)
     end
     local factor = config.factor
     local lw, lh, d, sx, sy
-    if config.mode == 'disabled' then
+    if config.mode == 'Disabled' then
         -- One unit is `factor` window units.
         local k = drawW / math.max(1, rawW)
         d = factor * k
@@ -115,7 +115,8 @@ function ContentScale.layout(config, rawW, rawH, drawW, drawH)
             rh = drawH,
             sx = d,
             sy = d,
-            filter = config.filter,
+            filter = config.filter:lower(), -- the GL sampler name
+
             displayScale = config.displayScale,
             layoutScale = config.layoutScale,
         }
@@ -123,26 +124,26 @@ function ContentScale.layout(config, rawW, rawH, drawW, drawH)
     local bw, bh = config.width, config.height
     local ax, ay = drawW / bw, drawH / bh
     local aspect = config.aspect
-    local viewport = config.mode == 'viewport'
-    if aspect == 'ignore' then
+    local viewport = config.mode == 'Viewport'
+    if aspect == 'Ignore' then
         sx, sy = floorScale(ax, config), floorScale(ay, config)
         lw, lh = bw, bh
     else
         local s
-        if aspect == 'keepWidth' then
+        if aspect == 'KeepWidth' then
             s = ax
-        elseif aspect == 'keepHeight' then
+        elseif aspect == 'KeepHeight' then
             s = ay
         else
             s = math.min(ax, ay)
         end
         s = floorScale(s, config)
         sx, sy = s, s
-        if aspect == 'keep' then
+        if aspect == 'Keep' then
             lw, lh = bw, bh
-        elseif aspect == 'keepWidth' then
+        elseif aspect == 'KeepWidth' then
             lw, lh = bw, math.max(1, math.floor(drawH / s + 1e-9))
-        elseif aspect == 'keepHeight' then
+        elseif aspect == 'KeepHeight' then
             lw, lh = math.max(1, math.floor(drawW / s + 1e-9)), bh
         else
             lw, lh =
@@ -150,7 +151,7 @@ function ContentScale.layout(config, rawW, rawH, drawW, drawH)
         end
     end
     -- The picture's size on screen; it never exceeds the window unless the window is smaller than
-    -- the content and the scale was clamped by a 'keep' aspect (then it is already fitted).
+    -- the content and the scale was clamped by a 'Keep' aspect (then it is already fitted).
     local rw, rh = lw * sx, lh * sy
     local pw, ph
     if viewport then
@@ -193,7 +194,8 @@ function ContentScale.layout(config, rawW, rawH, drawW, drawH)
         rh = rh,
         sx = rw / lw,
         sy = rh / lh,
-        filter = config.filter,
+        filter = config.filter:lower(), -- the GL sampler name
+
         displayScale = config.displayScale,
         layoutScale = config.layoutScale,
     }

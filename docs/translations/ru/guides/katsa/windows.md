@@ -334,23 +334,23 @@ Windows показывает всплывающую подсказку в обл
 ```lua
 katsa.window.get('main'):setContentScale({
     width = 256, height = 320,   -- the base size the game is made for
-    mode = 'viewport',           -- 'disabled' | 'canvasItems' | 'viewport'
-    aspect = 'keep',             -- 'ignore' | 'keep' | 'keepWidth' | 'keepHeight' | 'expand'
-    scaleMode = 'integer',       -- 'fractional' | 'integer'
+    mode = 'Viewport',           -- 'Disabled' | 'CanvasItems' | 'Viewport'
+    aspect = 'Keep',             -- 'Ignore' | 'Keep' | 'KeepWidth' | 'KeepHeight' | 'Expand'
+    scaleMode = 'Integer',       -- 'Fractional' | 'Integer'
     factor = 1,                  -- zoom
-    filter = 'nearest',          -- 'nearest' | 'linear'
+    filter = 'Nearest',          -- 'Nearest' | 'Linear'
 })
 ```
 
-В `conf.lua`: `t.window.content = { width = 256, height = 320, mode = 'viewport', aspect = 'keep', scaleMode = 'integer' }`. У узла `Window` те же настройки как свойства.
+В `conf.lua`: `t.window.content = { width = 256, height = 320, mode = 'Viewport', aspect = 'Keep', scaleMode = 'Integer' }`. У узла `Window` те же настройки как свойства.
 
 | Настройка | Значение |
 | --- | --- |
-| `mode = 'disabled'` | Без растяжения. `factor = 2` делает каждую единицу 2x2 пикселя. |
-| `mode = 'canvasItems'` | Базовый размер растягивается на окно и рисуется в собственном разрешении окна (чёткие текст и 2D). |
-| `mode = 'viewport'` | Игра рисуется в базовом размере, а эта картинка масштабируется в окно; пиксель-арт сохраняет свои пиксели (используйте `integer` и `nearest`). |
-| `aspect` | `ignore` заполняет окно и может исказить, `keep` сохраняет базовый размер с чёрными полосами, `keepWidth`/`keepHeight` сохраняют одну сторону и показывают больше по другой, `expand` растит обе. |
-| `scaleMode` | `integer` округляет масштаб вниз (никогда ниже 1, если окно не меньше базового размера), так что у каждого пикселя один размер. |
+| `mode = 'Disabled'` | Без растяжения. `factor = 2` делает каждую единицу 2x2 пикселя. |
+| `mode = 'CanvasItems'` | Базовый размер растягивается на окно и рисуется в собственном разрешении окна (чёткие текст и 2D). |
+| `mode = 'Viewport'` | Игра рисуется в базовом размере, а эта картинка масштабируется в окно; пиксель-арт сохраняет свои пиксели (используйте `Integer` и `Nearest`). |
+| `aspect` | `Ignore` заполняет окно и может исказить, `Keep` сохраняет базовый размер с чёрными полосами, `KeepWidth`/`KeepHeight` сохраняют одну сторону и показывают больше по другой, `Expand` растит обе. |
+| `scaleMode` | `Integer` округляет масштаб вниз (никогда ниже 1, если окно не меньше базового размера), так что у каждого пикселя один размер. |
 | `factor` | Увеличивает содержимое: игра видит размер, делённый на него. |
 | `displayScale` | `true` сохраняет масштаб UI дисплея (масштабирование дисплея Windows) для раскладки игры, как в обычном окне; `false` (по умолчанию) делает единицы игры собственными. Задаётся через `setOverscan`. |
 | `layoutScale` | Умножает масштаб раскладки UI игры (по умолчанию 1): UI раскладывается в размере / `layoutScale` единиц, так что грубая картинка полноразмерной раскладки использует 1 / пикселизация. Это не `uiScale` узла Window, который делает UI окна крупнее или мельче на экране. |

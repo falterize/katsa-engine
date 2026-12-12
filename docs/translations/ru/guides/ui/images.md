@@ -33,9 +33,9 @@ Decal3D сохраняет отдельные режимы Decal/Texture/Tiles �
 отображаемым прямоугольником. CanvasSize управляет пикселями рендера/оверлея и отображением координат
 попаданий. Требуются положительные конечные размеры. Текстура GPU и бюджеты пикселей на мир могут уменьшить
 выделение. `Environment.render` управляет renderDensity/MSAA и лимитами памяти/пикселей. `contentAspect`
-(`ignore` по умолчанию, `keep`, `keepWidth`, `keepHeight`, `expand`), `contentScaleMode` (`fractional`,
+(`Ignore` по умолчанию, `Keep`, `KeepWidth`, `KeepHeight`, `Expand`), `contentScaleMode` (`Fractional`,
 `integer`) и `contentFactor` вписывают картинку в рамку, как масштабирование содержимого окна (см.
-docs/guides/katsa/windows.md): `canvasSize = {0,256,0,320}` с `keep`, `integer` и `pixelate` даёт
+docs/guides/katsa/windows.md): `canvasSize = {0,256,0,320}` с `Keep`, `Integer` и `pixelate` даёт
 пиксель-арт картинку 256x320, отцентрованную в рамке с целым масштабом. Более высокие цели добавляют память и
 полную стоимость рендера; они не могут гарантировать FPS на мобильных.
 

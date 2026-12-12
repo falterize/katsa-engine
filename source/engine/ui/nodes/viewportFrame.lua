@@ -19,7 +19,7 @@ Class.propertySchema = {
 
 -- canvasSize is the base size of the picture; contentAspect, contentScaleMode and contentFactor
 -- say how it fits the frame. The defaults (ignore, fractional, 1) stretch it over the whole frame.
-local CONTENT = { contentAspect = { default = 'ignore' } }
+local CONTENT = { contentAspect = { default = 'Ignore' } }
 for key, descriptor in pairs(ContentScale.descriptors(CONTENT)) do
     Class.propertySchema[key] = descriptor
 end

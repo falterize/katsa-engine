@@ -102,17 +102,17 @@ local schema = {
     },
     contentHeight = { default = 0, min = 0, hint = 'Base height of the game (see contentWidth).' },
     contentMode = {
-        default = 'disabled',
-        options = { 'disabled', 'canvasItems', 'viewport' },
-        hint = 'disabled: no stretching; canvasItems: the base size is stretched and drawn at the '
-            .. 'window resolution (sharp); viewport: the game is drawn at the base size and that '
+        default = 'Disabled',
+        options = { 'Disabled', 'CanvasItems', 'Viewport' },
+        hint = 'Disabled: no stretching; CanvasItems: the base size is stretched and drawn at the '
+            .. 'window resolution (sharp); Viewport: the game is drawn at the base size and that '
             .. 'picture is scaled (pixel art).',
     },
     contentFilter = {
-        default = 'nearest',
-        options = { 'nearest', 'linear' },
+        default = 'Nearest',
+        options = { 'Nearest', 'Linear' },
         hint = 'How the picture is scaled into the window (viewport mode).',
-        visibleWhen = { key = 'contentMode', equals = 'viewport' },
+        visibleWhen = { key = 'contentMode', equals = 'Viewport' },
     },
     contentLayoutScale = {
         default = 1,
@@ -121,13 +121,13 @@ local schema = {
         hint = 'Multiplies the scale of the UI layout inside the content: the UI is laid out in '
             .. 'size / this units. Use 1 / pixelation to keep a full-size layout in a coarse '
             .. 'picture. Not the same as uiScale, which makes the window UI larger on screen.',
-        visibleWhen = { key = 'contentMode', oneOf = { 'canvasItems', 'viewport' } },
+        visibleWhen = { key = 'contentMode', oneOf = { 'CanvasItems', 'Viewport' } },
     },
     contentDisplayScale = {
         default = false,
         hint = 'Keep the display scale (Windows display scaling) for the layout of the content, as '
             .. 'an ordinary window does; off makes the units of the content its own.',
-        visibleWhen = { key = 'contentMode', oneOf = { 'canvasItems', 'viewport' } },
+        visibleWhen = { key = 'contentMode', oneOf = { 'CanvasItems', 'Viewport' } },
     },
     fps = {
         default = 60,
@@ -148,13 +148,13 @@ local schema = {
     },
 }
 
-local STRETCHED = { key = 'contentMode', oneOf = { 'canvasItems', 'viewport' } }
+local STRETCHED = { key = 'contentMode', oneOf = { 'CanvasItems', 'Viewport' } }
 for key, descriptor in
     pairs(ContentScale.descriptors({
         contentAspect = { visibleWhen = STRETCHED },
         contentScaleMode = { visibleWhen = STRETCHED },
         contentFactor = {
-            hint = 'Zooms the content: the game sees a size divided by it (disabled mode: one unit is '
+            hint = 'Zooms the content: the game sees a size divided by it (Disabled mode: one unit is '
                 .. 'this many pixels).',
         },
     }))

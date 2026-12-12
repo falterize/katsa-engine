@@ -22,6 +22,7 @@ end
 
 C.computed = {
     environment = forward('environment'),
+    resources = forward('resources'),
     prefabs = forward('prefabs'),
     byName = forward('byName'),
     lights = forward('lights'),
@@ -101,6 +102,11 @@ function C:setCurrentCamera(camera, seconds)
         return
     end
     return self._world:setCamera(camera, seconds)
+end
+
+-- Defines a custom node class for this world (see docs/guides/development/plugins.md).
+function C:registerNodeType(name, definition)
+    return self._world:registerNodeType(name, definition)
 end
 
 -- Merges lighting/environment settings (`{ sky = { enabled = false } }`) into this world.

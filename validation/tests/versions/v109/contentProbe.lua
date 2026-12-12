@@ -20,9 +20,9 @@ function Tests:draw()
     window:setContentScale({
         width = 256,
         height = 320,
-        mode = 'viewport',
-        aspect = 'keep',
-        scaleMode = 'integer',
+        mode = 'Viewport',
+        aspect = 'Keep',
+        scaleMode = 'Integer',
     })
     local host = window:runScene(os.getenv('KATSA_SCENE') or 'menu', { fps = 60 })
     for _ = 1, 12 do

@@ -73,8 +73,10 @@ function Client:define(kind, definition)
     return self.registry:define(kind, definition)
 end
 
--- Turns on node replication for `world` (see replication/init.lua). Call before connect().
+-- Turns on node replication for `world` (the World3D node or its runtime world; see
+-- replication/init.lua). Call before connect().
 function Client:replicate(world)
+    world = world._world or world
     self.replication = Replication.Client.new(self, world)
     return self.replication
 end

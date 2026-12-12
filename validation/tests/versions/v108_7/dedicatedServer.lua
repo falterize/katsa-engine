@@ -18,7 +18,7 @@ function Module.run(self)
     local world = World3D.new(resources, nil, {
         physics = { unitsPerMeter = 1, gravity = { 0, -9.81, 0 }, backend = 'jolt' },
     })
-    ArenaStatics.build({ world = world })
+    ArenaStatics.build(world)
     local client = GameClient.new({}, {
         address = '127.0.0.1',
         port = port,

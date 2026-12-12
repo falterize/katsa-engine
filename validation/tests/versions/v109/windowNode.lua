@@ -269,8 +269,8 @@ function Module.run(self)
         height = 300,
         contentWidth = 64,
         contentHeight = 48,
-        contentMode = 'viewport',
-        contentScaleMode = 'integer',
+        contentMode = 'Viewport',
+        contentScaleMode = 'Integer',
     })
     scaled_world2:updateNodes(0.05)
     local cw, ch = scaled:getWindow():getContentSize()
@@ -289,7 +289,7 @@ function Module.run(self)
         'contentLayoutScale reaches the window'
     )
     self:check(Schema.visible(scaled, 'contentAspect') and (function()
-        scaled.contentMode = 'disabled'
+        scaled.contentMode = 'Disabled'
         return not Schema.visible(scaled, 'contentAspect')
     end)(), 'The stretch options show only while the content is stretched')
     scaled:destroy()

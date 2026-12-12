@@ -312,7 +312,7 @@ Scripts reach the worlds through the nodes: there is no `scene.ui` and no `world
 node is `scene.root:find({ className = 'World3D' })` and the main UI is
 `scene.root:find('World3D/World2D')`; a script keeps them in locals
 (`local world3D = scene.root:find({ className = 'World3D' })`). The `World3D` node creates children
-(`world3D:create`), steps them (`world3D:updateNodes(dt)`), and exposes `environment`, `physics`,
+(`world3D:create`), steps them (`world3D:updateNodes(dt)`), and exposes `environment`, `resources`, `physics`, `registerNodeType`,
 `prefabs`, `byName`, `lights`, `particles`, `shaderLayers`, `layerGroups`, `configure`,
 `setCurrentCamera` and `setInteractionSource`. Any node can create children too:
 `world3D:create('Mesh3D', {...}):create('Decal', {...})`. `scene.world` is the engine's internal

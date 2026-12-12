@@ -128,14 +128,14 @@ Base class and inherited properties: [Node](core.md#node).
 | `centered` | boolean | `true` | — | Place the window in the middle of its display; off uses x and y. |
 | `clearColor` | table | `{0.03, 0.04, 0.06, 1}` | — | Background of a scene-less window, r g b a in 0..1. *Shown when the node state allows it.* |
 | `console` | boolean | `false` | — | Open a system console for this window (see console = true in conf.lua). *Shown when the node state allows it.* |
-| `contentAspect` | string | `keep` | `ignore`, `keep`, `keepWidth`, `keepHeight`, `expand` | What happens when the shape of the area differs from the base size: ignore distorts, keep adds bars, keepWidth/keepHeight keep one side and show more of the other, expand grows both. *Shown when `contentMode` is one of `canvasItems`, `viewport`.* |
-| `contentDisplayScale` | boolean | `false` | — | Keep the display scale (Windows display scaling) for the layout of the content, as an ordinary window does; off makes the units of the content its own. *Shown when `contentMode` is one of `canvasItems`, `viewport`.* |
+| `contentAspect` | string | `Keep` | `Ignore`, `Keep`, `KeepWidth`, `KeepHeight`, `Expand` | What happens when the shape of the area differs from the base size: ignore distorts, keep adds bars, keepWidth/keepHeight keep one side and show more of the other, expand grows both. *Shown when `contentMode` is one of `CanvasItems`, `Viewport`.* |
+| `contentDisplayScale` | boolean | `false` | — | Keep the display scale (Windows display scaling) for the layout of the content, as an ordinary window does; off makes the units of the content its own. *Shown when `contentMode` is one of `CanvasItems`, `Viewport`.* |
 | `contentFactor` | number | `1` | 0.1…16 | Zooms the content: the game sees a size divided by it (disabled mode: one unit is this many pixels). |
-| `contentFilter` | string | `nearest` | `nearest`, `linear` | How the picture is scaled into the window (viewport mode). *Shown when `contentMode` = `viewport`.* |
+| `contentFilter` | string | `Nearest` | `Nearest`, `Linear` | How the picture is scaled into the window (viewport mode). *Shown when `contentMode` = `Viewport`.* |
 | `contentHeight` | number | `0` | 0… | Base height of the game (see contentWidth). |
-| `contentLayoutScale` | number | `1` | 0.01…16 | Multiplies the scale of the UI layout inside the content: the UI is laid out in size / this units. Use 1 / pixelation to keep a full-size layout in a coarse picture. Not the same as uiScale, which makes the window UI larger on screen. *Shown when `contentMode` is one of `canvasItems`, `viewport`.* |
-| `contentMode` | string | `disabled` | `disabled`, `canvasItems`, `viewport` | disabled: no stretching; canvasItems: the base size is stretched and drawn at the window resolution (sharp); viewport: the game is drawn at the base size and that picture is scaled (pixel art). |
-| `contentScaleMode` | string | `fractional` | `fractional`, `integer` | integer rounds the scale down so every pixel is the same size. *Shown when `contentMode` is one of `canvasItems`, `viewport`.* |
+| `contentLayoutScale` | number | `1` | 0.01…16 | Multiplies the scale of the UI layout inside the content: the UI is laid out in size / this units. Use 1 / pixelation to keep a full-size layout in a coarse picture. Not the same as uiScale, which makes the window UI larger on screen. *Shown when `contentMode` is one of `CanvasItems`, `Viewport`.* |
+| `contentMode` | string | `Disabled` | `Disabled`, `CanvasItems`, `Viewport` | disabled: no stretching; canvasItems: the base size is stretched and drawn at the window resolution (sharp); viewport: the game is drawn at the base size and that picture is scaled (pixel art). |
+| `contentScaleMode` | string | `Fractional` | `Fractional`, `Integer` | integer rounds the scale down so every pixel is the same size. *Shown when `contentMode` is one of `CanvasItems`, `Viewport`.* |
 | `contentWidth` | number | `0` | 0… | Base width of the game in its own units (0 = none): the game is laid out and drawn at this size and scaled into the window, like Godot content_scale_size. |
 | `display` | number | `1` | 1… | Display the window opens on (1 = first). |
 | `focused` | boolean | `false` | — | Whether the window has keyboard focus. |
@@ -214,7 +214,6 @@ Methods:
 - `World2D:layerVisible(node)`
 - `World2D:layout()`
 - `World2D:layoutOnce()`
-- `World2D.newBillboard(world, settings)`
 - `World2D:pointer(node, phase, x, y, id)`
 - `World2D:position(node)`
 - `World2D:rasterFont(size, path)`

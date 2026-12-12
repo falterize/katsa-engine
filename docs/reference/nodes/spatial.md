@@ -181,8 +181,13 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 
 Methods:
 
-- `World3D:create(name, properties, parent)`
-- `World3D:setCurrentCamera(camera)`
+- `World3D:create(name, properties, parent)` — Creates a node under `parent` (default: the world).
+- `World3D:updateNodes(dt)` — Steps the world's scripts, animations, particles and other processed nodes by `dt` seconds (already scaled by this world's TimeScale).
+- `World3D:setCurrentCamera(camera, seconds)` — Makes a Camera3D of this world current; `seconds` blends from the previous camera when it has a controller.
+- `World3D:configure(values)` — Merges Environment settings (`{ sky = { enabled = false } }`) into this world; returns the world.
+- `World3D:setInteractionSource(node)` — The Node3D that pick/hover range is measured from, for example the player.
+- `World3D:registerNodeType(name, definition)` — Defines a custom node class for this world.
+- `World3D.environment`, `World3D.resources`, `World3D.prefabs`, `World3D.byName`, `World3D.lights`, `World3D.particles`, `World3D.shaderLayers`, `World3D.layerGroups`, `World3D.audio` — The world's services (read only); `World3D.physics` is read and written (`world3D.physics = scene.physics3D`).
 - `World3D:advance(dt)` — For a World3D with no scene to step it (a nested viewport): its physics, UI, nodes and cameras by its own TimeScale, like `World2D:advance`.
 
 <!-- book:nav -->

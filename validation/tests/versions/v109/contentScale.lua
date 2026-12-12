@@ -9,7 +9,7 @@ end
 
 function Module.run(self)
     local keep = layout(
-        { width = 256, height = 320, mode = 'viewport', aspect = 'keep', scaleMode = 'integer' },
+        { width = 256, height = 320, mode = 'Viewport', aspect = 'Keep', scaleMode = 'Integer' },
         1920,
         1080
     )
@@ -18,36 +18,36 @@ function Module.run(self)
         'Keep with integer scale centres a 3x picture with bars'
     )
     local fractional =
-        layout({ width = 640, height = 360, mode = 'viewport', aspect = 'expand' }, 1366, 768)
+        layout({ width = 640, height = 360, mode = 'Viewport', aspect = 'Expand' }, 1366, 768)
     self:check(
         fractional.lw == 640 and fractional.lh == 360 and math.abs(fractional.sx - 2.1333) < 0.001,
         'Fractional scale fills the window'
     )
     local width =
-        layout({ width = 100, height = 100, mode = 'viewport', aspect = 'keepWidth' }, 200, 400)
+        layout({ width = 100, height = 100, mode = 'Viewport', aspect = 'KeepWidth' }, 200, 400)
     self:check(
         width.lw == 100 and width.lh == 200,
         'Keep width shows more below in a taller window'
     )
     local height =
-        layout({ width = 100, height = 100, mode = 'viewport', aspect = 'keepHeight' }, 400, 200)
+        layout({ width = 100, height = 100, mode = 'Viewport', aspect = 'KeepHeight' }, 400, 200)
     self:check(
         height.lh == 100 and height.lw == 200,
         'Keep height shows more at the sides in a wider window'
     )
     local ignore =
-        layout({ width = 100, height = 50, mode = 'viewport', aspect = 'ignore' }, 300, 300)
+        layout({ width = 100, height = 50, mode = 'Viewport', aspect = 'Ignore' }, 300, 300)
     self:check(
         ignore.sx == 3 and ignore.sy == 6 and ignore.rw == 300 and ignore.rh == 300,
         'Ignore stretches to the window'
     )
     local items =
-        layout({ width = 256, height = 320, mode = 'canvasItems', aspect = 'keep' }, 1920, 1080)
+        layout({ width = 256, height = 320, mode = 'CanvasItems', aspect = 'Keep' }, 1920, 1080)
     self:check(
         items.d == 3.375 and items.pw == 864 and items.lw == 256,
         'Canvas items draws at the window resolution'
     )
-    local disabled = layout({ mode = 'disabled', factor = 2 }, 800, 600)
+    local disabled = layout({ mode = 'Disabled', factor = 2 }, 800, 600)
     self:check(
         disabled.lw == 400 and disabled.lh == 300 and disabled.d == 2,
         'Disabled with a factor makes units bigger'
@@ -69,8 +69,8 @@ function Module.run(self)
         panel
     )
     self:check(
-        frame.contentAspect == 'ignore'
-            and frame.contentScaleMode == 'fractional'
+        frame.contentAspect == 'Ignore'
+            and frame.contentScaleMode == 'Fractional'
             and frame.contentFactor == 1,
         'A ViewportFrame stretches by default'
     )
@@ -83,7 +83,7 @@ function Module.run(self)
             and stretched.rx == 0,
         'The default fit fills the frame'
     )
-    frame.contentAspect, frame.contentScaleMode = 'keep', 'integer'
+    frame.contentAspect, frame.contentScaleMode = 'Keep', 'Integer'
     local fitted = Component.fit(frame, 256, 320, 400, 700)
     self:check(
         fitted.rw == 256 and fitted.rh == 320 and fitted.rx == 72 and fitted.ry == 190,
@@ -97,9 +97,9 @@ function Module.run(self)
     window:setContentScale({
         width = 64,
         height = 48,
-        mode = 'viewport',
-        aspect = 'keep',
-        scaleMode = 'integer',
+        mode = 'Viewport',
+        aspect = 'Keep',
+        scaleMode = 'Integer',
     })
     local w, h = window:getSize()
     local cw, ch = window:getContentSize()
@@ -127,7 +127,7 @@ function Module.run(self)
     local r, g = seen.shot:getPixel(5, 5)
     local _, g2 = seen.shot:getPixel(60, 5)
     self:check(r > 0.9 and g < 0.1 and g2 > 0.9, 'The content holds what was drawn')
-    window:setContentScale({ mode = 'disabled' })
+    window:setContentScale({ mode = 'Disabled' })
     self:check(
         window:getContentLayout() == nil and select(1, window:getContentSize()) == 400,
         'Switching it off restores the window size'
@@ -150,7 +150,7 @@ function Module.run(self)
     self:check(
         layout.displayScale == true
             and ContentScale.layout(
-                    ContentScale.normalize({ width = 4, height = 4, mode = 'viewport' }),
+                    ContentScale.normalize({ width = 4, height = 4, mode = 'Viewport' }),
                     4,
                     4,
                     4,
@@ -165,7 +165,7 @@ function Module.run(self)
         'The safe area is the size the game sees, not the wider window of the overscan'
     )
     local zoomed = ContentScale.layout(
-        ContentScale.normalize({ width = 4, height = 4, mode = 'viewport', layoutScale = 0.5 }),
+        ContentScale.normalize({ width = 4, height = 4, mode = 'Viewport', layoutScale = 0.5 }),
         4,
         4,
         4,

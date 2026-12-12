@@ -39,10 +39,6 @@ function UI.new(width, height, resources)
     return self
 end
 
-function UI.newBillboard(world, settings)
-    return require('source.engine.ui.spatial.billboard').new(world, settings)
-end
-
 function UI:invalidate()
     self.revision = self.revision + 1
 end

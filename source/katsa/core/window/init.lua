@@ -236,9 +236,9 @@ end
 
 -- Content scaling, after Godot's Window.content_scale_*: the game is laid out and drawn at its own
 -- size and shown in a window of any size. `options`: width, height (the base size; 0 = none), mode
--- ('disabled' | 'canvasItems' | 'viewport'), aspect ('ignore' | 'keep' | 'keepWidth' | 'keepHeight'
--- | 'expand'), scaleMode ('fractional' | 'integer'), factor (zoom, default 1), filter ('nearest' |
--- 'linear'). Only the given options change. katsa.graphics.getDimensions, the pointer and the
+-- ('Disabled' | 'CanvasItems' | 'Viewport'), aspect ('Ignore' | 'Keep' | 'KeepWidth' | 'KeepHeight'
+-- | 'Expand'), scaleMode ('Fractional' | 'Integer'), factor (zoom, default 1), filter ('Nearest' |
+-- 'Linear'). Only the given options change. katsa.graphics.getDimensions, the pointer and the
 -- canvases follow the content size; `getDimensions`/`getSize` stay the real window size.
 -- See contentScale.lua for what each option does.
 function Window.setContentScale(options)
@@ -384,10 +384,10 @@ function Window.setOverscan(pixels)
         platform:setContentScale({
             width = width,
             height = height,
-            mode = 'viewport',
-            aspect = 'keep',
-            scaleMode = 'integer',
-            filter = 'nearest',
+            mode = 'Viewport',
+            aspect = 'Keep',
+            scaleMode = 'Integer',
+            filter = 'Nearest',
             factor = 1,
             displayScale = true,
         })

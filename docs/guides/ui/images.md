@@ -35,9 +35,9 @@ ViewportFrame.canvasSize is UDim2 relative to resolved frame width/height:
 CanvasSize controls render/overlay pixels and hit-coordinate mapping. Positive finite
 sizes are required. GPU texture and per-world pixel budgets may reduce the allocation.
 Environment.render controls renderDensity/MSAA and memory/pixel limits.
-`contentAspect` (`ignore` by default, `keep`, `keepWidth`, `keepHeight`, `expand`), `contentScaleMode`
-(`fractional`, `integer`) and `contentFactor` fit the picture into the frame like a window's content
-scaling (see docs/guides/katsa/windows.md): `canvasSize = {0,256,0,320}` with `keep`, `integer` and
+`contentAspect` (`Ignore` by default, `Keep`, `KeepWidth`, `KeepHeight`, `Expand`), `contentScaleMode`
+(`Fractional`, `Integer`) and `contentFactor` fit the picture into the frame like a window's content
+scaling (see docs/guides/katsa/windows.md): `canvasSize = {0,256,0,320}` with `Keep`, `Integer` and
 `pixelate` gives a 256x320 pixel-art picture centred in the frame at a whole-number scale.
 Higher targets add memory and full render cost; they cannot guarantee mobile FPS.
 

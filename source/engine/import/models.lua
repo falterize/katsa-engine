@@ -113,7 +113,9 @@ local function importSettings(settings)
     return result
 end
 
+-- `world` is the World3D node or its runtime world; both create nodes the same way.
 function Models.instantiate(world, model, settings)
+    world = world._world or world
     assert(not model.root, 'A model instance is already mounted; load/copy another instance')
     settings = settings or {}
     local root = world:create('Node3D', {

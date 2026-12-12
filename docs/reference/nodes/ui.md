@@ -344,9 +344,9 @@ Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uin
 | --- | --- | --- | --- | --- |
 | `canvasSize` | udim2 | `{1, 0, 1, 0}` | — | UDim2 relative to resolved Size. Screen base uses logical pixels; World3D base uses world dimensions times canvasPixelsPerUnit. GPU limits may proportionally reduce the canvas. |
 | `autoUpdate` | boolean | `true` | — | Re-render the viewport every frame. |
-| `contentAspect` | string | `ignore` | `ignore`, `keep`, `keepWidth`, `keepHeight`, `expand` | What happens when the shape of the area differs from the base size: ignore distorts, keep adds bars, keepWidth/keepHeight keep one side and show more of the other, expand grows both. |
+| `contentAspect` | string | `Ignore` | `Ignore`, `Keep`, `KeepWidth`, `KeepHeight`, `Expand` | What happens when the shape of the area differs from the base size: ignore distorts, keep adds bars, keepWidth/keepHeight keep one side and show more of the other, expand grows both. |
 | `contentFactor` | number | `1` | 0.1…16 | Zooms the content: it sees a size divided by this value. |
-| `contentScaleMode` | string | `fractional` | `fractional`, `integer` | integer rounds the scale down so every pixel is the same size. |
+| `contentScaleMode` | string | `Fractional` | `Fractional`, `Integer` | integer rounds the scale down so every pixel is the same size. |
 | `pixelate` | boolean | — | — | Draw with nearest-neighbour sampling instead of smoothing. |
 
 Methods:
