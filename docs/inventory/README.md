@@ -20,7 +20,7 @@ the diff: a changed default or a new property is a documentation change.
 | --- | --- | --- |
 | Scene host, lifecycle, systems, modules, time | `notes/scenes.md` | done |
 | Input (InputMap, pointers, clicks) | `notes/input.md` | done (a few semantics to verify by running) |
-| UI nodes, layout, events | — | not started |
+| UI nodes, layout, events | `notes/ui.md` | first pass (Frame, Label, ImageRect, Slider, TextBox, CanvasGroup, ScrollFrame, layout); VideoFrame, ViewportFrame, TileMap, Shader2D, BillboardUI, SurfaceUI to do |
 | Spatial nodes, cameras, worlds | — | not started |
 | Rendering nodes, lighting, environment | — | not started |
 | Physics 2D / 3D nodes | — | not started |

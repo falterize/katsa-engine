@@ -11,9 +11,9 @@ Base chain: Node
 | enabled | boolean | true | — | — |  |  | Suspend input and material time in this UI branch; modifiers stop applying. BillboardUI retains its last canvas. Visible content remains displayed. |
 | replicated | boolean | false | — | — |  |  | NO HINT |
 | alphaMode | string | 'Inherit' | — | — | Inherit, Opaque, Mask, Blend |  | NO HINT |
-| color | userdata | userdata: 0x7faa3d6f04c8 | — | — |  |  | NO HINT |
+| color | userdata | {1, 1, 1} | — | — |  |  | NO HINT |
 | colorMap | string | '' | — | — |  |  | NO HINT |
-| emissionColor | userdata | userdata: 0x7faa3d6f0170 | — | — |  |  | NO HINT |
+| emissionColor | userdata | {1, 1, 1} | — | — |  |  | NO HINT |
 | emissionMap | string | '' | — | — |  |  | NO HINT |
 | emissionStrength | number | 0 | 0 | — |  |  | NO HINT |
 | fitMode | string | 'Stretch' | — | — | Fit, Crop, Stretch | imageMode in Decal/Atlas/XML | NO HINT |

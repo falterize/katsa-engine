@@ -11,8 +11,8 @@ Base chain: Frame → UINode → Node
 | enabled | boolean | true | — | — |  |  | Suspend input and material time in this UI branch; modifiers stop applying. BillboardUI retains its last canvas. Visible content remains displayed. |
 | replicated | boolean | false | — | — |  |  | NO HINT |
 | interactable | boolean | true | — | — |  |  | Allow mouse/touch input in this branch. False cancels captures without stopping visual material updates or modifier work. |
-| position | userdata | userdata: 0x7faa3db0bf68 | — | — |  |  | NO HINT |
-| size | userdata | userdata: 0x7faa3db0c220 | — | — |  |  | NO HINT |
+| position | userdata | {0, 0, 0, 0} | — | — |  |  | NO HINT |
+| size | userdata | {0, 0, 0, 0} | — | — |  |  | NO HINT |
 | anchorPoint | userdata | Vector2(0, 0) | — | — |  |  | NO HINT |
 | relativeTo | nil | — | — | — | XY, XX, YY |  | NO HINT |
 | positionRelativeTo | nil | — | — | — | XY, XX, YY |  | NO HINT |
@@ -26,7 +26,7 @@ Base chain: Frame → UINode → Node
 | layerGroup | string | 'Default' | — | — | Default, Player, SceneCamera |  | Named visibility group chosen from the scene matrix. Legacy internal mask: camera.layers and shadow masks test shared bits. Not a physics collision group. Example: 1, 2 or 3 (both). |
 | scrollingDirection | string | 'Y' | — | — | X, Y, XY |  | Allowed scroll axes: X, Y or XY. Changing direction resets the disabled axis. |
 | scrollingEnabled | boolean | true | — | — |  |  | Allow wheel and pointer scrolling and show scrollbars. Programmatic CanvasPosition remains available. |
-| canvasSize | userdata | userdata: 0x7faa3ecc1ac0 | — | — |  |  | UDim2 canvas dimensions relative to the frame plus logical pixels. AutomaticCanvasSize can extend the authored minimum. |
+| canvasSize | userdata | {0, 0, 0, 0} | — | — |  |  | UDim2 canvas dimensions relative to the frame plus logical pixels. AutomaticCanvasSize can extend the authored minimum. |
 | canvasPosition | userdata | Vector2(0, 0) | — | — |  |  | Logical-pixel scroll offset, clamped to the resolved canvas and viewport. |
 | automaticCanvasSize | string | 'None' | — | — | None, X, Y, XY |  | Extend the authored canvas minimum to visible descendant bounds on None, X, Y or XY axes. |
 | absoluteCanvasSize | userdata | Vector2(0, 0) | — | — |  |  | Resolved canvas extent in logical pixels, including automatic content bounds. |

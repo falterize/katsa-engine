@@ -20,7 +20,7 @@ Base chain: Node3D → Node
 | maxDistance | number | 0 | 0 | — |  |  | Render cutoff distance from the camera in world units; 0 disables it. |
 | geometry | table | {…} | — | — |  |  | NO HINT |
 | size | userdata | Vector3(1, 1, 1) | — | — |  |  | NO HINT |
-| color | userdata | userdata: 0x7faa3d71f930 | — | — |  |  | NO HINT |
+| color | userdata | {1, 1, 1} | — | — |  |  | NO HINT |
 | lightInfluence | number | 1 | 0 | 1 |  |  | 0: unlit, the node shows its own colour and ignores lights, shadows, fog and tone mapping. 1: fully lit by the scene. Values in between blend the two. |
 | castShadow | boolean | true | — | — |  |  | Writes this node into the shadow maps as alpha tested geometry. |
 | receiveShadow | boolean | true | — | — |  |  | Shadows from other objects darken this node. It only shows when the node is lit (see its light settings). |

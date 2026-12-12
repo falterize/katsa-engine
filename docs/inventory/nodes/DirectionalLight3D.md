@@ -12,7 +12,7 @@ Base chain: Node3D → Node
 | replicated | boolean | false | — | — |  |  | NO HINT |
 | rotation | userdata | Vector3(0, 0, 0) | — | — |  |  | NO HINT |
 | layerGroup | nil | — | — | — | Default, Player, SceneCamera |  | Named visibility group chosen from the scene matrix. Legacy internal mask: camera.layers and shadow masks test shared bits. Not a physics collision group. Example: 1, 2 or 3 (both). |
-| color | userdata | userdata: 0x7faa3d6dcce0 | — | — |  |  | NO HINT |
+| color | userdata | {255, 245, 220} | — | — |  |  | NO HINT |
 | brightness | number | 1 | — | — |  |  | Nonnegative RGB multiplier. 1 preserves content brightness. Does not change alpha, emit light or generate bloom. |
 | castShadow | boolean | true | — | — |  |  | Writes this node into the shadow maps as alpha tested geometry. |
 | shadowGroup | string | 'Default' | — | — | Default, Player, SceneCamera | function | Layer group that decides which lights this node casts into and receives from. |

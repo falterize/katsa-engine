@@ -23,13 +23,13 @@ Base chain: Node3D → Node
 | offsetWorldSpace | userdata | Vector3(0, 0, 0) | — | — |  |  | BillboardUI anchor translation on world X/Y/Z axes, in world units. |
 | extentsOffset | userdata | Vector3(0, 0, 0) | — | — |  |  | Panel displacement along camera Right/Up/Forward, in half dimensions of the camera-aligned support bounds. Does not move the anchor. |
 | extentsOffsetWorldSpace | userdata | Vector3(0, 0, 0) | — | — |  |  | Panel displacement along world X/Y/Z, in half dimensions of world-aligned support bounds. Does not move the anchor. |
-| screenPosition | userdata | userdata: 0x7faa3d9b8df0 | — | — |  |  | NO HINT |
-| size | userdata | userdata: 0x7faa3da8ec70 | — | — |  |  | NO HINT |
+| screenPosition | userdata | {0, 0, 0, 0} | — | — |  |  | NO HINT |
+| size | userdata | {0, 240, 0, 120} | — | — |  |  | NO HINT |
 | anchorPoint | userdata | Vector2(0.5, 0.5) | — | — |  |  | NO HINT |
 | relativeTo | string | 'XY' | — | — | XY, XX, YY |  | NO HINT |
 | positionRelativeTo | nil | — | — | — | XY, XX, YY |  | NO HINT |
 | sizeRelativeTo | nil | — | — | — | XY, XX, YY |  | NO HINT |
-| canvasSize | userdata | userdata: 0x7faa3d754160 | — | — |  |  | UDim2 relative to resolved Size. Screen base uses logical pixels; World3D base uses world dimensions times canvasPixelsPerUnit. GPU limits may proportionally reduce the canvas. |
+| canvasSize | userdata | {0, 240, 0, 120} | — | — |  |  | UDim2 relative to resolved Size. Screen base uses logical pixels; World3D base uses world dimensions times canvasPixelsPerUnit. GPU limits may proportionally reduce the canvas. |
 | canvasPixelsPerUnit | number | 16 | — | — |  |  | Logical canvas pixels per world unit in World3D mode and Tiles. Screen mode uses logical Size pixels directly. |
 | sizeMode | string | 'Screen' | — | — | Screen, World3D |  | NO HINT |
 | debugEnabled | boolean | false | — | — |  |  | NO HINT |

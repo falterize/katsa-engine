@@ -11,8 +11,8 @@ Base chain: Node
 | enabled | boolean | true | — | — |  |  | Suspend input and material time in this UI branch; modifiers stop applying. BillboardUI retains its last canvas. Visible content remains displayed. |
 | replicated | boolean | false | — | — |  |  | NO HINT |
 | interactable | nil | — | — | — |  |  | Allow mouse/touch input in this branch. False cancels captures without stopping visual material updates or modifier work. |
-| position | userdata | userdata: 0x7faa3d902d68 | — | — |  |  | NO HINT |
-| size | userdata | userdata: 0x7faa3d903020 | — | — |  |  | NO HINT |
+| position | userdata | {0, 0, 0, 0} | — | — |  |  | NO HINT |
+| size | userdata | {0, 0, 0, 0} | — | — |  |  | NO HINT |
 | anchorPoint | userdata | Vector2(0, 0) | — | — |  |  | NO HINT |
 | relativeTo | nil | — | — | — | XY, XX, YY |  | NO HINT |
 | positionRelativeTo | nil | — | — | — | XY, XX, YY |  | NO HINT |

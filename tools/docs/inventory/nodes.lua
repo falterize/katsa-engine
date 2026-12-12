@@ -38,6 +38,22 @@ local function show(value)
         return '{' .. table.concat(parts, ', ') .. '}'
     elseif kind == 'nil' then
         return '—'
+    elseif kind == 'userdata' then
+        local text = tostring(value)
+        if text:find('^userdata') then
+            -- A managed UDim2/colour vector: show its numbers.
+            local parts = {}
+            for index = 1, 4 do
+                local ok, item = pcall(function()
+                    return value[index]
+                end)
+                if ok and type(item) == 'number' then
+                    parts[#parts + 1] = tostring(item)
+                end
+            end
+            return '{' .. table.concat(parts, ', ') .. '}'
+        end
+        return text
     end
     return tostring(value)
 end

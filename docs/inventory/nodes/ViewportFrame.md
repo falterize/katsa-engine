@@ -11,8 +11,8 @@ Base chain: Frame → UINode → Node
 | enabled | boolean | true | — | — |  |  | Suspend input and material time in this UI branch; modifiers stop applying. BillboardUI retains its last canvas. Visible content remains displayed. |
 | replicated | boolean | false | — | — |  |  | NO HINT |
 | interactable | boolean | true | — | — |  |  | Allow mouse/touch input in this branch. False cancels captures without stopping visual material updates or modifier work. |
-| position | userdata | userdata: 0x7faa3d6789f8 | — | — |  |  | NO HINT |
-| size | userdata | userdata: 0x7faa3d678678 | — | — |  |  | NO HINT |
+| position | userdata | {0, 0, 0, 0} | — | — |  |  | NO HINT |
+| size | userdata | {0, 0, 0, 0} | — | — |  |  | NO HINT |
 | anchorPoint | userdata | Vector2(0, 0) | — | — |  |  | NO HINT |
 | relativeTo | nil | — | — | — | XY, XX, YY |  | NO HINT |
 | positionRelativeTo | nil | — | — | — | XY, XX, YY |  | NO HINT |
@@ -24,7 +24,7 @@ Base chain: Frame → UINode → Node
 | clipMode | nil | — | — | — | Inherit, Ignore |  | Inherit keeps the clips of the ancestors; Ignore drops them (a popup that may leave its containers) but never leaves a ScrollFrame window. The node can still clip its own descendants with clip. |
 | layoutStatus | nil | — | — | — |  |  | NO HINT |
 | layerGroup | string | 'Default' | — | — | Default, Player, SceneCamera |  | Named visibility group chosen from the scene matrix. Legacy internal mask: camera.layers and shadow masks test shared bits. Not a physics collision group. Example: 1, 2 or 3 (both). |
-| canvasSize | userdata | userdata: 0x7faa3d677a60 | — | — |  |  | UDim2 relative to resolved Size. Screen base uses logical pixels; World3D base uses world dimensions times canvasPixelsPerUnit. GPU limits may proportionally reduce the canvas. |
+| canvasSize | userdata | {1, 0, 1, 0} | — | — |  |  | UDim2 relative to resolved Size. Screen base uses logical pixels; World3D base uses world dimensions times canvasPixelsPerUnit. GPU limits may proportionally reduce the canvas. |
 | autoUpdate | boolean | true | — | — |  |  | NO HINT |
 | contentAspect | string | 'Ignore' | — | — | Ignore, Keep, KeepWidth, KeepHeight, Expand |  | What happens when the shape of the area differs from the base size: Ignore distorts, Keep adds bars, KeepWidth/KeepHeight keep one side and show more of the other, Expand grows both. |
 | contentFactor | number | 1 | 0.1 | 16 |  |  | Zooms the content: it sees a size divided by this value. |
