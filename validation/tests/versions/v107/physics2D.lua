@@ -48,7 +48,7 @@ end
 
 function Tests:motion()
     local meter = katsa.physics.getMeter()
-    local world, ui, physics, body, release = self:environment({ gravity = { 0, 640 }, units = 64 })
+    local world, ui, physics, body, release = self:environment({ gravity = { 0, 640 }, unitsPerMeter = 64 })
     local floor = body(200, 300, 'Static', { shape = 'Box', size = { 500, 20 } })
     local ball = body(200, 0, 'Dynamic', { shape = 'Circle', radius = 10 })
     local enters = 0

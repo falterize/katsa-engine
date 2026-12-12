@@ -175,7 +175,7 @@ Base class and inherited properties: [Node](core.md#node).
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
 | `currentCamera` | node | — | — | The camera that renders this world. |
-| `gravity` | number | `627.84` | 0… | Acceleration magnitude in world units per second squared. |
+| `gravity` | number | `9.81` | 0… | Acceleration magnitude in world units per second squared. |
 | `gravityDirection` | vector2 | `{0, -1}` | — | World-space direction; normalized by the solver. Zero disables gravity. |
 | `layerGroup` | string | `Default` | `Default`, `Player`, `SceneCamera` | Named visibility group chosen from the scene matrix. Legacy internal mask: camera.layers and shadow masks test shared bits. Not a physics collision group. Example: 1, 2 or 3 (both). |
 | `timeScale` | number | `1` | 0…100 | Speed of this world clock, 1 is real time, 0 pauses (range 0..100). |

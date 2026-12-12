@@ -38,7 +38,7 @@ end
 function Gravity.initialize(owner, dimensions)
     owner._gravityConfigured = owner.gravity ~= nil or owner.gravityDirection ~= nil
     owner._gravityDimensions = dimensions
-    owner.gravity = owner.gravity or (dimensions == 3 and 196.2 or 627.84)
+    owner.gravity = owner.gravity or 9.81
     owner.gravityDirection = owner.gravityDirection
         or (dimensions == 3 and { 0, -1, 0 } or { 0, -1 })
 end
@@ -71,7 +71,7 @@ end
 function Gravity.bind(owner, physics)
     physics._gravityOwner = owner
     local dimensions = owner._gravityDimensions
-    local default = dimensions == 3 and 196.2 or 627.84
+    local default = 9.81
     local configured = owner._gravityConfigured or owner.gravity ~= default
     local direction = owner.gravityDirection
     configured = configured

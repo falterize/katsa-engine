@@ -14,9 +14,11 @@ end
 function Module.run(self)
     local Physics = require('source.engine.physics.3d')
     local metres = Physics.new({ unitsPerMeter = 1 })
-    local standard = Physics.new({})
+    local standard = Physics.new({ unitsPerMeter = 20 })
     self:check(
-        math.abs(metres.gravity[2] + 9.81) < 1e-6 and math.abs(standard.gravity[2] + 196.2) < 1e-6,
+        math.abs(metres.gravity[2] + 9.81) < 1e-6
+            and math.abs(standard.gravity[2] + 196.2) < 1e-6
+            and math.abs(Physics.new({}).gravity[2] + 9.81) < 1e-6,
         'The default 3D gravity follows unitsPerMeter'
     )
     metres:release()

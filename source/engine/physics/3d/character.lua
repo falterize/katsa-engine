@@ -18,19 +18,22 @@ function Character.new(body, camera, settings)
         autoSleep = false,
         friction = settings.friction or 0.2,
     })
+    -- The defaults are in metres (a 1.6 m tall person walking at 3.25 m/s); `units` turns them
+    -- into world units of this physics world.
+    local units = body.space.units or 1
     return setmetatable({
         body = body,
         camera = camera,
-        speed = settings.speed or 65,
-        jumpSpeed = settings.jumpSpeed or 100,
-        radius = settings.radius or 8,
-        height = settings.height or 32,
-        acceleration = settings.acceleration or 650,
-        airAcceleration = settings.airAcceleration or 220,
+        speed = settings.speed or 3.25 * units,
+        jumpSpeed = settings.jumpSpeed or 5 * units,
+        radius = settings.radius or 0.4 * units,
+        height = settings.height or 1.6 * units,
+        acceleration = settings.acceleration or 32.5 * units,
+        airAcceleration = settings.airAcceleration or 11 * units,
         maxSlopeAngle = settings.maxSlopeAngle or 50,
         coyoteTime = settings.coyoteTime or 0.1,
         jumpBuffer = settings.jumpBuffer or 0.12,
-        groundTolerance = settings.groundTolerance or 3,
+        groundTolerance = settings.groundTolerance or 0.15 * units,
         moveX = 0,
         moveZ = 0,
         velocity = {},

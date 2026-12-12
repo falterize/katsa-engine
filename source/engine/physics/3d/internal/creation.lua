@@ -12,9 +12,9 @@ function Creation.install(Physics, Body3D)
     function Physics.new(settings)
         settings = settings or {}
         local backendName, driver, backendFallback = Physics.backends.resolve(settings.backend)
-        local units = settings.unitsPerMeter or 20
+        local units = settings.unitsPerMeter or 1
         valid(units, 'physics.unitsPerMeter', 0.001)
-        -- Earth gravity in world units: 196.2 at the default 20 units per metre, 9.81 in metres.
+        -- Earth gravity in world units: 9.81 at the default of 1 unit per metre, 196.2 at 20.
         local gravity = require('source.engine.world.simulation.gravity').options(
             settings,
             3,
