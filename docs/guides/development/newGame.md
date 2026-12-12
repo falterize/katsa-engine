@@ -61,8 +61,8 @@ sky and shadows. It is made of nodes only (`Body3D` with `Collider3D` and `Mesh3
 Read it in this order: `main.lua` (only starts things), `scripts/game.lua` (one frame),
 `scripts/level.lua` (the world), `scripts/player.lua` (the character). The actions it reads
 (`moveLeft`, `moveRight`, `moveForward`, `moveBack`, `jump`) are declared in the scene's `conf.lua`;
-rebind them there. Physics runs in metres (`unitsPerMeter = 1`, `gravity = 9.81`); the engine
-default is 20 units per metre with a gravity of 196.2, so set both together when you change one.
+rebind them there. Physics runs in metres (`unitsPerMeter = 1`). The default gravity follows the scale: 9.81 units/s²
+at 1 unit per metre, 196.2 at the engine default of 20 units per metre.
 
 A scene is always updated; its `main.lua` reads `scene.focused` to skip the work that should wait while the window is unfocused or minimised, and keeps a hosted server running (see [Window focus](focus.md)).
 

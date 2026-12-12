@@ -152,8 +152,8 @@ settings in Workspace. Node3D retains its grouping transforms.
 
 Both world types expose scalar `gravity` / `Gravity` and vector
 `gravityDirection` / `GravityDirection`. Magnitude is acceleration in world units/s^2.
-World3D defaults to 196.2 in direction `{ 0, -1, 0 }`; World2D defaults to 627.84
-in direction `{ 0, -1 }` (9.81 times the default units per meter).
+World3D defaults to 9.81 times its `unitsPerMeter` (196.2 at the default 20) in direction
+`{ 0, -1, 0 }`; World2D defaults to 627.84 in direction `{ 0, -1 }` (9.81 times its default 64).
 Directions are normalized for simulation; a zero direction or magnitude disables gravity.
 
 ```lua

@@ -12,6 +12,16 @@ local function middle()
 end
 
 function Module.run(self)
+    local Physics = require('source.engine.physics.3d')
+    local metres = Physics.new({ unitsPerMeter = 1 })
+    local standard = Physics.new({})
+    self:check(
+        math.abs(metres.gravity[2] + 9.81) < 1e-6 and math.abs(standard.gravity[2] + 196.2) < 1e-6,
+        'The default 3D gravity follows unitsPerMeter'
+    )
+    metres:release()
+    standard:release()
+
     local ok, err = xpcall(middle, Traceback.handler)
     self:check(
         not ok and err:find('probe failure', 1, true) and err:find('deep', 1, true),

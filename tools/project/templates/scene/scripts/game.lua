@@ -4,7 +4,7 @@ Game.__index = Game
 
 function Game.create(scene, context)
     local world = scene.root:find('World3D')
-    scene:createPhysics3D({ unitsPerMeter = 1, gravity = 9.81, interpolate = true })
+    scene:createPhysics3D({ unitsPerMeter = 1, interpolate = true })
     world.physics = scene.physics3D
 
     local self = setmetatable({ scene = scene, world = world }, Game)
