@@ -1,4 +1,3 @@
-local Clone = require('source.engine.nodes.core.clone')
 local Node = require('source.engine.nodes')
 local Ref = require('./describe').Ref
 local Resource = require('./resource')
@@ -39,33 +38,9 @@ local function plain(properties)
     return result, deferred
 end
 
--- A world keeps its meshes in one registry by name, so a mesh is created under a free name and
--- then shown under its own: the paths inside every copy stay the same.
-local function registryName(world, className, name)
-    if name and Node.getClass(className, world)._types.Mesh3D then
-        return Clone.uniqueName(world, name)
-    end
-    return name
-end
-
--- The meshes of an imported model are named after its root while it is imported; the root is
--- named apart from the other instances for that moment only (the node keeps its own name).
-local function importName(world, name)
-    local used = world._packedModelNames or {}
-    world._packedModelNames = used
-    used[name] = (used[name] or 0) + 1
-    return used[name] == 1 and name or (name .. '_' .. used[name])
-end
-
--- Some classes create required children themselves (the UI of a BillboardUI, an Environment inside
--- a World); the copy of such a child is not created again but takes the packed properties.
--- Creates a node whose name may repeat (see registryName); returns it.
+-- Creates a node of the template (names may repeat between copies); returns it.
 function Build.create(world, className, properties, parent)
-    local name = properties.name
-    properties.name = registryName(world, className, name)
-    local node = world:create(className, properties, parent)
-    node.name = name or node.name
-    return node
+    return world:create(className, properties, parent)
 end
 
 local function adopt(entry, parent, automatic)
@@ -92,7 +67,7 @@ local function createNode(world, entry, parent, automatic)
             settings[key] = value
         end
         settings.parent = parent
-        settings.name = importName(world, name)
+        settings.name = name
         local _, root =
             Models.instantiate(world, Models.load(entry.model.path, world.resources), settings)
         node = root

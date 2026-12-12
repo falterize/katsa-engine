@@ -49,8 +49,8 @@ function Clone.collect(node)
     return result
 end
 
--- Worlds register meshes and other named objects by unique name, so a copy of 'Wheel' becomes
--- 'Wheel_2' (then 'Wheel_3'...) while the original is alive. Unregistered names stay unchanged.
+-- A free name for tools that want unique names (editors): 'Wheel' becomes 'Wheel_2', 'Wheel_3'...
+-- while `world.byName` has the name. Cloning itself keeps the name: names may repeat.
 function Clone.uniqueName(world, name)
     local registry = world and world.byName
     if not registry or not name or not registry[name] then
@@ -66,7 +66,6 @@ end
 
 local function build(node, overrides, parent)
     local properties = Clone.collect(node)
-    properties.name = Clone.uniqueName(node._sceneWorld, properties.name)
     for key, value in pairs(overrides or {}) do
         -- Roblox-style capitalised names are accepted for the common identity fields.
         if key == 'Name' then

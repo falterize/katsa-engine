@@ -377,13 +377,8 @@ function PropertyWrite.install(Properties)
                 return false, 'Name cannot be empty'
             end
             if target._world and target.isA and target:isA('Mesh3D') then
-                local index = target._world.byName
-                if index[value] and index[value] ~= target then
-                    return false, 'Object name already exists'
-                end
                 local old = target._registryName or target.name
-                index[old], index[value] = nil, target
-                target._registryName = value
+                target._world:renameObject(target, value)
                 for _, board in ipairs(target._world.billboards) do
                     if board.adornee == old then
                         board.adornee = value

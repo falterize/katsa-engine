@@ -337,13 +337,39 @@ function World3D:occluded(camera, x, y, distance)
     return false
 end
 
-function World3D:removeObject(name)
-    local object = self.byName[name]
-    if object and not object.destroyed then
-        object:destroy()
+-- `byName[name]` is a convenience for the first live object with that name; names may repeat
+-- (the copies of a prefab), so address the others through their parent (`find`).
+function World3D:registerName(object, name)
+    if self.byName[name] == nil then
+        self.byName[name] = object
+    end
+    object._registryName = name
+end
+
+function World3D:unregisterName(object)
+    local name = object._registryName
+    object._registryName = nil
+    if name == nil or self.byName[name] ~= object then
         return
     end
-    if not object then
+    self.byName[name] = nil
+    for _, other in ipairs(self.objects) do
+        if other ~= object and other._registryName == name and not other.destroyed then
+            self.byName[name] = other
+            return
+        end
+    end
+end
+
+function World3D:renameObject(object, name)
+    self:unregisterName(object)
+    object.name = name
+    self:registerName(object, name)
+end
+
+function World3D:removeObject(object)
+    if not object.destroyed then
+        object:destroy()
         return
     end
     for i, o in ipairs(self.objects) do
@@ -352,7 +378,7 @@ function World3D:removeObject(name)
             break
         end
     end
-    self.byName[name] = nil
+    self:unregisterName(object)
 end
 
 function World3D:removeLight(light)

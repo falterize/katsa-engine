@@ -44,12 +44,16 @@ function Module.run(self)
             Resources.new(require('validation.tests.fixtures.manifest')),
             require('source.engine.graphics.lighting.defaults').create()
         )
-    world:create('Mesh3D', { name = 'Ball', shape = 'Sphere' })
-    local created, message = pcall(world.create, world, 'Mesh3D', { name = 'Ball' })
+    local first = world:create('Mesh3D', { name = 'Ball', shape = 'Sphere' })
+    local second = world:create('Mesh3D', { name = 'Ball' })
     self:check(
-        not created and message:find('"Ball" is already used by Mesh3D "Ball"', 1, true),
-        'A duplicate object name names both objects'
+        world.byName.Ball == first and first ~= second,
+        'Names may repeat; byName holds the first object with the name'
     )
+    first:destroy()
+    self:check(world.byName.Ball == second, 'byName moves to the next object when the first goes')
+    second:destroy()
+    self:check(world.byName.Ball == nil, 'byName forgets the last destroyed object')
 
     local capsule = world:create('Mesh3D', { name = 'Pill', shape = 'Capsule' })
     self:check(

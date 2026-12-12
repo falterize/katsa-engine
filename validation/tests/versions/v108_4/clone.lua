@@ -29,8 +29,8 @@ function Module.run(self)
     )
     self:check(copy.size[3] == 4 and copy.color[1] == 200, 'clone copies size and color')
     self:check(
-        #copy.children == 2 and copy:find('Wheel_2') and copy:find('Wheel_2') ~= wheel,
-        'clone copies descendants as new nodes with unique names'
+        #copy.children == 2 and copy:find('Wheel') and copy:find('Wheel') ~= wheel,
+        'clone copies descendants as new nodes and keeps their names'
     )
     self:check(copy:find('Lamp').range == 12, 'clone copies descendant properties')
 
