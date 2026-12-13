@@ -22,18 +22,19 @@ local function fixture(manager, backend)
     local resources = manager.resources:scope()
     local world = require('source.engine.world.world').new(resources)
     world.physics =
-        require('source.engine.physics.3d').new({ backend = backend, interpolate = true })
+        require('source.engine.physics.3d').new({ backend = backend, interpolate = true, gravity = 196.2 })
     return world, resources
 end
 
 local function body(w, name, position, kind, shape)
-    return w:create('Body3D', {
+    local node = w:create('Body3D', {
         name = name,
         position = position,
         size = { 20, 20, 20 },
         bodyType = kind or 'Dynamic',
-        collider = shape or { shape = 'Box', size = { 20, 20, 20 } },
     })
+    node:addCollider(shape or { shape = 'Box', size = { 20, 20, 20 } })
+    return node
 end
 
 local function step(w, count)
@@ -94,7 +95,7 @@ function T:backend(name)
         name .. ': rebuilt collider is visible to ray immediately'
     )
     local sensor = body(w, 'Sensor', { 70, 30, 0 }, 'Static')
-    sensor.physics:set({ isTrigger = true })
+    sensor:getCollider().isTrigger = true
     local target = body(w, 'Target', { 70, 30, 0 }, 'Static')
     local enters, exits = 0, 0
     sensor:connect('triggerEnter', function()
@@ -123,7 +124,7 @@ function T:backend(name)
     self:check(not locked.physics.raw:isSleeping(), name .. ': explicit wake')
     local ghost = body(w, 'Ghost', { 120, 80, 0 })
     p:setGroupsCollidable('Ghosts', 'Default', false)
-    ghost.physics:set({ collisionGroup = 'Ghosts' })
+    ghost:getCollider().collisionGroup = 'Ghosts'
     step(w, 100)
     self:check(
         ghost.position[2] < -20,
@@ -191,7 +192,8 @@ function T:backend(name)
             or class == 'RagdollConstraint3D'
         then
             b.physics:set({ gravityScale = 0 })
-            joint.motorSpeed, joint.motorForce = 30, 100
+            -- A 20-unit box is heavy at the default density, so the motor needs a large force.
+            joint.motorSpeed, joint.motorForce = 30, 3e5
             step(w, 12)
             local linear = class == 'SliderConstraint3D'
             local v = linear and b.physics:getVelocity() or b.physics.raw:getAngularVelocity()
