@@ -3,6 +3,7 @@
 Per-version notes. Test results and logs for each release live in Git history and tags.
 
 ## v109.2 (source restructure, breaking)
+- `node:connect` warns once when a signal name is a near miss of an engine signal (`'clicked'` for `click`, `'Started'` for `started`); custom names are accepted silently. Particle emitters have their own `enabled` hint.
 - Old validation suites were repaired so that real regressions show: about forty stale suites (v47 to v106.3, structure runtime) now follow the current API, and the full pass/fail list is green.
 - Fixes found on the way: Decal3D renders with `imageMode` (default fit mode Stretch); renaming a 3D collision group updates the `Collider3D` children; a Shader2D now flushes the UI batch before taking its snapshot (it used to capture an empty frame); an empty scrollable clip culls its children like any other clip.
 - UI nodes are created one way: `ui:create(className, properties, parent)`. The wrappers `container`, `text`, `image`, `video`, `slider`, `scroll` and `canvasGroup` are removed (examples, tests, docs and fixture archives updated); `create` without a parent adds the node to the root of the world. `Loader.create` no longer accepts the legacy `main.new` + `buildUI` scenes: `main.lua` must export `create(scene, context)`. `physicsMixed` uses `Systems.discover`. `enabled` has its own inspector/reference text for lights, colliders, bodies, constraints, sounds, sound effects, audio listeners and Shader3D.

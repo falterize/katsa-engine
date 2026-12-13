@@ -3,6 +3,30 @@ local pairs = require('../../math.array').pairs
 
 local Signals = {}
 
+-- Signal names the engine emits itself. A custom signal may use any other name; this list only
+-- lets `connect` spot a near miss (wrong case, a past tense such as 'clicked').
+local engineNames, byLower = {}, {}
+for name in
+    ([[afterRender afterUI afterUpdate arrived attributeChanged beforeUI beforeUpdate broken cancel
+    changed click closeRequested closed completed created descendantAdded exit finished focusLost
+    focused linkReached looped marker opened parentChanged pathFailed press propertyChanged
+    ready release resized resumed started stateChanged stopped submitted textChanged triggerEnter
+    triggerExit]]):gmatch('%a+')
+do
+    engineNames[name] = true
+    byLower[name:lower()] = name
+end
+local warned = {}
+
+-- The engine name `event` probably meant, or nil when it is a valid or a custom name.
+function Signals.suggest(event)
+    if engineNames[event] then
+        return nil
+    end
+    local lower = event:lower()
+    return byLower[lower] or byLower[lower:gsub('ed$', ''):gsub('d$', '')]
+end
+
 local function compact(list)
     local write = 1
     for _, connection in ipairs(list) do
@@ -22,6 +46,17 @@ function Signals.connect(self, event, callback)
         type(event) == 'string' and type(callback) == 'function',
         'Events require a name and callback'
     )
+    local suggestion = not warned[event] and Signals.suggest(event)
+    if suggestion then
+        warned[event] = true
+        katsa.log.warn(
+            ("%s: the engine has no signal '%s'; did you mean '%s'?"):format(
+                tostring(self.name or self.className),
+                event,
+                suggestion
+            )
+        )
+    end
     self._signals = self._signals or {}
     local list = self._signals[event]
     if not list then

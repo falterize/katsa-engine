@@ -22,9 +22,13 @@ return {
         width1 = 'Beam width at attachment1, in world units.',
     },
     ParticleEmitter2D = {
+        enabled = 'Off here or on any ancestor: no new particles; disabledBehavior decides '
+            .. 'whether the living ones finish or are cleared.',
         adornee = 'Optional emission support in the same World2D; ownership follows Parent.',
     },
     ParticleEmitter3D = {
+        enabled = 'Off here or on any ancestor: no new particles; disabledBehavior decides '
+            .. 'whether the living ones finish or are cleared.',
         adornee = 'Independent emission support. None uses spatial Parent. Ownership and '
             .. 'cleanup still follow Parent.',
         attractionPoint = 'World-space target position, independent of emitter/parent rotation.',
