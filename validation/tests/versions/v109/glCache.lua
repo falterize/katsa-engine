@@ -50,6 +50,17 @@ vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) {
         local wr = canvas:newImageData():getPixel(4, 4)
         local err = require('source.katsa.graphics.gl.core').gl.glGetError()
         note = ' default shader red=' .. wr .. ' glError=' .. tostring(err)
+        local plain = katsa.graphics.newShader(
+            'vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) { return vec4(0.0, 1.0, 0.0, 1.0); }'
+        )
+        katsa.graphics.setCanvas(canvas)
+        katsa.graphics.clear(0, 0, 0, 1)
+        katsa.graphics.setShader(plain)
+        katsa.graphics.rectangle('fill', 0, 0, 8, 8)
+        katsa.graphics.setShader()
+        katsa.graphics.setCanvas()
+        local _, constantGreen = canvas:newImageData():getPixel(4, 4)
+        note = note .. ' constant shader green=' .. constantGreen
     end
     self:check(
         g > 0.9 and r < 0.1,
