@@ -100,7 +100,7 @@ Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uin
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
 | `scrollingDirection` | string | `Y` | `X`, `Y`, `XY` | Allowed scroll axes: X, Y or XY. Changing direction resets the disabled axis. |
-| `scrollingEnabled` | boolean | `true` | — | Allow wheel and pointer scrolling and show scrollbars. Programmatic CanvasPosition remains available. |
+| `scrollingEnabled` | boolean | `true` | — | Allow wheel and pointer scrolling and show scrollbars. Programmatic canvasPosition remains available. |
 | `canvasSize` | udim2 | `{0, 0, 0, 0}` | — | UDim2 canvas dimensions relative to the frame plus logical pixels. AutomaticCanvasSize can extend the authored minimum. |
 | `canvasPosition` | vector2 | `{0, 0}` | — | Logical-pixel scroll offset, clamped to the resolved canvas and viewport. |
 | `automaticCanvasSize` | string | `None` | `None`, `X`, `Y`, `XY` | Extend the authored canvas minimum to visible descendant bounds on None, X, Y or XY axes. |

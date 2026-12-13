@@ -1,20 +1,43 @@
 # Workspace editor
 
-Open the side tab or press F2. Opening and closing use real time, take 0.25 seconds and can reverse during motion. World3D, the scene's World2D/CanvasGroup hierarchy, BillboardUI children and Lighting settings are visible. The editor's own CanvasGroup is excluded. Branches collapse; both panes support touch scrolling and mouse wheels.
+The Workspace is the engine's runtime inspector: a drawer with the live node tree and the properties of the
+selected node. It is a debugging tool, not a scene editor: changes last until the scene ends, source files are
+never rewritten, and there is no undo stack or scene serialization (a scene that wants those builds them, as the
+`levelEditor` example does, see [Level editor](../development/levelEditor.md)).
 
-Select a node to inspect its supported public properties. Boolean buttons toggle directly. Scalar, string and vector-component buttons open an input field. Apply/Enter commits; Cancel/Escape cancels. Android requests the native text keyboard. Camera3D movement is suspended during text entry. Validation rejects non-finite numbers, invalid ranges and conflicting mesh names. Renames update World3D.byName and BillboardUI adornee references. Position/rotation edits teleport rigid bodies through the physics backend.
+## Opening it
 
-Local shadows switches the sun off and enables local mapping. New local lights cast by default; explicit castShadow=false remains opt-out. Lighting settings and light flags can also be edited separately.
+Open the side tab or press **F2**. Opening and closing use real time, take 0.25 seconds and can reverse in the
+middle of the motion. The tree shows the `World3D`, the scene's `World2D` with its `CanvasGroup` hierarchy,
+`BillboardUI` children and the Lighting settings; the editor's own `CanvasGroup` is left out. Branches
+collapse, and both panes scroll by touch and mouse wheel.
 
-Changes are runtime-only. Source Lua files are not rewritten. Physics collider resizing requires rebuilding the body and is rejected by the property editor. World3D retains the fixed physical coordinate system. Script-driven transforms can be overwritten by their owning controller or animation. GPU objects, callbacks and caches are not editable.
+## Editing properties
 
-UIStroke/UICorner length editors display Scale/Offset; UDim2 displays two pairs.
-Ramp supports live stop alpha/RGB/HEX edits, deep Cancel, Add and Remove.
-Image/Decal mode controls conditionally reveal applicable settings without erasing
-inactive values. User types registered in a World3D supply propertySchema descriptors
-to the same inspector. New Button3D nodes expose radius, enabled and explicit
-positionSource. Parent remains read-only; Adornee and positionSource have node pickers.
-The drawer is a debugging tool: no source rewriting, undo stack or scene serialization.
+Select a node to see its public properties, grouped by the inspector schema. Boolean buttons toggle directly.
+Number, string and vector-component buttons open an input field: **Apply** or Enter commits, **Cancel** or
+Escape drops the edit. On Android the native keyboard opens, and `Camera3D` movement is suspended while you type.
+Validation rejects non-finite numbers, ranges outside the property's limits and conflicting mesh names.
+
+- `UICorner` and `UIStroke` lengths display Scale and Offset; a `UDim2` shows two pairs.
+- A `Ramp` edits stops live (alpha, RGB or HEX), with Add, Remove and a deep Cancel.
+- Image and decal mode controls reveal only the settings that apply and keep the inactive values.
+- Node-reference properties (`Adornee`, `positionSource`, constraint attachments) have node pickers; `Parent`
+  is read-only. `Button3D` nodes expose `radius`, `enabled` and `positionSource`.
+- Custom node classes registered in a world supply `propertySchema` descriptors to the same inspector
+  ([Plugins](../development/plugins.md), [Node authoring](../development/nodeAuthoring.md)).
+- Renames update `World3D.byName` and `BillboardUI` adornee references. Position and rotation edits teleport
+  rigid bodies through the physics backend.
+
+**Local shadows** switches the sun off and enables local shadow mapping. New local lights cast shadows by
+default; an explicit `castShadow = false` stays off. Lighting settings and light flags can also be edited alone.
+
+## What it cannot change
+
+- Collider size and scale of a live body: they need a rebuild, so the property editor rejects them.
+- `World3D` keeps its fixed physical coordinate system; its transform fields are not shown.
+- A value driven by a script, controller or animation is overwritten by its owner on the next frame.
+- GPU objects, callbacks and caches are not editable.
 
 <!-- book:nav -->
 ---

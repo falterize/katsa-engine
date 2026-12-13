@@ -151,7 +151,7 @@ manager:pop()                      -- back to the scene below
 
     Импорт моделей, проигрывание и смешивание анимаций, обратная кинематика.
 
-    [Модели, непрозрачность и материалы поверхности](guides/import/models.md)  
+    [Импорт моделей](guides/import/models.md)  
     [Иерархические модели и скелетная анимация](guides/import/hierarchy.md)  
     [Blend shapes (Shape Keys Blender)](guides/import/blendShapes.md)  
 

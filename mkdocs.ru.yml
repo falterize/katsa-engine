@@ -160,12 +160,12 @@ nav:
         - 'Инстансинг': guides/rendering/instancing.md
     - 'Модели и анимация':
       - 'Модели':
-        - 'Модели, непрозрачность и материалы поверхности': guides/import/models.md
+        - 'Импорт моделей': guides/import/models.md
         - 'Иерархические модели и скелетная анимация': guides/import/hierarchy.md
         - 'Blend shapes (Shape Keys Blender)': guides/import/blendShapes.md
         - 'Лимиты скина меша': guides/rendering/skinLimits.md
       - 'Анимация':
-        - 'Playing и Enabled': guides/animation/playback.md
+        - 'Playing и enabled': guides/animation/playback.md
         - 'AnimationTree и ретаргетинг': guides/animation/animationTree.md
         - 'Ramp и Tween': guides/animation/rampTween.md
         - 'Сглаживание состояния по тактам': guides/animation/stepValue.md

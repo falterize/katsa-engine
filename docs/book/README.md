@@ -72,11 +72,11 @@ Cameras, lights, shadows, shaders, surfaces and render quality.
 
 Import models, play animations, blend them and solve inverse kinematics.
 
-1. [Models, opacity and surface materials](../guides/import/models.md)
+1. [Importing models](../guides/import/models.md)
 2. [Hierarchical models and skeleton animation](../guides/import/hierarchy.md)
 3. [Blend shapes (Blender Shape Keys)](../guides/import/blendShapes.md)
 4. [Mesh skin limits](../guides/rendering/skinLimits.md)
-5. [Playing and Enabled](../guides/animation/playback.md)
+5. [Playing and enabled](../guides/animation/playback.md)
 6. [AnimationTree and retargeting](../guides/animation/animationTree.md)
 7. [Ramp and Tween](../guides/animation/rampTween.md)
 8. [Smoothing per-tick state](../guides/animation/stepValue.md)

@@ -151,7 +151,7 @@ manager:pop()                      -- back to the scene below
 
     Import models, play animations, blend them and solve inverse kinematics.
 
-    [Models, opacity and surface materials](guides/import/models.md)  
+    [Importing models](guides/import/models.md)  
     [Hierarchical models and skeleton animation](guides/import/hierarchy.md)  
     [Blend shapes (Blender Shape Keys)](guides/import/blendShapes.md)  
 

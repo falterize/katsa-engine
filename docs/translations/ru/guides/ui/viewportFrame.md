@@ -1,7 +1,6 @@
 # Независимые миры и ViewportFrame
 
-Свойства используют соглашение движка lowerCamelCase. World3D.CurrentCamera также
-принимается как псевдоним currentCamera.
+Свойства используют соглашение движка lowerCamelCase.
 
 ```lua
 local ui = scene.root:find('World3D/World2D')

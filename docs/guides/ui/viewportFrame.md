@@ -1,7 +1,6 @@
 # Independent worlds and ViewportFrame
 
-Properties use the engine's lowerCamelCase convention. World3D.CurrentCamera is
-also accepted as an alias of currentCamera.
+Properties use the engine's lowerCamelCase convention.
 
 ```lua
 local ui = scene.root:find('World3D/World2D')

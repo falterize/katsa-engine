@@ -10,8 +10,7 @@ hierarchy; these settings control how mesh vertices use that skeleton.
 | `effectiveBonePaletteLimit` | Read-only | Largest palette used after accounting for indivisible triangles. |
 | `skinDrawCount` | Read-only | Draw pieces generated for this authored mesh. |
 
-The usual lower-camel-case names (`maxBoneInfluences`, `bonePaletteLimit`) and
-PascalCase aliases work in Lua. Workspace exposes the same editable limits and
+The properties are `maxBoneInfluences` and `bonePaletteLimit`, set from Lua like any other. Workspace exposes the same editable limits and
 read-only diagnostics. Invalid fractions or values outside the range are rejected.
 
 ```lua
@@ -59,5 +58,5 @@ the depth map from self-shadowing the current color-pass pose.
 ---
 **Katsa book** · chapter 5, Models and animation · page 4 of 10
 
-[← Blend shapes (Blender Shape Keys)](../import/blendShapes.md) · [Contents](../../book/README.md) · [Playing and Enabled →](../animation/playback.md)
+[← Blend shapes (Blender Shape Keys)](../import/blendShapes.md) · [Contents](../../book/README.md) · [Playing and enabled →](../animation/playback.md)
 <!-- /book:nav -->

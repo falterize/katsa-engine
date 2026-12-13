@@ -12,7 +12,7 @@ collections, so creating a Lua instance alone is not sufficient for every type.
 | --- | --- |
 | `world:registerNodeType(name, definition)` | Define a type in this world only; return its class. Cannot replace an engine class. |
 | `Node.define(name, base, registry)` | Lower-level class factory used by engine node modules; defaults to the global registry. |
-| `Node.getClass(name, context)` | Resolve aliases and look up a class; context-local types take precedence. |
+| `Node.getClass(name, context)` | Look up a class; context-local types take precedence. |
 | `world:create(name, properties, parent)` | Choose the owning service/context and parent, create/mount the node and enable custom processing when needed. |
 | `Node.instantiate(name, properties, parent, context)` | Dispatch to the class's inherited/custom mount, or fall back to Node.new. |
 | `Class.mount(context, properties, parent)` | Type-specific service constructor; return a mounted node. Context is usually World3D or a UI service, not the new instance. |

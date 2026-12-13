@@ -85,7 +85,7 @@ local keys = {
     scrollingDirection = 'Allowed scroll axes: X, Y or XY. Changing direction resets the '
         .. 'disabled axis.',
     scrollingEnabled = 'Allow wheel and pointer scrolling and show scrollbars. Programmatic '
-        .. 'CanvasPosition remains available.',
+        .. 'canvasPosition remains available.',
     screenSpaceAA = 'Screen-space anti-aliasing applied to the finished image; works with MSAA.',
     sensitivity = 'Degrees per logical pixel for Free cameras. Follow cameras use '
         .. 'followSensitivity.',

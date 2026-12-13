@@ -157,12 +157,12 @@ nav:
         - 'Instancing': guides/rendering/instancing.md
     - 'Models and animation':
       - 'Models':
-        - 'Models, opacity and surface materials': guides/import/models.md
+        - 'Importing models': guides/import/models.md
         - 'Hierarchical models and skeleton animation': guides/import/hierarchy.md
         - 'Blend shapes (Blender Shape Keys)': guides/import/blendShapes.md
         - 'Mesh skin limits': guides/rendering/skinLimits.md
       - 'Animation':
-        - 'Playing and Enabled': guides/animation/playback.md
+        - 'Playing and enabled': guides/animation/playback.md
         - 'AnimationTree and retargeting': guides/animation/animationTree.md
         - 'Ramp and Tween': guides/animation/rampTween.md
         - 'Smoothing per-tick state': guides/animation/stepValue.md

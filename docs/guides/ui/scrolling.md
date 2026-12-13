@@ -1,10 +1,9 @@
 # ScrollFrame
 
-ScrollFrame follows the engine's lowerCamelCase convention. Roblox-style aliases
-such as `ScrollingDirection`, `CanvasPosition` and `CanvasSize` are also accepted.
+ScrollFrame uses the engine's lowerCamelCase properties (`scrollingDirection`, `canvasPosition`, `canvasSize`).
 The property model is based on the
-[Roblox ScrollingFrame reference](https://create.roblox.com/docs/reference/engine/classes/ScrollingFrame),
-with the engine's existing vertical behavior kept as the default.
+[Roblox ScrollingFrame reference](https://create.roblox.com/docs/reference/engine/classes/ScrollingFrame);
+vertical scrolling is the default.
 
 ```lua
 local frame = ui:create('ScrollFrame', {
@@ -66,9 +65,9 @@ with its rows sets `list.canvasSize[4] = y`. `automaticCanvasSize = 'Y'` measure
 visible content and never goes below `canvasSize`. Scroll state is synchronized during
 layout; use `ui:layout()` before reading resolved values after an edit.
 
-`ui:scrollBy(frame, deltaY, deltaX)` preserves the old vertical argument order.
+`ui:scrollBy(frame, deltaY, deltaX)` takes the vertical delta first.
 `ui:wheel(pointerX, pointerY, wheelY, wheelX)` accepts an optional horizontal delta.
-The shared inspector exposes all new properties and direction/inset options.
+The shared inspector exposes all of these properties and the direction and inset options.
 
 This API does not implement network replication or Roblox Content objects; these are not exposed
 as nonfunctional settings. Inertia and elastic overscroll are described in the next section.
