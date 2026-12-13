@@ -9,7 +9,7 @@
 - Particles use Lua integration and optional budgeted raycasts through the selected backend. They do not have individual rigid bodies, particle-to-particle collisions or two-way impulses.
 - World-space UI projects rectangular local bounds, not arbitrary curved/skinned surfaces. FBX requires external conversion; unsupported model extensions/material features may need baking or conversion.
 
-See the [physics contract](../physics/backends.md), [model import guide](../import/modelImport.md) and [native packaging notes](../../../vendor/joltPhysics/README.md).
+See the [physics contract](../physics/backends.md), [model import guide](../import/models.md) and [native packaging notes](../../../vendor/joltPhysics/README.md).
 
 ScrollFrame supports both axes, canvas sizing, scrollbar insets, inertia and elastic overscroll (see [scrolling](../ui/scrolling.md)). It does not implement Roblox network/Content objects. Disabled axes clamp to zero; wheel and drag input stop when scrollingEnabled is false.
 

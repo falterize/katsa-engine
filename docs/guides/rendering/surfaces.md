@@ -93,7 +93,7 @@ world:create('Decal3D', {
     name = 'Litter',
     face = 'Top',
     image = 'assets/textures/ui/litter.png',
-    mode = 'Decal',
+    imageMode = 'Decal',
     lightInfluence = 1,
     transparency = 0,
 }, tile)

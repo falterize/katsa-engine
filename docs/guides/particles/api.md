@@ -97,7 +97,7 @@ Particles sort back-to-front within an emitter. Emitters join the engine transpa
 queue by emitter-origin depth alongside meshes/world UI. Intersecting emitters or
 large transparent meshes can therefore still have ordering artifacts; this is not
 order-independent transparency or a global per-triangle/per-particle sort. Particles
-support lighting and optional shadows in v70; see [particle rendering](../rendering/particlesShadows.md). Soft depth intersections/distortion are future effects.
+can be lit and can cast and receive shadows ([lighting, shadows and collisions](collisionsLighting.md)). Soft depth intersections and distortion are not implemented.
 
 ## Collision, budgets and lifetime
 
