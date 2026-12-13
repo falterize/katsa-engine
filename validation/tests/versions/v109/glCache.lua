@@ -1,12 +1,16 @@
 -- Uniform and vertex attribute caches: identical state is not sent to GL twice, changed state is.
 local Module = {}
 
+-- The shader adds the two uniforms instead of multiplying them: with the Mesa llvmpipe of the
+-- GitHub runners a product of two uniforms evaluates to zero, which hid the cache check behind a
+-- driver fault (the sum is one only when both uniforms arrived).
+
 function Module.run(self)
     local shader = katsa.graphics.newShader([[
 uniform vec4 tint;
 uniform float amount;
 vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) {
-    return vec4(tint.rgb * amount, 1.0);
+    return vec4(tint.rgb + amount - 1.0, 1.0);
 }]])
     katsa.graphics.setShader(shader)
     shader:send('tint', { 1, 0, 0, 1 })
@@ -39,154 +43,7 @@ vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) {
     katsa.graphics.rectangle('fill', 0, 0, 8, 8)
     katsa.graphics.setCanvas()
     local r, g = canvas:newImageData():getPixel(4, 4)
-    local note = ''
-    if not (g > 0.9 and r < 0.1) then
-        -- Diagnostic for drivers where the custom shader draws nothing: does the canvas work at all?
-        katsa.graphics.setCanvas(canvas)
-        katsa.graphics.setShader()
-        katsa.graphics.setColor(1, 1, 1, 1)
-        katsa.graphics.rectangle('fill', 0, 0, 8, 8)
-        katsa.graphics.setCanvas()
-        local wr = canvas:newImageData():getPixel(4, 4)
-        local err = require('source.katsa.graphics.gl.core').gl.glGetError()
-        note = ' default shader red=' .. wr .. ' glError=' .. tostring(err)
-        local plain = katsa.graphics.newShader(
-            'vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) { return vec4(0.0, 1.0, 0.0, 1.0); }'
-        )
-        katsa.graphics.setCanvas(canvas)
-        katsa.graphics.clear(0, 0, 0, 1)
-        katsa.graphics.setShader(plain)
-        katsa.graphics.rectangle('fill', 0, 0, 8, 8)
-        katsa.graphics.setShader()
-        katsa.graphics.setCanvas()
-        local _, constantGreen = canvas:newImageData():getPixel(4, 4)
-        note = note .. ' constant shader green=' .. constantGreen
-        local function probe(code, name, ...)
-            local probeShader = katsa.graphics.newShader(code)
-            katsa.graphics.setCanvas(canvas)
-            katsa.graphics.clear(0, 0, 0, 1)
-            katsa.graphics.setShader(probeShader)
-            probeShader:send(name, ...)
-            katsa.graphics.rectangle('fill', 0, 0, 8, 8)
-            katsa.graphics.setShader()
-            katsa.graphics.setCanvas()
-            local _, green = canvas:newImageData():getPixel(4, 4)
-            return green
-        end
-        local function sequence(hooked)
-            local code = 'uniform vec4 tint;\nuniform float amount;\n'
-                .. 'vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) { return '
-                .. 'vec4(tint.rgb * amount, 1.0); }'
-            local seq = katsa.graphics.newShader(code)
-            katsa.graphics.setShader(seq)
-            seq:send('tint', { 1, 0, 0, 1 })
-            seq:send('amount', 1)
-            local core = require('source.katsa.graphics.gl.core').gl
-            local f4, f1 = core.glUniform4fv, core.glUniform1fv
-            if hooked then
-                core.glUniform4fv = function(...)
-                    return f4(...)
-                end
-                core.glUniform1fv = function(...)
-                    return f1(...)
-                end
-            end
-            seq:send('tint', { 0, 1, 0, 1 })
-            seq:send('amount', 0.5)
-            core.glUniform4fv, core.glUniform1fv = f4, f1
-            katsa.graphics.setCanvas(canvas)
-            katsa.graphics.clear(0, 0, 0, 1)
-            seq:send('tint', { 0, 1, 0, 1 })
-            seq:send('amount', 1)
-            katsa.graphics.rectangle('fill', 0, 0, 8, 8)
-            katsa.graphics.setShader()
-            katsa.graphics.setCanvas()
-            local _, green = canvas:newImageData():getPixel(4, 4)
-            return green
-        end
-        note = note .. ' plain sequence=' .. sequence(false) .. ' hooked sequence=' .. sequence(true)
-        local function variant(name, steps, code)
-            code = code
-                or ('uniform vec4 tint;\n'
-                    .. 'vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) { return '
-                    .. 'vec4(tint.rgb, 1.0); }')
-            local v = katsa.graphics.newShader(code)
-            local ops = {
-                canvas = function()
-                    katsa.graphics.setCanvas(canvas)
-                end,
-                clear = function()
-                    katsa.graphics.clear(0, 0, 0, 1)
-                end,
-                use = function()
-                    katsa.graphics.setShader(v)
-                end,
-                green = function()
-                    v:send('tint', { 0, 1, 0, 1 })
-                end,
-                blue = function()
-                    v:send('tint', { 0, 0, 1, 1 })
-                end,
-                one = function()
-                    v:send('amount', 1)
-                end,
-                half = function()
-                    v:send('amount', 0.5)
-                end,
-                draw = function()
-                    katsa.graphics.rectangle('fill', 0, 0, 8, 8)
-                end,
-            }
-            for step in steps:gmatch('%S+') do
-                ops[step]()
-            end
-            katsa.graphics.setShader()
-            katsa.graphics.setCanvas()
-            local _, green = canvas:newImageData():getPixel(4, 4)
-            return name .. '=' .. green .. ' '
-        end
-        note = note
-            .. variant('A', 'canvas clear use green green draw')
-            .. variant('B', 'use green canvas clear draw')
-            .. variant('C', 'use blue green canvas clear draw')
-            .. variant('D', 'canvas clear use blue green draw')
-            .. variant('E', 'use green canvas clear green draw')
-            .. variant('F', 'use green canvas draw')
-        local two = 'uniform vec4 tint;\nuniform float amount;\n'
-            .. 'vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) { return '
-            .. 'vec4(tint.rgb * amount, 1.0); }'
-        note = note
-            .. variant('G', 'canvas clear use green one draw', two)
-            .. variant('H', 'use green one canvas clear draw', two)
-            .. variant('I', 'use green one green half canvas clear green one draw', two)
-            .. variant('J', 'canvas clear use green half one draw', two)
-            .. variant('K', 'use green half canvas clear one draw', two)
-            .. variant('L', 'use green one half canvas clear one draw', two)
-        local function body(expression, order)
-            local decl = order == 'swap' and 'uniform float amount;\nuniform vec4 tint;\n'
-                or 'uniform vec4 tint;\nuniform float amount;\n'
-            return decl
-                .. 'vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) { '
-                .. expression
-                .. ' }'
-        end
-        note = note
-            .. variant('M', 'canvas clear use green one draw', body('return vec4(tint.r, tint.g * amount, tint.b, 1.0);'))
-            .. variant('N', 'canvas clear use green one draw', body('vec3 c = tint.rgb * amount; return vec4(c, 1.0);'))
-            .. variant('O', 'canvas clear use green one draw', body('return vec4(tint.rgb * amount, 1.0);', 'swap'))
-            .. variant('P', 'canvas clear use green one draw', body('return vec4(tint.rgb, 1.0) * amount;'))
-            .. variant('Q', 'canvas clear use green one draw', body('return vec4(tint.rgb + amount - 1.0, 1.0);'))
-        local head = 'vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) { return '
-        note = note
-            .. ' float uniform green='
-            .. probe('uniform float amount;\n' .. head .. 'vec4(0.0, amount, 0.0, 1.0); }', 'amount', 1)
-            .. ' vec4 uniform green='
-            .. probe('uniform vec4 tint;\n' .. head .. 'vec4(tint.rgb, 1.0); }', 'tint', { 0, 1, 0, 1 })
-    end
-    self:check(
-        g > 0.9 and r < 0.1,
-        'The shader draws with the latest uniform values (r=' .. r .. ', g=' .. g .. note .. ')'
-    )
+    self:check(g > 0.9 and r < 0.1, 'The shader draws with the latest uniform values')
     katsa.graphics.setShader()
 
     -- Meshes keep a vertex array object per shader: a changed vertex map, a disabled attribute and
