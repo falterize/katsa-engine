@@ -165,7 +165,7 @@ function Test:update()
             'Showcase starts with clearly visible 24-pixel blocks'
         )
         self:check(
-            scene.statsLayer.zIndex > scene.workspace.group.zIndex,
+            scene.statistics.panel.scroll.parent.zIndex > scene.workspace.group.zIndex,
             'Stats overlay sits above Workspace and shader showcase'
         )
         self.capture = 'shaders-hooks'

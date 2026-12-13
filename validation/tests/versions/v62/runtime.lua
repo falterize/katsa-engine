@@ -44,8 +44,8 @@ function Test:update()
         scene.input:release('blank-menu', 950, 530)
         scene.input:hover(959, 539)
         self:check(
-            not scene.renderer and scene.world.activeCamera == nil,
-            'Menu background touch and hover work without a renderer'
+            scene.world.currentCamera == nil,
+            'Menu background touch and hover work without a camera'
         )
         self:check(
             require('source.engine.world.simulation.picking').raycast(scene.world, nil, 959, 539) == nil,

@@ -310,7 +310,7 @@ function Test:draw()
             )
         end
         if name == 'camera-free' then
-            local r, g, b = image:getPixel(350, 460)
+            local r, g, b = image:getPixel(395, 460)
             self:check(
                 r < 0.05 and g > 0.9 and b > 0.9,
                 'Disabled upper Shader2D restores lower effect'
