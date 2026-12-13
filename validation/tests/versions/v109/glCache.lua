@@ -73,6 +73,38 @@ vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) {
             local _, green = canvas:newImageData():getPixel(4, 4)
             return green
         end
+        local function sequence(hooked)
+            local code = 'uniform vec4 tint;\nuniform float amount;\n'
+                .. 'vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) { return '
+                .. 'vec4(tint.rgb * amount, 1.0); }'
+            local seq = katsa.graphics.newShader(code)
+            katsa.graphics.setShader(seq)
+            seq:send('tint', { 1, 0, 0, 1 })
+            seq:send('amount', 1)
+            local core = require('source.katsa.graphics.gl.core').gl
+            local f4, f1 = core.glUniform4fv, core.glUniform1fv
+            if hooked then
+                core.glUniform4fv = function(...)
+                    return f4(...)
+                end
+                core.glUniform1fv = function(...)
+                    return f1(...)
+                end
+            end
+            seq:send('tint', { 0, 1, 0, 1 })
+            seq:send('amount', 0.5)
+            core.glUniform4fv, core.glUniform1fv = f4, f1
+            katsa.graphics.setCanvas(canvas)
+            katsa.graphics.clear(0, 0, 0, 1)
+            seq:send('tint', { 0, 1, 0, 1 })
+            seq:send('amount', 1)
+            katsa.graphics.rectangle('fill', 0, 0, 8, 8)
+            katsa.graphics.setShader()
+            katsa.graphics.setCanvas()
+            local _, green = canvas:newImageData():getPixel(4, 4)
+            return green
+        end
+        note = note .. ' plain sequence=' .. sequence(false) .. ' hooked sequence=' .. sequence(true)
         local head = 'vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) { return '
         note = note
             .. ' float uniform green='
