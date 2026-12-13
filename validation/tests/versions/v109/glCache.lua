@@ -105,6 +105,46 @@ vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) {
             return green
         end
         note = note .. ' plain sequence=' .. sequence(false) .. ' hooked sequence=' .. sequence(true)
+        local function variant(name, steps)
+            local code = 'uniform vec4 tint;\n'
+                .. 'vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) { return '
+                .. 'vec4(tint.rgb, 1.0); }'
+            local v = katsa.graphics.newShader(code)
+            local ops = {
+                canvas = function()
+                    katsa.graphics.setCanvas(canvas)
+                end,
+                clear = function()
+                    katsa.graphics.clear(0, 0, 0, 1)
+                end,
+                use = function()
+                    katsa.graphics.setShader(v)
+                end,
+                green = function()
+                    v:send('tint', { 0, 1, 0, 1 })
+                end,
+                blue = function()
+                    v:send('tint', { 0, 0, 1, 1 })
+                end,
+                draw = function()
+                    katsa.graphics.rectangle('fill', 0, 0, 8, 8)
+                end,
+            }
+            for step in steps:gmatch('%S+') do
+                ops[step]()
+            end
+            katsa.graphics.setShader()
+            katsa.graphics.setCanvas()
+            local _, green = canvas:newImageData():getPixel(4, 4)
+            return name .. '=' .. green .. ' '
+        end
+        note = note
+            .. variant('A', 'canvas clear use green green draw')
+            .. variant('B', 'use green canvas clear draw')
+            .. variant('C', 'use blue green canvas clear draw')
+            .. variant('D', 'canvas clear use blue green draw')
+            .. variant('E', 'use green canvas clear green draw')
+            .. variant('F', 'use green canvas draw')
         local head = 'vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) { return '
         note = note
             .. ' float uniform green='
