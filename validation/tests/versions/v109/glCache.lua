@@ -162,6 +162,20 @@ vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) {
             .. variant('J', 'canvas clear use green half one draw', two)
             .. variant('K', 'use green half canvas clear one draw', two)
             .. variant('L', 'use green one half canvas clear one draw', two)
+        local function body(expression, order)
+            local decl = order == 'swap' and 'uniform float amount;\nuniform vec4 tint;\n'
+                or 'uniform vec4 tint;\nuniform float amount;\n'
+            return decl
+                .. 'vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) { '
+                .. expression
+                .. ' }'
+        end
+        note = note
+            .. variant('M', 'canvas clear use green one draw', body('return vec4(tint.r, tint.g * amount, tint.b, 1.0);'))
+            .. variant('N', 'canvas clear use green one draw', body('vec3 c = tint.rgb * amount; return vec4(c, 1.0);'))
+            .. variant('O', 'canvas clear use green one draw', body('return vec4(tint.rgb * amount, 1.0);', 'swap'))
+            .. variant('P', 'canvas clear use green one draw', body('return vec4(tint.rgb, 1.0) * amount;'))
+            .. variant('Q', 'canvas clear use green one draw', body('return vec4(tint.rgb + amount - 1.0, 1.0);'))
         local head = 'vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) { return '
         note = note
             .. ' float uniform green='
