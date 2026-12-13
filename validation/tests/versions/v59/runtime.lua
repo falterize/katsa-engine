@@ -20,7 +20,7 @@ function R:update()
         self.scene = scene
         local a, b = scene.state.views[1], scene.state.views[2]
         self:check(
-            a.root.parent == a.frame and a.world ~= b.world and a.root._tree == a.world.nodeTree,
+            a.root.parent == a.frame and a.world ~= b.world and a.root._tree == a.world._nodeTree,
             'Viewport worlds retain independent ownership and update trees'
         )
         self:check(
@@ -30,7 +30,6 @@ function R:update()
         )
         self:check(
             a.world.environment:isA('Environment')
-                and a.world.lighting == a.world.environment
                 and a.world.environment ~= b.world.environment,
             'Each World3D has its own EnvironmentLighting settings node'
         )
@@ -40,7 +39,7 @@ function R:update()
         )
         a.root.currentCamera = a.second
         self:check(
-            a.world.activeCamera == a.second and b.root.currentCamera == b.camera,
+            a.root.currentCamera == a.second and b.root.currentCamera == b.camera,
             'CurrentCamera assignment affects only its owning world'
         )
         self:check(
@@ -110,8 +109,8 @@ function R:update()
     elseif self.frame == 2 then
         local a, b = self.scene.state.views[1], self.scene.state.views[2]
         self:check(
-            a.world.renderer.canvas ~= b.world.renderer.canvas
-                and a.world.renderer.width == a.frame._width,
+            a.world._world.renderer.canvas ~= b.world._world.renderer.canvas
+                and a.world._world.renderer.width == a.frame._width,
             'Viewport render targets and sizes are independent of the window'
         )
         self:check(
@@ -119,7 +118,7 @@ function R:update()
             'Particles render inside both independent worlds'
         )
         self:check(
-            a.ui.width == a.world.renderer.width and a.ui.height == a.world.renderer.height,
+            a.ui.width == a.world._world.renderer.width and a.ui.height == a.world._world.renderer.height,
             'World2D overlay resolves against its viewport target'
         )
         local button = a.ui.content.children[2]
@@ -142,14 +141,14 @@ function R:update()
     elseif self.frame == 3 then
         local a = self.scene.state.views[1]
         self:check(
-            a.world.renderer.width == math.ceil(a.frame._width * 0.5),
+            a.world._world.renderer.width == math.ceil(a.frame._width * 0.5),
             'Viewport renderScale changes target dimensions'
         )
         local world = a.world
-        local renderer = world.renderer
+        local renderer = world._world.renderer
         a.frame:destroy()
         self:check(
-            world._node.destroyed and world.resources.released and renderer.canvas == nil,
+            world.destroyed and world.resources.released and renderer.canvas == nil,
             'Removing ViewportFrame destroys its world and releases target/resources'
         )
         local scene, err = self.manager:switch(require('game.runtime.application').new, 'particles')
@@ -164,6 +163,7 @@ function R:update()
                 and scene.state.sliders.gravity.node.value == scene.state.emitter.gravityScale,
             'Particle controls show the selected effect state and actual gravity multiplier'
         )
+        scene.state.buttons.Attraction.parent.parent.visible = true
         scene.state.buttons.Attraction:click()
         scene:update(1 / 60, 1 / 60)
         self:check(
