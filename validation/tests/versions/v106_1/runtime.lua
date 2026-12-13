@@ -103,6 +103,7 @@ end
 function Tests:ui()
     local scene =
         assert(self.manager:switch(Game.new, 'animationPhysicsLab', { physicsBackend = 'jolt' }))
+    scene.statistics.replaced = false -- the ImGui Stats window would otherwise show the numbers
     scene.showStats = true
     for _ = 1, 35 do
         self.manager:update(1 / 60)

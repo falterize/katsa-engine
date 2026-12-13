@@ -94,7 +94,14 @@ function Tests:typography(ui, density)
 end
 
 function Tests:scrolling(ui, scale)
-    local scene = { ui = ui }
+    local scene = {
+        ui = ui,
+        root = {
+            find = function()
+                return ui
+            end,
+        },
+    }
     local input = Input.new(scene)
     local frame = ui:create('ScrollFrame', {
         position = { 0, 20, 0, 20 },
@@ -197,11 +204,17 @@ function Tests:scrolling(ui, scale)
     function board:hit(_, _, px, py)
         return ui:hit(px / 2, py / 2)
     end
+    local worldUI = {
+        hit = function() end,
+        blocksWorldClick = function()
+            return false
+        end,
+    }
     local worldScene = {
-        ui = {
-            hit = function() end,
-            blocksWorldClick = function()
-                return false
+        ui = worldUI,
+        root = {
+            find = function()
+                return worldUI
             end,
         },
         world = { activeCamera = {} },

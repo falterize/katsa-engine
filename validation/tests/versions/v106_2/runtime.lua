@@ -114,6 +114,7 @@ function Tests:draw()
     )
     local scene = assert(self.manager:switch(Game.new, 'platformer', { physicsBackend = 'jolt' }))
     self.manager:update(1 / 60)
+    scene.statistics.replaced = false -- the ImGui Stats window would otherwise show the numbers
     scene.showStats = true
     scene.statistics:sample()
     local panel = scene.statistics.panel
