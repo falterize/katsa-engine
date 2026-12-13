@@ -7,7 +7,7 @@ local Overlays = {}
 function Overlays.layer(scene)
     local ui = scene._ui
     if not ui.overlays then
-        ui.overlays = ui:canvasGroup({
+        ui.overlays = ui:create('CanvasGroup', {
             position = { 0, 0, 0, 0 },
             size = { 0, 1280, 0, 720 },
             name = 'Overlays',

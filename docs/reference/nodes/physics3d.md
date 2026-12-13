@@ -52,6 +52,7 @@ Base class and inherited properties: [Node](core.md#node).
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
+| `enabled` | boolean | `true` | — | Off: the body ignores this collider (no collision, query or trigger). |
 | `shape` | string | `Box` | `Box`, `Sphere`, `Capsule`, `Cylinder`, `Cone`, `Geometry`, `Points` | Shape of the collider or emitter. |
 | `size` | table | `{1, 1, 1}` | — | Size of the node. UI nodes use a UDim2 (scale and pixels). |
 | `radius` | number | `0.5` | — | Radius of the Sphere, Capsule, Cylinder and Cone shapes, in world units. |
@@ -92,6 +93,7 @@ Base class and inherited properties: [Node](core.md#node).
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
+| `enabled` | boolean | `true` | — | Off: the joint is released and not simulated (status reads Disabled). |
 | `allowCollision` | boolean | — | — | Whether the two connected bodies may still collide with each other. |
 | `attachment0` | node | — | — | First endpoint attachment. |
 | `attachment1` | node | — | — | Second endpoint attachment. |

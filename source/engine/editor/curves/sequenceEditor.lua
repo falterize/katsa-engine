@@ -75,7 +75,7 @@ function Editor.open(popup, property)
     local function timeText(time)
         return string.format('%.4f', shown(time))
     end
-    local selectedLabel = popup.ui:text({
+    local selectedLabel = popup.ui:create('Label', {
         position = { 0, 8, 0, 280 },
         size = { 1, -16, 0, 24 },
         text = '',
@@ -132,7 +132,7 @@ function Editor.open(popup, property)
             return ok, err
         end
     )
-    local slider = popup.ui:slider({
+    local slider = popup.ui:create('Slider', {
         position = { 0, 8, 0, 350 },
         size = { 1, -16, 0, 30 },
         min = 0,

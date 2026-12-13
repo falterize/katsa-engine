@@ -44,7 +44,7 @@ function PopupColor.install(Popup)
         for i = 1, 3 do
             self.rgb[i] = self.original[i] / self.field.colorMaximum
         end
-        self.preview = self.ui:container(
+        self.preview = self.ui:create('Frame', 
             { position = { 0, 6, 0, 0 }, size = { 1, -12, 0, 32 }, backgroundColor = self.rgb },
             self.body
         )
@@ -64,7 +64,7 @@ function PopupColor.install(Popup)
         for i, label in ipairs({ 'R', 'G', 'B' }) do
             local index = i
             local y = 150 + (i - 1) * 46
-            self.ui:text({
+            self.ui:create('Label', {
                 position = { 0, 4, 0, y },
                 size = { 0, 20, 0, 38 },
                 text = label,
@@ -72,7 +72,7 @@ function PopupColor.install(Popup)
                 padding = 0,
                 align = 'Left',
             }, self.body)
-            self.channels[i] = self.ui:slider({
+            self.channels[i] = self.ui:create('Slider', {
                 position = { 0.08, 4, 0, y },
                 size = { 0.6, -12, 0, 38 },
                 value = self.rgb[i],

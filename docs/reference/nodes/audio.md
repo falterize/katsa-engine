@@ -13,6 +13,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
+| `enabled` | boolean | `true` | — | Off: this listener is skipped; the first enabled AudioListener receives sound. |
 | `status` | string | `Idle` | — | Read-only text describing the current state of the node (for example why it is not working). |
 
 Methods:
@@ -27,6 +28,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
+| `enabled` | boolean | `true` | — | Off: the sound is silent (its gain is 0). |
 | `source` | string | `''` | — | File or object the node reads from. |
 | `playing` | boolean | — | — | Whether it is playing. |
 | `looped` | boolean | — | — | Restart at the end. |
@@ -112,6 +114,7 @@ Base class and inherited properties: [Node](core.md#node).
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
+| `enabled` | boolean | `true` | — | Off: the effect is not applied to its Sound or SoundGroup. |
 | `volume` | number | `1` | — | Loudness, 1 is the source level. |
 | `effectType` | string | — | — | Kind of the effect. |
 | `status` | string | `Not applied` | — | Read-only text describing the current state of the node (for example why it is not working). |

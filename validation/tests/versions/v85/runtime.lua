@@ -15,7 +15,10 @@ local function extra(test)
         onTop = true,
         maxDistance = 1000,
     })
-    local label = board.ui:text({ text = 'Alpha', size = { 1, 0, 1, 0 } }, board.ui.content)
+    local label = board.ui:create('Label', {
+        text = 'Alpha',
+        size = { 1, 0, 1, 0 },
+    }, board.ui.content)
 
     local function capture(general)
         r.forceGeneralShader = general == true

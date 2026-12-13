@@ -10,7 +10,7 @@ local Module = {}
 local function fakePopup(node)
     local popup = { target = node, rows = {}, body = { canvasSize = { 0, 0, 0, 0 } } }
     popup.ui = {
-        container = function(_, props)
+        create = function(_, _, props)
             popup.swatch = props
             return props
         end,

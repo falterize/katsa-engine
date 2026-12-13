@@ -131,17 +131,17 @@ function WorkspaceRows.install(Workspace)
                         self:refreshTree()
                     end
                 end)
-                item.chip = self.ui:container({
+                item.chip = self.ui:create('Frame', {
                     size = { 0, 8, 0, 18 },
                     backgroundColor = DEFAULT_CHIP,
                 }, self.tree)
                 self.ui:create('UICorner', { radius = { 0, 3 } }, item.chip)
-                item.name = self.ui:text({
+                item.name = self.ui:create('Label', {
                     size = { 0, 10, 0, ROW - 6 },
                     fontSize = 14,
                     align = 'Left',
                 }, self.tree)
-                item.class = self.ui:text({
+                item.class = self.ui:create('Label', {
                     size = { 0, 10, 0, ROW - 6 },
                     fontSize = 12,
                     align = 'Left',

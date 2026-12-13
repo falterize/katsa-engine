@@ -9,15 +9,18 @@ local Module = {}
 local function build(mode, scrolled)
     local ui = UI.new(300, 200, Resources.new(require('validation.tests.fixtures.manifest')))
     ui.parent = Node.new('World3D', {})
-    local panel = ui:container(
+    local panel = ui:create('Frame', 
         { position = { 0, 20, 0, 20 }, size = { 0, 100, 0, 100 }, clip = true },
         ui.content
     )
     local host = panel
     if scrolled then
-        host = ui:scroll({ size = { 0, 100, 0, 100 }, canvasSize = { 0, 100, 0, 100 } }, panel)
+        host = ui:create('ScrollFrame', {
+            size = { 0, 100, 0, 100 },
+            canvasSize = { 0, 100, 0, 100 },
+        }, panel)
     end
-    local popup = ui:container({
+    local popup = ui:create('Frame', {
         position = { 0, 10, 0, 10 },
         size = { 0, 200, 0, 30 },
         backgroundColor = { 1, 0, 0 },

@@ -22,7 +22,7 @@ function Editor.open(popup)
         end)
     end
     y = 38
-    popup.ui:text({
+    popup.ui:create('Label', {
         position = { 0, 4, 0, y },
         size = { 1, -8, 0, 44 },
         text = 'Empty mask: all bones. A nonempty mask excludes unlisted bones. Set each '
@@ -55,7 +55,7 @@ function Editor.open(popup)
             end
             if weight ~= nil then
                 do
-                    local node = popup.ui:slider({
+                    local node = popup.ui:create('Slider', {
                         position = { 0.7, 0, 0, y },
                         size = { 0.3, 0, 0, 32 },
                         min = 0,

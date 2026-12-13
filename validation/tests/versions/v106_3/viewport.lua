@@ -9,7 +9,7 @@ function Viewport.run(tests, ui, density)
     root.currentCamera = nil
     local inner = root:create('World2D', { name = 'ViewportOverlay' })
     local clicks = 0
-    local scroll = inner:scroll({
+    local scroll = inner:create('ScrollFrame', {
         size = { 0, 250, 0, 140 },
         scrollingDirection = 'XY',
         canvasSize = { 0, 600, 0, 500 },

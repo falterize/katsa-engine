@@ -111,7 +111,7 @@ function D.open(workspace)
         for _, phase in ipairs(loading.phases) do
             lines[#lines + 1] = string.format('  %-34s %.1f ms', phase.name, phase.ms)
         end
-        popup.ui:text({
+        popup.ui:create('Label', {
             position = { 0, 8, 0, y },
             size = { 1, -16, 0, 16 * #lines },
             text = table.concat(lines, '\n'),
@@ -122,7 +122,7 @@ function D.open(workspace)
     end
     local summary = profile:summary()
     local frame = summary.frame
-    popup.ui:text({
+    popup.ui:create('Label', {
         position = { 0, 8, 0, y },
         size = { 1, -16, 0, 74 },
         text = string.format(
@@ -152,14 +152,14 @@ function D.open(workspace)
         local ms = rows[#rows - shown + index].ms
         peak = math.max(peak, ms)
     end
-    popup.ui:container({
+    popup.ui:create('Frame', {
         position = { 0, 8, 0, y },
         size = { 1, -16, 0, 60 },
         backgroundColor = { 0.02, 0.03, 0.05 },
     }, popup.body)
     for index = 1, shown do
         local ms = rows[#rows - shown + index].ms
-        popup.ui:container({
+        popup.ui:create('Frame', {
             position = { (index - 1) / 120, 8, 0, y + 60 - 60 * ms / peak },
             size = { 1 / 120, 0, 0, 60 * ms / peak },
             backgroundColor = ms > 1000 / 60 and { 0.95, 0.35, 0.3 } or { 0.3, 0.8, 0.5 },
@@ -167,7 +167,7 @@ function D.open(workspace)
     end
     y = y + 68
     for _, task in ipairs(profile:getRunning()) do
-        popup.ui:text({
+        popup.ui:create('Label', {
             position = { 0, 8, 0, y },
             size = { 1, -16, 0, 20 },
             text = string.format('RUNNING  %s  %.2f s', task.name, task.seconds),
@@ -179,7 +179,7 @@ function D.open(workspace)
     end
     local top = summary.stages[1] and summary.stages[1].meanMilliseconds or 1
     for _, stage in ipairs(summary.stages) do
-        popup.ui:text({
+        popup.ui:create('Label', {
             position = { 0, 8, 0, y },
             size = { 1, -16, 0, 32 },
             text = string.format(
@@ -193,7 +193,7 @@ function D.open(workspace)
             fontSize = 12,
             align = 'Left',
         }, popup.body)
-        popup.ui:container({
+        popup.ui:create('Frame', {
             position = { 0, 8, 0, y + 34 },
             size = { math.min(1, stage.meanMilliseconds / top), -16, 0, 6 },
             backgroundColor = { 0.3, 0.65, 0.95 },
@@ -203,7 +203,7 @@ function D.open(workspace)
     y = y + 8
     for i = #journal.entries, 1, -1 do
         local e = journal.entries[i]
-        popup.ui:text({
+        popup.ui:create('Label', {
             position = { 0, 8, 0, y },
             size = { 1, -16, 0, 96 },
             text = e.system

@@ -72,7 +72,7 @@ function Editor.open(workspace)
             for i = 1, columns do
                 local name = names[first + i - 1]
                 if name then
-                    popup.ui:text({
+                    popup.ui:create('Label', {
                         position = { 0.3 + (i - 1) * 0.7 / columns, 0, 0, 206 },
                         size = { 0.7 / columns, -2, 0, 34 },
                         text = name,
@@ -82,7 +82,7 @@ function Editor.open(workspace)
                 end
             end
             for row, a in ipairs(names) do
-                popup.ui:text({
+                popup.ui:create('Label', {
                     position = { 0, 4, 0, 240 + (row - 1) * 38 },
                     size = { 0.3, -8, 0, 34 },
                     text = a,
@@ -109,7 +109,7 @@ function Editor.open(workspace)
             end
             popup.body.canvasSize[4] = 244 + #names * 38
         else
-            popup.ui:text({
+            popup.ui:create('Label', {
                 position = { 0, 4, 0, 166 },
                 size = { 1, -8, 0, 34 },
                 text = selected .. ' interacts with:',

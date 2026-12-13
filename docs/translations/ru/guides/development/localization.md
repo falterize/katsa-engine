@@ -29,7 +29,7 @@ L:onChange(function(locale) end)
 ```lua
 local more = ui:labelButton({ textKey = 'lab.more' }, panel)
 more:connect('click', function() print('more') end)
-ui:text({ textKey = 'lab.items', textParams = params }, panel)   -- change params.count in place
+ui:create('Label', { textKey = 'lab.items', textParams = params }, panel)   -- change params.count in place
 ```
 
 Инспектор показывает `textKey`. Шрифты: выбирайте шрифт для каждого языка сами из `L:getMeta().font`.

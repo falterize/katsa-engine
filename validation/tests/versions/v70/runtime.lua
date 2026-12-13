@@ -310,7 +310,7 @@ function T:update()
         state.rebuildList()
         local list = menu.root:find('World3D/World2D'):find('LevelList', true)
         self:check(#list.children > 0 and #list.children < 10, 'Menu category filters scene list')
-        local scroll = menu.root:find('World3D/World2D'):scroll({
+        local scroll = menu.root:find('World3D/World2D'):create('ScrollFrame', {
             scrollBarThickness = 10,
             scrollBarImageColor3 = { 1, 0, 0 },
             scrollBarImageTransparency = 0.2,

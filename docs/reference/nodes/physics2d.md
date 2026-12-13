@@ -21,6 +21,7 @@ Base class and inherited properties: [Node2D](spatial.md#node2d) → [Node](core
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
+| `enabled` | boolean | `true` | — | Off: the body is deactivated in the simulation. |
 | `angularDamping` | number | — | 0… | Angular velocity decay in 1/second (>=0). 0 preserves spin; 2 makes rotation settle quickly. Independent of friction. |
 | `angularVelocity` | number | — | — | Angular velocity. |
 | `autoSleep` | boolean | `true` | — | Allow the solver to put the body to sleep when it rests. |
@@ -48,6 +49,7 @@ Base class and inherited properties: [Node2D](spatial.md#node2d) → [Node](core
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
+| `enabled` | boolean | `true` | — | Off: the body ignores this collider (no collision, query or trigger). |
 | `alphaThreshold` | number | — | 0…1 | — |
 | `collisionLevel` | string | — | `Simple`, `Convex`, `Detailed` | — |
 | `density` | number | — | 0… | Mass per area (2D) or volume (3D). |
@@ -76,6 +78,7 @@ Base class and inherited properties: [Node](core.md#node).
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
+| `enabled` | boolean | `true` | — | Off: the joint is not simulated. |
 | `allowCollision` | boolean | — | — | Whether the two connected bodies may still collide with each other. |
 | `angularOffset` | number | — | — | Target angular offset between the bodies in degrees. |
 | `attachment0` | node | — | — | First endpoint attachment. |

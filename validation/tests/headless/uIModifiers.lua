@@ -167,7 +167,7 @@ check(
     not pcall(ui.create, ui, 'UIStroke', {}, corner),
     'Modifiers cannot be nested under another modifier'
 )
-local group = ui:canvasGroup({ width = 240, height = 120, transparency = 0.5 })
+local group = ui:create('CanvasGroup', { width = 240, height = 120, transparency = 0.5 })
 local child =
     ui:create('Label', { width = 180, height = 50, text = 'Group', color = { 1, 1, 1 } }, group)
 ui:create('Ramp', {}, child)

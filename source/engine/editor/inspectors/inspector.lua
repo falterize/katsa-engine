@@ -147,7 +147,7 @@ function Inspector.install(Workspace)
                     for _, field in ipairs(groupFields) do
                         if field.key == 'parent' then
                             self.parentPathValue = field.value
-                            self.parentPathText = self.ui:text({
+                            self.parentPathText = self.ui:create('Label', {
                                 position = { 0, 8, 0, y },
                                 size = { 1, -16, 0, 44 },
                                 text = 'parent: ' .. field.value,
@@ -169,7 +169,7 @@ function Inspector.install(Workspace)
                                     .. 'descendants take no input.'
                                 ):format(tostring(blocker.name))
                             do
-                                local node = self.ui:text({
+                                local node = self.ui:create('Label', {
                                     position = { 0, 8, 0, y },
                                     size = compact and { 0.42, -12, 0, 40 } or { 1, -16, 0, 24 },
                                     text = blocker and (field.key .. '  !') or field.key,
@@ -205,7 +205,7 @@ function Inspector.install(Workspace)
                                 or { 'X', 'Y' }
                             if count > 1 then
                                 for c = 1, count do
-                                    self.ui:text({
+                                    self.ui:create('Label', {
                                         position = { (c - 1) / count, 4, 0, y },
                                         size = { 1 / count, -8, 0, 18 },
                                         text = labels[c],

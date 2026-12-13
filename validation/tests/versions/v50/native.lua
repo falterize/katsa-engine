@@ -9,13 +9,16 @@ return function(test)
     -- Screen UI belongs to a World3D: build one around this World2D.
     local screen = World3D.new(resources)
     local ui = screen:create('World2D', { width = 200, height = 200 })
-    local scroll = ui:scroll({
+    local scroll = ui:create('ScrollFrame', {
         position = { 0, 20, 0, 70 },
         size = { 0, 150, 0, 100 },
         canvasSize = { 0, 0, 0, 180 },
         scrollY = 20,
     }, ui.content)
-    local group = ui:canvasGroup({ position = { 0, 10, 0, 30 }, size = { 0, 120, 0, 120 } }, scroll)
+    local group = ui:create('CanvasGroup', {
+        position = { 0, 10, 0, 30 },
+        size = { 0, 120, 0, 120 },
+    }, scroll)
     local button = ui:labelButton({
         position = { 0, 10, 0, 10 },
         size = { 0, 60, 0, 30 },
@@ -65,7 +68,7 @@ return function(test)
         ui:hit(button._x + 2, button._y + 2) ~= button,
         'Scrolling clips offscreen child input'
     )
-    local auto = ui:scroll(
+    local auto = ui:create('ScrollFrame', 
         { size = { 0, 100, 0, 60 }, automaticCanvasSize = 'Y', contentPadding = 10 },
         ui.content
     )
@@ -314,7 +317,7 @@ return function(test)
         canvasSize = { 100, 100 },
         transparency = 0.5,
     })
-    brightness.ui:container(
+    brightness.ui:create('Frame', 
         { size = { 1, 0, 1, 0 }, backgroundColor = { 0.2, 0.2, 0.2 } },
         brightness
     )

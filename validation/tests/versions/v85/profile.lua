@@ -50,7 +50,10 @@ function T:draw()
                 size = { 0, 160, 0, 50 },
                 maxDistance = 1000,
             })
-            board.ui:text({ text = 'World panel', size = { 1, 0, 1, 0 } }, board.ui.content)
+            board.ui:create('Label', {
+                text = 'World panel',
+                size = { 1, 0, 1, 0 },
+            }, board.ui.content)
         end
         local cube = w.byName['Cube10.2']
         local base = c.position[1]

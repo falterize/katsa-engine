@@ -394,7 +394,7 @@ nodes/vehicle/
 шейдеры и звук делят эти пространства имён.
 
 ```lua
-scene.root:find('World3D/World2D'):image({ image = 'shared://audio/ui/click.jpg', size = { 0, 64, 0, 64 } })
+scene.root:find('World3D/World2D'):create('ImageRect', { image = 'shared://audio/ui/click.jpg', size = { 0, 64, 0, 64 } })
 scene.audio:play('shared://audio/ui/click.wav')
 scene.resources:image('portrait')
 ```

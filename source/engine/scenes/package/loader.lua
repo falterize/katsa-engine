@@ -37,21 +37,12 @@ end
 
 function Loader.create(scene)
     local main = require('source.engine.scenes.package.layout').lifecycle(scene.package)
-    if type(main.create) == 'function' then
-        scene.lifecycle = main
-        return assert(main.create(scene, scene.package), 'Scene create must return its state')
-    end
     assert(
-        type(main) == 'table' and type(main.new) == 'function',
-        'Scene main.lua must export create(scene, context)'
+        type(main) == 'table' and type(main.create) == 'function',
+        'Scene main.lua must export create(scene, context): ' .. tostring(scene.package.id)
     )
-    local state = assert(main.new(scene, scene.package), 'Scene main.new must return an instance')
-    -- Earlier scene archives remain loadable; newly authored packages use create.
-    scene:preparePresentation()
-    if state.buildUI then
-        state:buildUI()
-    end
-    return state
+    scene.lifecycle = main
+    return assert(main.create(scene, scene.package), 'Scene create must return its state')
 end
 
 return Loader

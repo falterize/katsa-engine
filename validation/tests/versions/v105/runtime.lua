@@ -26,7 +26,7 @@ end
 function Tests:scrolling()
     local resources = self.manager.resources:scope()
     local ui = UI.new(800, 600, resources)
-    local frame = ui:scroll({
+    local frame = ui:create('ScrollFrame', {
         position = { 0, 20, 0, 20 },
         size = { 0, 200, 0, 120 },
         scrollingDirection = 'XY',

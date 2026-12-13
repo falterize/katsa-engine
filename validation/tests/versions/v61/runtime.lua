@@ -122,7 +122,7 @@ function Test:update()
         self.capture = 'points'
     elseif self.frame == 3 then
         local scene = self:load('uiGallery')
-        local node = scene.root:find('World3D/World2D'):container(
+        local node = scene.root:find('World3D/World2D'):create('Frame', 
             { size = { 0, 100, 0, 50 } },
             scene.root:find('World3D/World2D').content
         )

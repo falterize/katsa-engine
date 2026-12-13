@@ -20,7 +20,7 @@ function Overlay:created()
     local ui = scene._ui
     local Statistics = require('source.engine.debug.profile.statistics.definitions')
     local Console = require('source.engine.debug.console.consolePanel')
-    local layer = ui:container({ size = { 1, 0, 1, 0 }, zIndex = 1000 }, ui.content)
+    local layer = ui:create('Frame', { size = { 1, 0, 1, 0 }, zIndex = 1000 }, ui.content)
     scene.statistics = Statistics.new(scene, layer)
     scene.statistics.replaced = self.replaced
     scene.console = Console.new(ui, layer)

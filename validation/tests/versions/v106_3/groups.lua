@@ -1,12 +1,12 @@
 local Groups = {}
 
 function Groups.run(tests, ui, density)
-    local group = ui:canvasGroup({
+    local group = ui:create('CanvasGroup', {
         position = { 0, 3.3, 0, 2.7 },
         size = { 0, 320, 0, 60 },
         transparency = 0.5,
     })
-    ui:text({
+    ui:create('Label', {
         size = { 1, 0, 1, 0 },
         text = 'Workspace 12345',
         fontSize = 13,

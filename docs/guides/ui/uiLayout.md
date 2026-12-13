@@ -173,8 +173,8 @@ an orange `!` next to its name and explains which ancestor blocks it in the stat
 make a decorative panel click-through while its buttons stay inside it:
 
 ```lua
-local panel = ui:container({ interactable = false }, ui.content)   -- never blocks the mouse
-local label = ui:text({ text = 'status' }, panel)                  -- also not interactable
+local panel = ui:create('Frame', { interactable = false }, ui.content)   -- never blocks the mouse
+local label = ui:create('Label', { text = 'status' }, panel)                  -- also not interactable
 ```
 
 `ui:blocksWorldClick(x, y, onlyInteractable)` tells a game whether the cursor is over UI that

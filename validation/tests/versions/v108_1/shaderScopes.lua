@@ -67,7 +67,7 @@ function Module.run(self)
 
     -- Shader3D is rejected inside interface hierarchies and accepted inside World3D hierarchies.
     local world = scene.world
-    local frame = ui:container({ size = { 0, 10, 0, 10 } }, ui.content)
+    local frame = ui:create('Frame', { size = { 0, 10, 0, 10 } }, ui.content)
     self:check(
         not pcall(world.create, world, 'Shader3D', { shaderPath = '' }, frame),
         'Shader3D cannot live under a UI node'

@@ -79,4 +79,13 @@ return {
             .. 'the top and bottom of the trail (Roblox style).',
         width = 'Single mode: width of the trail in world units.',
     },
+    Sound = {
+        enabled = 'Off: the sound is silent (its gain is 0).',
+    },
+    SoundEffect = {
+        enabled = 'Off: the effect is not applied to its Sound or SoundGroup.',
+    },
+    AudioListener = {
+        enabled = 'Off: this listener is skipped; the first enabled AudioListener receives sound.',
+    },
 }

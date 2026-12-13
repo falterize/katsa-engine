@@ -22,7 +22,7 @@ function Panel.new(ui, parent)
         key = window:getKey(),
         scope = 'window',
     }, Panel)
-    self.root = ui:container({
+    self.root = ui:create('Frame', {
         name = 'Console',
         position = { 0, 12, 0, 12 },
         size = { 1, -24, 0.45, 0 },
@@ -100,7 +100,7 @@ function Panel.new(ui, parent)
             end
         end
     end
-    self.status = ui:text({
+    self.status = ui:create('Label', {
         position = { 0, 8 + #buttons * 88, 0, 8 },
         size = { 1, -(16 + #buttons * 88), 0, 26 },
         fontSize = 12,
@@ -108,13 +108,13 @@ function Panel.new(ui, parent)
         verticalAlign = 'Center',
         _fixedTextLayout = true,
     }, self.root)
-    self.scroll = ui:scroll({
+    self.scroll = ui:create('ScrollFrame', {
         position = { 0, 8, 0, 40 },
         size = { 1, -16, 1, -48 },
         canvasSize = { 0, 0, 0, 400 },
         backgroundColor = { 0.04, 0.05, 0.08 },
     }, self.root)
-    self.body = ui:text({
+    self.body = ui:create('Label', {
         position = { 0, 6, 0, 4 },
         size = { 1, -12, 0, 380 },
         fontSize = 12,

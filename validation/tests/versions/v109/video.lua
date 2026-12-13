@@ -263,14 +263,14 @@ function Module.sound(self)
     world.audio = self.manager.audio:scope(self.manager.resources:scope())
     local ui = world:create('World2D', { width = 160, height = 90 })
     local sound = world:create('Sound', { volume = 0.5 })
-    local video = ui:video({
+    local video = ui:create('VideoFrame', {
         size = { 0, 160, 0, 90 },
         source = 'validation/tests/fixtures/video/test.ogv',
         playing = true,
         looped = true, -- the 1.5 s clip must not end while a slow machine runs the checks
         sound = sound,
     }, ui.content)
-    local quiet = ui:video({
+    local quiet = ui:create('VideoFrame', {
         size = { 0, 160, 0, 90 },
         source = 'validation/tests/fixtures/video/test.ogv',
         playing = true,
@@ -408,7 +408,7 @@ function Module.node(self)
     local ui = UI.new(160, 90, Resources.new(require('validation.tests.fixtures.manifest')))
     ui.parent = Node.new('World3D', {})
     local finished = 0
-    local video = ui:video({
+    local video = ui:create('VideoFrame', {
         size = { 0, 160, 0, 90 },
         source = 'validation/tests/fixtures/video/test.ogv',
         playing = true,
@@ -453,7 +453,7 @@ function Module.failed(self)
     world.audio = self.manager.audio:scope(self.manager.resources:scope())
     local ui = world:create('World2D', { width = 64, height = 64 })
     local sound = world:create('Sound', {})
-    local video = ui:video({
+    local video = ui:create('VideoFrame', {
         size = { 0, 64, 0, 64 },
         source = 'validation/tests/fixtures/video/missing.ogv',
         playing = true,

@@ -16,7 +16,7 @@ function Module.run(self)
         end
         return props
     end
-    function ui:container(props)
+    function ui:create(_, props)
         props.ui = ui
         props.onDestroy = function() end
         return props

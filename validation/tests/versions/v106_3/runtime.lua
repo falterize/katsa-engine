@@ -27,7 +27,7 @@ function Tests:check(value, label)
 end
 
 function Tests:typography(ui, density)
-    local label = ui:text({
+    local label = ui:create('Label', {
         position = { 0, 3.3, 0, 2.7 },
         size = { 0, 320, 0, 60 },
         text = 'Workspace 12345',
@@ -96,7 +96,7 @@ end
 function Tests:scrolling(ui, scale)
     local scene = { ui = ui }
     local input = Input.new(scene)
-    local frame = ui:scroll({
+    local frame = ui:create('ScrollFrame', {
         position = { 0, 20, 0, 20 },
         size = { 0, 200, 0, 140 },
         scrollingDirection = 'XY',
@@ -226,7 +226,11 @@ function Tests:scrolling(ui, scale)
     ui:layout()
     ui:scrollBy(frame, 100 - frame.scrollY, 100 - frame.scrollX)
     local slider =
-        ui:slider({ position = { 0, 120, 0, 120 }, size = { 0, 150, 0, 32 }, value = 0.5 }, frame)
+        ui:create('Slider', {
+            position = { 0, 120, 0, 120 },
+            size = { 0, 150, 0, 32 },
+            value = 0.5,
+        }, frame)
     ui:layout()
     local sx, sy = (slider._x + 75) * scale, (slider._y + 16) * scale
     input:press('slider', sx, sy)

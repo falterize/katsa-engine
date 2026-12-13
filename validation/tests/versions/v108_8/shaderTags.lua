@@ -93,12 +93,12 @@ local function twoD(self)
     ui.parent = world._node
     ui.layoutMode = 'Fit'
     local red = { 1, 0, 0 }
-    local target = ui:container({
+    local target = ui:create('Frame', {
         position = { 0, 0, 0, 0 },
         size = { 0, 40, 0, 40 },
         backgroundColor = red,
     }, ui.content)
-    local other = ui:container({
+    local other = ui:create('Frame', {
         position = { 0, 60, 0, 0 },
         size = { 0, 40, 0, 40 },
         backgroundColor = red,

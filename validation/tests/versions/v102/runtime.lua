@@ -22,7 +22,7 @@ local function extra(test)
     )
     test:check(density == 1, 'Desktop default budgets preserve native 4K without downscaling')
     ui:setDensity(1)
-    local label = ui:text({
+    local label = ui:create('Label', {
         position = { 0, 10.3, 0, 12.7 },
         size = { 0, 240, 0, 50 },
         text = 'Pixel origin',
@@ -59,7 +59,10 @@ local function extra(test)
             'Text origin lands on physical pixels at target DPI ' .. targetDensity
         )
     end
-    local node = ui:container({ backgroundTransparency = 1, size = { 0, 20, 0, 20 } }, ui.content)
+    local node = ui:create('Frame', {
+        backgroundTransparency = 1,
+        size = { 0, 20, 0, 20 },
+    }, ui.content)
     ui:layout()
     local rectangle, calls = g.rectangle, 0
     g.rectangle = function(...)
@@ -91,11 +94,14 @@ local function extra(test)
     g.pop()
     shader:release()
     test:check(calls == 2, 'Inherited shaders can still paint zero-alpha backgrounds')
-    local parent = ui:container(
+    local parent = ui:create('Frame', 
         { position = { 0, 0, 0, 0 }, size = { 0, 100, 0, 100 }, clip = true },
         ui.content
     )
-    local row = ui:container({ position = { 0, 0, 0, 200 }, size = { 0, 100, 0, 40 } }, parent)
+    local row = ui:create('Frame', {
+        position = { 0, 0, 0, 200 },
+        size = { 0, 100, 0, 40 },
+    }, parent)
     local corner = ui:create('UICorner', { radius = { 0, 8 } }, row)
     ui:layout()
     calls = 0

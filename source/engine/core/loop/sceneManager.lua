@@ -459,7 +459,7 @@ function Manager:reportError(message)
         and not scene.root:find('World3D/World2D').overlays.destroyed
     then
         scene.sceneErrorLabel = scene.sceneErrorLabel
-            or scene.root:find('World3D/World2D'):text({
+            or scene.root:find('World3D/World2D'):create('Label', {
                 position = { 0, 12, 0, 58 },
                 size = { 1, -24, 0, 42 },
                 textScaled = true,

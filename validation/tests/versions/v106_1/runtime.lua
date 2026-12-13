@@ -120,7 +120,7 @@ function Tests:ui()
         'Fixed diagnostic text invalidates paint without rebuilding geometry'
     )
     panel.header.text = header
-    local label = ui:text({
+    local label = ui:create('Label', {
         position = { 0, 20, 0, 20 },
         size = { 0, 300, 0, 100 },
         fontSize = 16,

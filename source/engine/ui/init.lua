@@ -35,7 +35,7 @@ function UI.new(width, height, resources)
     self._clearStencil = function() end
     Node.adopt(self, 'World2D')
     Node.instantiate('Environment', {}, self, self)
-    self.content = self:canvasGroup({ name = 'HUD', size = { 1, 0, 1, 0 } })
+    self.content = self:create('CanvasGroup', { name = 'HUD', size = { 1, 0, 1, 0 } })
     return self
 end
 
@@ -60,7 +60,7 @@ end
 function UI:validateParent(node, parent)
     assert(
         parent and parent._node and not parent.destroyed,
-        'UI nodes require an explicit live parent'
+        'UI nodes require a live parent'
     )
     local class = node._registeredClass
         or node._class
@@ -129,10 +129,6 @@ function UI:add(node, parent)
     return node
 end
 
-function UI:canvasGroup(settings, parent)
-    return self:create('CanvasGroup', settings, parent or self)
-end
-
 function UI:bindBillboard(owner)
     assert(
         owner:isA('BillboardUI') or owner:isA('SurfaceUI'),
@@ -144,22 +140,6 @@ function UI:bindBillboard(owner)
     self.environment._environmentOwner = owner
     self.environment.parent = owner
     self.owner, self.content, self.children = owner, owner, owner.children
-end
-
-function UI:container(settings, parent)
-    return self:create('Frame', settings, parent)
-end
-
-function UI:text(settings, parent)
-    return self:create('Label', settings, parent)
-end
-
-function UI:image(settings, parent)
-    return self:create('ImageRect', settings, parent)
-end
-
-function UI:video(settings, parent)
-    return self:create('VideoFrame', settings, parent)
 end
 
 -- A clickable text: a Label with the theme's button look and a Button2D inside. Connect
@@ -175,14 +155,6 @@ function UI:labelButton(settings, parent)
     local node = self:create('Label', settings, parent)
     self:create('Button2D', {}, node)
     return node
-end
-
-function UI:slider(settings, parent)
-    return self:create('Slider', settings, parent)
-end
-
-function UI:scroll(settings, parent)
-    return self:create('ScrollFrame', settings, parent)
 end
 
 function UI:set(node, values)
@@ -234,9 +206,8 @@ end
 function UI:create(className, properties, parent)
     properties = properties or {}
     local class = Node.getClass(className, self)
-    if class._types.Node2D or class._types.Constraint2D then
-        parent = parent or self
-    end
+    -- Without a parent the node goes to the root of this world.
+    parent = parent or self
     local node = Node.instantiate(className, properties, parent, self)
     if node._class.registrationWorld and node._class.scriptUpdate then
         node:setProcess(true)

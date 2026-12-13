@@ -145,6 +145,7 @@ Base class and inherited properties: [Folder](core.md#folder) → [Node](core.md
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
+| `enabled` | boolean | `true` | — | Off: the shader is not applied. |
 | `animated` | boolean | `false` | — | Updates the shader every frame. |
 | `boundsMode` | string | `Conservative` | `Conservative`, `Padding` | How the render bounds of the shader are computed. |
 | `shaderLayer` | string | `Default3D` | `Default2D`, `Default3D` | Layer the shader is applied to. |

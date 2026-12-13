@@ -60,7 +60,7 @@ function PopupValues.install(Popup)
         local _, lines = font:getWrap(text, width / rasterScale)
         local height =
             math.max(80, #lines * font:getHeight() * font:getLineHeight() * rasterScale + 12)
-        self.ui:text({
+        self.ui:create('Label', {
             position = { 0, 6, 0, 6 },
             size = { 1, -12, 0, height },
             text = text,

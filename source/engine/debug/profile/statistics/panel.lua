@@ -6,7 +6,7 @@ local Panel = {}
 Panel.__index = Panel
 
 local function text(ui, parent, y, height, size)
-    return ui:text({
+    return ui:create('Label', {
         position = { 0, 12, 0, y },
         size = { 1, -24, 0, height },
         fontSize = size or 13,
@@ -32,7 +32,7 @@ function Panel.new(ui, parent, definitions)
             self.histories[definition.id] = History.new(nil, nil, definition.aggregation)
         end
     end
-    self.scroll = ui:scroll({
+    self.scroll = ui:create('ScrollFrame', {
         name = 'Statistics',
         position = { 0.5, 0, 1, -12 },
         size = { 0, 560, 0, 180 },
@@ -54,7 +54,7 @@ function Panel.new(ui, parent, definitions)
             self:showExport()
         end)
     end
-    self.popup = ui:container({
+    self.popup = ui:create('Frame', {
         name = 'StatisticsHistory',
         position = { 0.5, 0, 0.5, 0 },
         size = { 0, 680, 0, 350 },
@@ -114,13 +114,13 @@ function Panel.new(ui, parent, definitions)
 end
 
 function Panel:buildExport(parent)
-    self.exportBlocker = self.ui:container({
+    self.exportBlocker = self.ui:create('Frame', {
         size = { 1, 0, 1, 0 },
         capture = true,
         visible = false,
         zIndex = 19,
     }, parent)
-    self.exportDialog = self.ui:container({
+    self.exportDialog = self.ui:create('Frame', {
         name = 'StatisticsExport',
         position = { 0.5, 0, 0.5, 0 },
         size = { 0, 470, 0, 300 },

@@ -19,7 +19,7 @@ function Popup.new(workspace, field)
     if self.target.isA and self.target:isA('Ramp') then
         self.rampSnapshot = self.target:exportData()
     end
-    self.group = self.ui:canvasGroup({
+    self.group = self.ui:create('CanvasGroup', {
         name = 'PropertyPopup',
         size = { 1, 0, 1, 0 },
         zIndex = 1000,
@@ -36,25 +36,25 @@ function Popup.new(workspace, field)
             self:close(false)
         end)
     end
-    self.panel = self.ui:container({
+    self.panel = self.ui:create('Frame', {
         position = { 0.5, 0, 0.5, 0 },
         size = { 0, 380, 0, 350 },
         anchorPoint = { 0.5, 0.5 },
         capture = true,
         backgroundColor = { 0.035, 0.065, 0.105 },
     }, self.group)
-    self.title = self.ui:text({
+    self.title = self.ui:create('Label', {
         position = { 0, 12, 0, 6 },
         size = { 1, -24, 0, 30 },
         text = field.key,
         fontSize = 18,
         align = 'Left',
     }, self.panel)
-    self.body = self.ui:scroll(
+    self.body = self.ui:create('ScrollFrame', 
         { position = { 0, 8, 0, 42 }, size = { 1, -16, 1, -102 }, canvasSize = { 0, 0, 0, 300 } },
         self.panel
     )
-    self.message = self.ui:text({
+    self.message = self.ui:create('Label', {
         position = { 0, 12, 1, -58 },
         size = { 1, -24, 0, 16 },
         fontSize = 11,
@@ -162,7 +162,7 @@ function Popup:close(confirm)
 end
 
 function Popup:input(label, value, y, callback)
-    self.ui:text({
+    self.ui:create('Label', {
         position = { 0, 6, 0, y },
         size = { 0.32, -6, 0, 34 },
         text = label,

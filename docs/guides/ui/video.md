@@ -4,7 +4,7 @@
 transparency and uiStyler work unchanged, and it works on screen UI, `BillboardUI` and `SurfaceUI`.
 
 ```lua
-local video = ui:video({
+local video = ui:create('VideoFrame', {
     name = 'Intro',
     source = 'scene://video/intro.ogv',
     size = { 1, 0, 1, 0 },

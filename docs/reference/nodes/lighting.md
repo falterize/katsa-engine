@@ -13,6 +13,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
+| `enabled` | boolean | `true` | — | Off: the light is ignored (it neither lights nor casts shadows). |
 | `color` | color | `{255, 245, 220}` | — | Colour of the node. |
 | `brightness` | number | `1` | — | Nonnegative RGB multiplier. 1 preserves content brightness. Does not change alpha, emit light or generate bloom. |
 | `castShadow` | boolean | `true` | — | Writes this node into the shadow maps as alpha tested geometry. |
@@ -45,6 +46,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
+| `enabled` | boolean | `true` | — | Off: the light is ignored (it neither lights nor casts shadows). |
 | `color` | color | `{255, 255, 255}` | — | Colour of the node. |
 | `brightness` | number | `3` | — | Nonnegative RGB multiplier. 1 preserves content brightness. Does not change alpha, emit light or generate bloom. |
 | `range` | number | `100` | — | Distance at which the light fades out. |
@@ -62,6 +64,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
+| `enabled` | boolean | `true` | — | Off: the light is ignored (it neither lights nor casts shadows). |
 | `color` | color | `{255, 255, 255}` | — | Colour of the node. |
 | `brightness` | number | `3` | — | Nonnegative RGB multiplier. 1 preserves content brightness. Does not change alpha, emit light or generate bloom. |
 | `range` | number | `100` | — | Distance at which the light fades out. |

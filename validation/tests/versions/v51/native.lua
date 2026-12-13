@@ -31,8 +31,8 @@ return function(test)
         'UDim2 resolves both Scale/Offset pairs and supports arithmetic'
     )
     local ui = UI.new(200, 160, resources)
-    local group = ui:canvasGroup({ size = { 1, 0, 1, 0 }, transparency = 0.5 })
-    local frame = ui:container({
+    local group = ui:create('CanvasGroup', { size = { 1, 0, 1, 0 }, transparency = 0.5 })
+    local frame = ui:create('Frame', {
         position = { 0, 20, 0, 20 },
         size = { 0, 120, 0, 80 },
         backgroundColor = { 1, 1, 1 },
@@ -119,7 +119,11 @@ return function(test)
     )
     data:release()
     local clip =
-        ui:container({ position = { 0, 0, 0, 0 }, size = { 0, 80, 0, 100 }, clip = true }, group)
+        ui:create('Frame', {
+            position = { 0, 0, 0, 0 },
+            size = { 0, 80, 0, 100 },
+            clip = true,
+        }, group)
     frame.parent = clip
     data = pixels()
     r, green, b = data:getPixel(100, 60)
@@ -165,7 +169,7 @@ return function(test)
     )
     -- A partially transparent glyph keeps RGB while alpha decreases.
     group:destroy()
-    local label = ui:text({
+    local label = ui:create('Label', {
         position = { 0, 10, 0, 10 },
         size = { 0, 180, 0, 100 },
         fontSize = 50,
@@ -204,7 +208,7 @@ return function(test)
     )
     data:release()
     label:destroy()
-    local image = ui:image({
+    local image = ui:create('ImageRect', {
         size = { 0, 120, 0, 80 },
         image = 'assets/textures/ui/litter.png',
         fitMode = 'Tile',
@@ -462,7 +466,7 @@ return function(test)
     input:release('touch', 320, 180)
     check(count == 1, 'Screen UI input prevents underlying detector activation')
     overlay:destroy()
-    local decoration = ui:container({
+    local decoration = ui:create('Frame', {
         position = { 0, 300, 0, 160 },
         size = { 0, 40, 0, 40 },
         backgroundColor = { 1, 1, 1 },
@@ -489,7 +493,7 @@ return function(test)
         },
         onTop = true,
     })
-    visualBoard.ui:text(
+    visualBoard.ui:create('Label', 
         { size = { 1, 0, 1, 0 }, text = 'World3D caption', backgroundColor = { 1, 1, 1 } },
         visualBoard
     )

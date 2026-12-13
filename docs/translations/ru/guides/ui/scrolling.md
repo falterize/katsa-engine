@@ -7,7 +7,7 @@ ScrollFrame следует соглашению движка lowerCamelCase. П�
 а существующее вертикальное поведение движка оставлено по умолчанию.
 
 ```lua
-local frame = ui:scroll({
+local frame = ui:create('ScrollFrame', {
     name = 'Inventory',
     position = { 0, 20, 0, 20 },
     size = { 0, 320, 0, 200 },

@@ -10,7 +10,7 @@ function Checks.run(tests, scene)
     local reference = assert(loadstring(file:read('*a'), 'trusted-text-reference'))()
     file:close()
     local ui = scene.root:find('World3D/World2D')
-    local label = ui:text({
+    local label = ui:create('Label', {
         size = { 0, 260, 0, 110 },
         textScaled = true,
         minTextSize = 8,

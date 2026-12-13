@@ -285,7 +285,7 @@ return function(test)
     )
     local ui = UI.new(160, 100, resources)
     local frame =
-        ui:container({ size = { 1, -20, 0, 40 }, backgroundColor = { 1, 1, 1 } }, ui.content)
+        ui:create('Frame', { size = { 1, -20, 0, 40 }, backgroundColor = { 1, 1, 1 } }, ui.content)
     ui.width = 10
     ui:layout()
     check(
@@ -307,7 +307,7 @@ return function(test)
         check(not found, kind .. ' inspector has Enabled but no Visible switch')
     end
     frame:destroy()
-    local label = ui:text(
+    local label = ui:create('Label', 
         { size = { 1, 0, 1, 0 }, fontSize = 60, text = 'O', textTransparency = 1 },
         ui.content
     )
@@ -371,7 +371,7 @@ return function(test)
         'Transparent gradient reveals no stroke paint inside the original glyph'
     )
     data:release()
-    local clip = ui:container({
+    local clip = ui:create('Frame', {
         position = { 0, 30, 0, 15 },
         size = { 0, 100, 0, 70 },
         backgroundColor = { 1, 1, 1 },

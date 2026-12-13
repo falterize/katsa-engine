@@ -116,12 +116,16 @@ function T:draw()
         'Another renderer cannot hide pending light input changes'
     )
     local ui = s.root:find('World3D/World2D')
-    local scroll = ui:scroll(
+    local scroll = ui:create('ScrollFrame', 
         { position = { 0, 0, 0, 0 }, size = { 0, 100, 0, 50 }, canvasSize = { 0, 0, 0, 0 } },
         ui.content
     )
     local child =
-        ui:text({ position = { 0, 0, 0, 80 }, size = { 0, 80, 0, 25 }, text = 'Last' }, scroll)
+        ui:create('Label', {
+            position = { 0, 0, 0, 80 },
+            size = { 0, 80, 0, 25 },
+            text = 'Last',
+        }, scroll)
     ui:layout()
     scroll.automaticCanvasSize = 'Y'
     scroll.contentPadding = 7
@@ -148,7 +152,7 @@ function T:draw()
     -- under the same transforms, clipping, outlines and rich text styles.
     local Text = require('source.engine.ui.drawing.text')
     local g = katsa.graphics
-    local label = ui:text({
+    local label = ui:create('Label', {
         position = { 0, 8, 0, 8 },
         size = { 0, 230, 0, 90 },
         text = 'AVATAR fi Hello \226\156\147\nwrap words',

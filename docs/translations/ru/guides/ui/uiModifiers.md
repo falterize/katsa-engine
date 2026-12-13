@@ -4,7 +4,7 @@
 и Ramp. Все они следуют обычному времени жизни узлов и иерархии владеющего интерфейса.
 
 ```lua
-local label = ui:text(
+local label = ui:create('Label', 
     { position = { 0, 20, 0, 20 }, size = { 0, 200, 0, 80 }, text = 'Gradient', backgroundColor = {
         1,
         1,

@@ -32,7 +32,7 @@ function Tests.layers(tester)
         'World2D layer groups independently filter camera-independent HUD widgets'
     )
     local rectangle =
-        ui:container({ position = { 0, 100, 0, 0 }, size = { 0, 40, 0, 40 } }, ui.content)
+        ui:create('Frame', { position = { 0, 100, 0, 0 }, size = { 0, 40, 0, 40 } }, ui.content)
     ui:create('UICorner', { layerGroup = 'TestHidden', radius = { 0, 12 } }, rectangle)
     ui:layout()
     tester:check(not rectangle._rounded, 'Layer-hidden UI modifiers do not affect visual layout')

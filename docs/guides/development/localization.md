@@ -29,7 +29,7 @@ also while the game runs:
 ```lua
 local more = ui:labelButton({ textKey = 'lab.more' }, panel)
 more:connect('click', function() print('more') end)
-ui:text({ textKey = 'lab.items', textParams = params }, panel)   -- change params.count in place
+ui:create('Label', { textKey = 'lab.items', textParams = params }, panel)   -- change params.count in place
 ```
 
 The inspector shows `textKey`. Fonts: choose a font per language yourself from `L:getMeta().font`.

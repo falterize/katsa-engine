@@ -24,7 +24,7 @@ function Module.run(self)
     local scene = Application.new(self.manager, 'stareShooter')
     scene:load()
     local ui = scene.root:find('World3D/World2D')
-    local box = ui:container({
+    local box = ui:create('Frame', {
         position = { 0, 100, 0, 100 },
         size = { 0, 40, 0, 40 },
         backgroundColor = { 1, 0, 0 },

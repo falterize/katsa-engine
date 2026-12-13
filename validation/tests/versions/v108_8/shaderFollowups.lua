@@ -112,7 +112,7 @@ local function editor(self)
     local popup = {
         target = node,
         body = { canvasSize = { 0, 0, 0, 0 } },
-        ui = { container = function() end },
+        ui = { create = function() end },
     }
     function popup:input(label, text, _, apply)
         rows[label] = { text = text, apply = apply }
@@ -130,7 +130,7 @@ local function twoD(self)
     local ui = UI.new(WIDTH, HEIGHT, resources):bindWorld(world)
     ui.parent = world._node
     ui.layoutMode = 'Fit'
-    ui:container(
+    ui:create('Frame', 
         { position = { 0, 0, 0, 0 }, size = { 1, 0, 1, 0 }, backgroundColor = { 1, 0, 0 } },
         ui.content
     )

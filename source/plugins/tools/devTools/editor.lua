@@ -64,7 +64,7 @@ function Editor:adoptControlPanel(entry)
         -- Loose controls move into a hidden holder, keeping their own visibility flags.
         local ui = self.scene.root:find('World3D/World2D')
         entry.panel =
-            ui:container({ name = entry.title .. 'Controls', visible = false }, ui.content)
+            ui:create('Frame', { name = entry.title .. 'Controls', visible = false }, ui.content)
         for _, node in ipairs(entry.nodes) do
             node.parent = entry.panel
         end

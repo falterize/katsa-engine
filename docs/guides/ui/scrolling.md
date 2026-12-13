@@ -7,7 +7,7 @@ The property model is based on the
 with the engine's existing vertical behavior kept as the default.
 
 ```lua
-local frame = ui:scroll({
+local frame = ui:create('ScrollFrame', {
     name = 'Inventory',
     position = { 0, 20, 0, 20 },
     size = { 0, 320, 0, 200 },

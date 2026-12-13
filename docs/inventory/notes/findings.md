@@ -6,12 +6,12 @@ Status: open / fixed. Add a line when something is found; move to the changelog 
 | --- | --- | --- | --- |
 | F-1 | signals across nodes | Event names mix `camelCase` (`changed`, `click`, `textChanged`, `finished`) and `PascalCase` (`Started`, `Stopped`, `StateChanged`, `Completed`, `Marker`, `Arrived`, `PathFailed`, `LinkReached`, `Broken`/`broken`, `AttributeChanged`). Needs one rule (owner decision). | fixed: events are camelCase |
 | F-2 | `Camera2D.offset` hint | Hint text is the BillboardUI one (shared by property name in `editor/hints/common.lua`). Hints must be class specific; shared hints cannot describe different classes. | open |
-| F-3 | `scenes/package/loader.lua` | `Loader.create` keeps a legacy `main.new` + `buildUI` path ("earlier scene archives"): a shim the rules forbid. | open |
-| F-4 | `physicsMixed/main.lua` | Copies the system discovery loop instead of `Systems.discover`. | open |
+| F-3 | `scenes/package/loader.lua` | `Loader.create` keeps a legacy `main.new` + `buildUI` path ("earlier scene archives"): a shim the rules forbid. | fixed |
+| F-4 | `physicsMixed/main.lua` | Copies the system discovery loop instead of `Systems.discover`. | fixed |
 | F-5 | pointer signals | Same signal names, different callback arguments: UI nodes `click(node, x, y, id)`, `Button3D`/`Button2D` `click(pointerId, target)`. | fixed: button signals get (button, pointerId, target) |
 | F-6 | hints | 169 hints name a class other than the one that shows them (shared by property name); 1279 of 1901 property rows have no hint at all (the reference pages carry hand written text). Button3D shows `visible`/`enabled` hints that are about UI. | open |
-| F-7 | `ui/init.lua` | `UI:container/text/image/video/slider/scroll/canvasGroup` are one line wrappers of `create` (second way to do one thing; ~100 uses in examples). Owner decision needed. | open |
-| F-8 | `enabled` hint | One generic hint for ~99 classes (`Node.enabled`); classes whose `enabled` means something else (lights, sounds, colliders, constraints, emitters) need their own text. Verify per class. | open |
+| F-7 | `ui/init.lua` | `UI:container/text/image/video/slider/scroll/canvasGroup` are one line wrappers of `create` (second way to do one thing; ~100 uses in examples). Owner decision needed. | fixed |
+| F-8 | `enabled` hint | One generic hint for ~99 classes (`Node.enabled`); classes whose `enabled` means something else (lights, sounds, colliders, constraints, emitters) need their own text. Verify per class. | fixed for lights, colliders, Body2D, constraints, sounds, effects, listeners, Shader3D; Body3D, emitters, cameras, Nav* still use the generic text (unverified) |
 
 ## F-9 Audio effect property names (fixed)
 `SoundReverb/Echo/Filter` used the lower case OpenAL names (`decaytime`, `tapdelay`, `highgain`,

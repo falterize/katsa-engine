@@ -115,7 +115,7 @@ function R:update()
         )
         ws:toggle(false)
         local ui = require('source.engine.ui').new(320, 240, scene.resources)
-        local label = ui:text({ size = { 0, 40, 0, 20 }, text = 'Cache' }, ui.content)
+        local label = ui:create('Label', { size = { 0, 40, 0, 20 }, text = 'Cache' }, ui.content)
         ui:layout()
         ui:layout()
         local passes = ui.layoutPasses
@@ -127,8 +127,11 @@ function R:update()
             label._width == 75 and ui.layoutPasses == passes + 1,
             'In-place UDim2 edits invalidate cached layout'
         )
-        local hidden = ui:container({ visible = false, size = { 0, 100, 0, 100 } }, ui.content)
-        local child = ui:text({ size = { 0, 30, 0, 20 }, text = 'Hidden' }, hidden)
+        local hidden = ui:create('Frame', {
+            visible = false,
+            size = { 0, 100, 0, 100 },
+        }, ui.content)
+        local child = ui:create('Label', { size = { 0, 30, 0, 20 }, text = 'Hidden' }, hidden)
         ui:layout()
         child.size[2] = 60
         hidden.visible = true

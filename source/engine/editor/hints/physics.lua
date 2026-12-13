@@ -3,6 +3,7 @@
 -- Shape: { ClassName = { property = 'text' } }; a subclass inherits its base class entries.
 return {
     Collider2D = {
+        enabled = 'Off: the body ignores this collider (no collision, query or trigger).',
         radius = 'Radius of the Circle shape, in world units.',
     },
     Body3D = {
@@ -10,6 +11,7 @@ return {
             .. 'effective only for dynamic bodies.',
     },
     Collider3D = {
+        enabled = 'Off: the body ignores this collider (no collision, query or trigger).',
         radius = 'Radius of the Sphere, Capsule, Cylinder and Cone shapes, in world units.',
         collisionLevel = 'Trimesh: exact triangles (static bodies). Single Convex: one hull for '
             .. 'the whole source. Simplified Convex: one hull with few vertices. Multiple Convex: '
@@ -23,5 +25,14 @@ return {
         maxHulls = 'Most convex pieces the model is cut into.',
         resolution = 'Voxels along the longest side used to find concave regions. Higher is '
             .. 'slower.',
+    },
+    Body2D = {
+        enabled = 'Off: the body is deactivated in the simulation.',
+    },
+    Constraint2D = {
+        enabled = 'Off: the joint is not simulated.',
+    },
+    Constraint3D = {
+        enabled = 'Off: the joint is released and not simulated (status reads Disabled).',
     },
 }

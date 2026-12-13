@@ -166,8 +166,8 @@ local x, y = button:getPixelPosition()  --> where a finger would touch its top-l
 панель прозрачной для кликов, пока её кнопки остаются внутри:
 
 ```lua
-local panel = ui:container({ interactable = false }, ui.content)   -- never blocks the mouse
-local label = ui:text({ text = 'status' }, panel)                  -- also not interactable
+local panel = ui:create('Frame', { interactable = false }, ui.content)   -- never blocks the mouse
+local label = ui:create('Label', { text = 'status' }, panel)                  -- also not interactable
 ```
 
 `ui:blocksWorldClick(x, y, onlyInteractable)` сообщает игре, находится ли курсор над UI, который должен не

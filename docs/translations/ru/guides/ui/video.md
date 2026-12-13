@@ -4,7 +4,7 @@
 uiStyler работают без изменений, и он работает в экранном UI, `BillboardUI` и `SurfaceUI`.
 
 ```lua
-local video = ui:video({
+local video = ui:create('VideoFrame', {
     name = 'Intro',
     source = 'scene://video/intro.ogv',
     size = { 1, 0, 1, 0 },

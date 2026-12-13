@@ -18,7 +18,7 @@ function DebugMenu:created()
     local presentation = scene.settings.presentation
     self.hidden = presentation and presentation.navigation == false
     scene.debugOverlay = DebugPanel.new(scene)
-    local controls = ui:canvasGroup({
+    local controls = ui:create('CanvasGroup', {
         position = { 0, 0, 0, 0 },
         size = { 1, 0, 1, 0 },
         name = 'DebugControls',

@@ -75,7 +75,7 @@ function UniformEditor.open(popup)
                 local value = current(node, uniform) or {}
                 local swatch
                 if uniform.hints.source_color then
-                    swatch = popup.ui:container({
+                    swatch = popup.ui:create('Frame', {
                         position = { 0, 6, 0, row * ROW },
                         size = { 1, -12, 0, 24 },
                         backgroundColor = { value[1] or 0, value[2] or 0, value[3] or 0 },

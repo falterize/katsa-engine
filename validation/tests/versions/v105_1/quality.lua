@@ -29,7 +29,10 @@ function Tests:draw()
         math.abs(fontScale * 0.75 - 1) < 1e-9,
         'Shrunken UI must rasterize at its target density'
     )
-    local node = ui:text({ text = 'Sharp aligned text', size = { 0, 271, 0, 49 } }, ui.content)
+    local node = ui:create('Label', {
+        text = 'Sharp aligned text',
+        size = { 0, 271, 0, 49 },
+    }, ui.content)
     ui:layout()
     katsa.graphics.push('all')
     katsa.graphics.scale(1.25)

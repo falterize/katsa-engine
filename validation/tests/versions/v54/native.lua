@@ -125,7 +125,10 @@ return function(test)
     local UI = require('source.engine.ui')
     local ui = UI.new(320, 240, r)
     local scroll =
-        ui:scroll({ size = { 0, 200, 0, 150 }, canvasSize = { 0, 0, 0, 500 } }, ui.content)
+        ui:create('ScrollFrame', {
+            size = { 0, 200, 0, 150 },
+            canvasSize = { 0, 0, 0, 500 },
+        }, ui.content)
     ui:layout()
     ui:pointer(scroll, 'press', 50, 100, 'finger')
     ui:pointer(scroll, 'hover', 50, 100, 'mouse')

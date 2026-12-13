@@ -5,11 +5,11 @@ local Module = {}
 
 function Module.run(self)
     local ui = UI.new(800, 450, self.manager.resources:scope())
-    local panel = ui:container({
+    local panel = ui:create('Frame', {
         size = { 0.5, 0, 0, 100 },
         position = { 0, 20, 0, 30 },
     }, ui.content)
-    local child = ui:container({
+    local child = ui:create('Frame', {
         size = { 1, -10, 0.5, 0 },
         position = { 0, 5, 0, 5 },
     }, panel)
@@ -47,7 +47,7 @@ function Module.run(self)
         position = { 0, 0, 0, 0 },
         canvasSize = { 0, 0, 0, 1000 },
     }, ui.content)
-    local row = ui:container({ size = { 1, 0, 0, 50 }, position = { 0, 0, 0, 300 } }, frame)
+    local row = ui:create('Frame', { size = { 1, 0, 0, 50 }, position = { 0, 0, 0, 300 } }, frame)
     local _, before = row:getAbsolutePosition()
     frame.scrollY = 100
     ui:invalidate()

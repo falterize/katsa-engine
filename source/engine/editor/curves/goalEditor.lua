@@ -58,7 +58,7 @@ function Editor.open(popup)
     end
     table.sort(keys)
     if #keys == 0 then
-        popup.ui:text({
+        popup.ui:create('Label', {
             position = { 0, 8, 0, 48 },
             size = { 1, -16, 0, 70 },
             text = 'No animated properties yet. Add one, then place its points in time.',

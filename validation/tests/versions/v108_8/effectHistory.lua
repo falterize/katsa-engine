@@ -33,7 +33,7 @@ end
 
 function Module.run(self)
     local world, camera, renderer, ui = build()
-    local panel = ui:container({
+    local panel = ui:create('Frame', {
         position = { 0, 0, 0, 0 },
         size = { 1, 0, 1, 0 },
         backgroundColor = { 1, 0, 0 },

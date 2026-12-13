@@ -4,7 +4,7 @@ The shared screen, BillboardUI and SurfaceUI renderer supports UICorner, UIStrok
 and Ramp. All use normal node lifetime and the owning UI hierarchy.
 
 ```lua
-local label = ui:text(
+local label = ui:create('Label', 
     { position = { 0, 20, 0, 20 }, size = { 0, 200, 0, 80 }, text = 'Gradient', backgroundColor = {
         1,
         1,

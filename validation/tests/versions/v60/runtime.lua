@@ -170,7 +170,7 @@ function Test:update()
             'Shader3D material hooks compile for particle renderables'
         )
         local ui = scene.root:find('World3D/World2D')
-        self.testBackground = ui:container({
+        self.testBackground = ui:create('Frame', {
             position = { 0, 330, 0, 440 },
             size = { 0, 180, 0, 50 },
             zIndex = 70,

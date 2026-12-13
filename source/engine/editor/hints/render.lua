@@ -8,10 +8,12 @@ return {
         offset = 'Anchor translation on the support-local X/Y/Z axes, in world units.',
     },
     PointLight3D = {
+        enabled = 'Off: the light is ignored (it neither lights nor casts shadows).',
         radius = 'Radius of the full-strength core, in world units: inside it the light is not '
             .. 'attenuated, from there it fades linearly to nothing at `range`.',
     },
     SpotLight3D = {
+        enabled = 'Off: the light is ignored (it neither lights nor casts shadows).',
         radius = 'Radius of the lit disc at distance `range`, in world units: with `range` it sets '
             .. 'the cone (half angle atan(radius / range)); the edge softens over the outer quarter.',
     },
@@ -43,5 +45,11 @@ return {
     SurfaceAppearance3D = {
         transparency = 'Material blend weight is 1-Transparency; active weights are normalized. '
             .. 'Mesh opacity remains separate.',
+    },
+    DirectionalLight3D = {
+        enabled = 'Off: the light is ignored (it neither lights nor casts shadows).',
+    },
+    Shader3D = {
+        enabled = 'Off: the shader is not applied.',
     },
 }

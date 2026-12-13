@@ -22,13 +22,13 @@ function Workspace.new(scene)
         categoryCollapsed = {},
     }, Workspace)
     local ui = self.ui
-    self.group = ui:canvasGroup({
+    self.group = ui:create('CanvasGroup', {
         name = 'WorkspaceEditor',
         size = { 1, 0, 1, 0 },
         zIndex = 100,
         _noOffscreen = true,
     })
-    self.panel = ui:container({
+    self.panel = ui:create('Frame', {
         name = 'Workspace',
         position = { 1, 0, 0, 0 },
         size = { 0, 760, 1, 0 },
@@ -39,7 +39,7 @@ function Workspace.new(scene)
         backgroundColor = panelColor,
     }, self.group)
     ui:create('UICorner', { radius = { 0, 14 } }, self.panel)
-    ui:text({
+    ui:create('Label', {
         position = { 0, 14, 0, 8 },
         size = { 1, -215, 0, 32 },
         text = 'Workspace',
@@ -48,7 +48,7 @@ function Workspace.new(scene)
         textColor = { 0.75, 0.92, 1 },
     }, self.panel)
     -- Accent line under the header.
-    ui:container({
+    ui:create('Frame', {
         position = { 0, 14, 0, 44 },
         size = { 0, 56, 0, 3 },
         backgroundColor = { 0.3, 0.75, 1 },
@@ -96,7 +96,7 @@ function Workspace.new(scene)
     self.search:connect('press', function()
         self:beginSearch()
     end)
-    self.tree = ui:scroll({
+    self.tree = ui:create('ScrollFrame', {
         position = { 0, 12, 0, 94 },
         size = { 0.42, -18, 1, -174 },
         backgroundColor = {
@@ -106,7 +106,7 @@ function Workspace.new(scene)
         },
     }, self.panel)
     ui:create('UICorner', { radius = { 0, 10 } }, self.tree)
-    self.properties = ui:scroll({
+    self.properties = ui:create('ScrollFrame', {
         position = { 0.42, 0, 0, 94 },
         size = { 0.58, -12, 1, -174 },
         backgroundColor = {
@@ -116,7 +116,7 @@ function Workspace.new(scene)
         },
     }, self.panel)
     ui:create('UICorner', { radius = { 0, 10 } }, self.properties)
-    self.status = ui:text({
+    self.status = ui:create('Label', {
         position = { 0, 12, 1, -72 },
         size = { 1, -24, 0, 26 },
         fontSize = 13,
