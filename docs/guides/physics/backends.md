@@ -37,42 +37,46 @@ and any auto-fallback status; see [Stats history](../development/statistics.md).
 
 ```text
 source/engine/physics/
-  init.lua                    public facade assembly
-  valueTypes.lua              stable Lua values, separate from solver selection
-  internal/                   body properties, motion, queues, steps and queries
-    queryPolicy.lua           shared query eligibility and callback safeguards
-  constraints/
-    inputs.lua                reusable input snapshots and revisions
-    conf.lua              scene properties to joint settings
-    distance.lua              shared Rope/Spring impulse policy
-  backends/
-    registry.lua              adapter selection and observable fallback
-    oimo/
-      driver.lua              Oimo solver and adapter contract
-      bodies.lua              Lua body setup and Oimo inverse inertia
-      colliders.lua           Lua geometry and shape filters
-      contacts.lua            shared scene contact-event policy
-      constraints.lua         Oimo joint creation
-      compatibility.lua      Lua representations without creating a solver
-      types.lua              entry point to the vendored Oimo library
-    jolt/
-      driver.lua              native world, stepping and resource ownership
-      bodies.lua              body insertion/removal and synchronization
-      bodyBridge.lua          historical raw-method compatibility
-      bodyState.lua           reusable native snapshots and invalidation
-      colliders.lua           native shapes, replacement and materials
-      contacts.lua            native callbacks and queued contact events
-      constraints.lua         native joints, motors and breaking
-      queries.lua             native raycasts and broadphase AABB queries
-      filters.lua             collision layers and group revisions
-      nativeMath.lua          shared native conversions and motion enums
-      library.lua             loading the pinned native dependency
-      native/                 project-owned C contact bridge, job policy and platform builds
+  bodyOf.lua                    the Body3D/Body2D that owns a native object
+  3d/
+    init.lua                    public facade, assembled once at load
+    valueTypes.lua              Vec3/Mat3/config values, independent of the solver
+    internal/                   body properties, motion, queues, steps and queries
+      queryPolicy.lua           shared query eligibility and callback safeguards
+    constraints/
+      inputs.lua                reusable input snapshots and revisions
+      settings.lua              scene properties to joint settings
+      distance.lua              shared Rope/Spring impulse policy
+    decomposition/              convex decomposition of mesh colliders
+    interpolation.lua, triggers.lua, character.lua, collisionLevel.lua,
+    pointCollider.lua, modelCollider.lua, modelSource.lua, bodyExtensions.lua
+    backends/
+      registry.lua              adapter selection and observable fallback
+      oimo/
+        driver.lua              Oimo solver and adapter contract
+        bodies.lua, bodyData.lua   Lua body setup and Oimo inverse inertia
+        colliders.lua           Lua geometry and shape filters
+        contacts.lua            shared scene contact-event policy
+        constraints.lua         Oimo joint creation
+        types.lua               entry point to the vendored Oimo library
+      jolt/
+        driver.lua              native world, stepping and resource ownership
+        bodies.lua              body insertion/removal and synchronization
+        bodyBridge.lua          Body3D methods that reach into the native body
+        bodyState.lua           reusable native snapshots and invalidation
+        colliders.lua           native shapes, replacement and materials
+        contacts.lua            native callbacks and queued contact events
+        constraints.lua         native joints, motors and breaking
+        queries.lua             native raycasts and broadphase AABB queries
+        filters.lua             collision layers and group revisions
+        nativeMath.lua          shared native conversions and motion enums
+        library.lua             loading the pinned native dependency
+        native/                 project-owned C contact bridge, job policy and platform builds
 ```
 
 Third-party Jolt headers, generated FFI declarations, binaries, licenses and provenance are under `vendor/joltPhysics`, alongside `vendor/oimoPhysics`. The adapter files above are project code. See [dependency layout](../../../vendor/README.md).
 
-`nodes/physics/3d/constraints3D.lua` (formerly `constraints.lua`, kept as an alias) resolves attachments, observes input changes and owns joint lifetime. Backend-specific configuration stays in the appropriate adapter. The old `physics/constraintInputs.lua` path remains a one-line compatibility import.
+`nodes/physics/3d/constraints3D.lua` resolves attachments, observes input changes and owns joint lifetime. Backend-specific configuration stays in the appropriate adapter.
 
 ## Adapter contract
 

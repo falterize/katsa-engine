@@ -1,4 +1,4 @@
-# Sound nodes in v46
+# Sound nodes
 
 World3D.audio must be assigned before creating these nodes. Game.load already
 assigns the scene Audio scope; creating an independent World3D requires doing so
@@ -44,9 +44,9 @@ Sound is a Node3D, like Attachment3D, with the whole transform API (`position`, 
 `getWorldPosition`, `setWorldCFrame`, ...). While `spatial`, its transform places the emitter, so
 one Sound works as a free-standing speaker or under a mesh or Attachment3D; its X axis is the
 left/right axis of stereo sounds (a stereo recording is played as two emitters `stereoWidth` apart).
-Scale and transparency do not apply. No skeleton/socket importer exists yet.
-The active camera supplies the shared listener. Existing engine-to-OpenAL axes,
-rolloff and stereo-emitter behavior are retained. Distance uses engine world
+Scale and transparency do not apply.
+The active camera supplies the shared listener. The engine-to-OpenAL axes,
+rolloff and stereo-emitter behaviour are fixed. Distance uses engine world
 units. Default rolloff is LinearSquare; the other supported modes are Linear and Inverse. Spatial mono recordings are recommended.
 
 SoundGroup has volume (0..1) and muted. Sound.group optionally refers to a live

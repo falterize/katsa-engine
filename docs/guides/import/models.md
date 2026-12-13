@@ -1,4 +1,4 @@
-# Models, opacity and surface materials — v64
+# Models, opacity and surface materials
 
 See [the skeletal API](hierarchy.md) for tracks, masks, markers and root motion.
 

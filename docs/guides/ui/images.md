@@ -11,10 +11,10 @@ UI ImageRect uses imageMode and the shared component.
 | XML | xml manifest path; optional image override, automatic grid/filter, editable zero-based atlasFrame |
 
 Workspace conditionally shows the selected mode's settings. Hidden values remain
-stored. FitMode no longer selects tiling in new UI code. Crop clips inside the image
+stored. `fitMode` does not tile; use the Tiles mode for that. Crop clips inside the image
 area, including atlas subframes. Texture uses an absolute repeat size; Tiles can
 scale its grid with the destination through UDim2. Atlas advances when scene code
-or Tween changes atlasFrame; the existing particle atlas playback remains available.
+or Tween changes atlasFrame; particles play their atlas by age.
 
 Since v65, Pixelate=true selects nearest filtering; false (the default) selects
 linear filtering. There is no Environment-wide filtering default. Images loaded
@@ -91,7 +91,7 @@ playback:update(dt)
 The convenience `Xml.load(resources, path, target)` sets XML mode/path and creates
 playback. ImageRect shares this mode; SurfaceAppearance3D
 uses the manifest image as its color map and the same grid for its UV modes.
-Decal3D uses the same imageMode API; its legacy mode property remains synchronized.
+Decal3D uses the same `imageMode` property.
 
 ## Missing assets
 

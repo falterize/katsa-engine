@@ -1,4 +1,4 @@
-# Сцена редактора уровней (`levelEditor`, v108.9)
+# Сцена редактора уровней (`levelEditor`)
 
 `game/scenes/levelEditor` — редактор карт, построенный **только на публичном API движка**. Он не трогает
 ничего в `source/`, `native/`, `vendor/` или `assets/shaders/engine`. Всё, чего движку не хватает

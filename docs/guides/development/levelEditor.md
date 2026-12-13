@@ -1,4 +1,4 @@
-# Level editor scene (`levelEditor`, v108.9)
+# Level editor scene (`levelEditor`)
 
 `game/scenes/levelEditor` is a map editor built **only from the engine's public API**. It touches
 nothing under `source/`, `native/`, `vendor/` or `assets/shaders/engine`. Anything the engine lacks

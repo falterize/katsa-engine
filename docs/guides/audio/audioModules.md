@@ -1,6 +1,6 @@
-# SoundManager and AudioListener (v108.1)
+# SoundManager and AudioListener
 
-Two modules separate the roles that `Sound` used to combine. `Sound` is a Node3D (see audioNodes.md); there is no separate AudioSource class.
+Two modules split the roles of a scene's audio: the mix and the point it is heard from. `Sound` is a Node3D (see [Sound nodes](audioNodes.md)); there is no separate AudioSource class.
 
 | Module | Role | File |
 | --- | --- | --- |

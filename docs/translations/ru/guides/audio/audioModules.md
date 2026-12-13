@@ -1,6 +1,6 @@
-# SoundManager и AudioListener (v108.1)
+# SoundManager и AudioListener
 
-Два модуля разделяют роли, которые раньше объединял `Sound`. `Sound` — это Node3D (см. audioNodes.md); отдельного класса AudioSource нет.
+Два модуля делят роли звука сцены: микс и точку, из которой звук слышен. `Sound` — это Node3D (см. [Узлы звука](audioNodes.md)); отдельного класса AudioSource нет.
 
 | Модуль | Роль | Файл |
 | --- | --- | --- |

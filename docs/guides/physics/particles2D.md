@@ -37,8 +37,7 @@ features; World2D does not contain a separate 2D lighting/shadow scene graph.
 
 Every world has persistent particle settings at `world.environment.particles`,
 including before its first emitter. Configure wind, maxParticles, collisionBudget,
-fixedDelta and maxSteps there. The particle system uses that same table; its
-legacy direct properties remain shared accessors. World2D runtime statistics
+fixedDelta and maxSteps there. The particle system uses that same table. World2D runtime statistics
 remain at `world2D.particles.stats`: live, dropped, steps, collisionQueries,
 rendered and drawCalls. Workspace exposes Environment -> Particles2D/Particles3D.
 
@@ -58,8 +57,7 @@ Use Workspace to edit its emitter and LifetimeRamp, and Debug/F4 for solver draw
 
 `engine/particles/system.lua`, simulation.lua, lifetime.lua, emitterDefinition.lua
 and image.lua are common policies. `particles/2d` and `particles/3d` own rendering,
-shape sampling and visibility details. Former 3D module paths remain compatibility
-entry points. Change shared forces/budgets/lifetime/image behavior once; keep
+shape sampling and visibility details. Change shared forces/budgets/lifetime/image behavior once; keep
 projection, spatial sampling and renderer-only lighting separate by dimension.
 
 ## Images
@@ -72,8 +70,7 @@ For XML, assign `xml`, clear `texture` to fill its manifest image automatically,
 or assign an alternate atlas to texture. `atlasAnimation` selects a named clip;
 an empty name uses the manifest initial clip. Each particle plays the XML clip
 from its own age without allocating a Flipbook per particle. Atlas mode permits
-manual atlasFrame; the existing atlasEnabled/atlasFPS/atlasLoop controls still
-provide age-based grid animation and remain compatible with old 3D scenes.
+manual atlasFrame; `atlasEnabled`, `atlasFPS` and `atlasLoop` give age-based grid animation.
 
 ## Ability Runner 2D effects
 

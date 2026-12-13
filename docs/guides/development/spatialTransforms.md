@@ -1,4 +1,4 @@
-# Spatial transforms (v45)
+# Spatial transforms
 
 All spatial nodes use local `position`, `rotation` and `scale`. Folders contribute
 no transform; the nearest spatial ancestor supplies the parent matrix. Ordinary
@@ -11,7 +11,7 @@ The mesh render matrix combines spatial scale with those dimensions. Its childre
 inherit `scale`, never `size`. Imported model `size` remains a multiplier for asset
 geometry/internal node offsets; `settings.scale` supplies instance spatial scale.
 An imported part's internal `localMatrix` belongs to asset geometry/rigid animation;
-children attach to its instance origin. Skeletal/bone sockets are a later stage.
+children attach to its instance origin. Bone sockets are `Attachment3D` nodes under a `Bone3D`.
 
 ## Coordinates and units
 
@@ -20,8 +20,8 @@ children attach to its instance origin. Skeletal/bone sockets are a later stage.
   column vectors: X, then negative Y, then Z. Existing position/yaw/pitch behavior
   is retained. Camera3D properties retain their existing opposite pitch/yaw signs:
   camera matrices use `Rz(roll) * Ry(yaw) * Rx(-pitch)`.
-- Camera3D roll now works consistently even when directly parented to World3D or
-  unparented. Projection always extracts a rigid camera frame.
+- Camera3D roll works the same whether the camera is parented to World3D or unparented; projection
+  always extracts a rigid camera frame.
 - CFrame angular constructors (`CFrame.angles(x, y, z)`, `CFrame.fromAxisAngle`) use radians; CFrame is a rigid pose, without scale.
 - Matrices are row-major arrays of 16 values acting on column vectors.
   Translation occupies indices 4, 8 and 12. The final row is 0,0,0,1.
@@ -37,7 +37,7 @@ parent's rigid frame, so parent scale does not enlarge socket offsets. Set
 BillboardUI retains its own existing opt-in `inheritScale` behavior; its `size` is
 UI width/height in its selected size mode. Spatial scale affects the anchor pose,
 not UI layout or panel dimensions. Sound voices follow the same world position;
-listener orientation follows the active camera. Dedicated Sound nodes are pending.
+listener orientation follows the active camera.
 
 ## API
 
@@ -111,15 +111,10 @@ Use transform setters or `body:teleport` to move a body; direct edits to physics
 are immutable while a body exists: destroy and recreate the body to change them.
 Workspace rejects live-body size/scale edits. Queries use the solver broadphase;
 after a teleport, allow the next fixed physics step to synchronize its query tree.
-The bundled Oimo BVH now also synchronizes a world containing only one collider.
 
-## Migration and example
+## Example
 
-Existing independent meshes keep their visual dimensions. If old code used a
-parent's `size` to scale child offsets, move that inherited factor into `scale`.
-Do not copy the same factor into both fields unless the extra multiplication is
-intentional. If collider rotation relied on Oimo's former raw positive XYZ Euler
-interpretation, convert it to the documented engine convention.
+A mesh's `size` never scales its children: to scale child offsets, use the parent's `scale`.
 
 ```lua
 local pivot = world:create('Node3D', {

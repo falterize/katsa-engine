@@ -50,9 +50,9 @@ Environment is automatically created directly beneath every World3D and World2D.
 It owns the categorized Debug and particle settings; 3D also owns lighting, sky,
 fog, shadows and rendering settings.
 Exactly one is required; moving, deleting alone or duplicating it is rejected.
-It owns ambient, brightness, toneMapping, exposure and the existing sun, shadows,
-lightSettings, sky, fog and gizmos settings. world.environment references this same
-node for compatibility. Each world has independent mutable environment settings.
+It owns ambient, toneMapping, exposure and the shadows, lightSettings, sky, fog and
+gizmos settings; `world.environment` is this node. Each world has independent, mutable
+environment settings.
 
 World2D is the screen UI owner beneath World3D; its CanvasGroups/widgets/modifiers
 retain their API. Game scenes draw their

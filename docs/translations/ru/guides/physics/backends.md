@@ -37,47 +37,50 @@ local world = World.new(resources, nil, { physics = { backend = 'oimo' } })
 
 ```text
 source/engine/physics/
-  init.lua                    public facade assembly
-  valueTypes.lua              stable Lua values, separate from solver selection
-  internal/                   body properties, motion, queues, steps and queries
-    queryPolicy.lua           shared query eligibility and callback safeguards
-  constraints/
-    inputs.lua                reusable input snapshots and revisions
-    conf.lua              scene properties to joint settings
-    distance.lua              shared Rope/Spring impulse policy
-  backends/
-    registry.lua              adapter selection and observable fallback
-    oimo/
-      driver.lua              Oimo solver and adapter contract
-      bodies.lua              Lua body setup and Oimo inverse inertia
-      colliders.lua           Lua geometry and shape filters
-      contacts.lua            shared scene contact-event policy
-      constraints.lua         Oimo joint creation
-      compatibility.lua      Lua representations without creating a solver
-      types.lua              entry point to the vendored Oimo library
-    jolt/
-      driver.lua              native world, stepping and resource ownership
-      bodies.lua              body insertion/removal and synchronization
-      bodyBridge.lua          historical raw-method compatibility
-      bodyState.lua           reusable native snapshots and invalidation
-      colliders.lua           native shapes, replacement and materials
-      contacts.lua            native callbacks and queued contact events
-      constraints.lua         native joints, motors and breaking
-      queries.lua             native raycasts and broadphase AABB queries
-      filters.lua             collision layers and group revisions
-      nativeMath.lua          shared native conversions and motion enums
-      library.lua             loading the pinned native dependency
-      native/                 project-owned C contact bridge, job policy and platform builds
+  bodyOf.lua                    Body3D/Body2D, которому принадлежит нативный объект
+  3d/
+    init.lua                    публичный фасад, собирается один раз при загрузке
+    valueTypes.lua              значения Vec3/Mat3/config, не зависящие от решателя
+    internal/                   свойства тел, движение, очереди, шаги и запросы
+      queryPolicy.lua           общие правила допустимости запросов и защита обратных вызовов
+    constraints/
+      inputs.lua                переиспользуемые снимки входов и ревизии
+      settings.lua              свойства сцены в настройки соединения
+      distance.lua              общая политика импульсов Rope/Spring
+    decomposition/              выпуклая декомпозиция меш-коллайдеров
+    interpolation.lua, triggers.lua, character.lua, collisionLevel.lua,
+    pointCollider.lua, modelCollider.lua, modelSource.lua, bodyExtensions.lua
+    backends/
+      registry.lua              выбор адаптера и видимый откат
+      oimo/
+        driver.lua              решатель Oimo и контракт адаптера
+        bodies.lua, bodyData.lua   настройка Lua-тел и обратная инерция Oimo
+        colliders.lua           Lua-геометрия и фильтры форм
+        contacts.lua            общая политика событий контактов сцены
+        constraints.lua         создание соединений Oimo
+        types.lua               точка входа во встроенную библиотеку Oimo
+      jolt/
+        driver.lua              нативный мир, шаги и владение ресурсами
+        bodies.lua              добавление/удаление тел и синхронизация
+        bodyBridge.lua          методы Body3D, обращающиеся к нативному телу
+        bodyState.lua           переиспользуемые нативные снимки и инвалидация
+        colliders.lua           нативные формы, замена и материалы
+        contacts.lua            нативные обратные вызовы и очередь событий контактов
+        constraints.lua         нативные соединения, моторы и разрушение
+        queries.lua             нативные лучи и запросы AABB широкой фазы
+        filters.lua             слои столкновений и ревизии групп
+        nativeMath.lua          общие нативные преобразования и перечисления движения
+        library.lua             загрузка закреплённой нативной зависимости
+        native/                 собственный C-мост контактов, политика задач и сборки платформ
 ```
 
 Сторонние заголовки Jolt, сгенерированные FFI-объявления, бинарные файлы, лицензии и сведения о
 происхождении лежат в `vendor/joltPhysics` рядом с `vendor/oimoPhysics`. Перечисленные выше файлы
 адаптеров — код проекта. См. [структуру зависимостей](../../../vendor/README.md).
 
-`nodes/physics/3d/constraints3D.lua` (ранее `constraints.lua`, сохранён как алиас) разрешает крепления,
+`nodes/physics/3d/constraints3D.lua` разрешает крепления,
 наблюдает изменения входов и владеет временем жизни соединения. Конфигурация, специфичная для бэкенда,
-остаётся в соответствующем адаптере. Старый путь `physics/constraintInputs.lua` остаётся однострочным
-импортом для совместимости.
+остаётся в соответствующем адаптере.
 
 ## Контракт адаптера
 

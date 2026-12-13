@@ -37,7 +37,7 @@ Environment их World2D. Brightness — настройка `Adjustments` в Env
 
 У каждого мира есть постоянные настройки частиц в `world.environment.particles`, в том числе до первого
 эмиттера. Настраивайте там wind, maxParticles, collisionBudget, fixedDelta и maxSteps. Система частиц
-использует ту же таблицу; её прежние прямые свойства остаются общими аксессорами. Рантайм-статистика World2D
+использует ту же таблицу. Рантайм-статистика World2D
 остаётся в `world2D.particles.stats`: live, dropped, steps, collisionQueries, rendered и drawCalls. Workspace
 показывает Environment -> Particles2D/Particles3D.
 
@@ -55,7 +55,7 @@ LifetimeRamp в Workspace, а отрисовку решателя — в Debug/F
 
 `engine/particles/system.lua`, `simulation.lua`, `lifetime.lua`, `emitterDefinition.lua` и `image.lua` —
 общие политики. `particles/2d` и `particles/3d` владеют рендерингом, выборкой форм и деталями видимости.
-Прежние пути 3D-модулей остаются точками входа для совместимости. Общие силы/бюджеты/время жизни/поведение
+Общие силы/бюджеты/время жизни/поведение
 изображений меняйте один раз; проекцию, пространственную выборку и освещение, относящееся только к
 рендереру, держите раздельно по размерностям.
 
@@ -68,8 +68,8 @@ LifetimeRamp в Workspace, а отрисовку решателя — в Debug/F
 Для XML задайте `xml`, очистите `texture`, чтобы автоматически заполнить изображение из манифеста, либо
 назначьте в texture другой атлас. `atlasAnimation` выбирает именованный клип; пустое имя использует
 начальный клип манифеста. Каждая частица проигрывает XML-клип по собственному возрасту, не выделяя Flipbook
-на частицу. Режим Atlas допускает ручной atlasFrame; существующие элементы atlasEnabled/atlasFPS/atlasLoop
-по-прежнему дают анимацию сетки по возрасту и совместимы со старыми 3D-сценами.
+на частицу. Режим Atlas допускает ручной atlasFrame; `atlasEnabled`, `atlasFPS` и `atlasLoop`
+дают анимацию сетки по возрасту.
 
 ## Эффекты Ability Runner 2D
 
