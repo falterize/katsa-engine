@@ -158,7 +158,8 @@ function Module.runClient(self, scene, keepScale)
 end
 
 -- Focused check: a car rammed at four times the real speed (a client running at time scale 4)
--- must not be sent flying; unfixed it left at 28 m/s.
+-- must not be sent flying; unfixed it left at 28 m/s. The peak depends a little on real-time
+-- network pacing (11.6 on an idle machine, up to 15 under load), so the limit sits well below 28.
 function Module.runPush(self)
     local scene = require('game.runtime.application').new(self.manager, 'multiplayerCars')
     scene:load()
@@ -166,7 +167,7 @@ function Module.runPush(self)
     local peak = Module.runClient(self, scene, true)
     Module.scale = 1
     self:check(
-        peak and peak < 12,
+        peak and peak < 18,
         'A car hit by a stand-in car at time scale 4 is not launched (peak '
             .. tostring(peak)
             .. ' m/s)'
