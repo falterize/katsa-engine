@@ -6,25 +6,25 @@ Base chain: Node
 
 | key | type | default | min | max | options | visible when | hint |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| name | string | 'Probe' | — | — |  |  | NO HINT |
+| name | string | 'Probe' | — | — |  |  | Name of the node. Used by `FindFirstChild`-style lookups and paths; need not be unique. |
 | visible | nil | — | — | — |  |  | Hide this node and descendants; hidden branches do not receive input or contribute to automatic scroll length. |
 | enabled | nil | — | — | — |  |  | Off: the node is skipped by the per-frame update (update, update3D, update2D). Its children are not disabled by it. |
-| replicated | boolean | false | — | — |  |  | NO HINT |
-| additive | nil | — | — | — |  |  | NO HINT |
-| additiveReference | nil | — | — | — | FirstFrame, Rest |  | NO HINT |
-| boneMask | table | {…} | — | — |  |  | NO HINT |
-| endTime | nil | — | 0 | — |  |  | NO HINT |
-| fadeIn | number | 0 | 0 | — |  |  | NO HINT |
-| fadeOut | number | 0 | 0 | — |  |  | NO HINT |
-| loopMode | nil | — | — | — | Linear, PingPong |  | NO HINT |
-| looped | boolean | true | — | — |  |  | NO HINT |
-| order | number | 0 | — | — |  |  | NO HINT |
-| playing | boolean | false | — | — |  |  | NO HINT |
-| speed | number | 1 | — | — |  |  | NO HINT |
-| startTime | nil | — | 0 | — |  |  | NO HINT |
-| subtract | nil | — | — | — |  |  | NO HINT |
-| timePosition | number | 0 | 0 | — |  |  | NO HINT |
-| weight | number | 1 | 0 | 1 |  |  | NO HINT |
+| replicated | boolean | false | — | — |  |  | Whether the node is sent to clients by `katsa.net` replication. |
+| additive | nil | — | — | — |  |  | Adds the track on top of other tracks. |
+| additiveReference | nil | — | — | — | FirstFrame, Rest |  | Reference pose used by additive tracks. |
+| boneMask | table | {…} | — | — |  |  | Bones the track affects. Empty means all. |
+| endTime | nil | — | 0 | — |  |  | End of the played part of the clip, in seconds. |
+| fadeIn | number | 0 | 0 | — |  |  | Seconds to fade the track in. |
+| fadeOut | number | 0 | 0 | — |  |  | Seconds to fade the track out. |
+| loopMode | nil | — | — | — | Linear, PingPong |  | How the track loops. |
+| looped | boolean | true | — | — |  |  | Restart at the end. |
+| order | number | 0 | — | — |  |  | Sort order of the track; larger is applied later. |
+| playing | boolean | false | — | — |  |  | Whether it is playing. |
+| speed | number | 1 | — | — |  |  | Speed. |
+| startTime | nil | — | 0 | — |  |  | Start of the played part of the clip, in seconds. |
+| subtract | nil | — | — | — |  |  | Subtracts the reference pose from the track. |
+| timePosition | number | 0 | 0 | — |  |  | Playback position in seconds. |
+| weight | number | 1 | 0 | 1 |  |  | Blend weight of the track. |
 
 ## Own methods
 

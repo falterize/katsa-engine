@@ -6,16 +6,16 @@ Base chain: Folder → Node
 
 | key | type | default | min | max | options | visible when | hint |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| name | string | 'Probe' | — | — |  |  | NO HINT |
+| name | string | 'Probe' | — | — |  |  | Name of the node. Used by `FindFirstChild`-style lookups and paths; need not be unique. |
 | visible | nil | — | — | — |  |  | Hide this node and descendants; hidden branches do not receive input or contribute to automatic scroll length. |
-| enabled | boolean | true | — | — |  |  | Off: the node is skipped by the per-frame update (update, update3D, update2D). Its children are not disabled by it. |
-| replicated | boolean | false | — | — |  |  | NO HINT |
-| animated | boolean | false | — | — |  |  | NO HINT |
-| boundsMode | string | 'Conservative' | — | — | Conservative, Padding |  | NO HINT |
-| shaderLayer | string | 'Default3D' | — | — | Default2D, Default3D |  | NO HINT |
-| shaderPath | string | '' | — | — |  |  | NO HINT |
-| uniforms | table | {…} | — | — |  |  | NO HINT |
-| zIndex | number | 0 | — | — |  |  | NO HINT |
+| enabled | boolean | true | — | — |  |  | Off: the shader is not applied. |
+| replicated | boolean | false | — | — |  |  | Whether the node is sent to clients by `katsa.net` replication. |
+| animated | boolean | false | — | — |  |  | Updates the shader every frame. |
+| boundsMode | string | 'Conservative' | — | — | Conservative, Padding |  | How the render bounds of the shader are computed. |
+| shaderLayer | string | 'Default3D' | — | — | Default2D, Default3D |  | Layer the shader is applied to. |
+| shaderPath | string | '' | — | — |  |  | Path of the shader file. |
+| uniforms | table | {…} | — | — |  |  | Values passed to the shader uniforms by name. |
+| zIndex | number | 0 | — | — |  |  | Draw order among siblings; larger draws on top. |
 
 ## Own methods
 

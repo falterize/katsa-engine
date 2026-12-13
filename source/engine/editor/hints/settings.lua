@@ -37,8 +37,8 @@ local hints = {
         maxOpacity = 'Largest share of the fog colour that covers a pixel.',
         mode = 'Distance falloff of the plain fog.',
         offset = 'Distance from the camera where the fog starts.',
-        quality = 'Low: half resolution, 16 steps. Medium: half resolution, 32 steps. High: '
-            .. 'full resolution, 48 steps and shadowed point and spot lights.',
+        quality = 'Low: half resolution, 16 steps. Medium: half resolution, 32 steps. High: full '
+            .. 'resolution, 48 steps and shadowed point and spot lights.',
         shadows = 'Sunlight in the fog respects the shadow map (light shafts).',
         skyAffect = 'How much of the fog is also drawn over the sky.',
         volumetric = 'Ray-marched fog that shows light shafts and glowing lights. Replaces the '

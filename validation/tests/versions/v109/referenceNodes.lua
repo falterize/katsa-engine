@@ -104,4 +104,40 @@ function ReferenceNodes.compare(lookup)
     return problems
 end
 
+-- The Description column comes from the editor hints, the single source of property text. Returns
+-- the rows whose text differs; with `write` the pages are rewritten from the hints instead.
+function ReferenceNodes.syncDescriptions(lookup, write)
+    local Hints = require('source.engine.editor.hints')
+    local problems = {}
+    local listing = io.popen('ls ' .. DOCS)
+    for page in listing:lines() do
+        if page:match('%.md$') and page ~= 'README.md' then
+            local path, lines, current, changed = DOCS .. '/' .. page, {}, nil, false
+            for line in io.lines(path) do
+                local name = line:match('^### (%w+)$')
+                current = name and lookup(name) or (name == nil and current or nil)
+                local head, key, text = line:match('^(| `([%w_]+)` | [^|]+ | .- | [^|]* | )(.*) |$')
+                if key and current then
+                    local descriptor = descriptorOf(current, key) or {}
+                    local hint = Hints.get({ _class = current }, key, descriptor.hint)
+                    local body, suffix = text:match('^(.-)( %*Shown when.*%*)$')
+                    body, suffix = body or text, suffix or ''
+                    if hint and body ~= hint then
+                        problems[#problems + 1] = current.name .. '.' .. key
+                        line, changed = head .. hint .. suffix .. ' |', true
+                    end
+                end
+                lines[#lines + 1] = line
+            end
+            if write and changed then
+                local file = assert(io.open(path, 'w'))
+                file:write(table.concat(lines, '\n'), '\n')
+                file:close()
+            end
+        end
+    end
+    listing:close()
+    return problems
+end
+
 return ReferenceNodes

@@ -43,7 +43,7 @@ Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uin
 | `imageTransparency` | number | — | — | Transparency of the image. |
 | `fitMode` | string | `Stretch` | `Fit`, `Crop`, `Stretch` | How the image is fitted to the node (for example stretch or tile). *Shown when `imageMode` is one of `Decal`, `Atlas`, `XML`.* |
 | `pixelate` | boolean | `false` | — | Draw with nearest-neighbour sampling instead of smoothing. |
-| `tileSize` | udim2 | `{0, 32, 0, 32}` | — | UDim2 tile size relative to the selected area plus logical pixels. Decal3D Tiles converts world area using canvasPixelsPerUnit. *Shown when `imageMode` = `Tiles`.* |
+| `tileSize` | udim2 | `{0, 32, 0, 32}` | — | Tiles mode: size of one tile as a UDim2 (a share of the area plus logical pixels). World-space nodes convert their area with canvasPixelsPerUnit. *Shown when `imageMode` = `Tiles`.* |
 | `tileOffset` | vector2 | `{0, 0}` | — | Shifts the tiling. *Shown when `imageMode` = `Tiles`.* |
 | `atlasFrame` | number | `0` | — | Index of the atlas cell shown. *Shown when `imageMode` is one of `Atlas`, `XML`.* |
 | `atlasGrid` | vector2 | `{1, 1}` | — | Columns and rows of the atlas image. *Shown when `imageMode` = `Atlas`.* |
@@ -136,7 +136,7 @@ Base class and inherited properties: [UINode](ui.md#uinode) → [Node](core.md#n
 | --- | --- | --- | --- | --- |
 | `shaderLayer` | string | `Default2D` | `Default2D`, `Default3D` | Layer the shader is applied to. |
 | `shaderPath` | string | `''` | — | Path of the shader file. |
-| `shaderTransparency` | number | `0` | 0…1 | — |
+| `shaderTransparency` | number | `0` | 0…1 | How much of the original picture shows through the shader result (0 = only the shader, 1 = the original unchanged). |
 | `uniforms` | table | `{}` | — | Values passed to the shader uniforms by name. |
 | `viewLayers` | string | `''` | — | Layer groups of the 3D scene this shader sees through hint_layer_texture and hint_layer_depth_texture, separated by commas (empty: it sees no layer pass). |
 
@@ -266,7 +266,7 @@ Base class and inherited properties: [Node](core.md#node).
 | `backgroundColor` | color | — | — | Background colour. |
 | `backgroundTransparency` | number | — | — | Background transparency, 0 opaque to 1 invisible. |
 | `clip` | boolean | — | — | Clip descendant UI to this container rectangle. False allows descendants outside its bounds; ancestor clips still apply. |
-| `clipMode` | string | — | `Inherit`, `Ignore` | inherit keeps the clips of the ancestors; ignore drops them (a popup that may leave its containers) but never leaves a ScrollFrame window. The node can still clip its own descendants with clip. |
+| `clipMode` | string | — | `Inherit`, `Ignore` | Inherit keeps the clips of the ancestors; Ignore drops them (a popup that may leave its containers) but never leaves a ScrollFrame window. The node can still clip its own descendants with clip. |
 | `layoutStatus` | string | — | — | Read-only layout diagnostics. |
 | `layerGroup` | string | `Default` | `Default`, `Player`, `SceneCamera` | Named visibility group chosen from the scene matrix. Legacy internal mask: camera.layers and shadow masks test shared bits. Not a physics collision group. Example: 1, 2 or 3 (both). |
 
@@ -293,7 +293,7 @@ Base class and inherited properties: [UINode](ui.md#uinode) → [Node](core.md#n
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `target` | string | `Border` | `Border`, `Text` | Node the property points at, or the part of the node being styled. |
+| `target` | string | `Border` | `Border`, `Text` | Border strokes the outline of the node; Text strokes its letters. |
 | `color` | color | `{0, 0, 0}` | — | Colour of the node. |
 | `transparency` | number | `0` | — | 0 is opaque, 1 is invisible. |
 | `thickness` | vector2 | `{0, 2}` | — | Vector2 Scale/Offset: min(parent width,height)*Scale + pixel Offset. Rendering clamps Border to 64 px and Text to 8 px. |
@@ -344,9 +344,9 @@ Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uin
 | --- | --- | --- | --- | --- |
 | `canvasSize` | udim2 | `{1, 0, 1, 0}` | — | UDim2 relative to resolved Size. Screen base uses logical pixels; World3D base uses world dimensions times canvasPixelsPerUnit. GPU limits may proportionally reduce the canvas. |
 | `autoUpdate` | boolean | `true` | — | Re-render the viewport every frame. |
-| `contentAspect` | string | `Ignore` | `Ignore`, `Keep`, `KeepWidth`, `KeepHeight`, `Expand` | What happens when the shape of the area differs from the base size: ignore distorts, keep adds bars, keepWidth/keepHeight keep one side and show more of the other, expand grows both. |
+| `contentAspect` | string | `Ignore` | `Ignore`, `Keep`, `KeepWidth`, `KeepHeight`, `Expand` | What happens when the shape of the area differs from the base size: Ignore distorts, Keep adds bars, KeepWidth/KeepHeight keep one side and show more of the other, Expand grows both. |
 | `contentFactor` | number | `1` | 0.1…16 | Zooms the content: it sees a size divided by this value. |
-| `contentScaleMode` | string | `Fractional` | `Fractional`, `Integer` | integer rounds the scale down so every pixel is the same size. |
+| `contentScaleMode` | string | `Fractional` | `Fractional`, `Integer` | Integer rounds the scale down so every pixel is the same size. |
 | `pixelate` | boolean | — | — | Draw with nearest-neighbour sampling instead of smoothing. |
 
 Methods:

@@ -17,7 +17,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `supportStatus` | string | `Ready` | — | Read-only text telling whether the current hardware can do this. |
 | `brightness` | number | `1` | — | Nonnegative RGB multiplier. 1 preserves content brightness. Does not change alpha, emit light or generate bloom. |
 | `supportSize` | table | `{1, 1, 1}` | — | Local bounding dimensions for non-Mesh3D support (including Attachment3D), default 1 x 1 x 1 world unit before support scale. |
-| `offset` | vector | `{0, 0, 0}` | — | BillboardUI anchor translation on support-local X/Y/Z axes, in world units. Ramp instead uses UDim2: Scale relative to the content area plus pixels. |
+| `offset` | vector | `{0, 0, 0}` | — | Anchor translation on the support-local X/Y/Z axes, in world units. |
 | `offsetWorldSpace` | vector | `{0, 0, 0}` | — | BillboardUI anchor translation on world X/Y/Z axes, in world units. |
 | `extentsOffset` | vector | `{0, 0, 0}` | — | Panel displacement along camera Right/Up/Forward, in half dimensions of the camera-aligned support bounds. Does not move the anchor. |
 | `extentsOffsetWorldSpace` | vector | `{0, 0, 0}` | — | Panel displacement along world X/Y/Z, in half dimensions of world-aligned support bounds. Does not move the anchor. |
@@ -35,7 +35,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `maxDistance` | number | `500` | — | Beyond this distance from the camera the node is hidden. 0 means no limit. |
 | `interactable` | boolean | `true` | — | Allow mouse/touch input in this branch. False cancels captures without stopping visual material updates or modifier work. |
 | `clip` | boolean | `false` | — | Clip descendant UI to this container rectangle. False allows descendants outside its bounds; ancestor clips still apply. |
-| `clipMode` | string | — | `Inherit`, `Ignore` | inherit keeps the clips of the ancestors; ignore drops them (a popup that may leave its containers) but never leaves a ScrollFrame window. The node can still clip its own descendants with clip. |
+| `clipMode` | string | — | `Inherit`, `Ignore` | Inherit keeps the clips of the ancestors; Ignore drops them (a popup that may leave its containers) but never leaves a ScrollFrame window. The node can still clip its own descendants with clip. |
 | `zIndex` | number | `0` | — | Draw order among siblings; larger draws on top. |
 | `doubleSided` | boolean | — | — | Draw both faces of every triangle. |
 | `pixelate` | boolean | — | — | Draw with nearest-neighbour sampling instead of smoothing. |
@@ -78,7 +78,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `pixelate` | boolean | `false` | — | Draw with nearest-neighbour sampling instead of smoothing. |
 | `textureSize` | vector2 | `{8, 8}` | — | Texture repetition size along surface U/V, in world units. Object resize changes repeat count. *Shown when `imageMode` = `Texture`.* |
 | `textureOffset` | vector2 | `{0, 0}` | — | Shifts the texture coordinates. *Shown when `imageMode` = `Texture`.* |
-| `tileSize` | udim2 | `{0.25, 0, 0.25, 0}` | — | UDim2 tile size relative to the selected area plus logical pixels. Decal3D Tiles converts world area using canvasPixelsPerUnit. *Shown when `imageMode` = `Tiles`.* |
+| `tileSize` | udim2 | `{0.25, 0, 0.25, 0}` | — | Tiles mode: size of one tile as a UDim2 (a share of the area plus logical pixels). World-space nodes convert their area with canvasPixelsPerUnit. *Shown when `imageMode` = `Tiles`.* |
 | `tileOffset` | vector2 | `{0, 0}` | — | Shifts the tiling. *Shown when `imageMode` = `Tiles`.* |
 | `canvasPixelsPerUnit` | number | `16` | — | Logical canvas pixels per world unit in World3D mode and Tiles. Screen mode uses logical Size pixels directly. |
 | `imageOffset` | table | `{0, 0}` | — | Offset of the image inside the decal. *Shown when `mode` = `Decal`.* |
@@ -108,7 +108,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `shape` | string | `Box` | `Box`, `Sphere`, `Capsule`, `Plane`, `Quad` | Built-in geometry of the mesh. Ignored when `geometry` is set. |
+| `shape` | string | `Box` | `Box`, `Sphere`, `Capsule`, `Plane`, `Quad` | Built-in geometry: Box, Sphere, Capsule, Plane or Quad. Ignored when `geometry` is set. |
 | `maxDistance` | number | `0` | 0… | Render cutoff distance from the camera in world units; 0 disables it. |
 | `geometry` | table | `table` | — | Shape or geometry source of the mesh. |
 | `size` | vector3 | `{1, 1, 1}` | — | Size of the node. UI nodes use a UDim2 (scale and pixels). |
@@ -186,7 +186,7 @@ Base class and inherited properties: [Node](core.md#node).
 | `textureOffset` | vector2 | `{0, 0}` | — | Shifts the texture coordinates. *Shown when `imageMode` = `Texture`.* |
 | `textureSize` | vector2 | `{32, 32}` | — | Texture repetition size along surface U/V, in world units. Object resize changes repeat count. *Shown when `imageMode` = `Texture`.* |
 | `tileOffset` | vector2 | `{0, 0}` | — | Shifts the tiling. *Shown when `imageMode` = `Tiles`.* |
-| `tileSize` | udim2 | `{0, 32, 0, 32}` | — | UDim2 tile size relative to the selected area plus logical pixels. Decal3D Tiles converts world area using canvasPixelsPerUnit. *Shown when `imageMode` = `Tiles`.* |
+| `tileSize` | udim2 | `{0, 32, 0, 32}` | — | Tiles mode: size of one tile as a UDim2 (a share of the area plus logical pixels). World-space nodes convert their area with canvasPixelsPerUnit. *Shown when `imageMode` = `Tiles`.* |
 | `transparency` | number | `0` | 0…1 | Material blend weight is 1-Transparency; active weights are normalized. Mesh opacity remains separate. |
 | `xml` | string | `''` | — | Path of the XML manifest that describes the atlas and its animations. *Shown when `imageMode` = `XML`.* |
 

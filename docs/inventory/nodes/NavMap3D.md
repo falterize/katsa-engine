@@ -6,10 +6,10 @@ Base chain: Node3D → Node
 
 | key | type | default | min | max | options | visible when | hint |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| name | string | 'Probe' | — | — |  |  | NO HINT |
+| name | string | 'Probe' | — | — |  |  | Name of the node. Used by `FindFirstChild`-style lookups and paths; need not be unique. |
 | enabled | boolean | true | — | — |  |  | Off: the node is skipped by the per-frame update (update, update3D, update2D). Its children are not disabled by it. |
-| replicated | boolean | false | — | — |  |  | NO HINT |
-| position | userdata | Vector3(0, 0, 0) | — | — |  |  | NO HINT |
+| replicated | boolean | false | — | — |  |  | Whether the node is sent to clients by `katsa.net` replication. |
+| position | userdata | Vector3(0, 0, 0) | — | — |  |  | Position in the parent space (Y up). For UI nodes see the UDim2 position of the layout. |
 | agentHeight | number | 1.5 | 0 | — |  |  | Free height a cell needs above its surface. |
 | agentRadius | number | 1.5 | 0 | — |  |  | Blocked cells grow by whole cells of this radius (radius / cellSize, rounded down) so routes keep clear of walls. |
 | areaSize | table | {100, 100} | — | — |  |  | Width and depth (X, Z) of the baked region, centered on the node. |

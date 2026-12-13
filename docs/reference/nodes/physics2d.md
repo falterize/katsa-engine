@@ -50,20 +50,20 @@ Base class and inherited properties: [Node2D](spatial.md#node2d) → [Node](core
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
 | `enabled` | boolean | `true` | — | Off: the body ignores this collider (no collision, query or trigger). |
-| `alphaThreshold` | number | — | 0…1 | — |
-| `collisionLevel` | string | — | `Simple`, `Convex`, `Detailed` | — |
+| `alphaThreshold` | number | — | 0…1 | Image shape: pixels with alpha above this value count as solid (0..1). |
+| `collisionLevel` | string | — | `Simple`, `Convex`, `Detailed` | Image shape quality. Simple: one outline of the opaque area; Convex: convex pieces; Detailed: keeps transparent holes, within maxFixtures. |
 | `density` | number | — | 0… | Mass per area (2D) or volume (3D). |
 | `friction` | number | — | 0… | Friction coefficient. |
 | `image` | string | — | — | Path of the image. |
-| `imageResolution` | number | — | 1…2048 | — |
+| `imageResolution` | number | — | 1…2048 | Image shape: the image is sampled on a grid of at most this many pixels along its longest side before the outline is built. |
 | `isTrigger` | boolean | — | — | Reports overlaps but does not collide. |
-| `loop` | boolean | — | — | — |
-| `maxFixtures` | number | — | 1…16384 | — |
+| `loop` | boolean | — | — | Chain shape: join the last vertex to the first so the chain is closed. |
+| `maxFixtures` | number | — | 1…16384 | Upper bound of Box2D fixtures one image or polygon shape may create. |
 | `points` | table | — | — | Polygon points in local coordinates. |
 | `radius` | number | — | 0.001… | Radius of the Circle shape, in world units. |
 | `restitution` | number | — | 0… | Bounce coefficient (dimensionless, >=0). Usually 0..1; >1 adds energy. Example: 0.7 for a bouncing ball. Contact uses both materials. |
 | `shape` | string | — | `Box`, `Circle`, `Polygon`, `Image`, `Edge`, `Chain` | Shape of the collider or emitter. |
-| `vertices` | table | — | — | — |
+| `vertices` | table | — | — | Polygon, Edge and Chain shapes: local points {x, y} in world units, counterclockwise for a polygon. |
 
 Methods:
 
@@ -104,7 +104,7 @@ Base class and inherited properties: [Node](core.md#node).
 | `motorSpeed` | number | — | — | Target speed of the motor. |
 | `ratio` | number | `1` | — | Coupling ratio. |
 | `status` | string | `Waiting for attachments` | — | Read-only text describing the current state of the node (for example why it is not working). |
-| `target` | vector | — | — | Node the property points at, or the part of the node being styled. |
+| `target` | vector | — | — | Mouse constraint: the world point {x, y} the body is dragged toward, in world units. |
 | `upperLimit` | number | `45` | — | Upper limit of the constraint motion (degrees for rotation, units for translation). |
 
 Methods:

@@ -6,28 +6,28 @@ Base chain: Node3D → Node
 
 | key | type | default | min | max | options | visible when | hint |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| name | string | 'Probe' | — | — |  |  | NO HINT |
+| name | string | 'Probe' | — | — |  |  | Name of the node. Used by `FindFirstChild`-style lookups and paths; need not be unique. |
 | visible | nil | — | — | — |  |  | Hide this node and descendants; hidden branches do not receive input or contribute to automatic scroll length. |
 | enabled | nil | — | — | — |  |  | Off: the node is skipped by the per-frame update (update, update3D, update2D). Its children are not disabled by it. |
-| replicated | boolean | false | — | — |  |  | NO HINT |
-| transparency | number | 0 | — | — |  |  | NO HINT |
-| position | userdata | Vector3(0, 0, 0) | — | — |  |  | NO HINT |
-| rotation | userdata | Vector3(0, 0, 0) | — | — |  |  | NO HINT |
+| replicated | boolean | false | — | — |  |  | Whether the node is sent to clients by `katsa.net` replication. |
+| transparency | number | 0 | — | — |  |  | 0 is opaque, 1 is invisible. |
+| position | userdata | Vector3(0, 0, 0) | — | — |  |  | Position in the parent space (Y up). For UI nodes see the UDim2 position of the layout. |
+| rotation | userdata | Vector3(0, 0, 0) | — | — |  |  | Rotation in degrees. |
 | inheritScale | nil | — | — | — |  |  | Include spatial parent scale in this node frame and local translation. False strips parent scale; descendants inherit the resulting frame according to their own setting. Attachment3D defaults false. |
 | layerGroup | nil | — | — | — | Default, Player, SceneCamera |  | Named visibility group chosen from the scene matrix. Legacy internal mask: camera.layers and shadow masks test shared bits. Not a physics collision group. Example: 1, 2 or 3 (both). |
-| bodyType | string | 'Dynamic' | — | — | Static, Dynamic, Kinematic |  | NO HINT |
-| autoSleep | boolean | true | — | — |  |  | NO HINT |
+| bodyType | string | 'Dynamic' | — | — | Static, Dynamic, Kinematic |  | Static, Kinematic or Dynamic. |
+| autoSleep | boolean | true | — | — |  |  | Allow the solver to put the body to sleep when it rests. |
 | mass | nil | — | 1e-05 | — |  |  | Mass in kg. Shows density-derived mass until an explicit override is authored; effective only for dynamic bodies. |
-| density | number | 1 | 1e-05 | — |  |  | NO HINT |
-| friction | number | 0.5 | — | — |  |  | NO HINT |
+| density | number | 1 | 1e-05 | — |  |  | Mass per area (2D) or volume (3D). |
+| friction | number | 0.5 | — | — |  |  | Friction coefficient. |
 | restitution | number | 0 | — | — |  |  | Bounce coefficient (dimensionless, >=0). Usually 0..1; >1 adds energy. Example: 0.7 for a bouncing ball. Contact uses both materials. |
-| gravityScale | number | 1 | — | — |  |  | NO HINT |
+| gravityScale | number | 1 | — | — |  |  | Multiplier of the world gravity for this body. |
 | linearDamping | number | 0.05 | — | — |  |  | Linear velocity decay in 1/second (>=0). 0 has no drag; 1 slows free movement to about 37% in one second. Gravity still applies. |
 | angularDamping | number | 0.05 | — | — |  |  | Angular velocity decay in 1/second (>=0). 0 preserves spin; 2 makes rotation settle quickly. Independent of friction. |
-| rotationFactor | nil | — | — | — |  |  | NO HINT |
-| velocity | table | {0, 0, 0} | — | — |  |  | NO HINT |
-| angularVelocity | table | {0, 0, 0} | — | — |  |  | NO HINT |
-| isSleeping | boolean | false | — | — |  |  | NO HINT |
+| rotationFactor | nil | — | — | — |  |  | Per-axis factor on the rotation the solver may apply. |
+| velocity | table | {0, 0, 0} | — | — |  |  | Linear velocity. |
+| angularVelocity | table | {0, 0, 0} | — | — |  |  | Angular velocity. |
+| isSleeping | boolean | false | — | — |  |  | Read-only: the solver has put the body to sleep. |
 | navFloor | number | 0 | 0 | — |  |  | The NavMap3D floor this collider is the ground of. 0 or 1 = the first floor; ramps, decks and other upper storeys use 2, 3... |
 | navWalkable | boolean | true | — | — |  |  | NavMap3D baking takes this collider into account. Turn off to ignore it (a trigger volume, a decoration, a moving platform). |
 

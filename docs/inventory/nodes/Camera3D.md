@@ -6,20 +6,20 @@ Base chain: Node3D → Node
 
 | key | type | default | min | max | options | visible when | hint |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| name | string | 'Probe' | — | — |  |  | NO HINT |
-| visible | function | function: 0x7f53fe6f5c30 | — | — |  |  | Hide this node and descendants; hidden branches do not receive input or contribute to automatic scroll length. |
+| name | string | 'Probe' | — | — |  |  | Name of the node. Used by `FindFirstChild`-style lookups and paths; need not be unique. |
+| visible | function | function: 0x7faa54239fd8 | — | — |  |  | Hide this node and descendants; hidden branches do not receive input or contribute to automatic scroll length. |
 | enabled | nil | — | — | — |  |  | Off: the node is skipped by the per-frame update (update, update3D, update2D). Its children are not disabled by it. |
-| replicated | boolean | false | — | — |  |  | NO HINT |
-| position | userdata | Vector3(0, 0, 0) | — | — |  |  | NO HINT |
-| rotation | userdata | Vector3(0, 0, 0) | — | — |  |  | NO HINT |
+| replicated | boolean | false | — | — |  |  | Whether the node is sent to clients by `katsa.net` replication. |
+| position | userdata | Vector3(0, 0, 0) | — | — |  |  | Position in the parent space (Y up). For UI nodes see the UDim2 position of the layout. |
+| rotation | userdata | Vector3(0, 0, 0) | — | — |  |  | Rotation in degrees. |
 | inheritScale | boolean | true | — | — |  |  | Include spatial parent scale in this node frame and local translation. False strips parent scale; descendants inherit the resulting frame according to their own setting. Attachment3D defaults false. |
 | layerGroup | nil | — | — | — | Default, Player, SceneCamera |  | Named visibility group chosen from the scene matrix. Legacy internal mask: camera.layers and shadow masks test shared bits. Not a physics collision group. Example: 1, 2 or 3 (both). |
 | projectionMode | string | 'Perspective' | — | — | Perspective, Orthographic |  | Perspective shrinks distant objects; Orthographic keeps a constant scale. |
 | fov | number | 83.974424991633 | 1 | 179 |  | projectionMode = 'Perspective' | Vertical field of view in degrees. |
 | near | number | 1 | 0.001 | — |  | projectionMode = 'Perspective' | Perspective near clip distance; must be below far. |
 | far | number | 5000 | 0.002 | — |  |  | Far clip distance; must be above near. |
-| drawDistance | number | 244.94897427832 | — | — |  |  | NO HINT |
-| followMode | string | 'Free' | — | — | Free, FirstPerson, ThirdPerson |  | NO HINT |
+| drawDistance | number | 244.94897427832 | — | — |  |  | Largest distance from the camera that is drawn. |
+| followMode | string | 'Free' | — | — | Free, FirstPerson, ThirdPerson |  | Camera follow style. |
 
 ## Own methods
 

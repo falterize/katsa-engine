@@ -6,10 +6,10 @@ Base chain: —
 
 | key | type | default | min | max | options | visible when | hint |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| name | string | 'Probe' | — | — |  |  | NO HINT |
+| name | string | 'Probe' | — | — |  |  | Name of the node. Used by `FindFirstChild`-style lookups and paths; need not be unique. |
 | visible | nil | — | — | — |  |  | Hide this node and descendants; hidden branches do not receive input or contribute to automatic scroll length. |
 | enabled | nil | — | — | — |  |  | Off: the node is skipped by the per-frame update (update, update3D, update2D). Its children are not disabled by it. |
-| replicated | boolean | false | — | — |  |  | NO HINT |
+| replicated | boolean | false | — | — |  |  | Whether the node is sent to clients by `katsa.net` replication. |
 
 ## Own methods
 
@@ -17,10 +17,10 @@ Base chain: —
 - `attachment` — source/engine/nodes/core/baseNode.lua:223
 - `attributeView` — source/engine/nodes/core/attributes.lua:132
 - `clone` — source/engine/nodes/core/baseNode.lua:198
-- `connect` — source/engine/nodes/core/signals.lua:19
+- `connect` — source/engine/nodes/core/signals.lua:43
 - `create` — source/engine/nodes/core/baseNode.lua:205
 - `destroy` — source/engine/nodes/core/lifecycle.lua:38
-- `emit` — source/engine/nodes/core/signals.lua:57
+- `emit` — source/engine/nodes/core/signals.lua:92
 - `find` — source/engine/nodes/core/hierarchy.lua:86
 - `findAll` — source/engine/nodes/core/hierarchy.lua:35
 - `findAncestor` — source/engine/nodes/core/hierarchy.lua:136
@@ -31,7 +31,7 @@ Base chain: —
 - `getDescendants` — source/engine/nodes/core/hierarchy.lua:15
 - `getFullName` — source/engine/nodes/core/hierarchy.lua:163
 - `getTags` — source/engine/nodes/core/hierarchy.lua:247
-- `hasConnections` — source/engine/nodes/core/signals.lua:45
+- `hasConnections` — source/engine/nodes/core/signals.lua:80
 - `hasTag` — source/engine/nodes/core/hierarchy.lua:243
 - `isA` — source/engine/nodes/core/baseNode.lua:169
 - `isAttributeReference` — source/engine/nodes/core/attributes.lua:121

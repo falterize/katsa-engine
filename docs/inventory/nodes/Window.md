@@ -6,10 +6,10 @@ Base chain: Node
 
 | key | type | default | min | max | options | visible when | hint |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| name | string | 'Probe' | — | — |  |  | NO HINT |
+| name | string | 'Probe' | — | — |  |  | Name of the node. Used by `FindFirstChild`-style lookups and paths; need not be unique. |
 | visible | nil | — | — | — |  |  | Hide this node and descendants; hidden branches do not receive input or contribute to automatic scroll length. |
 | enabled | boolean | true | — | — |  | function | Off freezes the window: its scene is not updated or drawn and gets no input, the window keeps its last frame. Use visible to hide it. |
-| replicated | boolean | false | — | — |  |  | NO HINT |
+| replicated | boolean | false | — | — |  |  | Whether the node is sent to clients by `katsa.net` replication. |
 | alwaysOnTop | boolean | false | — | — |  |  | Keep the window above the others. |
 | borderless | boolean | false | — | — |  |  | Hide the title bar and the frame. |
 | centered | boolean | true | — | — |  |  | Place the window in the middle of its display; off uses x and y. |
@@ -20,7 +20,7 @@ Base chain: Node
 | contentMode | string | 'Disabled' | — | — | Disabled, CanvasItems, Viewport |  | Disabled: no stretching; CanvasItems: the base size is stretched and drawn at the window resolution (sharp); Viewport: the game is drawn at the base size and that picture is scaled (pixel art). |
 | contentWidth | number | 0 | 0 | — |  |  | Base width of the game in its own units (0 = none): the game is laid out and drawn at this size and scaled into the window, like Godot content_scale_size. |
 | display | number | 1 | 1 | — |  |  | Display the window opens on (1 = first). |
-| focused | boolean | false | — | — |  |  | NO HINT |
+| focused | boolean | false | — | — |  |  | Whether the window has keyboard focus. |
 | fps | number | 60 | 1 | 1000 |  | function | Most frames per second this window draws (it has no vertical sync of its own). |
 | fullscreen | boolean | false | — | — |  |  | Desktop fullscreen for this window. |
 | height | number | 480 | 1 | — |  |  | Client height in window units. |

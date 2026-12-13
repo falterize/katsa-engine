@@ -6,9 +6,9 @@ Base chain: Node
 
 | key | type | default | min | max | options | visible when | hint |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| name | string | 'Probe' | — | — |  |  | NO HINT |
+| name | string | 'Probe' | — | — |  |  | Name of the node. Used by `FindFirstChild`-style lookups and paths; need not be unique. |
 | enabled | boolean | true | — | — |  |  | Off: the node is skipped by the per-frame update (update, update3D, update2D). Its children are not disabled by it. |
-| replicated | boolean | false | — | — |  |  | NO HINT |
+| replicated | boolean | false | — | — |  |  | Whether the node is sent to clients by `katsa.net` replication. |
 | stylesFolder | string | '' | — | — |  |  | Folder of style files (scene://styles). A file returns { selector = { property = value } }. |
 | theme | string | 'dark' | — | — | dark, light |  | Token set the style rules read through $name values. Changing it restyles the UI. |
 

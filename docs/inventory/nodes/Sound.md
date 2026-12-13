@@ -6,27 +6,27 @@ Base chain: Node3D → Node
 
 | key | type | default | min | max | options | visible when | hint |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| name | string | 'Probe' | — | — |  |  | NO HINT |
+| name | string | 'Probe' | — | — |  |  | Name of the node. Used by `FindFirstChild`-style lookups and paths; need not be unique. |
 | visible | nil | — | — | — |  |  | Hide this node and descendants; hidden branches do not receive input or contribute to automatic scroll length. |
-| enabled | boolean | true | — | — |  |  | Off: the node is skipped by the per-frame update (update, update3D, update2D). Its children are not disabled by it. |
-| replicated | boolean | false | — | — |  |  | NO HINT |
-| position | userdata | Vector3(0, 0, 0) | — | — |  |  | NO HINT |
-| rotation | userdata | Vector3(0, 0, 0) | — | — |  |  | NO HINT |
+| enabled | boolean | true | — | — |  |  | Off: the sound is silent (its gain is 0). |
+| replicated | boolean | false | — | — |  |  | Whether the node is sent to clients by `katsa.net` replication. |
+| position | userdata | Vector3(0, 0, 0) | — | — |  |  | Position in the parent space (Y up). For UI nodes see the UDim2 position of the layout. |
+| rotation | userdata | Vector3(0, 0, 0) | — | — |  |  | Rotation in degrees. |
 | layerGroup | nil | — | — | — | Default, Player, SceneCamera |  | Named visibility group chosen from the scene matrix. Legacy internal mask: camera.layers and shadow masks test shared bits. Not a physics collision group. Example: 1, 2 or 3 (both). |
-| source | string | '' | — | — |  |  | NO HINT |
-| playing | boolean | false | — | — |  |  | NO HINT |
-| looped | boolean | false | — | — |  |  | NO HINT |
-| volume | number | 1 | — | — |  |  | NO HINT |
-| playbackSpeed | number | 1 | — | — |  |  | NO HINT |
-| time | number | 0 | — | — |  |  | NO HINT |
-| duration | number | 0 | — | — |  |  | NO HINT |
-| spatial | boolean | false | — | — |  |  | NO HINT |
-| stream | boolean | false | — | — |  |  | NO HINT |
-| minDistance | number | 20 | — | — |  |  | NO HINT |
-| maxDistance | number | 300 | — | — |  |  | NO HINT |
-| rolloff | string | 'LinearSquare' | — | — | Linear, LinearSquare, Inverse |  | NO HINT |
-| stereoWidth | number | 4 | — | — |  |  | NO HINT |
-| status | string | 'Stopped' | — | — |  |  | NO HINT |
+| source | string | '' | — | — |  |  | File or object the node reads from. |
+| playing | boolean | false | — | — |  |  | Whether it is playing. |
+| looped | boolean | false | — | — |  |  | Restart at the end. |
+| volume | number | 1 | — | — |  |  | Loudness, 1 is the source level. |
+| playbackSpeed | number | 1 | — | — |  |  | Playback speed multiplier, 1 is normal. |
+| time | number | 0 | — | — |  |  | Playback position in seconds. |
+| duration | number | 0 | — | — |  |  | Read-only length in seconds. |
+| spatial | boolean | false | — | — |  |  | Position the sound in 3D. |
+| stream | boolean | false | — | — |  |  | Stream from disk instead of loading it whole. |
+| minDistance | number | 20 | — | — |  |  | Distance within which the sound plays at full volume. |
+| maxDistance | number | 300 | — | — |  |  | Beyond this distance from the camera the node is hidden. 0 means no limit. |
+| rolloff | string | 'LinearSquare' | — | — | Linear, LinearSquare, Inverse |  | How fast volume falls with distance. |
+| stereoWidth | number | 4 | — | — |  |  | Stereo width of the sound. |
+| status | string | 'Stopped' | — | — |  |  | Read-only text describing the current state of the node (for example why it is not working). |
 
 ## Own methods
 

@@ -6,33 +6,33 @@ Base chain: Node2D → Node
 
 | key | type | default | min | max | options | visible when | hint |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| name | string | 'Probe' | — | — |  |  | NO HINT |
+| name | string | 'Probe' | — | — |  |  | Name of the node. Used by `FindFirstChild`-style lookups and paths; need not be unique. |
 | visible | boolean | true | — | — |  |  | Hide this node and descendants; hidden branches do not receive input or contribute to automatic scroll length. |
-| enabled | boolean | true | — | — |  |  | Off: the node is skipped by the per-frame update (update, update3D, update2D). Its children are not disabled by it. |
-| replicated | boolean | false | — | — |  |  | NO HINT |
-| position | userdata | Vector2(0, 0) | — | — |  |  | NO HINT |
-| rotation | number | 0 | — | — |  |  | NO HINT |
-| scale | userdata | Vector2(1, 1) | — | — |  |  | NO HINT |
-| size | userdata | Vector2(32, 32) | — | — |  |  | NO HINT |
-| transparency | number | 0 | 0 | 1 |  |  | NO HINT |
+| enabled | boolean | true | — | — |  |  | Off: the body is deactivated in the simulation. |
+| replicated | boolean | false | — | — |  |  | Whether the node is sent to clients by `katsa.net` replication. |
+| position | userdata | Vector2(0, 0) | — | — |  |  | Position in the parent space (Y up). For UI nodes see the UDim2 position of the layout. |
+| rotation | number | 0 | — | — |  |  | Rotation in degrees. |
+| scale | userdata | Vector2(1, 1) | — | — |  |  | Scale along each axis. |
+| size | userdata | Vector2(32, 32) | — | — |  |  | Size of the node. UI nodes use a UDim2 (scale and pixels). |
+| transparency | number | 0 | 0 | 1 |  |  | 0 is opaque, 1 is invisible. |
 | angularDamping | number | 0.05 | 0 | — |  |  | Angular velocity decay in 1/second (>=0). 0 preserves spin; 2 makes rotation settle quickly. Independent of friction. |
-| angularVelocity | number | 0 | — | — |  |  | NO HINT |
-| autoSleep | boolean | true | — | — |  |  | NO HINT |
-| bodyType | string | 'Dynamic' | — | — | Static, Dynamic, Kinematic |  | NO HINT |
-| bullet | nil | — | — | — |  |  | NO HINT |
-| canCollide | boolean | true | — | — |  |  | NO HINT |
-| canQuery | boolean | true | — | — |  |  | NO HINT |
-| collisionGroup | string | 'Default' | — | — | Default |  | NO HINT |
-| density | number | 1 | 0 | — |  |  | NO HINT |
-| fixedRotation | nil | — | — | — |  |  | NO HINT |
-| friction | number | 0.5 | 0 | — |  |  | NO HINT |
-| gravityScale | number | 1 | — | — |  |  | NO HINT |
-| isSleeping | boolean | false | — | — |  |  | NO HINT |
-| isTrigger | boolean | false | — | — |  |  | NO HINT |
+| angularVelocity | number | 0 | — | — |  |  | Angular velocity. |
+| autoSleep | boolean | true | — | — |  |  | Allow the solver to put the body to sleep when it rests. |
+| bodyType | string | 'Dynamic' | — | — | Static, Dynamic, Kinematic |  | Static, Kinematic or Dynamic. |
+| bullet | nil | — | — | — |  |  | Continuous collision detection against fast-moving bodies. |
+| canCollide | boolean | true | — | — |  |  | Whether the body takes part in collisions. |
+| canQuery | boolean | true | — | — |  |  | Whether ray casts and overlap queries can hit it. |
+| collisionGroup | string | 'Default' | — | — | Default |  | Collision group name; groups decide which bodies collide. |
+| density | number | 1 | 0 | — |  |  | Mass per area (2D) or volume (3D). |
+| fixedRotation | nil | — | — | — |  |  | Prevents the body from rotating. |
+| friction | number | 0.5 | 0 | — |  |  | Friction coefficient. |
+| gravityScale | number | 1 | — | — |  |  | Multiplier of the world gravity for this body. |
+| isSleeping | boolean | false | — | — |  |  | Read-only: the solver has put the body to sleep. |
+| isTrigger | boolean | false | — | — |  |  | Reports overlaps but does not collide. |
 | linearDamping | number | 0.05 | 0 | — |  |  | Linear velocity decay in 1/second (>=0). 0 has no drag; 1 slows free movement to about 37% in one second. Gravity still applies. |
-| mass | nil | — | 0.001 | — |  |  | NO HINT |
+| mass | nil | — | 0.001 | — |  |  | Mass of the body. |
 | restitution | number | 0 | 0 | — |  |  | Bounce coefficient (dimensionless, >=0). Usually 0..1; >1 adds energy. Example: 0.7 for a bouncing ball. Contact uses both materials. |
-| velocity | table | {0, 0} | — | — |  |  | NO HINT |
+| velocity | table | {0, 0} | — | — |  |  | Linear velocity. |
 
 ## Own methods
 

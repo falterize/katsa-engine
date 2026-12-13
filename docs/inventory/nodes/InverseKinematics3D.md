@@ -6,9 +6,9 @@ Base chain: Node
 
 | key | type | default | min | max | options | visible when | hint |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| name | string | 'Probe' | — | — |  |  | NO HINT |
+| name | string | 'Probe' | — | — |  |  | Name of the node. Used by `FindFirstChild`-style lookups and paths; need not be unique. |
 | enabled | boolean | true | — | — |  |  | Off: the node is skipped by the per-frame update (update, update3D, update2D). Its children are not disabled by it. |
-| replicated | boolean | false | — | — |  |  | NO HINT |
+| replicated | boolean | false | — | — |  |  | Whether the node is sent to clients by `katsa.net` replication. |
 | debug | boolean | false | — | — |  |  | Draw the chain, target and pole over the 3D view. |
 | influence | number | 1 | 0 | 1 |  |  | Blend between the animation (0) and the solved pose (1). |
 | midBone | string | '' | — | — |  | type in TwoBone | Middle bone (elbow, knee). Empty = the parent of the tip bone. |

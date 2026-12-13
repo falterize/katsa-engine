@@ -54,6 +54,15 @@ function Module.run(self)
         'The node reference matches the classes'
             .. (#problems > 0 and ': ' .. table.concat(problems, '; ') or '')
     )
+    local lookup = function(name)
+        return world.nodeTypes[name] or Node.classes[name]
+    end
+    local stale = Nodes.syncDescriptions(lookup, Module.write)
+    self:check(
+        #stale == 0 or Module.write,
+        'Every property description is the editor hint (run --test-docs.reference to rewrite): '
+            .. table.concat(stale, ', ', 1, math.min(#stale, 12))
+    )
 end
 
 return Module

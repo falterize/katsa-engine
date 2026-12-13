@@ -187,23 +187,23 @@ Base class and inherited properties: [Node](core.md#node).
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `adornee` | node | — | — | Independent spatial support in this World3D. Parent still owns the node. Removed support hides it until a new reference or explicit None is chosen. |
+| `adornee` | node | — | — | Node whose properties the ramp changes. Empty uses the Parent. |
 | `bindings` | table | `{}` | — | Properties the ramp drives. *Shown when the node state allows it.* |
 | `goals` | table | `{}` | — | Property values to reach. |
 | `interpolation` | string | `Linear` | — | Easing between start and goal. *Shown when the node state allows it.* |
 | `layerGroup` | string | `Default` | `Default`, `Player`, `SceneCamera` | Named visibility group chosen from the scene matrix. Legacy internal mask: camera.layers and shadow masks test shared bits. Not a physics collision group. Example: 1, 2 or 3 (both). *Shown when the node state allows it.* |
-| `mode` | string | `Static` | `Static`, `Animated` | Operating mode. |
-| `offset` | udim2 | `{0, 0, 0, 0}` | — | BillboardUI anchor translation on support-local X/Y/Z axes, in world units. Ramp instead uses UDim2: Scale relative to the content area plus pixels. *Shown when the node state allows it.* |
+| `mode` | string | `Static` | `Static`, `Animated` | Static: the ramp only supplies values (a gradient, a lifetime curve). Animated: it plays and moves its target properties. |
+| `offset` | udim2 | `{0, 0, 0, 0}` | — | Spatial gradient only: shifts the gradient over its UI parent, as a UDim2 (share of the content area plus pixels). *Shown when the node state allows it.* |
 | `playbackTime` | number | `1` | 0.0001… | Duration of one pass in seconds. *Shown when `mode` = `Animated`.* |
 | `playing` | boolean | `false` | — | Whether it is playing. *Shown when `mode` = `Animated`.* |
-| `points` | table | `{<table>, <table>}` | — | Polygon points in local coordinates. |
+| `points` | table | `{<table>, <table>}` | — | Progress keys over the pass: each point has a time (0..1) and a value; a colour ramp holds colours instead of numbers. |
 | `repeatCount` | number | `0` | -1… | Number of repeats, 0 plays once. *Shown when `mode` = `Animated`.* |
 | `repeatDelay` | number | `0` | 0… | Pause between repeats in seconds. *Shown when `mode` = `Animated`.* |
 | `reverseDelay` | number | `0` | 0… | Pause before reversing in seconds. *Shown when `mode` = `Animated`.* |
 | `reverses` | boolean | `false` | — | Plays backward after reaching the goal. *Shown when `mode` = `Animated`.* |
-| `rotation` | number | `0` | — | Rotation in degrees. *Shown when the node state allows it.* |
-| `target` | string | `Background` | `Background`, `Text` | Node the property points at, or the part of the node being styled. *Shown when the node state allows it.* |
-| `transparency` | number | `0` | — | 0 is opaque, 1 is invisible. *Shown when the node state allows it.* |
+| `rotation` | number | `0` | — | Spatial gradient only: rotates the gradient, in degrees. *Shown when the node state allows it.* |
+| `target` | string | `Background` | `Background`, `Text` | Colour ramp under a UI node: Background drives backgroundColor, Text drives textColor. *Shown when the node state allows it.* |
+| `transparency` | number | `0` | — | Spatial gradient only: 0 is opaque, 1 is invisible. *Shown when the node state allows it.* |
 
 Methods:
 

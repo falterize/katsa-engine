@@ -6,10 +6,10 @@ Base chain: Node
 
 | key | type | default | min | max | options | visible when | hint |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| name | string | 'Probe' | — | — |  |  | NO HINT |
+| name | string | 'Probe' | — | — |  |  | Name of the node. Used by `FindFirstChild`-style lookups and paths; need not be unique. |
 | visible | nil | — | — | — |  |  | Hide this node and descendants; hidden branches do not receive input or contribute to automatic scroll length. |
 | enabled | nil | — | — | — |  |  | Off: the node is skipped by the per-frame update (update, update3D, update2D). Its children are not disabled by it. |
-| replicated | boolean | false | — | — |  |  | NO HINT |
+| replicated | boolean | false | — | — |  |  | Whether the node is sent to clients by `katsa.net` replication. |
 | clip | string | '' | — | — |  | type in Animation | Animation clip of the model this tree drives. |
 | endTime | number | 0 | 0 | — |  | type in Animation | Seconds where the played part ends (0 = clip end). |
 | loopMode | string | 'Linear' | — | — | None, Linear, PingPong | type in Animation | None plays once, Linear loops, PingPong turns around at the ends. |

@@ -10,17 +10,25 @@ local Hints = {}
 -- Entries by class name (or settings kind) from every category file.
 local sections = {
     require('./core'),
+    require('./spatial'),
     require('./render'),
+    require('./lighting'),
     require('./physics'),
     require('./animation'),
     require('./effects'),
+    require('./audio'),
+    require('./interaction'),
     require('./ui'),
 }
 local byClass, bySettings = {}, require('./settings')
 for _, section in ipairs(sections) do
     for class, entries in pairs(section) do
-        assert(not byClass[class], 'Hints of ' .. class .. ' are listed twice')
-        byClass[class] = entries
+        local merged = byClass[class] or {}
+        for key, text in pairs(entries) do
+            assert(not merged[key], 'Hint ' .. class .. '.' .. key .. ' is listed twice')
+            merged[key] = text
+        end
+        byClass[class] = merged
     end
 end
 

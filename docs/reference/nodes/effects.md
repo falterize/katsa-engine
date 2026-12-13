@@ -36,7 +36,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `receiveShadow` | boolean | `false` | — | Shadows from other objects darken this node. It only shows when the node is lit (see its light settings). |
 | `ribbonKind` | string | `Beam3D` | — | Whether the ribbon is a Beam3D or a Trail3D. *Shown when the node state allows it.* |
 | `segments` | number | `10` | 1…128 | Straight pieces the curve is cut into. A straight beam needs only 1. |
-| `shadowAlphaCutoff` | number | `0.1` | 0…1 | Shadow pass only: texels more transparent than this cast no shadow, so a soft edge does not produce a hard shadow. Unlike Mesh3D alphaCutoff it never changes how the node is drawn. *Shown when `castShadow` = `true`.* |
+| `shadowAlphaCutoff` | number | `0.1` | 0…1 | Shadow pass only: texels more transparent than this cast no shadow, so a soft edge does not produce a hard shadow. It never changes how the node is drawn. *Shown when `castShadow` = `true`.* |
 | `shadowGroup` | string | `Default` | `Default`, `Player`, `SceneCamera` | Layer group that decides which lights this node casts into and receives from. *Shown when the node state allows it.* |
 | `texture` | string | `white` | — | Image path, for example scene://textures/trail.png. Empty or missing files render the diagnostic checker. Use pixelate for nearest filtering. |
 | `textureLength` | number | `4` | — | World units covered by one image repeat (Wrap and Static). *Shown when the node state allows it.* |
@@ -45,7 +45,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `textureSize` | vector2 | `{32, 32}` | — | Texture repetition size along surface U/V, in world units. Object resize changes repeat count. *Shown when `imageMode` = `Texture`.* |
 | `textureSpeed` | number | `0` | — | Scroll speed of the image along the ribbon in repeats per second. |
 | `tileOffset` | vector2 | `{0, 0}` | — | Shifts the tiling. *Shown when `imageMode` = `Tiles`.* |
-| `tileSize` | table | `{0, 32, 0, 32}` | — | UDim2 tile size relative to the selected area plus logical pixels. Decal3D Tiles converts world area using canvasPixelsPerUnit. *Shown when `imageMode` = `Tiles`.* |
+| `tileSize` | table | `{0, 32, 0, 32}` | — | Tiles mode: size of one tile as a UDim2 (a share of the area plus logical pixels). World-space nodes convert their area with canvasPixelsPerUnit. *Shown when `imageMode` = `Tiles`.* |
 | `width0` | number | `1` | 0… | Beam width at attachment0, in world units. |
 | `width1` | number | `1` | 0… | Beam width at attachment1, in world units. |
 | `xml` | string | `''` | — | Path of the XML manifest that describes the atlas and its animations. *Shown when `imageMode` = `XML`.* |
@@ -170,7 +170,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `receiveShadow` | boolean | `false` | — | Shadows from other objects darken this node. It only shows when the node is lit (see its light settings). |
 | `restitution` | number | `0.4` | — | Bounce coefficient (dimensionless, >=0). Usually 0..1; >1 adds energy. Example: 0.7 for a bouncing ball. Contact uses both materials. *Shown when `collisionEnabled` = `true`.* |
 | `seed` | number | `1` | — | Random seed of the emitter. |
-| `shadowAlphaCutoff` | number | `0.1` | 0…1 | Shadow pass only: texels more transparent than this cast no shadow, so a soft edge does not produce a hard shadow. Unlike Mesh3D alphaCutoff it never changes how the node is drawn. *Shown when `castShadow` = `true`.* |
+| `shadowAlphaCutoff` | number | `0.1` | 0…1 | Shadow pass only: texels more transparent than this cast no shadow, so a soft edge does not produce a hard shadow. It never changes how the node is drawn. *Shown when `castShadow` = `true`.* |
 | `shadowGroup` | string | `Default` | `Default`, `Player`, `SceneCamera` | Layer group that decides which lights this node casts into and receives from. *Shown when the node state allows it.* |
 | `shadowMaxParticles` | number | `128` | — | Most particles that are written into the shadow maps per frame. *Shown when `castShadow` = `true`.* |
 | `shape` | string | `Point` | `Point`, `Box`, `Sphere`, `Disc`, `Cylinder` | Shape of the collider or emitter. |
@@ -186,7 +186,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `textureOffset` | vector2 | `{0, 0}` | — | Shifts the texture coordinates. *Shown when `imageMode` = `Texture`.* |
 | `textureSize` | vector2 | `{32, 32}` | — | Texture repetition size along surface U/V, in world units. Object resize changes repeat count. *Shown when `imageMode` = `Texture`.* |
 | `tileOffset` | vector2 | `{0, 0}` | — | Shifts the tiling. *Shown when `imageMode` = `Tiles`.* |
-| `tileSize` | table | `{0, 32, 0, 32}` | — | UDim2 tile size relative to the selected area plus logical pixels. Decal3D Tiles converts world area using canvasPixelsPerUnit. *Shown when `imageMode` = `Tiles`.* |
+| `tileSize` | table | `{0, 32, 0, 32}` | — | Tiles mode: size of one tile as a UDim2 (a share of the area plus logical pixels). World-space nodes convert their area with canvasPixelsPerUnit. *Shown when `imageMode` = `Tiles`.* |
 | `useWorldGravity` | boolean | `true` | — | Use Physics.gravity when present; otherwise use the emitter gravity vector. Disable to author an independent field. |
 | `windInfluence` | number | `1` | — | How strongly the world wind moves the particles. |
 | `xml` | string | `''` | — | Path of the XML manifest that describes the atlas and its animations. *Shown when `imageMode` = `XML`.* |
@@ -242,7 +242,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `pixelate` | boolean | `false` | — | Draw with nearest-neighbour sampling instead of smoothing. |
 | `receiveShadow` | boolean | `false` | — | Shadows from other objects darken this node. It only shows when the node is lit (see its light settings). |
 | `ribbonKind` | string | `Trail3D` | — | Whether the ribbon is a Beam3D or a Trail3D. *Shown when the node state allows it.* |
-| `shadowAlphaCutoff` | number | `0.1` | 0…1 | Shadow pass only: texels more transparent than this cast no shadow, so a soft edge does not produce a hard shadow. Unlike Mesh3D alphaCutoff it never changes how the node is drawn. *Shown when `castShadow` = `true`.* |
+| `shadowAlphaCutoff` | number | `0.1` | 0…1 | Shadow pass only: texels more transparent than this cast no shadow, so a soft edge does not produce a hard shadow. It never changes how the node is drawn. *Shown when `castShadow` = `true`.* |
 | `shadowGroup` | string | `Default` | `Default`, `Player`, `SceneCamera` | Layer group that decides which lights this node casts into and receives from. *Shown when the node state allows it.* |
 | `texture` | string | `white` | — | Image path, for example scene://textures/trail.png. Empty or missing files render the diagnostic checker. Use pixelate for nearest filtering. |
 | `textureLength` | number | `1` | — | World length covered by one texture repeat. *Shown when the node state allows it.* |
@@ -251,7 +251,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `textureSize` | vector2 | `{32, 32}` | — | Texture repetition size along surface U/V, in world units. Object resize changes repeat count. *Shown when `imageMode` = `Texture`.* |
 | `textureSpeed` | number | `0` | — | Scroll speed of the image along the ribbon in repeats per second. |
 | `tileOffset` | vector2 | `{0, 0}` | — | Shifts the tiling. *Shown when `imageMode` = `Tiles`.* |
-| `tileSize` | table | `{0, 32, 0, 32}` | — | UDim2 tile size relative to the selected area plus logical pixels. Decal3D Tiles converts world area using canvasPixelsPerUnit. *Shown when `imageMode` = `Tiles`.* |
+| `tileSize` | table | `{0, 32, 0, 32}` | — | Tiles mode: size of one tile as a UDim2 (a share of the area plus logical pixels). World-space nodes convert their area with canvasPixelsPerUnit. *Shown when `imageMode` = `Tiles`.* |
 | `trailMode` | string | `Single` | `Single`, `Dual` | Single: follow one node, always facing the camera. Dual: two nodes mark the top and bottom of the trail (Roblox style). |
 | `width` | number | `0.5` | 0… | Single mode: width of the trail in world units. *Shown when `trailMode` = `Single`.* |
 | `xml` | string | `''` | — | Path of the XML manifest that describes the atlas and its animations. *Shown when `imageMode` = `XML`.* |

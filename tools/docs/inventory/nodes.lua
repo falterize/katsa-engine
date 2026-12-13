@@ -113,7 +113,7 @@ function Inventory.run(self)
     for name, class in pairs(world.nodeTypes or {}) do
         classes[name] = class
     end
-    local count, failed = 0, {}
+    local count, failed, unhinted = 0, {}, {}
     for _, name in ipairs(sorted(classes)) do
         local class = classes[name]
         local created, node
@@ -154,6 +154,9 @@ function Inventory.run(self)
                 if type(options) == 'function' then
                     options = nil
                 end
+                if not Schema.hint(node, key) then
+                    unhinted[#unhinted + 1] = name .. '.' .. key
+                end
                 out[#out + 1] = ('| %s | %s | %s | %s | %s | %s | %s | %s |'):format(
                     key,
                     type(value),
@@ -188,6 +191,16 @@ function Inventory.run(self)
     print(('Inventory: %d classes, plugins ok=%s'):format(count, tostring(ok)))
     for _, line in ipairs(failed) do
         print('Not created: ' .. line)
+    end
+    -- Every inspector property needs a hint: the reference pages are written from them.
+    for index = 1, math.min(#unhinted, 20) do
+        print('No hint: ' .. unhinted[index])
+    end
+    if self.check then
+        self:check(
+            #unhinted == 0,
+            'Every inspector property has a hint (' .. #unhinted .. ' missing)'
+        )
     end
 end
 

@@ -90,8 +90,8 @@ local keys = {
     sensitivity = 'Degrees per logical pixel for Free cameras. Follow cameras use '
         .. 'followSensitivity.',
     shadowAlphaCutoff = 'Shadow pass only: texels more transparent than this cast no shadow, so '
-        .. 'a soft edge does not produce a hard shadow. Unlike Mesh3D alphaCutoff it never changes '
-        .. 'how the node is drawn.',
+        .. 'a soft edge does not produce a hard shadow. It never changes how '
+        .. 'the node is drawn.',
     shadowGroup = 'Layer group that decides which lights this node casts into and receives from.',
     simulationSpace = 'Local (LockedOnPart): existing particles follow the emitter/attachment '
         .. 'position, rotation and scale. World: existing particles stay in world space. Changes '
@@ -107,8 +107,8 @@ local keys = {
     textureSpeed = 'Scroll speed of the image along the ribbon in repeats per second.',
     thickness = 'Vector2 Scale/Offset: min(parent width,height)*Scale + pixel Offset. Rendering '
         .. 'clamps Border to 64 px and Text to 8 px.',
-    tileSize = 'UDim2 tile size relative to the selected area plus logical pixels. Decal3D '
-        .. 'Tiles converts world area using canvasPixelsPerUnit.',
+    tileSize = 'Tiles mode: size of one tile as a UDim2 (a share of the area plus logical '
+        .. 'pixels). World-space nodes convert their area with canvasPixelsPerUnit.',
     verticalScrollBarInset = 'Reserve horizontal viewport space for the vertical scrollbar: '
         .. 'None, Always or ScrollBar (only when visible).',
     visible = 'Hide this node and descendants; hidden branches do not receive input or '

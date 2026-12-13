@@ -6,21 +6,21 @@ Base chain: Node
 
 | key | type | default | min | max | options | visible when | hint |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| name | string | 'Probe' | — | — |  |  | NO HINT |
+| name | string | 'Probe' | — | — |  |  | Name of the node. Used by `FindFirstChild`-style lookups and paths; need not be unique. |
 | visible | nil | — | — | — |  |  | Hide this node and descendants; hidden branches do not receive input or contribute to automatic scroll length. |
-| enabled | boolean | true | — | — |  |  | Off: the node is skipped by the per-frame update (update, update3D, update2D). Its children are not disabled by it. |
-| replicated | boolean | false | — | — |  |  | NO HINT |
-| shape | string | 'Box' | — | — | Box, Sphere, Capsule, Cylinder, Cone, Geometry, Points |  | NO HINT |
-| size | table | {1, 1, 1} | — | — |  |  | NO HINT |
-| radius | number | 0.5 | — | — |  |  | NO HINT |
-| height | number | 1 | — | — |  |  | NO HINT |
-| position | table | {0, 0, 0} | — | — |  |  | NO HINT |
-| rotation | table | {0, 0, 0} | — | — |  |  | NO HINT |
-| canCollide | boolean | true | — | — |  |  | NO HINT |
-| canQuery | boolean | true | — | — |  |  | NO HINT |
-| isTrigger | boolean | false | — | — |  |  | NO HINT |
-| collisionGroup | string | 'Default' | — | — | Default |  | NO HINT |
-| status | string | 'Ready' | — | — |  |  | NO HINT |
+| enabled | boolean | true | — | — |  |  | Off: the body ignores this collider (no collision, query or trigger). |
+| replicated | boolean | false | — | — |  |  | Whether the node is sent to clients by `katsa.net` replication. |
+| shape | string | 'Box' | — | — | Box, Sphere, Capsule, Cylinder, Cone, Geometry, Points |  | Shape of the collider or emitter. |
+| size | table | {1, 1, 1} | — | — |  |  | Size of the node. UI nodes use a UDim2 (scale and pixels). |
+| radius | number | 0.5 | — | — |  |  | Radius of the Sphere, Capsule, Cylinder and Cone shapes, in world units. |
+| height | number | 1 | — | — |  |  | Height of the shape. |
+| position | table | {0, 0, 0} | — | — |  |  | Position in the parent space (Y up). For UI nodes see the UDim2 position of the layout. |
+| rotation | table | {0, 0, 0} | — | — |  |  | Rotation in degrees. |
+| canCollide | boolean | true | — | — |  |  | Whether the body takes part in collisions. |
+| canQuery | boolean | true | — | — |  |  | Whether ray casts and overlap queries can hit it. |
+| isTrigger | boolean | false | — | — |  |  | Reports overlaps but does not collide. |
+| collisionGroup | string | 'Default' | — | — | Default |  | Collision group name; groups decide which bodies collide. |
+| status | string | 'Ready' | — | — |  |  | Read-only text describing the current state of the node (for example why it is not working). |
 
 ## Own methods
 

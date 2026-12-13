@@ -6,17 +6,17 @@ Base chain: SoundEffect → Node
 
 | key | type | default | min | max | options | visible when | hint |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| name | string | 'Probe' | — | — |  |  | NO HINT |
+| name | string | 'Probe' | — | — |  |  | Name of the node. Used by `FindFirstChild`-style lookups and paths; need not be unique. |
 | visible | nil | — | — | — |  |  | Hide this node and descendants; hidden branches do not receive input or contribute to automatic scroll length. |
-| enabled | boolean | true | — | — |  |  | Off: the node is skipped by the per-frame update (update, update3D, update2D). Its children are not disabled by it. |
-| replicated | boolean | false | — | — |  |  | NO HINT |
-| volume | number | 1 | — | — |  |  | NO HINT |
-| effectType | string | 'reverb' | — | — |  |  | NO HINT |
-| status | string | 'Not applied' | — | — |  |  | NO HINT |
-| gain | number | 0.35 | — | — |  |  | NO HINT |
-| density | number | 1 | — | — |  |  | NO HINT |
-| diffusion | number | 1 | — | — |  |  | NO HINT |
-| decaytime | number | 1.8 | — | — |  |  | NO HINT |
+| enabled | boolean | true | — | — |  |  | Off: the effect is not applied to its Sound or SoundGroup. |
+| replicated | boolean | false | — | — |  |  | Whether the node is sent to clients by `katsa.net` replication. |
+| volume | number | 1 | — | — |  |  | Loudness, 1 is the source level. |
+| effectType | string | 'reverb' | — | — |  |  | Kind of the effect. |
+| status | string | 'Not applied' | — | — |  |  | Read-only text describing the current state of the node (for example why it is not working). |
+| gain | number | 0.35 | — | — |  |  | Gain of the effect. |
+| density | number | 1 | — | — |  |  | Reverb density: how thickly the late reverb is packed with modes (1 is the full effect). |
+| diffusion | number | 1 | — | — |  |  | Echo density of the reverb. |
+| decayTime | number | 1.8 | — | — |  |  | Reverb decay time in seconds. |
 
 ## Own methods
 

@@ -3,6 +3,7 @@
 Per-version notes. Test results and logs for each release live in Git history and tags.
 
 ## v109.2 (source restructure, breaking)
+- Every inspector property now has a class specific hint (1901 rows, none missing); the node reference descriptions are written from the hints (`--test-docs.reference` rewrites them, `--test-v109.reference` checks them) and `--test-docs.inventory` fails when a property has no hint. Hint files are merged per class and refuse a key listed twice.
 - `node:connect` warns once when a signal name is a near miss of an engine signal (`'clicked'` for `click`, `'Started'` for `started`); custom names are accepted silently. Particle emitters have their own `enabled` hint.
 - Old validation suites were repaired so that real regressions show: about forty stale suites (v47 to v106.3, structure runtime) now follow the current API, and the full pass/fail list is green.
 - Fixes found on the way: Decal3D renders with `imageMode` (default fit mode Stretch); renaming a 3D collision group updates the `Collider3D` children; a Shader2D now flushes the UI batch before taking its snapshot (it used to capture an empty frame); an empty scrollable clip culls its children like any other clip.

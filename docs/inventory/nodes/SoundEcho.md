@@ -6,18 +6,18 @@ Base chain: SoundEffect → Node
 
 | key | type | default | min | max | options | visible when | hint |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| name | string | 'Probe' | — | — |  |  | NO HINT |
+| name | string | 'Probe' | — | — |  |  | Name of the node. Used by `FindFirstChild`-style lookups and paths; need not be unique. |
 | visible | nil | — | — | — |  |  | Hide this node and descendants; hidden branches do not receive input or contribute to automatic scroll length. |
-| enabled | boolean | true | — | — |  |  | Off: the node is skipped by the per-frame update (update, update3D, update2D). Its children are not disabled by it. |
-| replicated | boolean | false | — | — |  |  | NO HINT |
-| volume | number | 1 | — | — |  |  | NO HINT |
-| effectType | string | 'echo' | — | — |  |  | NO HINT |
-| status | string | 'Not applied' | — | — |  |  | NO HINT |
-| delay | number | 0.15 | — | — |  |  | NO HINT |
-| tapdelay | number | 0.1 | — | — |  |  | NO HINT |
-| damping | number | 0.5 | — | — |  |  | NO HINT |
-| feedback | number | 0.4 | — | — |  |  | NO HINT |
-| spread | number | -1 | — | — |  |  | NO HINT |
+| enabled | boolean | true | — | — |  |  | Off: the effect is not applied to its Sound or SoundGroup. |
+| replicated | boolean | false | — | — |  |  | Whether the node is sent to clients by `katsa.net` replication. |
+| volume | number | 1 | — | — |  |  | Loudness, 1 is the source level. |
+| effectType | string | 'echo' | — | — |  |  | Kind of the effect. |
+| status | string | 'Not applied' | — | — |  |  | Read-only text describing the current state of the node (for example why it is not working). |
+| delay | number | 0.15 | — | — |  |  | Delay in seconds. |
+| tapDelay | number | 0.1 | — | — |  |  | Delay of the second echo tap in seconds. |
+| damping | number | 0.5 | — | — |  |  | Damping of the soft constraint. |
+| feedback | number | 0.4 | — | — |  |  | Amount fed back into the effect. |
+| spread | number | -1 | — | — |  |  | Cone angle of the emission in degrees. |
 
 ## Own methods
 
