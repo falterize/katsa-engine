@@ -54,7 +54,7 @@ microphone is listed. `source/engine/audio/muLaw.lua` compresses 16-bit samples 
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 7, Particles and audio · page 5 of 6
+**Katsa book** · chapter 7, Particles and audio · page 6 of 7
 
 [← Sound nodes in v46](audioNodes.md) · [Contents](../../book/README.md) · [Microphones and webcams (`mediaDevices` plugin) →](mediaDevices.md)
 <!-- /book:nav -->

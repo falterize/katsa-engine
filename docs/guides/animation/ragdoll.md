@@ -35,7 +35,7 @@ pelvis, and switching back stands the character up above where it lay.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 5, Models and animation · page 11 of 11
+**Katsa book** · chapter 5, Models and animation · page 10 of 10
 
 [← Inverse kinematics (`ik` plugin)](ik.md) · [Contents](../../book/README.md) · [2D physics and Camera2D →](../physics/physics2D.md)
 <!-- /book:nav -->

@@ -357,5 +357,5 @@ change its window icon and title (`katsa.app.setIcon`, `katsa.app.setTitle`).
 ---
 **Katsa book** · chapter 1, First steps · page 4 of 8
 
-[← Getting started](../development/gettingStarted.md) · [Contents](../../book/README.md) · [Create an independent game →](../development/newGame.md)
+[← Quick start](../development/quickStart.md) · [Contents](../../book/README.md) · [Create an independent game →](../development/newGame.md)
 <!-- /book:nav -->

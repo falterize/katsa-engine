@@ -140,5 +140,5 @@ for its eight-frame 8x8 player atlas.
 ---
 **Katsa book** · chapter 1, First steps · page 8 of 8
 
-[← Project conventions](guides/architecture/conventions.md) · [Contents](book/README.md) · [Scene authoring →](guides/development/scenes.md)
+[← Code conventions](guides/development/codeStyle.md) · [Contents](book/README.md) · [Scene authoring →](guides/development/scenes.md)
 <!-- /book:nav -->

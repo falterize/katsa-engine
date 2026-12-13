@@ -173,5 +173,5 @@ engine default. There is no `runtime` setting any more. Generated games use the 
 ---
 **Katsa book** · chapter 1, First steps · page 5 of 8
 
-[← Running and building Katsa](../katsa/building.md) · [Contents](../../book/README.md) · [Framework and scenes →](framework.md)
+[← Running and building Katsa](../katsa/building.md) · [Contents](../../book/README.md) · [Project conventions →](../architecture/conventions.md)
 <!-- /book:nav -->

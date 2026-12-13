@@ -104,20 +104,25 @@ nav:
     - 'First steps':
       - 'Projects and scenes': book/projects.md
       - 'conf.lua': book/conf.md
-      - 'Getting started': guides/development/gettingStarted.md
+      - 'Quick start': guides/development/quickStart.md
       - 'Running and building Katsa': guides/katsa/building.md
       - 'Create an independent game': guides/development/newGame.md
-      - 'Framework and scenes': guides/development/framework.md
       - 'Project conventions': guides/architecture/conventions.md
+      - 'Code conventions': guides/development/codeStyle.md
       - 'Project architecture': architecture.md
     - 'Scenes and nodes':
       - 'Scene authoring': guides/development/scenes.md
+      - 'The scene manager and the host': guides/development/framework.md
+      - 'The frame loop and frame times': guides/development/frameLoop.md
+      - 'Window focus': guides/development/focus.md
       - 'Nodes, hierarchy and lifecycle': guides/development/nodeLifecycle.md
       - 'Node classes and naming': guides/development/classSystem.md
-      - 'Node authoring and API reference': guides/development/nodeAuthoring.md
-      - 'Scenes as prefabs': guides/development/prefabs.md
       - 'Spatial transforms (v45)': guides/development/spatialTransforms.md
+      - 'Scenes as prefabs': guides/development/prefabs.md
       - 'Actors and worker threads': guides/development/actors.md
+      - 'Node authoring and API reference': guides/development/nodeAuthoring.md
+      - 'Scene data: folders and files': guides/development/persistence.md
+      - 'Save data': guides/development/saveData.md
       - 'Localization': guides/development/localization.md
   - 'Engine guides':
     - 'User interface':
@@ -147,11 +152,8 @@ nav:
       - 'Performance and platforms':
         - 'Level of detail: LODGroup': guides/rendering/lod.md
         - 'Instancing': guides/rendering/instancing.md
-        - 'v70 rendering, particles, UI and audio': guides/rendering/particlesShadows.md
-        - 'Android shader link fix — v35 (retained in v36)': guides/rendering/androidShaderFix.md
     - 'Models and animation':
       - 'Models':
-        - 'Model import': guides/import/modelImport.md
         - 'Models, opacity and surface materials — v64': guides/import/models.md
         - 'Hierarchical models and skeleton animation': guides/import/hierarchy.md
         - 'Blend shapes (Blender Shape Keys)': guides/import/blendShapes.md
@@ -166,7 +168,6 @@ nav:
     - 'Physics':
       - '2D physics':
         - '2D physics and Camera2D': guides/physics/physics2D.md
-        - '2D and 3D particles': guides/physics/particles2D.md
       - '3D physics':
         - '3D physics backends': guides/physics/backends.md
         - 'Collider3D and attachment constraints': guides/physics/collidersConstraints.md
@@ -177,6 +178,7 @@ nav:
         - 'Collision levels': guides/physics/collisionLevels.md
         - 'Reaching the physics of a node': guides/physics/nodeAccess.md
     - 'Particles and audio':
+      - '2D and 3D particles': guides/physics/particles2D.md
       - 'ParticleEmitter3D': guides/particles/api.md
       - 'Particle collisions and lighting': guides/particles/collisionsLighting.md
       - 'Particle visibility and material composition — v69': guides/particles/visibility.md
@@ -253,17 +255,13 @@ nav:
       - 'katsa.timer': reference/api/timer.md
       - 'katsa.window': reference/api/window.md
     - 'Notes and limits':
-      - 'Scene data: folders and files': guides/development/persistence.md
-      - 'Save data': guides/development/saveData.md
-      - 'The frame loop and frame times': guides/development/frameLoop.md
-      - 'Window focus': guides/development/focus.md
       - 'katsa runtime layer': guides/katsa/platform.md
       - 'Windows: transparency and extra OS windows': guides/katsa/windows.md
       - 'Public libraries': guides/development/libraries.md
-      - 'Code conventions': guides/development/codeStyle.md
       - 'Current limitations': guides/development/limitations.md
       - 'Dependencies and licenses': guides/development/licenses.md
       - 'Stare Shooter scene': guides/development/stareShooter.md
   - 'Project':
     - 'Changelog': changelog.md
     - 'Aliases and legacy fallbacks': aliases.md
+    - 'Credits': credits.md

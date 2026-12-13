@@ -46,7 +46,7 @@ Split a module by responsibility before it passes about 400 lines; `tools/testin
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 13, Notes and limits · page 8 of 11
+**Katsa book** · chapter 1, First steps · page 7 of 8
 
-[← Public libraries](libraries.md) · [Contents](../../book/README.md) · [Current limitations →](limitations.md)
+[← Project conventions](../architecture/conventions.md) · [Contents](../../book/README.md) · [Project architecture →](../../architecture.md)
 <!-- /book:nav -->

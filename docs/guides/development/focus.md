@@ -78,7 +78,7 @@ renderer reads `physics.interpolationAlpha` and `node:getRenderWorldMatrix()` (o
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 13, Notes and limits · page 4 of 11
+**Katsa book** · chapter 2, Scenes and nodes · page 4 of 13
 
-[← The frame loop and frame times](frameLoop.md) · [Contents](../../book/README.md) · [katsa runtime layer →](../katsa/platform.md)
+[← The frame loop and frame times](frameLoop.md) · [Contents](../../book/README.md) · [Nodes, hierarchy and lifecycle →](nodeLifecycle.md)
 <!-- /book:nav -->

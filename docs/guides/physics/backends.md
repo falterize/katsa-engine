@@ -136,7 +136,7 @@ upstream joltc/Jolt remain pinned under `vendor/joltPhysics`. See the
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 6, Physics · page 3 of 9
+**Katsa book** · chapter 6, Physics · page 2 of 8
 
-[← 2D and 3D particles](particles2D.md) · [Contents](../../book/README.md) · [Collider3D and attachment constraints →](collidersConstraints.md)
+[← 2D physics and Camera2D](physics2D.md) · [Contents](../../book/README.md) · [Collider3D and attachment constraints →](collidersConstraints.md)
 <!-- /book:nav -->

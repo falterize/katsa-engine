@@ -79,7 +79,7 @@ and cameras can only be tried on real hardware.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 7, Particles and audio · page 6 of 6
+**Katsa book** · chapter 7, Particles and audio · page 7 of 7
 
 [← SoundManager and AudioListener (v108.1)](audioModules.md) · [Contents](../../book/README.md) · [Scene-owned input actions →](../input/actions.md)
 <!-- /book:nav -->

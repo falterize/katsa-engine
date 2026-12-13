@@ -107,20 +107,25 @@ nav:
     - 'Первые шаги':
       - 'Проекты и сцены': book/projects.md
       - 'conf.lua': book/conf.md
-      - 'Начало работы': guides/development/gettingStarted.md
+      - 'Быстрый старт': guides/development/quickStart.md
       - 'Запуск и сборка Katsa': guides/katsa/building.md
       - 'Создание независимой игры': guides/development/newGame.md
-      - 'Фреймворк и сцены': guides/development/framework.md
       - 'Соглашения проекта': guides/architecture/conventions.md
+      - 'Соглашения по коду': guides/development/codeStyle.md
       - 'Архитектура проекта': architecture.md
     - 'Сцены и узлы':
       - 'Создание сцен': guides/development/scenes.md
+      - 'Менеджер сцен и хост': guides/development/framework.md
+      - 'Цикл кадра и время кадра': guides/development/frameLoop.md
+      - 'Фокус окна': guides/development/focus.md
       - 'Узлы, иерархия и жизненный цикл': guides/development/nodeLifecycle.md
       - 'Классы узлов и именование': guides/development/classSystem.md
-      - 'Создание узлов и справочник API': guides/development/nodeAuthoring.md
-      - 'Сцены как префабы': guides/development/prefabs.md
       - 'Пространственные преобразования (v45)': guides/development/spatialTransforms.md
+      - 'Сцены как префабы': guides/development/prefabs.md
       - 'Акторы и рабочие потоки': guides/development/actors.md
+      - 'Создание узлов и справочник API': guides/development/nodeAuthoring.md
+      - 'Данные сцены: папки и файлы': guides/development/persistence.md
+      - 'Данные сохранений': guides/development/saveData.md
       - 'Локализация': guides/development/localization.md
   - 'Руководства':
     - 'Интерфейс':
@@ -150,11 +155,8 @@ nav:
       - 'Производительность и платформы':
         - 'Уровни детализации: LODGroup': guides/rendering/lod.md
         - 'Инстансинг': guides/rendering/instancing.md
-        - 'Рендеринг, частицы, UI и звук v70': guides/rendering/particlesShadows.md
-        - 'Исправление линковки шейдеров на Android — v35 (сохранено в v36)': guides/rendering/androidShaderFix.md
     - 'Модели и анимация':
       - 'Модели':
-        - 'Импорт моделей': guides/import/modelImport.md
         - 'Модели, непрозрачность и материалы поверхности — v64': guides/import/models.md
         - 'Иерархические модели и скелетная анимация': guides/import/hierarchy.md
         - 'Blend shapes (Shape Keys Blender)': guides/import/blendShapes.md
@@ -169,7 +171,6 @@ nav:
     - 'Физика':
       - 'Физика 2D':
         - '2D-физика и Camera2D': guides/physics/physics2D.md
-        - '2D- и 3D-частицы': guides/physics/particles2D.md
       - 'Физика 3D':
         - '3D-бэкенды физики': guides/physics/backends.md
         - 'Collider3D и ограничения по креплениям': guides/physics/collidersConstraints.md
@@ -180,6 +181,7 @@ nav:
         - 'Уровни столкновений': guides/physics/collisionLevels.md
         - 'Доступ к физике узла': guides/physics/nodeAccess.md
     - 'Частицы и звук':
+      - '2D- и 3D-частицы': guides/physics/particles2D.md
       - 'ParticleEmitter3D': guides/particles/api.md
       - 'Столкновения и освещение частиц': guides/particles/collisionsLighting.md
       - 'Видимость частиц и композиция материалов — v69': guides/particles/visibility.md
@@ -256,17 +258,13 @@ nav:
       - 'katsa.timer': reference/api/timer.md
       - 'katsa.window': reference/api/window.md
     - 'Заметки и ограничения':
-      - 'Данные сцены: папки и файлы': guides/development/persistence.md
-      - 'Данные сохранений': guides/development/saveData.md
-      - 'Цикл кадра и время кадра': guides/development/frameLoop.md
-      - 'Фокус окна': guides/development/focus.md
       - 'Платформенный слой katsa': guides/katsa/platform.md
       - 'Windows: прозрачность и дополнительные окна ОС': guides/katsa/windows.md
       - 'Публичные библиотеки': guides/development/libraries.md
-      - 'Соглашения по коду': guides/development/codeStyle.md
       - 'Текущие ограничения': guides/development/limitations.md
       - 'Зависимости и лицензии': guides/development/licenses.md
       - 'Сцена Stare Shooter': guides/development/stareShooter.md
   - 'Проект':
     - 'Changelog': changelog.md
     - 'Aliases and legacy fallbacks': aliases.md
+    - 'Авторы и благодарности': credits.md

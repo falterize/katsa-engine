@@ -58,7 +58,7 @@ one step.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 6, Physics · page 6 of 9
+**Katsa book** · chapter 6, Physics · page 5 of 8
 
 [← Parallel physics](parallel.md) · [Contents](../../book/README.md) · [Editable and image-derived collision geometry →](pointColliders.md)
 <!-- /book:nav -->

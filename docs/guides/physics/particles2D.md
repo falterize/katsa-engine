@@ -98,7 +98,7 @@ space affects new births; existing particles keep the space selected at birth.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 6, Physics · page 2 of 9
+**Katsa book** · chapter 7, Particles and audio · page 1 of 7
 
-[← 2D physics and Camera2D](physics2D.md) · [Contents](../../book/README.md) · [3D physics backends →](backends.md)
+[← Reaching the physics of a node](nodeAccess.md) · [Contents](../../book/README.md) · [ParticleEmitter3D →](../particles/api.md)
 <!-- /book:nav -->

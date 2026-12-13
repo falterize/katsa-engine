@@ -121,9 +121,27 @@ The SurfaceUI + Decal gallery demonstrates six faces, Attachment3D, normal/onTop
 panels, rounded gradients/strokes, floor litter and tinted rotated tiled images.
 The included transparent litter illustration is generated for this project.
 
+## SurfaceAppearance3D: layered materials
+
+A Mesh3D takes its material from `SurfaceAppearance3D` children (colour, normal, metalness, roughness,
+occlusion and emission maps; the full list is in the [node reference](../../reference/nodes/rendering.md#surfaceappearance3d)).
+Several appearances under one mesh are blended: the weight of each is `1 - transparency`, the active
+weights are normalised, and `enabled = false` removes one. The mesh's own opacity is separate.
+
+The blend is composed on the GPU into cached RGBA16F buffers, once, and again only when an input
+changes; a stable blend submits no composition draws. Keep the cost in mind:
+
+- An appearance with `transparency = 1` or `enabled = false` loads no maps and costs no draws. A mesh with
+  no contributing appearance uses its solid `color` and releases its buffers; so does a hidden or fully
+  transparent mesh, and the buffers are rebuilt on demand.
+- Buffers of data maps that are no longer needed are released; source textures stay in the scene's
+  resource cache so another material can reuse them.
+- One scratch canvas is reused for every channel. At 256 pixels the buffers of six maps plus the scratch
+  take about 3.5 MiB, not counting the source textures.
+
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 4, Rendering · page 5 of 11
+**Katsa book** · chapter 4, Rendering · page 5 of 9
 
 [← Shaders](shaders.md) · [Contents](../../book/README.md) · [Post-processing →](postProcessing.md)
 <!-- /book:nav -->

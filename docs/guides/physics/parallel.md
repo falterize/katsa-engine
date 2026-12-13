@@ -96,7 +96,7 @@ formatters are development tools and are not bundled with the game.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 6, Physics · page 5 of 9
+**Katsa book** · chapter 6, Physics · page 4 of 8
 
 [← Collider3D and attachment constraints](collidersConstraints.md) · [Contents](../../book/README.md) · [Hierarchy, UI and physics →](nodesPhysics.md)
 <!-- /book:nav -->

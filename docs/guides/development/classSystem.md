@@ -41,7 +41,7 @@ connection:disconnect()      -- every connect returns a connection with :disconn
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 2, Scenes and nodes · page 3 of 8
+**Katsa book** · chapter 2, Scenes and nodes · page 6 of 13
 
-[← Nodes, hierarchy and lifecycle](nodeLifecycle.md) · [Contents](../../book/README.md) · [Node authoring and API reference →](nodeAuthoring.md)
+[← Nodes, hierarchy and lifecycle](nodeLifecycle.md) · [Contents](../../book/README.md) · [Spatial transforms (v45) →](spatialTransforms.md)
 <!-- /book:nav -->

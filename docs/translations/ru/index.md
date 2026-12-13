@@ -107,7 +107,7 @@ manager:pop()                      -- back to the scene below
 
     [Проекты и сцены](book/projects.md)  
     [conf.lua](book/conf.md)  
-    [Начало работы](guides/development/gettingStarted.md)  
+    [Быстрый старт](guides/development/quickStart.md)  
 
 -   :material-family-tree: **Сцены и узлы**
 
@@ -116,8 +116,8 @@ manager:pop()                      -- back to the scene below
     Как устроена сцена, как живут узлы и как написать свой.
 
     [Создание сцен](guides/development/scenes.md)  
-    [Узлы, иерархия и жизненный цикл](guides/development/nodeLifecycle.md)  
-    [Классы узлов и именование](guides/development/classSystem.md)  
+    [Менеджер сцен и хост](guides/development/framework.md)  
+    [Цикл кадра и время кадра](guides/development/frameLoop.md)  
 
 </div>
 
@@ -151,9 +151,9 @@ manager:pop()                      -- back to the scene below
 
     Импорт моделей, проигрывание и смешивание анимаций, обратная кинематика.
 
-    [Импорт моделей](guides/import/modelImport.md)  
     [Модели, непрозрачность и материалы поверхности — v64](guides/import/models.md)  
     [Иерархические модели и скелетная анимация](guides/import/hierarchy.md)  
+    [Blend shapes (Shape Keys Blender)](guides/import/blendShapes.md)  
 
 -   :material-atom: **Физика**
 
@@ -162,8 +162,8 @@ manager:pop()                      -- back to the scene below
     Физика 2D и 3D, коллайдеры, связи и бэкенды.
 
     [2D-физика и Camera2D](guides/physics/physics2D.md)  
-    [2D- и 3D-частицы](guides/physics/particles2D.md)  
     [3D-бэкенды физики](guides/physics/backends.md)  
+    [Collider3D и ограничения по креплениям](guides/physics/collidersConstraints.md)  
 
 -   :material-creation: **Частицы и звук**
 
@@ -171,9 +171,9 @@ manager:pop()                      -- back to the scene below
 
     Системы частиц и звук.
 
+    [2D- и 3D-частицы](guides/physics/particles2D.md)  
     [ParticleEmitter3D](guides/particles/api.md)  
     [Столкновения и освещение частиц](guides/particles/collisionsLighting.md)  
-    [Видимость частиц и композиция материалов — v69](guides/particles/visibility.md)  
 
 -   :material-gamepad-variant: **Ввод**
 
@@ -237,9 +237,9 @@ manager:pop()                      -- back to the scene below
 
     Сохранения, слой платформы, соглашения, ограничения и лицензии.
 
-    [Данные сцены: папки и файлы](guides/development/persistence.md)  
-    [Данные сохранений](guides/development/saveData.md)  
-    [Цикл кадра и время кадра](guides/development/frameLoop.md)  
+    [Платформенный слой katsa](guides/katsa/platform.md)  
+    [Windows: прозрачность и дополнительные окна ОС](guides/katsa/windows.md)  
+    [Публичные библиотеки](guides/development/libraries.md)  
 
 </div>
 

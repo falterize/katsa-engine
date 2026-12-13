@@ -70,7 +70,7 @@ to get the same mesh as a `.blend` with real Shape Keys:
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 5, Models and animation · page 4 of 11
+**Katsa book** · chapter 5, Models and animation · page 3 of 10
 
 [← Hierarchical models and skeleton animation](hierarchy.md) · [Contents](../../book/README.md) · [Mesh skin limits →](../rendering/skinLimits.md)
 <!-- /book:nav -->

@@ -165,7 +165,7 @@ Tests: `validation/tests/versions/v108_7/animationTree.lua`.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 5, Models and animation · page 7 of 11
+**Katsa book** · chapter 5, Models and animation · page 6 of 10
 
 [← Playing and Enabled](playback.md) · [Contents](../../book/README.md) · [Ramp and Tween →](rampTween.md)
 <!-- /book:nav -->

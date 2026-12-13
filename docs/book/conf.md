@@ -146,5 +146,5 @@ A scene's conf may still hold its own constants (any other key); the scene reads
 ---
 **Katsa book** · chapter 1, First steps · page 2 of 8
 
-[← Projects and scenes](projects.md) · [Contents](README.md) · [Getting started →](../guides/development/gettingStarted.md)
+[← Projects and scenes](projects.md) · [Contents](README.md) · [Quick start →](../guides/development/quickStart.md)
 <!-- /book:nav -->

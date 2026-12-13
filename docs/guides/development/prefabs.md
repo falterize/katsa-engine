@@ -135,7 +135,7 @@ viewport world loads packed scenes with the scene manager of the world that hold
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 2, Scenes and nodes · page 5 of 8
+**Katsa book** · chapter 2, Scenes and nodes · page 8 of 13
 
-[← Node authoring and API reference](nodeAuthoring.md) · [Contents](../../book/README.md) · [Spatial transforms (v45) →](spatialTransforms.md)
+[← Spatial transforms (v45)](spatialTransforms.md) · [Contents](../../book/README.md) · [Actors and worker threads →](actors.md)
 <!-- /book:nav -->

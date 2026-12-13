@@ -74,7 +74,7 @@ terrain, ramps and level geometry; a dynamic body should use boxes, spheres, cap
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 6, Physics · page 4 of 9
+**Katsa book** · chapter 6, Physics · page 3 of 8
 
 [← 3D physics backends](backends.md) · [Contents](../../book/README.md) · [Parallel physics →](parallel.md)
 <!-- /book:nav -->

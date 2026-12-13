@@ -164,7 +164,7 @@ random moments) and must report `races=0` and no ASan errors.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 2, Scenes and nodes · page 7 of 8
+**Katsa book** · chapter 2, Scenes and nodes · page 9 of 13
 
-[← Spatial transforms (v45)](spatialTransforms.md) · [Contents](../../book/README.md) · [Localization →](localization.md)
+[← Scenes as prefabs](prefabs.md) · [Contents](../../book/README.md) · [Node authoring and API reference →](nodeAuthoring.md)
 <!-- /book:nav -->

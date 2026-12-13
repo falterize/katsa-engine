@@ -117,5 +117,5 @@ window creation and queries.
 ---
 **Katsa book** · chapter 12, API reference · page 25 of 25
 
-[← katsa.timer](timer.md) · [Contents](../../book/README.md) · [Scene data: folders and files →](../../guides/development/persistence.md)
+[← katsa.timer](timer.md) · [Contents](../../book/README.md) · [katsa runtime layer →](../../guides/katsa/platform.md)
 <!-- /book:nav -->

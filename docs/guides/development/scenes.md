@@ -519,7 +519,7 @@ the size every frame.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 2, Scenes and nodes · page 1 of 8
+**Katsa book** · chapter 2, Scenes and nodes · page 1 of 13
 
-[← Project architecture](../../architecture.md) · [Contents](../../book/README.md) · [Nodes, hierarchy and lifecycle →](nodeLifecycle.md)
+[← Project architecture](../../architecture.md) · [Contents](../../book/README.md) · [The scene manager and the host →](framework.md)
 <!-- /book:nav -->

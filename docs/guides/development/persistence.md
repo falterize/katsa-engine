@@ -204,7 +204,7 @@ not delete that directory. See [save data](saveData.md) and [new games](newGame.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 13, Notes and limits · page 1 of 11
+**Katsa book** · chapter 2, Scenes and nodes · page 11 of 13
 
-[← katsa.window](../../reference/api/window.md) · [Contents](../../book/README.md) · [Save data →](saveData.md)
+[← Node authoring and API reference](nodeAuthoring.md) · [Contents](../../book/README.md) · [Save data →](saveData.md)
 <!-- /book:nav -->

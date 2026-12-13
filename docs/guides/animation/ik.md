@@ -184,7 +184,7 @@ scene `ikLab` shows the solvers on the XBot with an influence and debug toggle.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 5, Models and animation · page 10 of 11
+**Katsa book** · chapter 5, Models and animation · page 9 of 10
 
 [← Smoothing per-tick state](stepValue.md) · [Contents](../../book/README.md) · [Ragdoll →](ragdoll.md)
 <!-- /book:nav -->

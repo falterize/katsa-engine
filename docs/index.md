@@ -107,7 +107,7 @@ manager:pop()                      -- back to the scene below
 
     [Projects and scenes](book/projects.md)  
     [conf.lua](book/conf.md)  
-    [Getting started](guides/development/gettingStarted.md)  
+    [Quick start](guides/development/quickStart.md)  
 
 -   :material-family-tree: **Scenes and nodes**
 
@@ -116,8 +116,8 @@ manager:pop()                      -- back to the scene below
     How a scene is laid out, how nodes live and how you write your own.
 
     [Scene authoring](guides/development/scenes.md)  
-    [Nodes, hierarchy and lifecycle](guides/development/nodeLifecycle.md)  
-    [Node classes and naming](guides/development/classSystem.md)  
+    [The scene manager and the host](guides/development/framework.md)  
+    [The frame loop and frame times](guides/development/frameLoop.md)  
 
 </div>
 
@@ -151,9 +151,9 @@ manager:pop()                      -- back to the scene below
 
     Import models, play animations, blend them and solve inverse kinematics.
 
-    [Model import](guides/import/modelImport.md)  
     [Models, opacity and surface materials — v64](guides/import/models.md)  
     [Hierarchical models and skeleton animation](guides/import/hierarchy.md)  
+    [Blend shapes (Blender Shape Keys)](guides/import/blendShapes.md)  
 
 -   :material-atom: **Physics**
 
@@ -162,8 +162,8 @@ manager:pop()                      -- back to the scene below
     2D and 3D physics, colliders, constraints and backends.
 
     [2D physics and Camera2D](guides/physics/physics2D.md)  
-    [2D and 3D particles](guides/physics/particles2D.md)  
     [3D physics backends](guides/physics/backends.md)  
+    [Collider3D and attachment constraints](guides/physics/collidersConstraints.md)  
 
 -   :material-creation: **Particles and audio**
 
@@ -171,9 +171,9 @@ manager:pop()                      -- back to the scene below
 
     Particle systems and sound.
 
+    [2D and 3D particles](guides/physics/particles2D.md)  
     [ParticleEmitter3D](guides/particles/api.md)  
     [Particle collisions and lighting](guides/particles/collisionsLighting.md)  
-    [Particle visibility and material composition — v69](guides/particles/visibility.md)  
 
 -   :material-gamepad-variant: **Input**
 
@@ -237,9 +237,9 @@ manager:pop()                      -- back to the scene below
 
     Saved data, platform layer, conventions, limits and licenses.
 
-    [Scene data: folders and files](guides/development/persistence.md)  
-    [Save data](guides/development/saveData.md)  
-    [The frame loop and frame times](guides/development/frameLoop.md)  
+    [katsa runtime layer](guides/katsa/platform.md)  
+    [Windows: transparency and extra OS windows](guides/katsa/windows.md)  
+    [Public libraries](guides/development/libraries.md)  
 
 </div>
 

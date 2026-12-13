@@ -163,7 +163,7 @@ introduced by these methods.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 6, Physics · page 7 of 9
+**Katsa book** · chapter 6, Physics · page 6 of 8
 
 [← Hierarchy, UI and physics](nodesPhysics.md) · [Contents](../../book/README.md) · [Collision levels →](collisionLevels.md)
 <!-- /book:nav -->

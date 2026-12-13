@@ -37,7 +37,7 @@ no host sets it.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 5, Models and animation · page 9 of 11
+**Katsa book** · chapter 5, Models and animation · page 8 of 10
 
 [← Ramp and Tween](rampTween.md) · [Contents](../../book/README.md) · [Inverse kinematics (`ik` plugin) →](ik.md)
 <!-- /book:nav -->

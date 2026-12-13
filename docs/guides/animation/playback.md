@@ -33,7 +33,7 @@ The Ramp/Tween and Sound example panels demonstrate these switches separately.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 5, Models and animation · page 6 of 11
+**Katsa book** · chapter 5, Models and animation · page 5 of 10
 
 [← Mesh skin limits](../rendering/skinLimits.md) · [Contents](../../book/README.md) · [AnimationTree and retargeting →](animationTree.md)
 <!-- /book:nav -->

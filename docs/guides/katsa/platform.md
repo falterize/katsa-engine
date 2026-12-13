@@ -164,7 +164,7 @@ closes through the button's own handler.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 13, Notes and limits · page 5 of 11
+**Katsa book** · chapter 13, Notes and limits · page 1 of 6
 
-[← Window focus](../development/focus.md) · [Contents](../../book/README.md) · [Windows: transparency and extra OS windows →](windows.md)
+[← katsa.window](../../reference/api/window.md) · [Contents](../../book/README.md) · [Windows: transparency and extra OS windows →](windows.md)
 <!-- /book:nav -->

@@ -7,11 +7,11 @@
       "pages": [
         "docs/book/projects.md",
         "docs/book/conf.md",
-        "docs/guides/development/gettingStarted.md",
+        "docs/guides/development/quickStart.md",
         "docs/guides/katsa/building.md",
         "docs/guides/development/newGame.md",
-        "docs/guides/development/framework.md",
         "docs/guides/architecture/conventions.md",
+        "docs/guides/development/codeStyle.md",
         "docs/architecture.md"
       ]
     },
@@ -20,12 +20,17 @@
       "about": "How a scene is laid out, how nodes live and how you write your own.",
       "pages": [
         "docs/guides/development/scenes.md",
+        "docs/guides/development/framework.md",
+        "docs/guides/development/frameLoop.md",
+        "docs/guides/development/focus.md",
         "docs/guides/development/nodeLifecycle.md",
         "docs/guides/development/classSystem.md",
-        "docs/guides/development/nodeAuthoring.md",
-        "docs/guides/development/prefabs.md",
         "docs/guides/development/spatialTransforms.md",
+        "docs/guides/development/prefabs.md",
         "docs/guides/development/actors.md",
+        "docs/guides/development/nodeAuthoring.md",
+        "docs/guides/development/persistence.md",
+        "docs/guides/development/saveData.md",
         "docs/guides/development/localization.md"
       ]
     },
@@ -71,9 +76,7 @@
         "docs/guides/rendering/postProcessing.md",
         "docs/guides/rendering/ribbons.md",
         "docs/guides/rendering/lod.md",
-        "docs/guides/rendering/instancing.md",
-        "docs/guides/rendering/particlesShadows.md",
-        "docs/guides/rendering/androidShaderFix.md"
+        "docs/guides/rendering/instancing.md"
       ],
       "groups": [
         {
@@ -86,7 +89,7 @@
         },
         {
           "title": "Performance and platforms",
-          "count": 4
+          "count": 2
         }
       ]
     },
@@ -94,7 +97,6 @@
       "title": "Models and animation",
       "about": "Import models, play animations, blend them and solve inverse kinematics.",
       "pages": [
-        "docs/guides/import/modelImport.md",
         "docs/guides/import/models.md",
         "docs/guides/import/hierarchy.md",
         "docs/guides/import/blendShapes.md",
@@ -109,7 +111,7 @@
       "groups": [
         {
           "title": "Models",
-          "count": 5
+          "count": 4
         },
         {
           "title": "Animation",
@@ -122,7 +124,6 @@
       "about": "2D and 3D physics, colliders, constraints and backends.",
       "pages": [
         "docs/guides/physics/physics2D.md",
-        "docs/guides/physics/particles2D.md",
         "docs/guides/physics/backends.md",
         "docs/guides/physics/collidersConstraints.md",
         "docs/guides/physics/parallel.md",
@@ -134,7 +135,7 @@
       "groups": [
         {
           "title": "2D physics",
-          "count": 2
+          "count": 1
         },
         {
           "title": "3D physics",
@@ -150,6 +151,7 @@
       "title": "Particles and audio",
       "about": "Particle systems and sound.",
       "pages": [
+        "docs/guides/physics/particles2D.md",
         "docs/guides/particles/api.md",
         "docs/guides/particles/collisionsLighting.md",
         "docs/guides/particles/visibility.md",
@@ -266,14 +268,9 @@
       "title": "Notes and limits",
       "about": "Saved data, platform layer, conventions, limits and licenses.",
       "pages": [
-        "docs/guides/development/persistence.md",
-        "docs/guides/development/saveData.md",
-        "docs/guides/development/frameLoop.md",
-        "docs/guides/development/focus.md",
         "docs/guides/katsa/platform.md",
         "docs/guides/katsa/windows.md",
         "docs/guides/development/libraries.md",
-        "docs/guides/development/codeStyle.md",
         "docs/guides/development/limitations.md",
         "docs/guides/development/licenses.md",
         "docs/guides/development/stareShooter.md"

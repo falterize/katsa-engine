@@ -320,7 +320,7 @@ system that uses these modules; the whole UI folder does not need to be a system
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 2, Scenes and nodes · page 4 of 8
+**Katsa book** · chapter 2, Scenes and nodes · page 10 of 13
 
-[← Node classes and naming](classSystem.md) · [Contents](../../book/README.md) · [Scenes as prefabs →](prefabs.md)
+[← Actors and worker threads](actors.md) · [Contents](../../book/README.md) · [Scene data: folders and files →](persistence.md)
 <!-- /book:nav -->

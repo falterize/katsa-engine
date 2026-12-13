@@ -143,7 +143,7 @@ Blender conversion was not executed in this update because Blender is unavailabl
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 5, Models and animation · page 2 of 11
+**Katsa book** · chapter 5, Models and animation · page 1 of 10
 
-[← Model import](modelImport.md) · [Contents](../../book/README.md) · [Hierarchical models and skeleton animation →](hierarchy.md)
+[← Instancing](../rendering/instancing.md) · [Contents](../../book/README.md) · [Hierarchical models and skeleton animation →](hierarchy.md)
 <!-- /book:nav -->

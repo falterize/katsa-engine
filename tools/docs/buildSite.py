@@ -30,7 +30,8 @@ import languages  # noqa: E402  (the languages of the site and their strings)
 ROOT = buildBook.ROOT
 REPO = 'https://github.com/falterize/katsa-engine'
 
-PROJECT_PAGES = [('Changelog', 'docs/changelog.md'), ('Compatibility aliases', 'docs/aliases.md')]
+PROJECT_PAGES = [('Changelog', 'docs/changelog.md'), ('Compatibility aliases', 'docs/aliases.md'),
+                 ('Credits', 'docs/credits.md')]
 
 # The top tabs of the site: each takes whole book chapters. A chapter that is in no tab is an
 # error, so a new chapter in book.json is never lost from the site.

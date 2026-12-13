@@ -57,7 +57,7 @@ the depth map from self-shadowing the current color-pass pose.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 5, Models and animation · page 5 of 11
+**Katsa book** · chapter 5, Models and animation · page 4 of 10
 
 [← Blend shapes (Blender Shape Keys)](../import/blendShapes.md) · [Contents](../../book/README.md) · [Playing and Enabled →](../animation/playback.md)
 <!-- /book:nav -->

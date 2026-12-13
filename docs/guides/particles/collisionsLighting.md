@@ -1,37 +1,29 @@
-# Particle collisions and lighting
+# Particle lighting, shadows and collisions
 
-ParticleEmitter3D.collisionGroup uses Physics.collisionGroups, not render LayerGroups.
-Workspace offers the same named group list. Change the Collision Groups matrix to
-allow or exclude surfaces. Unknown/deleted group names fall back to Default.
-Triggers, disabled colliders, canQuery=false and canCollide=false bodies are excluded.
+## Lighting
 
-CollisionEnabled performs point-segment rays, not sphere/quad collisions or a full
-rigid body per particle. Queries share Particles.collisionBudget per rendered update.
-Each particle retains its last checked world position across skipped steps; its next
-query spans that deferred path. This fixes crossing a floor during an unqueried step.
-The retained path is a straight segment: very curved motion, moving obstacles and
-particles spawned inside solids are still approximate. Bounce uses restitution and
-collisionFriction; Kill expires the particle. Local-space simulation queries in
-world coordinates, then converts the response back to emitter space. At zero budget
-collision is deliberately deferred; simulation still advances.
+`lightInfluence` runs from 0 to 1. At the default 0 a particle shows its own colour and ignores
+lights, shadows, fog and tone mapping, so it never darkens in a shadow. Above 0 the particle is lit
+with a sprite approximation: ambient light, the selected directional light and up to eight enabled
+point or spot lights (the first eight in world insertion order), with a two-sided billboard response,
+blended with the flat colour. `brightness` is a nonnegative RGB multiplier; it does not change alpha,
+emit light or add bloom. A shader layer that suppresses lighting also bypasses lit modulation.
 
-Unlit defaults true, preserving previous appearance. Brightness is a nonnegative
-multiplicative gain. Unlit=false uses ambient, the selected directional light and up
-to eight enabled local point/spot lights, with two-sided billboard diffuse response.
-Particle surfaces currently do not sample shadow maps. Eight local lights follow
-world insertion order; this is an explicit fixed shader budget, not full per-particle
-light selection. Shader-layer lighting suppression also bypasses lit modulation.
+## Shadows
 
-The Particles lab exposes Unlit/Brightness and Collision in its scrollable controls;
-use Workspace for the named CollisionGroup and response properties. Its existing
-static floor participates in physics. Lower the shared collision budget to inspect
-retained sweeps. No FPS or real Android GPU compatibility is asserted without device
-measurements.
+- `receiveShadow = true` lets sun and local shadows darken the particles; it only shows on lit
+  particles (`lightInfluence` above 0).
+- `castShadow = true` writes alpha-tested sprite quads into the shadow maps. This is geometry with a
+  cutoff, not volumetric transmission. `shadowAlphaCutoff` drops faint texels, `shadowMaxParticles`
+  bounds the count, and `shadowGroup` follows the layer-group interaction rules.
+- Orientation (`Camera`, `Velocity`, `Axes`) and the size and rotation over lifetime are shared by the
+  visible sprites and the shadow geometry. Disabling shadow participation releases the shadow proxy
+  buffer; destroying the node releases every emitter buffer.
 
-
-Example:
+## Collisions
 
 ```lua
+-- example
 world:create('ParticleEmitter3D', {
     rate = 40,
     lifetime = { 0.8, 1.4 },
@@ -41,9 +33,23 @@ world:create('ParticleEmitter3D', {
 })
 ```
 
+`collisionEnabled` casts a ray along each particle's path. It is not a sphere or quad collision and
+there is no rigid body per particle. `collisionGroup` names a group of `Physics.collisionGroups` (not a
+render layer group); the Collision Groups matrix decides which surfaces count, and an unknown name
+falls back to `Default`. Triggers, disabled colliders and bodies with `canQuery` or `canCollide` off
+are ignored.
+
+`collisionResponse = 'Bounce'` reflects the particle using `restitution` and `collisionFriction`;
+`'Kill'` ends it. Queries share the world's `collisionBudget` per rendered update. A particle keeps
+its last checked position across skipped steps and its next query spans the whole deferred segment,
+so it cannot cross a floor between queries. The segment is straight, so strongly curved motion,
+moving obstacles and particles born inside a solid stay approximate. A local-space emitter queries in
+world coordinates and converts the response back. With a budget of zero collisions are deferred but
+the simulation still advances.
+
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 7, Particles and audio · page 2 of 6
+**Katsa book** · chapter 7, Particles and audio · page 3 of 7
 
 [← ParticleEmitter3D](api.md) · [Contents](../../book/README.md) · [Particle visibility and material composition — v69 →](visibility.md)
 <!-- /book:nav -->
