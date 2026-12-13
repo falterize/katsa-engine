@@ -64,6 +64,8 @@ local function installTrampolines()
     return t
 end
 
+-- Creates a Box2D world with gravity gx, gy in world units per second squared and optionally
+-- whether bodies may sleep (default true).
 function M.newWorld(gx, gy, sleep)
     local world = setmetatable({ _bodies = {}, _joints = {}, _callbacks = {} }, World)
     world._id = Registry.register(world)

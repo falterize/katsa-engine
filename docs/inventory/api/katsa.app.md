@@ -20,31 +20,31 @@ A copy of the resolved settings.
 
 ## `getIcon`
 
-Source: source/katsa/core/system/app.lua:81
+Source: source/katsa/core/system/app.lua:84
 
     function App.getIcon()
 
-NO COMMENT
+Returns the current window icon as an image, or nil when the default one is in use.
 
 ## `getName`
 
-Source: source/katsa/core/system/app.lua:42
+Source: source/katsa/core/system/app.lua:43
 
     function App.getName()
 
-NO COMMENT
+Returns the product name from the project configuration.
 
 ## `getVersion`
 
-Source: source/katsa/core/system/app.lua:46
+Source: source/katsa/core/system/app.lua:48
 
     function App.getVersion()
 
-NO COMMENT
+Returns the product version from the project configuration, a string such as '1.2.0'.
 
 ## `setIcon`
 
-Source: source/katsa/core/system/app.lua:58
+Source: source/katsa/core/system/app.lua:60
 
     function App.setIcon(source)
 
@@ -53,7 +53,7 @@ project's configured icon (and the engine's default if there is none).
 
 ## `setProcessName`
 
-Source: source/katsa/core/system/app.lua:92
+Source: source/katsa/core/system/app.lua:95
 
     function App.setProcessName(name)
 
@@ -62,7 +62,7 @@ Windows and macOS take the name from the executable, so this returns false there
 
 ## `setTitle`
 
-Source: source/katsa/core/system/app.lua:86
+Source: source/katsa/core/system/app.lua:89
 
     function App.setTitle(text)
 

@@ -16,22 +16,27 @@ local function colorArgs(r, g, b, a)
     return r, g, b, a == nil and 1 or a
 end
 
+-- Sets the drawing colour: r, g, b, a in 0..1 or a table of them (alpha defaults to 1). It
+-- multiplies everything drawn afterwards.
 function G.setColor(r, g, b, a)
     r, g, b, a = colorArgs(r, g, b, a)
     local c = S.color
     c[1], c[2], c[3], c[4] = r, g, b, a
 end
 
+-- Returns the current drawing colour as r, g, b, a in 0..1.
 function G.getColor()
     local c = S.color
     return c[1], c[2], c[3], c[4]
 end
 
+-- Sets the colour that clear uses: r, g, b, a in 0..1 or a table of them (alpha defaults to 1).
 function G.setBackgroundColor(r, g, b, a)
     r, g, b, a = colorArgs(r, g, b, a)
     S.background = { r, g, b, a }
 end
 
+-- Returns the colour that clear uses, as r, g, b, a in 0..1.
 function G.getBackgroundColor()
     local c = S.background
     return c[1], c[2], c[3], c[4]
@@ -65,6 +70,8 @@ end
 
 local blendApplied, alphaApplied
 
+-- Sets how drawing mixes with what is already there: 'alpha', 'add', 'subtract', 'multiply',
+-- 'replace' and others, with an alpha mode ('alphamultiply' by default or 'premultiplied').
 function G.setBlendMode(mode, alphamode)
     State.requireReady()
     blendFactors = blendFactors or blendTable()
@@ -80,6 +87,8 @@ function G.setBlendMode(mode, alphamode)
     applyBlend()
 end
 
+-- Returns the blend mode ('alpha', 'add', 'multiply' ...) and its alpha mode ('alphamultiply' or
+-- 'premultiplied').
 function G.getBlendMode()
     return S.blend, S.alphaMode
 end
@@ -91,6 +100,8 @@ end
 
 local maskR, maskG, maskB, maskA
 
+-- Chooses which channels drawing writes: setColorMask(r, g, b, a) with booleans; with no arguments
+-- all channels are written.
 function G.setColorMask(r, g, b, a)
     if r == nil then
         r, g, b, a = true, true, true, true
@@ -105,6 +116,7 @@ function G.setColorMask(r, g, b, a)
     applyColorMask()
 end
 
+-- Returns which colour channels drawing writes: r, g, b, a booleans.
 function G.getColorMask()
     local m = S.colorMask
     return m[1], m[2], m[3], m[4]

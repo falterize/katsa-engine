@@ -4,7 +4,7 @@ Low-level API `katsa.log`.
 
 ## `capturePrint`
 
-Source: source/katsa/core/system/log.lua:146
+Source: source/katsa/core/system/log.lua:154
 
     function Log.capturePrint()
 
@@ -12,23 +12,24 @@ Routes the global print into the log (level 'log') while still printing.
 
 ## `clear`
 
-Source: source/katsa/core/system/log.lua:111
+Source: source/katsa/core/system/log.lua:116
 
     function Log.clear()
 
-NO COMMENT
+Removes every stored entry. The log file keeps what it already wrote.
 
 ## `count`
 
-Source: source/katsa/core/system/log.lua:101
+Source: source/katsa/core/system/log.lua:105
 
     function Log.count(level, window)
 
-NO COMMENT
+Counts the stored entries, optionally only those of one level ('log', 'warn' or 'error') or of
+one window key.
 
 ## `entries`
 
-Source: source/katsa/core/system/log.lua:77
+Source: source/katsa/core/system/log.lua:79
 
     function Log.entries(minimum, text, window)
 
@@ -37,39 +38,41 @@ written by the window with this key.
 
 ## `error`
 
-Source: source/katsa/core/system/log.lua:64
+Source: source/katsa/core/system/log.lua:66
 
     Log[level] = function(message, source, silent)
 
-NO COMMENT
+Log.log, Log.warn and Log.error(message, source, silent) write a message at that level
+(see write). `source` names where it came from; `silent` skips the console echo.
 
 ## `getFile`
 
-Source: source/katsa/core/system/log.lua:141
+Source: source/katsa/core/system/log.lua:149
 
     function Log.getFile()
 
-NO COMMENT
+Returns the path of the log file the entries are written to, or nil when file logging is off.
 
 ## `log`
 
-Source: source/katsa/core/system/log.lua:64
+Source: source/katsa/core/system/log.lua:66
 
     Log[level] = function(message, source, silent)
 
-NO COMMENT
+Log.log, Log.warn and Log.error(message, source, silent) write a message at that level
+(see write). `source` names where it came from; `silent` skips the console echo.
 
 ## `releasePrint`
 
-Source: source/katsa/core/system/log.lua:161
+Source: source/katsa/core/system/log.lua:170
 
     function Log.releasePrint()
 
-NO COMMENT
+Undoes capturePrint: the global print goes back to the original function.
 
 ## `setContext`
 
-Source: source/katsa/core/system/log.lua:71
+Source: source/katsa/core/system/log.lua:73
 
     function Log.setContext(fn)
 
@@ -78,7 +81,7 @@ of katsa.window.get(...):getKey()); `fn` returns that key. Set by katsa.window.
 
 ## `setFile`
 
-Source: source/katsa/core/system/log.lua:137
+Source: source/katsa/core/system/log.lua:144
 
     function Log.setFile(path)
 
@@ -86,15 +89,16 @@ Appends every entry to `path` in the save directory; nil stops file logging.
 
 ## `setLimit`
 
-Source: source/katsa/core/system/log.lua:115
+Source: source/katsa/core/system/log.lua:122
 
     function Log.setLimit(value)
 
-NO COMMENT
+Sets how many entries are kept in memory (at least 1, rounded down); the oldest entries are
+dropped when the log is longer.
 
 ## `subscribe`
 
-Source: source/katsa/core/system/log.lua:124
+Source: source/katsa/core/system/log.lua:131
 
     function Log.subscribe(listener)
 
@@ -102,7 +106,7 @@ Returns a function that removes the listener.
 
 ## `tail`
 
-Source: source/katsa/core/system/log.lua:93
+Source: source/katsa/core/system/log.lua:95
 
     function Log.tail(count)
 
@@ -110,11 +114,12 @@ The newest `count` entries, oldest first.
 
 ## `warn`
 
-Source: source/katsa/core/system/log.lua:64
+Source: source/katsa/core/system/log.lua:66
 
     Log[level] = function(message, source, silent)
 
-NO COMMENT
+Log.log, Log.warn and Log.error(message, source, silent) write a message at that level
+(see write). `source` names where it came from; `silent` skips the console echo.
 
 ## `write`
 

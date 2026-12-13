@@ -35,6 +35,7 @@ end
 local scissorX, scissorY, scissorW, scissorH
 local scissorPW, scissorPH, scissorDPI, scissorCanvas
 
+-- Limits drawing to the rectangle x, y, w, h (logical pixels); setScissor() removes the limit.
 function G.setScissor(x, y, w, h)
     State.requireReady()
     if x == nil then
@@ -79,6 +80,7 @@ function G.setScissor(x, y, w, h)
     applyScissor()
 end
 
+-- Returns x, y, width, height of the scissor rectangle, or nothing when drawing is not clipped.
 function G.getScissor()
     local s = S.scissor
     if s then
@@ -86,6 +88,8 @@ function G.getScissor()
     end
 end
 
+-- Shrinks the scissor rectangle to its overlap with x, y, w, h (logical pixels); without a scissor
+-- it just sets this rectangle.
 function G.intersectScissor(x, y, w, h)
     local s = S.scissor
     if not s then
@@ -128,6 +132,8 @@ end
 
 local stencilCompare, stencilValue
 
+-- Sets the stencil test used by drawing: a comparison ('equal', 'greater' ...) and a reference
+-- value; setStencilTest() turns it off.
 function G.setStencilTest(compare, value)
     State.requireReady()
     compareFunctions = compareFunctions or compareTable()
@@ -152,6 +158,7 @@ function G.setStencilTest(compare, value)
     applyStencilTest()
 end
 
+-- Returns the stencil comparison and reference value, or 'always', 0 when the test is off.
 function G.getStencilTest()
     local t = S.stencilTest
     if t then
@@ -176,6 +183,9 @@ local function stencilOps()
     return stencilTable
 end
 
+-- Draws fn into the stencil buffer: stencil(fn, action, value, keepvalues) where action is
+-- 'replace', 'increment', 'decrement', 'invert' ... Use setStencilTest to draw only where the
+-- stencil matches.
 function G.stencil(fn, action, value, keepvalues)
     State.requireReady()
     State.flush()
@@ -204,6 +214,8 @@ end
 
 local depthCompareApplied, depthWriteApplied
 
+-- Sets the depth test: a comparison ('less', 'lequal', 'always' ...) and whether depth is written.
+-- No arguments turn the test off.
 function G.setDepthMode(compare, write)
     State.requireReady()
     compareFunctions = compareFunctions or compareTable()
@@ -220,6 +232,7 @@ function G.setDepthMode(compare, write)
     gl.glDepthMask(S.depthWrite)
 end
 
+-- Returns the depth comparison ('less', 'lequal' ...) and whether depth is written.
 function G.getDepthMode()
     return S.depthCompare, S.depthWrite
 end
@@ -241,6 +254,7 @@ local function applyCull()
     gl.glCullFace(S.cull == 'back' and E.BACK or E.FRONT)
 end
 
+-- Sets which triangles meshes skip: 'none', 'back' or 'front'.
 function G.setMeshCullMode(mode)
     State.requireReady()
     assert(
@@ -255,10 +269,12 @@ function G.setMeshCullMode(mode)
     applyCull()
 end
 
+-- Returns the triangle culling of meshes: 'none', 'back' or 'front'.
 function G.getMeshCullMode()
     return S.cull
 end
 
+-- Chooses which vertex order is the front of a triangle: 'cw' or 'ccw'.
 function G.setFrontFaceWinding(winding)
     assert(winding == 'cw' or winding == 'ccw', 'Invalid winding: ' .. tostring(winding))
     if S.winding == winding and cullApplied == S.cull .. winding .. tostring(target.isCanvas) then
@@ -269,12 +285,14 @@ function G.setFrontFaceWinding(winding)
     applyCull()
 end
 
+-- Returns which vertex order counts as the front of a triangle: 'cw' or 'ccw'.
 function G.getFrontFaceWinding()
     return S.winding
 end
 
 local wireframeApplied
 
+-- Turns wireframe drawing of meshes on or off.
 function G.setWireframe(enabled)
     enabled = not not enabled
     if wireframeApplied == enabled then
@@ -288,47 +306,59 @@ function G.setWireframe(enabled)
     end
 end
 
+-- Returns true while meshes are drawn as wireframe.
 function G.isWireframe()
     return S.wireframe
 end
 
+-- Sets the line width in pixels.
 function G.setLineWidth(width)
     S.lineWidth = width
 end
 
+-- Returns the line width in pixels.
 function G.getLineWidth()
     return S.lineWidth
 end
 
+-- Sets the join style of thick lines: 'miter', 'bevel' or 'none'.
 function G.setLineJoin(join)
     S.lineJoin = join
 end
 
+-- Returns the join style of thick lines: 'miter', 'bevel' or 'none'.
 function G.getLineJoin()
     return S.lineJoin
 end
 
+-- Sets the line style: 'smooth' or 'rough'.
 function G.setLineStyle(style)
     S.lineStyle = style
 end
 
+-- Returns the line style: 'smooth' or 'rough'.
 function G.getLineStyle()
     return S.lineStyle
 end
 
+-- Sets the size of points drawn with points, in pixels.
 function G.setPointSize(size)
     S.pointSize = size
 end
 
+-- Returns the size of points drawn with points, in pixels.
 function G.getPointSize()
     return S.pointSize
 end
 
+-- Sets the filter new images start with: minification, magnification (default the same) and
+-- anisotropy (default 1).
 function G.setDefaultFilter(min, mag, anisotropy)
     Texture.defaultFilter.min, Texture.defaultFilter.mag = min, mag or min
     Texture.defaultFilter.anisotropy = anisotropy or 1
 end
 
+-- Returns the filter new images start with: minification, magnification and anisotropy.
 function G.getDefaultFilter()
     local f = Texture.defaultFilter
     return f.min, f.mag, f.anisotropy

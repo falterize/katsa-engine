@@ -9,12 +9,12 @@ OS threads that each run their own Lua state ("actors"), plus shared memory.  Th
 | Function | Description |
 | --- | --- |
 | `katsa.thread.destroy()` | Stops and releases the thread. A worker stuck in a long computation is detached and frees itself when it ends; nothing here blocks. |
-| `katsa.thread.getCpuCount()` | Returns the cpu count. |
-| `katsa.thread.getError()` | Returns the error. |
+| `katsa.thread.getCpuCount()` | Returns the number of logical processor cores. |
+| `katsa.thread.getError()` | Returns the error message of a worker that failed, or nil. |
 | `katsa.thread.getPending(inbox)` | Messages waiting for the worker, and (inbox = false) for this side. |
-| `katsa.thread.getState()` | Returns the state. |
-| `katsa.thread.isAlive()` | Returns a boolean: alive. |
-| `katsa.thread.isSupported()` | Returns a boolean: supported. |
+| `katsa.thread.getState()` | Returns the state of the worker: 'starting', 'running', 'finished', 'failed' or 'destroyed'. |
+| `katsa.thread.isAlive()` | Returns true while the worker has not exited. |
+| `katsa.thread.isSupported()` | Returns true when worker threads are available on this platform. |
 | `katsa.thread.on(topic, handler)` | Handler for messages the worker sends with Actor.send(topic, data). |
 | `katsa.thread.poll(limit)` | Delivers up to `limit` (default 64) pending messages and replies on the calling thread, then reports a worker failure once through `onError(message)`. Returns the number delivered. |
 | `katsa.thread.request(topic, data, callback)` | Asks the worker's handler for `topic`; callback(ok, result) runs from poll(). |

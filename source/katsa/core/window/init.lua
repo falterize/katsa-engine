@@ -10,6 +10,8 @@ local platform
 local mode = { open = false }
 local hooks = {}
 
+-- Connects the window layer to a platform backend. Called once by the host at start; games do not
+-- call it.
 function Window.setPlatform(p)
     platform = p
     Window.install(p)
@@ -40,6 +42,8 @@ local function normalizeFlags(flags)
     return normalized
 end
 
+-- Opens or changes the window: width, height and a flags table (fullscreen, resizable, borderless,
+-- vsync, msaa, minwidth, minheight ...). Returns true, or false and a message.
 function Window.setMode(width, height, flags)
     assert(platform, 'No platform backend is active')
     local normalized = normalizeFlags(flags)
@@ -55,10 +59,13 @@ function Window.setMode(width, height, flags)
     return true
 end
 
+-- Returns true while the window is open (until close is called).
 function Window.isOpen()
     return mode.open
 end
 
+-- Returns width, height and the flags table the window was opened with (fullscreen, resizable,
+-- vsync, msaa, borderless ...).
 function Window.getMode()
     local w, h = platform:getMode()
     local f = mode.flags or {}
@@ -91,24 +98,31 @@ function Window.getMode()
         }
 end
 
+-- Returns the logical window size: width, height. This is the size scenes lay their UI out in (the
+-- window size divided by the UI scale).
 function Window.getDimensions()
     local w, h = platform:getMode()
     return w, h
 end
 
+-- Returns the logical window width (see getDimensions).
 function Window.getWidth()
     return (platform:getMode())
 end
 
+-- Returns the logical window height (see getDimensions).
 function Window.getHeight()
     local _, h = platform:getMode()
     return h
 end
 
+-- Returns the area of the window that is free of notches and system bars: x, y, width, height in
+-- logical units. The whole window on desktop platforms.
 function Window.getSafeArea()
     return platform:getSafeArea()
 end
 
+-- Returns true while the window has keyboard focus.
 function Window.hasFocus()
     return platform ~= nil and platform:hasFocus()
 end
@@ -118,14 +132,17 @@ function Window.setVisible(visible)
     platform:setVisible(visible)
 end
 
+-- Minimises the window to the taskbar or dock.
 function Window.minimize()
     platform:minimize()
 end
 
+-- Maximises the window to fill the desktop.
 function Window.maximize()
     platform:maximize()
 end
 
+-- Restores a minimised or maximised window to its normal size.
 function Window.restore()
     platform:restore()
 end
@@ -135,6 +152,7 @@ function Window.focus()
     platform:raise()
 end
 
+-- Sets the smallest size the user can resize the window to. Does not change the current size.
 function Window.setMinimumSize(width, height)
     platform:setMinimumSize(width, height)
 end
@@ -167,10 +185,12 @@ function Window.setOwned(owned)
     return record.owned
 end
 
+-- Returns true while the window is shown on the desktop.
 function Window.isVisible()
     return platform ~= nil and platform:isVisible()
 end
 
+-- Sets vertical sync: true or 1 on, false or 0 off, -1 adaptive.
 function Window.setVSync(interval)
     if type(interval) == 'boolean' then
         interval = interval and 1 or 0
@@ -178,10 +198,12 @@ function Window.setVSync(interval)
     platform:setVSync(interval)
 end
 
+-- Returns the vertical sync interval: 0 off, 1 on, -1 adaptive.
 function Window.getVSync()
     return platform.vsync or 0
 end
 
+-- Sets the window title.
 function Window.setTitle(title)
     platform:setTitle(title)
 end
@@ -200,6 +222,7 @@ function Window.setIcon(source)
     return ok == true
 end
 
+-- Returns the window icon image set by setIcon (or the default icon).
 function Window.getIcon()
     return platform:state().icon
 end
@@ -222,14 +245,19 @@ function Window.requestAttention(continuous)
     return platform ~= nil and platform:flashWindow(continuous ~= false)
 end
 
+-- Stops a taskbar or dock attention flash started by requestAttention. Returns false when the
+-- window system cannot flash.
 function Window.cancelAttention()
     return platform ~= nil and platform:cancelFlash()
 end
 
+-- Returns the window title.
 function Window.getTitle()
     return platform:getTitle()
 end
 
+-- Returns the number of drawable pixels per logical window unit (2 on a high-density display, 1 on
+-- a standard one).
 function Window.getDPIScale()
     return platform:getDPIScale()
 end
@@ -252,6 +280,8 @@ function Window.setContentScale(options)
     return config
 end
 
+-- Returns the content scale configuration of this window (how the game area is scaled to the
+-- window).
 function Window.getContentScale()
     return platform:getContentScale()
 end
@@ -266,11 +296,15 @@ function Window.getContentLayout()
     return platform:getContentLayout()
 end
 
+-- Converts logical window units to drawable pixels: multiplies by the DPI scale. A nil y is
+-- returned as nil.
 function Window.toPixels(x, y)
     local scale = platform:getDPIScale()
     return x * scale, y and y * scale or nil
 end
 
+-- Converts drawable pixels back to logical window units: divides by the DPI scale. A nil y is
+-- returned as nil.
 function Window.fromPixels(x, y)
     local scale = platform:getDPIScale()
     return x / scale, y and y / scale or nil
@@ -298,10 +332,12 @@ function Window.getDisplayCount()
     return platform:getDisplayCount()
 end
 
+-- Returns x, y, width, height of a display in OS pixels. Index 0 is the primary display.
 function Window.getDisplayBounds(index)
     return platform:getDisplayBounds(index)
 end
 
+-- Returns the width and height of the primary desktop in OS pixels.
 function Window.getDesktopSize()
     local _, _, width, height = platform:getDisplayBounds(0)
     return width, height
@@ -313,6 +349,7 @@ function Window.setOpacity(opacity)
     return platform:setOpacity(opacity)
 end
 
+-- Returns the window opacity, 0 (invisible) to 1 (opaque).
 function Window.getOpacity()
     return platform:getOpacity()
 end
@@ -330,10 +367,12 @@ function Window.moveWindows(moves)
     return platform:moveWindows(list)
 end
 
+-- Moves the window to x, y on the desktop, in OS pixels.
 function Window.setPosition(x, y)
     platform:setPosition(x, y)
 end
 
+-- Returns the window position on the desktop in OS pixels: x, y.
 function Window.getPosition()
     return platform:getPosition()
 end
@@ -343,10 +382,13 @@ function Window.setSize(width, height)
     platform:setSize(width, height)
 end
 
+-- Returns the real window size in OS pixels: width, height. Unlike getDimensions it ignores the UI
+-- scale.
 function Window.getSize()
     return platform:getRawMode()
 end
 
+-- Returns the smallest size the user can resize the window to: width, height.
 function Window.getMinimumSize()
     return platform:getMinimumSize()
 end
@@ -356,6 +398,8 @@ function Window.setBorderless(borderless)
     platform:setBordered(not borderless)
 end
 
+local overscans = {} -- window key -> { pixels, content = the content settings to restore }
+
 -- Overscan, after Godot's fullscreen window: a window that covers its display is made `pixels`
 -- wider (half on each side, 2 when true) and clipped back to the display, so Windows does not
 -- treat it as an exclusive fullscreen window (the black frame when it starts to change size). The
@@ -364,8 +408,6 @@ end
 -- those of the display. Call it on a window that has the size of its display; setOverscan(0) (or
 -- false) takes it away and restores the window and its content settings. It replaces the content
 -- settings while it is on. Returns the overscan in pixels.
-local overscans = {} -- window key -> { pixels, content = the content settings to restore }
-
 function Window.setOverscan(pixels)
     pixels = pixels == true and 2 or math.max(0, tonumber(pixels) or 0)
     local key = platform:getWindowKey()
@@ -396,19 +438,23 @@ function Window.setOverscan(pixels)
     return pixels
 end
 
+-- Returns the overscan in pixels that setOverscan applied to this window (0 when off).
 function Window.getOverscan()
     local state = overscans[platform:getWindowKey()]
     return state and state.pixels or 0
 end
 
+-- Returns true when the window has no border or title bar.
 function Window.isBorderless()
     return not platform:isBordered()
 end
 
+-- Lets the user resize the window by dragging its edge (true) or not (false).
 function Window.setResizable(resizable)
     platform:setResizable(resizable)
 end
 
+-- Returns true when the user may resize the window by dragging its edge.
 function Window.isResizable()
     return platform:isResizable()
 end
@@ -425,6 +471,7 @@ function Window.setFullscreen(mode)
     return ok
 end
 
+-- Returns true while the window is fullscreen.
 function Window.isFullscreen()
     return platform:isFullscreen()
 end
@@ -434,6 +481,7 @@ function Window.getFullscreen()
     return platform:getFullscreen()
 end
 
+-- Switches between fullscreen and windowed and returns the new state.
 function Window.toggleFullscreen()
     Window.setFullscreen(not Window.isFullscreen())
     return Window.isFullscreen()
@@ -446,14 +494,17 @@ function Window.setBounds(x, y, width, height)
     platform:setBounds(x, y, width, height)
 end
 
+-- Returns the position and size of the window on the desktop in OS pixels: x, y, width, height.
 function Window.getBounds()
     return platform:getBounds()
 end
 
+-- Keeps the window above all others (true) or lets it stack normally (false).
 function Window.setAlwaysOnTop(onTop)
     return platform:setAlwaysOnTop(onTop)
 end
 
+-- Centres the window on its display.
 function Window.center()
     platform:center()
 end
@@ -463,6 +514,7 @@ function Window.setTransparent(enabled)
     return platform:setTransparent(enabled)
 end
 
+-- Closes the window. Closing the main window ends the program unless the scene refuses to quit.
 function Window.close()
     if platform and platform.window then
         platform:close()
@@ -500,6 +552,8 @@ function WindowObject:close()
     platform:destroyWindow(record)
 end
 
+-- Connects the window layer to a platform backend and starts logging per window. Called once by the
+-- host at start; games do not call it.
 function Window.install(p)
     platform = p
     WindowObject.install(Window, p)

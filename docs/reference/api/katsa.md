@@ -20,7 +20,7 @@ The root table: the engine's own runtime API (graphics, audio, physics, filesyst
 | `katsa.load(arguments, rawArguments)` | game arguments, raw `arg` table | Once, before the first frame. |
 | `katsa.update(dt)` | seconds since the last frame | Every frame, before drawing. |
 | `katsa.draw()` | — | Every frame while the window is active. |
-| `katsa.quit()` | — | A close request; return `true` to cancel it. |
+| `katsa.quit()` | A scene may refuse to quit by returning true from its `quit` method (the top scene is asked; ask the player in it, with katsa.window.showMessageBox for instance). Windows, the profile and the scenes are released only once nobody refuses. |
 | `katsa.resize(width, height)` | new size in content units | The window or content size changed. |
 | `katsa.focus(focused)` | boolean | The window gained or lost focus. |
 | `katsa.visible(visible)` | boolean | The window was shown or hidden (minimized). |

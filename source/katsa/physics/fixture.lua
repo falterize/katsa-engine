@@ -16,6 +16,8 @@ local alive = Object.alive
 local M = {}
 local Fixture = Object.class('Fixture')
 
+-- Attaches a shape to a body and returns the fixture. density defaults to 1; it sets the body mass
+-- when the body is dynamic.
 function M.newFixture(body, shape, density)
     alive(body, 'Body')
     local handle = B().kb2_fixture_new(body._h, shape._h, density or 1)

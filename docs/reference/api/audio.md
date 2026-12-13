@@ -8,32 +8,32 @@ sources, listener and effects. Playback state lives here; a driver (OpenAL, or t
 
 | Function | Description |
 | --- | --- |
-| `katsa.audio.getActiveEffects()` | Returns the active effects. |
-| `katsa.audio.getActiveSourceCount()` | Returns the active source count. |
-| `katsa.audio.getDistanceModel()` | Returns the distance model. |
-| `katsa.audio.getDopplerScale()` | Returns the doppler scale. |
-| `katsa.audio.getDriver()` | Returns the driver. |
-| `katsa.audio.getEffect(name)` | Returns the effect. |
-| `katsa.audio.getMaxSourceEffects()` | Returns the max source effects. |
-| `katsa.audio.getOrientation()` | Returns the orientation. |
-| `katsa.audio.getPosition()` | Returns the position. |
-| `katsa.audio.getSourceCount()` | Returns the source count. |
-| `katsa.audio.getVelocity()` | Returns the velocity. |
-| `katsa.audio.getVolume()` | Returns the volume. |
-| `katsa.audio.isEffectsSupported()` | Returns a boolean: effects supported. |
+| `katsa.audio.getActiveEffects()` | Returns the sorted names of the effects defined with setEffect. |
+| `katsa.audio.getActiveSourceCount()` | Returns how many sources are playing now. |
+| `katsa.audio.getDistanceModel()` | Returns the distance attenuation model, 'inverseclamped' by default. |
+| `katsa.audio.getDopplerScale()` | Returns the Doppler effect scale (1 is realistic, 0 turns it off). |
+| `katsa.audio.getDriver()` | Returns the audio driver that plays the sources. |
+| `katsa.audio.getEffect(name)` | Returns the settings table an effect was defined with, or nil. |
+| `katsa.audio.getMaxSourceEffects()` | Returns how many effects one source can use at once (0 when effects are not supported). |
+| `katsa.audio.getOrientation()` | Returns the listener orientation: forward x, y, z and up x, y, z. |
+| `katsa.audio.getPosition()` | Returns the listener position: x, y, z. |
+| `katsa.audio.getSourceCount()` | Returns how many sources are playing now (same as getActiveSourceCount). |
+| `katsa.audio.getVelocity()` | Returns the listener velocity used for the Doppler effect: x, y, z. |
+| `katsa.audio.getVolume()` | Returns the master volume, 0 to 1. |
+| `katsa.audio.isEffectsSupported()` | Returns true when the audio driver supports effects such as reverb and echo. |
 | `katsa.audio.newQueueSource(sampleRate, channels)` | `channels` is 1 (default, positional) or 2 (stereo, not positioned). |
-| `katsa.audio.newSource(a, kind)` | Creates a new source. |
-| `katsa.audio.pause(...)` | Pauses it; `resume` or `play` continues. |
-| `katsa.audio.play(...)` | Starts or resumes playback. |
-| `katsa.audio.setDistanceModel(model)` | Sets the distance model. |
-| `katsa.audio.setDopplerScale(value)` | Sets the doppler scale. |
-| `katsa.audio.setDriver(newDriver)` | Sets the driver. |
-| `katsa.audio.setEffect(name, settings)` | Sets the effect. |
-| `katsa.audio.setOrientation(fx, fy, fz, ux, uy, uz)` | Sets the orientation. |
-| `katsa.audio.setPosition(x, y, z)` | Sets the position. |
-| `katsa.audio.setVelocity(x, y, z)` | Sets the velocity. |
-| `katsa.audio.setVolume(value)` | Sets the volume. |
-| `katsa.audio.stop(...)` | Stops it. |
+| `katsa.audio.newSource(a, kind)` | Creates a source from a file path, file data or sound data. kind is 'stream' (decoded while playing, the default) or 'static' (decoded once into memory). |
+| `katsa.audio.pause(...)` | Pauses the given sources (or lists of sources); with no arguments pauses every playing source and returns the list of those it paused. |
+| `katsa.audio.play(...)` | Starts the given sources or lists of sources. |
+| `katsa.audio.setDistanceModel(model)` | Sets how volume falls with distance: 'none', 'inverse', 'inverseclamped', 'linear', 'linearclamped', 'exponent' or 'exponentclamped'. |
+| `katsa.audio.setDopplerScale(value)` | Sets the Doppler effect scale: 1 is realistic, 0 turns it off. |
+| `katsa.audio.setDriver(newDriver)` | Replaces the audio driver. Used by the host and by tests; games do not call it. |
+| `katsa.audio.setEffect(name, settings)` | Defines a named effect from a settings table, or removes it when settings is false. Sources and sound groups refer to it by name. |
+| `katsa.audio.setOrientation(fx, fy, fz, ux, uy, uz)` | Sets the listener orientation: forward vector fx, fy, fz and up vector ux, uy, uz. |
+| `katsa.audio.setPosition(x, y, z)` | Sets the listener position in 3D world units. |
+| `katsa.audio.setVelocity(x, y, z)` | Sets the listener velocity used by the Doppler effect. |
+| `katsa.audio.setVolume(value)` | Sets the master volume, 0 (silent) to 1 (full). |
+| `katsa.audio.stop(...)` | Stops the given sources; with no arguments stops every source. |
 
 ## QueueSource
 

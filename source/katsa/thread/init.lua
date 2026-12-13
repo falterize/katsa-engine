@@ -77,10 +77,12 @@ local function directories()
     return '{' .. table.concat(list, ',') .. '}'
 end
 
+-- Returns true when worker threads are available on this platform.
 function Thread.isSupported()
     return Binding.load() ~= nil
 end
 
+-- Returns the number of logical processor cores.
 function Thread.getCpuCount()
     local library = Binding.load()
     return library and library.kt_cpu_count() or 1
@@ -222,10 +224,12 @@ function Thread:poll(limit)
     return count
 end
 
+-- Returns the state of the worker: 'starting', 'running', 'finished', 'failed' or 'destroyed'.
 function Thread:getState()
     return self.native and STATES[self.library.kt_state(self.native)] or 'destroyed'
 end
 
+-- Returns the error message of a worker that failed, or nil.
 function Thread:getError()
     if self.native and self.library.kt_state(self.native) == 3 then
         return ffi.string(self.library.kt_error(self.native))
@@ -237,6 +241,7 @@ function Thread:getPending(inbox)
     return self.native and self.library.kt_pending(self.native, inbox == false and 0 or 1) or 0
 end
 
+-- Returns true while the worker has not exited.
 function Thread:isAlive()
     return self.native ~= nil and self.library.kt_exited(self.native) == 0
 end

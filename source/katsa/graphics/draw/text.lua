@@ -6,20 +6,25 @@ local Batch = require('source.katsa.graphics.draw.batch')
 local S = State.S
 local G = State.G
 
+-- Creates a font from a file path or data and a size, or the default font at a size.
 function G.newFont(...)
     State.requireReady()
     return FontModule.new(...)
 end
 
+-- Creates a text object that keeps the layout of a string for a font, so it can be drawn many times
+-- cheaply.
 function G.newText(font, text)
     State.requireReady()
     return FontModule.newText(font, text)
 end
 
+-- Sets the font used by print and printf.
 function G.setFont(font)
     S.font = font
 end
 
+-- Returns the font used by print and printf (a 12 pixel default font when none was set).
 function G.getFont()
     if not S.font then
         S.font = FontModule.new(12)
@@ -141,6 +146,8 @@ end
 -- The matrix is used while the text is queued, never kept, so every print shares one table.
 local printMatrix = {}
 
+-- Draws text at x, y with an optional rotation, scale, origin and shear. text is a string or a
+-- table of colours and strings.
 function G.print(text, x, y, angle, sx, sy, ox, oy, kx, ky)
     State.requireReady()
     local font = G.getFont()
@@ -174,6 +181,7 @@ function G.print(text, x, y, angle, sx, sy, ox, oy, kx, ky)
     printColored(text, matrix, draw)
 end
 
+-- Draws text wrapped at limit pixels and aligned 'left', 'center', 'right' or 'justify'.
 function G.printf(text, x, y, limit, align, angle, sx, sy, ox, oy, kx, ky)
     State.requireReady()
     local font = G.getFont()

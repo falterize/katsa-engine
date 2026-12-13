@@ -61,6 +61,7 @@ function M.encode(format_, data)
     error('Unknown encoding format: ' .. tostring(format_))
 end
 
+-- Decodes text: decode(format, text) where format is 'base64' or 'hex'. Returns a string.
 function M.decode(format_, text)
     text = Input.toString(text)
     if format_ == 'hex' then
@@ -75,6 +76,8 @@ function M.decode(format_, text)
     error('Unknown encoding format: ' .. tostring(format_))
 end
 
+-- Decompresses data: decompress(format, data) with a format such as 'zlib' or 'gzip'. Returns a
+-- string.
 function M.decompress(format_, data)
     data = Input.toString(data)
     if format_ == 'zlib' then

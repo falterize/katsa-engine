@@ -190,6 +190,8 @@ local function parseCanvasArgs(...)
     return list, options
 end
 
+-- Switches the render target without the argument parsing of setCanvas. Used by the engine's
+-- renderer.
 function G.setCanvasInternal(canvases, options)
     State.requireReady()
     if canvases == nil then
@@ -253,6 +255,8 @@ function G.setCanvasInternal(canvases, options)
     RenderState.applyCull()
 end
 
+-- Draws into a canvas (or several, setCanvas(a, b)) instead of the screen; setCanvas() returns to
+-- the screen. Options such as { depth = true, stencil = true } may follow.
 function G.setCanvas(...)
     local list, options = parseCanvasArgs(...)
     local oldCanvases, oldOptions = S.canvases, S.canvasOptions
@@ -263,6 +267,7 @@ function G.setCanvas(...)
     end
 end
 
+-- Returns the canvases that are drawn to now, or nothing when drawing goes to the screen.
 function G.getCanvas()
     if S.canvases then
         return unpack(S.canvases)
@@ -270,6 +275,8 @@ function G.getCanvas()
     return nil
 end
 
+-- Creates an off-screen canvas of width x height pixels (default the window size). settings sets
+-- the format, msaa, dpiscale, mipmaps and readable.
 function G.newCanvas(width, height, settings)
     State.requireReady()
     if type(width) ~= 'number' then
@@ -282,17 +289,22 @@ function G.newCanvas(width, height, settings)
     return canvas
 end
 
+-- Loads an image from a path, file data or image data. settings may set linear, mipmaps and
+-- dpiscale.
 function G.newImage(source, settings)
     State.requireReady()
     return Texture.newImage(source, settings)
 end
 
+-- Creates a mesh from vertices (and a vertex format, draw mode and usage). See Mesh.
 function G.newMesh(...)
     State.requireReady()
     return Mesh.new(...)
 end
 
 local formatProbe = {}
+-- Returns a table { formatName = supported } of canvas formats; readable asks about formats a
+-- shader can sample.
 function G.getCanvasFormats(readable)
     State.requireReady()
     local names = {

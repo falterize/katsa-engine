@@ -4,6 +4,7 @@ local State = require('source.katsa.graphics.gl.state')
 local S = State.S
 local G = State.G
 
+-- Resets the current transform to the identity.
 function G.origin()
     local t = S.transform
     t[1], t[2], t[3], t[4], t[5], t[6] = 1, 0, 0, 1, 0, 0
@@ -20,28 +21,35 @@ local function multiply(a, b, c, d, tx, ty)
     t[6] = t2 * tx + t4 * ty + t6
 end
 
+-- Moves the current transform by dx, dy.
 function G.translate(x, y)
     multiply(1, 0, 0, 1, x, y)
 end
 
+-- Scales the current transform by sx and sy (sy defaults to sx).
 function G.scale(sx, sy)
     multiply(sx, 0, 0, sy or sx, 0, 0)
 end
 
+-- Rotates the current transform by angle radians.
 function G.rotate(angle)
     local c, s = math.cos(angle), math.sin(angle)
     multiply(c, s, -s, c, 0, 0)
 end
 
+-- Shears the current transform by kx along x and ky along y.
 function G.shear(kx, ky)
     multiply(1, ky, kx, 1, 0, 0)
 end
 
+-- Converts a point through the current transform: returns x, y in screen space.
 function G.transformPoint(x, y)
     local t = S.transform
     return t[1] * x + t[3] * y + t[5], t[2] * x + t[4] * y + t[6]
 end
 
+-- Converts a point from screen space to the space of the current transform (the inverse of
+-- transformPoint).
 function G.inverseTransformPoint(x, y)
     local t = S.transform
     local det = t[1] * t[4] - t[2] * t[3]
@@ -75,6 +83,8 @@ local function snapshot(entry)
     return copy
 end
 
+-- Saves the transform (push() or push('transform')) or the whole drawing state (push('all')); at
+-- most 128 levels deep.
 function G.push(kind)
     kind = kind or 'transform'
     assert(kind == 'transform' or kind == 'all', 'Invalid stack type: ' .. tostring(kind))
@@ -90,6 +100,7 @@ function G.push(kind)
     S.stack[#S.stack + 1] = entry
 end
 
+-- Restores the state saved by the matching push. Popping more than was pushed is an error.
 function G.pop()
     local entry = table.remove(S.stack)
     assert(entry, 'Minimum stack depth reached (more pops than pushes?)')

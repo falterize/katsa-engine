@@ -4,23 +4,24 @@ Low-level API `katsa.filesystem`.
 
 ## `append`
 
-Source: ./source/katsa/core/files/filesystem/init.lua:275
+Source: ./source/katsa/core/files/filesystem/init.lua:300
 
     function FS.append(path, data, size)
 
-NO COMMENT
+Appends text to a file in the save directory, creating the file and its folders when needed.
+Returns true, or false and a message. size limits how many bytes are written.
 
 ## `createDirectory`
 
-Source: ./source/katsa/core/files/filesystem/init.lua:289
+Source: ./source/katsa/core/files/filesystem/init.lua:315
 
     function FS.createDirectory(path)
 
-NO COMMENT
+Creates a folder in the save directory, with its parents. Returns true when it exists afterwards.
 
 ## `defaultSaveRoot`
 
-Source: ./source/katsa/core/files/filesystem/init.lua:82
+Source: ./source/katsa/core/files/filesystem/init.lua:84
 
     function FS.defaultSaveRoot()
 
@@ -28,39 +29,43 @@ Default per-user data directory when the platform did not supply one (SDL_GetPre
 
 ## `exists`
 
-Source: ./source/katsa/core/files/filesystem/init.lua:215
+Source: ./source/katsa/core/files/filesystem/init.lua:231
 
     function FS.exists(path)
 
-NO COMMENT
+Returns true when the path exists in the save directory or in the game source (a folder or an
+archive).
 
 ## `getDirectoryItems`
 
-Source: ./source/katsa/core/files/filesystem/init.lua:304
+Source: ./source/katsa/core/files/filesystem/init.lua:334
 
     function FS.getDirectoryItems(path)
 
-NO COMMENT
+Returns the sorted names of the files and folders in a directory, merging the save directory with
+the game source and every mounted archive.
 
 ## `getIdentity`
 
-Source: ./source/katsa/core/files/filesystem/init.lua:102
+Source: ./source/katsa/core/files/filesystem/init.lua:107
 
     function FS.getIdentity()
 
-NO COMMENT
+Returns the save identity set by setIdentity: the name of the folder inside the save root.
 
 ## `getInfo`
 
-Source: ./source/katsa/core/files/filesystem/init.lua:177
+Source: ./source/katsa/core/files/filesystem/init.lua:191
 
     function FS.getInfo(path, filter, info)
 
-NO COMMENT
+Returns a table { type = 'file' | 'directory', size, modtime, readonly } for a path, or nil when
+it does not exist. filter limits the answer to one type; the save directory wins over the game
+source, and source files are readonly.
 
 ## `getRealDirectory`
 
-Source: ./source/katsa/core/files/filesystem/init.lua:386
+Source: ./source/katsa/core/files/filesystem/init.lua:422
 
     function FS.getRealDirectory(path)
 
@@ -68,15 +73,16 @@ Directory or archive that provides `path`: the save directory first, then the mo
 
 ## `getSaveDirectory`
 
-Source: ./source/katsa/core/files/filesystem/init.lua:106
+Source: ./source/katsa/core/files/filesystem/init.lua:113
 
     function FS.getSaveDirectory()
 
-NO COMMENT
+Returns the absolute path of the save directory (the per-user folder where write and append put
+files), creating the default one on first use.
 
 ## `getSearchPath`
 
-Source: ./source/katsa/core/files/filesystem/init.lua:478
+Source: ./source/katsa/core/files/filesystem/init.lua:516
 
     function FS.getSearchPath()
 
@@ -84,71 +90,73 @@ Debugging helper: describes the active search path.
 
 ## `getSource`
 
-Source: ./source/katsa/core/files/filesystem/init.lua:113
+Source: ./source/katsa/core/files/filesystem/init.lua:121
 
     function FS.getSource()
 
-NO COMMENT
+Returns the game source: the path of the folder or archive the game was started from.
 
 ## `getSourceKind`
 
-Source: ./source/katsa/core/files/filesystem/init.lua:154
+Source: ./source/katsa/core/files/filesystem/init.lua:165
 
     function FS.getSourceKind()
 
-NO COMMENT
+Returns how the game source was opened, for example 'directory' or 'archive'.
 
 ## `getWorkingDirectory`
 
-Source: ./source/katsa/core/files/filesystem/init.lua:117
+Source: ./source/katsa/core/files/filesystem/init.lua:126
 
     function FS.getWorkingDirectory()
 
-NO COMMENT
+Returns the working directory of the process.
 
 ## `isDirectory`
 
-Source: ./source/katsa/core/files/filesystem/init.lua:223
+Source: ./source/katsa/core/files/filesystem/init.lua:241
 
     function FS.isDirectory(path)
 
-NO COMMENT
+Returns true when the path is a folder.
 
 ## `isFile`
 
-Source: ./source/katsa/core/files/filesystem/init.lua:219
+Source: ./source/katsa/core/files/filesystem/init.lua:236
 
     function FS.isFile(path)
 
-NO COMMENT
+Returns true when the path is a file.
 
 ## `isFused`
 
-Source: ./source/katsa/core/files/filesystem/init.lua:121
+Source: ./source/katsa/core/files/filesystem/init.lua:131
 
     function FS.isFused()
 
-NO COMMENT
+Returns true when the game source is fused to the executable.
 
 ## `lines`
 
-Source: ./source/katsa/core/files/filesystem/init.lua:330
+Source: ./source/katsa/core/files/filesystem/init.lua:362
 
     function FS.lines(path)
 
-NO COMMENT
+Returns an iterator over the lines of a text file (without line ends); a missing file is an
+error.
 
 ## `load`
 
-Source: ./source/katsa/core/files/filesystem/init.lua:335
+Source: ./source/katsa/core/files/filesystem/init.lua:369
 
     function FS.load(path)
 
-NO COMMENT
+Reads a Lua file and returns it compiled as a function, or nil and a message. The chunk is named
+after the path, so errors point to it.
 
 ## `mount`
 
-Source: ./source/katsa/core/files/filesystem/init.lua:421
+Source: ./source/katsa/core/files/filesystem/init.lua:457
 
     function FS.mount(archive, mountpoint, appendToPath, extra)
 
@@ -157,15 +165,16 @@ mount(path, mountpoint, append) or mount(data, archiveName, mountpoint, append) 
 
 ## `newFile`
 
-Source: ./source/katsa/core/files/filesystem/init.lua:364
+Source: ./source/katsa/core/files/filesystem/init.lua:400
 
     function FS.newFile(path, mode)
 
-NO COMMENT
+Creates a file object for a path. With a mode ('r', 'w', 'a') it is opened at once; nil and a
+message are returned when that fails.
 
 ## `newFileData`
 
-Source: ./source/katsa/core/files/filesystem/init.lua:401
+Source: ./source/katsa/core/files/filesystem/init.lua:437
 
     function FS.newFileData(contents, name)
 
@@ -173,23 +182,26 @@ newFileData(contents, name) or newFileData(path)
 
 ## `read`
 
-Source: ./source/katsa/core/files/filesystem/init.lua:227
+Source: ./source/katsa/core/files/filesystem/init.lua:248
 
     function FS.read(path, size)
 
-NO COMMENT
+Reads a whole file as a string, from the save directory first and then from the game source and
+mounts. Returns the data and its length, or nil and a message. size limits how many bytes are
+returned.
 
 ## `remove`
 
-Source: ./source/katsa/core/files/filesystem/init.lua:295
+Source: ./source/katsa/core/files/filesystem/init.lua:323
 
     function FS.remove(path)
 
-NO COMMENT
+Deletes a file or a folder from the save directory. Returns true on success; the game source
+cannot be changed.
 
 ## `rename`
 
-Source: ./source/katsa/core/files/filesystem/init.lua:376
+Source: ./source/katsa/core/files/filesystem/init.lua:412
 
     function FS.rename(source, target)
 
@@ -197,11 +209,12 @@ Renames a file inside the save directory.
 
 ## `setIdentity`
 
-Source: ./source/katsa/core/files/filesystem/init.lua:96
+Source: ./source/katsa/core/files/filesystem/init.lua:100
 
     function FS.setIdentity(identity)
 
-NO COMMENT
+Sets the save identity: the folder name under the save root where this game keeps its files. It
+must be a non-empty string.
 
 ## `setSaveDirectory`
 
@@ -213,15 +226,16 @@ Uses `directory` itself as the save directory (the platform's per-app data path)
 
 ## `setSaveRoot`
 
-Source: ./source/katsa/core/files/filesystem/init.lua:77
+Source: ./source/katsa/core/files/filesystem/init.lua:79
 
     function FS.setSaveRoot(directory)
 
-NO COMMENT
+Sets the root folder that holds the save directories of all games. The host sets it from the
+platform; games normally do not.
 
 ## `setSource`
 
-Source: ./source/katsa/core/files/filesystem/init.lua:127
+Source: ./source/katsa/core/files/filesystem/init.lua:137
 
     function FS.setSource(source, fused)
 
@@ -230,16 +244,18 @@ Sets the game source: a directory, an archive file, or an Archive object (with a
 
 ## `unmount`
 
-Source: ./source/katsa/core/files/filesystem/init.lua:465
+Source: ./source/katsa/core/files/filesystem/init.lua:503
 
     function FS.unmount(archive)
 
-NO COMMENT
+Removes a mounted archive (given by its path or the name it was mounted with). Returns false when
+it is not mounted or is the game source.
 
 ## `write`
 
-Source: ./source/katsa/core/files/filesystem/init.lua:253
+Source: ./source/katsa/core/files/filesystem/init.lua:276
 
     function FS.write(path, data, size)
 
-NO COMMENT
+Writes a string (or file data) to a file in the save directory, replacing it and creating folders
+as needed. Returns true, or false and a message. size limits how many bytes are written.

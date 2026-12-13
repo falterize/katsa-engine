@@ -90,6 +90,8 @@ local function polyline(points, closed)
     end
 end
 
+-- Draws a connected line through the points: line(x1, y1, x2, y2, ...) or line({ x1, y1, x2, y2,
+-- ... }).
 function G.line(...)
     if select('#', ...) == 4 and type(...) == 'number' then
         return G.segment(...) -- the common two-point call: no temporary tables
@@ -127,6 +129,8 @@ function G.segment(x1, y1, x2, y2)
     triangle(x2 + nx, y2 + ny, x1 - nx, y1 - ny, x2 - nx, y2 - ny)
 end
 
+-- Draws a polygon with mode 'fill' (convex only) or 'line': polygon(mode, x1, y1, x2, y2, x3, y3,
+-- ...) with at least three vertices.
 function G.polygon(mode, ...)
     State.requireReady()
     local points = { ... }
@@ -154,6 +158,7 @@ local function arc(points, count, cx, cy, start, rx, ry, segments)
     return count
 end
 
+-- Draws a rectangle: mode 'fill' or 'line', x, y, width, height and optional corner radii rx, ry.
 function G.rectangle(mode, x, y, w, h, rx, ry, segments)
     State.requireReady()
     Batch.setBatchTexture(nil)
@@ -181,6 +186,8 @@ function G.rectangle(mode, x, y, w, h, rx, ry, segments)
     end
 end
 
+-- Draws a circle: mode 'fill' or 'line', centre x, y, radius, and the number of polygon segments
+-- (default grows with the radius).
 function G.circle(mode, x, y, radius, segments)
     State.requireReady()
     Batch.setBatchTexture(nil)
@@ -198,6 +205,8 @@ function G.circle(mode, x, y, radius, segments)
     end
 end
 
+-- Draws points of the current point size: points(x1, y1, x2, y2, ...) or points({ x, y, r, g, b, a,
+-- ... }) with a colour per point.
 function G.points(...)
     State.requireReady()
     local pts = { ... }

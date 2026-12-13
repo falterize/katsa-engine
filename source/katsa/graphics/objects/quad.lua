@@ -6,6 +6,8 @@ local M = {}
 
 local QuadMethods = {}
 QuadMethods.__index = QuadMethods
+-- Creates a quad: the region x, y, w, h of a texture of size sw, sh (or of the texture passed in
+-- place of sw).
 function G.newQuad(x, y, w, h, sw, sh)
     if type(sw) == 'table' then
         sw, sh = sw:getPixelDimensions()

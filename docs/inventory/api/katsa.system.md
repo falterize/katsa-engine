@@ -4,56 +4,58 @@ Low-level API `katsa.system`.
 
 ## `getClipboardText`
 
-Source: source/katsa/core/system/system.lua:23
+Source: source/katsa/core/system/system.lua:28
 
     function System.getClipboardText()
 
-NO COMMENT
+Returns the text on the system clipboard, or an empty string when there is none.
 
 ## `getOS`
 
-Source: source/katsa/core/system/system.lua:11
+Source: source/katsa/core/system/system.lua:14
 
     function System.getOS()
 
-NO COMMENT
+Returns the operating system name: 'Windows', 'Linux', 'OS X' or 'Android'.
 
 ## `getPowerInfo`
 
-Source: source/katsa/core/system/system.lua:37
+Source: source/katsa/core/system/system.lua:46
 
     function System.getPowerInfo()
 
-NO COMMENT
+Returns 'unknown', nil, nil: battery state is not read on any platform yet.
 
 ## `getProcessorCount`
 
-Source: source/katsa/core/system/system.lua:19
+Source: source/katsa/core/system/system.lua:23
 
     function System.getProcessorCount()
 
-NO COMMENT
+Returns the number of logical processor cores.
 
 ## `openURL`
 
-Source: source/katsa/core/system/system.lua:33
+Source: source/katsa/core/system/system.lua:41
 
     function System.openURL(url)
 
-NO COMMENT
+Opens a web address (or a file path) in the default program of the system. Returns true on
+success.
 
 ## `setClipboardText`
 
-Source: source/katsa/core/system/system.lua:27
+Source: source/katsa/core/system/system.lua:33
 
     function System.setClipboardText(text)
 
-NO COMMENT
+Puts text on the system clipboard.
 
 ## `setPlatform`
 
-Source: source/katsa/core/system/system.lua:7
+Source: source/katsa/core/system/system.lua:9
 
     function System.setPlatform(p)
 
-NO COMMENT
+Connects the window layer that reads the system. Called once by the host at start; games do not
+call it.

@@ -17,11 +17,13 @@ if ffi.os == 'Windows' then
     local scale = 1 / tonumber(frequency[0])
     local counter = ffi.new('int64_t[1]')
     local origin
+    -- Returns the seconds since the program started (a monotonic clock, not the date).
     now = function()
         kernel.QueryPerformanceCounter(counter)
         origin = origin or counter[0]
         return tonumber(counter[0] - origin) * scale
     end
+    -- Pauses the program for that many seconds (fractions allowed).
     sleep = function(seconds)
         kernel.Sleep(math.floor(seconds * 1000 + 0.5))
     end
@@ -37,12 +39,14 @@ else
     -- well.
     local clock = 1
     local origin
+    -- Returns the seconds since the program started (a monotonic clock, not the date).
     now = function()
         ffi.C.clock_gettime(clock, spec)
         local t = tonumber(spec.tv_sec) + tonumber(spec.tv_nsec) * 1e-9
         origin = origin or t
         return t - origin
     end
+    -- Pauses the program for that many seconds (fractions allowed).
     sleep = function(seconds)
         if seconds <= 0 then
             return
@@ -73,14 +77,17 @@ function Timer.step()
     return delta
 end
 
+-- Returns the time of the last frame in seconds.
 function Timer.getDelta()
     return delta
 end
 
+-- Returns the frames per second, measured over the last full second and rounded to a whole number.
 function Timer.getFPS()
     return math.floor(fps + 0.5)
 end
 
+-- Returns the average time of one frame in seconds (1 / getFPS()), or 0 before the first frame.
 function Timer.getAverageDelta()
     return fps > 0 and 1 / fps or 0
 end

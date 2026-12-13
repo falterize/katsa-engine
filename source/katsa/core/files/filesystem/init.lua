@@ -74,6 +74,8 @@ function FS.setSaveDirectory(directory)
     end
 end
 
+-- Sets the root folder that holds the save directories of all games. The host sets it from the
+-- platform; games normally do not.
 function FS.setSaveRoot(directory)
     state.saveRoot = (directory:gsub('\\', '/'):gsub('/+$', ''))
 end
@@ -93,16 +95,21 @@ function FS.defaultSaveRoot()
     return data .. '/katsa'
 end
 
+-- Sets the save identity: the folder name under the save root where this game keeps its files. It
+-- must be a non-empty string.
 function FS.setIdentity(identity)
     assert(type(identity) == 'string' and identity ~= '', 'Identity must be a non-empty string')
     state.identity = identity
     state.saveFull = nil
 end
 
+-- Returns the save identity set by setIdentity: the name of the folder inside the save root.
 function FS.getIdentity()
     return state.identity
 end
 
+-- Returns the absolute path of the save directory (the per-user folder where write and append put
+-- files), creating the default one on first use.
 function FS.getSaveDirectory()
     if not state.saveRoot and not state.saveFull then
         FS.setSaveRoot(FS.defaultSaveRoot())
@@ -110,14 +117,17 @@ function FS.getSaveDirectory()
     return saveReal('')
 end
 
+-- Returns the game source: the path of the folder or archive the game was started from.
 function FS.getSource()
     return state.source
 end
 
+-- Returns the working directory of the process.
 function FS.getWorkingDirectory()
     return (os.getenv('PWD') or '.')
 end
 
+-- Returns true when the game source is fused to the executable.
 function FS.isFused()
     return state.fused
 end
@@ -151,6 +161,7 @@ function FS.setSource(source, fused)
     table.insert(state.mounts, { point = '', backend = backend, isSource = true })
 end
 
+-- Returns how the game source was opened, for example 'directory' or 'archive'.
 function FS.getSourceKind()
     return state.sourceKind
 end
@@ -174,6 +185,9 @@ local function saveInfo(path)
     return { type = kind, size = kind == 'file' and size or 0, modtime = modified }
 end
 
+-- Returns a table { type = 'file' | 'directory', size, modtime, readonly } for a path, or nil when
+-- it does not exist. filter limits the answer to one type; the save directory wins over the game
+-- source, and source files are readonly.
 function FS.getInfo(path, filter, info)
     path = normalize(path)
     local result = saveInfo(path)
@@ -212,18 +226,25 @@ function FS.getInfo(path, filter, info)
     return result
 end
 
+-- Returns true when the path exists in the save directory or in the game source (a folder or an
+-- archive).
 function FS.exists(path)
     return FS.getInfo(path) ~= nil
 end
 
+-- Returns true when the path is a file.
 function FS.isFile(path)
     return FS.getInfo(path, 'file') ~= nil
 end
 
+-- Returns true when the path is a folder.
 function FS.isDirectory(path)
     return FS.getInfo(path, 'directory') ~= nil
 end
 
+-- Reads a whole file as a string, from the save directory first and then from the game source and
+-- mounts. Returns the data and its length, or nil and a message. size limits how many bytes are
+-- returned.
 function FS.read(path, size)
     path = normalize(path)
     local data
@@ -250,6 +271,8 @@ function FS.read(path, size)
     return data, #data
 end
 
+-- Writes a string (or file data) to a file in the save directory, replacing it and creating folders
+-- as needed. Returns true, or false and a message. size limits how many bytes are written.
 function FS.write(path, data, size)
     path = normalize(path)
     assert(path ~= '', 'Invalid file name')
@@ -272,6 +295,8 @@ function FS.write(path, data, size)
     return true
 end
 
+-- Appends text to a file in the save directory, creating the file and its folders when needed.
+-- Returns true, or false and a message. size limits how many bytes are written.
 function FS.append(path, data, size)
     path = normalize(path)
     if size then
@@ -286,12 +311,15 @@ function FS.append(path, data, size)
     return true
 end
 
+-- Creates a folder in the save directory, with its parents. Returns true when it exists afterwards.
 function FS.createDirectory(path)
     path = normalize(path)
     FS.getSaveDirectory()
     return Lib.mkdir(saveReal(path))
 end
 
+-- Deletes a file or a folder from the save directory. Returns true on success; the game source
+-- cannot be changed.
 function FS.remove(path)
     path = normalize(path)
     assert(path ~= '', 'Invalid path')
@@ -301,6 +329,8 @@ function FS.remove(path)
     return Lib.remove(saveReal(path))
 end
 
+-- Returns the sorted names of the files and folders in a directory, merging the save directory with
+-- the game source and every mounted archive.
 function FS.getDirectoryItems(path)
     path = normalize(path)
     local seen, names = {}, {}
@@ -327,11 +357,15 @@ function FS.getDirectoryItems(path)
     return names
 end
 
+-- Returns an iterator over the lines of a text file (without line ends); a missing file is an
+-- error.
 function FS.lines(path)
     local data = assert(FS.read(path))
     return data:gmatch('([^\r\n]*)\r?\n?')
 end
 
+-- Reads a Lua file and returns it compiled as a function, or nil and a message. The chunk is named
+-- after the path, so errors point to it.
 function FS.load(path)
     local data, message = FS.read(path)
     if not data then
@@ -361,6 +395,8 @@ local fileResolver = {
     end,
 }
 
+-- Creates a file object for a path. With a mode ('r', 'w', 'a') it is opened at once; nil and a
+-- message are returned when that fails.
 function FS.newFile(path, mode)
     local file = File.new(normalize(path), fileResolver)
     if mode then
@@ -462,6 +498,8 @@ function FS.mount(archive, mountpoint, appendToPath, extra)
     return true
 end
 
+-- Removes a mounted archive (given by its path or the name it was mounted with). Returns false when
+-- it is not mounted or is the game source.
 function FS.unmount(archive)
     for i = #state.mounts, 1, -1 do
         local mount = state.mounts[i]

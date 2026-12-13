@@ -20,6 +20,7 @@ local function android()
     return Native.os() == 'Android' and require('source.katsa.notification.android') or nil
 end
 
+-- Returns true when the platform can show notifications (Android).
 function Notification.isSupported()
     if android() then
         return android().available()

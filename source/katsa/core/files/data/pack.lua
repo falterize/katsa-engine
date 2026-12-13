@@ -58,6 +58,7 @@ end
 
 local float4, float8 = ffi.new('float[1]'), ffi.new('double[1]')
 
+-- Packs values into a binary string by a format string, like string.pack: pack(format, ...).
 function M.pack(fmt, ...)
     local out, args = {}, { ... }
     local index = 1

@@ -4,7 +4,7 @@ Low-level API `katsa.process`.
 
 ## `attachConsole`
 
-Source: source/katsa/process/init.lua:335
+Source: source/katsa/process/init.lua:337
 
     function Process.attachConsole()
 
@@ -22,11 +22,11 @@ The same object every call.
 
 ## `getId`
 
-Source: source/katsa/process/init.lua:326
+Source: source/katsa/process/init.lua:328
 
     function Process.getId()
 
-NO COMMENT
+Returns the operating system id of the running program.
 
 ## `getLaunchCommand`
 
@@ -38,7 +38,7 @@ The command line that starts this same game again with `extra` game arguments.
 
 ## `isAlive`
 
-Source: source/katsa/process/init.lua:309
+Source: source/katsa/process/init.lua:310
 
     function Process.isAlive(pid)
 
@@ -46,11 +46,11 @@ Whether a process with this id is still alive (used by a server to follow its pa
 
 ## `isSupported`
 
-Source: source/katsa/process/init.lua:106
+Source: source/katsa/process/init.lua:107
 
     function Process.isSupported()
 
-NO COMMENT
+Returns true on Windows, Linux and macOS, where child processes can be started; false on Android.
 
 ## `openScene`
 
@@ -68,11 +68,12 @@ no memory) and talks to it only through what both can reach, such as katsa.net.
 
 ## `setConsoleTitle`
 
-Source: source/katsa/process/init.lua:354
+Source: source/katsa/process/init.lua:358
 
     function Process.setConsoleTitle(title)
 
-NO COMMENT
+Windows only: sets the title of the console window and returns true; returns false on other
+systems.
 
 ## `setLaunchBase`
 
@@ -85,7 +86,7 @@ launcher script a development run has (`luajit tools/dev/katsa.lua`) and the gam
 
 ## `spawn`
 
-Source: source/katsa/process/init.lua:257
+Source: source/katsa/process/init.lua:258
 
     function Process.spawn(options)
 

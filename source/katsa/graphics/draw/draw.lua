@@ -44,6 +44,9 @@ local function matrixInto(out, quad, ...)
     return Batch.composedInto(out, ...)
 end
 
+-- Draws an image, canvas, mesh, text or sprite batch at x, y with optional rotation, scale, origin
+-- and shear: draw(drawable, x, y, r, sx, sy, ox, oy, kx, ky). An image may be preceded by a quad:
+-- draw(image, quad, x, y, ...).
 function G.draw(drawable, ...)
     State.requireReady()
     -- No argument table: this runs for every drawable of every frame.
@@ -63,6 +66,8 @@ end
 -- One matrix serves every instanced draw: the mesh is drawn before this returns.
 local instancedMatrix = {}
 
+-- Draws a mesh count times in one call. The instances read their per-instance attributes from the
+-- mesh; the transform arguments follow as in draw.
 function G.drawInstanced(mesh, count, ...)
     State.requireReady()
     drawMesh(mesh, Batch.composedInto(instancedMatrix, ...), count)

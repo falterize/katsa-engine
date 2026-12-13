@@ -125,6 +125,7 @@ function G.getRootCanvas()
     return (rootCanvas())
 end
 
+-- Re-applies the viewport and scissor after the window or the canvas changed size.
 function G.refreshViewport()
     if State.ready and not S.canvases then
         applyViewport()
@@ -132,6 +133,8 @@ function G.refreshViewport()
     end
 end
 
+-- Creates the GL context on the platform window. Called once by the host at start; games do not
+-- call it.
 function G.setup(platform)
     if State.ready then
         applyViewport()
@@ -181,11 +184,13 @@ function G.getWidth()
     return (G.getDimensions())
 end
 
+-- Returns the height of the active canvas or window in logical units.
 function G.getHeight()
     local _, h = G.getDimensions()
     return h
 end
 
+-- Returns width, height of the active canvas, or of the window, in logical units.
 function G.getDimensions()
     local canvas = rootCanvas()
     if canvas then
@@ -194,35 +199,44 @@ function G.getDimensions()
     return window().getDimensions()
 end
 
+-- Returns the width of the active canvas or window in pixels.
 function G.getPixelWidth()
     return target.pw
 end
 
+-- Returns the height of the active canvas or window in pixels.
 function G.getPixelHeight()
     return target.ph
 end
 
+-- Returns width, height of the active canvas or window in pixels.
 function G.getPixelDimensions()
     return target.pw, target.ph
 end
 
+-- Returns the number of drawable pixels per logical unit of the window (see
+-- katsa.window.getDPIScale).
 function G.getDPIScale()
     return windowDPI()
 end
 
+-- Returns true while the graphics module is created and the window is visible.
 function G.isActive()
     return State.ready and Core.platform:isVisible()
 end
 
+-- Returns true once the graphics module has been set up with a window.
 function G.isCreated()
     return State.ready
 end
 
+-- Returns the graphics driver strings: name, version, vendor, device.
 function G.getRendererInfo()
     State.requireReady()
     return Core.rendererInfo()
 end
 
+-- Returns a table with the limits of the GPU (texturesize, multicanvas, canvasmsaa ...).
 function G.getSystemLimits()
     State.requireReady()
     local l = Core.limits
@@ -237,6 +251,8 @@ function G.getSystemLimits()
     }
 end
 
+-- Returns a table of frame statistics (drawcalls, drawcallsbatched, canvasswitches, shaderswitches,
+-- texturememory, gpumilliseconds ...); pass a table to fill instead of allocating one.
 function G.getStats(into)
     local out = into or {}
     out.drawcalls = stats.drawcalls
@@ -250,6 +266,8 @@ function G.getStats(into)
 end
 Texture.counters = counters
 
+-- Schedules a screenshot of the next presented frame. target is a file name to save a PNG to, a
+-- function that receives the image data, or a channel.
 function G.captureScreenshot(target)
     State.screenshots[#State.screenshots + 1] = target
 end
@@ -366,6 +384,7 @@ function M.presentRoot()
     end
 end
 
+-- Ends the frame: flushes the drawing and swaps the buffers. The main loop calls it; games do not.
 function G.present()
     State.requireReady()
     State.flush()
@@ -432,6 +451,8 @@ function G.drawToWindow(record, fn)
     end)
 end
 
+-- Resets the drawing state to its defaults: identity transform, white colour, black background,
+-- alpha blending, no scissor, no shader, no canvas.
 function G.reset()
     G.origin()
     G.setColor(1, 1, 1, 1)

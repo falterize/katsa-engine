@@ -9,7 +9,7 @@ LAN server discovery over UDP broadcast. A server runs an Announcer that answers
 | Function | Description |
 | --- | --- |
 | `katsa.net.lan.announce(options)` | port: the discovery port (default 7776). info: string describing the server (name, game port...). |
-| `katsa.net.lan.browse(options)` | Looks for hosts announcing themselves on the local network. |
+| `katsa.net.lan.browse(options)` | Opens a LAN browser that finds servers on the local network. options.port (default 7776) and options.timeout in seconds (default 5). Call refresh to send a query and update every frame to collect the answers. |
 
 ## Announcer
 

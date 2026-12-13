@@ -8,12 +8,12 @@ hashing, encoding, compression and binary packing.
 
 | Function | Description |
 | --- | --- |
-| `katsa.data.decode(format_, text)` | Decodes data from the given format. |
-| `katsa.data.decompress(format_, data)` | Decompresses data. |
+| `katsa.data.decode(format_, text)` | Decodes text: decode(format, text) where format is 'base64' or 'hex'. Returns a string. |
+| `katsa.data.decompress(format_, data)` | Decompresses data: decompress(format, data) with a format such as 'zlib' or 'gzip'. Returns a string. |
 | `katsa.data.encode(format_, data)` | Encodes data (hex or base64) to a string. |
 | `katsa.data.hash(algorithm, message)` | Returns the binary digest. sha384/sha512 are not provided. |
-| `katsa.data.newByteData(source)` | Creates a new byte data. |
-| `katsa.data.pack(fmt, ...)` | Packs values into binary data by a format string. |
+| `katsa.data.newByteData(source)` | Creates a byte buffer from a string or from a size in bytes (zero filled). |
+| `katsa.data.pack(fmt, ...)` | Packs values into a binary string by a format string, like string.pack: pack(format, ...). |
 | `katsa.data.unpack(fmt, data, position)` | Returns the values followed by the next position (katsa.data.unpack contract). |
 
 ## ByteData

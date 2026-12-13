@@ -18,6 +18,8 @@ local Body = Object.class('Body')
 local typeCodes = { static = 0, dynamic = 1, kinematic = 2 }
 local typeNames = { [0] = 'static', 'dynamic', 'kinematic' }
 
+-- Creates a body in a world at x, y (world units). kind is 'static' (default), 'dynamic' or
+-- 'kinematic'.
 function M.newBody(world, x, y, kind)
     alive(world, 'World')
     kind = kind or 'static'

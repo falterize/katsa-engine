@@ -171,6 +171,8 @@ function G._flushBatch()
     Canvas.markTargetsDirty()
 end
 
+-- Sends the sprites and shapes queued so far to the GPU now. Drawing flushes by itself; call it
+-- only before touching the GL state directly.
 function G.flushBatch()
     State.flush()
 end

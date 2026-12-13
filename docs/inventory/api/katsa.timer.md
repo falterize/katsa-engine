@@ -4,47 +4,47 @@ Low-level API `katsa.timer`.
 
 ## `getAverageDelta`
 
-Source: source/katsa/core/system/timer.lua:84
+Source: source/katsa/core/system/timer.lua:91
 
     function Timer.getAverageDelta()
 
-NO COMMENT
+Returns the average time of one frame in seconds (1 / getFPS()), or 0 before the first frame.
 
 ## `getDelta`
 
-Source: source/katsa/core/system/timer.lua:76
+Source: source/katsa/core/system/timer.lua:81
 
     function Timer.getDelta()
 
-NO COMMENT
+Returns the time of the last frame in seconds.
 
 ## `getFPS`
 
-Source: source/katsa/core/system/timer.lua:80
+Source: source/katsa/core/system/timer.lua:86
 
     function Timer.getFPS()
 
-NO COMMENT
+Returns the frames per second, measured over the last full second and rounded to a whole number.
 
 ## `getTime`
 
-Source: source/katsa/core/system/timer.lua:40
+Source: source/katsa/core/system/timer.lua:43
 
     now = function()
 
-NO COMMENT
+Returns the seconds since the program started (a monotonic clock, not the date).
 
 ## `sleep`
 
-Source: source/katsa/core/system/timer.lua:46
+Source: source/katsa/core/system/timer.lua:50
 
     sleep = function(seconds)
 
-NO COMMENT
+Pauses the program for that many seconds (fractions allowed).
 
 ## `step`
 
-Source: source/katsa/core/system/timer.lua:64
+Source: source/katsa/core/system/timer.lua:68
 
     function Timer.step()
 

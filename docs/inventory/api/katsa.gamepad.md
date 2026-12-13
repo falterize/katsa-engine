@@ -4,7 +4,7 @@ Low-level API `katsa.gamepad`.
 
 ## `byIndex`
 
-Source: source/katsa/core/input/gamepad.lua:64
+Source: source/katsa/core/input/gamepad.lua:67
 
     function Gamepad.byIndex(number)
 
@@ -12,7 +12,7 @@ The n-th connected pad (1-based, connection order), or nil. Allocation-free, for
 
 ## `first`
 
-Source: source/katsa/core/input/gamepad.lua:58
+Source: source/katsa/core/input/gamepad.lua:61
 
     function Gamepad.first()
 
@@ -20,7 +20,7 @@ The pad that was connected first and still is, or nil. Allocation-free, for per-
 
 ## `forget`
 
-Source: source/katsa/core/input/gamepad.lua:41
+Source: source/katsa/core/input/gamepad.lua:43
 
     function Gamepad.forget(id)
 
@@ -28,7 +28,7 @@ Forgets a removed pad; the object stays valid but reports isConnected() == false
 
 ## `get`
 
-Source: source/katsa/core/input/gamepad.lua:27
+Source: source/katsa/core/input/gamepad.lua:29
 
     function Gamepad.get(id)
 
@@ -36,24 +36,25 @@ The Pad object of an instance id (created on first use). Used by the event bridg
 
 ## `getCount`
 
-Source: source/katsa/core/input/gamepad.lua:69
+Source: source/katsa/core/input/gamepad.lua:73
 
     function Gamepad.getCount()
 
-NO COMMENT
+Returns how many gamepads are connected.
 
 ## `getGamepads`
 
-Source: source/katsa/core/input/gamepad.lua:47
+Source: source/katsa/core/input/gamepad.lua:50
 
     function Gamepad.getGamepads()
 
-NO COMMENT
+Returns a list of every connected gamepad object.
 
 ## `setPlatform`
 
-Source: source/katsa/core/input/gamepad.lua:18
+Source: source/katsa/core/input/gamepad.lua:20
 
     function Gamepad.setPlatform(p)
 
-NO COMMENT
+Connects the window layer that reads the gamepads. Called once by the host at start; games do not
+call it.

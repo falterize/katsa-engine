@@ -4,47 +4,54 @@ Low-level API `katsa.graphics`.
 
 ## `captureScreenshot`
 
-Source: source/katsa/graphics/gl/frame.lua:253
+Source: source/katsa/graphics/gl/frame.lua:271
 
     function G.captureScreenshot(target)
 
-NO COMMENT
+Schedules a screenshot of the next presented frame. target is a file name to save a PNG to, a
+function that receives the image data, or a channel.
 
 ## `circle`
 
-Source: source/katsa/graphics/draw/primitives.lua:184
+Source: source/katsa/graphics/draw/primitives.lua:191
 
     function G.circle(mode, x, y, radius, segments)
 
-NO COMMENT
+Draws a circle: mode 'fill' or 'line', centre x, y, radius, and the number of polygon segments
+(default grows with the radius).
 
 ## `clear`
 
-Source: source/katsa/graphics/draw/clear.lua:16
+Source: source/katsa/graphics/draw/clear.lua:19
 
     function G.clear(...)
 
-NO COMMENT
+Clears the screen or the active canvas. With no arguments it uses the background colour;
+otherwise pass r, g, b, a (0..1) or one colour table per canvas, and false to keep a canvas
+untouched.
 
 ## `draw`
 
-Source: source/katsa/graphics/draw/draw.lua:47
+Source: source/katsa/graphics/draw/draw.lua:50
 
     function G.draw(drawable, ...)
 
-NO COMMENT
+Draws an image, canvas, mesh, text or sprite batch at x, y with optional rotation, scale, origin
+and shear: draw(drawable, x, y, r, sx, sy, ox, oy, kx, ky). An image may be preceded by a quad:
+draw(image, quad, x, y, ...).
 
 ## `drawInstanced`
 
-Source: source/katsa/graphics/draw/draw.lua:66
+Source: source/katsa/graphics/draw/draw.lua:71
 
     function G.drawInstanced(mesh, count, ...)
 
-NO COMMENT
+Draws a mesh count times in one call. The instances read their per-instance attributes from the
+mesh; the transform arguments follow as in draw.
 
 ## `drawToWindow`
 
-Source: source/katsa/graphics/gl/frame.lua:426
+Source: source/katsa/graphics/gl/frame.lua:445
 
     function G.drawToWindow(record, fn)
 
@@ -53,187 +60,191 @@ restored afterwards, so this can run from update or draw.
 
 ## `flushBatch`
 
-Source: source/katsa/graphics/draw/batch.lua:174
+Source: source/katsa/graphics/draw/batch.lua:176
 
     function G.flushBatch()
 
-NO COMMENT
+Sends the sprites and shapes queued so far to the GPU now. Drawing flushes by itself; call it
+only before touching the GL state directly.
 
 ## `getBackgroundColor`
 
-Source: source/katsa/graphics/draw/color.lua:35
+Source: source/katsa/graphics/draw/color.lua:40
 
     function G.getBackgroundColor()
 
-NO COMMENT
+Returns the colour that clear uses, as r, g, b, a in 0..1.
 
 ## `getBlendMode`
 
-Source: source/katsa/graphics/draw/color.lua:83
+Source: source/katsa/graphics/draw/color.lua:92
 
     function G.getBlendMode()
 
-NO COMMENT
+Returns the blend mode ('alpha', 'add', 'multiply' ...) and its alpha mode ('alphamultiply' or
+'premultiplied').
 
 ## `getCanvas`
 
-Source: source/katsa/graphics/objects/canvas.lua:266
+Source: source/katsa/graphics/objects/canvas.lua:271
 
     function G.getCanvas()
 
-NO COMMENT
+Returns the canvases that are drawn to now, or nothing when drawing goes to the screen.
 
 ## `getCanvasFormats`
 
-Source: source/katsa/graphics/objects/canvas.lua:296
+Source: source/katsa/graphics/objects/canvas.lua:308
 
     function G.getCanvasFormats(readable)
 
-NO COMMENT
+Returns a table { formatName = supported } of canvas formats; readable asks about formats a
+shader can sample.
 
 ## `getColor`
 
-Source: source/katsa/graphics/draw/color.lua:25
+Source: source/katsa/graphics/draw/color.lua:28
 
     function G.getColor()
 
-NO COMMENT
+Returns the current drawing colour as r, g, b, a in 0..1.
 
 ## `getColorMask`
 
-Source: source/katsa/graphics/draw/color.lua:108
+Source: source/katsa/graphics/draw/color.lua:120
 
     function G.getColorMask()
 
-NO COMMENT
+Returns which colour channels drawing writes: r, g, b, a booleans.
 
 ## `getDPIScale`
 
-Source: source/katsa/graphics/gl/frame.lua:209
+Source: source/katsa/graphics/gl/frame.lua:219
 
     function G.getDPIScale()
 
-NO COMMENT
+Returns the number of drawable pixels per logical unit of the window (see
+katsa.window.getDPIScale).
 
 ## `getDefaultFilter`
 
-Source: source/katsa/graphics/gl/renderState.lua:332
+Source: source/katsa/graphics/gl/renderState.lua:362
 
     function G.getDefaultFilter()
 
-NO COMMENT
+Returns the filter new images start with: minification, magnification and anisotropy.
 
 ## `getDepthMode`
 
-Source: source/katsa/graphics/gl/renderState.lua:223
+Source: source/katsa/graphics/gl/renderState.lua:236
 
     function G.getDepthMode()
 
-NO COMMENT
+Returns the depth comparison ('less', 'lequal' ...) and whether depth is written.
 
 ## `getDimensions`
 
-Source: source/katsa/graphics/gl/frame.lua:189
+Source: source/katsa/graphics/gl/frame.lua:194
 
     function G.getDimensions()
 
-NO COMMENT
+Returns width, height of the active canvas, or of the window, in logical units.
 
 ## `getFont`
 
-Source: source/katsa/graphics/draw/text.lua:23
+Source: source/katsa/graphics/draw/text.lua:28
 
     function G.getFont()
 
-NO COMMENT
+Returns the font used by print and printf (a 12 pixel default font when none was set).
 
 ## `getFrontFaceWinding`
 
-Source: source/katsa/graphics/gl/renderState.lua:272
+Source: source/katsa/graphics/gl/renderState.lua:289
 
     function G.getFrontFaceWinding()
 
-NO COMMENT
+Returns which vertex order counts as the front of a triangle: 'cw' or 'ccw'.
 
 ## `getHeight`
 
-Source: source/katsa/graphics/gl/frame.lua:184
+Source: source/katsa/graphics/gl/frame.lua:188
 
     function G.getHeight()
 
-NO COMMENT
+Returns the height of the active canvas or window in logical units.
 
 ## `getLineJoin`
 
-Source: source/katsa/graphics/gl/renderState.lua:307
+Source: source/katsa/graphics/gl/renderState.lua:330
 
     function G.getLineJoin()
 
-NO COMMENT
+Returns the join style of thick lines: 'miter', 'bevel' or 'none'.
 
 ## `getLineStyle`
 
-Source: source/katsa/graphics/gl/renderState.lua:315
+Source: source/katsa/graphics/gl/renderState.lua:340
 
     function G.getLineStyle()
 
-NO COMMENT
+Returns the line style: 'smooth' or 'rough'.
 
 ## `getLineWidth`
 
-Source: source/katsa/graphics/gl/renderState.lua:299
+Source: source/katsa/graphics/gl/renderState.lua:320
 
     function G.getLineWidth()
 
-NO COMMENT
+Returns the line width in pixels.
 
 ## `getMeshCullMode`
 
-Source: source/katsa/graphics/gl/renderState.lua:258
+Source: source/katsa/graphics/gl/renderState.lua:273
 
     function G.getMeshCullMode()
 
-NO COMMENT
+Returns the triangle culling of meshes: 'none', 'back' or 'front'.
 
 ## `getPixelDimensions`
 
-Source: source/katsa/graphics/gl/frame.lua:205
+Source: source/katsa/graphics/gl/frame.lua:213
 
     function G.getPixelDimensions()
 
-NO COMMENT
+Returns width, height of the active canvas or window in pixels.
 
 ## `getPixelHeight`
 
-Source: source/katsa/graphics/gl/frame.lua:201
+Source: source/katsa/graphics/gl/frame.lua:208
 
     function G.getPixelHeight()
 
-NO COMMENT
+Returns the height of the active canvas or window in pixels.
 
 ## `getPixelWidth`
 
-Source: source/katsa/graphics/gl/frame.lua:197
+Source: source/katsa/graphics/gl/frame.lua:203
 
     function G.getPixelWidth()
 
-NO COMMENT
+Returns the width of the active canvas or window in pixels.
 
 ## `getPointSize`
 
-Source: source/katsa/graphics/gl/renderState.lua:323
+Source: source/katsa/graphics/gl/renderState.lua:350
 
     function G.getPointSize()
 
-NO COMMENT
+Returns the size of points drawn with points, in pixels.
 
 ## `getRendererInfo`
 
-Source: source/katsa/graphics/gl/frame.lua:221
+Source: source/katsa/graphics/gl/frame.lua:234
 
     function G.getRendererInfo()
 
-NO COMMENT
+Returns the graphics driver strings: name, version, vendor, device.
 
 ## `getRootCanvas`
 
@@ -249,47 +260,48 @@ reading the picture back or post-processing it before it is presented.
 
 ## `getScissor`
 
-Source: source/katsa/graphics/gl/renderState.lua:82
+Source: source/katsa/graphics/gl/renderState.lua:84
 
     function G.getScissor()
 
-NO COMMENT
+Returns x, y, width, height of the scissor rectangle, or nothing when drawing is not clipped.
 
 ## `getShader`
 
-Source: source/katsa/graphics/shader/shaderApi.lua:18
+Source: source/katsa/graphics/shader/shaderApi.lua:20
 
     function G.getShader()
 
-NO COMMENT
+Returns the shader drawing uses now, or nil for the default shader.
 
 ## `getStats`
 
-Source: source/katsa/graphics/gl/frame.lua:240
+Source: source/katsa/graphics/gl/frame.lua:256
 
     function G.getStats(into)
 
-NO COMMENT
+Returns a table of frame statistics (drawcalls, drawcallsbatched, canvasswitches, shaderswitches,
+texturememory, gpumilliseconds ...); pass a table to fill instead of allocating one.
 
 ## `getStencilTest`
 
-Source: source/katsa/graphics/gl/renderState.lua:155
+Source: source/katsa/graphics/gl/renderState.lua:162
 
     function G.getStencilTest()
 
-NO COMMENT
+Returns the stencil comparison and reference value, or 'always', 0 when the test is off.
 
 ## `getSystemLimits`
 
-Source: source/katsa/graphics/gl/frame.lua:226
+Source: source/katsa/graphics/gl/frame.lua:240
 
     function G.getSystemLimits()
 
-NO COMMENT
+Returns a table with the limits of the GPU (texturesize, multicanvas, canvasmsaa ...).
 
 ## `getWidth`
 
-Source: source/katsa/graphics/gl/frame.lua:180
+Source: source/katsa/graphics/gl/frame.lua:183
 
     function G.getWidth()
 
@@ -297,223 +309,237 @@ The size the game sees: the content size when the window's content is scaled.
 
 ## `intersectScissor`
 
-Source: source/katsa/graphics/gl/renderState.lua:89
+Source: source/katsa/graphics/gl/renderState.lua:93
 
     function G.intersectScissor(x, y, w, h)
 
-NO COMMENT
+Shrinks the scissor rectangle to its overlap with x, y, w, h (logical pixels); without a scissor
+it just sets this rectangle.
 
 ## `inverseTransformPoint`
 
-Source: source/katsa/graphics/draw/transform.lua:45
+Source: source/katsa/graphics/draw/transform.lua:53
 
     function G.inverseTransformPoint(x, y)
 
-NO COMMENT
+Converts a point from screen space to the space of the current transform (the inverse of
+transformPoint).
 
 ## `isActive`
 
-Source: source/katsa/graphics/gl/frame.lua:213
+Source: source/katsa/graphics/gl/frame.lua:224
 
     function G.isActive()
 
-NO COMMENT
+Returns true while the graphics module is created and the window is visible.
 
 ## `isCreated`
 
-Source: source/katsa/graphics/gl/frame.lua:217
+Source: source/katsa/graphics/gl/frame.lua:229
 
     function G.isCreated()
 
-NO COMMENT
+Returns true once the graphics module has been set up with a window.
 
 ## `isWireframe`
 
-Source: source/katsa/graphics/gl/renderState.lua:291
+Source: source/katsa/graphics/gl/renderState.lua:310
 
     function G.isWireframe()
 
-NO COMMENT
+Returns true while meshes are drawn as wireframe.
 
 ## `line`
 
-Source: source/katsa/graphics/draw/primitives.lua:93
+Source: source/katsa/graphics/draw/primitives.lua:95
 
     function G.line(...)
 
-NO COMMENT
+Draws a connected line through the points: line(x1, y1, x2, y2, ...) or line({ x1, y1, x2, y2,
+... }).
 
 ## `newCanvas`
 
-Source: source/katsa/graphics/objects/canvas.lua:273
+Source: source/katsa/graphics/objects/canvas.lua:280
 
     function G.newCanvas(width, height, settings)
 
-NO COMMENT
+Creates an off-screen canvas of width x height pixels (default the window size). settings sets
+the format, msaa, dpiscale, mipmaps and readable.
 
 ## `newFont`
 
-Source: source/katsa/graphics/draw/text.lua:9
+Source: source/katsa/graphics/draw/text.lua:10
 
     function G.newFont(...)
 
-NO COMMENT
+Creates a font from a file path or data and a size, or the default font at a size.
 
 ## `newImage`
 
-Source: source/katsa/graphics/objects/canvas.lua:285
+Source: source/katsa/graphics/objects/canvas.lua:294
 
     function G.newImage(source, settings)
 
-NO COMMENT
+Loads an image from a path, file data or image data. settings may set linear, mipmaps and
+dpiscale.
 
 ## `newMesh`
 
-Source: source/katsa/graphics/objects/canvas.lua:290
+Source: source/katsa/graphics/objects/canvas.lua:300
 
     function G.newMesh(...)
 
-NO COMMENT
+Creates a mesh from vertices (and a vertex format, draw mode and usage). See Mesh.
 
 ## `newQuad`
 
-Source: source/katsa/graphics/objects/quad.lua:9
+Source: source/katsa/graphics/objects/quad.lua:11
 
     function G.newQuad(x, y, w, h, sw, sh)
 
-NO COMMENT
+Creates a quad: the region x, y, w, h of a texture of size sw, sh (or of the texture passed in
+place of sw).
 
 ## `newShader`
 
-Source: source/katsa/graphics/shader/shaderApi.lua:22
+Source: source/katsa/graphics/shader/shaderApi.lua:26
 
     function G.newShader(...)
 
-NO COMMENT
+Compiles a shader from GLSL source (pixel code, vertex code, or both) and returns it. Errors name
+the failing line.
 
 ## `newSpriteBatch`
 
-Source: source/katsa/graphics/objects/spriteBatch.lua:13
+Source: source/katsa/graphics/objects/spriteBatch.lua:15
 
     function G.newSpriteBatch(texture, size, usage)
 
-NO COMMENT
+Creates a sprite batch for a texture: many quads drawn with one call. size is the expected quad
+count and usage a hint ('dynamic', 'static', 'stream').
 
 ## `newText`
 
-Source: source/katsa/graphics/draw/text.lua:14
+Source: source/katsa/graphics/draw/text.lua:17
 
     function G.newText(font, text)
 
-NO COMMENT
+Creates a text object that keeps the layout of a string for a font, so it can be drawn many times
+cheaply.
 
 ## `origin`
 
-Source: source/katsa/graphics/draw/transform.lua:7
+Source: source/katsa/graphics/draw/transform.lua:8
 
     function G.origin()
 
-NO COMMENT
+Resets the current transform to the identity.
 
 ## `points`
 
-Source: source/katsa/graphics/draw/primitives.lua:201
+Source: source/katsa/graphics/draw/primitives.lua:210
 
     function G.points(...)
 
-NO COMMENT
+Draws points of the current point size: points(x1, y1, x2, y2, ...) or points({ x, y, r, g, b, a,
+... }) with a colour per point.
 
 ## `polygon`
 
-Source: source/katsa/graphics/draw/primitives.lua:130
+Source: source/katsa/graphics/draw/primitives.lua:134
 
     function G.polygon(mode, ...)
 
-NO COMMENT
+Draws a polygon with mode 'fill' (convex only) or 'line': polygon(mode, x1, y1, x2, y2, x3, y3,
+...) with at least three vertices.
 
 ## `pop`
 
-Source: source/katsa/graphics/draw/transform.lua:93
+Source: source/katsa/graphics/draw/transform.lua:104
 
     function G.pop()
 
-NO COMMENT
+Restores the state saved by the matching push. Popping more than was pushed is an error.
 
 ## `present`
 
-Source: source/katsa/graphics/gl/frame.lua:369
+Source: source/katsa/graphics/gl/frame.lua:388
 
     function G.present()
 
-NO COMMENT
+Ends the frame: flushes the drawing and swaps the buffers. The main loop calls it; games do not.
 
 ## `print`
 
-Source: source/katsa/graphics/draw/text.lua:144
+Source: source/katsa/graphics/draw/text.lua:151
 
     function G.print(text, x, y, angle, sx, sy, ox, oy, kx, ky)
 
-NO COMMENT
+Draws text at x, y with an optional rotation, scale, origin and shear. text is a string or a
+table of colours and strings.
 
 ## `printf`
 
-Source: source/katsa/graphics/draw/text.lua:177
+Source: source/katsa/graphics/draw/text.lua:185
 
     function G.printf(text, x, y, limit, align, angle, sx, sy, ox, oy, kx, ky)
 
-NO COMMENT
+Draws text wrapped at limit pixels and aligned 'left', 'center', 'right' or 'justify'.
 
 ## `push`
 
-Source: source/katsa/graphics/draw/transform.lua:78
+Source: source/katsa/graphics/draw/transform.lua:88
 
     function G.push(kind)
 
-NO COMMENT
+Saves the transform (push() or push('transform')) or the whole drawing state (push('all')); at
+most 128 levels deep.
 
 ## `rectangle`
 
-Source: source/katsa/graphics/draw/primitives.lua:157
+Source: source/katsa/graphics/draw/primitives.lua:162
 
     function G.rectangle(mode, x, y, w, h, rx, ry, segments)
 
-NO COMMENT
+Draws a rectangle: mode 'fill' or 'line', x, y, width, height and optional corner radii rx, ry.
 
 ## `refreshViewport`
 
-Source: source/katsa/graphics/gl/frame.lua:128
+Source: source/katsa/graphics/gl/frame.lua:129
 
     function G.refreshViewport()
 
-NO COMMENT
+Re-applies the viewport and scissor after the window or the canvas changed size.
 
 ## `reset`
 
-Source: source/katsa/graphics/gl/frame.lua:435
+Source: source/katsa/graphics/gl/frame.lua:456
 
     function G.reset()
 
-NO COMMENT
+Resets the drawing state to its defaults: identity transform, white colour, black background,
+alpha blending, no scissor, no shader, no canvas.
 
 ## `rotate`
 
-Source: source/katsa/graphics/draw/transform.lua:31
+Source: source/katsa/graphics/draw/transform.lua:35
 
     function G.rotate(angle)
 
-NO COMMENT
+Rotates the current transform by angle radians.
 
 ## `scale`
 
-Source: source/katsa/graphics/draw/transform.lua:27
+Source: source/katsa/graphics/draw/transform.lua:30
 
     function G.scale(sx, sy)
 
-NO COMMENT
+Scales the current transform by sx and sy (sy defaults to sx).
 
 ## `segment`
 
-Source: source/katsa/graphics/draw/primitives.lua:116
+Source: source/katsa/graphics/draw/primitives.lua:118
 
     function G.segment(x1, y1, x2, y2)
 
@@ -522,207 +548,219 @@ wireframes draw tens of thousands of them per frame). No joins: a single segment
 
 ## `setBackgroundColor`
 
-Source: source/katsa/graphics/draw/color.lua:30
+Source: source/katsa/graphics/draw/color.lua:34
 
     function G.setBackgroundColor(r, g, b, a)
 
-NO COMMENT
+Sets the colour that clear uses: r, g, b, a in 0..1 or a table of them (alpha defaults to 1).
 
 ## `setBlendMode`
 
-Source: source/katsa/graphics/draw/color.lua:68
+Source: source/katsa/graphics/draw/color.lua:75
 
     function G.setBlendMode(mode, alphamode)
 
-NO COMMENT
+Sets how drawing mixes with what is already there: 'alpha', 'add', 'subtract', 'multiply',
+'replace' and others, with an alpha mode ('alphamultiply' by default or 'premultiplied').
 
 ## `setCanvas`
 
-Source: source/katsa/graphics/objects/canvas.lua:256
+Source: source/katsa/graphics/objects/canvas.lua:260
 
     function G.setCanvas(...)
 
-NO COMMENT
+Draws into a canvas (or several, setCanvas(a, b)) instead of the screen; setCanvas() returns to
+the screen. Options such as { depth = true, stencil = true } may follow.
 
 ## `setCanvasInternal`
 
-Source: source/katsa/graphics/objects/canvas.lua:193
+Source: source/katsa/graphics/objects/canvas.lua:195
 
     function G.setCanvasInternal(canvases, options)
 
-NO COMMENT
+Switches the render target without the argument parsing of setCanvas. Used by the engine's
+renderer.
 
 ## `setColor`
 
-Source: source/katsa/graphics/draw/color.lua:19
+Source: source/katsa/graphics/draw/color.lua:21
 
     function G.setColor(r, g, b, a)
 
-NO COMMENT
+Sets the drawing colour: r, g, b, a in 0..1 or a table of them (alpha defaults to 1). It
+multiplies everything drawn afterwards.
 
 ## `setColorMask`
 
-Source: source/katsa/graphics/draw/color.lua:94
+Source: source/katsa/graphics/draw/color.lua:105
 
     function G.setColorMask(r, g, b, a)
 
-NO COMMENT
+Chooses which channels drawing writes: setColorMask(r, g, b, a) with booleans; with no arguments
+all channels are written.
 
 ## `setDefaultFilter`
 
-Source: source/katsa/graphics/gl/renderState.lua:327
+Source: source/katsa/graphics/gl/renderState.lua:356
 
     function G.setDefaultFilter(min, mag, anisotropy)
 
-NO COMMENT
+Sets the filter new images start with: minification, magnification (default the same) and
+anisotropy (default 1).
 
 ## `setDepthMode`
 
-Source: source/katsa/graphics/gl/renderState.lua:207
+Source: source/katsa/graphics/gl/renderState.lua:219
 
     function G.setDepthMode(compare, write)
 
-NO COMMENT
+Sets the depth test: a comparison ('less', 'lequal', 'always' ...) and whether depth is written.
+No arguments turn the test off.
 
 ## `setFont`
 
-Source: source/katsa/graphics/draw/text.lua:19
+Source: source/katsa/graphics/draw/text.lua:23
 
     function G.setFont(font)
 
-NO COMMENT
+Sets the font used by print and printf.
 
 ## `setFrontFaceWinding`
 
-Source: source/katsa/graphics/gl/renderState.lua:262
+Source: source/katsa/graphics/gl/renderState.lua:278
 
     function G.setFrontFaceWinding(winding)
 
-NO COMMENT
+Chooses which vertex order is the front of a triangle: 'cw' or 'ccw'.
 
 ## `setLineJoin`
 
-Source: source/katsa/graphics/gl/renderState.lua:303
+Source: source/katsa/graphics/gl/renderState.lua:325
 
     function G.setLineJoin(join)
 
-NO COMMENT
+Sets the join style of thick lines: 'miter', 'bevel' or 'none'.
 
 ## `setLineStyle`
 
-Source: source/katsa/graphics/gl/renderState.lua:311
+Source: source/katsa/graphics/gl/renderState.lua:335
 
     function G.setLineStyle(style)
 
-NO COMMENT
+Sets the line style: 'smooth' or 'rough'.
 
 ## `setLineWidth`
 
-Source: source/katsa/graphics/gl/renderState.lua:295
+Source: source/katsa/graphics/gl/renderState.lua:315
 
     function G.setLineWidth(width)
 
-NO COMMENT
+Sets the line width in pixels.
 
 ## `setMeshCullMode`
 
-Source: source/katsa/graphics/gl/renderState.lua:244
+Source: source/katsa/graphics/gl/renderState.lua:258
 
     function G.setMeshCullMode(mode)
 
-NO COMMENT
+Sets which triangles meshes skip: 'none', 'back' or 'front'.
 
 ## `setPointSize`
 
-Source: source/katsa/graphics/gl/renderState.lua:319
+Source: source/katsa/graphics/gl/renderState.lua:345
 
     function G.setPointSize(size)
 
-NO COMMENT
+Sets the size of points drawn with points, in pixels.
 
 ## `setScissor`
 
-Source: source/katsa/graphics/gl/renderState.lua:38
+Source: source/katsa/graphics/gl/renderState.lua:39
 
     function G.setScissor(x, y, w, h)
 
-NO COMMENT
+Limits drawing to the rectangle x, y, w, h (logical pixels); setScissor() removes the limit.
 
 ## `setShader`
 
-Source: source/katsa/graphics/shader/shaderApi.lua:9
+Source: source/katsa/graphics/shader/shaderApi.lua:10
 
     function G.setShader(shader)
 
-NO COMMENT
+Draws with a shader until the next call; setShader() returns to the default shader.
 
 ## `setStencilTest`
 
-Source: source/katsa/graphics/gl/renderState.lua:131
+Source: source/katsa/graphics/gl/renderState.lua:137
 
     function G.setStencilTest(compare, value)
 
-NO COMMENT
+Sets the stencil test used by drawing: a comparison ('equal', 'greater' ...) and a reference
+value; setStencilTest() turns it off.
 
 ## `setWireframe`
 
-Source: source/katsa/graphics/gl/renderState.lua:278
+Source: source/katsa/graphics/gl/renderState.lua:296
 
     function G.setWireframe(enabled)
 
-NO COMMENT
+Turns wireframe drawing of meshes on or off.
 
 ## `setup`
 
-Source: source/katsa/graphics/gl/frame.lua:135
+Source: source/katsa/graphics/gl/frame.lua:138
 
     function G.setup(platform)
 
-NO COMMENT
+Creates the GL context on the platform window. Called once by the host at start; games do not
+call it.
 
 ## `shear`
 
-Source: source/katsa/graphics/draw/transform.lua:36
+Source: source/katsa/graphics/draw/transform.lua:41
 
     function G.shear(kx, ky)
 
-NO COMMENT
+Shears the current transform by kx along x and ky along y.
 
 ## `stencil`
 
-Source: source/katsa/graphics/gl/renderState.lua:179
+Source: source/katsa/graphics/gl/renderState.lua:189
 
     function G.stencil(fn, action, value, keepvalues)
 
-NO COMMENT
+Draws fn into the stencil buffer: stencil(fn, action, value, keepvalues) where action is
+'replace', 'increment', 'decrement', 'invert' ... Use setStencilTest to draw only where the
+stencil matches.
 
 ## `transformPoint`
 
-Source: source/katsa/graphics/draw/transform.lua:40
+Source: source/katsa/graphics/draw/transform.lua:46
 
     function G.transformPoint(x, y)
 
-NO COMMENT
+Converts a point through the current transform: returns x, y in screen space.
 
 ## `translate`
 
-Source: source/katsa/graphics/draw/transform.lua:23
+Source: source/katsa/graphics/draw/transform.lua:25
 
     function G.translate(x, y)
 
-NO COMMENT
+Moves the current transform by dx, dy.
 
 ## `validateShader`
 
-Source: source/katsa/graphics/shader/shaderApi.lua:27
+Source: source/katsa/graphics/shader/shaderApi.lua:33
 
     function G.validateShader(gles, code, vertex)
 
-NO COMMENT
+Checks shader source without keeping it: validateShader(gles, pixelCode, vertexCode) returns
+true, or false and the compiler message. gles checks the mobile dialect.
 
 ## `withWindow`
 
-Source: source/katsa/graphics/gl/frame.lua:399
+Source: source/katsa/graphics/gl/frame.lua:418
 
     function G.withWindow(record, fn)
 

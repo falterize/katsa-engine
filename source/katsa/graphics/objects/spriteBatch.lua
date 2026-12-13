@@ -10,6 +10,8 @@ local G = State.G
 
 local SpriteBatch = {}
 SpriteBatch.__index = SpriteBatch
+-- Creates a sprite batch for a texture: many quads drawn with one call. size is the expected quad
+-- count and usage a hint ('dynamic', 'static', 'stream').
 function G.newSpriteBatch(texture, size, usage)
     return setmetatable({ _texture = texture, _entries = {}, _color = nil }, SpriteBatch)
 end

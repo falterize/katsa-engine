@@ -153,6 +153,8 @@ local function sourceString(source)
     return source:getString()
 end
 
+-- Creates sound data: newSoundData(frames [, rate [, bits [, channels]]]) a silent buffer (44100
+-- Hz, 16 bit, mono by default), or newSoundData(file) decoded from a sound file.
 function Sound.newSoundData(a, b, c, d)
     if type(a) == 'number' then
         local frames, rate, bits, channels = a, b or 44100, c or 16, d or 1

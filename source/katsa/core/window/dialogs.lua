@@ -52,6 +52,9 @@ end
 function Dialogs.install(Window)
     Window.fileDialogShow = fileDialogShow
     Window.dialogInputText = dialogInputText
+    -- Shows a dialog described by a table (message box, file or folder picker, colour or input
+    -- dialog) and returns what the user chose. Prefer the helpers in katsa.dialog for the common
+    -- cases.
     function Window.dialogShow(...)
         return dialogShow(Window, ...)
     end

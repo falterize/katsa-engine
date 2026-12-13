@@ -97,6 +97,8 @@ function Generator:setState(text)
         + tonumber('0x' .. b:sub(9))
 end
 
+-- Creates a separate random generator seeded with low (and optionally high). Its random and
+-- randomNormal do not disturb the shared sequence.
 function KMath.newRandomGenerator(low, high)
     local self = setmetatable({}, Generator)
     self:setSeed(low or 0, high)
@@ -105,18 +107,25 @@ end
 
 local shared = KMath.newRandomGenerator(os.time())
 
+-- Seeds the shared random generator, so the same seed gives the same sequence. It is seeded from
+-- the clock at start.
 function KMath.setRandomSeed(low, high)
     shared:setSeed(low, high)
 end
 
+-- Returns the seed of the shared random generator: low, high.
 function KMath.getRandomSeed()
     return shared:getSeed()
 end
 
+-- Returns a number from the shared generator: random() in 0..1, random(n) an integer 1..n,
+-- random(min, max) an integer between them.
 function KMath.random(a, b)
     return shared:random(a, b)
 end
 
+-- Returns a normally distributed number from the shared generator: standard deviation stddev
+-- (default 1) around mean (default 0).
 function KMath.randomNormal(stddev, mean)
     return shared:randomNormal(stddev, mean)
 end

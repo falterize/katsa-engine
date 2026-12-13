@@ -39,38 +39,7 @@ local ENGINE = {
     'source.engine.world.world',
 }
 
-local cache = {}
-
-local function fileLines(path)
-    if not cache[path] then
-        local lines = {}
-        local file = io.open(path, 'r')
-        if file then
-            for line in file:lines() do
-                lines[#lines + 1] = line
-            end
-            file:close()
-        end
-        cache[path] = lines
-    end
-    return cache[path]
-end
-
--- The signature line and the comment block above `value`.
-local function describe(value)
-    local info = debug.getinfo(value, 'S')
-    if info.what ~= 'Lua' then
-        return nil, nil, info.short_src .. ' (native)'
-    end
-    local lines = fileLines(info.short_src)
-    local signature = (lines[info.linedefined] or ''):gsub('^%s+', '')
-    local comment, index = {}, info.linedefined - 1
-    while index >= 1 and (lines[index] or ''):match('^%s*%-%-') do
-        table.insert(comment, 1, (lines[index]:gsub('^%s*%-%-%s?', '')))
-        index = index - 1
-    end
-    return signature, table.concat(comment, '\n'), ('%s:%d'):format(info.short_src, info.linedefined)
-end
+local SourceComment = require('tools.docs.sourceComment')
 
 local function functionsOf(table_)
     local list = {}
@@ -102,7 +71,7 @@ local function write(name, header, functions)
     table.sort(keys)
     local out = { '# ' .. name, '', header, '' }
     for _, key in ipairs(keys) do
-        local signature, comment, where = describe(functions[key])
+        local signature, comment, where = SourceComment.describe(functions[key])
         out[#out + 1] = '## `' .. key .. '`'
         out[#out + 1] = ''
         out[#out + 1] = 'Source: ' .. where

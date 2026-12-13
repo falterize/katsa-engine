@@ -4,8 +4,9 @@ Low-level API `katsa.image`.
 
 ## `newImageData`
 
-Source: source/katsa/image.lua:90
+Source: source/katsa/image.lua:92
 
     function Image.newImageData(a, b, c, d)
 
-NO COMMENT
+Creates image data: newImageData(width, height [, format [, bytes]]) a blank or filled pixel
+buffer (format 'rgba8' by default), or newImageData(file) decoded from a file or file data.

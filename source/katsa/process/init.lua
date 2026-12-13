@@ -103,6 +103,7 @@ function Process.getChannel()
     end
 end
 
+-- Returns true on Windows, Linux and macOS, where child processes can be started; false on Android.
 function Process.isSupported()
     -- LuaJIT reports Android as Linux, but an app cannot start another copy of itself.
     if require('source.katsa.core.native.native').os() == 'Android' then
@@ -323,6 +324,7 @@ function Process.isAlive(pid)
     return loadPosix().kill(pid, 0) == 0 or ffi.errno() == 1 -- EPERM: it exists, it is not ours
 end
 
+-- Returns the operating system id of the running program.
 function Process.getId()
     if ffi.os == 'Windows' then
         return tonumber(windows().GetCurrentProcessId())
@@ -351,6 +353,8 @@ end
 
 -- Windows: the title of this process's console window (nothing happens without one).
 local titleDeclared
+-- Windows only: sets the title of the console window and returns true; returns false on other
+-- systems.
 function Process.setConsoleTitle(title)
     if ffi.os ~= 'Windows' then
         return false

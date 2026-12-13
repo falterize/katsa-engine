@@ -30,6 +30,8 @@ local function points(args)
     return out, #list / 2
 end
 
+-- Creates a circle shape: newCircleShape(radius) at the body origin or newCircleShape(x, y, radius)
+-- offset from it.
 function M.newCircleShape(a, b, c)
     local x, y, r = 0, 0, a
     if c ~= nil then
@@ -38,6 +40,8 @@ function M.newCircleShape(a, b, c)
     return newShape(B().kb2_shape_circle(down(x), down(y), down(r)), true)
 end
 
+-- Creates a rectangle shape: newRectangleShape(width, height) centred on the body or
+-- newRectangleShape(x, y, width, height, angle) offset and rotated.
 function M.newRectangleShape(a, b, c, d, e)
     local x, y, w, h, angle = 0, 0, a, b, 0
     if c ~= nil then
@@ -46,6 +50,8 @@ function M.newRectangleShape(a, b, c, d, e)
     return newShape(B().kb2_shape_box(down(w) / 2, down(h) / 2, down(x), down(y), angle), true)
 end
 
+-- Creates a convex polygon shape from 3 to 8 vertices x1, y1, x2, y2 ... An invalid hull is an
+-- error.
 function M.newPolygonShape(...)
     local pts, n = points({ ... })
     local handle = B().kb2_shape_polygon(pts, n)
@@ -55,10 +61,13 @@ function M.newPolygonShape(...)
     return newShape(handle, true)
 end
 
+-- Creates an edge shape: one line segment from x1, y1 to x2, y2.
 function M.newEdgeShape(x1, y1, x2, y2)
     return newShape(B().kb2_shape_edge(down(x1), down(y1), down(x2), down(y2)), true)
 end
 
+-- Creates a chain shape through at least two vertices x1, y1, x2, y2 ...; loop joins the last
+-- vertex to the first.
 function M.newChainShape(loop, ...)
     local pts, n = points({ ... })
     assert(n >= 2, 'Physics error: chain shapes need at least two vertices')
@@ -145,6 +154,8 @@ function Shape:computeMass(density)
     return up(quad[0]), up(quad[1]), quad[2], up(up(quad[3]))
 end
 
+-- Returns the closest distance between the shapes of two fixtures, in world units, followed by the
+-- positions of their bodies: distance, ax, ay, bx, by.
 function M.getDistance(a, b)
     local ax, ay = a._body:getPosition()
     local bx, by = b._body:getPosition()

@@ -8,20 +8,20 @@ leveled log with a bounded in-memory history, live listeners and an optional `.l
 
 | Function | Description |
 | --- | --- |
-| `katsa.log.error(message, source, silent)` | Writes an entry of level 'error' (stderr). `source` names the subsystem; `silent` skips the stdout/stderr echo. |
+| `katsa.log.error(message, source, silent)` | Log.log, Log.warn and Log.error(message, source, silent) write a message at that level (see write). `source` names where it came from; `silent` skips the console echo. |
 | `katsa.log.capturePrint()` | Routes the global print into the log (level 'log') while still printing. |
-| `katsa.log.clear()` | Removes all contents. |
-| `katsa.log.count(level, window)` | Returns the number of log entries, optionally only of one level and one window. |
+| `katsa.log.clear()` | Removes every stored entry. The log file keeps what it already wrote. |
+| `katsa.log.count(level, window)` | Counts the stored entries, optionally only those of one level ('log', 'warn' or 'error') or of one window key. |
 | `katsa.log.entries(minimum, text, window)` | Entries at or above `minimum` (default all), optionally containing `text` (plain match) and written by the window with this key. |
-| `katsa.log.getFile()` | Returns the file. |
-| `katsa.log.log(message, source, silent)` | Writes an entry of level 'log' (stdout). |
-| `katsa.log.releasePrint()` | Restores the original `print` function. |
+| `katsa.log.getFile()` | Returns the path of the log file the entries are written to, or nil when file logging is off. |
+| `katsa.log.log(message, source, silent)` | Log.log, Log.warn and Log.error(message, source, silent) write a message at that level (see write). `source` names where it came from; `silent` skips the console echo. |
+| `katsa.log.releasePrint()` | Undoes capturePrint: the global print goes back to the original function. |
 | `katsa.log.setContext(fn)` | Every entry remembers the window that was current when it was written (`entry.window`, the key of katsa.window.get(...):getKey()); `fn` returns that key. Set by katsa.window. |
 | `katsa.log.setFile(path)` | Appends every entry to `path` in the save directory; nil stops file logging. |
-| `katsa.log.setLimit(value)` | Sets the limit. |
+| `katsa.log.setLimit(value)` | Sets how many entries are kept in memory (at least 1, rounded down); the oldest entries are dropped when the log is longer. |
 | `katsa.log.subscribe(listener)` | Returns a function that removes the listener. |
 | `katsa.log.tail(count)` | The newest `count` entries, oldest first. |
-| `katsa.log.warn(message, source, silent)` | Writes an entry of level 'warn' (stderr). |
+| `katsa.log.warn(message, source, silent)` | Log.log, Log.warn and Log.error(message, source, silent) write a message at that level (see write). `source` names where it came from; `silent` skips the console echo. |
 | `katsa.log.write(level, message, source, silent)` | `silent` skips the stdout/stderr echo (the caller already printed the text). |
 
 <!-- book:nav -->

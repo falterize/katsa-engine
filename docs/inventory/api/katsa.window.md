@@ -12,27 +12,28 @@ Sends a message to every window except the current one (see window:send).
 
 ## `cancelAttention`
 
-Source: source/katsa/core/window/init.lua:225
+Source: source/katsa/core/window/init.lua:250
 
     function Window.cancelAttention()
 
-NO COMMENT
+Stops a taskbar or dock attention flash started by requestAttention. Returns false when the
+window system cannot flash.
 
 ## `center`
 
-Source: source/katsa/core/window/init.lua:457
+Source: source/katsa/core/window/init.lua:508
 
     function Window.center()
 
-NO COMMENT
+Centres the window on its display.
 
 ## `close`
 
-Source: source/katsa/core/window/init.lua:466
+Source: source/katsa/core/window/init.lua:518
 
     function Window.close()
 
-NO COMMENT
+Closes the window. Closing the main window ends the program unless the scene refuses to quit.
 
 ## `create`
 
@@ -76,11 +77,13 @@ through `callback(text)` and returns the text; nil when cancelled or unavailable
 
 ## `dialogShow`
 
-Source: source/katsa/core/window/dialogs.lua:55
+Source: source/katsa/core/window/dialogs.lua:58
 
     function Window.dialogShow(...)
 
-NO COMMENT
+Shows a dialog described by a table (message box, file or folder picker, colour or input
+dialog) and returns what the user chose. Prefer the helpers in katsa.dialog for the common
+cases.
 
 ## `fileDialogShow`
 
@@ -103,7 +106,7 @@ Delivers the queued window messages; the frame loop calls it before the scenes u
 
 ## `focus`
 
-Source: source/katsa/core/window/init.lua:134
+Source: source/katsa/core/window/init.lua:151
 
     function Window.focus()
 
@@ -111,11 +114,12 @@ Brings the window to the front and gives it the keyboard focus.
 
 ## `fromPixels`
 
-Source: source/katsa/core/window/init.lua:274
+Source: source/katsa/core/window/init.lua:308
 
     function Window.fromPixels(x, y)
 
-NO COMMENT
+Converts drawable pixels back to logical window units: divides by the DPI scale. A nil y is
+returned as nil.
 
 ## `get`
 
@@ -130,15 +134,15 @@ nil for an unknown or closed window.
 
 ## `getBounds`
 
-Source: source/katsa/core/window/init.lua:449
+Source: source/katsa/core/window/init.lua:498
 
     function Window.getBounds()
 
-NO COMMENT
+Returns the position and size of the window on the desktop in OS pixels: x, y, width, height.
 
 ## `getCapabilities`
 
-Source: source/katsa/core/window/init.lua:282
+Source: source/katsa/core/window/init.lua:316
 
     function Window.getCapabilities()
 
@@ -148,7 +152,7 @@ place windows), alwaysOnTop, transparency.
 
 ## `getContentLayout`
 
-Source: source/katsa/core/window/init.lua:265
+Source: source/katsa/core/window/init.lua:295
 
     function Window.getContentLayout()
 
@@ -156,15 +160,16 @@ The geometry of the scaled content (see contentScale.lua `layout`), nil when it 
 
 ## `getContentScale`
 
-Source: source/katsa/core/window/init.lua:255
+Source: source/katsa/core/window/init.lua:285
 
     function Window.getContentScale()
 
-NO COMMENT
+Returns the content scale configuration of this window (how the game area is scaled to the
+window).
 
 ## `getContentSize`
 
-Source: source/katsa/core/window/init.lua:260
+Source: source/katsa/core/window/init.lua:290
 
     function Window.getContentSize()
 
@@ -172,31 +177,33 @@ The size the game sees (the window size when the content is not scaled).
 
 ## `getDPIScale`
 
-Source: source/katsa/core/window/init.lua:233
+Source: source/katsa/core/window/init.lua:261
 
     function Window.getDPIScale()
 
-NO COMMENT
+Returns the number of drawable pixels per logical window unit (2 on a high-density display, 1 on
+a standard one).
 
 ## `getDesktopSize`
 
-Source: source/katsa/core/window/init.lua:305
+Source: source/katsa/core/window/init.lua:341
 
     function Window.getDesktopSize()
 
-NO COMMENT
+Returns the width and height of the primary desktop in OS pixels.
 
 ## `getDimensions`
 
-Source: source/katsa/core/window/init.lua:94
+Source: source/katsa/core/window/init.lua:103
 
     function Window.getDimensions()
 
-NO COMMENT
+Returns the logical window size: width, height. This is the size scenes lay their UI out in (the
+window size divided by the UI scale).
 
 ## `getDisplay`
 
-Source: source/katsa/core/window/init.lua:143
+Source: source/katsa/core/window/init.lua:161
 
     function Window.getDisplay()
 
@@ -204,15 +211,15 @@ Index (0 based) of the display the window is on; see getDisplayBounds.
 
 ## `getDisplayBounds`
 
-Source: source/katsa/core/window/init.lua:301
+Source: source/katsa/core/window/init.lua:336
 
     function Window.getDisplayBounds(index)
 
-NO COMMENT
+Returns x, y, width, height of a display in OS pixels. Index 0 is the primary display.
 
 ## `getDisplayCount`
 
-Source: source/katsa/core/window/init.lua:297
+Source: source/katsa/core/window/init.lua:331
 
     function Window.getDisplayCount()
 
@@ -221,7 +228,7 @@ height, or nil for an unknown display. getDesktopSize() is the primary display's
 
 ## `getFullscreen`
 
-Source: source/katsa/core/window/init.lua:433
+Source: source/katsa/core/window/init.lua:480
 
     function Window.getFullscreen()
 
@@ -229,19 +236,19 @@ The current mode: false, 'desktop' or 'exclusive' (truthy whenever fullscreen is
 
 ## `getHeight`
 
-Source: source/katsa/core/window/init.lua:103
+Source: source/katsa/core/window/init.lua:114
 
     function Window.getHeight()
 
-NO COMMENT
+Returns the logical window height (see getDimensions).
 
 ## `getIcon`
 
-Source: source/katsa/core/window/init.lua:203
+Source: source/katsa/core/window/init.lua:226
 
     function Window.getIcon()
 
-NO COMMENT
+Returns the window icon image set by setIcon (or the default icon).
 
 ## `getIds`
 
@@ -253,23 +260,24 @@ The ids of the open windows, 'main' first.
 
 ## `getMinimumSize`
 
-Source: source/katsa/core/window/init.lua:350
+Source: source/katsa/core/window/init.lua:392
 
     function Window.getMinimumSize()
 
-NO COMMENT
+Returns the smallest size the user can resize the window to: width, height.
 
 ## `getMode`
 
-Source: source/katsa/core/window/init.lua:62
+Source: source/katsa/core/window/init.lua:69
 
     function Window.getMode()
 
-NO COMMENT
+Returns width, height and the flags table the window was opened with (fullscreen, resizable,
+vsync, msaa, borderless ...).
 
 ## `getNativeHandle`
 
-Source: source/katsa/core/window/init.lua:214
+Source: source/katsa/core/window/init.lua:237
 
     function Window.getNativeHandle()
 
@@ -277,67 +285,69 @@ The native handle of the window on Windows (an HWND pointer), nil elsewhere.
 
 ## `getOpacity`
 
-Source: source/katsa/core/window/init.lua:316
+Source: source/katsa/core/window/init.lua:353
 
     function Window.getOpacity()
 
-NO COMMENT
+Returns the window opacity, 0 (invisible) to 1 (opaque).
 
 ## `getOverscan`
 
-Source: source/katsa/core/window/init.lua:399
+Source: source/katsa/core/window/init.lua:442
 
     function Window.getOverscan()
 
-NO COMMENT
+Returns the overscan in pixels that setOverscan applied to this window (0 when off).
 
 ## `getPosition`
 
-Source: source/katsa/core/window/init.lua:337
+Source: source/katsa/core/window/init.lua:376
 
     function Window.getPosition()
 
-NO COMMENT
+Returns the window position on the desktop in OS pixels: x, y.
 
 ## `getSafeArea`
 
-Source: source/katsa/core/window/init.lua:108
+Source: source/katsa/core/window/init.lua:121
 
     function Window.getSafeArea()
 
-NO COMMENT
+Returns the area of the window that is free of notches and system bars: x, y, width, height in
+logical units. The whole window on desktop platforms.
 
 ## `getSize`
 
-Source: source/katsa/core/window/init.lua:346
+Source: source/katsa/core/window/init.lua:387
 
     function Window.getSize()
 
-NO COMMENT
+Returns the real window size in OS pixels: width, height. Unlike getDimensions it ignores the UI
+scale.
 
 ## `getTitle`
 
-Source: source/katsa/core/window/init.lua:229
+Source: source/katsa/core/window/init.lua:255
 
     function Window.getTitle()
 
-NO COMMENT
+Returns the window title.
 
 ## `getVSync`
 
-Source: source/katsa/core/window/init.lua:181
+Source: source/katsa/core/window/init.lua:202
 
     function Window.getVSync()
 
-NO COMMENT
+Returns the vertical sync interval: 0 off, 1 on, -1 adaptive.
 
 ## `getWidth`
 
-Source: source/katsa/core/window/init.lua:99
+Source: source/katsa/core/window/init.lua:109
 
     function Window.getWidth()
 
-NO COMMENT
+Returns the logical window width (see getDimensions).
 
 ## `getWindows`
 
@@ -349,79 +359,80 @@ The window objects that are open, the main window first.
 
 ## `hasFocus`
 
-Source: source/katsa/core/window/init.lua:112
+Source: source/katsa/core/window/init.lua:126
 
     function Window.hasFocus()
 
-NO COMMENT
+Returns true while the window has keyboard focus.
 
 ## `install`
 
-Source: source/katsa/core/window/init.lua:503
+Source: source/katsa/core/window/init.lua:557
 
     function Window.install(p)
 
-NO COMMENT
+Connects the window layer to a platform backend and starts logging per window. Called once by the
+host at start; games do not call it.
 
 ## `isBorderless`
 
-Source: source/katsa/core/window/init.lua:404
+Source: source/katsa/core/window/init.lua:448
 
     function Window.isBorderless()
 
-NO COMMENT
+Returns true when the window has no border or title bar.
 
 ## `isFullscreen`
 
-Source: source/katsa/core/window/init.lua:428
+Source: source/katsa/core/window/init.lua:475
 
     function Window.isFullscreen()
 
-NO COMMENT
+Returns true while the window is fullscreen.
 
 ## `isOpen`
 
-Source: source/katsa/core/window/init.lua:58
+Source: source/katsa/core/window/init.lua:63
 
     function Window.isOpen()
 
-NO COMMENT
+Returns true while the window is open (until close is called).
 
 ## `isResizable`
 
-Source: source/katsa/core/window/init.lua:412
+Source: source/katsa/core/window/init.lua:458
 
     function Window.isResizable()
 
-NO COMMENT
+Returns true when the user may resize the window by dragging its edge.
 
 ## `isVisible`
 
-Source: source/katsa/core/window/init.lua:170
+Source: source/katsa/core/window/init.lua:189
 
     function Window.isVisible()
 
-NO COMMENT
+Returns true while the window is shown on the desktop.
 
 ## `maximize`
 
-Source: source/katsa/core/window/init.lua:125
+Source: source/katsa/core/window/init.lua:141
 
     function Window.maximize()
 
-NO COMMENT
+Maximises the window to fill the desktop.
 
 ## `minimize`
 
-Source: source/katsa/core/window/init.lua:121
+Source: source/katsa/core/window/init.lua:136
 
     function Window.minimize()
 
-NO COMMENT
+Minimises the window to the taskbar or dock.
 
 ## `moveToDisplay`
 
-Source: source/katsa/core/window/init.lua:148
+Source: source/katsa/core/window/init.lua:166
 
     function Window.moveToDisplay(index)
 
@@ -429,7 +440,7 @@ Centers the window on display `index` (0 based, see getDisplayBounds); false for
 
 ## `moveWindows`
 
-Source: source/katsa/core/window/init.lua:323
+Source: source/katsa/core/window/init.lua:360
 
     function Window.moveWindows(moves)
 
@@ -439,7 +450,7 @@ OS batch was used.
 
 ## `onModeSet`
 
-Source: source/katsa/core/window/init.lua:19
+Source: source/katsa/core/window/init.lua:21
 
     function Window.onModeSet(fn)
 
@@ -447,7 +458,7 @@ Called after a window (re)creation so graphics can rebuild its default framebuff
 
 ## `requestAttention`
 
-Source: source/katsa/core/window/init.lua:221
+Source: source/katsa/core/window/init.lua:244
 
     function Window.requestAttention(continuous)
 
@@ -457,23 +468,23 @@ focused, false flashes briefly. Returns whether the system accepted it.
 
 ## `restore`
 
-Source: source/katsa/core/window/init.lua:129
+Source: source/katsa/core/window/init.lua:146
 
     function Window.restore()
 
-NO COMMENT
+Restores a minimised or maximised window to its normal size.
 
 ## `setAlwaysOnTop`
 
-Source: source/katsa/core/window/init.lua:453
+Source: source/katsa/core/window/init.lua:503
 
     function Window.setAlwaysOnTop(onTop)
 
-NO COMMENT
+Keeps the window above all others (true) or lets it stack normally (false).
 
 ## `setBorderless`
 
-Source: source/katsa/core/window/init.lua:355
+Source: source/katsa/core/window/init.lua:397
 
     function Window.setBorderless(borderless)
 
@@ -481,7 +492,7 @@ The title bar and frame; false gives a borderless window.
 
 ## `setBounds`
 
-Source: source/katsa/core/window/init.lua:445
+Source: source/katsa/core/window/init.lua:493
 
     function Window.setBounds(x, y, width, height)
 
@@ -491,7 +502,7 @@ half-changed in between, and on Windows each one re-applies the z-order.
 
 ## `setContentScale`
 
-Source: source/katsa/core/window/init.lua:244
+Source: source/katsa/core/window/init.lua:272
 
     function Window.setContentScale(options)
 
@@ -505,7 +516,7 @@ See contentScale.lua for what each option does.
 
 ## `setFullscreen`
 
-Source: source/katsa/core/window/init.lua:417
+Source: source/katsa/core/window/init.lua:463
 
     function Window.setFullscreen(mode)
 
@@ -513,7 +524,7 @@ mode: false/true or 'desktop' (borderless at desktop size) / 'exclusive'.
 
 ## `setIcon`
 
-Source: source/katsa/core/window/init.lua:190
+Source: source/katsa/core/window/init.lua:212
 
     function Window.setIcon(source)
 
@@ -521,23 +532,24 @@ Sets the window icon from an ImageData or an image path (any size; the OS scales
 
 ## `setMinimumSize`
 
-Source: source/katsa/core/window/init.lua:138
+Source: source/katsa/core/window/init.lua:156
 
     function Window.setMinimumSize(width, height)
 
-NO COMMENT
+Sets the smallest size the user can resize the window to. Does not change the current size.
 
 ## `setMode`
 
-Source: source/katsa/core/window/init.lua:43
+Source: source/katsa/core/window/init.lua:47
 
     function Window.setMode(width, height, flags)
 
-NO COMMENT
+Opens or changes the window: width, height and a flags table (fullscreen, resizable, borderless,
+vsync, msaa, minwidth, minheight ...). Returns true, or false and a message.
 
 ## `setOpacity`
 
-Source: source/katsa/core/window/init.lua:312
+Source: source/katsa/core/window/init.lua:348
 
     function Window.setOpacity(opacity)
 
@@ -546,15 +558,22 @@ keeps alpha, so a background cleared with alpha 0 shows the desktop where the co
 
 ## `setOverscan`
 
-Source: source/katsa/core/window/init.lua:369
+Source: source/katsa/core/window/init.lua:411
 
     function Window.setOverscan(pixels)
 
-NO COMMENT
+Overscan, after Godot's fullscreen window: a window that covers its display is made `pixels`
+wider (half on each side, 2 when true) and clipped back to the display, so Windows does not
+treat it as an exclusive fullscreen window (the black frame when it starts to change size). The
+game does not feel it: the content size stays the display's (the picture is centred in the wider
+window at scale 1 and the rim is clipped away by setRegion), so layout, pointer and sizes are
+those of the display. Call it on a window that has the size of its display; setOverscan(0) (or
+false) takes it away and restores the window and its content settings. It replaces the content
+settings while it is on. Returns the overscan in pixels.
 
 ## `setOwned`
 
-Source: source/katsa/core/window/init.lua:160
+Source: source/katsa/core/window/init.lua:178
 
     function Window.setOwned(owned)
 
@@ -563,31 +582,32 @@ an independent top-level window. The main window has no owner.
 
 ## `setPlatform`
 
-Source: source/katsa/core/window/init.lua:13
+Source: source/katsa/core/window/init.lua:15
 
     function Window.setPlatform(p)
 
-NO COMMENT
+Connects the window layer to a platform backend. Called once by the host at start; games do not
+call it.
 
 ## `setPosition`
 
-Source: source/katsa/core/window/init.lua:333
+Source: source/katsa/core/window/init.lua:371
 
     function Window.setPosition(x, y)
 
-NO COMMENT
+Moves the window to x, y on the desktop, in OS pixels.
 
 ## `setResizable`
 
-Source: source/katsa/core/window/init.lua:408
+Source: source/katsa/core/window/init.lua:453
 
     function Window.setResizable(resizable)
 
-NO COMMENT
+Lets the user resize the window by dragging its edge (true) or not (false).
 
 ## `setSize`
 
-Source: source/katsa/core/window/init.lua:342
+Source: source/katsa/core/window/init.lua:381
 
     function Window.setSize(width, height)
 
@@ -595,15 +615,15 @@ Window state of the main window, named after Godot's DisplayServer. Sizes are ra
 
 ## `setTitle`
 
-Source: source/katsa/core/window/init.lua:185
+Source: source/katsa/core/window/init.lua:207
 
     function Window.setTitle(title)
 
-NO COMMENT
+Sets the window title.
 
 ## `setTransparent`
 
-Source: source/katsa/core/window/init.lua:462
+Source: source/katsa/core/window/init.lua:513
 
     function Window.setTransparent(enabled)
 
@@ -611,15 +631,15 @@ Lets the desktop show through where the frame is cleared with alpha 0 (see guide
 
 ## `setVSync`
 
-Source: source/katsa/core/window/init.lua:174
+Source: source/katsa/core/window/init.lua:194
 
     function Window.setVSync(interval)
 
-NO COMMENT
+Sets vertical sync: true or 1 on, false or 0 off, -1 adaptive.
 
 ## `setVisible`
 
-Source: source/katsa/core/window/init.lua:117
+Source: source/katsa/core/window/init.lua:131
 
     function Window.setVisible(visible)
 
@@ -627,7 +647,7 @@ Window state calls, shared by the main window and every other one (see object.lu
 
 ## `showMessageBox`
 
-Source: source/katsa/core/window/init.lua:209
+Source: source/katsa/core/window/init.lua:232
 
     function Window.showMessageBox(...)
 
@@ -636,19 +656,20 @@ main window unless `attach` is false (the button-list form passes it fifth).
 
 ## `toPixels`
 
-Source: source/katsa/core/window/init.lua:269
+Source: source/katsa/core/window/init.lua:301
 
     function Window.toPixels(x, y)
 
-NO COMMENT
+Converts logical window units to drawable pixels: multiplies by the DPI scale. A nil y is
+returned as nil.
 
 ## `toggleFullscreen`
 
-Source: source/katsa/core/window/init.lua:437
+Source: source/katsa/core/window/init.lua:485
 
     function Window.toggleFullscreen()
 
-NO COMMENT
+Switches between fullscreen and windowed and returns the new state.
 
 ## `with`
 

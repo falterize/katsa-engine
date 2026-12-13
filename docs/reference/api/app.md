@@ -10,9 +10,9 @@ what the application says about itself (name, company, version, icon). The value
 | --- | --- |
 | `katsa.app.configure(conf)` | Fills the defaults and validates `conf.app`. `conf` is the whole project table. |
 | `katsa.app.get()` | A copy of the resolved settings. |
-| `katsa.app.getIcon()` | Returns the icon. |
-| `katsa.app.getName()` | Returns the name. |
-| `katsa.app.getVersion()` | Returns the version. |
+| `katsa.app.getIcon()` | Returns the current window icon as an image, or nil when the default one is in use. |
+| `katsa.app.getName()` | Returns the product name from the project configuration. |
+| `katsa.app.getVersion()` | Returns the product version from the project configuration, a string such as '1.2.0'. |
 | `katsa.app.setIcon(source)` | Sets the window icon at run time: an image path of the project, an ImageData, or nil for the project's configured icon (and the engine's default if there is none). |
 | `katsa.app.setProcessName(name)` | Renames the process as `top`, `ps` and the Linux system monitor show it (15 bytes at most). Windows and macOS take the name from the executable, so this returns false there. |
 | `katsa.app.setTitle(text)` | Changes the window title (what the taskbar and alt-tab show next to the icon). |

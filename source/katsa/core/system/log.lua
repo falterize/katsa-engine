@@ -61,6 +61,8 @@ function Log.write(level, message, source, silent)
 end
 
 for level in pairs(LEVELS) do
+    -- Log.log, Log.warn and Log.error(message, source, silent) write a message at that level
+    -- (see write). `source` names where it came from; `silent` skips the console echo.
     Log[level] = function(message, source, silent)
         return Log.write(level, message, source, silent)
     end
@@ -98,6 +100,8 @@ function Log.tail(count)
     return result
 end
 
+-- Counts the stored entries, optionally only those of one level ('log', 'warn' or 'error') or of
+-- one window key.
 function Log.count(level, window)
     local total = 0
     for _, entry in ipairs(entries) do
@@ -108,10 +112,13 @@ function Log.count(level, window)
     return total
 end
 
+-- Removes every stored entry. The log file keeps what it already wrote.
 function Log.clear()
     entries = {}
 end
 
+-- Sets how many entries are kept in memory (at least 1, rounded down); the oldest entries are
+-- dropped when the log is longer.
 function Log.setLimit(value)
     assert(type(value) == 'number' and value >= 1, 'Log limit must be at least 1')
     limit = math.floor(value)
@@ -138,6 +145,7 @@ function Log.setFile(path)
     filePath = path
 end
 
+-- Returns the path of the log file the entries are written to, or nil when file logging is off.
 function Log.getFile()
     return filePath
 end
@@ -158,6 +166,7 @@ function Log.capturePrint()
     end
 end
 
+-- Undoes capturePrint: the global print goes back to the original function.
 function Log.releasePrint()
     if originalPrint then
         print = originalPrint

@@ -6,6 +6,7 @@ local State = require('source.katsa.graphics.gl.state')
 local S, stats, target = State.S, State.stats, State.target
 local G = State.G
 
+-- Draws with a shader until the next call; setShader() returns to the default shader.
 function G.setShader(shader)
     State.requireReady()
     if S.shader ~= shader then
@@ -15,15 +16,20 @@ function G.setShader(shader)
     S.shader = shader
 end
 
+-- Returns the shader drawing uses now, or nil for the default shader.
 function G.getShader()
     return S.shader
 end
 
+-- Compiles a shader from GLSL source (pixel code, vertex code, or both) and returns it. Errors name
+-- the failing line.
 function G.newShader(...)
     State.requireReady()
     return Shader.new(...)
 end
 
+-- Checks shader source without keeping it: validateShader(gles, pixelCode, vertexCode) returns
+-- true, or false and the compiler message. gles checks the mobile dialect.
 function G.validateShader(gles, code, vertex)
     if type(gles) ~= 'boolean' then
         gles, code, vertex = false, gles, code

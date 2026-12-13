@@ -13,11 +13,11 @@ local fps = katsa.timer.getFPS()
 
 | Function | Description |
 | --- | --- |
-| `katsa.timer.getAverageDelta()` | Returns the average delta. |
-| `katsa.timer.getDelta()` | Returns the delta. |
-| `katsa.timer.getFPS()` | Returns the fps. |
-| `katsa.timer.getTime()` | Returns the monotonic time in seconds. |
-| `katsa.timer.sleep(seconds)` | Pauses the program for the given number of seconds. |
+| `katsa.timer.getAverageDelta()` | Returns the average time of one frame in seconds (1 / getFPS()), or 0 before the first frame. |
+| `katsa.timer.getDelta()` | Returns the time of the last frame in seconds. |
+| `katsa.timer.getFPS()` | Returns the frames per second, measured over the last full second and rounded to a whole number. |
+| `katsa.timer.getTime()` | Returns the seconds since the program started (a monotonic clock, not the date). |
+| `katsa.timer.sleep(seconds)` | Pauses the program for that many seconds (fractions allowed). |
 | `katsa.timer.step()` | Advances the frame clock and returns the time since the previous step. |
 
 <!-- book:nav -->

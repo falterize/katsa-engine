@@ -3,11 +3,13 @@
 local State = require('source.katsa.audio.state')
 local Audio = State.Audio
 
+-- Replaces the audio driver. Used by the host and by tests; games do not call it.
 function Audio.setDriver(newDriver)
     State.driver = newDriver
     State.driverChosen = true
 end
 
+-- Returns the audio driver that plays the sources.
 function Audio.getDriver()
     return State.driver
 end
@@ -32,10 +34,12 @@ local function eachMember(sources, method)
     end
 end
 
+-- Starts the given sources or lists of sources.
 function Audio.play(...)
     eachMember({ ... }, 'play')
 end
 
+-- Stops the given sources; with no arguments stops every source.
 function Audio.stop(...)
     if select('#', ...) == 0 then
         each(nil, function(source)
@@ -46,6 +50,8 @@ function Audio.stop(...)
     eachMember({ ... }, 'stop')
 end
 
+-- Pauses the given sources (or lists of sources); with no arguments pauses every playing source and
+-- returns the list of those it paused.
 function Audio.pause(...)
     if select('#', ...) == 0 then
         local paused = {}
@@ -60,6 +66,7 @@ function Audio.pause(...)
     eachMember({ ... }, 'pause')
 end
 
+-- Returns how many sources are playing now.
 function Audio.getActiveSourceCount()
     local count = 0
     each(nil, function(source)

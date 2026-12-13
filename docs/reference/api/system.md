@@ -8,13 +8,13 @@ operating system queries and shell integration.
 
 | Function | Description |
 | --- | --- |
-| `katsa.system.getClipboardText()` | Returns the clipboard text. |
-| `katsa.system.getOS()` | Returns the os. |
-| `katsa.system.getPowerInfo()` | Returns the power info. |
-| `katsa.system.getProcessorCount()` | Returns the processor count. |
-| `katsa.system.openURL(url)` | Opens a URL in the default browser. |
-| `katsa.system.setClipboardText(text)` | Sets the clipboard text. |
-| `katsa.system.setPlatform(p)` | Sets the platform. |
+| `katsa.system.getClipboardText()` | Returns the text on the system clipboard, or an empty string when there is none. |
+| `katsa.system.getOS()` | Returns the operating system name: 'Windows', 'Linux', 'OS X' or 'Android'. |
+| `katsa.system.getPowerInfo()` | Returns 'unknown', nil, nil: battery state is not read on any platform yet. |
+| `katsa.system.getProcessorCount()` | Returns the number of logical processor cores. |
+| `katsa.system.openURL(url)` | Opens a web address (or a file path) in the default program of the system. Returns true on success. |
+| `katsa.system.setClipboardText(text)` | Puts text on the system clipboard. |
+| `katsa.system.setPlatform(p)` | Connects the window layer that reads the system. Called once by the host at start; games do not call it. |
 
 <!-- book:nav -->
 ---

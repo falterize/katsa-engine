@@ -13,6 +13,9 @@ State.onSetup(function(core)
     gl, E = core.gl, core.enum
 end)
 
+-- Clears the screen or the active canvas. With no arguments it uses the background colour;
+-- otherwise pass r, g, b, a (0..1) or one colour table per canvas, and false to keep a canvas
+-- untouched.
 function G.clear(...)
     State.requireReady()
     State.flush()

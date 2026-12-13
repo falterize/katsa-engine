@@ -39,10 +39,12 @@ function App.get()
     return copy
 end
 
+-- Returns the product name from the project configuration.
 function App.getName()
     return info.product
 end
 
+-- Returns the product version from the project configuration, a string such as '1.2.0'.
 function App.getVersion()
     return info.version
 end
@@ -78,6 +80,7 @@ function App.setIcon(source)
     return ok
 end
 
+-- Returns the current window icon as an image, or nil when the default one is in use.
 function App.getIcon()
     return currentIcon
 end

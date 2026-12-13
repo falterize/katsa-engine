@@ -6,6 +6,8 @@ local State = require('source.katsa.audio.state')
 local Audio = State.Audio
 local Methods = State.Methods
 
+-- Creates a source from a file path, file data or sound data. kind is 'stream' (decoded while
+-- playing, the default) or 'static' (decoded once into memory).
 function Audio.newSource(a, kind)
     local data
     if type(a) == 'table' and a.getSampleCount then

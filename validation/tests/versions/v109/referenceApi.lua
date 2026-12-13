@@ -65,4 +65,55 @@ function ReferenceApi.compare(page, module)
     return stale, missing
 end
 
+-- Every row of a page reads `| `katsa.module.name(args)` | description |`; the description is the
+-- comment above the function in the source. Returns the functions whose row differs (or that have
+-- no comment); with `write` the pages are rewritten from the comments instead.
+-- Callbacks the game defines itself (katsa.update, katsa.keypressed ...) are closures of the host
+-- with no comment of their own; their rows are written by hand.
+local HAND_WRITTEN = {
+    'draw', 'load', 'update', 'run', 'resize', 'visible', 'focus', 'errorhandler', 'filedropped',
+    'keypressed', 'keyreleased', 'textinput', 'mousemoved', 'mousepressed', 'mousereleased',
+    'wheelmoved', 'touchmoved', 'touchpressed', 'touchreleased', 'gamepadadded', 'gamepadaxis',
+    'gamepadpressed', 'gamepadreleased', 'gamepadremoved',
+}
+local handWritten = {}
+for _, name in ipairs(HAND_WRITTEN) do
+    handWritten['katsa.' .. name] = true
+end
+
+function ReferenceApi.syncDescriptions(write)
+    local SourceComment = require('tools.docs.sourceComment')
+    local problems = {}
+    local listing = io.popen('ls ' .. DOCS)
+    for page in listing:lines() do
+        if page:match('%.md$') and page ~= 'README.md' then
+            local path, out, changed = DOCS .. '/' .. page, {}, false
+            for _, line in ipairs(lines(path)) do
+                local head, name, text = line:match('^(| `(katsa[%w_.]*)[^`]*` | )(.*) |$')
+                local value = name and lookup(name)
+                if type(value) == 'function' then
+                    local _, comment = SourceComment.describe(value)
+                    comment = comment and comment:gsub('%s*\n%s*', ' '):gsub('|', '/') or ''
+                    if comment == '' then
+                        if not handWritten[name] then
+                            problems[#problems + 1] = name .. ' (no comment)'
+                        end
+                    elseif comment ~= text then
+                        problems[#problems + 1] = name
+                        line, changed = head .. comment .. ' |', true
+                    end
+                end
+                out[#out + 1] = line
+            end
+            if write and changed then
+                local file = assert(io.open(path, 'w'))
+                file:write(table.concat(out, '\n'), '\n')
+                file:close()
+            end
+        end
+    end
+    listing:close()
+    return problems
+end
+
 return ReferenceApi

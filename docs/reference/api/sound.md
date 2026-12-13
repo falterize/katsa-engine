@@ -8,7 +8,7 @@ SoundData and decoders (Ogg Vorbis via stb_vorbis, MP3 via dr_mp3, FLAC via dr_f
 
 | Function | Description |
 | --- | --- |
-| `katsa.sound.newSoundData(a, b, c, d)` | Creates a new sound data. |
+| `katsa.sound.newSoundData(a, b, c, d)` | Creates sound data: newSoundData(frames [, rate [, bits [, channels]]]) a silent buffer (44100 Hz, 16 bit, mono by default), or newSoundData(file) decoded from a sound file. |
 
 ## SoundData
 

@@ -10,7 +10,7 @@ UDP networking (ENet) with reliable/unreliable channels and LAN discovery.  loca
 | --- | --- |
 | `katsa.net.connect(options)` | options: address, port, channels, timeout (seconds before an unanswered connect gives up). The returned Host has `server`, the Peer of the remote server. |
 | `katsa.net.listen(options)` | options: port (0 picks a free port), address (bind address, default all), maxPeers, channels. |
-| `katsa.net.shutdown()` | Shuts the module down. |
+| `katsa.net.shutdown()` | Closes every socket the native network layer holds. Called when the program ends. |
 | `katsa.net.unthrottled()` | True when the native library keeps ENet's unreliable-packet throttle off (see binding.lua). |
 
 ## Host

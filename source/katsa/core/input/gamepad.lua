@@ -15,6 +15,8 @@ Pad.__index = Pad
 local platform
 local pads = {} -- instance id -> Pad, kept for the lifetime of the connection
 
+-- Connects the window layer that reads the gamepads. Called once by the host at start; games do not
+-- call it.
 function Gamepad.setPlatform(p)
     platform = p
 end
@@ -44,6 +46,7 @@ function Gamepad.forget(id)
     return pad
 end
 
+-- Returns a list of every connected gamepad object.
 function Gamepad.getGamepads()
     local list = {}
     if supported() then
@@ -66,6 +69,7 @@ function Gamepad.byIndex(number)
     return id and Gamepad.get(id) or nil
 end
 
+-- Returns how many gamepads are connected.
 function Gamepad.getCount()
     return supported() and #platform:gamepadIds() or 0
 end

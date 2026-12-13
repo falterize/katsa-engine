@@ -12,9 +12,9 @@ game controllers.  for _, pad in ipairs(katsa.gamepad.getGamepads()) do print(pa
 | `katsa.gamepad.first()` | The pad that was connected first and still is, or nil. Allocation-free, for per-frame use. |
 | `katsa.gamepad.forget(id)` | Forgets a removed pad; the object stays valid but reports isConnected() == false. |
 | `katsa.gamepad.get(id)` | The Pad object of an instance id (created on first use). Used by the event bridge. |
-| `katsa.gamepad.getCount()` | Returns the count. |
-| `katsa.gamepad.getGamepads()` | Returns the gamepads. |
-| `katsa.gamepad.setPlatform(p)` | Sets the platform. |
+| `katsa.gamepad.getCount()` | Returns how many gamepads are connected. |
+| `katsa.gamepad.getGamepads()` | Returns a list of every connected gamepad object. |
+| `katsa.gamepad.setPlatform(p)` | Connects the window layer that reads the gamepads. Called once by the host at start; games do not call it. |
 
 ## Gamepad
 

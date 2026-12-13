@@ -7,6 +7,7 @@ local M = {}
 local ByteData = {}
 ByteData.__index = ByteData
 
+-- Creates a byte buffer from a string or from a size in bytes (zero filled).
 function M.newByteData(source)
     local size = type(source) == 'number' and source or #source
     local buffer = ffi.new('uint8_t[?]', size)

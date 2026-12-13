@@ -47,6 +47,7 @@ function Net.unthrottled()
     return Binding.unthrottled()
 end
 
+-- Closes every socket the native network layer holds. Called when the program ends.
 function Net.shutdown()
     Binding.lib().knet_shutdown()
 end

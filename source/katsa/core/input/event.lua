@@ -10,6 +10,9 @@ function Event.setSource(iteratorFactory)
     pumpSource = iteratorFactory
 end
 
+-- Appends an event to the queue: a name and any arguments, delivered in order by poll. Built-in
+-- names are the ones the window layer sends (keypressed, mousepressed, resize, quit ...); any other
+-- name is allowed.
 function Event.push(name, ...)
     assert(type(name) == 'string', 'Event name must be a string')
     tail = tail + 1
@@ -22,6 +25,8 @@ function Event.defer(fn)
     deferred[#deferred + 1] = fn
 end
 
+-- Runs the calls queued with defer, then moves the pending OS events into the queue. Called by the
+-- main loop once per frame.
 function Event.pump()
     local due = deferred
     if #due > 0 then
@@ -57,6 +62,7 @@ function Event.poll()
     end
 end
 
+-- Pumps pending work and returns the next event, or nil when the queue is empty. It does not block.
 function Event.wait()
     Event.pump()
     if head <= tail then
@@ -65,10 +71,13 @@ function Event.wait()
     return nil
 end
 
+-- Discards every queued event.
 function Event.clear()
     queue, head, tail = {}, 1, 0
 end
 
+-- Asks the program to quit. exitStatus becomes the process exit code (0 when nil). Scenes may
+-- refuse through their quit callback.
 function Event.quit(exitStatus)
     Event.push('quit', exitStatus)
 end

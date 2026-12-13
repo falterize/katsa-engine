@@ -52,6 +52,9 @@ end
 local Browser = {}
 Browser.__index = Browser
 
+-- Opens a LAN browser that finds servers on the local network. options.port (default 7776) and
+-- options.timeout in seconds (default 5). Call refresh to send a query and update every frame to
+-- collect the answers.
 function Lan.browse(options)
     options = options or {}
     local socket = Binding.lib().knet_lan_open(0)

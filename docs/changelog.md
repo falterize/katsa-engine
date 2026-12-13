@@ -3,6 +3,7 @@
 Per-version notes. Test results and logs for each release live in Git history and tags.
 
 ## v109.2 (source restructure, breaking)
+- The API reference is written from the comments above the functions in the source (`--test-docs.reference` rewrites the pages, `--test-v109.reference` fails when a row differs or a function has no comment). About 250 functions of `katsa.keyboard`, `mouse`, `event`, `window`, `graphics`, `physics`, `filesystem`, `audio`, `timer`, `system`, `log`, `math`, `data`, `thread`, `net` got real comments; wrong generated descriptions were replaced.
 - Every inspector property now has a class specific hint (1901 rows, none missing); the node reference descriptions are written from the hints (`--test-docs.reference` rewrites them, `--test-v109.reference` checks them) and `--test-docs.inventory` fails when a property has no hint. Hint files are merged per class and refuse a key listed twice.
 - `node:connect` warns once when a signal name is a near miss of an engine signal (`'clicked'` for `click`, `'Started'` for `started`); custom names are accepted silently. Particle emitters have their own `enabled` hint.
 - Old validation suites were repaired so that real regressions show: about forty stale suites (v47 to v106.3, structure runtime) now follow the current API, and the full pass/fail list is green.

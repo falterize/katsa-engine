@@ -15,28 +15,28 @@ world:update(1 / 60)
 
 | Function | Description |
 | --- | --- |
-| `katsa.physics.getDistance(a, b)` | Returns the distance. |
-| `katsa.physics.getMeter()` | Returns the meter. |
-| `katsa.physics.newBody(world, x, y, kind)` | Creates a new body. |
-| `katsa.physics.newChainShape(loop, ...)` | Creates a new chain shape. |
-| `katsa.physics.newCircleShape(a, b, c)` | Creates a new circle shape. |
-| `katsa.physics.newDistanceJoint(b1, b2, x1, y1, x2, y2, collide)` | Creates a new distance joint. |
-| `katsa.physics.newEdgeShape(x1, y1, x2, y2)` | Creates a new edge shape. |
-| `katsa.physics.newFixture(body, shape, density)` | Creates a new fixture. |
-| `katsa.physics.newFrictionJoint(b1, b2, x1, y1, x2, y2, collide)` | Creates a new friction joint. |
-| `katsa.physics.newGearJoint(j1, j2, ratio, collide)` | Creates a new gear joint. |
-| `katsa.physics.newMotorJoint(b1, b2, correction, collide)` | Creates a new motor joint. |
-| `katsa.physics.newMouseJoint(body, x, y)` | Creates a new mouse joint. |
-| `katsa.physics.newPolygonShape(...)` | Creates a new polygon shape. |
-| `katsa.physics.newPrismaticJoint(b1, b2, x1, y1, x2, y2, ax, ay, collide, reference)` | Creates a new prismatic joint. |
-| `katsa.physics.newPulleyJoint(b1, b2, gx1, gy1, gx2, gy2, x1, y1, x2, y2, ratio, collide)` | Creates a new pulley joint. |
-| `katsa.physics.newRectangleShape(a, b, c, d, e)` | Creates a new rectangle shape. |
-| `katsa.physics.newRevoluteJoint(b1, b2, x1, y1, x2, y2, collide, reference)` | Creates a new revolute joint. |
-| `katsa.physics.newRopeJoint(b1, b2, x1, y1, x2, y2, maxLength, collide)` | Creates a new rope joint. |
-| `katsa.physics.newWeldJoint(b1, b2, x1, y1, x2, y2, collide, reference)` | Creates a new weld joint. |
-| `katsa.physics.newWheelJoint(b1, b2, x1, y1, x2, y2, ax, ay, collide)` | Creates a new wheel joint. |
-| `katsa.physics.newWorld(gx, gy, sleep)` | Creates a new world. |
-| `katsa.physics.setMeter(value)` | Sets the meter. |
+| `katsa.physics.getDistance(a, b)` | Returns the closest distance between the shapes of two fixtures, in world units, followed by the positions of their bodies: distance, ax, ay, bx, by. |
+| `katsa.physics.getMeter()` | Returns how many world units make one metre of the Box2D simulation (30 by default). |
+| `katsa.physics.newBody(world, x, y, kind)` | Creates a body in a world at x, y (world units). kind is 'static' (default), 'dynamic' or 'kinematic'. |
+| `katsa.physics.newChainShape(loop, ...)` | Creates a chain shape through at least two vertices x1, y1, x2, y2 ...; loop joins the last vertex to the first. |
+| `katsa.physics.newCircleShape(a, b, c)` | Creates a circle shape: newCircleShape(radius) at the body origin or newCircleShape(x, y, radius) offset from it. |
+| `katsa.physics.newDistanceJoint(b1, b2, x1, y1, x2, y2, collide)` | Creates a joint that keeps two anchor points at their starting distance, like a rod or a spring when frequency is set. Anchors x1, y1 and x2, y2 are world points; collide lets the bodies still collide. |
+| `katsa.physics.newEdgeShape(x1, y1, x2, y2)` | Creates an edge shape: one line segment from x1, y1 to x2, y2. |
+| `katsa.physics.newFixture(body, shape, density)` | Attaches a shape to a body and returns the fixture. density defaults to 1; it sets the body mass when the body is dynamic. |
+| `katsa.physics.newFrictionJoint(b1, b2, x1, y1, x2, y2, collide)` | Creates a joint that slows the relative motion of two bodies at an anchor (top-down friction). Anchors are world points; collide lets the bodies still collide. |
+| `katsa.physics.newGearJoint(j1, j2, ratio, collide)` | Creates a joint that couples two revolute or prismatic joints: when one turns, the other follows by ratio (default 1). |
+| `katsa.physics.newMotorJoint(b1, b2, correction, collide)` | Creates a joint that drives body 2 toward a position and angle relative to body 1; correction (default 0.3) is how fast the offset closes. |
+| `katsa.physics.newMouseJoint(body, x, y)` | Creates a joint that pulls a body toward the point x, y, for dragging with the mouse. The force scales with the body mass. |
+| `katsa.physics.newPolygonShape(...)` | Creates a convex polygon shape from 3 to 8 vertices x1, y1, x2, y2 ... An invalid hull is an error. |
+| `katsa.physics.newPrismaticJoint(b1, b2, x1, y1, x2, y2, ax, ay, collide, reference)` | Creates a joint that lets body 2 slide along an axis ax, ay relative to body 1 (a piston). Anchor points are world points; reference locks the starting angle. |
+| `katsa.physics.newPulleyJoint(b1, b2, gx1, gy1, gx2, gy2, x1, y1, x2, y2, ratio, collide)` | Creates a pulley: two bodies hang from ground anchors g1 and g2 so that the lengths on both sides add up to a constant, multiplied by ratio. |
+| `katsa.physics.newRectangleShape(a, b, c, d, e)` | Creates a rectangle shape: newRectangleShape(width, height) centred on the body or newRectangleShape(x, y, width, height, angle) offset and rotated. |
+| `katsa.physics.newRevoluteJoint(b1, b2, x1, y1, x2, y2, collide, reference)` | Creates a joint that lets two bodies rotate around one anchor point (a hinge). Anchors are world points; reference locks the starting angle. |
+| `katsa.physics.newRopeJoint(b1, b2, x1, y1, x2, y2, maxLength, collide)` | Creates a joint that limits the distance of two anchors to maxLength, like a rope: slack below it, rigid at it. |
+| `katsa.physics.newWeldJoint(b1, b2, x1, y1, x2, y2, collide, reference)` | Creates a joint that glues two bodies together at an anchor, keeping their relative position and angle. |
+| `katsa.physics.newWheelJoint(b1, b2, x1, y1, x2, y2, ax, ay, collide)` | Creates a wheel joint: body 2 slides on an axis ax, ay with a spring and may rotate freely, for vehicle suspensions. |
+| `katsa.physics.newWorld(gx, gy, sleep)` | Creates a Box2D world with gravity gx, gy in world units per second squared and optionally whether bodies may sleep (default true). |
+| `katsa.physics.setMeter(value)` | Sets how many world units make one metre of the simulation (1 to 1000). Set it before creating any world. |
 
 ## Body
 

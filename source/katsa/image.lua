@@ -87,6 +87,8 @@ local function dataString(source)
     return source:getString()
 end
 
+-- Creates image data: newImageData(width, height [, format [, bytes]]) a blank or filled pixel
+-- buffer (format 'rgba8' by default), or newImageData(file) decoded from a file or file data.
 function Image.newImageData(a, b, c, d)
     if type(a) == 'number' then
         local width, height = a, b

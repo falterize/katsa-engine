@@ -4,18 +4,23 @@ local platform
 -- Buttons held down by press() rather than by the user; isDown reads them too.
 local synthetic = {}
 
+-- Connects the window layer that reads the real mouse. Called once by the host at start; games do
+-- not call it.
 function Mouse.setPlatform(p)
     platform = p
 end
 
+-- Returns the pointer position in logical window pixels, x then y.
 function Mouse.getPosition()
     return platform:getMousePosition()
 end
 
+-- Returns the horizontal pointer position in logical window pixels.
 function Mouse.getX()
     return (platform:getMousePosition())
 end
 
+-- Returns the vertical pointer position in logical window pixels.
 function Mouse.getY()
     local _, y = platform:getMousePosition()
     return y
@@ -35,6 +40,8 @@ function Mouse.getRealPosition()
     return (sx - wx) / scale, (sy - wy) / scale
 end
 
+-- Returns true when any of the given buttons is held (1 left, 2 right, 3 middle), a real one or one
+-- pressed through katsa.mouse.press.
 function Mouse.isDown(...)
     for i = 1, select('#', ...) do
         local button = select(i, ...)
@@ -60,6 +67,8 @@ end
 -- silently point at the wrong place.
 local landingReported = false
 
+-- Host check that a warped cursor really arrived at x, y (logical pixels); reports once when the
+-- system moved it elsewhere. Games do not call it.
 function Mouse.checkLanding(x, y)
     if landingReported then
         return
@@ -91,6 +100,8 @@ function Mouse.press(button, x, y)
     katsa.event.push('mousepressed', x, y, button, false, 1)
 end
 
+-- Programmatic input: releases a button that press held and pushes the mousereleased event. The
+-- button defaults to 1 and the position to the current pointer.
 function Mouse.release(button, x, y)
     button = button or 1
     if not x then
@@ -108,18 +119,23 @@ function Mouse.click(x, y, button)
     end)
 end
 
+-- Turns relative mode on or off. On hides the cursor and keeps it centred while mousemoved delivers
+-- raw deltas, the mode of first-person cameras.
 function Mouse.setRelativeMode(enabled)
     platform:setRelativeMouse(enabled)
 end
 
+-- Returns true while relative mode is on (the cursor is hidden and only movement deltas arrive).
 function Mouse.getRelativeMode()
     return platform ~= nil and platform:getRelativeMouse()
 end
 
+-- Shows or hides the cursor.
 function Mouse.setVisible(visible)
     platform:setCursorVisible(visible)
 end
 
+-- Returns true while the cursor is shown.
 function Mouse.isVisible()
     return platform:isCursorVisible()
 end
@@ -129,10 +145,12 @@ function Mouse.setPosition(x, y)
     platform:setMousePosition(x, y)
 end
 
+-- Moves the cursor horizontally to x (logical window pixels), keeping y.
 function Mouse.setX(x)
     platform:setMousePosition(x, select(2, platform:getMousePosition()))
 end
 
+-- Moves the cursor vertically to y (logical window pixels), keeping x.
 function Mouse.setY(y)
     platform:setMousePosition((platform:getMousePosition()), y)
 end
@@ -142,6 +160,7 @@ function Mouse.setGrabbed(grabbed)
     platform:setMouseGrab(grabbed)
 end
 
+-- Returns true while the mouse is confined to the window (see setGrabbed).
 function Mouse.isGrabbed()
     return platform:getMouseGrab()
 end
@@ -152,14 +171,17 @@ function Mouse.getSystemCursor(name)
     return platform:getSystemCursor(name)
 end
 
+-- Sets the cursor shape from a cursor object (katsa.mouse.getSystemCursor); nil restores the arrow.
 function Mouse.setCursor(cursor)
     platform:setCursor(cursor or platform:getSystemCursor('arrow'))
 end
 
+-- Returns the active cursor object, the one last given to setCursor (an arrow by default).
 function Mouse.getCursor()
     return platform.activeCursor
 end
 
+-- Returns true: system cursors are available on every platform this runtime targets.
 function Mouse.isCursorSupported()
     return true
 end

@@ -42,6 +42,16 @@ function Module.run(self)
         #problems == 0,
         'The API reference lists the functions of every module ' .. table.concat(problems, '; ')
     )
+    local stale = Api.syncDescriptions(Module.write)
+    if Module.write then
+        print('API functions without a source comment: ' .. table.concat(stale, ', '))
+    end
+    self:check(
+        #stale == 0 or Module.write,
+        'Every API description is the comment above the function (run --test-docs.reference): '
+            .. table.concat(stale, ', ', 1, math.min(#stale, 12))
+            .. (#stale > 12 and ' ... ' .. #stale .. ' in all' or '')
+    )
     local resources = Resources.new(require('validation.tests.fixtures.manifest'))
     local world =
         World3D.new(resources, require('source.engine.graphics.lighting.defaults').create())
@@ -57,7 +67,7 @@ function Module.run(self)
     local lookup = function(name)
         return world.nodeTypes[name] or Node.classes[name]
     end
-    local stale = Nodes.syncDescriptions(lookup, Module.write)
+    stale = Nodes.syncDescriptions(lookup, Module.write)
     self:check(
         #stale == 0 or Module.write,
         'Every property description is the editor hint (run --test-docs.reference to rewrite): '

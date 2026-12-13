@@ -7,14 +7,18 @@ local keyRepeat = false
 -- Keys held down by press() rather than by the user; isDown reads them too.
 local synthetic = {}
 
+-- Connects the window layer that reads the real keyboard. Called once by the host at start; games
+-- do not call it.
 function Keyboard.setPlatform(p)
     platform = p
 end
 
+-- Turns key repeat on or off. Off by default; text fields turn it on while they have focus.
 function Keyboard.setKeyRepeat(enabled)
     keyRepeat = enabled == true
 end
 
+-- Returns true when key repeat is on, that is when a held key keeps sending keypressed events.
 function Keyboard.hasKeyRepeat()
     return keyRepeat
 end
@@ -38,6 +42,8 @@ function Keyboard.isDown(...)
     return false
 end
 
+-- Returns true when any of the given scancodes is held, a real one or one pressed through
+-- katsa.keyboard.press.
 function Keyboard.isScancodeDown(...)
     for i = 1, select('#', ...) do
         local scancode = select(i, ...)
@@ -58,6 +64,8 @@ function Keyboard.press(key)
     katsa.event.push('keypressed', key, Keyboard.getScancodeFromKey(key), false)
 end
 
+-- Programmatic input: releases a key that press held and pushes the keyreleased event. Does nothing
+-- for a key that is not held.
 function Keyboard.release(key)
     if not synthetic[key] then
         return
@@ -74,20 +82,27 @@ function Keyboard.tap(key)
     end)
 end
 
+-- Returns the scancode of a key name. Keys and scancodes share names here, so the value comes back
+-- unchanged.
 function Keyboard.getScancodeFromKey(key)
     return key
 end
 
+-- Returns the key name for a scancode. This layer names keys and scancodes the same way, so the
+-- value comes back unchanged.
 function Keyboard.getKeyFromScancode(scancode)
     return scancode
 end
 
+-- Turns text input on or off. On shows the on-screen keyboard on phones and delivers textinput
+-- events with typed characters.
 function Keyboard.setTextInput(enabled)
     if platform then
         platform:setTextInput(enabled)
     end
 end
 
+-- Returns true while the on-screen or IME text input is active (see setTextInput).
 function Keyboard.hasTextInput()
     return platform ~= nil and platform.textInput == true
 end

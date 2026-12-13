@@ -10,7 +10,7 @@ a message from the program to the person that stays outside the window.  if kats
 | --- | --- |
 | `katsa.notification.cancel(id)` | Removes a shown notification (the id given to `show`; on Windows and desktops there is one). |
 | `katsa.notification.hasPermission()` | Android 13 and newer ask the player once; everywhere else this is true. |
-| `katsa.notification.isSupported()` | Returns a boolean: supported. |
+| `katsa.notification.isSupported()` | Returns true when the platform can show notifications (Android). |
 | `katsa.notification.requestPermission()` | Asks for the permission when it is missing (the system shows its own dialog). Returns the current state; on Android the answer arrives later, so ask once, then check `hasPermission`. |
 | `katsa.notification.show(title, message, options)` | options: type ('info', 'warning' or 'error'), id (a small integer; a new notification with the same id replaces the old one on Android). Returns whether it was handed to the system. |
 
