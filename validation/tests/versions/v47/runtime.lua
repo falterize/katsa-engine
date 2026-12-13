@@ -113,7 +113,6 @@ function Runtime:update()
             name = 'TestOccluder',
             position = { wx, wy, wz - 30 },
             size = { 30, 60, 8 },
-            texture = 'white',
         })
         scene.world:updateObject(blocker)
         self:check(

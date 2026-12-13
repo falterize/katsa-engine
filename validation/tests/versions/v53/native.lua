@@ -25,7 +25,7 @@ return function(test)
     )
     local mesh = world:create(
         'Mesh3D',
-        { name = 'InterpolatedMesh', size = { 2, 2, 2 }, position = { 3, 0, 0 }, texture = 'white' },
+        { name = 'InterpolatedMesh', size = { 2, 2, 2 }, position = { 3, 0, 0 } },
         body
     )
     local socket = world:create('Attachment3D', { position = { 3, 0, 0 } }, body)
@@ -85,7 +85,6 @@ return function(test)
         shape = 'Plane',
         position = { 0, -5, 80 },
         size = { 100, 1, 100 },
-        texture = 'white',
     })
     renderer:draw(world, camera, 0)
     check(
@@ -160,20 +159,23 @@ return function(test)
             and not pcall(Physics.new, { maxSteps = 1.5 }),
         'Fixed-step and trigger budgets reject invalid settings'
     )
-    local sensor = world:create(
-        'Body3D',
-        { bodyType = 'Static', position = { 200, 0, 80 }, size = { 12, 12, 12 }, isTrigger = true }
-    )
-    local nearby = world:create(
-        'Body3D',
-        { bodyType = 'Static', position = { 200, 0, 80 }, size = { 2, 2, 2 } }
-    )
-    for i = 1, 100 do
+    -- A body is solid through its Collider3D children.
+    local function solid(properties, trigger)
+        local body = world:create('Body3D', properties)
         world:create(
-            'Body3D',
-            { bodyType = 'Static', position = { i * 20, 500, 80 }, size = { 2, 2, 2 } }
+            'Collider3D',
+            { shape = 'Box', size = properties.size, isTrigger = trigger },
+            body
         )
+        return body
     end
+    local sensor =
+        solid({ bodyType = 'Static', position = { 200, 0, 80 }, size = { 12, 12, 12 } }, true)
+    local nearby = solid({ bodyType = 'Static', position = { 200, 0, 80 }, size = { 2, 2, 2 } })
+    for i = 1, 100 do
+        solid({ bodyType = 'Static', position = { i * 20, 500, 80 }, size = { 2, 2, 2 } })
+    end
+    world:updateNodes(0.01)
     local entered, exited = 0, 0
     local nearbyBody = nearby
     sensor:connect('triggerEnter', function(other)

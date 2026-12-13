@@ -6,10 +6,6 @@ function Image.initialize(node)
     node.imageMode = node.imageMode or 'Decal'
     node.xml = node.xml or ''
     node.fitMode = node.fitMode or 'Stretch'
-    if node.fitMode == 'Tile' and node.mode == nil then
-        node.imageMode = 'Tiles'
-        node.fitMode = 'Stretch'
-    end
     if node.pixel ~= nil and node.pixelate == nil then
         node.pixelate = node.pixel
     end

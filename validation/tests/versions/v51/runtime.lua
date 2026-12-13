@@ -38,11 +38,11 @@ function Runtime:update(dt)
             local props = require('source.engine.editor.inspectors.properties')
             local field
             for _, f in ipairs(ws.fields) do
-                if f.key == 'fitMode' then
+                if f.key == 'imageMode' then
                     field = f
                 end
             end
-            props.set(scene, scene.state.fitImage, field, 'Tile')
+            props.set(scene, scene.state.fitImage, field, 'Tiles')
             ws:toggle(true)
             ws:update(0)
             local found = false
@@ -53,9 +53,9 @@ function Runtime:update(dt)
             end
             self:check(
                 found,
-                'Workspace refreshes conditional fields immediately after changing FitMode'
+                'Workspace refreshes conditional fields immediately after changing ImageMode'
             )
-            props.set(scene, scene.state.fitImage, field, 'Fit')
+            props.set(scene, scene.state.fitImage, field, 'Decal')
             ws:update(0)
             found = false
             for _, f in ipairs(ws.fields) do

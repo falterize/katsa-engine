@@ -25,7 +25,7 @@ function Class.mount(world, properties, parent)
     properties.textureOffset = properties.textureOffset or { 0, 0 }
     properties.tileSize = properties.tileSize or { 0.25, 0, 0.25, 0 }
     properties.tileOffset = properties.tileOffset or { 0, 0 }
-    properties.fitMode = properties.fitMode or 'Tile'
+    properties.fitMode = properties.fitMode or 'Stretch'
     properties.canvasPixelsPerUnit = properties.canvasPixelsPerUnit or 16
     properties.imageOffset = properties.imageOffset or { 0, 0 }
     properties.imageRotation = properties.imageRotation or 0

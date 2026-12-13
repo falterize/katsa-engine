@@ -124,6 +124,7 @@ return function(test)
     check(body.collisionGroup == 'Sensors', 'Collision group rename updates body properties')
     local UI = require('source.engine.ui')
     local ui = UI.new(320, 240, r)
+    ui.parent = require('source.engine.nodes').new('World3D', {})
     local scroll =
         ui:create('ScrollFrame', {
             size = { 0, 200, 0, 150 },

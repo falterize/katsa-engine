@@ -31,6 +31,7 @@ return function(test)
         'UDim2 resolves both Scale/Offset pairs and supports arithmetic'
     )
     local ui = UI.new(200, 160, resources)
+    ui.parent = require('source.engine.nodes').new('World3D', {})
     local group = ui:create('CanvasGroup', { size = { 1, 0, 1, 0 }, transparency = 0.5 })
     local frame = ui:create('Frame', {
         position = { 0, 20, 0, 20 },
@@ -104,9 +105,10 @@ return function(test)
     r, green, b = data:getPixel(22, 60)
     check(green > 0.45, 'Disabling nested stroke gradient removes its alpha effect')
     data:release()
-    gradient.colorStops = {
-        { time = 0, color = { 1, 0, 0 }, transparency = 0 },
-        { time = 1, color = { 1, 0, 0 }, transparency = 1 },
+    -- `colorStops` is only a creation shorthand; a live Ramp keeps its stops in `points`.
+    gradient.points = {
+        { time = 0, value = { 1, 0, 0, 1 } },
+        { time = 1, value = { 1, 0, 0, 0 } },
     }
     gradient.offset = { 0, 0, 0, 0 }
     gradient.rotation = 0
@@ -211,7 +213,7 @@ return function(test)
     local image = ui:create('ImageRect', {
         size = { 0, 120, 0, 80 },
         image = 'assets/textures/ui/litter.png',
-        fitMode = 'Tile',
+        imageMode = 'Tiles',
         tileSize = {
             0,
             20,
@@ -231,14 +233,17 @@ return function(test)
         has(image, 'tileSize') and has(image, 'tileOffset'),
         'Tile mode exposes conditional grid fields'
     )
-    local oldTile = image.tileSize
-    image.fitMode = 'Fit'
+    local oldTile = { image.tileSize[1], image.tileSize[2], image.tileSize[3], image.tileSize[4] }
+    image.imageMode = 'Decal'
     check(
-        not has(image, 'tileSize') and image.tileSize == oldTile,
+        not has(image, 'tileSize')
+            and image.tileSize[2] == oldTile[2]
+            and image.tileSize[4] == oldTile[4],
         'Hiding a conditional property preserves its saved value'
     )
     for _, mode in ipairs({ 'Fit', 'Crop', 'Stretch', 'Tile' }) do
-        image.fitMode = mode
+        image.imageMode = mode == 'Tile' and 'Tiles' or 'Decal'
+        image.fitMode = mode == 'Tile' and 'Stretch' or mode
         data = pixels()
         data:release()
         check(true, 'Native image drawing supports ' .. mode)
@@ -260,7 +265,6 @@ return function(test)
         'Crop fills the region with symmetric excess'
     )
     local settings = require('source.engine.graphics.lighting.defaults').create()
-    settings.sun.enabled = false
     settings.shadows.enabled = false
     settings.sky.enabled = false
     settings.fog.enabled = false
@@ -273,7 +277,6 @@ return function(test)
         position = { 0, 0, 100 },
         size = { 20, 40, 10 },
         rotation = { 0, 0, 0 },
-        texture = 'white',
     })
     local board = world:create('BillboardUI', {
         name = 'Panel',
@@ -397,7 +400,7 @@ return function(test)
     -- Triangle picking uses all occluders, not merely objects carrying detectors.
     local object = world:create(
         'Mesh3D',
-        { name = 'Clickable', position = { 0, 0, 100 }, size = { 20, 20, 20 }, texture = 'white' }
+        { name = 'Clickable', position = { 0, 0, 100 }, size = { 20, 20, 20 } }
     )
     local detector = world:create('Button3D', { radius = 110 }, object)
     check(
@@ -407,19 +410,23 @@ return function(test)
     world:setInteractionSource(camera)
     check(detector:canActivate(), 'Explicit spectator source enables distance checks')
     local count = 0
-    detector:connect('clicked', function()
+    detector:connect('click', function()
         count = count + 1
     end)
     ui.width, ui.height = 640, 360
-    local input = Input.new({
+    -- The input finds the screen UI through the scene's node tree.
+    local fakeScene = {
         world = world,
         camera = camera,
         ui = ui,
-        renderer = {
-            top = {},
-            transparent = {},
+        renderer = { top = {}, transparent = {} },
+        root = {
+            find = function()
+                return ui
+            end,
         },
-    })
+    }
+    local input = Input.new(fakeScene)
     input:press('mouse', 320, 180)
     input:release('mouse', 320, 180)
     check(count == 1, 'Mouse tap on nearest 3D geometry emits clicked')
@@ -427,15 +434,16 @@ return function(test)
     input:move('touch', 340, 180, 20, 0)
     input:release('touch', 340, 180)
     check(count == 1, 'Pointer drag cancels pending 3D click')
-    local cameraInput =
-        Input.new({ world = world, camera = camera, ui = ui, renderer = { top = {}, transparent = {} } })
+    local cameraInput = Input.new(fakeScene)
     require('game.runtime.input.controller').install(cameraInput, {
         joystick = { x = 20, y = 140, radius = 10 },
         camera = { x = 0, y = 0, width = 640, height = 360 },
         sensitivity = 0.1,
+        speed = 10,
     })
     cameraInput:press('look', 320, 180)
     cameraInput:move('look', 340, 185, 20, 5)
+    cameraInput:update(1 / 60)
     cameraInput:release('look', 340, 185)
     check(
         count == 1 and camera.rotation[2] ~= 0,
@@ -454,7 +462,7 @@ return function(test)
     detector.radius = 110
     local blocker = world:create(
         'Mesh3D',
-        { name = 'Blocker', position = { 0, 0, 50 }, size = { 20, 20, 10 }, texture = 'white' }
+        { name = 'Blocker', position = { 0, 0, 50 }, size = { 20, 20, 10 } }
     )
     input:press('touch', 320, 180)
     input:release('touch', 320, 180)
@@ -569,7 +577,10 @@ return function(test)
         scopedBoard.drawable and scopedBoard.scriptTicks == 1,
         'Scoped BillboardUI preserves renderer update while running game callback'
     )
-    local foreign = World3D.new(resources, settings)
+    local foreign = World3D.new(
+        Resources.new(require('validation.tests.fixtures.manifest')),
+        require('source.engine.graphics.lighting.defaults').create()
+    )
     foreign:registerNodeType(
         'SceneProbe',
         { base = 'Node3D', properties = { power = { default = 99 } } }
@@ -593,7 +604,9 @@ return function(test)
         end,
     })
     local customWidget = scopedUI:create('SceneWidget', { size = { 1, 0, 1, 0 } }, scopedUI.content)
+    -- UI nodes are stepped by their own World2D (the scene calls both).
     world:updateNodes(0.1)
+    scopedUI:updateNodes(0.1)
     check(
         customWidget.power == 4 and customWidget.scriptTicks == 1 and has(customWidget, 'power'),
         'UI bound to a World3D shares scoped registration, lifecycle and property descriptors'
@@ -647,7 +660,6 @@ return function(test)
     )
     local ts = decal.textureSize
     decal.imageMode = 'Tiles'
-    decal.fitMode = 'Tile'
     check(
         has(decal, 'tileSize') and not has(decal, 'textureSize') and decal.textureSize == ts,
         'Switching Decal3D modes preserves inactive settings'
@@ -694,6 +706,7 @@ return function(test)
         not captured.decalRepeat and captured.decalUVScale[1] == 1,
         'Decal3D places one image instead of repeating'
     )
+    world:createPhysics({ backend = 'oimo', gravity = { 0, 0, 0 } })
     require('game.scenes.nightPlayer.nodes.bouncePad').register(world)
     local pad = world:create('BouncePad', { name = 'ReusableTrampoline', launchSpeed = 180 })
     local velocity = { 1, 2, 3 }
@@ -705,11 +718,11 @@ return function(test)
             velocity = value
         end,
     }
-    pad.pendingLaunch = fake
+    pad.pendingLaunch = { physics = fake }
     world:updateNodes(0.1)
     check(velocity[2] == 180, 'Reusable game BouncePad applies its exposed launch speed')
     pad.enabled = false
-    pad.pendingLaunch = fake
+    pad.pendingLaunch = { physics = fake }
     velocity[2] = 0
     world:updateNodes(0.1)
     check(velocity[2] == 0, 'Disabled BouncePad cannot launch a body')

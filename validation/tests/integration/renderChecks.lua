@@ -17,7 +17,6 @@ return function(test)
         name = 'Near',
         position = { 0, 0, 20 },
         size = { 10, 10, 10 },
-        texture = 'white',
     })
     local light = world:addLight({
         type = 'PointLight3D',
@@ -64,7 +63,6 @@ return function(test)
         name = 'Far',
         position = { 0, 0, 40 },
         size = { 20, 20, 20 },
-        texture = 'white',
         color = { 0, 0, 1 },
     })
     local r, g, b = sample()

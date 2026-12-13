@@ -41,7 +41,6 @@ function Benchmark.new(manager)
         shape = 'Plane',
         position = { 0, -12, 120 },
         size = { 800, 0, 800 },
-        texture = 'white',
         castShadow = false,
     })
     local caster
@@ -51,7 +50,6 @@ function Benchmark.new(manager)
                 name = 'Cube' .. x .. '.' .. z,
                 position = { (x - 10.5) * 24, 0, z * 24 - 60 },
                 size = { 14, 18, 14 },
-                texture = 'white',
             })
             if x == 10 and z == 8 then
                 caster = object

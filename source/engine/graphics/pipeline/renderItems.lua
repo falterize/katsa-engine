@@ -156,16 +156,15 @@ function RenderItems.install(Renderer)
         shader:send('decalTexture', decal == true)
         if decal then
             local sx, sy, ox, oy = 1, 1, node.imageOffset[1], node.imageOffset[2]
-            local repeatImage = node.mode == 'Texture'
-                or node.mode == 'Tiles' and node.fitMode == 'Tile'
+            local repeatImage = node.imageMode == 'Texture' or node.imageMode == 'Tiles'
             local width, height = node.worldWidth, node.worldHeight
-            if node.mode == 'Tiles' then
+            if node.imageMode == 'Tiles' then
                 width, height = width * node.canvasPixelsPerUnit, height * node.canvasPixelsPerUnit
             end
             local iw, ih = node.textureImage:getDimensions()
             ox, oy, sx, sy =
                 require('source.engine.components.media.image').uv(node, iw, ih, width, height)
-            if node.mode == 'Decal' then
+            if node.imageMode == 'Decal' then
                 ox, oy = node.imageOffset[1], node.imageOffset[2]
             end
             shader:send('decalRepeat', repeatImage)

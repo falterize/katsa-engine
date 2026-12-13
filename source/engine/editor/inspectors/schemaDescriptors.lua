@@ -35,39 +35,9 @@ local descriptions = {
         },
         density = { min = 0.00001 },
     },
-    ImageRect = {
-        tileSize = { visibleWhen = { key = 'fitMode', equals = 'Tile' } },
-        tileOffset = { visibleWhen = { key = 'fitMode', equals = 'Tile' } },
-    },
     Decal3D = {
-        textureSize = { visibleWhen = { key = 'mode', equals = 'Texture' } },
-        textureOffset = { visibleWhen = { key = 'mode', equals = 'Texture' } },
-        fitMode = { visibleWhen = { key = 'mode', equals = 'Tiles' } },
-        tileSize = {
-            visibleWhen = {
-                { key = 'mode', equals = 'Tiles' },
-                {
-                    key = 'fitMode',
-                    equals = 'Tile',
-                },
-            },
-        },
-        tileOffset = {
-            visibleWhen = {
-                { key = 'mode', equals = 'Tiles' },
-                {
-                    key = 'fitMode',
-                    equals = 'Tile',
-                },
-            },
-        },
-        canvasPixelsPerUnit = {
-            visibleWhen = {
-                { key = 'mode', equals = 'Tiles' },
-                { key = 'fitMode', equals = 'Tile' },
-            },
-        },
-        imageOffset = { visibleWhen = { key = 'mode', equals = 'Decal' } },
+        canvasPixelsPerUnit = { visibleWhen = { key = 'imageMode', equals = 'Tiles' } },
+        imageOffset = { visibleWhen = { key = 'imageMode', equals = 'Decal' } },
     },
 }
 
