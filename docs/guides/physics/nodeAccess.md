@@ -24,6 +24,7 @@ Reading it as a chain: `node` has a `physics`; that `physics` lives in a `space`
 body; it points back to its `node`.
 
 ```lua
+-- fragment
 local p = ball.physics
 p.node == ball                 -- true
 p.space == world.physics       -- true  (the whole simulation: queries, groups, gravity)
@@ -98,6 +99,7 @@ Settings you author stay properties of the node: `mass`, `density`, `friction`, 
 properties read only.
 
 ```lua
+-- fragment
 ball.velocity = { 0, 12, 0 }          -- set once, readable code
 local v = ball.velocity               -- fresh table, fine for occasional use
 

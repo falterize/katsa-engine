@@ -23,6 +23,7 @@ while off.
 ## Measuring your own code
 
 ```lua
+-- fragment
 local profiler = manager.profiler            -- scene.manager.profiler inside a scene
 local stamp = profiler:begin()               -- nil while disabled
 -- ... work ...

@@ -21,6 +21,12 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 
 The camera of a World2D: immediate follow, zoom, field of view and a reference height. Make it current with `world:setCurrentCamera(camera)`.
 
+```lua
+-- example
+local camera = ui:create('Camera2D', { position = { 640, 360 }, zoom = 2 })
+ui:setCurrentCamera(camera)
+```
+
 Base class and inherited properties: [Node2D](spatial.md#node2d) → [Node](core.md#node).
 
 | Property | Type | Default | Range / options | Description |

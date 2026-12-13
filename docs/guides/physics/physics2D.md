@@ -9,6 +9,7 @@ own their full code, assets and system startup inside their scene folders.
 Scene settings can contain:
 
 ```lua
+-- fragment
 physics2D = {
     unitsPerMeter = 64,
     gravity = { 0, -627.84 },

@@ -207,7 +207,7 @@ Ribbon that follows a moving node and fades behind it.
 
 Example from the source:
 
-```lua
+```text
 Single  one node (attachment0, or the Trail3D itself) is the centre; the trail always turns its
         width toward the camera and `width` sets the width.
 Dual    two nodes mark the top and bottom edge like a Roblox Trail; their distance is the width.

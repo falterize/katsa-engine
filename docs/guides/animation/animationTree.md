@@ -84,6 +84,7 @@ and `Blend`, accept `filter` (bone names, or `{ Bone = weight }`) and `filterChi
 ### OneShot
 
 ```lua
+-- fragment
 { type = 'OneShot', input = locomotion, shot = 'Wave', request = 'wave', fadeIn = 0.1, fadeOut = 0.2,
   filter = { 'Upper_Arm_R' }, filterChildren = true, abort = 'stopWave', restart = false }
 tree:trigger('wave')
@@ -96,6 +97,7 @@ out and ends with its longest clip. `restart = true` restarts it when requested 
 ### Transition
 
 ```lua
+-- fragment
 { type = 'Transition', param = 'stance', fade = 0.25, curve = 'smooth',
   inputs = { { 'Stand', stand }, { 'Crouch', crouch } } }
 tree:set('stance', 'Crouch')   -- an input name or its 1-based index
@@ -116,6 +118,7 @@ transition fires. `tree:travel('Target')` walks the shortest chain of transition
 `switch`; with no chain it jumps directly. `tree:state()` is the first state machine's state.
 
 ```lua
+-- fragment
 { type = 'TimeSeek', seek = 'rewind', child = clip }
 tree:set('rewind', 0)   -- seeks to second 0, then the parameter clears itself
 ```

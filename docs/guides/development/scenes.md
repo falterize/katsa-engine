@@ -120,6 +120,7 @@ return {
 Everything else is code in `main.lua` / `scripts/content.lua`, where the scene builds its world:
 
 ```lua
+-- fragment
 function Scene.create(scene, context)
     -- The engine makes no camera: a scene that shows 3D creates one like any node.
     local world3D = scene.root:find('World3D')

@@ -66,6 +66,7 @@ contexts such as the scene, none inside a world: `scene.physics3D` / `scene.phys
 ## The standard `main.lua`
 
 ```lua
+-- fragment
 function Scene.create(scene, context)
     local state = Content.new(scene)
     state.world3D = scene.root:find('World3D')            -- looked up once, not every frame

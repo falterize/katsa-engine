@@ -17,6 +17,13 @@ Properties: see [Constraint2D](#constraint2d); the inspector shows the ones that
 
 Rigid body of a 2D physics world. Collider2D children give it shape.
 
+```lua
+-- example
+local crate = ui:create('Body2D', { name = 'Crate', position = { 400, 300 } })
+ui:create('Collider2D', { shape = 'Box', size = { 64, 64 } }, crate)
+crate.velocity = { 120, 0 }
+```
+
 Base class and inherited properties: [Node2D](spatial.md#node2d) → [Node](core.md#node).
 
 | Property | Type | Default | Range / options | Description |

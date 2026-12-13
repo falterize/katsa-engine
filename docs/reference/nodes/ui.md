@@ -85,6 +85,16 @@ Methods:
 
 Scrollable container with a canvas, scroll bars, inertia and overscroll.
 
+```lua
+-- fragment
+local list = ui:create('ScrollFrame', {
+    size = { 0, 300, 0, 200 },
+    canvasSize = { 0, 300, 0, 1000 },   -- taller than the frame: it scrolls vertically
+    dragWithMouse = true,               -- touch always swipes; the mouse only with this on
+})
+ui:create('TextLabel', { text = 'Item', size = { 1, 0, 0, 40 } }, list)
+```
+
 Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uinode) → [Node](core.md#node).
 
 | Property | Type | Default | Range / options | Description |
@@ -158,6 +168,11 @@ Methods:
 ### TextBox
 
 Editable text field (single or multi line) built on Label.
+
+```lua
+-- fragment
+local name = ui:create('TextBox', { placeholderText = 'Your name', size = { 0, 240, 0, 36 } })
+```
 
 Base class and inherited properties: [Label](ui.md#label) → [Frame](ui.md#frame) → [UINode](ui.md#uinode) → [Node](core.md#node).
 

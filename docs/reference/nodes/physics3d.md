@@ -17,6 +17,14 @@ Properties: see [Constraint3D](#constraint3d); the inspector shows the ones that
 
 Rigid body of a 3D physics world. Collider3D children give it shape.
 
+```lua
+-- example
+local ball = world:create('Body3D', { name = 'Ball', position = { 0, 10, 0 } })
+world:create('Collider3D', { shape = 'Sphere', radius = 1 }, ball)
+world:create('Mesh3D', { shape = 'Sphere', size = { 2, 2, 2 } }, ball)
+ball.velocity = { 0, 5, 0 }
+```
+
 Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core.md#node).
 
 | Property | Type | Default | Range / options | Description |
@@ -138,6 +146,17 @@ Properties: see [Constraint3D](#constraint3d); the inspector shows the ones that
 ### HingeConstraint3D
 
 Rotation around one axis, with limits and a motor.
+
+```lua
+-- example
+local door = world:create('Body3D', { name = 'Door', position = { 0, 2, 0 } })
+local frame = world:create('Body3D', { name = 'Frame', bodyType = 'Static' })
+local a = world:create('Attachment3D', { name = 'A' }, door)
+local b = world:create('Attachment3D', { name = 'B' }, frame)
+world:create('HingeConstraint3D', {
+    attachment0 = a, attachment1 = b, lowerLimit = -90, upperLimit = 90,
+})
+```
 
 Base class and inherited properties: [Constraint3D](physics3d.md#constraint3d) → [Node](core.md#node).
 

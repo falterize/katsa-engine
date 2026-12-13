@@ -280,6 +280,7 @@ return Spinner
 Add `spinner` to `settings.nodes`, preserving any existing entries:
 
 ```lua
+-- fragment
 nodes = { 'spinner' },
 ```
 

@@ -6,6 +6,7 @@ client; what a client does to its own world stays on that client (the Roblox mod
 ## Marking what replicates
 
 ```lua
+-- fragment
 -- server
 server:replicate(world)               -- once, after the world exists
 local round = world:create('Folder', { name = 'Round', replicated = true })

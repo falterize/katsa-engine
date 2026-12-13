@@ -24,6 +24,13 @@ Methods:
 
 A sound source: a file, volume, pitch, looping and optional 3D positioning.
 
+```lua
+-- fragment
+local music = world:create('Sound', { source = 'assets/audio/theme.ogg', looped = true })
+music:play()
+music.volume = 0.5
+```
+
 Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core.md#node).
 
 | Property | Type | Default | Range / options | Description |

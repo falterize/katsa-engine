@@ -140,6 +140,7 @@ that to the screen with `ui.scale` and `ui.offsetX/offsetY`, so pixels = units *
 positions). With scale 1 and no offset the two pairs are equal.
 
 ```lua
+-- fragment
 -- the UI is 800x450 logical units and the window shows it at scale 2
 local button = ui:labelButton({ size = { 0.5, 0, 0, 100 } }, ui.content)
 

@@ -55,6 +55,7 @@ Some engine parts are always called but only meaningful with a plugin: the scene
 with a null `profiler` (every method exists and does nothing). A plugin replaces it:
 
 ```lua
+-- fragment
 services = { profiler = './profiler' },   -- module with new(manager) returning the service
 ```
 
@@ -67,6 +68,7 @@ from the project's enabled plugins. A plugin that `requires` others brings them 
 A plugin that works on the scene host itself (tool bars, overlays) lists modules in its manifest:
 
 ```lua
+-- fragment
 sceneModules = { './editor', './debugMenu' },   -- each returns { install = function(scene) ... end }
 ```
 

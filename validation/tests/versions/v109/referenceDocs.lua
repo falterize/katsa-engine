@@ -22,6 +22,7 @@ local function listing(path)
 end
 
 function Module.run(self)
+    require('validation.tests.versions.v109.docsCode').run(self)
     local problems = {}
     for _, page in ipairs(listing('docs/reference/api')) do
         local name = page:match('^(.*)%.md$')

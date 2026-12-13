@@ -12,6 +12,7 @@ Runs a Lua script on worker threads in parallel with the game and exchanges mess
 Example from the source:
 
 ```lua
+-- fragment
 local actor = world:create('Actor', { script = 'scene://scripts/pathing.lua', workers = 2 })
 actor:on('progress', function(data) ... end)            -- messages the worker sends
 actor:request('solve', { from = a, to = b }, function(ok, path) ... end)

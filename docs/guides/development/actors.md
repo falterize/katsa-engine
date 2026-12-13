@@ -129,6 +129,7 @@ one worker with `send`, `request`, `on`, `poll`, `stop`, `destroy`, `getState`, 
 ## Loading images off the main thread
 
 ```lua
+-- fragment
 local loader = require('source.engine.core.resources.imageLoader').new()   -- up to 4 workers
 loader:load('assets/hero.png', function(ok, image) ... end)         -- image is a katsa.image ImageData
 -- every frame: loader:update()
