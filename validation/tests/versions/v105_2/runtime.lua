@@ -90,7 +90,12 @@ end
 function Tests:physics()
     local resources = self.manager.resources:scope()
     local world = World.new(resources)
-    world.physics = Physics.new({ backend = 'jolt', gravity = { 0, 0, 0 }, workerThreads = 0 })
+    world.physics = Physics.new({
+        backend = 'jolt',
+        gravity = { 0, 0, 0 },
+        unitsPerMeter = 20,
+        workerThreads = 0,
+    })
     local node = world:create('Body3D', { position = { 0, 50, 0 }, size = { 20, 20, 20 } })
     local body, driver = node.physics, world.physics.adapter
     body:setVelocity({ 40, 0, 0 })
@@ -146,8 +151,9 @@ function Tests:physics()
     )
     local sensor = world:create(
         'Body3D',
-        { bodyType = 'Static', isTrigger = true, position = { 120, 50, 0 }, size = { 30, 30, 30 } }
+        { bodyType = 'Static', position = { 120, 50, 0 }, size = { 30, 30, 30 } }
     )
+    sensor:addCollider({ shape = 'Box', size = { 30, 30, 30 }, isTrigger = true })
     local entered, exited = 0, 0
     sensor:connect('triggerEnter', function()
         entered = entered + 1

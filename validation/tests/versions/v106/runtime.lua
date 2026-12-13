@@ -97,6 +97,7 @@ function Tests:scenes()
             #panel.rows == 0 and panel.histories.fps and not panel.histories['physics.steps'],
             'Hidden Stats keeps only lightweight histories and no allocated rows: ' .. backend
         )
+        scene.statistics.replaced = false -- the ImGui Stats window would otherwise show the numbers
         scene.showStats = true
         for _ = 1, 40 do
             self.manager:update(1 / 60)
@@ -195,6 +196,7 @@ function Tests:draw()
         frameTime = 0,
         time = Time.new(),
         focused = true,
+        inputMap = require('source.engine.input.inputMap').new(),
         stack = { { update = function() end } },
     }, Manager)
     probe:update(0.01, 0.25)
