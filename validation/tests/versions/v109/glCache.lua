@@ -39,7 +39,10 @@ vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) {
     katsa.graphics.rectangle('fill', 0, 0, 8, 8)
     katsa.graphics.setCanvas()
     local r, g = canvas:newImageData():getPixel(4, 4)
-    self:check(g > 0.9 and r < 0.1, 'The shader draws with the latest uniform values')
+    self:check(
+        g > 0.9 and r < 0.1,
+        'The shader draws with the latest uniform values (r=' .. r .. ', g=' .. g .. ')'
+    )
     katsa.graphics.setShader()
 
     -- Meshes keep a vertex array object per shader: a changed vertex map, a disabled attribute and
