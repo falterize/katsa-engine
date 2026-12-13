@@ -306,16 +306,6 @@ function PropertyWrite.install(Properties)
         then
             return false, 'Use a local face name'
         end
-        if
-            key == 'mode'
-            and target.isA
-            and target:isA('Decal3D')
-            and value ~= 'Decal'
-            and value ~= 'Texture'
-            and value ~= 'Tiles'
-        then
-            return false, 'Use Decal, Texture or Tiles'
-        end
         if bodyOf(target) and (key == 'size' or key == 'scale') then
             return false, 'Collider3D size requires rebuilding the rigid body'
         end

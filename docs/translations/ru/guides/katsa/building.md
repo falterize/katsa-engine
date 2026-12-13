@@ -260,6 +260,9 @@ UTF-8, а DLL загружаются через Unicode API Windows.
 
 Все платформы используют один упаковщик, `tools/build/packageKatsa.py`:
 
+Для упаковки нужен Pillow: он собирает иконки платформ из одного PNG:
+`pip install -r tools/build/requirements.txt`.
+
 | Вывод | Команда |
 | --- | --- |
 | Архив игры (запуск `katsa Game.katsa`) | `python tools/build/packageKatsa.py --source <game folder> --output dist/Game.katsa` |

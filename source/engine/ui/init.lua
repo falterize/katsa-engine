@@ -244,8 +244,6 @@ function UI:setCurrentCamera(camera)
     return camera
 end
 
-UI.setCamera2D = UI.setCurrentCamera
-
 -- Converts a screen point to a world point of this 2D world (Y up), through the current camera when
 -- there is one.
 function UI:screenToWorld2D(x, y)

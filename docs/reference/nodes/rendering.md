@@ -73,7 +73,6 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `face` | string | `Front` | `Front`, `Back`, `Left`, `Right`, `Top`, `Bottom` | Face of the target surface the decal is projected onto. |
 | `surfaceOffset` | number | — | — | Distance from the surface. |
 | `image` | string | `''` | — | Path of the image. |
-| `mode` | string | `Decal` | `Decal`, `Texture`, `Tiles`, `Atlas` | Operating mode. *Shown when the node state allows it.* |
 | `fitMode` | string | `Stretch` | `Fit`, `Crop`, `Stretch` | How the image is fitted to the node (for example stretch or tile). *Shown when `imageMode` is one of `Decal`, `Atlas`, `XML`.* |
 | `pixelate` | boolean | `false` | — | Draw with nearest-neighbour sampling instead of smoothing. |
 | `textureSize` | vector2 | `{8, 8}` | — | Texture repetition size along surface U/V, in world units. Object resize changes repeat count. *Shown when `imageMode` = `Texture`.* |

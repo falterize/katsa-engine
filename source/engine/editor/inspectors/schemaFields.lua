@@ -231,7 +231,6 @@ local groups = {
         'face',
         'surfaceOffset',
         'image',
-        'mode',
         'fitMode',
         'pixelate',
         'textureSize',

@@ -8,7 +8,12 @@ for suite in "${suites[@]}"; do
     result="$(tools/dev/runTests.sh "$suite" 1500 | tee /dev/stderr | head -n 1)"
     case "$result" in
         *"failed: 0  exit: 0"*) ;;
-        *) echo "::error title=$suite failed::$result"; failed=1 ;;
+        *)
+            echo "::error title=$suite failed::$result"
+            log="${result##*log: }"
+            [ -f "$log" ] && grep -a "FAILED" "$log" | head -20
+            failed=1
+            ;;
     esac
 done
 exit "$failed"

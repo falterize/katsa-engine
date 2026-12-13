@@ -221,7 +221,6 @@ Methods:
 - `World2D:screenToWorld2D(x, y)` — Converts a screen point to a world point of this 2D world (Y up), through the current camera when there is one.
 - `World2D:scrollBy(node, deltaY, deltaX)` — Scrolls a ScrollFrame by deltaY (and deltaX) pixels, clamped to its canvas. Stops a running glide.
 - `World2D:set(node, values)` — Assigns several properties of a node at once, then refreshes the layout: ui:set(node, { visible = false, zIndex = 3 }).
-- `World2D:setCamera2D(camera)` — Chooses the Camera2D that views this world; nil removes it. The camera must belong to this world.
 - `World2D:setCurrentCamera(camera)` — Chooses the Camera2D that views this world; nil removes it. The camera must belong to this world.
 - `World2D:setDensity(density)` — Sets the render density, the scale of the render resolution (0.25 to 4).
 - `World2D:udim2(scaleX, offsetX, scaleY, offsetY)` — Creates a UDim2 value: scaleX, offsetX, scaleY, offsetY.

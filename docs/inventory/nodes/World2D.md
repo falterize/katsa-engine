@@ -59,7 +59,6 @@ Base chain: Node
 - `screenToWorld2D` — source/engine/ui/init.lua:251
 - `scrollBy` — source/engine/ui/layout/arrangement.lua:197
 - `set` — source/engine/ui/init.lua:172
-- `setCamera2D` — source/engine/ui/init.lua:238
 - `setCurrentCamera` — source/engine/ui/init.lua:238
 - `setDensity` — source/engine/ui/layout/arrangement.lua:233
 - `udim2` — source/engine/ui/init.lua:187

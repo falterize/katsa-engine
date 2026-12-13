@@ -264,6 +264,9 @@ binaries only, so an x86_64 emulator uses the Oimo backend for 3D physics.
 
 All platforms use one packager, `tools/build/packageKatsa.py`:
 
+Packaging needs Pillow, which builds the platform icons from one PNG:
+`pip install -r tools/build/requirements.txt`.
+
 | Output | Command |
 | --- | --- |
 | Game archive (run with `katsa Game.katsa`) | `python tools/build/packageKatsa.py --source <game folder> --output dist/Game.katsa` |

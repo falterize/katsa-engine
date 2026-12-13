@@ -10,10 +10,11 @@ end
 
 function Module.run(self)
     local ui = {}
-    for _, kind in ipairs({ 'container', 'labelButton', 'text', 'scroll' }) do
-        ui[kind] = function(_, props)
-            return node(props)
-        end
+    function ui:create(_, props)
+        return node(props)
+    end
+    function ui:labelButton(props)
+        return node(props)
     end
     katsa.log.clear()
     for i = 1, 150 do

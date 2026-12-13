@@ -225,8 +225,7 @@ function Schema.options(target, key)
         end
     end
     if key == 'mode' then
-        return target.isA and target:isA('Decal3D') and { 'Decal', 'Texture', 'Tiles', 'Atlas' }
-            or { 'Exponential', 'Linear' }
+        return { 'Exponential', 'Linear' }
     end
     if target._body and key == 'type' then
         return { 'Dynamic', 'Static', 'Kinematic' }

@@ -49,7 +49,6 @@ return {
         imageMode = 'How the image is interpreted: single image, atlas cell or XML sprite.',
         imageOffset = 'Offset of the image inside the decal.',
         imageRotation = 'Rotation of the image in degrees.',
-        mode = 'Operating mode.',
         onTop = 'Draw above the rest of the scene.',
         pixelate = 'Draw with nearest-neighbour sampling instead of smoothing.',
         positionRelativeTo = 'Overrides the layout space of `position`.',
