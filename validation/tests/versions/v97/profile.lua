@@ -77,7 +77,7 @@ function T:draw()
                     model,
                     { name = 'ProfileRig', position = { 0, 0, 80 } }
                 )
-                require('game.shared.models.proceduralClips').add(model)
+                require('game.scenes.modelLab.scripts.animation.proceduralClips').add(model)
                 model.animator:transition('Demo Walk', 0)
             end
             scene.showStats = case.stats or false

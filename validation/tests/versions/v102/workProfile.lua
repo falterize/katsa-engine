@@ -96,7 +96,7 @@ function T:draw()
                     model,
                     { name = 'ProfileRig', position = { 0, 0, 80 } }
                 )
-                require('game.shared.models.proceduralClips').add(model)
+                require('game.scenes.modelLab.scripts.animation.proceduralClips').add(model)
                 model.animator:transition('Demo Walk', 0)
             end
             local samples = os.getenv('KATSA_PROFILE_MSAA')

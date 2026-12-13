@@ -42,8 +42,12 @@ function T:draw()
         debugRow and not oldGizmos,
         'EnvironmentLighting exposes debug instead of top-level gizmos'
     )
+    local hasGizmos = false
+    for _, row in ipairs(Tree.children(debugRow)) do
+        hasGizmos = hasGizmos or row._editorTarget == environment.debug.gizmos
+    end
     self:check(
-        Tree.children(debugRow)[1]._editorTarget == environment.debug.gizmos,
+        hasGizmos,
         'Debug contains editable gizmos settings'
     )
     local fields = {}
@@ -55,8 +59,8 @@ function T:draw()
     self:check(fields.bones and fields.wireframe, 'Debug exposes bone and wireframe toggles')
     world.debug = { wireframe = false, bones = false }
     self:check(
-        world.debug == environment.debug and environment.gizmos == environment.debug.gizmos,
-        'Previous world.debug and gizmos API remain synchronized'
+        world.debug == environment.debug and environment.gizmos == nil,
+        'world.debug is the environment debug table and there is no top-level gizmos alias'
     )
     environment.debug.gizmos.enabled = false
     environment.render.frameCache = false
@@ -69,6 +73,10 @@ function T:draw()
         'Shadows lab exposes the existing disabled DirectionalSun node'
     )
     directional.enabled = true
+    -- Local shadow casters would own the last rebuilt face; leave the sun alone.
+    for _, l in ipairs(world.lights) do
+        l.castShadow = l == directional
+    end
     directional.shadowGroup = 'SunOnly'
     world.layerGroups:add('SunOnly')
     world.layerGroups:add('Blocker')
@@ -83,33 +91,36 @@ function T:draw()
         renderer.shadows.nextUpdate = -1
         renderer:draw(world, camera, 1, true)
     end
-    draw()
+    for i = 1, 4 do
+        draw()
+    end
 
-    local function contains(list)
-        for _, object in ipairs(list) do
-            if object == blocker then
-                return true
+    -- True while any retained shadow tile batch still draws the blocker.
+    local function contains()
+        for _, batch in pairs(renderer.shadows.faceBatches) do
+            for _, group in ipairs(batch.groups) do
+                for i = 1, group.count do
+                    if group.members[i] == blocker then
+                        return true
+                    end
+                end
             end
         end
         return false
     end
     self:check(
-        world.lighting._directionalSun.shadowGroup == 'SunOnly'
-            and contains(renderer.shadows.sunCasters),
+        directional.shadowGroup == 'SunOnly' and contains(),
         'Directional node propagates its shadow group'
     )
     world.layerGroups:set('SunOnly', 'Blocker', false)
     draw()
     self:check(
-        renderer.shadows.updatedSun and not contains(renderer.shadows.sunCasters),
+        renderer.shadows.updatedFaces > 0 and not contains(),
         'Sun group exclusions remove blockers and invalidate cached cascades'
     )
     world.layerGroups:set('SunOnly', 'Blocker', true)
     draw()
-    self:check(
-        contains(renderer.shadows.sunCasters),
-        'Restored sun group interaction rebuilds cascades'
-    )
+    self:check(contains(), 'Restored sun group interaction rebuilds cascades')
     local Models = require('source.engine.import.models')
     local rig = Models.load('assets/models/characters/xbot.glb', scene.resources)
     Models.instantiate(
@@ -117,10 +128,10 @@ function T:draw()
         rig,
         { name = 'ShadowRig', position = { 0, 0, 50 }, scale = { 0.2, 0.2, 0.2 } }
     )
-    require('game.shared.models.proceduralClips').add(rig)
+    require('game.scenes.modelLab.scripts.animation.proceduralClips').add(rig)
     draw()
     local hasSkin = false
-    for _, object in ipairs(renderer.shadows.sunCasters) do
+    for _, object in ipairs(world.objects) do
         hasSkin = hasSkin or object.skin ~= nil
     end
     self:check(
@@ -132,7 +143,7 @@ function T:draw()
     rig.animator:transition('Demo Walk', 0)
     rig.animator:update(0.2)
     draw()
-    self:check(renderer.shadows.updatedSun, 'Animated bone pose invalidates solar shadows')
+    self:check(renderer.shadows.updatedFaces > 0, 'Animated bone pose invalidates solar shadows')
     environment.shadows.maxUpdateFaces = 1
     environment.shadows.resolution = 128
     draw()

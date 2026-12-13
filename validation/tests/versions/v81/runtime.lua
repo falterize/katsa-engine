@@ -166,6 +166,8 @@ function T:draw()
     scene = self.manager:switch(require('game.runtime.application').new, 'combined')
     world, renderer, camera = scene.world, scene.renderer, scene.camera
     world.environment.render.frameCache = false
+    -- The early depth pass is skipped under multisampling.
+    world.environment.render.msaa = 0
     world.environment.shadows.sourceFadeSeconds = 0
     world.environment.shadows.maxUpdateFaces = 195
     world.environment.debug.gizmos.enabled = false
