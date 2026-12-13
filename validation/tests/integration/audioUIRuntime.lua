@@ -46,12 +46,13 @@ return function(test)
     local UI = require('source.engine.ui')
     local resources = Resources.new(require('validation.tests.fixtures.manifest'))
     local ui = UI.new(64, 64, resources)
+    ui.parent = Node.new('World3D', {})
     local label = ui:create(
         'Frame',
         { position = { 0, 8, 0, 8 }, size = { 0, 48, 0, 48 }, backgroundColor = { 1, 1, 1 } },
         ui.content
     )
-    ui:create('UICorner', { cornerRadius = 12 }, label)
+    ui:create('UICorner', { radius = { 0, 12 } }, label)
     ui:create('Ramp', {
         colorStops = {
             { time = 0, color = { 1, 0, 0 } },
@@ -60,7 +61,7 @@ return function(test)
     }, label)
     ui:create(
         'UIStroke',
-        { target = 'Border', thickness = 2, backgroundColor = { 1, 1, 1 } },
+        { target = 'Border', thickness = { 0, 2 }, color = { 1, 1, 1 } },
         label
     )
     local code = katsa.filesystem.read('assets/shaders/engine/uiGradient.glsl')

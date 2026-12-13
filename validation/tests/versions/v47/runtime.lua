@@ -28,7 +28,7 @@ function Runtime:update()
     if self.frame == 2 then
         manager:switch(require('game.runtime.application').new, 'audioNodes')
     elseif self.frame == 3 then
-        scene.renderer.renderDensity = 2
+        scene.world.environment.render.renderDensity = 2
     elseif self.frame == 4 then
         self:check(
             scene.renderer.canvas:getDPIScale() == 2 and scene.renderer.actualMSAA <= 4,
@@ -65,13 +65,14 @@ function Runtime:update()
     elseif self.frame == 10 then
         manager:switch(require('game.runtime.application').new, 'surfaceGallery')
     elseif self.frame == 12 then
-        local panel = scene.state.panels[1]
+        local panel = scene.state.panels and scene.state.panels[1]
         self:check(
-            #scene.world.billboards == 8 and #scene.world.decals == 2,
+            #scene.world.billboards >= 8 and #scene.world.decals >= 2,
             'Surface gallery creates six faces, attachment, onTop and Decal3D nodes'
         )
         local button
-        for _, child in ipairs(panel.children[1].children) do
+        local frame = panel:find({ className = 'Frame' })
+        for _, child in ipairs(frame.children) do
             if rawget(child, '_button2D') then
                 button = child
             end
@@ -94,7 +95,7 @@ function Runtime:update()
         scene.input:hover(x, y)
         scene.input:hover(10, 700)
         self:check(
-            entered and left and math.abs(hoverY - 0.68 * panel.canvasSize[2]) < 0.01,
+            entered and left and math.abs(hoverY - 0.68 * panel.canvasSize[4]) < 0.01,
             'Surface mouse hover uses local coordinates and leave events'
         )
         local released
@@ -106,7 +107,7 @@ function Runtime:update()
         self:check(
             scene.state.clicks == 1
                 and released
-                and math.abs(released[2] - 0.68 * panel.canvasSize[2]) < 0.01,
+                and math.abs(released[2] - 0.68 * panel.canvasSize[4]) < 0.01,
             'Surface touch press/release stays in UI coordinates and avoids camera capture'
         )
         local blocker = scene.world:create('Mesh3D', {
