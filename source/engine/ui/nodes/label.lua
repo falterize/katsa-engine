@@ -5,6 +5,7 @@ Class.propertySchema = {
     textKey = {},
 }
 
+-- Draws the background, then the text.
 function Class:drawSelf(ui)
     Class.base.drawSelf(self, ui)
     ui:drawText(self)

@@ -95,10 +95,12 @@ function Class.initialize(self)
     end)
 end
 
+-- Starts or continues the video.
 function Class:play()
     self.playing = true
 end
 
+-- Pauses the video.
 function Class:pause()
     self.playing = false
 end
@@ -348,6 +350,7 @@ function Class:tickVideo(ui)
     self._animating = current.state == 'playing'
 end
 
+-- Draws the background and the current video frame, and registers the video for decoding.
 function Class:drawSelf(ui)
     Class.base.drawSelf(self, ui)
     rawset(self, '_drawnAt', katsa.timer.getTime())

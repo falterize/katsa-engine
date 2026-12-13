@@ -100,6 +100,7 @@ local function drawBar(node, ui, horizontal)
     end
 end
 
+-- Draws the scrollbars (track and thumb) when they are visible.
 function Class:drawScrollBar(ui)
     if
         self.scrollBarThickness <= 0
@@ -121,14 +122,19 @@ function Class:drawScrollBar(ui)
     g.pop()
 end
 
+-- Draws the background of the scroll frame; its children are drawn clipped to the window.
 function Class:drawSelf(ui)
     Class.base.drawSelf(self, ui)
 end
 
+-- Returns the horizontal offset of the children: the window inset minus the scroll position and the
+-- overscroll stretch.
 function Class:getChildOffsetX()
     return (self._windowX or 0) - self.scrollX - (self._overX or 0)
 end
 
+-- Returns the vertical offset of the children: minus the scroll position and the overscroll
+-- stretch.
 function Class:getChildOffset()
     return -self.scrollY - (self._overY or 0)
 end
@@ -163,10 +169,12 @@ local function moveAxis(node, axis, delta)
     return rubber(excess, node.overscroll * window)
 end
 
+-- Returns true while the frame still glides or springs back, so it must keep updating.
 function Class:hasMotion()
     return self._vx ~= 0 or self._vy ~= 0 or self._exX ~= 0 or self._exY ~= 0
 end
 
+-- Stops a glide in progress by setting the scroll speed to zero.
 function Class:stopMotion()
     self._vx, self._vy = 0, 0
 end
@@ -234,10 +242,13 @@ function Class:stepMotion(ui, dt)
     ui:invalidate()
 end
 
+-- Returns which scrollbar part is at the screen point x, y, or nil.
 function Class:scrollBarAt(x, y)
     return ScrollBar.hit(self, x, y)
 end
 
+-- Handles a pointer phase: drags the scrollbar thumb, and swipes the content for touch (and for the
+-- mouse when dragWithMouse is on).
 function Class:pointer(ui, phase, x, y, id)
     if not self.scrollingEnabled then
         self._pointerX, self._pointerY, self._scrollPointer = nil, nil, nil

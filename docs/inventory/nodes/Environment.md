@@ -18,6 +18,6 @@ Base chain: Node
 ## Own methods
 
 - `applyQualityProfile` — source/engine/nodes/lighting/environment.lua:79
-- `destroy` — source/engine/nodes/lighting/environment.lua:107
+- `destroy` — source/engine/nodes/lighting/environment.lua:109
 - `initialize` — source/engine/nodes/lighting/environment.lua:8
 - `mount` — source/engine/nodes/lighting/environment.lua:84

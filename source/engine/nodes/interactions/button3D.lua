@@ -30,11 +30,13 @@ function Class.mount(world, properties, parent)
     return node
 end
 
+-- Sets the adornee: the Node3D the button is attached to instead of its parent; nil clears it.
 function Class:setAdornee(node)
     assert(node == nil or node:isA('Node3D'), 'Button3D Adornee must be a Node3D')
     return require('source.engine.world.rendering.surfaces.support').set(self, node)
 end
 
+-- Returns the node the button acts for: its adornee, or its parent.
 function Class:getTarget()
     if self._adorneeLost then
         return
@@ -42,6 +44,8 @@ function Class:getTarget()
     return self.adornee or self.parent
 end
 
+-- Returns true when the button may be pressed: enabled, alive and, with a radius, with the player
+-- inside it.
 function Class:canActivate()
     if not self.enabled or self.destroyed or self._destroying then
         return false

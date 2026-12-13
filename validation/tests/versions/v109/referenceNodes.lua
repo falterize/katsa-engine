@@ -104,6 +104,43 @@ function ReferenceNodes.compare(lookup)
     return problems
 end
 
+-- Method bullets read `- `Class:method(args)` — description`; the description is the comment above
+-- the method in the source. Returns the methods whose bullet differs or that have no comment.
+function ReferenceNodes.syncMethods(lookup, write)
+    local SourceComment = require('tools.docs.sourceComment')
+    local problems = {}
+    local listing = io.popen('ls ' .. DOCS)
+    for page in listing:lines() do
+        if page:match('%.md$') and page ~= 'README.md' then
+            local path, lines, changed = DOCS .. '/' .. page, {}, false
+            for line in io.lines(path) do
+                local class, method, call, text = line:match('^%- `(%w+)[:.](%w+)([^`]*)`(.*)$')
+                local owner = class and lookup(class)
+                local value = owner and owner[method]
+                if type(value) == 'function' then
+                    local _, comment = SourceComment.describe(value)
+                    comment = comment and comment:gsub('%s*\n%s*', ' ') or ''
+                    if comment == '' then
+                        problems[#problems + 1] = class .. ':' .. method .. ' (no comment)'
+                    elseif text ~= ' — ' .. comment then
+                        problems[#problems + 1] = class .. ':' .. method
+                        line = ('- `%s:%s%s` — %s'):format(class, method, call, comment)
+                        changed = true
+                    end
+                end
+                lines[#lines + 1] = line
+            end
+            if write and changed then
+                local file = assert(io.open(path, 'w'))
+                file:write(table.concat(lines, '\n'), '\n')
+                file:close()
+            end
+        end
+    end
+    listing:close()
+    return problems
+end
+
 -- The Description column comes from the editor hints, the single source of property text. Returns
 -- the rows whose text differs; with `write` the pages are rewritten from the hints instead.
 function ReferenceNodes.syncDescriptions(lookup, write)

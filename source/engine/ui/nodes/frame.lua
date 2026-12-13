@@ -27,6 +27,7 @@ function Class.initialize(self)
     self.visible = self.visible ~= false
 end
 
+-- Draws the background rectangle (colour, transparency, corners and stroke).
 function Class:drawSelf(ui)
     local style = require('source.engine.ui.style')
     local c = style.color(self, 'background')

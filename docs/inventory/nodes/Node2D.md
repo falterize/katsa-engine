@@ -18,9 +18,9 @@ Base chain: Node
 
 ## Own methods
 
-- `getWorldPose` — source/engine/nodes/spatial/node2D.lua:74
+- `getWorldPose` — source/engine/nodes/spatial/node2D.lua:75
 - `getWorldTransform` — source/engine/nodes/spatial/node2D.lua:44
 - `initialize` — source/engine/nodes/spatial/node2D.lua:13
-- `isVisible` — source/engine/nodes/spatial/node2D.lua:93
+- `isVisible` — source/engine/nodes/spatial/node2D.lua:97
 - `mount` — source/engine/nodes/spatial/node2D.lua:30
-- `setWorldPose` — source/engine/nodes/spatial/node2D.lua:79
+- `setWorldPose` — source/engine/nodes/spatial/node2D.lua:82

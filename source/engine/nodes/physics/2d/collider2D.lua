@@ -33,6 +33,8 @@ function Collider2D.mount(context, properties, parent)
     return Spatial.mount(context, properties, parent)
 end
 
+-- Returns the shape description handed to Box2D: shape, size, offset, density, friction, filters
+-- and, for polygons and images, the vertices.
 function Collider2D:descriptor()
     local descriptor = self._descriptor or { _nodeOwner = self }
     self._descriptor = descriptor
@@ -57,6 +59,7 @@ function Collider2D:descriptor()
     return descriptor
 end
 
+-- Sets the polygon points {x, y} in local world units and switches the shape to Polygon.
 function Collider2D:setPoints(points)
     require('source.engine.physics.2d.geometry.polygon').parts(points)
     self.points, self.shape = points, 'Polygon'

@@ -133,6 +133,8 @@ function Class:getCollider()
     end
 end
 
+-- Creates a Collider3D child with the given properties and returns it: body:addCollider({ shape =
+-- 'Box', size = { 2, 1, 2 } }).
 function Class:addCollider(properties)
     local collider = self._world:create('Collider3D', properties, self)
     self:update(0)
@@ -173,6 +175,8 @@ local settingsKeys = {
     'mass',
 }
 
+-- Keeps the physics body in step with the node: creates it from the colliders and settings, pushes
+-- changed settings and reads the result back.
 function Class:update(dt)
     if not self.physics or self.physics.destroyed or self:isStored() then
         return

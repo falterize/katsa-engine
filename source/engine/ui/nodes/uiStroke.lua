@@ -12,6 +12,8 @@ function Stroke.initialize(self)
     self.transparency = self.transparency or 0
 end
 
+-- Strokes the border or the text of the parent with colour, thickness and transparency. target must
+-- be Border or Text.
 function Stroke:applyLayout(parent)
     assert(
         self.target == 'Border' or self.target == 'Text',
@@ -19,5 +21,6 @@ function Stroke:applyLayout(parent)
     )
 end
 
+-- Draws nothing itself: a UIStroke only changes how its parent is drawn.
 function Stroke:drawSelf(ui) end
 return Stroke

@@ -104,6 +104,8 @@ function C.mount(context, properties, parent)
     return node
 end
 
+-- Refuses to destroy the Environment of a live world: every world has exactly one. Configure it
+-- instead.
 function C:destroy()
     assert(
         self.destroyed

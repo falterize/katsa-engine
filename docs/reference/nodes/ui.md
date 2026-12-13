@@ -28,7 +28,7 @@ Base class and inherited properties: [UINode](ui.md#uinode) → [Node](core.md#n
 
 Methods:
 
-- `Frame:drawSelf(ui)`
+- `Frame:drawSelf(ui)` — Draws the background rectangle (colour, transparency, corners and stroke).
 
 ### ImageRect
 
@@ -54,7 +54,7 @@ Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uin
 
 Methods:
 
-- `ImageRect:drawSelf(ui)`
+- `ImageRect:drawSelf(ui)` — Draws the background, then the image fitted by imageMode and fitMode, then the text when there is one.
 
 ### Label
 
@@ -79,7 +79,7 @@ Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uin
 
 Methods:
 
-- `Label:drawSelf(ui)`
+- `Label:drawSelf(ui)` — Draws the background, then the text.
 
 ### ScrollFrame
 
@@ -116,15 +116,15 @@ Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uin
 Methods:
 
 - `ScrollFrame:dragBy(ui, deltaY, deltaX)` — Applies a swipe delta (content follows the finger) with elastic ends.
-- `ScrollFrame:drawScrollBar(ui)`
-- `ScrollFrame:drawSelf(ui)`
-- `ScrollFrame:getChildOffset()`
-- `ScrollFrame:getChildOffsetX()`
-- `ScrollFrame:hasMotion()`
-- `ScrollFrame:pointer(ui, phase, x, y, id)`
-- `ScrollFrame:scrollBarAt(x, y)`
+- `ScrollFrame:drawScrollBar(ui)` — Draws the scrollbars (track and thumb) when they are visible.
+- `ScrollFrame:drawSelf(ui)` — Draws the background of the scroll frame; its children are drawn clipped to the window.
+- `ScrollFrame:getChildOffset()` — Returns the vertical offset of the children: minus the scroll position and the overscroll stretch.
+- `ScrollFrame:getChildOffsetX()` — Returns the horizontal offset of the children: the window inset minus the scroll position and the overscroll stretch.
+- `ScrollFrame:hasMotion()` — Returns true while the frame still glides or springs back, so it must keep updating.
+- `ScrollFrame:pointer(ui, phase, x, y, id)` — Handles a pointer phase: drags the scrollbar thumb, and swipes the content for touch (and for the mouse when dragWithMouse is on).
+- `ScrollFrame:scrollBarAt(x, y)` — Returns which scrollbar part is at the screen point x, y, or nil.
 - `ScrollFrame:stepMotion(ui, dt)` — Inertia glide and spring-back, advanced by UI:update while hasMotion() is true.
-- `ScrollFrame:stopMotion()`
+- `ScrollFrame:stopMotion()` — Stops a glide in progress by setting the scroll speed to zero.
 
 ### Shader2D
 
@@ -152,8 +152,8 @@ Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uin
 
 Methods:
 
-- `Slider:drawSelf(ui)`
-- `Slider:pointer(ui, phase, x, y, id)`
+- `Slider:drawSelf(ui)` — Draws the background, the filled part up to value and the handle.
+- `Slider:pointer(ui, phase, x, y, id)` — Handles a pointer phase: pressing or dragging sets value between min and max, rounded to step, and fires changed.
 
 ### TextBox
 
@@ -170,15 +170,15 @@ Base class and inherited properties: [Label](ui.md#label) → [Frame](ui.md#fram
 
 Methods:
 
-- `TextBox:blur()`
-- `TextBox:changedText()`
-- `TextBox:drawSelf(ui)`
-- `TextBox:focus(selectAll)`
-- `TextBox:insertText(text)`
-- `TextBox:lines()`
-- `TextBox:pointer(ui, phase, x, y, id)`
-- `TextBox:sendKey(key)`
-- `TextBox:syncText()`
+- `TextBox:blur()` — Takes the keyboard focus away from the box when it has it.
+- `TextBox:changedText()` — Copies the editor text into the text property and fires textChanged when it differs.
+- `TextBox:drawSelf(ui)` — Draws the background, the text or placeholder, the selection and the caret.
+- `TextBox:focus(selectAll)` — Gives the box the keyboard focus (the previous box loses it); selectAll selects the whole text.
+- `TextBox:insertText(text)` — Replaces the selection with text (inserts at the caret) and fires textChanged.
+- `TextBox:lines()` — Returns the lines of the text after wrapping, rebuilt only when the text or the width changed.
+- `TextBox:pointer(ui, phase, x, y, id)` — Handles a pointer phase: places the caret and extends the selection while dragging.
+- `TextBox:sendKey(key)` — Sends a key to the editor (arrows, backspace, copy, paste, undo ...) with the modifier keys that are held.
+- `TextBox:syncText()` — Makes the editor text equal to the text property and returns the editor.
 
 ### TileMap
 
@@ -213,23 +213,23 @@ Methods:
 - `TileMap:buildColliders(ui, body, options)` — Creates a Collider2D box per merged rectangle under a static Body2D. `origin` is where the top-left corner of the map is, relative to the body (physics units, Y up); a previous build of this map is removed first. Returns the colliders.
 - `TileMap:cellAt(px, py)` — Cell under a point given in the same pixel space as the node's position.
 - `TileMap:cellOrigin(x, y)` — Top-left corner of a cell, in the pixel space of the node's position.
-- `TileMap:clear(name)`
-- `TileMap:drawSelf(ui)`
-- `TileMap:eraseCell(x, y, layer)`
-- `TileMap:fill(x0, y0, x1, y1, id, layer)`
+- `TileMap:clear(name)` — Removes every tile of a layer, or of all layers when no name is given.
+- `TileMap:drawSelf(ui)` — Draws the visible tiles of every visible layer.
+- `TileMap:eraseCell(x, y, layer)` — Removes the tile at cell x, y of a layer.
+- `TileMap:fill(x0, y0, x1, y1, id, layer)` — Fills the rectangle of cells x0, y0 to x1, y1 with a tile id on a layer.
 - `TileMap:fillTerrain(x0, y0, x1, y1, terrain, layer, ui)` — Fills a rectangle with a terrain, then fixes the edges once.
-- `TileMap:getCell(x, y, layer)`
+- `TileMap:getCell(x, y, layer)` — Returns the tile id at cell x, y of a layer, or nil when the cell is empty.
 - `TileMap:getLayer(name, create)` — A layer by name, created (drawn after the existing ones) when missing and `create` is not false.
 - `TileMap:getTileSet(resources)` — The loaded tileset (nil until `tileSet` names a readable file). Loaded again when the property changes, which keeps the cells.
-- `TileMap:isSolid(x, y, layer)`
-- `TileMap:layerNames()`
-- `TileMap:loadData(data)`
+- `TileMap:isSolid(x, y, layer)` — Returns true when the tile at cell x, y is marked solid in the tile set.
+- `TileMap:layerNames()` — Returns the names of the layers, bottom first.
+- `TileMap:loadData(data)` — Loads layers and cells from a data table (the format saveData writes), replacing what the layers held.
 - `TileMap:pointer(ui, phase, px, py, id)` — With `interactable` on, the map reports pointer events as the signal `cellPointer(phase, x, y, pointerId)`: phase is press, move or release and (x, y) the cell under the pointer (it can lie outside the node while a drag goes on).
-- `TileMap:setCell(x, y, id, layer)`
-- `TileMap:setLayerVisible(name, visible)`
+- `TileMap:setCell(x, y, id, layer)` — Puts the tile id at cell x, y of a layer (the first layer by default).
+- `TileMap:setLayerVisible(name, visible)` — Shows or hides a layer.
 - `TileMap:setTerrain(x, y, terrain, layer, ui)` — Paints a terrain cell (nil erases) and refreshes the tiles around it. Needs the tileset (loaded on first draw, or pass the scene's `ui` to load it now).
 - `TileMap:solidRects(layer)` — Rectangles { x, y, w, h } (in cells) covering the solid cells of a layer.
-- `TileMap:tileProperty(x, y, key, layer)`
+- `TileMap:tileProperty(x, y, key, layer)` — Returns a property of the tile at cell x, y (for example 'solid') from the tile set, or nil.
 - `TileMap:toData()` — Plain data: layers as lists of { x, y, id } (stable order), ready to write as a Lua file.
 
 ### UICorner
@@ -244,8 +244,8 @@ Base class and inherited properties: [UINode](ui.md#uinode) → [Node](core.md#n
 
 Methods:
 
-- `UICorner:applyLayout(parent)`
-- `UICorner:drawSelf(ui)`
+- `UICorner:applyLayout(parent)` — Rounds the corners of the parent: the radius is a share of its shorter side plus pixels.
+- `UICorner:drawSelf(ui)` — Draws nothing itself: a UICorner only changes how its parent is drawn.
 
 ### UINode
 
@@ -272,18 +272,18 @@ Base class and inherited properties: [Node](core.md#node).
 
 Methods:
 
-- `UINode:click(id)`
+- `UINode:click(id)` — Presses and releases the node at once, like a tap: node:click(). Connected click handlers run.
 - `UINode:drawSelf(ui)` — A bare UINode (an effect or a modifier) paints nothing; Frame draws the background.
 - `UINode:getAbsolutePosition()` — Top-left corner measured from the top-left of the UI, scroll offsets included.
 - `UINode:getAbsoluteSize()` — Resolved layout in interface units (the UI's own logical resolution, before the window scales it). Layout is lazy, so ask the owner to resolve it first. A node that is not laid out yet (no UI) reports zeros.
-- `UINode:getChildOffset()`
-- `UINode:getChildOffsetX()`
+- `UINode:getChildOffset()` — Returns the vertical offset added to the children; 0 for a normal node (a ScrollFrame returns its scroll position).
+- `UINode:getChildOffsetX()` — Returns the horizontal offset added to the children; 0 for a normal node.
 - `UINode:getPixelPosition()` — The same corner in window pixels, letterbox offset included.
 - `UINode:getPixelSize()` — The same size in window pixels (interface units times the UI scale).
 - `UINode:getScreenCenter()` — Centre of the node in window pixels, where a finger would touch (screen UI only).
-- `UINode:pointer(ui, phase, x, y, id)`
+- `UINode:pointer(ui, phase, x, y, id)` — Handles a pointer phase for the node; the base node does nothing, classes such as Slider and TextBox override it.
 - `UINode:press(id)` — Pointer verbs for code, the same three as Button3D: the node gets the events a touch at its centre would give (`press`, `release`, and `click` when released over the node). `id` names the pointer ('code' by default). They go straight to this node, whatever covers it; use `input:tap(x, y)` for a touch that respects what is on top.
-- `UINode:release(id)`
+- `UINode:release(id)` — Releases the node as a finger or the mouse would, for a pointer id (default 'code').
 
 ### UIStroke
 
@@ -300,8 +300,8 @@ Base class and inherited properties: [UINode](ui.md#uinode) → [Node](core.md#n
 
 Methods:
 
-- `UIStroke:applyLayout(parent)`
-- `UIStroke:drawSelf(ui)`
+- `UIStroke:applyLayout(parent)` — Strokes the border or the text of the parent with colour, thickness and transparency. target must be Border or Text.
+- `UIStroke:drawSelf(ui)` — Draws nothing itself: a UIStroke only changes how its parent is drawn.
 
 ### VideoFrame
 
@@ -328,9 +328,9 @@ Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uin
 
 Methods:
 
-- `VideoFrame:drawSelf(ui)`
-- `VideoFrame:pause()`
-- `VideoFrame:play()`
+- `VideoFrame:drawSelf(ui)` — Draws the background and the current video frame, and registers the video for decoding.
+- `VideoFrame:pause()` — Pauses the video.
+- `VideoFrame:play()` — Starts or continues the video.
 - `VideoFrame:stop()` — Pauses and rewinds to the first frame.
 - `VideoFrame:tickVideo(ui)` — Called every frame from UI:update and from drawSelf: picks up property edits, steps the player.
 
@@ -351,11 +351,11 @@ Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uin
 
 Methods:
 
-- `ViewportFrame:drawSelf(ui)`
+- `ViewportFrame:drawSelf(ui)` — Draws the background and renders the World3D child into a canvas that is drawn inside the frame.
 - `ViewportFrame:getTexture()` — The canvas the 3D world rendered into last frame (nil before the first draw or without a camera); a Shader3D / Shader2D `sampler2D` uniform can take this node as its value.
-- `ViewportFrame:getWorld()`
-- `ViewportFrame:pointer(ui, phase, x, y, id)`
-- `ViewportFrame:updateContents(dt)`
+- `ViewportFrame:getWorld()` — Returns the world of the World3D child, or nil when there is none.
+- `ViewportFrame:pointer(ui, phase, x, y, id)` — Forwards a pointer phase to the viewport world, converted to its canvas coordinates.
+- `ViewportFrame:updateContents(dt)` — Advances the world inside the frame by dt seconds when autoUpdate is on.
 
 <!-- book:nav -->
 ---

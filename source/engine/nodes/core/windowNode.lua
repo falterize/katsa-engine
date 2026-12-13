@@ -388,6 +388,7 @@ function Window:_draw(window, dt)
     end
 end
 
+-- Watches the OS window: when the user closes it, the node forgets the window and its scene.
 function Window:update(dt)
     local window = rawget(self, '_window')
     if window and not window:isOpen() then

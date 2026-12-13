@@ -54,6 +54,7 @@ local function signature(self)
     }, ':')
 end
 
+-- Registers the area with its NavMap3D and updates it when its shape or cost changes.
 function Definition:update()
     local world = worldOf(self)
     if not world then

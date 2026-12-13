@@ -51,6 +51,8 @@ function Definition:setTheme(name)
     self:_sync()
 end
 
+-- Returns the styler object that holds the rules and the theme (style, sheet, loadStyles, setTheme
+-- ...).
 function Definition:getStyler()
     return self._styler
 end
@@ -82,6 +84,7 @@ function Definition:_sync()
     end
 end
 
+-- Applies the styles to the UI under the node every frame the rules or the theme changed.
 function Definition:update()
     self:_sync()
 end

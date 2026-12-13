@@ -101,6 +101,7 @@ function Class.mount(world, properties, parent)
     return node
 end
 
+-- Keeps the collider description up to date every frame.
 function Class:update(dt) end
 
 -- The settings that change the hulls a Simplified / Multiple Convex level builds.
@@ -108,6 +109,8 @@ function Class:decompositionKey()
     return table.concat({ self.hullPoints, self.maxHulls, self.concavity, self.resolution }, ',')
 end
 
+-- Returns the shape description of the collider for the body: shape, size, offset, filters and
+-- points, rebuilt when its inputs change.
 function Class:descriptor(body)
     if self.shape ~= 'Geometry' and self._geometrySourceCache then
         self._geometryStates, self._geometryOrder, self._geometrySourceCache = nil, nil, nil
@@ -195,6 +198,8 @@ function Class:descriptor(body)
     return self._descriptor, signature
 end
 
+-- Returns points and triangle indices copied from a mesh or model (default the geometrySource),
+-- without changing the source.
 function Class:getPointsFromMesh(source, options)
     source, options = source or self.geometrySource, options or {}
     return require('source.engine.physics.3d.pointCollider').extract(source, self.parent, {
@@ -204,6 +209,8 @@ function Class:getPointsFromMesh(source, options)
     })
 end
 
+-- Sets the points (and optional triangle indices) the collider is built from, in body-local
+-- coordinates.
 function Class:setPoints(points, indices)
     local builder = require('source.engine.physics.3d.pointCollider')
     self.points = builder.copy(points)
@@ -218,6 +225,7 @@ function Class:setPoints(points, indices)
     return self
 end
 
+-- Copies points from a mesh or model into the collider (getPointsFromMesh then setPoints).
 function Class:setPointsFromMesh(source, options)
     local points, indices = self:getPointsFromMesh(source, options)
     return self:setPoints(points, indices)

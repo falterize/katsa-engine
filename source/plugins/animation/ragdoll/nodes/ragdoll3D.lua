@@ -97,6 +97,7 @@ function Definition:_stop()
     self._rig, self._skeleton = nil, nil
 end
 
+-- Connects the ragdoll to its model and keeps the bodies and joints in step every frame.
 function Definition:update()
     -- The model can be instantiated after this node: keep looking until it is there.
     if not ModelNode.connect(self) then

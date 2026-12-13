@@ -35,16 +35,16 @@ Base class and inherited properties: [Node2D](spatial.md#node2d) → [Node](core
 
 Methods:
 
-- `Camera2D:apply(width, height)`
-- `Camera2D:getFocalLength()`
-- `Camera2D:getVisibleSize(width, height)`
-- `Camera2D:project(point)`
-- `Camera2D:projectionScale(height)`
-- `Camera2D:screenToWorld(x, y, width, height)`
-- `Camera2D:setFocalLength(value)`
-- `Camera2D:unproject(x, y)`
-- `Camera2D:updateFollow()`
-- `Camera2D:worldToScreen(x, y, width, height)`
+- `Camera2D:apply(width, height)` — Applies the camera transform (centre, zoom, rotation) to the graphics state for a view of width x height pixels.
+- `Camera2D:getFocalLength()` — Returns the focal length in pixels that matches fov for the reference height.
+- `Camera2D:getVisibleSize(width, height)` — Returns the width and height of the world area the camera shows in a view of width x height pixels, in world units.
+- `Camera2D:project(point)` — Converts a world point { x, y } to a screen point { x, y } of the plane this camera belongs to.
+- `Camera2D:projectionScale(height)` — Returns the pixels per world unit for a view of that height, from zoom and fov. Both must be finite and positive.
+- `Camera2D:screenToWorld(x, y, width, height)` — Converts a screen point to a world point for a view of width x height pixels: returns x, y.
+- `Camera2D:setFocalLength(value)` — Sets fov so the camera has this focal length in pixels at the reference height.
+- `Camera2D:unproject(x, y)` — Converts a screen point to a world point { x, y } of the plane this camera belongs to.
+- `Camera2D:updateFollow()` — Moves the camera to its follow target (plus offset), using the target's interpolated pose. The world calls it every frame after physics.
+- `Camera2D:worldToScreen(x, y, width, height)` — Converts a world point to a screen point for a view of width x height pixels: returns x, y.
 
 ### Camera3D
 
@@ -101,10 +101,10 @@ Base class and inherited properties: [Node](core.md#node).
 
 Methods:
 
-- `Node2D:getWorldPose()`
+- `Node2D:getWorldPose()` — Returns the node pose in world space: x, y and the angle in degrees.
 - `Node2D:getWorldTransform()` — Six affine components preserve rotated nonuniform groups, including shear. Native bodies retain rigid poses; the remaining linear transform is baked into fixtures.
-- `Node2D:isVisible()`
-- `Node2D:setWorldPose(x, y, angle)`
+- `Node2D:isVisible()` — Returns true when the node and all its ancestors are visible.
+- `Node2D:setWorldPose(x, y, angle)` — Moves and turns the node so its world pose is x, y and angle in degrees; the local position is derived through the parents.
 
 ### Node3D
 
@@ -123,28 +123,28 @@ Base class and inherited properties: [Node](core.md#node).
 
 Methods:
 
-- `Node3D:getEffectiveOpacity()`
-- `Node3D:getLocalMatrix(out)`
-- `Node3D:getLocalTransform()`
+- `Node3D:getEffectiveOpacity()` — Returns the opacity of the node (1 opaque, 0 invisible) after multiplying the transparency of it and of its Node3D ancestors.
+- `Node3D:getLocalMatrix(out)` — Returns the local transform (relative to the parent) as a 4x4 row-major matrix; pass out to reuse a table.
+- `Node3D:getLocalTransform()` — Returns the local transform as a table { position, rotation, scale }, rotation in Euler degrees.
 - `Node3D:getRenderWorldMatrix()` — Explicit visual transform: never changes Position/Rotation or the solver pose.
-- `Node3D:getRenderWorldPosition(out)`
+- `Node3D:getRenderWorldPosition(out)` — Returns the world position the renderer uses this frame (interpolated between physics steps) as { x, y, z }.
 - `Node3D:getVisibilityState()` — Rendering needs both results; collect them in one ancestor traversal.
-- `Node3D:getWorldCFrame()`
-- `Node3D:getWorldMatrix()`
-- `Node3D:getWorldPosition(out)`
-- `Node3D:getWorldTransform()`
-- `Node3D:isVisible()`
-- `Node3D:pointToLocalSpace(point, out)`
-- `Node3D:pointToWorldSpace(point, out)`
-- `Node3D:setCFrame(frame)`
-- `Node3D:setLocalMatrix(matrix)`
-- `Node3D:setLocalTransform(transform)`
-- `Node3D:setParent(parent, options)`
-- `Node3D:setWorldCFrame(frame)`
-- `Node3D:setWorldMatrix(matrix)`
-- `Node3D:setWorldTransform(transform)`
-- `Node3D:vectorToLocalSpace(vector, out)`
-- `Node3D:vectorToWorldSpace(vector, out)`
+- `Node3D:getWorldCFrame()` — Returns the world transform as a CFrame.
+- `Node3D:getWorldMatrix()` — Returns the world transform as a 4x4 row-major matrix, with the translation in elements 4, 8 and 12.
+- `Node3D:getWorldPosition(out)` — Returns the world position as { x, y, z }; pass out to reuse a table.
+- `Node3D:getWorldTransform()` — Returns the world transform as a table { position, rotation, scale }, rotation in Euler degrees.
+- `Node3D:isVisible()` — Returns true when the node and all its ancestors are visible.
+- `Node3D:pointToLocalSpace(point, out)` — Converts a point from world space into the local space of the node: { x, y, z }.
+- `Node3D:pointToWorldSpace(point, out)` — Converts a point from the local space of the node into world space: { x, y, z }.
+- `Node3D:setCFrame(frame)` — Sets the local transform from a CFrame.
+- `Node3D:setLocalMatrix(matrix)` — Sets the local transform from a 4x4 row-major matrix.
+- `Node3D:setLocalTransform(transform)` — Sets the local transform from a table with any of position, rotation (Euler degrees) and scale; missing fields keep their value.
+- `Node3D:setParent(parent, options)` — Moves the node under another node. With { keepWorldTransform = true } the node stays where it is in the world: its local transform is recomputed for the new parent.
+- `Node3D:setWorldCFrame(frame)` — Sets the world transform from a CFrame, keeping the scale.
+- `Node3D:setWorldMatrix(matrix)` — Sets the world transform from a 4x4 row-major matrix; the local transform is derived through the parents.
+- `Node3D:setWorldTransform(transform)` — Sets the world transform from a table with any of position, rotation (Euler degrees) and scale.
+- `Node3D:vectorToLocalSpace(vector, out)` — Converts a direction from world space into the local space of the node, ignoring translation.
+- `Node3D:vectorToWorldSpace(vector, out)` — Converts a direction from the local space of the node into world space, ignoring translation.
 
 ### RemoteTransform3D
 
@@ -164,7 +164,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 
 Methods:
 
-- `RemoteTransform3D:apply()` — Copies the pose now; returns true when the target moved.
+- `RemoteTransform3D:apply()` — Copies the pose now. Returns true when the target moved.
 
 ### World3D
 
@@ -181,14 +181,14 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 
 Methods:
 
-- `World3D:create(name, properties, parent)` — Creates a node under `parent` (default: the world).
-- `World3D:updateNodes(dt)` — Steps the world's scripts, animations, particles and other processed nodes by `dt` seconds (already scaled by this world's TimeScale).
-- `World3D:setCurrentCamera(camera, seconds)` — Makes a Camera3D of this world current; `seconds` blends from the previous camera when it has a controller.
-- `World3D:configure(values)` — Merges Environment settings (`{ sky = { enabled = false } }`) into this world; returns the world.
-- `World3D:setInteractionSource(node)` — The Node3D that pick/hover range is measured from, for example the player.
-- `World3D:registerNodeType(name, definition)` — Defines a custom node class for this world.
+- `World3D:create(name, properties, parent)` — Creates a node of a class inside this world: world:create('Mesh3D', { shape = 'Box' }, parent). Without a parent the node goes to the world root.
+- `World3D:updateNodes(dt)` — Steps the world's scripts, animations, particles and other processed nodes by `dt` (seconds, already scaled by this world's TimeScale). A scene calls it once per frame after the physics.
+- `World3D:setCurrentCamera(camera, seconds)` — `seconds` blends from the previous camera when it has a controller.
+- `World3D:configure(values)` — Merges lighting/environment settings (`{ sky = { enabled = false } }`) into this world.
+- `World3D:setInteractionSource(node)` — The Node3D whose interaction (pick/hover) range is measured from, for example the player.
+- `World3D:registerNodeType(name, definition)` — Defines a custom node class for this world (see docs/guides/development/plugins.md).
 - `World3D.environment`, `World3D.resources`, `World3D.prefabs`, `World3D.byName`, `World3D.lights`, `World3D.particles`, `World3D.shaderLayers`, `World3D.layerGroups`, `World3D.audio` — The world's services (read only); `World3D.physics` is read and written (`world3D.physics = scene.physics3D`).
-- `World3D:advance(dt)` — For a World3D with no scene to step it (a nested viewport): its physics, UI, nodes and cameras by its own TimeScale, like `World2D:advance`.
+- `World3D:advance(dt)` — A World3D with no scene to step it (a nested viewport): its physics, UI, nodes and cameras by its own TimeScale. The 2D counterpart is World2D:advance; a scene steps its own worlds itself.
 
 <!-- book:nav -->
 ---

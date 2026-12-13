@@ -21,6 +21,8 @@ end
 -- A bare UINode (an effect or a modifier) paints nothing; Frame draws the background.
 function UINode:drawSelf(ui) end
 
+-- Handles a pointer phase for the node; the base node does nothing, classes such as Slider and
+-- TextBox override it.
 function UINode:pointer(ui, phase, x, y, id) end
 
 -- Resolved layout in interface units (the UI's own logical resolution, before the window scales
@@ -77,20 +79,25 @@ function UINode:press(id)
     self.ui:pointer(self, 'press', x, y, id or 'code')
 end
 
+-- Releases the node as a finger or the mouse would, for a pointer id (default 'code').
 function UINode:release(id)
     local x, y = self:getScreenCenter()
     self.ui:pointer(self, 'release', x, y, id or 'code')
 end
 
+-- Presses and releases the node at once, like a tap: node:click(). Connected click handlers run.
 function UINode:click(id)
     self:press(id)
     self:release(id)
 end
 
+-- Returns the horizontal offset added to the children; 0 for a normal node.
 function UINode:getChildOffsetX()
     return 0
 end
 
+-- Returns the vertical offset added to the children; 0 for a normal node (a ScrollFrame returns its
+-- scroll position).
 function UINode:getChildOffset()
     return 0
 end

@@ -33,6 +33,7 @@ function Class.initialize(self)
     self.autoUpdate = self.autoUpdate ~= false
 end
 
+-- Returns the world of the World3D child, or nil when there is none.
 function Class:getWorld()
     for _, node in ipairs(self.children) do
         if node:isA('World3D') and not node.destroyed then
@@ -47,6 +48,7 @@ function Class:getTexture()
     return self._renderCanvas
 end
 
+-- Advances the world inside the frame by dt seconds when autoUpdate is on.
 function Class:updateContents(dt)
     local world = self:getWorld()
     if world and self.autoUpdate then
@@ -54,6 +56,7 @@ function Class:updateContents(dt)
     end
 end
 
+-- Draws the background and renders the World3D child into a canvas that is drawn inside the frame.
 function Class:drawSelf(ui)
     Class.base.drawSelf(self, ui)
     local world = self:getWorld()
@@ -156,6 +159,7 @@ function Class:drawSelf(ui)
     g.pop()
 end
 
+-- Forwards a pointer phase to the viewport world, converted to its canvas coordinates.
 function Class:pointer(ui, phase, x, y, id)
     local world = self:getWorld()
     if not world or not self._canvasWidth then

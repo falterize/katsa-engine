@@ -33,6 +33,8 @@ local function changed(self, name, value)
     self:emit('attributeChanged:' .. name, value)
 end
 
+-- Sets a custom attribute: a named value of any kind kept on the node (nil removes it). Fires
+-- attributeChanged and attributeChanged:<name>.
 function Attributes.set(self, name, value)
     check(self, name)
     local values = self._attributes
@@ -63,6 +65,8 @@ function Attributes.set(self, name, value)
     return self
 end
 
+-- Sets an attribute that holds a reference to another node; nil clears it. A reference to a
+-- destroyed node reads back as nil.
 function Attributes.setReference(self, name, node)
     check(self, name)
     assert(node == nil or isNode(node), 'Attribute reference must be a node or nil')
@@ -79,6 +83,8 @@ function Attributes.setReference(self, name, node)
     return self
 end
 
+-- Returns the value of a custom attribute, or default when it is not set (or a node reference that
+-- was destroyed).
 function Attributes.get(self, name, default)
     local value = self._attributes and self._attributes[name]
     if isNode(value) and value.destroyed then
@@ -123,6 +129,8 @@ function Attributes.isReference(self, name)
     return isNode(value) or (self._attributeSlots ~= nil and self._attributeSlots[name] == true)
 end
 
+-- Connects a callback that runs when the attribute with that name changes; it receives the new
+-- value. Returns the connection.
 function Attributes.onChanged(self, name, callback)
     assert(type(name) == 'string' and name ~= '', 'Attribute name must be a nonempty string')
     return self:connect('attributeChanged:' .. name, callback)

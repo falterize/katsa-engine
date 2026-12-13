@@ -17,23 +17,23 @@ Base chain: Node
 
 ## Own methods
 
-- `addGoal` — source/engine/animation/ramp/rampLayout.lua:48
-- `apply` — source/engine/nodes/animation/ramp.lua:178
-- `applyLayout` — source/engine/animation/ramp/rampLayout.lua:60
-- `evaluate` — source/engine/nodes/animation/ramp.lua:174
-- `exportData` — source/engine/nodes/animation/ramp.lua:212
-- `getEnabled` — source/engine/nodes/animation/ramp.lua:47
-- `getTarget` — source/engine/animation/ramp/rampLayout.lua:15
-- `gradientStops` — source/engine/animation/ramp/rampLayout.lua:101
-- `initialize` — source/engine/nodes/animation/ramp.lua:69
-- `isLifetime` — source/engine/animation/ramp/rampLayout.lua:19
-- `isSpatialGradient` — source/engine/animation/ramp/rampLayout.lua:26
-- `mount` — source/engine/nodes/animation/ramp.lua:116
-- `pause` — source/engine/nodes/animation/ramp.lua:269
-- `play` — source/engine/nodes/animation/ramp.lua:235
-- `removeGoal` — source/engine/animation/ramp/rampLayout.lua:52
-- `resume` — source/engine/nodes/animation/ramp.lua:269
-- `setAdornee` — source/engine/nodes/animation/ramp.lua:161
-- `setEnabled` — source/engine/nodes/animation/ramp.lua:51
-- `setPlaying` — source/engine/nodes/animation/ramp.lua:61
-- `stop` — source/engine/nodes/animation/ramp.lua:269
+- `addGoal` — source/engine/animation/ramp/rampLayout.lua:54
+- `apply` — source/engine/nodes/animation/ramp.lua:187
+- `applyLayout` — source/engine/animation/ramp/rampLayout.lua:69
+- `evaluate` — source/engine/nodes/animation/ramp.lua:181
+- `exportData` — source/engine/nodes/animation/ramp.lua:222
+- `getEnabled` — source/engine/nodes/animation/ramp.lua:48
+- `getTarget` — source/engine/animation/ramp/rampLayout.lua:16
+- `gradientStops` — source/engine/animation/ramp/rampLayout.lua:112
+- `initialize` — source/engine/nodes/animation/ramp.lua:73
+- `isLifetime` — source/engine/animation/ramp/rampLayout.lua:22
+- `isSpatialGradient` — source/engine/animation/ramp/rampLayout.lua:30
+- `mount` — source/engine/nodes/animation/ramp.lua:120
+- `pause` — source/engine/nodes/animation/ramp.lua:283
+- `play` — source/engine/nodes/animation/ramp.lua:247
+- `removeGoal` — source/engine/animation/ramp/rampLayout.lua:59
+- `resume` — source/engine/nodes/animation/ramp.lua:283
+- `setAdornee` — source/engine/nodes/animation/ramp.lua:166
+- `setEnabled` — source/engine/nodes/animation/ramp.lua:54
+- `setPlaying` — source/engine/nodes/animation/ramp.lua:65
+- `stop` — source/engine/nodes/animation/ramp.lua:283

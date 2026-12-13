@@ -85,6 +85,8 @@ function C.mount(context, properties, parent)
     return world._node
 end
 
+-- Creates a node of a class inside this world: world:create('Mesh3D', { shape = 'Box' }, parent).
+-- Without a parent the node goes to the world root.
 function C:create(name, properties, parent)
     return self._world:create(name, properties, parent)
 end

@@ -99,10 +99,14 @@ function C.mount(world, properties, parent)
     return node
 end
 
+-- Sets the adornee: the node (or surface) the emitter is attached to instead of its parent; nil
+-- clears it.
 function C:setAdornee(node)
     return require('source.engine.world.rendering.surfaces.support').set(self, node)
 end
 
+-- Returns the matrix particles are emitted from: the node pose, or its adornee when one is set.
+-- render selects the interpolated pose.
 function C:emissionMatrix(render)
     local Support = require('source.engine.world.rendering.surfaces.support')
     local reference = Support.resolve(self)
@@ -119,14 +123,18 @@ function C:emissionMatrix(render)
     return self._emissionMatrix
 end
 
+-- Returns the world matrix the emitter emits from this physics step.
 function C:getWorldMatrix()
     return self:emissionMatrix(false)
 end
 
+-- Returns the interpolated world matrix the emitter is drawn from this frame.
 function C:getRenderWorldMatrix()
     return self:emissionMatrix(true)
 end
 
+-- Emits count particles at once: emitter:emit(20). A string argument is a signal name and behaves
+-- like Node:emit.
 function C:emit(count, ...)
     if type(count) == 'string' then
         return Node.emit(self, count, ...)
@@ -135,6 +143,7 @@ function C:emit(count, ...)
     return self._world.particles:emit(self, count)
 end
 
+-- Removes every live particle of the emitter.
 function C:clear()
     for i = #self.particles, 1, -1 do
         self.pool[#self.pool + 1] = self.particles[i]
@@ -143,6 +152,7 @@ function C:clear()
     self.liveCount = 0
 end
 
+-- Seeds the random generator of the emitter, so the same seed gives the same particles.
 function C:setSeed(seed)
     self.seed = seed
     self.random:setSeed(seed)

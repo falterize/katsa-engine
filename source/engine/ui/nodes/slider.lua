@@ -11,6 +11,7 @@ function Class.initialize(self)
     self.value = math.max(self.min, math.min(self.max, self.value or self.min))
 end
 
+-- Draws the background, the filled part up to value and the handle.
 function Class:drawSelf(ui)
     Class.base.drawSelf(self, ui)
     local g, x, y = katsa.graphics, self._x, self._y
@@ -23,6 +24,8 @@ function Class:drawSelf(ui)
     g.circle('fill', x + 12 + length * t, y + self._height / 2, 12)
 end
 
+-- Handles a pointer phase: pressing or dragging sets value between min and max, rounded to step,
+-- and fires changed.
 function Class:pointer(ui, phase, x, y, id)
     if phase ~= 'press' and phase ~= 'move' then
         return

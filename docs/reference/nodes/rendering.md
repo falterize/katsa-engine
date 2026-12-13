@@ -43,7 +43,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 Methods:
 
 - `BillboardUI:extentDimensions()`
-- `BillboardUI:getWorldMatrix()`
+- `BillboardUI:getWorldMatrix()` — Returns the world transform as a 4x4 row-major matrix, with the translation in elements 4, 8 and 12.
 - `BillboardUI:hit(world, camera, x, y)`
 - `BillboardUI:localPoint(x, y)`
 - `BillboardUI:refresh()`
@@ -97,8 +97,8 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 
 Methods:
 
-- `Decal3D:setAdornee(reference)`
-- `Decal3D:update(world, camera)`
+- `Decal3D:setAdornee(reference)` — Sets the adornee: the node or surface the decal is projected onto instead of its parent; nil clears it.
+- `Decal3D:update(world, camera)` — Rebinds the image, the XML manifest or the image mode when their properties changed. Called by the renderer.
 
 ### Mesh3D
 
@@ -131,11 +131,11 @@ Methods:
 
 - `Mesh3D:findBlendShapeByName(name)` — Returns the 1-based index of the shape called `name`, or nil.
 - `Mesh3D:getBlendShapeCount()` — Blend shapes (Blender Shape Keys). Names follow Godot's MeshInstance3D; indices are 1-based. A shape is addressed by name or index. Imported models without morph targets report zero.
-- `Mesh3D:getBlendShapeName(index)`
-- `Mesh3D:getBlendShapeValue(shape)`
+- `Mesh3D:getBlendShapeName(index)` — Returns the name of a blend shape (morph target) by its index, or nil.
+- `Mesh3D:getBlendShapeValue(shape)` — Returns the weight of a blend shape given by name or index, or nil.
 - `Mesh3D:getBlendShapes()` — A new table { [1] = 'Smile', [2] = 'Wide' }: index to shape name, in glTF target order.
-- `Mesh3D:getCollisionPoints(body, options)`
-- `Mesh3D:setBlendShapeValue(shape, value)`
+- `Mesh3D:getCollisionPoints(body, options)` — Returns the points and triangle indices of the mesh for a physics collider, copied so the render geometry is never changed.
+- `Mesh3D:setBlendShapeValue(shape, value)` — Sets the weight of a blend shape given by name or index (0 off, 1 full).
 
 ### Shader3D
 
@@ -204,9 +204,9 @@ Base class and inherited properties: [BillboardUI](rendering.md#billboardui) →
 
 Methods:
 
-- `SurfaceUI:hit(world, camera, x, y)`
-- `SurfaceUI:localPoint(x, y)`
-- `SurfaceUI:update(world, camera)`
+- `SurfaceUI:hit(world, camera, x, y)` — Returns the UI node under the screen point x, y on this surface, or nil when the point misses the surface.
+- `SurfaceUI:localPoint(x, y)` — Converts a screen point to a point on the surface in canvas pixels, or nil when it misses.
+- `SurfaceUI:update(world, camera)` — Resolves the canvas for the camera and refreshes the faces the surface draws. Called by the renderer.
 
 <!-- book:nav -->
 ---

@@ -61,6 +61,7 @@ function Class:getBlendShapes()
     return list
 end
 
+-- Returns the name of a blend shape (morph target) by its index, or nil.
 function Class:getBlendShapeName(index)
     return self.blendShapes and self.blendShapes.names[index]
 end
@@ -70,17 +71,21 @@ function Class:findBlendShapeByName(name)
     return self.blendShapes and self.blendShapes:resolve(name)
 end
 
+-- Returns the weight of a blend shape given by name or index, or nil.
 function Class:getBlendShapeValue(shape)
     local state = self.blendShapes
     local index = state and state:resolve(shape)
     return index and state.values[index]
 end
 
+-- Sets the weight of a blend shape given by name or index (0 off, 1 full).
 function Class:setBlendShapeValue(shape, value)
     assert(self.blendShapes, 'Mesh3D has no blend shapes')
     self.blendShapes:set(shape, value)
 end
 
+-- Returns the points and triangle indices of the mesh for a physics collider, copied so the render
+-- geometry is never changed.
 function Class:getCollisionPoints(body, options)
     return require('source.engine.physics.3d.pointCollider').extract(self, body, options)
 end

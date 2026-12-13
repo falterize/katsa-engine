@@ -8,6 +8,7 @@ local function layerVisible(node)
 end
 
 function Interaction.install(UI)
+    -- Returns true when the point x, y lies inside the laid-out rectangle of the node.
     function UI.contains(node, x, y)
         local left, top, width, height = node._x, node._y, node._width, node._height
         if x < left or y < top or x > left + width or y > top + height then
@@ -154,6 +155,7 @@ function Interaction.install(UI)
             or false
     end
 
+    -- Returns the topmost interactive node at the screen point x, y, or nil.
     function UI:hit(x, y)
         self:layout()
         if (self.transparency or 0) >= 1 or self.visible == false then
@@ -168,11 +170,14 @@ function Interaction.install(UI)
         ) or require('source.engine.ui.spatial.plane').hit(self, self.children, x, y, hit)
     end
 
+    -- Returns the laid-out x, y of a node in screen pixels.
     function UI:position(node)
         self:layoutOnce()
         return node._x, node._y
     end
 
+    -- Delivers a pointer phase ('press', 'release', 'move', 'cancel') for a node at x, y with a
+    -- pointer id, up through its ancestors.
     function UI:pointer(node, phase, x, y, id)
         self:layout()
         if phase ~= 'cancel' then

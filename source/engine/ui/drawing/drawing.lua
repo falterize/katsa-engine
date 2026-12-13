@@ -59,6 +59,8 @@ function Drawing.install(UI)
         katsa.graphics.pop()
     end
 
+    -- Draws the text of a label or button, resolving a localisation key first when the node has
+    -- one.
     function UI:drawText(n)
         if n.textKey and n.textKey ~= '' then
             n.text = require('source.engine.localization').get():resolve(n)
@@ -117,6 +119,8 @@ function Drawing.install(UI)
         end
     end
 
+    -- Returns the bounding rectangle of a node group (a CanvasGroup and its descendants) in screen
+    -- pixels.
     function UI:groupBounds(n)
         local revision = self._layoutRevision
         local b = n._groupBounds
@@ -134,6 +138,8 @@ function Drawing.install(UI)
         return x1, y1, x2, y2
     end
 
+    -- Draws a CanvasGroup: its children are rendered together into one picture that is then faded
+    -- and tinted as a whole.
     function UI:drawCanvasGroup(n)
         local g = katsa.graphics
         local alpha = 1 - math.max(0, math.min(1, n.transparency or 0))
@@ -235,6 +241,8 @@ function Drawing.install(UI)
         g.pop()
     end
 
+    -- Draws one node and its children at x, y: background, own content, then descendants, with
+    -- clipping and effects.
     function UI:drawNode(n, x, y)
         if
             not n:isA('UINode')
@@ -378,6 +386,8 @@ function Drawing.install(UI)
         end
     end
 
+    -- Draws the UI tree without the compositor passes (shader layers); layoutReady skips the layout
+    -- step.
     function UI:drawRaw(layoutReady)
         if not layoutReady then
             self:layout()
@@ -430,6 +440,7 @@ function Drawing.install(UI)
         g.pop()
     end
 
+    -- Draws the whole UI of this world: lays it out when needed and paints every visible node.
     function UI:draw()
         -- A World2D may sit inside any node; it must still have a World3D above it.
         local holder = self.parent

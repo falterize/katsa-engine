@@ -24,6 +24,7 @@ function Class.initialize(self)
     end)
 end
 
+-- Makes the editor text equal to the text property and returns the editor.
 function Class:syncText()
     if self.text ~= self._editor.text then
         self._editor:set(self.text)
@@ -31,6 +32,7 @@ function Class:syncText()
     return self._editor
 end
 
+-- Copies the editor text into the text property and fires textChanged when it differs.
 function Class:changedText()
     local old = self.text
     self.text = self._editor.text
@@ -43,6 +45,7 @@ function Class:changedText()
     end
 end
 
+-- Gives the box the keyboard focus (the previous box loses it); selectAll selects the whole text.
 function Class:focus(selectAll)
     if Focus.current ~= self then
         if Focus.current then
@@ -71,6 +74,7 @@ function Class:focus(selectAll)
     ui:invalidatePaint()
 end
 
+-- Takes the keyboard focus away from the box when it has it.
 function Class:blur()
     if Focus.current ~= self then
         return
@@ -88,11 +92,14 @@ function Class:blur()
     end
 end
 
+-- Replaces the selection with text (inserts at the caret) and fires textChanged.
 function Class:insertText(text)
     self:syncText():replace(text, self)
     self:changedText()
 end
 
+-- Sends a key to the editor (arrows, backspace, copy, paste, undo ...) with the modifier keys that
+-- are held.
 function Class:sendKey(key)
     self:syncText()
     local mods = {
@@ -118,6 +125,7 @@ function Class:sendKey(key)
     return true
 end
 
+-- Returns the lines of the text after wrapping, rebuilt only when the text or the width changed.
 function Class:lines()
     self:syncText()
     if self._lineText ~= self.text then
@@ -131,6 +139,7 @@ function Class:lines()
     return self._lines
 end
 
+-- Handles a pointer phase: places the caret and extends the selection while dragging.
 function Class:pointer(ui, phase, x, y, id)
     if phase == 'release' or phase == 'cancel' then
         self._dragging = nil
@@ -179,6 +188,7 @@ function Class:pointer(ui, phase, x, y, id)
     ui:invalidatePaint()
 end
 
+-- Draws the background, the text or placeholder, the selection and the caret.
 function Class:drawSelf(ui)
     Node.getClass('Frame').drawSelf(self, ui)
     local lines, editor, g = self:lines(), self._editor, katsa.graphics

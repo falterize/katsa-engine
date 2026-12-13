@@ -30,25 +30,25 @@ Base chain: Node3D → Node
 
 ## Own methods
 
-- `clearQueue` — source/engine/nodes/audio/sound.lua:325
-- `closeQueue` — source/engine/nodes/audio/sound.lua:296
-- `feedHold` — source/engine/nodes/audio/sound.lua:339
-- `feedStart` — source/engine/nodes/audio/sound.lua:333
-- `getEnabled` — source/engine/nodes/audio/sound.lua:72
-- `getQueueTime` — source/engine/nodes/audio/sound.lua:312
-- `halt` — source/engine/nodes/audio/sound.lua:370
-- `initialize` — source/engine/nodes/audio/sound.lua:91
-- `isHeld` — source/engine/nodes/audio/sound.lua:319
-- `isPlaying` — source/engine/nodes/audio/sound.lua:387
-- `mount` — source/engine/nodes/audio/sound.lua:114
-- `openQueue` — source/engine/nodes/audio/sound.lua:289
-- `pause` — source/engine/nodes/audio/sound.lua:346
-- `play` — source/engine/nodes/audio/sound.lua:234
-- `queue` — source/engine/nodes/audio/sound.lua:306
-- `seek` — source/engine/nodes/audio/sound.lua:391
-- `setEnabled` — source/engine/nodes/audio/sound.lua:76
-- `setPlaying` — source/engine/nodes/audio/sound.lua:83
-- `start` — source/engine/nodes/audio/sound.lua:244
-- `stop` — source/engine/nodes/audio/sound.lua:360
-- `sync` — source/engine/nodes/audio/sound.lua:146
-- `tell` — source/engine/nodes/audio/sound.lua:408
+- `clearQueue` — source/engine/nodes/audio/sound.lua:332
+- `closeQueue` — source/engine/nodes/audio/sound.lua:303
+- `feedHold` — source/engine/nodes/audio/sound.lua:348
+- `feedStart` — source/engine/nodes/audio/sound.lua:340
+- `getEnabled` — source/engine/nodes/audio/sound.lua:73
+- `getQueueTime` — source/engine/nodes/audio/sound.lua:319
+- `halt` — source/engine/nodes/audio/sound.lua:381
+- `initialize` — source/engine/nodes/audio/sound.lua:94
+- `isHeld` — source/engine/nodes/audio/sound.lua:326
+- `isPlaying` — source/engine/nodes/audio/sound.lua:399
+- `mount` — source/engine/nodes/audio/sound.lua:117
+- `openQueue` — source/engine/nodes/audio/sound.lua:295
+- `pause` — source/engine/nodes/audio/sound.lua:356
+- `play` — source/engine/nodes/audio/sound.lua:240
+- `queue` — source/engine/nodes/audio/sound.lua:313
+- `seek` — source/engine/nodes/audio/sound.lua:404
+- `setEnabled` — source/engine/nodes/audio/sound.lua:78
+- `setPlaying` — source/engine/nodes/audio/sound.lua:86
+- `start` — source/engine/nodes/audio/sound.lua:250
+- `stop` — source/engine/nodes/audio/sound.lua:371
+- `sync` — source/engine/nodes/audio/sound.lua:151
+- `tell` — source/engine/nodes/audio/sound.lua:422

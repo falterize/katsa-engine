@@ -94,6 +94,8 @@ function C.mount(world, properties, parent)
     return self
 end
 
+-- Removes the physics joint of the constraint without destroying the node; preserveInputs keeps the
+-- settings for a rebuild.
 function C:releaseJoint(preserveInputs)
     if self.joint then
         self._world.physics.world:removeJoint(self.joint)
@@ -131,6 +133,8 @@ local function endpoint(attachment, cache)
     return bodyOf(owner), p, axis, up, world
 end
 
+-- Keeps the physics joint in step with the node every physics step: creates it, applies limits and
+-- motors, and releases it when disabled.
 function C:step(dt)
     if self.destroyed then
         return

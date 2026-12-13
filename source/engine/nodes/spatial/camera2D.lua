@@ -34,6 +34,8 @@ function Camera2D.mount(context, properties, parent)
     return node
 end
 
+-- Moves the camera to its follow target (plus offset), using the target's interpolated pose. The
+-- world calls it every frame after physics.
 function Camera2D:updateFollow()
     local target = self.followTarget
     if not target or target.destroyed then
@@ -47,6 +49,8 @@ function Camera2D:updateFollow()
     self:setWorldPose(x + self.offset[1], y + self.offset[2], angle)
 end
 
+-- Returns the pixels per world unit for a view of that height, from zoom and fov. Both must be
+-- finite and positive.
 function Camera2D:projectionScale(height)
     assert(self.zoom > 0 and self.zoom < math.huge, 'Camera2D zoom must be finite and positive')
     assert(self.fov > 0 and self.fov < 180, 'Camera2D fov must be between zero and 180 degrees')
@@ -58,20 +62,26 @@ function Camera2D:projectionScale(height)
         / math.tan(math.rad(self.fov / 2))
 end
 
+-- Returns the focal length in pixels that matches fov for the reference height.
 function Camera2D:getFocalLength()
     return self.referenceHeight / (2 * math.tan(math.rad(self.fov / 2)))
 end
 
+-- Sets fov so the camera has this focal length in pixels at the reference height.
 function Camera2D:setFocalLength(value)
     assert(value > 0 and value < math.huge, 'Camera2D focal length must be finite and positive')
     self.fov = math.deg(2 * math.atan(self.referenceHeight / (2 * value)))
 end
 
+-- Returns the width and height of the world area the camera shows in a view of width x height
+-- pixels, in world units.
 function Camera2D:getVisibleSize(width, height)
     local scale = self:projectionScale(height)
     return width / scale, height / scale
 end
 
+-- Applies the camera transform (centre, zoom, rotation) to the graphics state for a view of width x
+-- height pixels.
 function Camera2D:apply(width, height)
     local x, y, angle = self:getWorldPose()
     local g = katsa.graphics
@@ -82,6 +92,7 @@ function Camera2D:apply(width, height)
     g.translate(-x, -y)
 end
 
+-- Converts a screen point to a world point for a view of width x height pixels: returns x, y.
 function Camera2D:screenToWorld(x, y, width, height)
     local cx, cy, angle = self:getWorldPose()
     local c, s, scale =
@@ -90,6 +101,7 @@ function Camera2D:screenToWorld(x, y, width, height)
     return cx + x * c - y * s, cy + x * s + y * c
 end
 
+-- Converts a world point to a screen point for a view of width x height pixels: returns x, y.
 function Camera2D:worldToScreen(x, y, width, height)
     local cx, cy, angle = self:getWorldPose()
     local c, s, dx, dy = math.cos(math.rad(-angle)), math.sin(math.rad(-angle)), x - cx, y - cy
@@ -97,10 +109,12 @@ function Camera2D:worldToScreen(x, y, width, height)
     return width / 2 + (dx * c - dy * s) * scale, height / 2 - (dx * s + dy * c) * scale
 end
 
+-- Converts a world point { x, y } to a screen point { x, y } of the plane this camera belongs to.
 function Camera2D:project(point)
     return self:worldToScreen(point[1], point[2], self._plane.width, self._plane.height)
 end
 
+-- Converts a screen point to a world point { x, y } of the plane this camera belongs to.
 function Camera2D:unproject(x, y)
     local wx, wy = self:screenToWorld(x, y, self._plane.width, self._plane.height)
     return { wx, wy }

@@ -39,10 +39,14 @@ function UI.new(width, height, resources)
     return self
 end
 
+-- Marks the layout dirty: it is recomputed before the next draw. Property setters call it; call it
+-- after changing nodes behind the engine's back.
 function UI:invalidate()
     self.revision = self.revision + 1
 end
 
+-- Marks the picture dirty without a new layout, for changes that only affect painting (colour,
+-- transparency).
 function UI:invalidatePaint()
     local arranged = self._layoutRevision == self.revision
     self.revision = self.revision + 1
@@ -51,12 +55,15 @@ function UI:invalidatePaint()
     end
 end
 
+-- Returns true when the layer group of the node is visible to the viewer of this UI.
 function UI:layerVisible(node)
     local Layers = require('source.engine.world.rendering.visibilityLayers')
     local world = self._sceneWorld or self.owner and (self.owner._world or self.owner._sceneWorld)
     return Layers.visible(world, node, Layers.viewer(self, node))
 end
 
+-- Checks that a node may be placed under a parent (the parent must be alive and accept that class);
+-- an error names both.
 function UI:validateParent(node, parent)
     assert(
         parent and parent._node and not parent.destroyed,
@@ -102,6 +109,7 @@ function UI:validateParent(node, parent)
     end
 end
 
+-- Adds an already created UI node under a parent. Scenes create nodes with create instead.
 function UI:add(node, parent)
     self:validateParent(node, parent)
     self.order = (self.order or 0) + 1
@@ -129,6 +137,8 @@ function UI:add(node, parent)
     return node
 end
 
+-- Makes a BillboardUI or SurfaceUI the content root of this UI. Used by those nodes; scripts do not
+-- call it.
 function UI:bindBillboard(owner)
     assert(
         owner:isA('BillboardUI') or owner:isA('SurfaceUI'),
@@ -157,6 +167,8 @@ function UI:labelButton(settings, parent)
     return node
 end
 
+-- Assigns several properties of a node at once, then refreshes the layout: ui:set(node, { visible =
+-- false, zIndex = 3 }).
 function UI:set(node, values)
     for key, value in pairs(values) do
         node[key] = value
@@ -165,15 +177,19 @@ function UI:set(node, values)
     return node
 end
 
+-- Destroys a node and refreshes the layout.
 function UI:remove(node)
     node:destroy()
     self:invalidate()
 end
 
+-- Creates a UDim2 value: scaleX, offsetX, scaleY, offsetY.
 function UI.udim2(scaleX, offsetX, scaleY, offsetY)
     return require('source.engine.math.udim2').new(scaleX, offsetX, scaleY, offsetY)
 end
 
+-- Registers this UI with the world it belongs to, so the world can draw and pick it. A UI cannot
+-- move to another world.
 function UI:bindWorld(world)
     assert(not self._sceneWorld or self._sceneWorld == world, 'UI cannot move between scene scopes')
     world.uis = world.uis or {}
@@ -203,6 +219,9 @@ function UI:bindWorld(world)
     return self
 end
 
+-- Creates a node of a class in this world: ui:create('Frame', { size = { 0, 100, 0, 40 } },
+-- parent). Without a parent the node goes to the root of this world. This is the one way to create
+-- UI and 2D nodes.
 function UI:create(className, properties, parent)
     properties = properties or {}
     local class = Node.getClass(className, self)
@@ -215,6 +234,7 @@ function UI:create(className, properties, parent)
     return node
 end
 
+-- Chooses the Camera2D that views this world; nil removes it. The camera must belong to this world.
 function UI:setCurrentCamera(camera)
     assert(
         camera == nil or camera:isA('Camera2D') and camera._plane == self and not camera.destroyed,
@@ -226,6 +246,8 @@ end
 
 UI.setCamera2D = UI.setCurrentCamera
 
+-- Converts a screen point to a world point of this 2D world (Y up), through the current camera when
+-- there is one.
 function UI:screenToWorld2D(x, y)
     x, y = (x - self.offsetX) / self.scale, (y - self.offsetY) / self.scale
     if self.currentCamera then
@@ -234,6 +256,8 @@ function UI:screenToWorld2D(x, y)
     return x, self.height - y
 end
 
+-- Converts a world point of this 2D world (Y up) to a screen point, through the current camera when
+-- there is one.
 function UI:worldToScreen2D(x, y)
     if self.currentCamera then
         x, y = self.currentCamera:worldToScreen(x, y, self.width, self.height)
@@ -250,6 +274,8 @@ function UI:raycast(from, to, filter, out)
     return self.physics:raycast(from, to, filter, out)
 end
 
+-- Gives this World2D a Box2D physics world (options: gravity, meter and solver settings). A screen
+-- World2D can have one.
 function UI:createPhysics(options)
     assert(not self.owner, 'Physical World2D must be a screen world')
     assert(not self.physics, 'World2D physics is already configured')
@@ -288,6 +314,8 @@ function UI:fontData(path)
     error('Font file not found: ' .. path)
 end
 
+-- Returns the raster font for a size (pixels at the current density) and an optional font path,
+-- creating and caching it.
 function UI:rasterFont(size, path)
     local density = self.density
     local pixels = math.max(1, math.floor((size or 22) * density + 0.5))
@@ -321,6 +349,8 @@ function UI:rasterFont(size, path)
     return font, 1 / density
 end
 
+-- Returns true when the node and its ancestors are enabled and their layer is shown, so the node
+-- takes part in input and materials.
 function UI.isWorking(node)
     while node do
         if
@@ -334,6 +364,8 @@ function UI.isWorking(node)
     return true
 end
 
+-- Returns true when a pointer may reach the node: it and its ancestors are alive and visible and
+-- its layer is shown.
 function UI.canInteract(node)
     while node do
         if
@@ -416,6 +448,8 @@ function UI:wake(node)
     self._moving[node] = true
 end
 
+-- Advances the kinetic scrolling of every moving ScrollFrame by dt seconds. Called by the world
+-- update.
 function UI:updateScrolling(dt)
     for node in pairs(self._moving) do
         if node.destroyed or not node:hasMotion() then
@@ -426,6 +460,8 @@ function UI:updateScrolling(dt)
     end
 end
 
+-- Releases the physics world, the canvases and the caches this UI owns. Called when the world is
+-- destroyed.
 function UI:release()
     if self.physics then
         self.physics:release()

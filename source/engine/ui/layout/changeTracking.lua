@@ -305,6 +305,7 @@ function ChangeTracking.install(UI)
     -- keeps recording traces that never pay off (on a phone the compiler took ~85% of a drag).
     jit.off(changed, true)
 
+    -- Returns true when something in the UI changed since the last draw and needs a repaint.
     function UI:changed()
         local paint = self._paintChanges or {}
         self._paintChanges = paint
@@ -319,6 +320,8 @@ function ChangeTracking.install(UI)
         return self.revision
     end
 
+    -- Returns true when a visible node uses an animated material, so the UI must repaint every
+    -- frame.
     function UI:hasAnimatedMaterial()
         local animated = false
         walk(self.children, function(node)

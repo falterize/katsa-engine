@@ -47,25 +47,25 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 Methods:
 
 - `Sound:clearQueue()` — Drops everything queued and restarts the media clock (a seek).
-- `Sound:closeQueue()`
-- `Sound:feedHold()`
+- `Sound:closeQueue()` — Stops the sound and releases the stream queue that feedQueue filled.
+- `Sound:feedHold()` — Holds a streamed sound while its queue is being fed: pauses the voice and sets the status to Paused.
 - `Sound:feedStart()` — The linked video's side of play/pause: the voice follows, the `playing` flag is the video's.
-- `Sound:getEnabled()`
+- `Sound:getEnabled()` — Returns true unless the sound was disabled with setEnabled(false).
 - `Sound:getQueueTime()` — Seconds of queued audio played since the start or the last clearQueue (a media clock).
 - `Sound:halt()` — Releases the voice (a linked Sound's own stop; the video's queue stays with the node).
 - `Sound:isHeld()` — True while the voice is paused by the engine (game pause, a time scale of 0), not by the feeder running dry: a media clock should stand still then.
-- `Sound:isPlaying()`
+- `Sound:isPlaying()` — Returns true while the sound is audible: playing and not paused.
 - `Sound:openQueue(sampleRate, channels)` — Live sound: instead of a file, the node plays PCM that code feeds into a queue (a VideoFrame's audio track). The voice still goes through the node's volume, groups, effects, pitch and spatial settings. `channels` is 1 (positional when `spatial`) or 2; the queue lives until the node does.
-- `Sound:pause()`
-- `Sound:play()`
+- `Sound:pause()` — Pauses the sound; play continues from the same point. Returns the sound.
+- `Sound:play()` — Starts the sound, or continues it after a pause. Returns the sound.
 - `Sound:queue(pcm, count)` — Appends `count` int16 frames (interleaved for stereo) to the live queue.
-- `Sound:seek(seconds)`
-- `Sound:setEnabled(value)`
-- `Sound:setPlaying(value)`
+- `Sound:seek(seconds)` — Jumps to a position in seconds. Returns the sound.
+- `Sound:setEnabled(value)` — Turns the sound on or off. A disabled sound is silent and stops playing.
+- `Sound:setPlaying(value)` — Starts (true) or pauses (false) the sound.
 - `Sound:start()` — Creates (or resumes) the voice: what play() does for a Sound that is not linked.
-- `Sound:stop()`
-- `Sound:sync(deferApply)`
-- `Sound:tell()`
+- `Sound:stop()` — Stops the sound and rewinds it to the start. Returns the sound.
+- `Sound:sync(deferApply)` — Pushes the node properties (volume, pitch, position, looped ...) to the audio voice. Called when properties change; scripts do not call it.
+- `Sound:tell()` — Returns the playback position in seconds.
 
 ### SoundChorus
 

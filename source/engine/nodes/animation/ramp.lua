@@ -44,10 +44,13 @@ for _, key in ipairs({ 'target', 'offset', 'rotation', 'transparency' }) do
     end
 end
 
+-- Returns true unless the ramp was disabled with setEnabled(false).
 function Ramp:getEnabled()
     return self._enabled ~= false
 end
 
+-- Turns the ramp on or off. A disabled ramp does not apply values; enabling it applies the current
+-- progress.
 function Ramp:setEnabled(value)
     rawset(self, '_enabled', value ~= false)
     if self.enabled and self.track then
@@ -58,6 +61,7 @@ function Ramp:setEnabled(value)
     end
 end
 
+-- Starts (true) or pauses (false) playback of an Animated ramp.
 function Ramp:setPlaying(value)
     if value then
         self:play()
@@ -158,6 +162,7 @@ function Ramp.mount(context, properties, parent)
     return node
 end
 
+-- Sets the adornee: the node the ramp changes instead of its parent (nil goes back to the parent).
 function Ramp:setAdornee(target)
     assert(
         target == nil
@@ -171,10 +176,14 @@ function Ramp:setAdornee(target)
     return self
 end
 
+-- Samples the ramp at a progress time (0..1) and returns the value (a number, or a colour table);
+-- pass out to reuse a table.
 function Ramp:evaluate(time, out)
     return Sequence.evaluate(self.points, math.max(0, math.min(1, time)), self.interpolation, out)
 end
 
+-- Applies the ramp at a progress time (0..1): sets every goal property on the target to the value
+-- interpolated at that point.
 function Ramp:apply(time)
     if not self.enabled then
         return
@@ -209,6 +218,7 @@ function Ramp:apply(time)
     end
 end
 
+-- Returns a copy of the ramp settings (mode, points, goals, timing, target ...) as a plain table.
 function Ramp:exportData()
     local data = {}
     for _, key in ipairs({
@@ -232,6 +242,8 @@ function Ramp:exportData()
     return data
 end
 
+-- Starts playing an Animated ramp from its first point; Static and lifetime ramps are not played.
+-- Returns the ramp.
 function Ramp:play()
     assert(self.mode == 'Animated', 'Only Animated Ramp has playback; Static uses apply/evaluate')
     assert(not self:isLifetime(), 'Lifetime Ramp is sampled by particle age; use Static mode')
@@ -266,6 +278,8 @@ function Ramp:play()
     return self
 end
 for _, method in ipairs({ 'stop', 'pause', 'resume' }) do
+    -- Controls playback of an Animated ramp: pause holds the current progress, resume continues
+    -- from it and stop ends the pass. Each returns the ramp.
     Ramp[method] = function(self)
         rawset(self, '_playing', method == 'resume')
         if self.track then

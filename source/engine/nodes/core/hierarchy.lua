@@ -4,6 +4,7 @@ local pairs = require('../../math.array').pairs
 -- Queries return snapshots: callers can safely modify the live tree afterward.
 local Hierarchy = {}
 
+-- Returns a new list with the direct children, in order.
 function Hierarchy.getChildren(self)
     local result = {}
     for i, child in ipairs(self.children) do
@@ -12,6 +13,7 @@ function Hierarchy.getChildren(self)
     return result
 end
 
+-- Returns a new list with every descendant, children before their own children.
 function Hierarchy.getDescendants(self)
     local result = {}
 
@@ -32,6 +34,8 @@ local function matches(node, filter)
         and (not filter.tag or node:hasTag(filter.tag))
 end
 
+-- Returns every child matching a filter table { name = ..., className = ..., tag = ... } (all given
+-- keys must match). With recursive true it searches all descendants.
 function Hierarchy.findAll(self, filter, recursive)
     assert(Array.is(filter), 'findAll expects a name/className/tag filter')
     local result = {}
@@ -147,6 +151,7 @@ function Hierarchy.findAncestor(self, filter)
     end
 end
 
+-- Returns true when other is an ancestor of this node (its parent, the parent's parent, and so on).
 function Hierarchy.isDescendantOf(self, other)
     local ancestor = self.parent
     while ancestor do
@@ -220,6 +225,8 @@ function Hierarchy.announce(node, parent)
     end
 end
 
+-- Gives the node a tag (a non-empty string). Tags select nodes in find and findAll, and shader tags
+-- (#shader-...) and the uiStyler read them. Returns the node.
 function Hierarchy.addTag(self, tag)
     assert(not self.destroyed and not self._destroying, 'Tags require a live node')
     assert(type(tag) == 'string' and tag ~= '', 'Tag must be a nonempty string')
@@ -232,6 +239,7 @@ function Hierarchy.addTag(self, tag)
     return self
 end
 
+-- Removes a tag. Returns the node.
 function Hierarchy.removeTag(self, tag)
     if self._tags and self._tags[tag] then
         self._tags[tag] = nil
@@ -240,10 +248,12 @@ function Hierarchy.removeTag(self, tag)
     return self
 end
 
+-- Returns true when the node carries the tag.
 function Hierarchy.hasTag(self, tag)
     return self._tags and self._tags[tag] == true or false
 end
 
+-- Returns the tags of the node as a sorted list.
 function Hierarchy.getTags(self)
     local result = {}
     for tag in pairs(self._tags or {}) do

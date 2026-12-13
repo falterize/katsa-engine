@@ -92,6 +92,7 @@ function Definition:_remove()
     self._handle, self._map, self._signature = nil, nil, nil
 end
 
+-- Adds the obstacle to its NavMap3D while it is blocking, and removes it otherwise, every frame.
 function Definition:update()
     local map = mapOf(self)
     if not map or not self.blocking then

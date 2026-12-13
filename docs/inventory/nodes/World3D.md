@@ -20,12 +20,12 @@ Base chain: Node3D → Node
 
 ## Own methods
 
-- `advance` — source/engine/nodes/spatial/world3D.lua:125
-- `configure` — source/engine/nodes/spatial/world3D.lua:113
-- `create` — source/engine/nodes/spatial/world3D.lua:88
+- `advance` — source/engine/nodes/spatial/world3D.lua:127
+- `configure` — source/engine/nodes/spatial/world3D.lua:115
+- `create` — source/engine/nodes/spatial/world3D.lua:90
 - `initialize` — source/engine/nodes/spatial/world3D.lua:43
 - `mount` — source/engine/nodes/spatial/world3D.lua:48
-- `registerNodeType` — source/engine/nodes/spatial/world3D.lua:108
-- `setCurrentCamera` — source/engine/nodes/spatial/world3D.lua:99
-- `setInteractionSource` — source/engine/nodes/spatial/world3D.lua:119
-- `updateNodes` — source/engine/nodes/spatial/world3D.lua:94
+- `registerNodeType` — source/engine/nodes/spatial/world3D.lua:110
+- `setCurrentCamera` — source/engine/nodes/spatial/world3D.lua:101
+- `setInteractionSource` — source/engine/nodes/spatial/world3D.lua:121
+- `updateNodes` — source/engine/nodes/spatial/world3D.lua:96

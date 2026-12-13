@@ -119,6 +119,8 @@ function Arrangement.install(UI)
         end
     end
 
+    -- Computes the position and size of every node when the layout is dirty. Drawing and picking
+    -- call it; scripts rarely need to.
     function UI:layout()
         local world = self._sceneWorld or self.owner and self.owner._world
         if world and self._shaderRevision ~= world.shaderLayers.revision then
@@ -190,6 +192,8 @@ function Arrangement.install(UI)
         self._onceFrame, self._onceEpoch, self._onceRevision = frame, Managed.epoch, self.revision
     end
 
+    -- Scrolls a ScrollFrame by deltaY (and deltaX) pixels, clamped to its canvas. Stops a running
+    -- glide.
     function UI:scrollBy(node, deltaY, deltaX)
         self:layout()
         if not node.scrollingEnabled then
@@ -208,6 +212,7 @@ function Arrangement.install(UI)
         end
     end
 
+    -- Delivers a mouse wheel turn at x, y to the scrollable node under the pointer.
     function UI:wheel(x, y, deltaY, deltaX)
         local node = self:hit(x, y)
         while node and node ~= self do
@@ -224,6 +229,7 @@ function Arrangement.install(UI)
         end
     end
 
+    -- Sets the render density, the scale of the render resolution (0.25 to 4).
     function UI:setDensity(density)
         -- Rasterize at the actual target density (including 125%/175% DPI).
         -- Rounding up to half steps resampled every glyph at fractional DPI.
@@ -234,6 +240,8 @@ function Arrangement.install(UI)
         end
     end
 
+    -- Fits the UI to a window of width x height: applies the safe area and the layout mode
+    -- (Viewport or Canvas), then marks the layout dirty.
     function UI:fit(width, height)
         local x, y, w, h = katsa.window.getSafeArea()
         if not w or w <= 0 or h <= 0 then

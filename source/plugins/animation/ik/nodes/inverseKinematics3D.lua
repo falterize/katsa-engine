@@ -230,6 +230,7 @@ function Definition:_connect()
     return ModelNode.connect(self)
 end
 
+-- Connects the node to its model's Animator and keeps the solver registered every frame.
 function Definition:update()
     -- The model can be instantiated after this node: keep looking until it is there.
     self:_connect()
@@ -258,6 +259,7 @@ function Definition:process(animator, dt)
     solver:process(animator, dt)
 end
 
+-- Draws the debug lines of the solver (bones, target and pole) when debug is on.
 function Definition:drawDebug(camera, g)
     if self._active then
         self._active:drawDebug(camera, g)

@@ -39,6 +39,8 @@ function Node3D.initialize(self)
     end
 end
 
+-- Returns the opacity of the node (1 opaque, 0 invisible) after multiplying the transparency of it
+-- and of its Node3D ancestors.
 function Node3D:getEffectiveOpacity()
     local node, alpha = self, 1
     while node do
@@ -72,6 +74,7 @@ function Node3D:getVisibilityState()
     return visible, alpha
 end
 
+-- Returns true when the node and all its ancestors are visible.
 function Node3D:isVisible()
     local node = self
     while node do
@@ -83,6 +86,8 @@ function Node3D:isVisible()
     return true
 end
 
+-- Returns the world transform as a 4x4 row-major matrix, with the translation in elements 4, 8 and
+-- 12.
 function Node3D:getWorldMatrix()
     local body = bodyOf(self)
     if body and self._independentBody then
@@ -276,6 +281,8 @@ function Node3D:getRenderWorldMatrix()
     return matrix
 end
 
+-- Returns the world position the renderer uses this frame (interpolated between physics steps) as {
+-- x, y, z }.
 function Node3D:getRenderWorldPosition(out)
     out = out or {}
     local m = self:getRenderWorldMatrix()
@@ -283,6 +290,7 @@ function Node3D:getRenderWorldPosition(out)
     return out
 end
 
+-- Returns the world position as { x, y, z }; pass out to reuse a table.
 function Node3D:getWorldPosition(out)
     out = out or {}
     local m = self:getWorldMatrix()
@@ -294,6 +302,7 @@ local function frameOf(matrix)
     return require('source.engine.math.cframe').fromAffine(matrix)
 end
 
+-- Returns the world transform as a CFrame.
 function Node3D:getWorldCFrame()
     return frameOf(self:getWorldMatrix())
 end
@@ -302,6 +311,7 @@ function Node3D:getCFrame()
     return frameOf(self:getLocalMatrix())
 end
 
+-- Sets the local transform from a CFrame.
 function Node3D:setCFrame(frame)
     local p, r = Affine.decompose(frame.matrix)
     if self:isA('Camera3D') then

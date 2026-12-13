@@ -73,6 +73,16 @@ function Module.run(self)
         'Every property description is the editor hint (run --test-docs.reference to rewrite): '
             .. table.concat(stale, ', ', 1, math.min(#stale, 12))
     )
+    local methods = Nodes.syncMethods(lookup, Module.write)
+    if Module.write then
+        print('Node methods without a source comment: ' .. table.concat(methods, ', '))
+    end
+    self:check(
+        #methods == 0 or Module.write,
+        'Every node method description is the comment above the method (run --test-docs.reference): '
+            .. table.concat(methods, ', ', 1, math.min(#methods, 12))
+            .. (#methods > 12 and ' ... ' .. #methods .. ' in all' or '')
+    )
 end
 
 return Module

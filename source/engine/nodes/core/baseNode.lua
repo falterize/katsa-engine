@@ -68,6 +68,8 @@ function Node:isStored()
     return false
 end
 
+-- Turns the per-frame update of the node on or off (its update, update2D or update3D callbacks run
+-- only while it is on). Needs the node to be part of a world. Returns the node.
 function Node:setProcess(enabled)
     local tree = self._tree or self._processTree
     assert(tree, 'setProcess requires a node registered with a World3D NodeTree')
@@ -132,6 +134,8 @@ function Node.new(className, properties, parent)
     return node
 end
 
+-- Moves the node under another node (nil detaches it). Returns the node. The parent must be alive
+-- and allowed for this class.
 function Node:setParent(parent)
     assert(not self.destroyed, 'Cannot reparent a destroyed node')
     assert(
@@ -166,6 +170,7 @@ function Node:setParent(parent)
     return self
 end
 
+-- Returns true when the node is of the class or of a class derived from it: part:isA('Node3D').
 function Node:isA(className)
     return self._class._types[className] == true
 end
@@ -220,6 +225,8 @@ function Node:create(className, properties)
     return owner:create(className, properties, self)
 end
 
+-- Creates an Attachment3D child of this node: a named point that follows it. Returns the
+-- attachment.
 function Node:attachment(properties)
     return Node.new('Attachment3D', properties or {}, self)
 end

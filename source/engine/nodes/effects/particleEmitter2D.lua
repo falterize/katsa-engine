@@ -60,6 +60,8 @@ function Class.mount(ui, properties, parent)
     return node
 end
 
+-- Returns the opacity of the emitter: 1 minus the transparency of it and its visible ancestors; 0
+-- when one of them is hidden.
 function Class:getEffectiveOpacity()
     local opacity, node = 1, self
     while node and node ~= self._plane do
@@ -72,6 +74,8 @@ function Class:getEffectiveOpacity()
     return opacity
 end
 
+-- Returns the matrix particles are emitted from: the node pose, or its adornee when one is set.
+-- render selects the interpolated pose.
 function Class:emissionMatrix(render)
     local a, b, c, d, x, y
     local support = self.adornee
@@ -104,14 +108,18 @@ function Class:emissionMatrix(render)
     return m
 end
 
+-- Returns the world matrix the emitter emits from this physics step.
 function Class:getWorldMatrix()
     return self:emissionMatrix(false)
 end
 
+-- Returns the interpolated world matrix the emitter is drawn from this frame.
 function Class:getRenderWorldMatrix()
     return self:emissionMatrix(true)
 end
 Class.clear, Class.setSeed = Source.clear, Source.setSeed
+-- Emits count particles at once: emitter:emit(20). A string argument is a signal name and behaves
+-- like Node:emit.
 function Class:emit(count, ...)
     if type(count) == 'string' then
         return Node.emit(self, count, ...)

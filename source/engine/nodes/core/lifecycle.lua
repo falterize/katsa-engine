@@ -4,6 +4,7 @@ local Signals = require('./signals')
 
 local Lifecycle = {}
 
+-- Registers a callback that runs once when the node is destroyed.
 function Lifecycle.onDestroy(self, callback)
     assert(
         not self.destroyed and not self._destroying and type(callback) == 'function',
@@ -13,6 +14,7 @@ function Lifecycle.onDestroy(self, callback)
     return callback
 end
 
+-- Disconnects a connection when the node is destroyed. Returns the connection.
 function Lifecycle.trackConnection(self, connection)
     assert(
         connection and type(connection.disconnect) == 'function',
@@ -24,6 +26,8 @@ function Lifecycle.trackConnection(self, connection)
     return connection
 end
 
+-- Hands a resource with a release method (a canvas, a sound, a buffer) to the node: it is released
+-- when the node is destroyed.
 function Lifecycle.own(self, resource)
     assert(
         resource and type(resource.release) == 'function',
@@ -35,6 +39,8 @@ function Lifecycle.own(self, resource)
     return resource
 end
 
+-- Destroys the node and all its descendants: runs the onDestroy callbacks, removes it from its
+-- parent and releases what it owns. Destroying twice does nothing.
 function Lifecycle.destroy(self)
     if self.destroyed or self._destroying then
         return

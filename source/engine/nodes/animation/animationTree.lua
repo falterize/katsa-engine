@@ -107,6 +107,8 @@ end
 -- Graphs built from nodes are checked for edits a few times a second (`liveEdit`).
 local WATCH_INTERVAL = 0.25
 
+-- Advances the tree by dt seconds: evaluates its states and transitions and sets the track weights.
+-- Called every frame while active.
 function Class:update(dt)
     if not self:connect() then
         return
@@ -134,16 +136,21 @@ function Class:set(name, value)
     end
 end
 
+-- Returns the value of a tree parameter by name (a number or boolean set with set or trigger), or
+-- nil.
 function Class:get(name)
     return self.tree and self.tree:get(name) or (self._pending and self._pending[name])
 end
 
+-- Fires a trigger parameter: the transition that waits for it runs once.
 function Class:trigger(name)
     if self:connect() then
         self.tree:trigger(name)
     end
 end
 
+-- Moves a state machine to a state with a cross-fade: tree:travel(state, machine, fade). The tree
+-- must be connected to an Animator.
 function Class:travel(state, machine, fade)
     assert(self:connect(), 'AnimationTree has no Animator yet')
     self.tree:travel(state, machine, fade)

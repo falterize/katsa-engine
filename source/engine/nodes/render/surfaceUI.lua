@@ -26,15 +26,20 @@ function Class.mount(world, properties, parent)
     return node
 end
 
+-- Resolves the canvas for the camera and refreshes the faces the surface draws. Called by the
+-- renderer.
 function Class:update(world, camera)
     self:resolveCanvas(camera)
     require('source.engine.world.rendering.surfaces.faces').update(self, camera)
 end
 
+-- Converts a screen point to a point on the surface in canvas pixels, or nil when it misses.
 function Class:localPoint(x, y)
     return require('source.engine.world.rendering.surfaces.faces').point(self, self._camera, x, y)
 end
 
+-- Returns the UI node under the screen point x, y on this surface, or nil when the point misses the
+-- surface.
 function Class:hit(world, camera, x, y)
     if not self.drawable or not self.enabled or not self.interactable then
         return

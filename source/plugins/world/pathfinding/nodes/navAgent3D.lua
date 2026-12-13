@@ -157,6 +157,7 @@ function Definition:getWorldPosition()
     return { 0, 0, 0 }
 end
 
+-- Places the agent at a point { x, y, z } on the navigation mesh.
 function Definition:setPosition(point)
     self._position = { point[1], point[2], point[3] }
 end
@@ -216,6 +217,7 @@ function Definition:setTarget(point)
     end
 end
 
+-- Cancels the current target: the agent stops moving.
 function Definition:clearTarget()
     self._goal = nil
     if self._agent then
@@ -231,6 +233,8 @@ function Definition:setAreaCost(name, cost)
     end
 end
 
+-- Sets the extra cost of a navigation action (a link type such as 'jump') for this agent; routes
+-- avoid expensive actions.
 function Definition:setActionCost(name, cost)
     if self._agent then
         self._agent.actionCosts[name] = cost
@@ -290,18 +294,22 @@ function Definition:getVelocity()
     return agent and agent.safeX or 0, 0, agent and agent.safeZ or 0
 end
 
+-- Returns true when the agent is not moving: it arrived, failed or has no target.
 function Definition:isNavigationFinished()
     return self.state ~= 'moving'
 end
 
+-- Returns true when the agent reached its target.
 function Definition:isTargetReached()
     return self.state == 'arrived'
 end
 
+-- Returns true while the agent is walking to a target.
 function Definition:isMoving()
     return self.state == 'moving'
 end
 
+-- Returns the remaining distance to the target along the route, or 0 without a target.
 function Definition:getDistanceToTarget()
     local goal = self._goal
     if not goal then
@@ -331,6 +339,8 @@ local function checkFit(self, map)
     end
 end
 
+-- Steers the agent every frame: follows the route, avoids other agents and updates the state and
+-- the signals.
 function Definition:update(dt)
     if not self:_join() then
         return

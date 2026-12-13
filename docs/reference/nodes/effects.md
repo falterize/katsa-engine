@@ -112,13 +112,13 @@ Base class and inherited properties: [Node2D](spatial.md#node2d) → [Node](core
 
 Methods:
 
-- `ParticleEmitter2D:clear()`
-- `ParticleEmitter2D:emissionMatrix(render)`
-- `ParticleEmitter2D:emit(count)`
-- `ParticleEmitter2D:getEffectiveOpacity()`
-- `ParticleEmitter2D:getRenderWorldMatrix()`
-- `ParticleEmitter2D:getWorldMatrix()`
-- `ParticleEmitter2D:setSeed(seed)`
+- `ParticleEmitter2D:clear()` — Removes every live particle of the emitter.
+- `ParticleEmitter2D:emissionMatrix(render)` — Returns the matrix particles are emitted from: the node pose, or its adornee when one is set. render selects the interpolated pose.
+- `ParticleEmitter2D:emit(count)` — Emits count particles at once: emitter:emit(20). A string argument is a signal name and behaves like Node:emit.
+- `ParticleEmitter2D:getEffectiveOpacity()` — Returns the opacity of the emitter: 1 minus the transparency of it and its visible ancestors; 0 when one of them is hidden.
+- `ParticleEmitter2D:getRenderWorldMatrix()` — Returns the interpolated world matrix the emitter is drawn from this frame.
+- `ParticleEmitter2D:getWorldMatrix()` — Returns the world matrix the emitter emits from this physics step.
+- `ParticleEmitter2D:setSeed(seed)` — Seeds the random generator of the emitter, so the same seed gives the same particles.
 
 ### ParticleEmitter3D
 
@@ -193,13 +193,13 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 
 Methods:
 
-- `ParticleEmitter3D:clear()`
-- `ParticleEmitter3D:emissionMatrix(render)`
-- `ParticleEmitter3D:emit(count)`
-- `ParticleEmitter3D:getRenderWorldMatrix()`
-- `ParticleEmitter3D:getWorldMatrix()`
-- `ParticleEmitter3D:setAdornee(node)`
-- `ParticleEmitter3D:setSeed(seed)`
+- `ParticleEmitter3D:clear()` — Removes every live particle of the emitter.
+- `ParticleEmitter3D:emissionMatrix(render)` — Returns the matrix particles are emitted from: the node pose, or its adornee when one is set. render selects the interpolated pose.
+- `ParticleEmitter3D:emit(count)` — Emits count particles at once: emitter:emit(20). A string argument is a signal name and behaves like Node:emit.
+- `ParticleEmitter3D:getRenderWorldMatrix()` — Returns the interpolated world matrix the emitter is drawn from this frame.
+- `ParticleEmitter3D:getWorldMatrix()` — Returns the world matrix the emitter emits from this physics step.
+- `ParticleEmitter3D:setAdornee(node)` — Sets the adornee: the node (or surface) the emitter is attached to instead of its parent; nil clears it.
+- `ParticleEmitter3D:setSeed(seed)` — Seeds the random generator of the emitter, so the same seed gives the same particles.
 
 ### Trail3D
 

@@ -109,6 +109,7 @@ function Definition:getLink()
     return self._link
 end
 
+-- Adds the link to its NavMap3D, or removes it when the map is gone, every frame.
 function Definition:update()
     local map = mapOf(self)
     if not map then

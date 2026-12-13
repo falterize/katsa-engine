@@ -69,6 +69,8 @@ function Constraint2D.mount(context, properties, parent)
     return node
 end
 
+-- Destroys the Box2D joint of the constraint (and of joints coupled to it) without destroying the
+-- node.
 function Constraint2D:releaseJoint()
     for _, other in ipairs(self.physics.constraints) do
         if other ~= self and (other.joint0 == self or other.joint1 == self) and other.joint then
@@ -84,6 +86,7 @@ end
 Constraint2D.step = Joints.step
 Constraint2D.checkBreak = Joints.checkBreak
 
+-- Repairs a broken constraint: clears broken and builds the joint again.
 function Constraint2D:repair()
     self.broken = false
     self:releaseJoint()

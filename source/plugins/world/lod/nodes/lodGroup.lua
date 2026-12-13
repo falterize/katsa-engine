@@ -385,6 +385,8 @@ local function updateBillboard(self, camera)
     end
 end
 
+-- Chooses the level of detail for the active camera every frame and switches the children, the
+-- billboard and the animation rates.
 function Definition:update(dt)
     local camera = self._sceneWorld and self._sceneWorld.activeCamera
     if self.billboardImage ~= self._billboardImage then

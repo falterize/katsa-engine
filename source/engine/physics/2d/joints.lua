@@ -64,6 +64,8 @@ local function create(self, a, b, x0, y0, x1, y1, angle)
     })
 end
 
+-- Keeps the Box2D joint in step with the node every physics step: creates it, applies motors and
+-- limits, and releases it when disabled or broken.
 function Joints.step(self)
     if self.destroyed or self.enabled == false or self.broken then
         self:releaseJoint()
@@ -145,6 +147,8 @@ function Joints.step(self)
     self.status = 'Active'
 end
 
+-- Breaks the joint when the force or torque it carries passes breakForce or breakTorque; the
+-- constraint becomes broken.
 function Joints.checkBreak(self, dt)
     if not self.joint or self.joint:isDestroyed() then
         return

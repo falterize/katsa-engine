@@ -36,7 +36,7 @@ Base class and inherited properties: [Node](core.md#node).
 Methods:
 
 - `Environment:applyQualityProfile(name)` — Applies 'Low' | 'Medium' | 'High' (see graphics/quality/profiles.lua). Only numeric render and shadow settings change; no feature is disabled.
-- `Environment:destroy()`
+- `Environment:destroy()` — Refuses to destroy the Environment of a live world: every world has exactly one. Configure it instead.
 
 ### PointLight3D
 

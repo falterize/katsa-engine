@@ -69,10 +69,12 @@ Sound.computed = {
 Sound.propertySchema.time = { get = Sound.computed.time.get }
 Sound.propertySchema.duration = { readOnly = true, get = Sound.computed.duration.get }
 
+-- Returns true unless the sound was disabled with setEnabled(false).
 function Sound:getEnabled()
     return self._enabled ~= false
 end
 
+-- Turns the sound on or off. A disabled sound is silent and stops playing.
 function Sound:setEnabled(value)
     rawset(self, '_enabled', value ~= false)
     if self._audio then
@@ -80,6 +82,7 @@ function Sound:setEnabled(value)
     end
 end
 
+-- Starts (true) or pauses (false) the sound.
 function Sound:setPlaying(value)
     if value then
         self:play()
@@ -143,6 +146,8 @@ local function collect(effects, owner)
     end
 end
 
+-- Pushes the node properties (volume, pitch, position, looped ...) to the audio voice. Called when
+-- properties change; scripts do not call it.
 function Sound:sync(deferApply)
     local v = self._voice
     if not v or v.released then
@@ -231,6 +236,7 @@ function Sound:sync(deferApply)
         or (v.manualPause and 'Paused' or 'Playing')
 end
 
+-- Starts the sound, or continues it after a pause. Returns the sound.
 function Sound:play()
     local link = linked(self)
     if link then
@@ -293,6 +299,7 @@ function Sound:openQueue(sampleRate, channels)
     return self._live.queue
 end
 
+-- Stops the sound and releases the stream queue that feedQueue filled.
 function Sound:closeQueue()
     local live = self._live
     if live then
@@ -336,6 +343,8 @@ function Sound:feedStart()
     rawset(self, '_playing', was)
 end
 
+-- Holds a streamed sound while its queue is being fed: pauses the voice and sets the status to
+-- Paused.
 function Sound:feedHold()
     if self._voice and not self._voice.released then
         self._voice:pause()
@@ -343,6 +352,7 @@ function Sound:feedHold()
     end
 end
 
+-- Pauses the sound; play continues from the same point. Returns the sound.
 function Sound:pause()
     local link = linked(self)
     if link then
@@ -357,6 +367,7 @@ function Sound:pause()
     return self
 end
 
+-- Stops the sound and rewinds it to the start. Returns the sound.
 function Sound:stop()
     local link = linked(self)
     if link then
@@ -384,10 +395,12 @@ function Sound:halt()
     return self
 end
 
+-- Returns true while the sound is audible: playing and not paused.
 function Sound:isPlaying()
     return self._voice and self._voice:isPlaying() or false
 end
 
+-- Jumps to a position in seconds. Returns the sound.
 function Sound:seek(seconds)
     local link = linked(self)
     if link then
@@ -405,6 +418,7 @@ function Sound:seek(seconds)
     return self
 end
 
+-- Returns the playback position in seconds.
 function Sound:tell()
     return self._voice and not self._voice.released and self._voice.source:tell('seconds') or 0
 end

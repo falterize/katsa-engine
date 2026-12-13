@@ -86,6 +86,8 @@ function Animator:fitClip(clip, settings)
     return cached
 end
 
+-- Loads an animation clip by index, name or path and returns an AnimationTrack for it; settings may
+-- set loop, speed and weight.
 function Animator:load(identifier, settings)
     local clip
     if type(identifier) == 'number' then
@@ -135,6 +137,8 @@ function Animator:load(identifier, settings)
     return track
 end
 
+-- Switches to the state track with that name, cross-fading over duration seconds (default the track
+-- fade).
 function Animator:transition(name, duration)
     local target = self._stateTracks and self._stateTracks[name]
     if
@@ -186,6 +190,7 @@ function Animator:addModifier(modifier)
     return modifier
 end
 
+-- Removes a skeleton modifier added with addModifier.
 function Animator:removeModifier(modifier)
     for i, existing in ipairs(self.modifiers) do
         if existing == modifier then
@@ -210,6 +215,7 @@ function Animator:addController(controller)
     return controller
 end
 
+-- Removes a controller added with addController.
 function Animator:removeController(controller)
     for i, existing in ipairs(self.controllers) do
         if existing == controller then
@@ -270,6 +276,8 @@ local function addDelta(track, node, path, out, rest, weight)
     out[4] = ow * dw - ox * dx - oy * dy - oz * dz
 end
 
+-- Advances the animation by dt seconds: runs the controllers, advances the tracks, evaluates the
+-- pose, runs the modifiers and rebuilds the skeleton matrices.
 function Animator:update(dt)
     local model = self.model
     for _, controller in ipairs(self.controllers) do
@@ -445,6 +453,8 @@ function Animator:update(dt)
     model:update(0)
 end
 
+-- Moves the model root by the root bone motion of a track, so a walk clip travels instead of
+-- running in place.
 function Animator:applyRootMotion(track)
     if not track then
         return

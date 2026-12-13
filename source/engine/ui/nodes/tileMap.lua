@@ -56,6 +56,7 @@ function Class:getLayer(name, create)
     return layer
 end
 
+-- Returns the names of the layers, bottom first.
 function Class:layerNames()
     local names = {}
     for i, layer in ipairs(self._order) do
@@ -64,10 +65,12 @@ function Class:layerNames()
     return names
 end
 
+-- Shows or hides a layer.
 function Class:setLayerVisible(name, visible)
     self:getLayer(name).visible = visible ~= false
 end
 
+-- Removes every tile of a layer, or of all layers when no name is given.
 function Class:clear(name)
     if name then
         self:getLayer(name):clear()
@@ -108,19 +111,23 @@ end
 
 -- Cells ----------------------------------------------------------------------------------
 
+-- Puts the tile id at cell x, y of a layer (the first layer by default).
 function Class:setCell(x, y, id, layer)
     self:getLayer(layer):set(math.floor(x), math.floor(y), id)
 end
 
+-- Removes the tile at cell x, y of a layer.
 function Class:eraseCell(x, y, layer)
     self:setCell(x, y, nil, layer)
 end
 
+-- Returns the tile id at cell x, y of a layer, or nil when the cell is empty.
 function Class:getCell(x, y, layer)
     local found = self:getLayer(layer, false)
     return found and found:get(math.floor(x), math.floor(y))
 end
 
+-- Fills the rectangle of cells x0, y0 to x1, y1 with a tile id on a layer.
 function Class:fill(x0, y0, x1, y1, id, layer)
     local target = self:getLayer(layer)
     for y = math.min(y0, y1), math.max(y0, y1) do
@@ -165,6 +172,7 @@ function Class:cellOrigin(x, y)
     return self._x + x * self.cellSize[1], self._y + y * self.cellSize[2]
 end
 
+-- Returns true when the tile at cell x, y is marked solid in the tile set.
 function Class:isSolid(x, y, layer)
     local tileSet = self._tileSetObject
     if not tileSet then
@@ -179,6 +187,7 @@ function Class:isSolid(x, y, layer)
     return false
 end
 
+-- Returns a property of the tile at cell x, y (for example 'solid') from the tile set, or nil.
 function Class:tileProperty(x, y, key, layer)
     local tileSet = self._tileSetObject
     local id = tileSet and self:getCell(x, y, layer)
@@ -244,6 +253,8 @@ function Class:toData()
     return data
 end
 
+-- Loads layers and cells from a data table (the format saveData writes), replacing what the layers
+-- held.
 function Class:loadData(data)
     for _, entry in ipairs(data.layers or {}) do
         local layer = self:getLayer(entry.name)
@@ -283,6 +294,7 @@ end
 
 -- Drawing --------------------------------------------------------------------------------
 
+-- Draws the visible tiles of every visible layer.
 function Class:drawSelf(ui)
     Class.base.drawSelf(self, ui)
     local resources = ui.resources

@@ -115,6 +115,7 @@ function Actor:start(source)
     return self
 end
 
+-- Stops the workers and waits up to joinMs milliseconds for them to finish.
 function Actor:stop(joinMs)
     if self._pool then
         self._pool:destroy(joinMs)
@@ -122,6 +123,7 @@ function Actor:stop(joinMs)
     end
 end
 
+-- Returns true while the workers are running.
 function Actor:isRunning()
     return self._pool ~= nil
 end
@@ -148,10 +150,13 @@ function Actor:on(topic, handler)
     end
 end
 
+-- Sends a message to a worker: send(topic, data, worker). Without a worker number the pool picks
+-- one.
 function Actor:send(topic, data, worker)
     return pool(self):send(topic, data, worker)
 end
 
+-- Sends a message to every worker: broadcast(topic, data).
 function Actor:broadcast(topic, data)
     pool(self):broadcast(topic, data)
 end
@@ -166,6 +171,7 @@ function Actor:getStats()
     return self._pool and self._pool:getStats() or {}
 end
 
+-- Delivers the messages workers sent back, at most messagesPerFrame per frame, as emitted signals.
 function Actor:update()
     if self._pool then
         self._pool:update(self.messagesPerFrame)

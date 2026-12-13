@@ -40,6 +40,9 @@ local function compact(list)
     end
 end
 
+-- Connects a callback to a signal by name: node:connect('click', function(...) end). Returns a
+-- connection with a disconnect method. A new callback first runs on the next emission of the
+-- signal.
 function Signals.connect(self, event, callback)
     assert(not self.destroyed and not self._destroying, 'Cannot connect to a closing node')
     assert(
@@ -89,6 +92,8 @@ function Signals.hasConnections(self, event)
     return false
 end
 
+-- Fires a signal: calls every connected callback with the given arguments, in connection order. An
+-- error in a callback is raised after all callbacks ran.
 function Signals.emit(self, event, ...)
     local list = self._signals and self._signals[event]
     if not list then

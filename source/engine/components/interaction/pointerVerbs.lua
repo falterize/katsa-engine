@@ -10,6 +10,8 @@ local function alive(self)
 end
 
 function PointerVerbs.install(Class)
+    -- Presses the button for a pointer id (default 'code'), as a finger or the mouse would. Returns
+    -- false when it cannot be pressed.
     function Class:press(id, checked)
         id = id or 'code'
         if not alive(self) or checked and not self:canActivate() then
@@ -21,6 +23,8 @@ function PointerVerbs.install(Class)
         return true
     end
 
+    -- Releases the press of a pointer id (default 'code'); a release over the button fires click.
+    -- Returns false when nothing was held.
     function Class:release(id)
         id = id or 'code'
         if not (self._held and self._held[id]) then
@@ -32,6 +36,8 @@ function PointerVerbs.install(Class)
         return true
     end
 
+    -- Cancels a press that is held by the pointer id (default 'code') without a click. Returns
+    -- false when nothing was held.
     function Class:cancel(id)
         id = id or 'code'
         if not (self._held and self._held[id]) then

@@ -71,11 +71,14 @@ function Node2D:getWorldTransform()
     return a, b, d, e, x, y, angle
 end
 
+-- Returns the node pose in world space: x, y and the angle in degrees.
 function Node2D:getWorldPose()
     local _, _, _, _, x, y, angle = self:getWorldTransform()
     return x, y, angle
 end
 
+-- Moves and turns the node so its world pose is x, y and angle in degrees; the local position is
+-- derived through the parents.
 function Node2D:setWorldPose(x, y, angle)
     local parent = self.parent
     while parent and not parent:isA('Node2D') and not parent:isA('World2D') do
@@ -90,6 +93,7 @@ function Node2D:setWorldPose(x, y, angle)
     self.position[1], self.position[2], self.rotation = x, y, angle
 end
 
+-- Returns true when the node and all its ancestors are visible.
 function Node2D:isVisible()
     local node = self
     while node do

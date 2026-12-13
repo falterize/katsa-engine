@@ -39,19 +39,27 @@ end
 local TransformApi = {}
 
 function TransformApi.install(Node3D)
+    -- Returns the local transform (relative to the parent) as a 4x4 row-major matrix; pass out to
+    -- reuse a table.
     function Node3D:getLocalMatrix(out)
         self:getWorldMatrix()
         return Affine.copy(self.physicsMatrix or self._localTransform, out)
     end
 
+    -- Returns the local transform as a table { position, rotation, scale }, rotation in Euler
+    -- degrees.
     function Node3D:getLocalTransform()
         return pose(self, self:getLocalMatrix())
     end
 
+    -- Returns the world transform as a table { position, rotation, scale }, rotation in Euler
+    -- degrees.
     function Node3D:getWorldTransform()
         return pose(self, self:getWorldMatrix())
     end
 
+    -- Sets the local transform from a table with any of position, rotation (Euler degrees) and
+    -- scale; missing fields keep their value.
     function Node3D:setLocalTransform(transform)
         assert(not self.destroyed and not self._destroying, 'Transform requires a live node')
         local target = {
@@ -77,10 +85,13 @@ function TransformApi.install(Node3D)
         return self
     end
 
+    -- Sets the local transform from a 4x4 row-major matrix.
     function Node3D:setLocalMatrix(matrix)
         return self:setLocalTransform(pose(self, matrix))
     end
 
+    -- Sets the world transform from a 4x4 row-major matrix; the local transform is derived through
+    -- the parents.
     function Node3D:setWorldMatrix(matrix)
         local parent = Affine.parentMatrix(self, self.parent)
         local localMatrix = matrix
@@ -90,6 +101,8 @@ function TransformApi.install(Node3D)
         return self:setLocalMatrix(localMatrix)
     end
 
+    -- Sets the world transform from a table with any of position, rotation (Euler degrees) and
+    -- scale.
     function Node3D:setWorldTransform(transform)
         local parentMatrix, parentOwner = Affine.parentMatrix(self, self.parent)
         if self:isA('Camera3D') and (not parentMatrix or parentOwner:isA('World3D')) then
@@ -105,18 +118,21 @@ function TransformApi.install(Node3D)
         )
     end
 
+    -- Sets the world transform from a CFrame, keeping the scale.
     function Node3D:setWorldCFrame(frame)
         local p, r = Affine.decompose(frame.matrix)
         local _, _, s = Affine.decompose(self:getWorldMatrix())
         return self:setWorldMatrix(Math.compose(p, r, s))
     end
 
+    -- Converts a point from the local space of the node into world space: { x, y, z }.
     function Node3D:pointToWorldSpace(point, out)
         out = out or {}
         out[1], out[2], out[3] = Math.transform(self:getWorldMatrix(), point[1], point[2], point[3])
         return out
     end
 
+    -- Converts a point from world space into the local space of the node: { x, y, z }.
     function Node3D:pointToLocalSpace(point, out)
         out = out or {}
         out[1], out[2], out[3] =
@@ -124,6 +140,7 @@ function TransformApi.install(Node3D)
         return out
     end
 
+    -- Converts a direction from the local space of the node into world space, ignoring translation.
     function Node3D:vectorToWorldSpace(vector, out)
         out = out or {}
         out[1], out[2], out[3] =
@@ -131,6 +148,7 @@ function TransformApi.install(Node3D)
         return out
     end
 
+    -- Converts a direction from world space into the local space of the node, ignoring translation.
     function Node3D:vectorToLocalSpace(vector, out)
         out = out or {}
         out[1], out[2], out[3] = Math.transform(
@@ -143,6 +161,8 @@ function TransformApi.install(Node3D)
         return out
     end
 
+    -- Moves the node under another node. With { keepWorldTransform = true } the node stays where it
+    -- is in the world: its local transform is recomputed for the new parent.
     function Node3D:setParent(parent, options)
         if not options or not options.keepWorldTransform then
             return Base.setParent(self, parent)

@@ -28,6 +28,7 @@ function Class.mount(context, properties, parent)
     return node
 end
 
+-- Returns the node the button acts for: its parent.
 function Class:getTarget()
     return self.parent
 end

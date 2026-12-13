@@ -7,6 +7,8 @@ function Class.initialize(self)
     require('source.engine.components.media.image').initialize(self)
 end
 
+-- Draws the background, then the image fitted by imageMode and fitMode, then the text when there is
+-- one.
 function Class:drawSelf(ui)
     Class.base.drawSelf(self, ui)
     require('source.engine.ui.drawing.image').draw(ui, self)

@@ -67,8 +67,8 @@ Base class and inherited properties: [Node2D](spatial.md#node2d) → [Node](core
 
 Methods:
 
-- `Collider2D:descriptor()`
-- `Collider2D:setPoints(points)`
+- `Collider2D:descriptor()` — Returns the shape description handed to Box2D: shape, size, offset, density, friction, filters and, for polygons and images, the vertices.
+- `Collider2D:setPoints(points)` — Sets the polygon points {x, y} in local world units and switches the shape to Polygon.
 
 ### Constraint2D
 
@@ -109,10 +109,10 @@ Base class and inherited properties: [Node](core.md#node).
 
 Methods:
 
-- `Constraint2D:checkBreak(dt)`
-- `Constraint2D:releaseJoint()`
-- `Constraint2D:repair()`
-- `Constraint2D:step()`
+- `Constraint2D:checkBreak(dt)` — Breaks the joint when the force or torque it carries passes breakForce or breakTorque; the constraint becomes broken.
+- `Constraint2D:releaseJoint()` — Destroys the Box2D joint of the constraint (and of joints coupled to it) without destroying the node.
+- `Constraint2D:repair()` — Repairs a broken constraint: clears broken and builds the joint again.
+- `Constraint2D:step()` — Keeps the Box2D joint in step with the node every physics step: creates it, applies motors and limits, and releases it when disabled or broken.
 
 ### DistanceConstraint2D
 

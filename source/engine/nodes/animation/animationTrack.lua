@@ -35,6 +35,7 @@ function Track.initialize(self)
     self._buffers = {}
 end
 
+-- Starts (true) or pauses (false) the track.
 function Track:setPlaying(value)
     if value then
         self:play()
@@ -43,6 +44,7 @@ function Track:setPlaying(value)
     end
 end
 
+-- Fades the track weight to a value 0..1 over a duration in seconds.
 function Track:fade(weight, duration)
     assert(weight >= 0 and weight <= 1 and (duration or 0) >= 0, 'Invalid animation fade')
     self._fadeFrom, self._fadeTarget, self._fadeDuration, self._fadeTime =
@@ -60,6 +62,8 @@ function Track:range()
     return from, to
 end
 
+-- Starts the track. Optional fade (seconds to blend in), speed and weight are applied first.
+-- Returns the track.
 function Track:play(fade, speed, weight)
     if speed ~= nil then
         self.speed = speed
@@ -78,18 +82,22 @@ function Track:play(fade, speed, weight)
     return self
 end
 
+-- Pauses the track; resume continues from the same time. Returns the track.
 function Track:pause()
     self.state = 'Paused'
     rawset(self, '_playing', false)
     return self
 end
 
+-- Continues a paused track. Returns the track.
 function Track:resume()
     self.state = 'Playing'
     rawset(self, '_playing', true)
     return self
 end
 
+-- Stops the track, fading its weight out over fade seconds (default the track's fadeOut). Returns
+-- the track.
 function Track:stop(fade)
     fade = fade == nil and self.fadeOut or fade
     rawset(self, '_playing', false)
@@ -99,6 +107,8 @@ function Track:stop(fade)
     return self
 end
 
+-- Advances the track by dt seconds: moves the playback time by speed, applies the fade and the loop
+-- mode, and stops at the end of a clip that does not loop. The animator calls it every frame.
 function Track:advance(dt)
     assert(
         type(self.weight) == 'number' and self.weight >= 0 and self.weight <= 1,

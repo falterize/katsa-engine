@@ -77,10 +77,10 @@ Base class and inherited properties: [Node](core.md#node).
 
 Methods:
 
-- `InverseKinematics3D:drawDebug(camera, g)`
+- `InverseKinematics3D:drawDebug(camera, g)` — Draws the debug lines of the solver (bones, target and pole) when debug is on.
 - `InverseKinematics3D:process(animator, dt)` — Called by Animator after sampling the pose.
-- `InverseKinematics3D:scriptUpdate()`
-- `InverseKinematics3D:update()`
+- `InverseKinematics3D:scriptUpdate()` — Connects the node to its model's Animator and keeps the solver registered every frame.
+- `InverseKinematics3D:update()` — Connects the node to its model's Animator and keeps the solver registered every frame.
 
 ### LODGroup
 
@@ -110,8 +110,8 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 Methods:
 
 - `LODGroup:getLevel()` — The level shown now: 0 is the most detailed, -1 means the whole group is hidden.
-- `LODGroup:scriptUpdate(dt)`
-- `LODGroup:update(dt)`
+- `LODGroup:scriptUpdate(dt)` — Chooses the level of detail for the active camera every frame and switches the children, the billboard and the animation rates.
+- `LODGroup:update(dt)` — Chooses the level of detail for the active camera every frame and switches the children, the billboard and the animation rates.
 
 ### NavAgent3D
 
@@ -155,24 +155,24 @@ Base class and inherited properties: [Node](core.md#node).
 
 Methods:
 
-- `NavAgent3D:clearTarget()`
+- `NavAgent3D:clearTarget()` — Cancels the current target: the agent stops moving.
 - `NavAgent3D:getActionTarget()` — Where the action ahead ends, { x, y, z }, or nil on plain ground.
-- `NavAgent3D:getDistanceToTarget()`
+- `NavAgent3D:getDistanceToTarget()` — Returns the remaining distance to the target along the route, or 0 without a target.
 - `NavAgent3D:getNextAction()` — Action of the NavLink3D ahead ('jump', 'climb' ...), '' on plain ground.
 - `NavAgent3D:getNextLink()` — The NavLink3D object ahead (see NavLink3D:getLink), its data table, or nil.
 - `NavAgent3D:getNextPathPosition()` — The corner to walk to now, { x, y, z }; the node's own position when there is no route.
 - `NavAgent3D:getPath()` — The route as a list of { x, y, z, action = name } (action is set on link starts).
 - `NavAgent3D:getVelocity()` — Wanted velocity toward the next corner after steering around neighbours: (vx, 0, vz).
 - `NavAgent3D:getWorldPosition()` — Where the agent stands: the point given to setPosition, otherwise the parent's world position lowered by `feetOffset`.
-- `NavAgent3D:isMoving()`
-- `NavAgent3D:isNavigationFinished()`
-- `NavAgent3D:isTargetReached()`
-- `NavAgent3D:scriptUpdate(dt)`
-- `NavAgent3D:setActionCost(name, cost)`
+- `NavAgent3D:isMoving()` — Returns true while the agent is walking to a target.
+- `NavAgent3D:isNavigationFinished()` — Returns true when the agent is not moving: it arrived, failed or has no target.
+- `NavAgent3D:isTargetReached()` — Returns true when the agent reached its target.
+- `NavAgent3D:scriptUpdate(dt)` — Steers the agent every frame: follows the route, avoids other agents and updates the state and the signals.
+- `NavAgent3D:setActionCost(name, cost)` — Sets the extra cost of a navigation action (a link type such as 'jump') for this agent; routes avoid expensive actions.
 - `NavAgent3D:setAreaCost(name, cost)` — Code-side costs: they replace the matching entry of the text properties until it changes.
-- `NavAgent3D:setPosition(point)`
+- `NavAgent3D:setPosition(point)` — Places the agent at a point { x, y, z } on the navigation mesh.
 - `NavAgent3D:setTarget(point)` — Walks to { x, y, z } (y = height of the surface there).
-- `NavAgent3D:update(dt)`
+- `NavAgent3D:update(dt)` — Steers the agent every frame: follows the route, avoids other agents and updates the state and the signals.
 
 ### NavArea3D
 
@@ -195,8 +195,8 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 
 Methods:
 
-- `NavArea3D:scriptUpdate()`
-- `NavArea3D:update()`
+- `NavArea3D:scriptUpdate()` — Registers the area with its NavMap3D and updates it when its shape or cost changes.
+- `NavArea3D:update()` — Registers the area with its NavMap3D and updates it when its shape or cost changes.
 
 ### NavLink3D
 
@@ -225,8 +225,8 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 Methods:
 
 - `NavLink3D:getLink()` — The link the NavMap3D holds for this node, or nil.
-- `NavLink3D:scriptUpdate()`
-- `NavLink3D:update()`
+- `NavLink3D:scriptUpdate()` — Adds the link to its NavMap3D, or removes it when the map is gone, every frame.
+- `NavLink3D:update()` — Adds the link to its NavMap3D, or removes it when the map is gone, every frame.
 
 ### NavMap3D
 
@@ -266,15 +266,15 @@ Methods:
 - `NavMap3D:findSmoothPath(from, to, options)` — Straight route over the NavMesh between { x, y, z } points: the corners of the shortest path, not a cell chain. Returns a Path (`levels`, `revision`) or nil, reason. Obstacles added with addObstacle are already respected.
 - `NavMap3D:getClearance()` — What a walker may be like to fit the baked mesh: blocked cells grew by whole cells of `agentRadius`, so a walker's centre stays at least `radius` from any wall, and `height` is the free space above every cell.
 - `NavMap3D:getCrowd()` — The crowd that steers this map's NavAgent3D nodes (created on first use).
-- `NavMap3D:getMap()`
-- `NavMap3D:getMesh()`
-- `NavMap3D:isBaked()`
-- `NavMap3D:levelAt(x, y, z, tolerance)`
-- `NavMap3D:moveObstacle(handle, x, z, change)`
-- `NavMap3D:removeLink(link)`
-- `NavMap3D:removeObstacle(handle)`
+- `NavMap3D:getMap()` — Returns the baked navigation map object, or nil before baking.
+- `NavMap3D:getMesh()` — Returns the navigation mesh object, or nil before baking.
+- `NavMap3D:isBaked()` — Returns true once the map has been baked.
+- `NavMap3D:levelAt(x, y, z, tolerance)` — Returns the floor level at a point x, y, z within a tolerance, or nil when there is no walkable floor there.
+- `NavMap3D:moveObstacle(handle, x, z, change)` — Moves a dynamic obstacle handle to x, z; change is the allowed height change.
+- `NavMap3D:removeLink(link)` — Removes a link added to the map.
+- `NavMap3D:removeObstacle(handle)` — Removes a dynamic obstacle by its handle.
 - `NavMap3D:scriptUpdate(dt)` — Runs the crowd every frame once something uses it.
-- `NavMap3D:setLinkEnabled(link, enabled)`
+- `NavMap3D:setLinkEnabled(link, enabled)` — Turns a link on or off without removing it.
 - `NavMap3D:update(dt)` — Runs the crowd every frame once something uses it.
 
 ### NavObstacle3D
@@ -300,8 +300,8 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 
 Methods:
 
-- `NavObstacle3D:scriptUpdate()`
-- `NavObstacle3D:update()`
+- `NavObstacle3D:scriptUpdate()` — Adds the obstacle to its NavMap3D while it is blocking, and removes it otherwise, every frame.
+- `NavObstacle3D:update()` — Adds the obstacle to its NavMap3D while it is blocking, and removes it otherwise, every frame.
 
 ### Ragdoll3D
 
@@ -335,8 +335,8 @@ Methods:
 
 - `Ragdoll3D:getBody(name)` — The Body3D of a segment ('Hips', 'Chest', 'Head', 'UpperArmL', 'ShinR', ...), or nil while the ragdoll is off.
 - `Ragdoll3D:process()` — Called by the Animator after sampling the pose.
-- `Ragdoll3D:scriptUpdate()`
-- `Ragdoll3D:update()`
+- `Ragdoll3D:scriptUpdate()` — Connects the ragdoll to its model and keeps the bodies and joints in step every frame.
+- `Ragdoll3D:update()` — Connects the ragdoll to its model and keeps the bodies and joints in step every frame.
 
 ### UIStyler
 
@@ -360,10 +360,10 @@ Base class and inherited properties: [Node](core.md#node).
 Methods:
 
 - `UIStyler:bind(ui, resources)` — Connects the sheet to a screen UI (the scene's `ui`) and styles it.
-- `UIStyler:getStyler()`
-- `UIStyler:scriptUpdate()`
+- `UIStyler:getStyler()` — Returns the styler object that holds the rules and the theme (style, sheet, loadStyles, setTheme ...).
+- `UIStyler:scriptUpdate()` — Applies the styles to the UI under the node every frame the rules or the theme changed.
 - `UIStyler:setTheme(name)` — Switches the theme from code and keeps the `theme` property in step.
-- `UIStyler:update()`
+- `UIStyler:update()` — Applies the styles to the UI under the node every frame the rules or the theme changed.
 
 <!-- book:nav -->
 ---

@@ -12,10 +12,13 @@ function RampLayout.install(Ramp)
         Stroke = 'color',
     }
 
+    -- Returns the node the ramp acts on: its adornee, or its parent.
     function Ramp:getTarget()
         return self.adornee or self.parent
     end
 
+    -- Returns true when the ramp is the lifetime ramp of a particle emitter, beam or trail: it is
+    -- sampled by particle age, not played.
     function Ramp:isLifetime()
         local target = self:getTarget()
         return target
@@ -23,6 +26,7 @@ function RampLayout.install(Ramp)
             and self == target.lifetimeRamp
     end
 
+    -- Returns true when the ramp is a Static colour or alpha gradient under a UI node.
     function Ramp:isSpatialGradient()
         local target = self:getTarget()
         if self.mode ~= 'Static' or not target or not target:isA('UINode') then
@@ -45,10 +49,13 @@ function RampLayout.install(Ramp)
         return Array.is(self.points[1].value) and #self.points[1].value >= 3
     end
 
+    -- Adds or replaces the goal value of a property: ramp:addGoal('position', { 0, 10, 0 }). An
+    -- Animated ramp moves the property from its current value to the goal.
     function Ramp:addGoal(key, value)
         return require('source.engine.animation.ramp.rampGoals').add(self, key, value)
     end
 
+    -- Removes the goal of a property.
     function Ramp:removeGoal(key)
         self.goals[key] = nil
         self.bindings[key] = nil
@@ -57,6 +64,8 @@ function RampLayout.install(Ramp)
         end
     end
 
+    -- Lays out a spatial gradient over its UI parent (its colour stops, offset, rotation and
+    -- transparency). Called by the UI layout; scripts do not call it.
     function Ramp:applyLayout(parent)
         if not self:isSpatialGradient() then
             return
@@ -98,6 +107,8 @@ function RampLayout.install(Ramp)
         end
     end
 
+    -- Returns the colour stops of the gradient (list of { position, colour, transparency }) for a
+    -- colour key, or for the main points.
     function Ramp:gradientStops(key)
         self._stopSets = self._stopSets or {}
         local stops = self._stopSets[key or 'points'] or {}

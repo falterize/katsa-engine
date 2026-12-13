@@ -80,6 +80,8 @@ function Class.mount(world, properties, parent)
     return node
 end
 
+-- Rebinds the image, the XML manifest or the image mode when their properties changed. Called by
+-- the renderer.
 function Class:update(world, camera)
     if
         self.image ~= self._imagePath
@@ -110,6 +112,8 @@ function Class:update(world, camera)
     require('source.engine.world.rendering.surfaces.faces').update(self, camera)
 end
 
+-- Sets the adornee: the node or surface the decal is projected onto instead of its parent; nil
+-- clears it.
 function Class:setAdornee(reference)
     return require('source.engine.world.rendering.surfaces.support').set(self, reference)
 end

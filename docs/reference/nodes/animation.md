@@ -78,14 +78,14 @@ Base class and inherited properties: [Node](core.md#node).
 
 Methods:
 
-- `AnimationTrack:advance(dt)`
-- `AnimationTrack:fade(weight, duration)`
-- `AnimationTrack:pause()`
-- `AnimationTrack:play(fade, speed, weight)`
+- `AnimationTrack:advance(dt)` — Advances the track by dt seconds: moves the playback time by speed, applies the fade and the loop mode, and stops at the end of a clip that does not loop. The animator calls it every frame.
+- `AnimationTrack:fade(weight, duration)` — Fades the track weight to a value 0..1 over a duration in seconds.
+- `AnimationTrack:pause()` — Pauses the track; resume continues from the same time. Returns the track.
+- `AnimationTrack:play(fade, speed, weight)` — Starts the track. Optional fade (seconds to blend in), speed and weight are applied first. Returns the track.
 - `AnimationTrack:range()` — The part of the clip that plays: `startTime` .. `endTime` (the whole clip by default).
-- `AnimationTrack:resume()`
-- `AnimationTrack:setPlaying(value)`
-- `AnimationTrack:stop(fade)`
+- `AnimationTrack:resume()` — Continues a paused track. Returns the track.
+- `AnimationTrack:setPlaying(value)` — Starts (true) or pauses (false) the track.
+- `AnimationTrack:stop(fade)` — Stops the track, fading its weight out over fade seconds (default the track's fadeOut). Returns the track.
 
 ### AnimationTransition
 
@@ -134,12 +134,12 @@ Base class and inherited properties: [Node](core.md#node).
 Methods:
 
 - `AnimationTree:connect()` — Builds the tree as soon as an Animator is reachable (the model may appear after this node).
-- `AnimationTree:get(name)`
+- `AnimationTree:get(name)` — Returns the value of a tree parameter by name (a number or boolean set with set or trigger), or nil.
 - `AnimationTree:rebuild()` — Reads the graph again (after the nodes below were edited). Parameters keep their values.
 - `AnimationTree:set(name, value)` — Parameter and travel calls work once the tree is connected (the first update after the model exists); before that they are remembered.
-- `AnimationTree:travel(state, machine, fade)`
-- `AnimationTree:trigger(name)`
-- `AnimationTree:update(dt)`
+- `AnimationTree:travel(state, machine, fade)` — Moves a state machine to a state with a cross-fade: tree:travel(state, machine, fade). The tree must be connected to an Animator.
+- `AnimationTree:trigger(name)` — Fires a trigger parameter: the transition that waits for it runs once.
+- `AnimationTree:update(dt)` — Advances the tree by dt seconds: evaluates its states and transitions and sets the track weights. Called every frame while active.
 
 ### Animator
 
@@ -157,13 +157,13 @@ Methods:
 
 - `Animator:addController(controller)` — Controllers (see animation/tree) run before the tracks advance, so the weights and speeds they set apply to the same pose evaluation. A controller needs update(dt).
 - `Animator:addModifier(modifier)` — Skeleton modifiers (see the `ik` plugin) run after animation sampling and before the pose matrices are rebuilt, ordered by `priority` (lower first), and edit the freshly sampled pose.
-- `Animator:applyRootMotion(track)`
+- `Animator:applyRootMotion(track)` — Moves the model root by the root bone motion of a track, so a walk clip travels instead of running in place.
 - `Animator:fitClip(clip, settings)` — A clip of this model plays as it is; a clip of another skeleton is retargeted onto this one by bone name (see animation/retarget.lua) and cached per clip and bone map.
-- `Animator:load(identifier, settings)`
-- `Animator:removeController(controller)`
-- `Animator:removeModifier(modifier)`
-- `Animator:transition(name, duration)`
-- `Animator:update(dt)`
+- `Animator:load(identifier, settings)` — Loads an animation clip by index, name or path and returns an AnimationTrack for it; settings may set loop, speed and weight.
+- `Animator:removeController(controller)` — Removes a controller added with addController.
+- `Animator:removeModifier(modifier)` — Removes a skeleton modifier added with addModifier.
+- `Animator:transition(name, duration)` — Switches to the state track with that name, cross-fading over duration seconds (default the track fade).
+- `Animator:update(dt)` — Advances the animation by dt seconds: runs the controllers, advances the tracks, evaluates the pose, runs the modifiers and rebuilds the skeleton matrices.
 
 ### Bone3D
 
@@ -207,24 +207,24 @@ Base class and inherited properties: [Node](core.md#node).
 
 Methods:
 
-- `Ramp:addGoal(key, value)`
-- `Ramp:apply(time)`
-- `Ramp:applyLayout(parent)`
-- `Ramp:evaluate(time, out)`
-- `Ramp:exportData()`
-- `Ramp:getEnabled()`
-- `Ramp:getTarget()`
-- `Ramp:gradientStops(key)`
-- `Ramp:isLifetime()`
-- `Ramp:isSpatialGradient()`
-- `Ramp:pause()`
-- `Ramp:play()`
-- `Ramp:removeGoal(key)`
-- `Ramp:resume()`
-- `Ramp:setAdornee(target)`
-- `Ramp:setEnabled(value)`
-- `Ramp:setPlaying(value)`
-- `Ramp:stop()`
+- `Ramp:addGoal(key, value)` — Adds or replaces the goal value of a property: ramp:addGoal('position', { 0, 10, 0 }). An Animated ramp moves the property from its current value to the goal.
+- `Ramp:apply(time)` — Applies the ramp at a progress time (0..1): sets every goal property on the target to the value interpolated at that point.
+- `Ramp:applyLayout(parent)` — Lays out a spatial gradient over its UI parent (its colour stops, offset, rotation and transparency). Called by the UI layout; scripts do not call it.
+- `Ramp:evaluate(time, out)` — Samples the ramp at a progress time (0..1) and returns the value (a number, or a colour table); pass out to reuse a table.
+- `Ramp:exportData()` — Returns a copy of the ramp settings (mode, points, goals, timing, target ...) as a plain table.
+- `Ramp:getEnabled()` — Returns true unless the ramp was disabled with setEnabled(false).
+- `Ramp:getTarget()` — Returns the node the ramp acts on: its adornee, or its parent.
+- `Ramp:gradientStops(key)` — Returns the colour stops of the gradient (list of { position, colour, transparency }) for a colour key, or for the main points.
+- `Ramp:isLifetime()` — Returns true when the ramp is the lifetime ramp of a particle emitter, beam or trail: it is sampled by particle age, not played.
+- `Ramp:isSpatialGradient()` — Returns true when the ramp is a Static colour or alpha gradient under a UI node.
+- `Ramp:pause()` — Controls playback of an Animated ramp: pause holds the current progress, resume continues from it and stop ends the pass. Each returns the ramp.
+- `Ramp:play()` — Starts playing an Animated ramp from its first point; Static and lifetime ramps are not played. Returns the ramp.
+- `Ramp:removeGoal(key)` — Removes the goal of a property.
+- `Ramp:resume()` — Controls playback of an Animated ramp: pause holds the current progress, resume continues from it and stop ends the pass. Each returns the ramp.
+- `Ramp:setAdornee(target)` — Sets the adornee: the node the ramp changes instead of its parent (nil goes back to the parent).
+- `Ramp:setEnabled(value)` — Turns the ramp on or off. A disabled ramp does not apply values; enabling it applies the current progress.
+- `Ramp:setPlaying(value)` — Starts (true) or pauses (false) playback of an Animated ramp.
+- `Ramp:stop()` — Controls playback of an Animated ramp: pause holds the current progress, resume continues from it and stop ends the pass. Each returns the ramp.
 
 <!-- book:nav -->
 ---

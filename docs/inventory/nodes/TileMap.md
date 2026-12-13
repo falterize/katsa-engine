@@ -33,25 +33,25 @@ Base chain: Frame → UINode → Node
 
 ## Own methods
 
-- `buildColliders` — source/engine/ui/nodes/tileMap.lua:199
-- `cellAt` — source/engine/ui/nodes/tileMap.lua:158
-- `cellOrigin` — source/engine/ui/nodes/tileMap.lua:164
-- `clear` — source/engine/ui/nodes/tileMap.lua:71
-- `drawSelf` — source/engine/ui/nodes/tileMap.lua:286
-- `eraseCell` — source/engine/ui/nodes/tileMap.lua:115
-- `fill` — source/engine/ui/nodes/tileMap.lua:124
-- `fillTerrain` — source/engine/ui/nodes/tileMap.lua:141
-- `getCell` — source/engine/ui/nodes/tileMap.lua:119
+- `buildColliders` — source/engine/ui/nodes/tileMap.lua:208
+- `cellAt` — source/engine/ui/nodes/tileMap.lua:165
+- `cellOrigin` — source/engine/ui/nodes/tileMap.lua:171
+- `clear` — source/engine/ui/nodes/tileMap.lua:74
+- `drawSelf` — source/engine/ui/nodes/tileMap.lua:298
+- `eraseCell` — source/engine/ui/nodes/tileMap.lua:120
+- `fill` — source/engine/ui/nodes/tileMap.lua:131
+- `fillTerrain` — source/engine/ui/nodes/tileMap.lua:148
+- `getCell` — source/engine/ui/nodes/tileMap.lua:125
 - `getLayer` — source/engine/ui/nodes/tileMap.lua:48
-- `getTileSet` — source/engine/ui/nodes/tileMap.lua:83
+- `getTileSet` — source/engine/ui/nodes/tileMap.lua:86
 - `initialize` — source/engine/ui/nodes/tileMap.lua:35
-- `isSolid` — source/engine/ui/nodes/tileMap.lua:168
-- `layerNames` — source/engine/ui/nodes/tileMap.lua:59
-- `loadData` — source/engine/ui/nodes/tileMap.lua:247
-- `pointer` — source/engine/ui/nodes/tileMap.lua:279
-- `setCell` — source/engine/ui/nodes/tileMap.lua:111
-- `setLayerVisible` — source/engine/ui/nodes/tileMap.lua:67
-- `setTerrain` — source/engine/ui/nodes/tileMap.lua:135
-- `solidRects` — source/engine/ui/nodes/tileMap.lua:191
-- `tileProperty` — source/engine/ui/nodes/tileMap.lua:182
-- `toData` — source/engine/ui/nodes/tileMap.lua:228
+- `isSolid` — source/engine/ui/nodes/tileMap.lua:176
+- `layerNames` — source/engine/ui/nodes/tileMap.lua:60
+- `loadData` — source/engine/ui/nodes/tileMap.lua:258
+- `pointer` — source/engine/ui/nodes/tileMap.lua:290
+- `setCell` — source/engine/ui/nodes/tileMap.lua:115
+- `setLayerVisible` — source/engine/ui/nodes/tileMap.lua:69
+- `setTerrain` — source/engine/ui/nodes/tileMap.lua:142
+- `solidRects` — source/engine/ui/nodes/tileMap.lua:200
+- `tileProperty` — source/engine/ui/nodes/tileMap.lua:191
+- `toData` — source/engine/ui/nodes/tileMap.lua:237

@@ -39,10 +39,10 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 
 Methods:
 
-- `Body3D:addCollider(properties)`
+- `Body3D:addCollider(properties)` — Creates a Collider3D child with the given properties and returns it: body:addCollider({ shape = 'Box', size = { 2, 1, 2 } }).
 - `Body3D:applyCollision(canCollide, canQuery, isTrigger, group)` — A body collides, is queried or triggers when any enabled collider does; the first enabled collider names its collision group.
 - `Body3D:getCollider()` — Adds a Collider3D child with `properties` and applies it now, so the body has its shape before the next physics step. Returns the collider.
-- `Body3D:update(dt)`
+- `Body3D:update(dt)` — Keeps the physics body in step with the node: creates it from the colliders and settings, pushes changed settings and reads the result back.
 
 ### Collider3D
 
@@ -77,13 +77,13 @@ Base class and inherited properties: [Node](core.md#node).
 Methods:
 
 - `Collider3D:decompositionKey()` — The settings that change the hulls a Simplified / Multiple Convex level builds.
-- `Collider3D:descriptor(body)`
-- `Collider3D:getPointsFromMesh(source, options)`
-- `Collider3D:getPointsFromModel(source, options)`
-- `Collider3D:setPoints(points, indices)`
-- `Collider3D:setPointsFromMesh(source, options)`
-- `Collider3D:setPointsFromModel(source, options)`
-- `Collider3D:update(dt)`
+- `Collider3D:descriptor(body)` — Returns the shape description of the collider for the body: shape, size, offset, filters and points, rebuilt when its inputs change.
+- `Collider3D:getPointsFromMesh(source, options)` — Returns points and triangle indices copied from a mesh or model (default the geometrySource), without changing the source.
+- `Collider3D:getPointsFromModel(source, options)` — Returns points and triangle indices copied from a mesh or model (default the geometrySource), without changing the source.
+- `Collider3D:setPoints(points, indices)` — Sets the points (and optional triangle indices) the collider is built from, in body-local coordinates.
+- `Collider3D:setPointsFromMesh(source, options)` — Copies points from a mesh or model into the collider (getPointsFromMesh then setPoints).
+- `Collider3D:setPointsFromModel(source, options)` — Copies points from a mesh or model into the collider (getPointsFromMesh then setPoints).
+- `Collider3D:update(dt)` — Keeps the collider description up to date every frame.
 
 ### Constraint3D
 
@@ -116,8 +116,8 @@ Base class and inherited properties: [Node](core.md#node).
 
 Methods:
 
-- `Constraint3D:releaseJoint(preserveInputs)`
-- `Constraint3D:step(dt)`
+- `Constraint3D:releaseJoint(preserveInputs)` — Removes the physics joint of the constraint without destroying the node; preserveInputs keeps the settings for a rebuild.
+- `Constraint3D:step(dt)` — Keeps the physics joint in step with the node every physics step: creates it, applies limits and motors, and releases it when disabled.
 
 ### CylindricalConstraint3D
 

@@ -99,10 +99,12 @@ local function register(self)
     end
 end
 
+-- Returns the baked navigation map object, or nil before baking.
 function NavMap3D:getMap()
     return self.map
 end
 
+-- Returns true once the map has been baked.
 function NavMap3D:isBaked()
     return self.baked
 end
@@ -389,10 +391,12 @@ function NavMap3D:addLink(options)
     return mesh:addLink(copy)
 end
 
+-- Removes a link added to the map.
 function NavMap3D:removeLink(link)
     self.mesh:removeLink(link)
 end
 
+-- Turns a link on or off without removing it.
 function NavMap3D:setLinkEnabled(link, enabled)
     self.mesh:setLinkEnabled(link, enabled)
 end
@@ -410,6 +414,7 @@ function NavMap3D:findPath(from, to, options)
     return path, reason
 end
 
+-- Returns the navigation mesh object, or nil before baking.
 function NavMap3D:getMesh()
     return self.mesh
 end
@@ -435,10 +440,12 @@ function NavMap3D:addObstacle(shape)
     return self.mesh:addObstacle(shape)
 end
 
+-- Moves a dynamic obstacle handle to x, z; change is the allowed height change.
 function NavMap3D:moveObstacle(handle, x, z, change)
     self.mesh:moveObstacle(handle, x, z, change)
 end
 
+-- Removes a dynamic obstacle by its handle.
 function NavMap3D:removeObstacle(handle)
     self.mesh:removeObstacle(handle)
 end
@@ -457,6 +464,8 @@ function NavMap3D:update(dt)
     end
 end
 
+-- Returns the floor level at a point x, y, z within a tolerance, or nil when there is no walkable
+-- floor there.
 function NavMap3D:levelAt(x, y, z, tolerance)
     return self.map and self.map:levelAt(x, y, z, tolerance)
 end
