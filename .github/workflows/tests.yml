@@ -17,6 +17,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/checkout-examples
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Python tools (Pillow for the packaging tests)
+        run: pip install -r tools/build/requirements.txt
       - uses: ./.github/actions/setup-engine
       - name: Documentation book is up to date
         run: python3 tools/docs/buildBook.py --check
