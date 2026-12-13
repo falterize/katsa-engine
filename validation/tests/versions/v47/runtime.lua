@@ -166,7 +166,7 @@ function Runtime:update()
         local demo = scene.state
         scene.root:find('World3D/World2D'):layout()
         self:check(demo.button._width > 100, 'UDim2 gallery resolves scale dimensions')
-        demo.button:press()
+        demo.button:click()
         self:check(demo.presses == 1, 'Gallery button remains interactive')
         katsa.window.setMode(
             1600,

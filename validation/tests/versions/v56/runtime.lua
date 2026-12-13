@@ -50,10 +50,11 @@ function R:update()
         scene.state.thirdController:look(120, -40)
         scene:update(0.016, 0.016)
 
+        scene.state.toolbar.visible = true -- the lab controls start collapsed
         local function press(text)
             for _, child in ipairs(scene.state.toolbar.children) do
                 if child.text == text then
-                    child:press()
+                    child:click()
                     return
                 end
             end

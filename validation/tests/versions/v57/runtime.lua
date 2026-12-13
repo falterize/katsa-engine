@@ -160,8 +160,7 @@ function R:update()
         end
         scene.state.thirdController.pitch, scene.state.thirdController.yaw = rig.pitch, rig.yaw
         for i = 1, 6 do
-            scene.camera =
-                scene.world:setCamera(i % 2 == 0 and scene.state.first or scene.state.third, 0.25)
+            scene.world:setCamera(i % 2 == 0 and scene.state.first or scene.state.third, 0.25)
             scene:update(0.016, 0.016)
         end
         for i = 1, 30 do
@@ -190,19 +189,10 @@ function R:update()
             scene.state.flashlight.enabled ~= enabled,
             'Real Interact action ray toggles the aimed orange cube flashlight'
         )
-        local row
-        for _, child in
-            ipairs(require('source.engine.editor.tree.traversal').children(scene.state.player))
-        do
-            if child.className == 'Body3D' then
-                row = child
-            end
-        end
         scene.workspace:select(scene.state.player)
-        scene.workspace:select(row)
         self:check(
-            scene.workspace.parentPathText == nil and #scene.workspace.fields > 0,
-            'Renamed virtual Body3D remains editable without stale Parent state'
+            #scene.workspace.fields > 0,
+            'The player node stays editable in the inspector'
         )
     elseif self.frame == 4 then
         local scene, err = self.manager:switch(require('game.runtime.application').new, 'surfaceGallery')

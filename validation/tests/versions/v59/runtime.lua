@@ -164,7 +164,7 @@ function R:update()
                 and scene.state.sliders.gravity.node.value == scene.state.emitter.gravityScale,
             'Particle controls show the selected effect state and actual gravity multiplier'
         )
-        scene.state.buttons.Attraction:press()
+        scene.state.buttons.Attraction:click()
         scene:update(1 / 60, 1 / 60)
         self:check(
             scene.state.buttons.Attraction.text == 'Attraction: ON',

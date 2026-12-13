@@ -93,8 +93,14 @@ return function(test)
     physics:setGroupsCollidable('Ghost', 'Default', false)
     local body = world:create(
         'Body3D',
-        { name = 'Static', bodyType = 'Static', collisionGroup = 'Ghost', isTrigger = true }
+        { name = 'Static', bodyType = 'Static' }
     )
+    local sensorCollider = world:create(
+        'Collider3D',
+        { shape = 'Box', isTrigger = true, collisionGroup = 'Ghost' },
+        body
+    )
+    world:updateNodes(0.01)
     check(
         body.physics.group == 'Ghost' and not physics.collisionGroups:interacts('Ghost', 'Default'),
         'Collision matrix is independent from visibility matrix'
@@ -109,7 +115,7 @@ return function(test)
         end
     end
     check(
-        field(body, 'isTrigger')
+        field(sensorCollider, 'isTrigger')
             and field(body, 'friction')
             and field(body, 'restitution')
             and not field(body, 'gravityScale'),
@@ -121,7 +127,10 @@ return function(test)
         'Changing body mode updates conditional inspector fields'
     )
     physics.collisionGroups:rename('Ghost', 'Sensors')
-    check(body.collisionGroup == 'Sensors', 'Collision group rename updates body properties')
+    check(
+        sensorCollider.collisionGroup == 'Sensors',
+        'Collision group rename updates collider properties'
+    )
     local UI = require('source.engine.ui')
     local ui = UI.new(320, 240, r)
     ui.parent = require('source.engine.nodes').new('World3D', {})

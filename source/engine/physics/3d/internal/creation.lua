@@ -87,8 +87,18 @@ function Creation.install(Physics, Body3D)
                     body.group = 'Default'
                 end
                 body.settings.collisionGroup = body.group
+                -- The group is authored on the Collider3D children of an independent body.
                 if body.node._independentBody then
-                    body.node.collisionGroup = body.group
+                    for _, child in ipairs(body.node.children) do
+                        if child:isA('Collider3D') then
+                            if registry.renamed and child.collisionGroup == registry.renamed[1] then
+                                child.collisionGroup = registry.renamed[2]
+                            end
+                            if not registry.bits[child.collisionGroup] then
+                                child.collisionGroup = 'Default'
+                            end
+                        end
+                    end
                 end
                 body:refreshFilters()
             end

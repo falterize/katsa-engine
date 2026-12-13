@@ -22,26 +22,18 @@ function R:update()
         local ws = scene.workspace
         ws:toggle(true)
         ws:update(0.3)
-        local object
-        for _, o in ipairs(scene.world.objects) do
-            if o.physics then
-                object = o
+        local bodyRow
+        for _, node in ipairs(scene.root:getDescendants()) do
+            if node.className == 'Body3D' then
+                bodyRow = node
                 break
             end
         end
-        assert(object, 'Physics example requires a Mesh3D body')
-        ws:select(object)
-        local bodyRow
-        for _, row in ipairs(require('source.engine.editor.tree.traversal').children(object)) do
-            if row.className == 'Body3D' then
-                bodyRow = row
-            end
-        end
-        assert(bodyRow, 'Virtual Body3D row is missing')
+        assert(bodyRow, 'Physics example requires a Body3D')
         ws:select(bodyRow)
         self:check(
-            ws.parentPathText == nil,
-            'Mesh3D-to-Body3D selection clears the stale Parent widget'
+            ws.parentPathText ~= nil and ws.parentPathValue ~= nil,
+            'Body3D selection builds its own Parent widget'
         )
         local widget = ws.properties.children[1]
         ws.properties.scrollY = 70
@@ -82,26 +74,26 @@ function R:update()
         scene.input:release('actual-body', x, y - 30)
         local toggle
         for _, entry in ipairs(ws.propertyButtons) do
-            if entry.field.key == 'isTrigger' then
+            if entry.field.key == 'replicated' then
                 toggle = entry
             end
         end
         assert(toggle)
-        local old = bodyRow.physics.settings.isTrigger or false
-        toggle.button:press()
+        local old = bodyRow.replicated == true
+        toggle.button:click()
         ws:update(0.016)
         self:check(
-            bodyRow.physics.settings.isTrigger == not old and not toggle.button.destroyed,
-            'Body3D trigger editing survives the next inspector update'
+            (bodyRow.replicated == true) == not old and ws.selected == bodyRow,
+            'Body3D toggle editing keeps the selection through the inspector rebuild'
         )
         local Properties = require('source.engine.editor.inspectors.properties')
         local typeField
         for _, field in ipairs(ws.fields) do
-            if field.key == 'type' then
+            if field.key == 'bodyType' then
                 typeField = field
             end
         end
-        assert(Properties.set(scene, bodyRow._editorTarget, typeField, 'static'))
+        assert(Properties.set(scene, bodyRow, typeField, 'Static'))
         ws:update(0.016)
         local gravity = false
         for _, field in ipairs(ws.fields) do
@@ -196,7 +188,7 @@ function R:update()
             calls = calls + 1
             return original(...)
         end
-        local result = picking.detector({ objects = {} }, scene.camera, 10, 10)
+        local result = picking.detectors({ objects = {}, buttons3D = {} }, scene.camera, 10, 10)
         picking.raycast = original
         self:check(result == nil and calls == 0, 'Scenes without detectors skip triangle picking')
         local profile = self.manager.profiler
@@ -206,6 +198,7 @@ function R:update()
         profile:sample('Check', 2)
         self:check(profile.samples.Check.last == 2, 'Enabled profiler records observations')
         profile.enabled = false
+        local object = scene.root:find('World3D')
         local journal = require('source.engine.debug.log.journal').new(2)
         for i = 1, 3 do
             journal:record('Test', i, object, 'test.lua')
@@ -231,13 +224,13 @@ function R:update()
         local scene, err = self.manager:switch(require('game.runtime.application').new, 'combined')
         assert(scene, err)
         self.scene = scene
-        scene.renderer.maxMeshDistance = 1
+        scene.world.environment.render.maxMeshDistance = 1
         scene.renderer:prepare(scene.world, scene.camera, scene.time.elapsed)
         self:check(
             scene.renderer.stats.distanceCulled > 0,
             'Mesh3D distance budget culls distant bounds'
         )
-        scene.renderer.maxMeshDistance = 0
+        scene.world.environment.render.maxMeshDistance = 0
         local controls = scene.controls.joystick
         controls.custom = true
         controls.x, controls.y, controls.radius = 80, 90, 40

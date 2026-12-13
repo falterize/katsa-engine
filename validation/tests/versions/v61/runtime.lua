@@ -58,8 +58,8 @@ function Test:update()
         scene.workspace:select(ramp)
         scene.workspace:openPopup(field(ramp, 'goals'))
         local popup = scene.workspace.popup
-        button(popup, '+ Add goal'):press()
-        button(popup, 'position'):press()
+        button(popup, '+ Add goal'):click()
+        button(popup, 'position'):click()
         self:check(
             ramp.goals.position and #ramp.bindings.position == 2,
             'Empty Goals editor adds a selected target property'
@@ -91,7 +91,7 @@ function Test:update()
             graph and graph.dragCapture,
             'Points graph explicitly captures its touch gesture'
         )
-        button(popup, '+ Add point'):press()
+        button(popup, '+ Add point'):click()
         self:check(
             #self.ramp.points == 3 and graph.selected == 2,
             'Explicit Add point inserts and selects time 0.5'

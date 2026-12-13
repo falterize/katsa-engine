@@ -105,7 +105,7 @@ function Test:update()
         require('source.engine.editor.curves.sequenceEditor').open(popup, 'position')
         for _, n in ipairs(popup.body.children) do
             if n.text == 'Interpolation: Curve' then
-                n:press()
+                n:click()
                 break
             end
         end
