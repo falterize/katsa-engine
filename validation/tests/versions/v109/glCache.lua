@@ -61,6 +61,24 @@ vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) {
         katsa.graphics.setCanvas()
         local _, constantGreen = canvas:newImageData():getPixel(4, 4)
         note = note .. ' constant shader green=' .. constantGreen
+        local function probe(code, name, ...)
+            local probeShader = katsa.graphics.newShader(code)
+            katsa.graphics.setCanvas(canvas)
+            katsa.graphics.clear(0, 0, 0, 1)
+            katsa.graphics.setShader(probeShader)
+            probeShader:send(name, ...)
+            katsa.graphics.rectangle('fill', 0, 0, 8, 8)
+            katsa.graphics.setShader()
+            katsa.graphics.setCanvas()
+            local _, green = canvas:newImageData():getPixel(4, 4)
+            return green
+        end
+        local head = 'vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) { return '
+        note = note
+            .. ' float uniform green='
+            .. probe('uniform float amount;\n' .. head .. 'vec4(0.0, amount, 0.0, 1.0); }', 'amount', 1)
+            .. ' vec4 uniform green='
+            .. probe('uniform vec4 tint;\n' .. head .. 'vec4(tint.rgb, 1.0); }', 'tint', { 0, 1, 0, 1 })
     end
     self:check(
         g > 0.9 and r < 0.1,
