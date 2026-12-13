@@ -28,7 +28,7 @@ How a scene is laid out, how nodes live and how you write your own.
 4. [Window focus](../guides/development/focus.md)
 5. [Nodes, hierarchy and lifecycle](../guides/development/nodeLifecycle.md)
 6. [Node classes and naming](../guides/development/classSystem.md)
-7. [Spatial transforms (v45)](../guides/development/spatialTransforms.md)
+7. [Spatial transforms](../guides/development/spatialTransforms.md)
 8. [Scenes as prefabs](../guides/development/prefabs.md)
 9. [Actors and worker threads](../guides/development/actors.md)
 10. [Node authoring and API reference](../guides/development/nodeAuthoring.md)
@@ -57,7 +57,7 @@ Cameras, lights, shadows, shaders, surfaces and render quality.
 
 1. [Render quality](../guides/rendering/renderQuality.md)
 2. [Camera3D projection](../guides/rendering/camera3D.md)
-3. [Katsa v83 — Shared directional lights and physics debug](../guides/rendering/lighting.md)
+3. [Lighting, shadows and the environment](../guides/rendering/lighting.md)
 4. [Shaders](../guides/rendering/shaders.md)
 5. [SurfaceUI and Decal](../guides/rendering/surfaces.md)
 6. [Post-processing](../guides/rendering/postProcessing.md)
@@ -69,7 +69,7 @@ Cameras, lights, shadows, shaders, surfaces and render quality.
 
 Import models, play animations, blend them and solve inverse kinematics.
 
-1. [Models, opacity and surface materials — v64](../guides/import/models.md)
+1. [Models, opacity and surface materials](../guides/import/models.md)
 2. [Hierarchical models and skeleton animation](../guides/import/hierarchy.md)
 3. [Blend shapes (Blender Shape Keys)](../guides/import/blendShapes.md)
 4. [Mesh skin limits](../guides/rendering/skinLimits.md)
@@ -99,10 +99,10 @@ Particle systems and sound.
 
 1. [2D and 3D particles](../guides/physics/particles2D.md)
 2. [ParticleEmitter3D](../guides/particles/api.md)
-3. [Particle collisions and lighting](../guides/particles/collisionsLighting.md)
-4. [Particle visibility and material composition — v69](../guides/particles/visibility.md)
-5. [Sound nodes in v46](../guides/audio/audioNodes.md)
-6. [SoundManager and AudioListener (v108.1)](../guides/audio/audioModules.md)
+3. [Particle lighting, shadows and collisions](../guides/particles/collisionsLighting.md)
+4. [Particle visibility and budgets](../guides/particles/visibility.md)
+5. [Sound nodes](../guides/audio/audioNodes.md)
+6. [SoundManager and AudioListener](../guides/audio/audioModules.md)
 7. [Microphones and webcams (`mediaDevices` plugin)](../guides/audio/mediaDevices.md)
 
 ## 8. Input
@@ -129,7 +129,7 @@ The network layer, replication and a complete sample.
 Editors, plugins, debugging, profiling and tests.
 
 1. [Workspace editor](../guides/editor/workspace.md)
-2. [Level editor scene (`levelEditor`, v108.9)](../guides/development/levelEditor.md)
+2. [Level editor scene (`levelEditor`)](../guides/development/levelEditor.md)
 3. [Plugins](../guides/development/plugins.md)
 4. [ImGui plugin](../guides/development/imgui.md)
 5. [Console, logs and crash reports](../guides/development/console.md)
@@ -139,7 +139,7 @@ Editors, plugins, debugging, profiling and tests.
 9. [Runtime performance](../guides/development/performance.md)
 10. [Device benchmark](../guides/development/deviceBench.md)
 11. [Profiling and budgets](../guides/performance/profiling.md)
-12. [Testing and build verification](../guides/development/testing.md)
+12. [Testing](../guides/development/testing.md)
 13. [Repeatable validation](../guides/development/validation.md)
 
 ## 11. Node reference

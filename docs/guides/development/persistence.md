@@ -159,7 +159,7 @@ Windows reserved device names and `.tmp`/`.bak` recovery suffixes are rejected.
 Scope paths can contain nested categories and ordinary folder names. Avoid using
 the same path as both a folder and a file.
 
-## Recovery and compatibility
+## Recovery
 
 New named JSON documents are written to exactly the requested filename, with
 `<filename>.bak` retaining the previous verified generation. JSON uses a versioned
@@ -172,18 +172,14 @@ Raw writes retain bytes verbatim and keep one previous backup. Raw recovery can
 find a missing primary but cannot detect format-specific corruption. Multiple
 simultaneous writers and filesystem power-loss durability are outside this API.
 
-Old extensionless slots remain supported: `read('progress')` / `write('progress',
-table)` use the previous `progress.a.json` / `progress.b.json` convention. Prefer
-explicit filenames in new code. To handle the original bytes of a file regardless of its
+A slot name without an extension (`read('progress')` / `write('progress', table)`) alternates
+between `progress.a.json` and `progress.b.json`; prefer explicit filenames. To handle the original bytes of a file regardless of its
 extension, pass `{ format = 'binary' }` to `read`, `write` and `delete`. Raw files live under
-`saves/<scope>` only; the former `files/<scope>` root is no longer read.
+`saves/<scope>`.
 
 The `settings` wrapper is optional support for dirty tracking:
 `data:settings('settings.json', options)` or `data:settings({ file = 'settings.json',
 defaults = {...} })`. It offers get/set/save, but is not needed for preferences.
-The Starter uses ordinary tables and the common read/write API. Its scene-owned
-migration copies earlier progress/preferences slots to named JSON files once,
-without deleting old slots or overwriting an existing named document.
 
 ## Persistent storage on the PC
 

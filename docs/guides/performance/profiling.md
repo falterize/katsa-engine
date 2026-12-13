@@ -127,5 +127,5 @@ local pathMs = katsa.profiler.scope('Bot plan', function() return map:findPath(a
 ---
 **Katsa book** · chapter 10, Tools and workflow · page 11 of 13
 
-[← Device benchmark](../development/deviceBench.md) · [Contents](../../book/README.md) · [Testing and build verification →](../development/testing.md)
+[← Device benchmark](../development/deviceBench.md) · [Contents](../../book/README.md) · [Testing →](../development/testing.md)
 <!-- /book:nav -->

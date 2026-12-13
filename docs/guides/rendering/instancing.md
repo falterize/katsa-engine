@@ -150,5 +150,5 @@ Tests: `validation/tests/versions/v109/instancing.lua` (flag `--test-v109.instan
 ---
 **Katsa book** · chapter 4, Rendering · page 9 of 9
 
-[← Level of detail: LODGroup](lod.md) · [Contents](../../book/README.md) · [Models, opacity and surface materials — v64 →](../import/models.md)
+[← Level of detail: LODGroup](lod.md) · [Contents](../../book/README.md) · [Models, opacity and surface materials →](../import/models.md)
 <!-- /book:nav -->

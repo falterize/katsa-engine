@@ -568,5 +568,5 @@ assets/shaders/engine/
 ---
 **Katsa book** · chapter 4, Rendering · page 4 of 9
 
-[← Katsa v83 — Shared directional lights and physics debug](lighting.md) · [Contents](../../book/README.md) · [SurfaceUI and Decal →](surfaces.md)
+[← Lighting, shadows and the environment](lighting.md) · [Contents](../../book/README.md) · [SurfaceUI and Decal →](surfaces.md)
 <!-- /book:nav -->

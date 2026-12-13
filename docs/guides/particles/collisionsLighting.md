@@ -51,5 +51,5 @@ the simulation still advances.
 ---
 **Katsa book** · chapter 7, Particles and audio · page 3 of 7
 
-[← ParticleEmitter3D](api.md) · [Contents](../../book/README.md) · [Particle visibility and material composition — v69 →](visibility.md)
+[← ParticleEmitter3D](api.md) · [Contents](../../book/README.md) · [Particle visibility and budgets →](visibility.md)
 <!-- /book:nav -->

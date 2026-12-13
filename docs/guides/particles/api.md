@@ -142,5 +142,5 @@ The renderer uses dynamic Mesh vertex updates (`Mesh:setVertices`) and draw rang
 ---
 **Katsa book** · chapter 7, Particles and audio · page 2 of 7
 
-[← 2D and 3D particles](../physics/particles2D.md) · [Contents](../../book/README.md) · [Particle collisions and lighting →](collisionsLighting.md)
+[← 2D and 3D particles](../physics/particles2D.md) · [Contents](../../book/README.md) · [Particle lighting, shadows and collisions →](collisionsLighting.md)
 <!-- /book:nav -->

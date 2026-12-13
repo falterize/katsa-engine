@@ -63,7 +63,7 @@ A tool is a file in `source/plugins/tools/imgui/tools/` listed in `source/plugin
 state, `key` is the hotkey, `draw` runs every frame while the tool is open (`host:close(id)` closes
 it). `stats.lua` and `debug.lua` are the references. Tools read the scene through its public
 methods (`toggleMusic`, `playSound`, `toggleBillboards`, ...) and fields (`scene.manager.time`,
-`scene.camera`); the legacy buttons and the windows each keep their own few lines for the rest.
+`scene.camera`); the built-in buttons and the windows each keep their own few lines for the rest.
 
 </details>
 
@@ -105,7 +105,7 @@ The `imgui` GitHub Actions workflow (`.github/workflows/imgui.yml`, also runnabl
 artifacts; copy them into `native/` and commit them.
 
 The result goes to `native/<os>-<arch>/`. Until a binary exists for a platform the scene runs
-with the legacy Stats panel and Tools button, and `ImGui.reason()` says what is missing.
+with the built-in Stats panel and Tools button, and `ImGui.reason()` says what is missing.
 
 </details>
 

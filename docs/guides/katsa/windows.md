@@ -36,8 +36,8 @@ and cannot be verified in the development sandbox: confirm on the target system.
 `katsa.window.toggleFullscreen()` from your own key handler.
 
 While the user holds the title bar or an edge, Windows and macOS stop the normal frame loop. The
-engine now keeps updating and drawing from SDL's event watch during that time (at most one frame
-per 8 ms, and only while the OS loop is running), so the game no longer freezes. Extra windows made
+engine keeps updating and drawing from SDL's event watch during that time (at most one frame
+per 8 ms, and only while the OS loop is running), so the game does not freeze. Extra windows made
 by `window:draw` are redrawn in those frames too.
 
 ## One kind of window
@@ -147,8 +147,8 @@ print(katsa.window.get('tools')
 ```
 
 This holds for every `set...` method, `center`, `minimize`, `maximize`, `restore` and `focus`, on
-extra windows and on `get('main')`. A method that used to report a result (`setFullscreen`,
-`setAlwaysOnTop`, `setOwned`) now returns the window first and the result second.
+extra windows and on `get('main')`. A method that reports a result (`setFullscreen`,
+`setAlwaysOnTop`, `setOwned`) returns the window first and the result second.
 
 To work with one window for a while without repeating `get`, aim the plain `katsa.window.*`
 calls at it for the length of a function:

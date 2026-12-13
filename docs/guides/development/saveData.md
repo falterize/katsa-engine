@@ -1,12 +1,13 @@
 # Save data
 
-The save identity is `katsa-engine`. On Windows the default folder is
-`%APPDATA%/Katsa/katsa-engine`. Use `katsa.filesystem.getSaveDirectory()` for the
+The save folder is named after the project's **identity**: the `identity` string in its
+`conf.lua`. On Windows it is `%APPDATA%/Katsa/<identity>`. Use `katsa.filesystem.getSaveDirectory()` for the
 actual location on other platforms. Stats CSV files live in `stats-logs/`;
 verified native libraries live in content-addressed `native-cache/` directories.
 Project source, assets and vendor files stay inside the project or archive.
 
-The identity is the `identity` string in the project's `project.lua`. Saves kept under an older identity are not migrated.
+Keep the identity stable across updates; saves kept under another identity are not found, and two projects
+with the same identity share one folder. A project made by `createProject.py` gets `katsa-<name>`.
 
 ## Example
 

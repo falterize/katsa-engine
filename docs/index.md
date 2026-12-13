@@ -143,7 +143,7 @@ manager:pop()                      -- back to the scene below
 
     [Render quality](guides/rendering/renderQuality.md)  
     [Camera3D projection](guides/rendering/camera3D.md)  
-    [Katsa v83 — Shared directional lights and physics debug](guides/rendering/lighting.md)  
+    [Lighting, shadows and the environment](guides/rendering/lighting.md)  
 
 -   :material-human-handsup: **Models and animation**
 
@@ -151,7 +151,7 @@ manager:pop()                      -- back to the scene below
 
     Import models, play animations, blend them and solve inverse kinematics.
 
-    [Models, opacity and surface materials — v64](guides/import/models.md)  
+    [Models, opacity and surface materials](guides/import/models.md)  
     [Hierarchical models and skeleton animation](guides/import/hierarchy.md)  
     [Blend shapes (Blender Shape Keys)](guides/import/blendShapes.md)  
 
@@ -173,7 +173,7 @@ manager:pop()                      -- back to the scene below
 
     [2D and 3D particles](guides/physics/particles2D.md)  
     [ParticleEmitter3D](guides/particles/api.md)  
-    [Particle collisions and lighting](guides/particles/collisionsLighting.md)  
+    [Particle lighting, shadows and collisions](guides/particles/collisionsLighting.md)  
 
 -   :material-gamepad-variant: **Input**
 
@@ -202,7 +202,7 @@ manager:pop()                      -- back to the scene below
     Editors, plugins, debugging, profiling and tests.
 
     [Workspace editor](guides/editor/workspace.md)  
-    [Level editor scene (`levelEditor`, v108.9)](guides/development/levelEditor.md)  
+    [Level editor scene (`levelEditor`)](guides/development/levelEditor.md)  
     [Plugins](guides/development/plugins.md)  
 
 </div>

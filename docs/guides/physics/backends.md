@@ -124,7 +124,7 @@ Fully removing the Oimo representation would require replacement math types, deb
 
 Change scene contact policy in `oimo/contacts.lua`; change native listener behavior in `jolt/contacts.lua`. Add shared body properties through the observed-properties/body API, then implement adapter-specific synchronization where needed. Keep solver-specific features inside their adapter directory.
 
-Use the [v101-based code style](../development/codeStyle.md). Vendor code and historical comparison fixtures keep their upstream/reference formatting. See [testing](../development/testing.md), [current limitations](../development/limitations.md) and [native packaging](../../../vendor/joltPhysics/README.md).
+Use the [code style](../development/codeStyle.md). Vendor code and historical comparison fixtures keep their upstream/reference formatting. See [testing](../development/testing.md), [current limitations](../development/limitations.md) and [native packaging](../../../vendor/joltPhysics/README.md).
 
 Backend files export named method tables and import their own dependencies. Drivers compose these tables with `core.extensions.apply`; no backend file exports an anonymous installer.
 

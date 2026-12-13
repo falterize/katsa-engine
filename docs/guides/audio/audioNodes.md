@@ -98,5 +98,5 @@ Primary API: `katsa.audio.setEffect`, `katsa.audio.isEffectsSupported`, `katsa.a
 ---
 **Katsa book** · chapter 7, Particles and audio · page 5 of 7
 
-[← Particle visibility and material composition — v69](../particles/visibility.md) · [Contents](../../book/README.md) · [SoundManager and AudioListener (v108.1) →](audioModules.md)
+[← Particle visibility and budgets](../particles/visibility.md) · [Contents](../../book/README.md) · [SoundManager and AudioListener →](audioModules.md)
 <!-- /book:nav -->

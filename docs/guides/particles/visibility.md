@@ -44,5 +44,5 @@ emitter before it binds shaders or updates vertex buffers.
 ---
 **Katsa book** · chapter 7, Particles and audio · page 4 of 7
 
-[← Particle collisions and lighting](collisionsLighting.md) · [Contents](../../book/README.md) · [Sound nodes in v46 →](../audio/audioNodes.md)
+[← Particle lighting, shadows and collisions](collisionsLighting.md) · [Contents](../../book/README.md) · [Sound nodes →](../audio/audioNodes.md)
 <!-- /book:nav -->

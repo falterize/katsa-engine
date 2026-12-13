@@ -1,6 +1,6 @@
 # Code conventions
 
-All project content is English. Use the v101 `stylua.toml`: four spaces, a 100-column target and preferred single quotes. Separate functions and logical phases with blank lines. Keep imports together, followed by local bindings and the named module table.
+All project content is English. Use the repository's `stylua.toml`: four spaces, a 100-column target and preferred single quotes. Separate functions and logical phases with blank lines. Keep imports together, followed by local bindings and the named module table.
 
 ## Module shape
 
@@ -26,7 +26,7 @@ Comparable backend modules follow this same layout. Drivers assemble exported me
 
 Use descriptive state/domain names. Conventional loop indices and vector components are useful in math code. Keep related assignments together and expand semicolon-packed control flow. Comments explain units, ownership, callback boundaries, cache invalidation or another non-obvious reason. Straightforward getters and assignments need no narration.
 
-Game code belongs in `game`, reusable services in `source/engine`, dependencies in `vendor`, and build/import helpers in `tools`. Vendor code and historical comparison fixtures retain their reference formatting and licenses. Installation and class composition happen at load time, not in hot loops.
+Game code belongs in `game`, reusable services in `source/engine`, dependencies in `vendor`, and build/import helpers in `tools`. Vendor code and comparison fixtures retain their reference formatting and licenses. Installation and class composition happen at load time, not in hot loops.
 
 Run StyLua 2.6.0 with `--syntax LuaJIT --verify`, then `--check`, over `source/engine game source/katsa validation/tests main.lua conf.lua`. `.styluaignore` excludes vendor/reference files. Python tools use Black 24.10.0 and `pyproject.toml`. Follow formatting with relevant runtime tests; formatting alone does not verify behavior.
 

@@ -143,7 +143,7 @@ manager:pop()                      -- back to the scene below
 
     [Качество рендера](guides/rendering/renderQuality.md)  
     [Проекция Camera3D](guides/rendering/camera3D.md)  
-    [Katsa v83 — общие направленные источники света и отладка физики](guides/rendering/lighting.md)  
+    [Освещение, тени и окружение](guides/rendering/lighting.md)  
 
 -   :material-human-handsup: **Модели и анимация**
 
@@ -151,7 +151,7 @@ manager:pop()                      -- back to the scene below
 
     Импорт моделей, проигрывание и смешивание анимаций, обратная кинематика.
 
-    [Модели, непрозрачность и материалы поверхности — v64](guides/import/models.md)  
+    [Модели, непрозрачность и материалы поверхности](guides/import/models.md)  
     [Иерархические модели и скелетная анимация](guides/import/hierarchy.md)  
     [Blend shapes (Shape Keys Blender)](guides/import/blendShapes.md)  
 
@@ -173,7 +173,7 @@ manager:pop()                      -- back to the scene below
 
     [2D- и 3D-частицы](guides/physics/particles2D.md)  
     [ParticleEmitter3D](guides/particles/api.md)  
-    [Столкновения и освещение частиц](guides/particles/collisionsLighting.md)  
+    [Освещение, тени и столкновения частиц](guides/particles/collisionsLighting.md)  
 
 -   :material-gamepad-variant: **Ввод**
 
@@ -202,7 +202,7 @@ manager:pop()                      -- back to the scene below
     Редакторы, плагины, отладка, профилирование и тесты.
 
     [Редактор Workspace](guides/editor/workspace.md)  
-    [Сцена редактора уровней (`levelEditor`, v108.9)](guides/development/levelEditor.md)  
+    [Сцена редактора уровней (`levelEditor`)](guides/development/levelEditor.md)  
     [Плагины](guides/development/plugins.md)  
 
 </div>

@@ -117,7 +117,7 @@ nav:
       - 'Window focus': guides/development/focus.md
       - 'Nodes, hierarchy and lifecycle': guides/development/nodeLifecycle.md
       - 'Node classes and naming': guides/development/classSystem.md
-      - 'Spatial transforms (v45)': guides/development/spatialTransforms.md
+      - 'Spatial transforms': guides/development/spatialTransforms.md
       - 'Scenes as prefabs': guides/development/prefabs.md
       - 'Actors and worker threads': guides/development/actors.md
       - 'Node authoring and API reference': guides/development/nodeAuthoring.md
@@ -143,7 +143,7 @@ nav:
       - 'Cameras and lighting':
         - 'Render quality': guides/rendering/renderQuality.md
         - 'Camera3D projection': guides/rendering/camera3D.md
-        - 'Katsa v83 — Shared directional lights and physics debug': guides/rendering/lighting.md
+        - 'Lighting, shadows and the environment': guides/rendering/lighting.md
       - 'Shaders and effects':
         - 'Shaders': guides/rendering/shaders.md
         - 'SurfaceUI and Decal': guides/rendering/surfaces.md
@@ -154,7 +154,7 @@ nav:
         - 'Instancing': guides/rendering/instancing.md
     - 'Models and animation':
       - 'Models':
-        - 'Models, opacity and surface materials — v64': guides/import/models.md
+        - 'Models, opacity and surface materials': guides/import/models.md
         - 'Hierarchical models and skeleton animation': guides/import/hierarchy.md
         - 'Blend shapes (Blender Shape Keys)': guides/import/blendShapes.md
         - 'Mesh skin limits': guides/rendering/skinLimits.md
@@ -180,10 +180,10 @@ nav:
     - 'Particles and audio':
       - '2D and 3D particles': guides/physics/particles2D.md
       - 'ParticleEmitter3D': guides/particles/api.md
-      - 'Particle collisions and lighting': guides/particles/collisionsLighting.md
-      - 'Particle visibility and material composition — v69': guides/particles/visibility.md
-      - 'Sound nodes in v46': guides/audio/audioNodes.md
-      - 'SoundManager and AudioListener (v108.1)': guides/audio/audioModules.md
+      - 'Particle lighting, shadows and collisions': guides/particles/collisionsLighting.md
+      - 'Particle visibility and budgets': guides/particles/visibility.md
+      - 'Sound nodes': guides/audio/audioNodes.md
+      - 'SoundManager and AudioListener': guides/audio/audioModules.md
       - 'Microphones and webcams (`mediaDevices` plugin)': guides/audio/mediaDevices.md
     - 'Input':
       - 'Scene-owned input actions': guides/input/actions.md
@@ -199,7 +199,7 @@ nav:
     - 'Tools and workflow':
       - 'Editors and plugins':
         - 'Workspace editor': guides/editor/workspace.md
-        - 'Level editor scene (`levelEditor`, v108.9)': guides/development/levelEditor.md
+        - 'Level editor scene (`levelEditor`)': guides/development/levelEditor.md
         - 'Plugins': guides/development/plugins.md
         - 'ImGui plugin': guides/development/imgui.md
       - 'Diagnostics':
@@ -211,7 +211,7 @@ nav:
         - 'Device benchmark': guides/development/deviceBench.md
         - 'Profiling and budgets': guides/performance/profiling.md
       - 'Testing':
-        - 'Testing and build verification': guides/development/testing.md
+        - 'Testing': guides/development/testing.md
         - 'Repeatable validation': guides/development/validation.md
   - 'Reference':
     - 'Node reference':

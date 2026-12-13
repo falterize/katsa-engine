@@ -180,5 +180,5 @@ and [Blender glTF exporter](https://docs.blender.org/api/current/bpy.ops.export_
 ---
 **Katsa book** · chapter 5, Models and animation · page 2 of 10
 
-[← Models, opacity and surface materials — v64](models.md) · [Contents](../../book/README.md) · [Blend shapes (Blender Shape Keys) →](blendShapes.md)
+[← Models, opacity and surface materials](models.md) · [Contents](../../book/README.md) · [Blend shapes (Blender Shape Keys) →](blendShapes.md)
 <!-- /book:nav -->
