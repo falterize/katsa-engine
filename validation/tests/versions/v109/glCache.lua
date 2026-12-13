@@ -105,10 +105,11 @@ vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) {
             return green
         end
         note = note .. ' plain sequence=' .. sequence(false) .. ' hooked sequence=' .. sequence(true)
-        local function variant(name, steps)
-            local code = 'uniform vec4 tint;\n'
-                .. 'vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) { return '
-                .. 'vec4(tint.rgb, 1.0); }'
+        local function variant(name, steps, code)
+            code = code
+                or ('uniform vec4 tint;\n'
+                    .. 'vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) { return '
+                    .. 'vec4(tint.rgb, 1.0); }')
             local v = katsa.graphics.newShader(code)
             local ops = {
                 canvas = function()
@@ -125,6 +126,12 @@ vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) {
                 end,
                 blue = function()
                     v:send('tint', { 0, 0, 1, 1 })
+                end,
+                one = function()
+                    v:send('amount', 1)
+                end,
+                half = function()
+                    v:send('amount', 0.5)
                 end,
                 draw = function()
                     katsa.graphics.rectangle('fill', 0, 0, 8, 8)
@@ -145,6 +152,16 @@ vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) {
             .. variant('D', 'canvas clear use blue green draw')
             .. variant('E', 'use green canvas clear green draw')
             .. variant('F', 'use green canvas draw')
+        local two = 'uniform vec4 tint;\nuniform float amount;\n'
+            .. 'vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) { return '
+            .. 'vec4(tint.rgb * amount, 1.0); }'
+        note = note
+            .. variant('G', 'canvas clear use green one draw', two)
+            .. variant('H', 'use green one canvas clear draw', two)
+            .. variant('I', 'use green one green half canvas clear green one draw', two)
+            .. variant('J', 'canvas clear use green half one draw', two)
+            .. variant('K', 'use green half canvas clear one draw', two)
+            .. variant('L', 'use green one half canvas clear one draw', two)
         local head = 'vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) { return '
         note = note
             .. ' float uniform green='
