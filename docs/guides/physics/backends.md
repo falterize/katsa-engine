@@ -30,8 +30,8 @@ local world = World.new(resources, nil, { physics = { backend = 'oimo' } })
 -- Or: local world = World.new(resources); world:createPhysics({ backend = 'jolt' })
 ```
 
-Existing `World.new(resources, lighting)` and direct `world.physics = Physics.new(...)`
-remain supported. `createPhysics` (and `scene:createPhysics3D`) rejects replacing an already configured world;
+`World.new(resources, lighting)` and a direct `world.physics = Physics.new(...)`
+work as well. `createPhysics` (and `scene:createPhysics3D`) rejects replacing an already configured world;
 destroy/recreate a world to select another solver. Stats shows the actual backend
 and any auto-fallback status; see [Stats history](../development/statistics.md).
 

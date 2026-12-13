@@ -54,8 +54,8 @@ the last Jolt Update; `solverMilliseconds` includes event collection, mirror/bod
 synchronization and native constraint checks across this frame's fixed steps.
 
 Body state is read once per body and native-step epoch, using reusable snapshots.
-Adapter setters invalidate snapshots immediately. Native stepping no longer
-rebuilds every Lua mirror transform: shape AABB/transform consumers refresh their
+Adapter setters invalidate snapshots immediately. Native stepping does not
+rebuild every Lua mirror transform: shape AABB/transform consumers refresh their
 body on demand, while debug drawing explicitly refreshes the mirror. Triggers,
 collider replacement and body removal retain current geometry and velocities.
 Lua mirrors are compatibility geometry, not a second running solver. Mutating

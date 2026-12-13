@@ -30,8 +30,8 @@ local world = World.new(resources, nil, { physics = { backend = 'oimo' } })
 -- Or: local world = World.new(resources); world:createPhysics({ backend = 'jolt' })
 ```
 
-Существующие `World.new(resources, lighting)` и прямое `world.physics = Physics.new(...)` остаются
-поддержанными. `createPhysics` (и `scene:createPhysics3D`) отклоняет замену уже настроенного мира; чтобы выбрать другой решатель,
+`World.new(resources, lighting)` и прямое `world.physics = Physics.new(...)` тоже
+работают. `createPhysics` (и `scene:createPhysics3D`) отклоняет замену уже настроенного мира; чтобы выбрать другой решатель,
 уничтожьте и создайте мир заново. Stats показывает фактический бэкенд и статус автоматического отката;
 см. [историю Stats](../development/statistics.md).
 

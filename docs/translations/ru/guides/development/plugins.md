@@ -79,7 +79,7 @@ sceneModules = { './editor', './debugMenu' },   -- каждый возвраща
 ImGui) — действия InputMap `tool.<id>` (`source/engine/debug/toolKey.lua`): игрок может их
 переназначить, у них приоритет 1000 и `consume`, поэтому игровое действие на той же клавише не
 срабатывает вместе с ними (чтобы выиграть клавишу, поставьте ему приоритет выше). Инструмент
-привязывает клавишу через `ToolKey.bind(scene, id, key, handler)`; старая панель передаёт
+привязывает клавишу через `ToolKey.bind(scene, id, key, handler)`; встроенная панель передаёт
 `fallback = true` и уступает окну ImGui. Они уступают вводу текста и клавише меню сцены. Кнопки панели берутся из
 `host:addToolbarItem({ id, label, order, tool | onClick, active })`; проект добавляет свои (в примерах
 Menu и Pause добавляет модуль паузы).

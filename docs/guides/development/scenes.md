@@ -180,7 +180,7 @@ fallback. Stats reports the actual solver.
 | `focus(state, focused)` | Optional: the window gained or lost focus (see [Window focus](focus.md)) |
 | `draw(state)` | Optional: own drawing between the 3D scene and the UI |
 
-`update3D` and `update2D` are no longer hooks: they are *phases of the systems* (`systems:update3D(dt)`,
+`update3D` and `update2D` are not hooks: they are *phases of the systems* (`systems:update3D(dt)`,
 `systems:update2D(dt)`) that `update` dispatches. The full description of one frame, `scene.time` and
 the clocks of the 2D and 3D worlds is in [The frame loop and frame times](frameLoop.md).
 
@@ -393,7 +393,7 @@ so tests can load them without a window (`validation/tests/katsa/sceneRequire.lu
 `scene://` resolves from the current scene's `assets/`; `shared://` resolves from
 the engine's `assets` first, then the project's `sharedAssets` folders (see
 [conf.lua](../../book/conf.md)). Ordinary project-relative paths and aliases from
-`scene.resources:define` remain supported. Images, models,
+`scene.resources:define` work as well. Images, models,
 shaders and audio share these namespaces.
 
 ```lua

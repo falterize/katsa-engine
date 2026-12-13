@@ -179,7 +179,7 @@ return { id = 'multiplayerCars', title = 'Multiplayer cars', category = 'Multipl
 | `focus(state, focused)` | Необязательный: окно получило или потеряло фокус (см. [Фокус окна](focus.md)) |
 | `draw(state)` | Необязательный: собственная отрисовка между 3D-сценой и UI |
 
-`update3D` и `update2D` больше не хуки: это *фазы систем* (`systems:update3D(dt)`, `systems:update2D(dt)`),
+`update3D` и `update2D` — не хуки: это *фазы систем* (`systems:update3D(dt)`, `systems:update2D(dt)`),
 которые рассылает `update`. Полное описание кадра, `scene.time` и часов 2D и 3D миров — в
 [Цикле кадра и времени кадра](frameLoop.md).
 
@@ -390,7 +390,7 @@ nodes/vehicle/
 `scene://` разрешается из `assets/` текущей сцены; `shared://` — сначала из `assets`
 движка, затем из папок проекта `sharedAssets` (см.
 [conf.lua](../../book/conf.md)). Обычные пути относительно проекта и алиасы из
-`scene.resources:define` по-прежнему поддерживаются. Изображения, модели,
+`scene.resources:define` тоже работают. Изображения, модели,
 шейдеры и звук делят эти пространства имён.
 
 ```lua

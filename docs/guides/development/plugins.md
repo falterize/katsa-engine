@@ -82,7 +82,7 @@ Tool hotkeys (F1 Console, F2 Editor, F3 Stats, F4 Debug, F6 Stats export, F10 Im
 InputMap actions named `tool.<id>` (`source/engine/debug/toolKey.lua`): the player can rebind them
 like any action, and they have priority 1000 and `consume`, so a game action on the same key does not
 fire with them (give that action a higher priority to win the key). A tool binds its key with
-`ToolKey.bind(scene, id, key, handler)`; a legacy panel passes `fallback = true` and gives way to
+`ToolKey.bind(scene, id, key, handler)`; a built-in panel passes `fallback = true` and gives way to
 the ImGui window. They yield to text typing and to the scene's own menu key. The tool bar buttons come from
 `host:addToolbarItem({ id, label, order, tool | onClick, active })`; a project adds its own
 (the examples add Menu and Pause from the pause menu module).

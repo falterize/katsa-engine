@@ -94,8 +94,8 @@ The saved path is written to the console.
 CSV files are saved in `stats-logs/` inside `katsa.filesystem.getSaveDirectory()`.
 Use **Open log folder** to locate them. No network request or automatic disk
 logging occurs. Filenames include UTC time, scope/metric and window length;
-numeric suffixes prevent overwriting existing files. The save identity is
-`katsa-engine`; see [save data](saveData.md) for the one-time legacy migration.
+numeric suffixes prevent overwriting existing files. See [save data](saveData.md) for where
+the save folder is.
 
 The CSV contains schema/application version, export UTC, scene, actual backend,
 scope, window length/end time, metric id/label/unit, bucket start, last sample

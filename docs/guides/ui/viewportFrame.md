@@ -59,7 +59,7 @@ main World2D explicitly; ViewportFrame draws its own overlays. In-frame widgets
 receive pointer capture/release/cancellation. Unhandled taps can activate that
 world's Button3D. Camera dragging/gameplay controls must be authored in code.
 BillboardUI and SurfaceUI render inside previews; their separate surface input
-routing is not forwarded by ViewportFrame in this release. Offscreen worlds do
+routing is not forwarded by ViewportFrame. Offscreen worlds do
 not replace the main audio listener. Authored scripts must control model animation,
 interaction sources and audio. Existing effects render through the same pipeline;
 this does not introduce absent systems such as full skeletal animation.

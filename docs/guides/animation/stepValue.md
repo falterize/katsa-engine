@@ -24,8 +24,8 @@ yaw:reset(player.facing)
 matching Body3D. `sample(alpha)` accepts an explicit 0..1 alpha. Capture exactly once per step; capturing
 per frame defeats the purpose.
 
-Camera2D now follows the interpolated pose of its target, so a camera following a Body2D no longer
-drifts against interpolated spatial visuals between fixed steps.
+Camera2D follows the interpolated pose of its target, so a camera following a Body2D does not
+drift against interpolated spatial visuals between fixed steps.
 
 ## Animator pose rate
 

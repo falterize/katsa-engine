@@ -16,7 +16,7 @@ area, including atlas subframes. Texture uses an absolute repeat size; Tiles can
 scale its grid with the destination through UDim2. Atlas advances when scene code
 or Tween changes atlasFrame; particles play their atlas by age.
 
-Since v65, Pixelate=true selects nearest filtering; false (the default) selects
+`pixelate = true` selects nearest filtering; false (the default) selects
 linear filtering. There is no Environment-wide filtering default. Images loaded
 by path cache separate sampler variants; imported in-memory textures get an isolated
 nearest Canvas copy. A node never changes a shared image's sampler. Meshes, decals,

@@ -166,8 +166,8 @@ ui.gravityDirection = { 1, 0 }
 ```
 
 Edits apply on the next physics update and wake dynamic bodies. Worlds are independent;
-changing gravity does not change their timeScale. Existing solver `gravity = { x, y, z }`
-(or `{ x, y }`) settings remain supported and populate world properties when the solver
+changing gravity does not change their timeScale. A solver `gravity = { x, y, z }`
+(or `{ x, y }`) setting populates the world properties when the solver
 is created. Solver options also accept a scalar `gravity` plus `gravityDirection`.
 Explicit World2D/viewport World3D properties authored before solver creation take priority.
 The direct `physics:setGravity(...)` API synchronizes the inspector's magnitude and

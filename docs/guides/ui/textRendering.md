@@ -18,7 +18,7 @@ metrics. Font-size fitting and retained Text buffers remain cached. Layout can
 wrap slightly differently from older releases because it now measures the actual
 physical glyphs rather than rounded logical metrics.
 
-This avoids fractional-DPI metric/quad rounding in the legacy path.
+This avoids fractional-DPI metric/quad rounding of unscaled text.
 Custom text rendering should use `ui:rasterFont(size)` and its returned scale (draw with
 `g.print(text, x, y, 0, scale)`), or delegate to Label.
 

@@ -133,11 +133,11 @@ that these objects keep the same methods, units or behaviour between backends: c
 `raw` works with one backend only, and changes made through it bypass the engine's deferred
 updates, unit conversion and interpolation. Prefer `node.physics`.
 
-## Migration from `node.body`
+## Where things live
 
-`node.body` and `body.object` / `body.physics` no longer exist.
+A node reaches its physics through `node.physics`; there is no `node.body`.
 
-| Before | Now |
+| You want | Use |
 | --- | --- |
 | `node.body` | `node.physics` |
 | `node.body.object` | `node.physics.node` |

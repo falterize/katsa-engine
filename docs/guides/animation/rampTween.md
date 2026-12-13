@@ -72,8 +72,8 @@ Each goal's Points editor changes only that goal's Linear/Curve mode. Ramp's
 primary Points editor changes its progress/easing curve independently. There is
 no duplicate Interpolation field in the Ramp inspector. In code use
 `ramp.bindings.position.interpolation='Curve'`; another binding can be Linear.
-For primary progress use `ramp.points.interpolation`. The legacy Ramp-level
-interpolation is accepted as an import default for timelines without a mode.
+For primary progress use `ramp.points.interpolation`. A Ramp-level `interpolation`
+is the default for timelines that name no mode.
 
 A sequence is an ordered array of `{time, value, incoming?, outgoing?}` objects;
 0 <= time <= 1, strictly increasing, at least two points. Handles are
