@@ -91,6 +91,14 @@ function Module.run(self)
         #problems == 0,
         'The API reference lists the functions of every module ' .. table.concat(problems, '; ')
     )
+    if not Module.write then
+        -- The Russian pages are generated from the English ones and a dictionary.
+        local ok = os.execute('python3 tools/docs/translateReference.py --check >/dev/null 2>&1')
+        self:check(
+            ok == true or ok == 0,
+            'The Russian reference is up to date (python3 tools/docs/translateReference.py)'
+        )
+    end
     local stale = Api.syncDescriptions(Module.write)
     if Module.write then
         print('API functions without a source comment: ' .. table.concat(stale, ', '))

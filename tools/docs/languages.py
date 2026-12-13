@@ -11,7 +11,7 @@ import os
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 FOLDER = os.path.join(ROOT, 'docs', 'translations')
-SKIP = ('ui.json',)
+SKIP = ('ui.json', 'reference.json')
 
 
 def read(path):

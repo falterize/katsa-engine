@@ -10,6 +10,7 @@ repository that holds non-English text (an exception to the English-only rule, f
 - `<code>/<path>.md` is the translation of `docs/<path>.md`. A page without a translation is shown in
   English with a notice, so a language grows page by page. Keep the page's `# Heading` first: it is
   the name in the menu.
+- `ru/reference/` is generated: `python tools/docs/translateReference.py` translates the node and API reference sentence by sentence through `ru/reference.json` (English sentence to Russian). After the English reference changes, add the new sentences to the dictionary (`--missing` lists them) and run the script again.
 - `<code>/index.md` is generated; run `python tools/docs/buildSite.py` after editing `ui.json`.
 
 Add a language: add it to `languages.json`, create `<code>/ui.json`, run `buildSite.py`. The site

@@ -222,21 +222,21 @@ nav:
   - 'Справочник':
     - 'Справочник узлов':
       - 'Справочник узлов': reference/nodes/README.md
-      - 'Core nodes': reference/nodes/core.md
-      - 'Spatial nodes and cameras': reference/nodes/spatial.md
-      - 'Rendering nodes': reference/nodes/rendering.md
-      - 'Lighting and environment': reference/nodes/lighting.md
-      - 'Particles and ribbons': reference/nodes/effects.md
+      - 'Основные узлы': reference/nodes/core.md
+      - 'Пространственные узлы и камеры': reference/nodes/spatial.md
+      - 'Узлы отрисовки': reference/nodes/rendering.md
+      - 'Освещение и окружение': reference/nodes/lighting.md
+      - 'Частицы и ленты': reference/nodes/effects.md
       - 'Анимация': reference/nodes/animation.md
-      - 'Audio': reference/nodes/audio.md
-      - 'Interaction': reference/nodes/interaction.md
-      - 'Физика 2D': reference/nodes/physics2d.md
-      - 'Физика 3D': reference/nodes/physics3d.md
-      - 'UI nodes': reference/nodes/ui.md
-      - 'Plugin nodes': reference/nodes/plugins.md
-      - 'Node signals': reference/nodes/signals.md
+      - 'Звук': reference/nodes/audio.md
+      - 'Взаимодействие': reference/nodes/interaction.md
+      - '2D-физика': reference/nodes/physics2d.md
+      - '3D-физика': reference/nodes/physics3d.md
+      - 'UI-узлы': reference/nodes/ui.md
+      - 'Узлы плагинов': reference/nodes/plugins.md
+      - 'Сигналы узлов': reference/nodes/signals.md
     - 'Справочник API':
-      - 'katsa API reference': reference/api/README.md
+      - 'Справочник API katsa': reference/api/README.md
       - 'katsa.app': reference/api/app.md
       - 'katsa.audio': reference/api/audio.md
       - 'katsa.data': reference/api/data.md

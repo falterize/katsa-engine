@@ -218,8 +218,8 @@ manager:pop()                      -- back to the scene below
     Все классы узлов со свойствами, значениями по умолчанию и методами, по областям.
 
     [Справочник узлов](reference/nodes/README.md)  
-    [Core nodes](reference/nodes/core.md)  
-    [Spatial nodes and cameras](reference/nodes/spatial.md)  
+    [Основные узлы](reference/nodes/core.md)  
+    [Пространственные узлы и камеры](reference/nodes/spatial.md)  
 
 -   :material-api: **Справочник API**
 
@@ -227,7 +227,7 @@ manager:pop()                      -- back to the scene below
 
     Все функции API katsa.* по модулям.
 
-    [katsa API reference](reference/api/README.md)  
+    [Справочник API katsa](reference/api/README.md)  
     [katsa.app](reference/api/app.md)  
     [katsa.audio](reference/api/audio.md)  
 
