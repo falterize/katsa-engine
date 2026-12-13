@@ -4,7 +4,7 @@ Every node class of the engine and its bundled plugins, grouped by area. Propert
 
 Types: `boolean`, `number`, `string`, `color`, `vector`, `table` and `node` (a reference to another node; empty until set). A `—` default means the property has no fixed value: it is unset until authored or computed from the node's state.
 
-Properties without an in-editor hint were described for this reference from the engine code; the pages are maintained by hand: when you add or change a node property, update its table.
+Property descriptions are the editor hints (`source/engine/editor/hints`) and method descriptions are the comments above the methods; `--test-docs.reference` rewrites them and `--test-v109.reference` checks that the pages match the runtime. When you add or change a node property, change its hint and run both.
 
 ## [Core nodes](core.md)
 
@@ -78,9 +78,13 @@ Nodes added by plugins. Enable the plugin in the scene with `plugins = { name = 
 
 `ImGuiLayer`, `InverseKinematics3D`, `LODGroup`, `NavAgent3D`, `NavArea3D`, `NavLink3D`, `NavMap3D`, `NavObstacle3D`, `Ragdoll3D`, `UIStyler`
 
+## [Signals](signals.md)
+
+Every signal the engine emits, by class, with its arguments.
+
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 11, Node reference · page 1 of 13
+**Katsa book** · chapter 11, Node reference · page 1 of 14
 
 [← Repeatable validation](../../guides/development/validation.md) · [Contents](../../book/README.md) · [Core nodes →](core.md)
 <!-- /book:nav -->

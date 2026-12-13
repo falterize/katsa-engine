@@ -175,7 +175,7 @@ Base class and inherited properties: [SoundEffect](audio.md#soundeffect) → [No
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 11, Node reference · page 8 of 13
+**Katsa book** · chapter 11, Node reference · page 8 of 14
 
 [← Animation](animation.md) · [Contents](../../book/README.md) · [Interaction →](interaction.md)
 <!-- /book:nav -->

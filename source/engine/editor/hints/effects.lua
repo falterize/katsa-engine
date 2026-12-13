@@ -107,7 +107,7 @@ return {
         shapeSize = 'Full local X/Y/Z extents; cylinder/disc radii are half X/Z.',
         speed = 'Local units per second: Min / Max at birth.',
         spread = 'Cone half-angle in degrees, 0 to 180.',
-        startSize = 'Full quad width/height in world units at birth, before sizeCurve.',
+        startSize = 'Full quad width/height in world units at birth, before the lifetime `size` binding.',
         useWorldGravity = 'Use Physics.gravity when present; otherwise use the emitter gravity '
             .. 'vector. Disable to author an independent field.',
     },

@@ -162,6 +162,7 @@ Every node class with its properties, defaults and methods, by area.
 11. [3D physics](../reference/nodes/physics3d.md)
 12. [UI nodes](../reference/nodes/ui.md)
 13. [Plugin nodes](../reference/nodes/plugins.md)
+14. [Node signals](../reference/nodes/signals.md)
 
 ## 12. API reference
 

@@ -21,8 +21,56 @@ local function listing(path)
     return names
 end
 
+-- Signal names the page builds from two parts (`'collision' .. 'Enter'`).
+local COMPUTED = {
+    collisionEnter = true,
+    collisionExit = true,
+    triggerEnter2D = true,
+}
+
+-- Every signal of docs/reference/nodes/signals.md is emitted (or connected) by the engine source.
+local function signalProblems()
+    local problems = {}
+    local column
+    for line in io.lines('docs/reference/nodes/signals.md') do
+        if line:match('^|') then
+            local cells = {}
+            for cell in (line:sub(2) .. '|'):gmatch('([^|]*)|') do
+                cells[#cells + 1] = cell
+            end
+            if cells[1] and cells[1]:match('^%s*Signal%s*$') then
+                column = 1
+            elseif cells[2] and cells[2]:match('^%s*Signal%s*$') then
+                column = 2
+            elseif column and cells[column] and not cells[column]:match('^%s*%-%-%-') then
+                for name in cells[column]:gmatch('`([%a]+)') do
+                    if not COMPUTED[name] then
+                        local grep = io.popen(
+                            "grep -rlE \"'" .. name .. "'|'" .. name .. ":\" source 2>/dev/null"
+                        )
+                        local found = grep:read('*l')
+                        grep:close()
+                        if not found then
+                            problems[#problems + 1] = name
+                        end
+                    end
+                end
+            end
+        else
+            column = nil
+        end
+    end
+    return problems
+end
+
 function Module.run(self)
     require('validation.tests.versions.v109.docsCode').run(self)
+    local missingSignals = signalProblems()
+    self:check(
+        #missingSignals == 0,
+        'Every signal of the signals page is emitted by the engine: '
+            .. table.concat(missingSignals, ', ')
+    )
     local problems = {}
     for _, page in ipairs(listing('docs/reference/api')) do
         local name = page:match('^(.*)%.md$')

@@ -13,11 +13,11 @@ local smoke = world:create('ParticleEmitter3D', {
     acceleration = { 0, 2, 0 },
     drag = 0.5,
     startSize = { 5, 10 },
-    sizeCurve = { 1, 2, 3 },
-    transparencyCurve = { 0.2, 0.5, 1 },
-    startColor = { 0.5, 0.5, 0.5 },
-    midColor = { 0.4, 0.4, 0.4 },
-    endColor = { 0.2, 0.2, 0.2 },
+    lifetimeBindings = {
+        size = { { time = 0, value = 1 }, { time = 1, value = 3 } },
+        transparency = { { time = 0, value = 0.2 }, { time = 1, value = 1 } },
+        color = { { time = 0, value = { 0.5, 0.5, 0.5 } }, { time = 1, value = { 0.2, 0.2, 0.2 } } },
+    },
 }, support)
 smoke:emit(40) -- Returns the accepted burst count after budgets.
 smoke.enabled = false -- Stops automatic births; Drain is the default.
@@ -42,7 +42,7 @@ overlaps the existing signal method; string emit(event, ...) still forwards to s
 | shapeSize | Full local X/Y/Z extents; Disc uses XZ, Cylinder uses Y height |
 | surfaceOnly | Box faces, ellipsoid shell, disc perimeter, cylinder lateral surface |
 | simulationSpace | World or Local; captured per particle at birth |
-| startSize | Random minimum/maximum full quad size, world units before sizeCurve |
+| startSize | Random minimum/maximum full quad size, world units before the lifetime `size` binding |
 | startRotation / angularSpeed | Random min/max degrees and degrees/second |
 | seed / setSeed(seed) | Scene-local deterministic RNG; no shared gameplay RNG mutation |
 
@@ -52,7 +52,7 @@ nonuniform ellipsoid's surface sampling is not uniform by final surface area.
 World births transform position/velocity once and stay behind when the support moves.
 Local particles continue to follow support movement/rotation/scale. Changing space
 only affects later births. Birth speed/shape inherit emitter scale; quad size remains
-world-sized. Live colors, curves, forces and appearance settings affect existing particles.
+world-sized. Live lifetime bindings, forces and appearance settings affect existing particles.
 
 ## Forces and attraction
 
@@ -75,10 +75,21 @@ This model is a controllable visual force, not gravitational N-body simulation.
 
 ## Appearance and rendering
 
-startColor / midColor / endColor are RGB 0..1; transparencyCurve and sizeCurve each
-contain values at normalized ages {0, .5, 1}. Segments use linear interpolation.
-Transparency multiplies sprite alpha; sizeCurve multiplies sampled startSize.
-Texture points to a supported image resource. Pixel uses existing independent filter
+How a particle changes with age is authored on the emitter's `lifetimeRamp` (a child Ramp
+node named `LifetimeRamp`), through `lifetimeBindings` at creation or `emitter.lifetimeRamp.bindings`
+later. Each binding is a list of `{ time = 0..1, value = ... }` points over the normalized age of
+the particle, interpolated linearly:
+
+| Binding | Value | Effect |
+| --- | --- | --- |
+| `size` | number | Multiplies the sampled `startSize` (default 1 → 1.5 → 0) |
+| `transparency` | 0..1 | 0 is opaque, 1 invisible; multiplies the sprite alpha (default 0 → 0.2 → 1) |
+| `color` | `{ r, g, b }` 0..1 | Tints the sprite (default white) |
+| `rotation` | degrees | Added to the particle's spin (default 0) |
+
+A binding you leave out keeps its default. These values are not inspector properties of the
+emitter: edit them on the LifetimeRamp child (see [Ramp and Tween](../animation/rampTween.md)).
+`texture` points to a supported image resource. `pixelate` uses existing independent filter
 variants, so changing one emitter does not change other users of the image.
 
 atlasEnabled uses atlasGrid {columns, rows}, row-major frames from the top left,
@@ -133,8 +144,8 @@ its mesh. Scene teardown releases textures/shaders through the existing resource
 
 The Particle Laboratory includes compact collapsible controls and direct Workspace
 inspection. Every setting is described by the shared property schema; conditional
-settings preserve their values when hidden. Numeric range/curve fields show Min/Max
-or Start/50%/End labels. Invalid edited settings are rejected with previous values retained.
+settings preserve their values when hidden. Numeric range fields show Min/Max
+labels. Invalid edited settings are rejected with previous values retained.
 
 The renderer uses dynamic Mesh vertex updates (`Mesh:setVertices`) and draw ranges (`Mesh:setDrawRange`).
 

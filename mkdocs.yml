@@ -231,6 +231,7 @@ nav:
       - '3D physics': reference/nodes/physics3d.md
       - 'UI nodes': reference/nodes/ui.md
       - 'Plugin nodes': reference/nodes/plugins.md
+      - 'Node signals': reference/nodes/signals.md
     - 'API reference':
       - 'katsa API reference': reference/api/README.md
       - 'katsa.app': reference/api/app.md

@@ -198,7 +198,7 @@ Methods:
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 11, Node reference · page 3 of 13
+**Katsa book** · chapter 11, Node reference · page 3 of 14
 
 [← Core nodes](core.md) · [Contents](../../book/README.md) · [Rendering nodes →](rendering.md)
 <!-- /book:nav -->

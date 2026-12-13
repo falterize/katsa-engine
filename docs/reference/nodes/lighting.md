@@ -76,7 +76,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 11, Node reference · page 5 of 13
+**Katsa book** · chapter 11, Node reference · page 5 of 14
 
 [← Rendering nodes](rendering.md) · [Contents](../../book/README.md) · [Particles and ribbons →](effects.md)
 <!-- /book:nav -->

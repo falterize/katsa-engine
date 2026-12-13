@@ -367,7 +367,7 @@ Methods:
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 11, Node reference · page 13 of 13
+**Katsa book** · chapter 11, Node reference · page 13 of 14
 
-[← UI nodes](ui.md) · [Contents](../../book/README.md) · [katsa API reference →](../api/README.md)
+[← UI nodes](ui.md) · [Contents](../../book/README.md) · [Node signals →](signals.md)
 <!-- /book:nav -->

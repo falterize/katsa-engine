@@ -56,5 +56,5 @@ Modules load lazily: `katsa.graphics` is required the first time you touch it.
 ---
 **Katsa book** · chapter 12, API reference · page 1 of 25
 
-[← Plugin nodes](../nodes/plugins.md) · [Contents](../../book/README.md) · [katsa.app →](app.md)
+[← Node signals](../nodes/signals.md) · [Contents](../../book/README.md) · [katsa.app →](app.md)
 <!-- /book:nav -->

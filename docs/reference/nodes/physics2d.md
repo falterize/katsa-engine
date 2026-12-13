@@ -219,7 +219,7 @@ Properties: see [Constraint2D](#constraint2d); the inspector shows the ones that
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 11, Node reference · page 10 of 13
+**Katsa book** · chapter 11, Node reference · page 10 of 14
 
 [← Interaction](interaction.md) · [Contents](../../book/README.md) · [3D physics →](physics3d.md)
 <!-- /book:nav -->

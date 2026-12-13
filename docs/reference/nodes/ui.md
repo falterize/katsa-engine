@@ -374,7 +374,7 @@ Methods:
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 11, Node reference · page 12 of 13
+**Katsa book** · chapter 11, Node reference · page 12 of 14
 
 [← 3D physics](physics3d.md) · [Contents](../../book/README.md) · [Plugin nodes →](plugins.md)
 <!-- /book:nav -->

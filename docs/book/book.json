@@ -233,7 +233,8 @@
         "docs/reference/nodes/physics2d.md",
         "docs/reference/nodes/physics3d.md",
         "docs/reference/nodes/ui.md",
-        "docs/reference/nodes/plugins.md"
+        "docs/reference/nodes/plugins.md",
+        "docs/reference/nodes/signals.md"
       ]
     },
     {

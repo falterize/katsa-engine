@@ -179,7 +179,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `speed` | table | `{5, 15}` | — | Local units per second: Min / Max at birth. |
 | `spread` | number | `25` | — | Cone half-angle in degrees, 0 to 180. |
 | `startRotation` | table | `{0, 360}` | — | Minimum and maximum starting rotation in degrees. |
-| `startSize` | table | `{4, 8}` | — | Full quad width/height in world units at birth, before sizeCurve. |
+| `startSize` | table | `{4, 8}` | — | Full quad width/height in world units at birth, before the lifetime `size` binding. |
 | `supportStatus` | string | `Ready` | — | Read-only text telling whether the current hardware can do this. |
 | `surfaceOnly` | boolean | `false` | — | Emit only from the surface of the emitter shape. *Shown when `shape` is one of `Box`, `Sphere`, `Disc`, `Cylinder`.* |
 | `texture` | string | `assets/textures/engine/particles/soft.png` | — | Path of the particle texture. |
@@ -263,7 +263,7 @@ Methods:
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 11, Node reference · page 6 of 13
+**Katsa book** · chapter 11, Node reference · page 6 of 14
 
 [← Lighting and environment](lighting.md) · [Contents](../../book/README.md) · [Animation →](animation.md)
 <!-- /book:nav -->

@@ -235,7 +235,7 @@ Methods:
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 11, Node reference · page 2 of 13
+**Katsa book** · chapter 11, Node reference · page 2 of 14
 
 [← Node reference](README.md) · [Contents](../../book/README.md) · [Spatial nodes and cameras →](spatial.md)
 <!-- /book:nav -->
