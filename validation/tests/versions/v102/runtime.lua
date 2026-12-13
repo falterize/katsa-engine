@@ -174,7 +174,7 @@ local function extra(test)
     end
     r.forceGeneralShader = false
     local conf = { window = {}, modules = {} }
-    katsa.conf(conf)
+    require('source.katsa.host.windowConfig').apply(conf, { identity = 'test' })
     test:check(conf.window.vsync == 0, 'Normal startup disables VSync')
 end
 
