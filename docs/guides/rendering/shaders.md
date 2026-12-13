@@ -566,7 +566,7 @@ assets/shaders/engine/
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 4, Rendering · page 4 of 9
+**Katsa book** · chapter 4, Rendering · page 5 of 10
 
-[← Lighting, shadows and the environment](lighting.md) · [Contents](../../book/README.md) · [SurfaceUI and Decal →](surfaces.md)
+[← Sky, fog and tone mapping](environment.md) · [Contents](../../book/README.md) · [SurfaceUI and Decal →](surfaces.md)
 <!-- /book:nav -->

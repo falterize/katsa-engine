@@ -140,7 +140,7 @@ mesh:setWorldTransform({ position = point, rotation = { 0, 0, 0 }, scale = { 2, 
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 2, Scenes and nodes · page 7 of 13
+**Katsa book** · chapter 2, Scenes and nodes · page 8 of 14
 
 [← Node classes and naming](classSystem.md) · [Contents](../../book/README.md) · [Scenes as prefabs →](prefabs.md)
 <!-- /book:nav -->

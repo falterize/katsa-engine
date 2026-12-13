@@ -105,7 +105,7 @@ world:create('Beam3D', {
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 4, Rendering · page 7 of 9
+**Katsa book** · chapter 4, Rendering · page 8 of 10
 
 [← Post-processing](postProcessing.md) · [Contents](../../book/README.md) · [Level of detail: LODGroup →](lod.md)
 <!-- /book:nav -->

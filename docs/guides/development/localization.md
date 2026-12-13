@@ -39,7 +39,7 @@ Example scene: `localizationLab`. Tests: `validation/tests/versions/v108_7/local
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 2, Scenes and nodes · page 13 of 13
+**Katsa book** · chapter 2, Scenes and nodes · page 14 of 14
 
 [← Save data](saveData.md) · [Contents](../../book/README.md) · [Responsive UI →](../ui/uiLayout.md)
 <!-- /book:nav -->

@@ -141,7 +141,7 @@ changes; a stable blend submits no composition draws. Keep the cost in mind:
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 4, Rendering · page 5 of 9
+**Katsa book** · chapter 4, Rendering · page 6 of 10
 
 [← Shaders](shaders.md) · [Contents](../../book/README.md) · [Post-processing →](postProcessing.md)
 <!-- /book:nav -->

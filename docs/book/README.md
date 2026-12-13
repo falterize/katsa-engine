@@ -27,14 +27,15 @@ How a scene is laid out, how nodes live and how you write your own.
 3. [The frame loop and frame times](../guides/development/frameLoop.md)
 4. [Window focus](../guides/development/focus.md)
 5. [Nodes, hierarchy and lifecycle](../guides/development/nodeLifecycle.md)
-6. [Node classes and naming](../guides/development/classSystem.md)
-7. [Spatial transforms](../guides/development/spatialTransforms.md)
-8. [Scenes as prefabs](../guides/development/prefabs.md)
-9. [Actors and worker threads](../guides/development/actors.md)
-10. [Node authoring and API reference](../guides/development/nodeAuthoring.md)
-11. [Scene data: folders and files](../guides/development/persistence.md)
-12. [Save data](../guides/development/saveData.md)
-13. [Localization](../guides/development/localization.md)
+6. [Worlds and cameras](../guides/development/worlds.md)
+7. [Node classes and naming](../guides/development/classSystem.md)
+8. [Spatial transforms](../guides/development/spatialTransforms.md)
+9. [Scenes as prefabs](../guides/development/prefabs.md)
+10. [Actors and worker threads](../guides/development/actors.md)
+11. [Node authoring and API reference](../guides/development/nodeAuthoring.md)
+12. [Scene data: folders and files](../guides/development/persistence.md)
+13. [Save data](../guides/development/saveData.md)
+14. [Localization](../guides/development/localization.md)
 
 ## 3. User interface
 
@@ -58,12 +59,13 @@ Cameras, lights, shadows, shaders, surfaces and render quality.
 1. [Render quality](../guides/rendering/renderQuality.md)
 2. [Camera3D projection](../guides/rendering/camera3D.md)
 3. [Lighting, shadows and the environment](../guides/rendering/lighting.md)
-4. [Shaders](../guides/rendering/shaders.md)
-5. [SurfaceUI and Decal](../guides/rendering/surfaces.md)
-6. [Post-processing](../guides/rendering/postProcessing.md)
-7. [Beam3D and Trail3D](../guides/rendering/ribbons.md)
-8. [Level of detail: LODGroup](../guides/rendering/lod.md)
-9. [Instancing](../guides/rendering/instancing.md)
+4. [Sky, fog and tone mapping](../guides/rendering/environment.md)
+5. [Shaders](../guides/rendering/shaders.md)
+6. [SurfaceUI and Decal](../guides/rendering/surfaces.md)
+7. [Post-processing](../guides/rendering/postProcessing.md)
+8. [Beam3D and Trail3D](../guides/rendering/ribbons.md)
+9. [Level of detail: LODGroup](../guides/rendering/lod.md)
+10. [Instancing](../guides/rendering/instancing.md)
 
 ## 5. Models and animation
 

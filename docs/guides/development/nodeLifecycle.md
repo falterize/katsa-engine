@@ -99,7 +99,7 @@ local other = vehicle:clone(nil, spawnFolder) -- same properties, different pare
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 2, Scenes and nodes · page 5 of 13
+**Katsa book** · chapter 2, Scenes and nodes · page 5 of 14
 
-[← Window focus](focus.md) · [Contents](../../book/README.md) · [Node classes and naming →](classSystem.md)
+[← Window focus](focus.md) · [Contents](../../book/README.md) · [Worlds and cameras →](worlds.md)
 <!-- /book:nav -->

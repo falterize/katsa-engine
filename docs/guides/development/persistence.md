@@ -200,7 +200,7 @@ not delete that directory. See [save data](saveData.md) and [new games](newGame.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 2, Scenes and nodes · page 11 of 13
+**Katsa book** · chapter 2, Scenes and nodes · page 12 of 14
 
 [← Node authoring and API reference](nodeAuthoring.md) · [Contents](../../book/README.md) · [Save data →](saveData.md)
 <!-- /book:nav -->

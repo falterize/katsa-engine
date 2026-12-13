@@ -78,17 +78,17 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 
 Methods:
 
-- `Camera3D.checkFov(fov)`
-- `Camera3D:getLookRotation()`
-- `Camera3D:isOrthographic()`
-- `Camera3D:look(dx, dy, sensitivity)`
-- `Camera3D:move(x, z, y, dt, speed, verticalSpeed)`
+- `Camera3D:checkFov(fov)` — Raises an error unless fov is a number between 0 and 180 degrees (exclusive).
+- `Camera3D:getLookRotation()` — Returns the pitch, yaw and roll {x, y, 0} in degrees of the direction the camera looks.
+- `Camera3D:isOrthographic()` — Returns true when projectionMode is 'Orthographic'.
+- `Camera3D:look(dx, dy, sensitivity)` — Turns the camera by mouse deltas: dx changes yaw, dy pitch (clamped to pitchLimit when set), both scaled by sensitivity degrees per unit.
+- `Camera3D:move(x, z, y, dt, speed, verticalSpeed)` — Flies the camera for dt seconds: x strafes, z moves along the heading and y rises, relative to the current yaw; speed is units per second (verticalSpeed defaults to speed).
 - `Camera3D:pixelsPerUnitAt(depth)` — Screen pixels covered by one world unit at view depth z.
-- `Camera3D:project(p)`
+- `Camera3D:project(p)` — Projects a world point {x, y, z} to screen x, y and the view depth z; returns nothing when the point is behind the near plane or beyond the far plane. Needs a prior `update`.
 - `Camera3D:screenRay(x, y, origin, direction)` — World-space ray through a screen pixel. Perspective rays start at the eye; orthographic rays start on the near-parallel plane through the eye and share the forward direction. Fills and returns the optional out tables to keep picking allocation-free.
-- `Camera3D:update(width, height)`
+- `Camera3D:update(width, height)` — Rebuilds the view and projection for a render target of width x height pixels, only when the pose or a lens property changed since the last call.
 - `Camera3D:viewToScreen(x, y, z)` — Screen position of a view-space point; the caller handles near-plane clipping.
-- `Camera3D:visible(position, radius)`
+- `Camera3D:visible(position, radius)` — Returns true when a sphere (world position and radius) may be inside the view frustum.
 - `Camera3D:zoomBy(steps)` — Multiplies zoom by 1.1 per step (positive steps zoom in), clamped to a usable range.
 
 ### Node2D

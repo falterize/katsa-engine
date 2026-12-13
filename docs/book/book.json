@@ -24,6 +24,7 @@
         "docs/guides/development/frameLoop.md",
         "docs/guides/development/focus.md",
         "docs/guides/development/nodeLifecycle.md",
+        "docs/guides/development/worlds.md",
         "docs/guides/development/classSystem.md",
         "docs/guides/development/spatialTransforms.md",
         "docs/guides/development/prefabs.md",
@@ -71,6 +72,7 @@
         "docs/guides/rendering/renderQuality.md",
         "docs/guides/rendering/camera3D.md",
         "docs/guides/rendering/lighting.md",
+        "docs/guides/rendering/environment.md",
         "docs/guides/rendering/shaders.md",
         "docs/guides/rendering/surfaces.md",
         "docs/guides/rendering/postProcessing.md",
@@ -81,7 +83,7 @@
       "groups": [
         {
           "title": "Cameras and lighting",
-          "count": 3
+          "count": 4
         },
         {
           "title": "Shaders and effects",

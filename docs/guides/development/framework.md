@@ -70,7 +70,7 @@ as described in [Scene authoring](scenes.md) and the frame in [The frame loop](f
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 2, Scenes and nodes · page 2 of 13
+**Katsa book** · chapter 2, Scenes and nodes · page 2 of 14
 
 [← Scene authoring](scenes.md) · [Contents](../../book/README.md) · [The frame loop and frame times →](frameLoop.md)
 <!-- /book:nav -->

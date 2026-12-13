@@ -59,6 +59,7 @@ function Camera3D.new(settings)
     return Node.adopt(setmetatable(values, Camera3D), settings.className or 'Camera3D')
 end
 
+-- Raises an error unless fov is a number between 0 and 180 degrees (exclusive).
 function Camera3D.checkFov(fov)
     assert(
         type(fov) == 'number' and fov > 0 and fov < 180,
@@ -73,10 +74,13 @@ function Camera3D:zoomBy(steps)
     return self.zoom
 end
 
+-- Returns true when projectionMode is 'Orthographic'.
 function Camera3D:isOrthographic()
     return self.projectionMode == 'Orthographic'
 end
 
+-- Rebuilds the view and projection for a render target of width x height pixels, only when the
+-- pose or a lens property changed since the last call.
 function Camera3D:update(width, height)
     local matrix = self:getRenderWorldMatrix()
     Camera3D.checkFov(self.fov)
@@ -171,6 +175,8 @@ function Camera3D:update(width, height)
     state[11] = self.zoom
 end
 
+-- Projects a world point {x, y, z} to screen x, y and the view depth z; returns nothing when the
+-- point is behind the near plane or beyond the far plane. Needs a prior `update`.
 function Camera3D:project(p)
     local x, y, z = M.transform(self.view, p[1], p[2], p[3])
     if z < self.nearClip or z > self.far then
@@ -225,11 +231,13 @@ function Camera3D:screenRay(x, y, origin, direction)
     return origin, direction
 end
 
+-- Returns true when a sphere (world position and radius) may be inside the view frustum.
 function Camera3D:visible(position, radius)
     self._visibilityState = Frustum.capture(self, self._visibilityState)
     return Frustum.visible(self._visibilityState, position, radius)
 end
 
+-- Returns the pitch, yaw and roll {x, y, 0} in degrees of the direction the camera looks.
 function Camera3D:getLookRotation()
     self:update(self.width or 640, self.height or 360)
     return {
@@ -239,6 +247,8 @@ function Camera3D:getLookRotation()
     }
 end
 
+-- Turns the camera by mouse deltas: dx changes yaw, dy pitch (clamped to pitchLimit when set),
+-- both scaled by sensitivity degrees per unit.
 function Camera3D:look(dx, dy, sensitivity)
     self.rotation[2] = self.rotation[2] + dx * sensitivity
     self.rotation[1] = self.rotation[1] - dy * sensitivity
@@ -247,6 +257,8 @@ function Camera3D:look(dx, dy, sensitivity)
     end
 end
 
+-- Flies the camera for dt seconds: x strafes, z moves along the heading and y rises, relative to
+-- the current yaw; speed is units per second (verticalSpeed defaults to speed).
 function Camera3D:move(x, z, y, dt, speed, verticalSpeed)
     local yaw = math.rad(self.rotation[2])
     local n = math.max(1, math.sqrt(x * x + z * z))

@@ -125,7 +125,7 @@ is visible. Do not change game state in `draw`.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 2, Scenes and nodes · page 3 of 13
+**Katsa book** · chapter 2, Scenes and nodes · page 3 of 14
 
 [← The scene manager and the host](framework.md) · [Contents](../../book/README.md) · [Window focus →](focus.md)
 <!-- /book:nav -->

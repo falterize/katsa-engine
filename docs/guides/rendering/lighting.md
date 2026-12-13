@@ -78,7 +78,7 @@ Each World3D owns its settings. In the Workspace they appear under `World3D > En
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 4, Rendering · page 3 of 9
+**Katsa book** · chapter 4, Rendering · page 3 of 10
 
-[← Camera3D projection](camera3D.md) · [Contents](../../book/README.md) · [Shaders →](shaders.md)
+[← Camera3D projection](camera3D.md) · [Contents](../../book/README.md) · [Sky, fog and tone mapping →](environment.md)
 <!-- /book:nav -->
