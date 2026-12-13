@@ -235,6 +235,15 @@ function Drawing.install(UI)
         g.pop()
     end
 
+    local function escapesClip(node)
+        for _, child in ipairs(node.children) do
+            if rawget(child, 'clipMode') == 'Ignore' or escapesClip(child) then
+                return true
+            end
+        end
+        return false
+    end
+
     function UI:drawNode(n, x, y)
         if
             not n:isA('UINode')
@@ -250,13 +259,12 @@ function Drawing.install(UI)
         if clip and (clip[3] <= clip[1] or clip[4] <= clip[2]) then
             return
         end
-        -- Rounded nodes stencil their complete subtree to their own rectangle.
-        -- Reject scrolled-out rows before creating masks, binding fonts or drawing
-        -- backgrounds. Unclipped containers may have visible overflow children.
+        -- Reject nodes outside the clip window they inherit (scrolled-out rows) before creating
+        -- masks, binding fonts or drawing backgrounds. A subtree that holds a `clipMode = 'Ignore'`
+        -- node can still reach pixels outside the window, so it is drawn.
         local inheritedClip = n._clip
         if
-            n._rounded
-            and inheritedClip
+            inheritedClip
             and not n.material
             and not katsa.graphics.getShader()
             and (
@@ -265,6 +273,7 @@ function Drawing.install(UI)
                 or n._x + n._width <= inheritedClip[1]
                 or n._y + n._height <= inheritedClip[2]
             )
+            and not escapesClip(n)
         then
             return
         end

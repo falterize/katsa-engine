@@ -22,7 +22,7 @@ function T:draw()
     for _, size in ipairs({ { 896, 414 }, { 414, 896 }, { 640, 360 } }) do
         katsa.window.setMode(size[1], size[2], { vsync = 0, stencil = 8, depth = 24 })
         menu:resize(unpack(size))
-        local chooser = menu.categoryChooser
+        local chooser = menu.state.tagChooser
         chooser.visible = true
         menu.root:find('World3D/World2D'):scrollBy(chooser, 10000)
         menu.root:find('World3D/World2D'):layout()
@@ -31,14 +31,15 @@ function T:draw()
         local ui = menu.root:find('World3D/World2D')
         self:check(
             y <= ui.height and chooser._y + chooser._height <= ui.height,
-            'Category viewport and last row fit ' .. size[1] .. 'x' .. size[2]
+            'Tag viewport and last row fit ' .. size[1] .. 'x' .. size[2]
         )
         self:check(
             ui:hit(x * ui.scale + ui.offsetX, y * ui.scale + ui.offsetY) == last,
-            'Last category remains tappable after rotation'
+            'Last tag remains tappable after rotation'
         )
         last:click()
-        self:check(menu.category == 'Legacy', 'Last category selects the matching scene')
+        self:check(next(menu.state.selectedTags) ~= nil, 'Last tag selects the matching scenes')
+        menu.state.setTags({})
     end
     katsa.window.setMode(640, 360, { vsync = 0, depth = 24, stencil = 8 })
     local s = self.manager:switch(require('game.runtime.application').new, 'combined')
@@ -78,9 +79,15 @@ function T:draw()
     for i = 1, 20 do
         draw()
     end
+    -- The controls live in a collapsible window; a hidden ancestor cancels the press.
+    local ancestor = s.stressMotion.panel
+    while ancestor and ancestor.visible ~= nil do
+        ancestor.visible = true
+        ancestor = ancestor.parent
+    end
     s.stressMotion.cubeButton:click()
     local y = cube.position[2]
-    s.stressMotion:update(0.1)
+    s.stressMotion:update3D(0.1)
     draw()
     self:check(
         cube.position[2] ~= y and not r.stats.frameReused and r.stats.updatedMeshes == 1,
@@ -89,7 +96,7 @@ function T:draw()
     s.stressMotion.cubeButton:click()
     s.stressMotion.lightButton:click()
     local x = w.lights[1].position[1]
-    s.stressMotion:update(0.1)
+    s.stressMotion:update3D(0.1)
     draw()
     self:check(
         w.lights[1].position[1] ~= x and not r.stats.frameReused and r.stats.updatedMeshes == 0,
@@ -107,13 +114,18 @@ function T:draw()
     surface.color[1] = 0.25
     draw()
     self:check(r.stats.updatedMeshes == 1, 'In-place material edits refresh their mesh')
-    s.objectEffect.enabled = true
+    local objectEffect = w:create('Shader3D', {
+        name = 'Wave3D',
+        shaderPath = 'game/runtime/shaders/wave3D.glsl',
+        animated = true,
+        uniforms = { waveAmplitude = 0.12, glowColor = { 0.1, 0.7, 1 } },
+    }, cube)
     draw()
     self:check(
         cube._preparedMesh and not r.stats.frameReused,
         'Custom shader keeps the full rendering path'
     )
-    s.objectEffect.enabled = false
+    objectEffect:destroy()
     draw()
     self:check(r.stats.updatedMeshes == 401, 'Leaving a dynamic path refreshes mesh snapshots')
     local off = w:create(
@@ -132,10 +144,13 @@ function T:draw()
         not off._appearancePending and off._surfaceAppearance,
         'Returning mesh resolves its appearance immediately'
     )
-    local target = s.root:find('World3D/World2D'):create('ScrollFrame', 
-        { position = { 0, 0, 0, 0 }, size = { 0, 30, 0, 30 } },
-        s.root:find('World3D/World2D').content
-    )
+    local target = s.root
+        :find('World3D/World2D')
+        :create(
+            'ScrollFrame',
+            { position = { 0, 0, 0, 0 }, size = { 0, 30, 0, 30 } },
+            s.root:find('World3D/World2D').content
+        )
     local nested = s.root
         :find('World3D/World2D')
         :create('ScrollFrame', { position = { 0, 0, 0, 100 }, size = { 0, 30, 0, 30 } }, target)
