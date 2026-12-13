@@ -60,7 +60,55 @@ local function runExample(block)
     return not ok and tostring(message) or nil
 end
 
+local function exists(path)
+    local handle = io.open(path, 'rb')
+    if handle then
+        handle:close()
+        return true
+    end
+    return false
+end
+
+-- Resolves 'folder/a/../b.md' to a path without dot segments.
+local function normalise(path)
+    local parts = {}
+    for part in path:gmatch('[^/]+') do
+        if part == '..' then
+            parts[#parts] = nil
+        elseif part ~= '.' then
+            parts[#parts + 1] = part
+        end
+    end
+    return table.concat(parts, '/')
+end
+
+-- Relative links of the English pages to a Markdown page that does not exist, as
+-- 'page -> target' strings. Anchors, web links and links to other file kinds are not checked.
+function Module.brokenLinks()
+    local broken = {}
+    local handle = io.popen("find docs -name '*.md' -not -path 'docs/translations/*' | sort")
+    for path in handle:lines() do
+        local folder = path:match('^(.*)/[^/]+$')
+        local text = io.open(path, 'rb'):read('*a')
+        for target in text:gmatch('%]%(([^)#%s]+%.md)[^)]*%)') do
+            if not target:match('^%a+:') and target:sub(1, 1) ~= '/' then
+                if not exists(normalise(folder .. '/' .. target)) then
+                    broken[#broken + 1] = path .. ' -> ' .. target
+                end
+            end
+        end
+    end
+    handle:close()
+    return broken
+end
+
 function Module.run(self)
+    local broken = Module.brokenLinks()
+    self:check(
+        #broken == 0,
+        'Every relative link of the English docs resolves: '
+            .. table.concat(broken, '; ', 1, math.min(#broken, 10))
+    )
     local failures, total, ran = {}, 0, 0
     for _, path in ipairs(files()) do
         for _, block in ipairs(Module.blocks(path)) do

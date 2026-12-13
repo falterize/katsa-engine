@@ -194,9 +194,7 @@ python tools/project/createProject.py ../MyGame-v2 --name my-game --identity my-
 ```
 
 Shared categories are shared within the same application's identity and OS user,
-not across unrelated games or cloud accounts. The former independent Starter's
-files remain in `katsa-starter-game`; removing its duplicate project directory did
-not delete that directory. See [save data](saveData.md) and [new games](newGame.md).
+not across unrelated games or cloud accounts. See [save data](saveData.md) and [new games](newGame.md).
 
 <!-- book:nav -->
 ---

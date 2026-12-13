@@ -1,8 +1,7 @@
 # Sound nodes
 
-World3D.audio must be assigned before creating these nodes. Game.load already
-assigns the scene Audio scope; creating an independent World3D requires doing so
-explicitly. Audio:update drives a flat sound/effect index, not the Workspace tree.
+The scene host assigns its Audio scope to the scene's worlds. An independent World3D needs `world.audio`
+assigned before these nodes are created. Audio:update drives a flat sound/effect index, not the Workspace tree.
 
 ```lua
 local music = world:create('SoundGroup', {

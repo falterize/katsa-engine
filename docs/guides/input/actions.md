@@ -65,7 +65,7 @@ multitouch and suspension remain to be checked on Android.
 
 Collection scenes share the common input layer: a joystick at the bottom-left and a camera drag area.
 A scene's own widgets win a touch over the joystick, so after the second frame the scene runtime
-moves the joystick to the nearest spot no widget covers (`Game:clearJoystickSpot`). Scenes whose UI
+moves the joystick to the nearest spot no widget covers (`TouchControls:clearJoystickSpot` in the examples' runtime). Scenes whose UI
 fills the whole bottom area (galleries, viewport demos) hide it instead. `validation/tests/versions/v108_4/mobileControls.lua`
 presses the joystick in every catalog scene.
 
