@@ -82,7 +82,7 @@ function T:update()
             'Both light-mask halves are exact'
         )
         local mesh = scene.world.objects[2]
-        local surface = mesh._surfaceAppearance
+        local surface = mesh:find({ className = 'SurfaceAppearance3D' })
         surface.normalMap = 'stone'
         self:equivalent(scene, 'Adding a normal map switches variant without changing output')
         surface.normalMap = ''

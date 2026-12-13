@@ -284,6 +284,7 @@ function Compositor.apply(ui, node, region)
     if x2 <= x or y2 <= y then
         return
     end
+    g.flushBatch()
     local snapshot = canvas(ui, '_postSnapshot', w, h, scene:getDPIScale())
     g.push('all')
     g.setCanvas(snapshot)

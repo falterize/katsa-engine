@@ -163,9 +163,11 @@ function T:update()
             physicsScene:update(1 / 60)
         end
         self:check(rolling.position[3] > startZ + 1, 'Objects roll down the inclined physical ramp')
-        for _, body in ipairs(physicsScene.physics.bodies) do
-            for _, v in ipairs(body.node.position:toArray()) do
-                assert(v == v and math.abs(v) < 100000, 'Unstable body pose')
+        for _, node in ipairs(physicsScene.root:getDescendants()) do
+            if node.className == 'Body3D' then
+                for _, v in ipairs(node.position:toArray()) do
+                    assert(v == v and math.abs(v) < 100000, 'Unstable body pose')
+                end
             end
         end
         self:check(true, 'Constraint showcase remains finite during two seconds of simulation')

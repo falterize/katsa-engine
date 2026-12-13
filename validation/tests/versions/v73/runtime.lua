@@ -32,6 +32,14 @@ function T:update()
         r:draw(w, c, clock, true)
     end
 
+    -- The sun is the world's DirectionalLight3D node(s).
+    local sun
+    local function setSun(enabled)
+        sun = sun or w:create('DirectionalLight3D', { name = 'TestSun', castShadow = true })
+        sun.enabled = enabled
+        sun.castShadow = true
+    end
+
     local function settle()
         for i = 1, 50 do
             draw()
@@ -143,11 +151,18 @@ function T:update()
     added:destroy()
     fresh('Removing a mesh invalidates frame')
     settle()
-    s.objectEffect.enabled = true
+    local target = w.objects[2]
+    local objectEffect = w:create('Shader3D', {
+        name = 'Wave3D',
+        shaderPath = 'game/runtime/shaders/wave3D.glsl',
+        enabled = true,
+        animated = true,
+        uniforms = { waveAmplitude = 0.12, glowColor = { 0.1, 0.7, 1 } },
+    }, target)
     draw()
     draw()
     self:check(not r.stats.frameReused, 'Animated custom shaders never freeze')
-    s.objectEffect.enabled = false
+    objectEffect:destroy()
     settle()
     w.lights[1].rainbow = true
     draw()
@@ -165,7 +180,7 @@ function T:update()
     fresh('Focus restoration invalidates cached canvases')
     -- Local shadow projections/depth are independent of the main camera.
     w.environment.shadows.enabled = true
-    w.environment.sun.enabled = false
+    setSun(false)
     w.environment.shadows.visibleFacesOnly = false
     w.environment.shadows.softLightLimit = 1
     w.environment.shadows.updateHz = 60
@@ -196,15 +211,24 @@ function T:update()
     self:check(scans > 0, 'Moving a caster resumes shadow dependency scanning')
     self:check(r.shadows.updatedFaces > 0, 'Moving a nearby caster rebuilds affected depth maps')
     r.shadows.cache.scan = old
-    w.environment.sun.enabled = true
-    w.lights[1].castShadow = false
+    -- Local lights compete for the active-light slots; leave the sun alone in the scene.
+    for _, l in ipairs(w.lights) do
+        l.enabled = false
+    end
+    setSun(true)
+    settle()
     r.shadows.nextUpdate = 0
     draw()
-    self:check(r.shadows.sunValid, 'Sun cascades are published')
+    draw()
+    local sunValid = false
+    for _, record in ipairs(r.shadows.assignments) do
+        sunValid = sunValid or (record.kind == 2 and record.valid)
+    end
+    self:check(sunValid, 'Sun cascades are published')
     c.position[1] = c.position[1] + 100
     r.shadows.nextUpdate = katsa.timer.getTime() - 1 / 60
     draw()
-    self:check(r.shadows.updatedSun, 'Camera translation updates dependent sun cascades')
+    self:check(r.shadows.updatedFaces > 0, 'Camera translation updates dependent sun cascades')
     self:check(#self.manager.journal.entries == 0, 'Cached and live paths report no runtime errors')
     print('PASSED ' .. self.count .. ' focused v73 checks')
     katsa.event.quit()
