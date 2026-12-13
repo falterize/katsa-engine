@@ -81,5 +81,5 @@ and cameras can only be tried on real hardware.
 ---
 **Katsa book** · chapter 7, Particles and audio · page 7 of 7
 
-[← SoundManager and AudioListener](audioModules.md) · [Contents](../../book/README.md) · [Scene-owned input actions →](../input/actions.md)
+[← SoundManager and AudioListener](audioModules.md) · [Contents](../../book/README.md) · [InputMap: named actions →](../input/inputMap.md)
 <!-- /book:nav -->

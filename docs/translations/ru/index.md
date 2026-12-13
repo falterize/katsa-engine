@@ -171,8 +171,8 @@ manager:pop()                      -- back to the scene below
 
     Системы частиц и звук.
 
-    [2D- и 3D-частицы](guides/physics/particles2D.md)  
-    [ParticleEmitter3D](guides/particles/api.md)  
+    [3D-частицы: ParticleEmitter3D](guides/particles/api.md)  
+    [2D-частицы и общие настройки](guides/physics/particles2D.md)  
     [Освещение, тени и столкновения частиц](guides/particles/collisionsLighting.md)  
 
 -   :material-gamepad-variant: **Ввод**
@@ -181,8 +181,8 @@ manager:pop()                      -- back to the scene below
 
     Действия, карты ввода и геймпады.
 
-    [Действия ввода, принадлежащие сцене](guides/input/actions.md)  
     [InputMap: именованные действия](guides/input/inputMap.md)  
+    [Действия ввода, принадлежащие сцене](guides/input/actions.md)  
     [Геймпады, вибрация и гироскоп](guides/input/gamepad.md)  
 
 -   :material-lan-connect: **Мультиплеер**

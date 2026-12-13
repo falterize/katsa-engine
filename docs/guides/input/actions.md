@@ -71,7 +71,7 @@ presses the joystick in every catalog scene.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 8, Input · page 1 of 4
+**Katsa book** · chapter 8, Input · page 2 of 4
 
-[← Microphones and webcams (`mediaDevices` plugin)](../audio/mediaDevices.md) · [Contents](../../book/README.md) · [InputMap: named actions →](inputMap.md)
+[← InputMap: named actions](inputMap.md) · [Contents](../../book/README.md) · [Gamepads, vibration and gyro →](gamepad.md)
 <!-- /book:nav -->

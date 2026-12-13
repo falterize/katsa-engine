@@ -49,5 +49,5 @@ false/nil instead of failing.
 ---
 **Katsa book** · chapter 8, Input · page 3 of 4
 
-[← InputMap: named actions](inputMap.md) · [Contents](../../book/README.md) · [Button2D and Button3D →](buttons.md)
+[← Scene-owned input actions](actions.md) · [Contents](../../book/README.md) · [Button2D and Button3D →](buttons.md)
 <!-- /book:nav -->

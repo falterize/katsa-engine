@@ -1,4 +1,4 @@
-# 2D and 3D particles
+# 2D particles and shared settings
 
 ParticleEmitter2D is a Node2D under a screen World2D, a spatial group, Body2D or
 Collider2D. It uses Y-up world coordinates. Its optional adornee must be a Node2D
@@ -95,7 +95,7 @@ space affects new births; existing particles keep the space selected at birth.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 7, Particles and audio · page 1 of 7
+**Katsa book** · chapter 7, Particles and audio · page 2 of 7
 
-[← Reaching the physics of a node](nodeAccess.md) · [Contents](../../book/README.md) · [ParticleEmitter3D →](../particles/api.md)
+[← 3D particles: ParticleEmitter3D](../particles/api.md) · [Contents](../../book/README.md) · [Particle lighting, shadows and collisions →](../particles/collisionsLighting.md)
 <!-- /book:nav -->

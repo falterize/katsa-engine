@@ -184,23 +184,23 @@ nav:
         - 'Уровни столкновений': guides/physics/collisionLevels.md
         - 'Доступ к физике узла': guides/physics/nodeAccess.md
     - 'Частицы и звук':
-      - '2D- и 3D-частицы': guides/physics/particles2D.md
-      - 'ParticleEmitter3D': guides/particles/api.md
+      - '3D-частицы: ParticleEmitter3D': guides/particles/api.md
+      - '2D-частицы и общие настройки': guides/physics/particles2D.md
       - 'Освещение, тени и столкновения частиц': guides/particles/collisionsLighting.md
       - 'Видимость частиц и бюджеты': guides/particles/visibility.md
       - 'Узлы звука': guides/audio/audioNodes.md
       - 'SoundManager и AudioListener': guides/audio/audioModules.md
       - 'Микрофоны и веб-камеры (плагин `mediaDevices`)': guides/audio/mediaDevices.md
     - 'Ввод':
-      - 'Действия ввода, принадлежащие сцене': guides/input/actions.md
       - 'InputMap: именованные действия': guides/input/inputMap.md
+      - 'Действия ввода, принадлежащие сцене': guides/input/actions.md
       - 'Геймпады, вибрация и гироскоп': guides/input/gamepad.md
       - 'Button2D и Button3D': guides/input/buttons.md
     - 'Мультиплеер':
       - 'katsa.net: транспорт': guides/katsa/net.md
       - 'Мультиплеер (сетевой код движка)': guides/development/multiplayer.md
       - 'Репликация узлов': guides/development/replication.md
-      - 'replicationLab': guides/development/replicationLab.md
+      - 'Лаборатория репликации': guides/development/replicationLab.md
       - 'multiplayerCars: сетевая пример-сцена': guides/development/multiplayerCars.md
     - 'Инструменты и работа':
       - 'Редакторы и плагины':

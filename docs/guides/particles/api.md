@@ -1,4 +1,4 @@
-# ParticleEmitter3D
+# 3D particles: ParticleEmitter3D
 
 ```lua
 local support = world:create('Attachment3D', { name = 'Exhaust', position = { 0, 8, 0 } }, vehicle)
@@ -140,7 +140,7 @@ The renderer uses dynamic Mesh vertex updates (`Mesh:setVertices`) and draw rang
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 7, Particles and audio · page 2 of 7
+**Katsa book** · chapter 7, Particles and audio · page 1 of 7
 
-[← 2D and 3D particles](../physics/particles2D.md) · [Contents](../../book/README.md) · [Particle lighting, shadows and collisions →](collisionsLighting.md)
+[← Reaching the physics of a node](../physics/nodeAccess.md) · [Contents](../../book/README.md) · [2D particles and shared settings →](../physics/particles2D.md)
 <!-- /book:nav -->

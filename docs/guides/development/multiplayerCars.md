@@ -143,5 +143,5 @@ after 0.7 s plus a lift). Only falling below the arena (`y < -30`) respawns a ca
 ---
 **Katsa book** · chapter 9, Multiplayer · page 5 of 5
 
-[← replicationLab](replicationLab.md) · [Contents](../../book/README.md) · [Workspace editor →](../editor/workspace.md)
+[← Replication lab](replicationLab.md) · [Contents](../../book/README.md) · [Workspace editor →](../editor/workspace.md)
 <!-- /book:nav -->

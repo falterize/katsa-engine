@@ -171,8 +171,8 @@ manager:pop()                      -- back to the scene below
 
     Particle systems and sound.
 
-    [2D and 3D particles](guides/physics/particles2D.md)  
-    [ParticleEmitter3D](guides/particles/api.md)  
+    [3D particles: ParticleEmitter3D](guides/particles/api.md)  
+    [2D particles and shared settings](guides/physics/particles2D.md)  
     [Particle lighting, shadows and collisions](guides/particles/collisionsLighting.md)  
 
 -   :material-gamepad-variant: **Input**
@@ -181,8 +181,8 @@ manager:pop()                      -- back to the scene below
 
     Actions, input maps and gamepads.
 
-    [Scene-owned input actions](guides/input/actions.md)  
     [InputMap: named actions](guides/input/inputMap.md)  
+    [Scene-owned input actions](guides/input/actions.md)  
     [Gamepads, vibration and gyro](guides/input/gamepad.md)  
 
 -   :material-lan-connect: **Multiplayer**

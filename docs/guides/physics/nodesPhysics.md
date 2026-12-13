@@ -1,5 +1,3 @@
-[Current colliders and constraints](collidersConstraints.md) and [backend adapters](backends.md) describe the physics API.
-
 # Hierarchy, UI and physics
 
 Folder is organizational. Node3D, Mesh3D, Camera3D, Attachment3D, World3D and BillboardUI are spatial classes. Transform inheritance passes through folders. Attachment3D can inherit rotation while excluding a visual parent's scale. Camera3D selection and visibility-layer masks are World3D-owned.

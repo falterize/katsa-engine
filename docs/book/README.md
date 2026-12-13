@@ -100,8 +100,8 @@ Import models, play animations, blend them and solve inverse kinematics.
 
 Particle systems and sound.
 
-1. [2D and 3D particles](../guides/physics/particles2D.md)
-2. [ParticleEmitter3D](../guides/particles/api.md)
+1. [3D particles: ParticleEmitter3D](../guides/particles/api.md)
+2. [2D particles and shared settings](../guides/physics/particles2D.md)
 3. [Particle lighting, shadows and collisions](../guides/particles/collisionsLighting.md)
 4. [Particle visibility and budgets](../guides/particles/visibility.md)
 5. [Sound nodes](../guides/audio/audioNodes.md)
@@ -112,8 +112,8 @@ Particle systems and sound.
 
 Actions, input maps and gamepads.
 
-1. [Scene-owned input actions](../guides/input/actions.md)
-2. [InputMap: named actions](../guides/input/inputMap.md)
+1. [InputMap: named actions](../guides/input/inputMap.md)
+2. [Scene-owned input actions](../guides/input/actions.md)
 3. [Gamepads, vibration and gyro](../guides/input/gamepad.md)
 4. [Button2D and Button3D](../guides/input/buttons.md)
 
@@ -124,7 +124,7 @@ The network layer, replication and a complete sample.
 1. [katsa.net: transport](../guides/katsa/net.md)
 2. [Multiplayer (engine networking)](../guides/development/multiplayer.md)
 3. [Node replication](../guides/development/replication.md)
-4. [replicationLab](../guides/development/replicationLab.md)
+4. [Replication lab](../guides/development/replicationLab.md)
 5. [multiplayerCars: the networked sample scene](../guides/development/multiplayerCars.md)
 
 ## 10. Tools and workflow

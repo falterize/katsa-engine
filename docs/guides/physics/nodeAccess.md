@@ -151,5 +151,5 @@ updates, unit conversion and interpolation. Prefer `node.physics`.
 ---
 **Katsa book** · chapter 6, Physics · page 8 of 8
 
-[← Collision levels](collisionLevels.md) · [Contents](../../book/README.md) · [2D and 3D particles →](particles2D.md)
+[← Collision levels](collisionLevels.md) · [Contents](../../book/README.md) · [3D particles: ParticleEmitter3D →](../particles/api.md)
 <!-- /book:nav -->

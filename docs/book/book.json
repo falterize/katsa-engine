@@ -154,8 +154,8 @@
       "title": "Particles and audio",
       "about": "Particle systems and sound.",
       "pages": [
-        "docs/guides/physics/particles2D.md",
         "docs/guides/particles/api.md",
+        "docs/guides/physics/particles2D.md",
         "docs/guides/particles/collisionsLighting.md",
         "docs/guides/particles/visibility.md",
         "docs/guides/audio/audioNodes.md",
@@ -167,8 +167,8 @@
       "title": "Input",
       "about": "Actions, input maps and gamepads.",
       "pages": [
-        "docs/guides/input/actions.md",
         "docs/guides/input/inputMap.md",
+        "docs/guides/input/actions.md",
         "docs/guides/input/gamepad.md",
         "docs/guides/input/buttons.md"
       ]

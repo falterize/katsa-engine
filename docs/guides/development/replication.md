@@ -48,5 +48,5 @@ Example: the `replicationLab` scene (`docs/guides/development/replicationLab.md`
 ---
 **Katsa book** · chapter 9, Multiplayer · page 3 of 5
 
-[← Multiplayer (engine networking)](multiplayer.md) · [Contents](../../book/README.md) · [replicationLab →](replicationLab.md)
+[← Multiplayer (engine networking)](multiplayer.md) · [Contents](../../book/README.md) · [Replication lab →](replicationLab.md)
 <!-- /book:nav -->

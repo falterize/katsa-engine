@@ -1,4 +1,4 @@
-# ParticleEmitter3D
+# 3D-частицы: ParticleEmitter3D
 
 ```lua
 local support = world:create('Attachment3D', { name = 'Exhaust', position = { 0, 8, 0 } }, vehicle)

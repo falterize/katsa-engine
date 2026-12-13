@@ -216,7 +216,7 @@ editor for the map.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 8, Input · page 2 of 4
+**Katsa book** · chapter 8, Input · page 1 of 4
 
-[← Scene-owned input actions](actions.md) · [Contents](../../book/README.md) · [Gamepads, vibration and gyro →](gamepad.md)
+[← Microphones and webcams (`mediaDevices` plugin)](../audio/mediaDevices.md) · [Contents](../../book/README.md) · [Scene-owned input actions →](actions.md)
 <!-- /book:nav -->

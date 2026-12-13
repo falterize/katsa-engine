@@ -1,4 +1,4 @@
-# replicationLab
+# Replication lab
 
 Example of node replication: rounds, teleporting, nicknames and chat on a hosted server.
 

@@ -181,23 +181,23 @@ nav:
         - 'Collision levels': guides/physics/collisionLevels.md
         - 'Reaching the physics of a node': guides/physics/nodeAccess.md
     - 'Particles and audio':
-      - '2D and 3D particles': guides/physics/particles2D.md
-      - 'ParticleEmitter3D': guides/particles/api.md
+      - '3D particles: ParticleEmitter3D': guides/particles/api.md
+      - '2D particles and shared settings': guides/physics/particles2D.md
       - 'Particle lighting, shadows and collisions': guides/particles/collisionsLighting.md
       - 'Particle visibility and budgets': guides/particles/visibility.md
       - 'Sound nodes': guides/audio/audioNodes.md
       - 'SoundManager and AudioListener': guides/audio/audioModules.md
       - 'Microphones and webcams (`mediaDevices` plugin)': guides/audio/mediaDevices.md
     - 'Input':
-      - 'Scene-owned input actions': guides/input/actions.md
       - 'InputMap: named actions': guides/input/inputMap.md
+      - 'Scene-owned input actions': guides/input/actions.md
       - 'Gamepads, vibration and gyro': guides/input/gamepad.md
       - 'Button2D and Button3D': guides/input/buttons.md
     - 'Multiplayer':
       - 'katsa.net: transport': guides/katsa/net.md
       - 'Multiplayer (engine networking)': guides/development/multiplayer.md
       - 'Node replication': guides/development/replication.md
-      - 'replicationLab': guides/development/replicationLab.md
+      - 'Replication lab': guides/development/replicationLab.md
       - 'multiplayerCars: the networked sample scene': guides/development/multiplayerCars.md
     - 'Tools and workflow':
       - 'Editors and plugins':
