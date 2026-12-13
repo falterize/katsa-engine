@@ -78,8 +78,13 @@ local function mixer(test)
                 scale = { 1, 2, 1 },
             },
         }
-        local animator =
-            { tracks = {}, poseRate = 60, model = { nodes = { node }, update = function() end } }
+        local animator = {
+            tracks = {},
+            controllers = {},
+            modifiers = {},
+            poseRate = 60,
+            model = { nodes = { node }, update = function() end },
+        }
         for i = 1, count do
             local lookup = {}
             if i % 2 == 0 then
@@ -161,6 +166,7 @@ local function lights(test)
                 range = 180,
                 radius = 30,
                 brightness = 2,
+                fogClearing = 0,
                 rainbow = i % 2 == 0,
                 enabled = true,
                 isVisible = function(self)

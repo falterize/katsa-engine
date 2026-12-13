@@ -123,6 +123,7 @@ local function extra(test)
         'Attached VertexColor alpha retains the full material path'
     )
     e.render.depthPrepass = false
+    capture(false):release() -- the first frame after a pass change still settles
     a = capture(false)
     test:check(same(a, capture(true)), 'Attached color streams match the general shader')
     mesh:detachAttribute('VertexColor')
