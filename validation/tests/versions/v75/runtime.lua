@@ -28,8 +28,9 @@ function T:draw()
     local function draw()
         r:draw(w, c, time, true)
     end
-    draw()
-    draw()
+    for _ = 1, 8 do
+        draw()
+    end
     self:check(
         r.batches.comparisons == 0 and r.batches.matrixRows == 0,
         'Unchanged instances reuse material membership and matrix rows'
@@ -116,10 +117,11 @@ function T:draw()
         'Another renderer cannot hide pending light input changes'
     )
     local ui = s.root:find('World3D/World2D')
-    local scroll = ui:create('ScrollFrame', 
-        { position = { 0, 0, 0, 0 }, size = { 0, 100, 0, 50 }, canvasSize = { 0, 0, 0, 0 } },
-        ui.content
-    )
+    local scroll = ui:create('ScrollFrame', {
+        position = { 0, 0, 0, 0 },
+        size = { 0, 100, 0, 50 },
+        canvasSize = { 0, 0, 0, 0 },
+    }, ui.content)
     local child =
         ui:create('Label', {
             position = { 0, 0, 0, 80 },
@@ -130,18 +132,18 @@ function T:draw()
     scroll.automaticCanvasSize = 'Y'
     scroll.contentPadding = 7
     ui:layout()
-    self:check(scroll.canvasSize[4] == 112, 'Automatic length and padding edits invalidate layout')
+    self:check(scroll.absoluteCanvasSize[2] == 112, 'Automatic length and padding edits invalidate layout')
     local snapshot = scroll._lengthSnapshot
     scroll.scrollY = 20
     ui:layout()
     self:check(
-        scroll.canvasSize[4] == 112 and scroll._lengthSnapshot == snapshot,
+        scroll.absoluteCanvasSize[2] == 112 and scroll._lengthSnapshot == snapshot,
         'Scrolling reuses the extent snapshot without changing content length'
     )
     child.visible = false
     ui:layout()
     self:check(
-        scroll.canvasSize[4] == 7 and scroll.scrollY == 0,
+        scroll.absoluteCanvasSize[2] == 7 and scroll.scrollY == 0,
         'Hidden content shrinks automatic length and clamps scroll'
     )
     child.visible, child.textScaled = true, true
