@@ -462,7 +462,7 @@ function T:draw()
     local valid, errors = katsa.graphics.validateShader(true, shaderText)
     self:check(valid, 'Wire shader validates for OpenGL ES: ' .. tostring(errors))
     self:check(
-        not shaderText:find('fwidth') and not shaderText:find('discard'),
+        not shaderText:find('fwidth') and not shaderText:find('%f[%w_]discard%f[^%w_]'),
         'Wire shader does not rasterize source triangle interiors and discard them'
     )
     local renderer2 = require('source.engine.graphics.pipeline.renderer').new(scene.resources)

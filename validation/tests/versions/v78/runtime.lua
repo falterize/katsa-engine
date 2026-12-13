@@ -77,8 +77,15 @@ function T:draw()
     image:release()
     full:release()
     w.environment.shadows.normalBias = 0.5
-    w.environment.sun.enabled = true
-    light.castShadow = false
+    -- Local lights compete for the active-light slots; leave the sun alone in the scene.
+    for _, l in ipairs(w.lights) do
+        l.enabled = false
+    end
+    w:create('DirectionalLight3D', { name = 'TestSun', castShadow = true })
+    for _ = 1, 20 do
+        r.shadows.nextUpdate = 0
+        r:draw(w, c, 1, true)
+    end
     r.shadows.nextUpdate = 0
     r:draw(w, c, 1, true)
     local farCaster = w:create(
