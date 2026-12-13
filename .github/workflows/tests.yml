@@ -1,6 +1,10 @@
 name: tests
 on:
   workflow_dispatch:
+    inputs:
+      suites:
+        description: Suite flags to run, space separated (empty runs all)
+        default: ''
   push:
     branches: ['v1[0-9][0-9]*']
     paths: ['source/**', 'assets/**', 'validation/**', 'tools/**', 'conf.lua', 'main.lua', '.github/**']
@@ -20,4 +24,4 @@ jobs:
         env:
           KATSA_LIB_DIR: ${{ github.workspace }}/native/build/linux
           KATSA_PROJECT: ${{ github.workspace }}/examples
-        run: tools/ci/runSuites.sh
+        run: tools/ci/runSuites.sh ${{ inputs.suites }}

@@ -39,9 +39,21 @@ vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) {
     katsa.graphics.rectangle('fill', 0, 0, 8, 8)
     katsa.graphics.setCanvas()
     local r, g = canvas:newImageData():getPixel(4, 4)
+    local note = ''
+    if not (g > 0.9 and r < 0.1) then
+        -- Diagnostic for drivers where the custom shader draws nothing: does the canvas work at all?
+        katsa.graphics.setCanvas(canvas)
+        katsa.graphics.setShader()
+        katsa.graphics.setColor(1, 1, 1, 1)
+        katsa.graphics.rectangle('fill', 0, 0, 8, 8)
+        katsa.graphics.setCanvas()
+        local wr = canvas:newImageData():getPixel(4, 4)
+        local err = require('source.katsa.graphics.gl.core').gl.glGetError()
+        note = ' default shader red=' .. wr .. ' glError=' .. tostring(err)
+    end
     self:check(
         g > 0.9 and r < 0.1,
-        'The shader draws with the latest uniform values (r=' .. r .. ', g=' .. g .. ')'
+        'The shader draws with the latest uniform values (r=' .. r .. ', g=' .. g .. note .. ')'
     )
     katsa.graphics.setShader()
 
