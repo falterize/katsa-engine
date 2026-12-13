@@ -113,7 +113,7 @@ Particle systems and sound.
 Actions, input maps and gamepads.
 
 1. [InputMap: named actions](../guides/input/inputMap.md)
-2. [Scene-owned input actions](../guides/input/actions.md)
+2. [Example runtime: touch controls and scene actions](../guides/input/actions.md)
 3. [Gamepads, vibration and gyro](../guides/input/gamepad.md)
 4. [Button2D and Button3D](../guides/input/buttons.md)
 

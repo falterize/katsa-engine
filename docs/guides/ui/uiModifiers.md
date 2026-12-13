@@ -41,6 +41,36 @@ Background/Text targets on strokes select the same stroke tint. Other modifier
 nesting remains invalid. Custom visual material and gradient on the same element
 are mutually exclusive; rounded ancestor/scissor clipping remains supported.
 
+## Properties
+
+| Node | Property | Default | Meaning |
+| --- | --- | --- | --- |
+| UICorner | `radius` | `{0, 12}` | `{scale, offset}`: a share of the shorter side plus pixels, clamped to half of it |
+| UIStroke | `target` | `Border` | `Border` strokes the outline, `Text` strokes the letters |
+| UIStroke | `color`, `transparency` | black, 0 | Stroke colour; 0 is opaque, 1 invisible |
+| UIStroke | `thickness` | `{0, 2}` | `{scale, offset}` against the shorter side; clamped to 64 px (Border) or 8 px (Text) |
+| Ramp (gradient) | `colorStops` | — | 2 to 16 stops `{ time, color, transparency }` with increasing times in 0..1 |
+| Ramp (gradient) | `target` | `Background` | `Background` or `Text` (the parent's own colour channel) |
+| Ramp (gradient) | `offset`, `rotation` | `{0,0,0,0}`, 0 | Shift as a UDim2 over the content area, angle in degrees |
+| Ramp (gradient) | `transparency` | 0 | Extra transparency, multiplied with the parent's |
+
+See [Ramp and Tween](../animation/rampTween.md) for the other uses of Ramp.
+
+## Properties
+
+| Node | Property | Default | Meaning |
+| --- | --- | --- | --- |
+| UICorner | `radius` | `{0, 12}` | `{scale, offset}`: a share of the shorter side plus pixels, clamped to half of it |
+| UIStroke | `target` | `Border` | `Border` strokes the outline, `Text` strokes the letters |
+| UIStroke | `color`, `transparency` | black, 0 | Stroke colour; 0 is opaque, 1 invisible |
+| UIStroke | `thickness` | `{0, 2}` | `{scale, offset}` against the shorter side; clamped to 64 px (Border) or 8 px (Text) |
+| Ramp (gradient) | `colorStops` | — | 2 to 16 stops `{ time, color, transparency }` with increasing times in 0..1 |
+| Ramp (gradient) | `target` | `Background` | `Background` or `Text` (the parent's own colour channel) |
+| Ramp (gradient) | `offset`, `rotation` | `{0,0,0,0}`, 0 | Shift as a UDim2 over the content area, angle in degrees |
+| Ramp (gradient) | `transparency` | 0 | Extra transparency, multiplied with the parent's |
+
+See [Ramp and Tween](../animation/rampTween.md) for the other uses of Ramp.
+
 See [UI layout](uiLayout.md) for units and [Workspace](../editor/workspace.md) for inspector editing.
 
 <!-- book:nav -->

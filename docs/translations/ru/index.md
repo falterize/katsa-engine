@@ -182,7 +182,7 @@ manager:pop()                      -- back to the scene below
     Действия, карты ввода и геймпады.
 
     [InputMap: именованные действия](guides/input/inputMap.md)  
-    [Действия ввода, принадлежащие сцене](guides/input/actions.md)  
+    [Рантайм примеров: сенсорное управление и действия сцены](guides/input/actions.md)  
     [Геймпады, вибрация и гироскоп](guides/input/gamepad.md)  
 
 -   :material-lan-connect: **Мультиплеер**

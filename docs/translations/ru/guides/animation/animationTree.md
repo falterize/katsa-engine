@@ -72,8 +72,8 @@ tree:connect('stateChanged', function(machine, from, to) end)
 ### Аддитивные клипы и фильтры
 
 Клипы под `Add2`/`Add3` (и `OneShot` с `mode = 'Add'`) — аддитивные дорожки: Animator
-добавляет их разницу с опорной позой поверх смешанной позы (`reference = 'firstFrame'`,
-по умолчанию, или `'rest'`). Повороты композируются, перемещения и масштабы складываются. Любой из этих узлов
+добавляет их разницу с опорной позой поверх смешанной позы (`reference = 'FirstFrame'`,
+по умолчанию, или `'Rest'`). Повороты композируются, перемещения и масштабы складываются. Любой из этих узлов
 и `Blend` принимают `filter` (имена костей или `{ Bone = weight }`) и `filterChildren = true`
 (добавляет потомков); фильтр становится маской костей клипов ниже.
 
@@ -96,12 +96,12 @@ tree:trigger('wave')
 ### Transition
 
 ```lua
-{ type = 'Transition', param = 'stance', fade = 0.25, curve = 'smooth',
+{ type = 'Transition', param = 'stance', fade = 0.25, curve = 'Smooth',
   inputs = { { 'Stand', stand }, { 'Crouch', crouch } } }
 tree:set('stance', 'Crouch')   -- an input name or its 1-based index
 ```
 
-`curve`: `'linear'`, `'smooth'`, `'easeIn'`, `'easeOut'` или функция от 0..1. `reset = false`
+`curve`: `'Linear'`, `'Smooth'`, `'EaseIn'`, `'EaseOut'` или функция от 0..1. `reset = false`
 оставляет выбранный вход там, где он был. Смена во время затухания продолжается с достигнутых весов.
 
 ### StateMachine

@@ -182,7 +182,7 @@ manager:pop()                      -- back to the scene below
     Actions, input maps and gamepads.
 
     [InputMap: named actions](guides/input/inputMap.md)  
-    [Scene-owned input actions](guides/input/actions.md)  
+    [Example runtime: touch controls and scene actions](guides/input/actions.md)  
     [Gamepads, vibration and gyro](guides/input/gamepad.md)  
 
 -   :material-lan-connect: **Multiplayer**

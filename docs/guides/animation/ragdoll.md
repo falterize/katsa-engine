@@ -23,13 +23,15 @@ without a recognised skeleton reports the reason in the read-only `status` prope
 | Property | Meaning |
 | --- | --- |
 | `active` | builds / removes the physical rig |
+| `rig` | how the bones are grouped into segments (`Humanoid`, the only rig) |
 | `source` | `Body3D` that supplies the initial velocity |
 | `density`, `friction`, `damping` | body material |
 | `thickness` | capsule radius relative to the segment length |
 | `jointLimit` | maximum joint swing, degrees |
-| `priority` | modifier order among other Animator modifiers |
+| `priority` | modifier order among other Animator modifiers (default 100, lower runs first) |
+| `status` | read-only: why the ragdoll could not start, empty when it can |
 
-`ragdoll:getBody('Hips')` returns the `Body3D` of a segment (nil while off). The stareShooter
+`ragdoll:getBody('Hips')` returns the `Body3D` of a segment (nil while off). Segment names are `Hips`, `Chest`, `Head`, `UpperArmL`, `ForearmL`, `HandL`, `ThighL`, `ShinL`, `FootL` and the `R` twins (for example `ShinR`). The stareShooter
 scene shows it: press R or the Ragdoll button; the walking capsule is paused and follows the
 pelvis, and switching back stands the character up above where it lay.
 

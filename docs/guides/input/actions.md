@@ -1,10 +1,10 @@
-# Scene-owned input actions
+# Example runtime: touch controls and scene actions
 
-These actions belong to the example runtime, not to the engine: `game/runtime/input/controller.lua`
-(installed by the `touchControls` module) gives the scene's `Input` its `actions`, the on-screen
-joystick and the look region. The engine's own action API is `InputMap` (`scene.input.map`, see
-[the InputMap guide](inputMap.md)); a portable scene should use it. Values use existing numeric
-vector tables; no additional vector math API is introduced.
+This page describes the input scheme of the **examples project**, not an engine API:
+`game/runtime/input/controller.lua` (installed by the `touchControls` module) gives a scene's
+`Input` its `actions`, the on-screen joystick and the look region. The engine's own action API is
+`InputMap` (`scene.input.map`, see [the InputMap guide](inputMap.md)); a game of your own declares
+its actions in `conf.lua` and reads them through `InputMap`. Action values are plain numeric tables.
 
 | Action | Value / units | Default adapter |
 | --- | --- | --- |
@@ -59,7 +59,7 @@ Workspace → Lighting / Render → Mobile input / Joystick edits radius and cen
 logical safe-area pixels. Authored values persist on resize and clamp to the viewport;
 unmodified defaults adapt proportionally. Free cameras use sensitivity in degrees
 per logical pixel; follow cameras use their own followSensitivity. Real device
-multitouch and suspension remain to be checked on Android.
+multitouch and suspension can only be confirmed on Android hardware.
 
 ## On-screen joystick in every scene
 

@@ -21,7 +21,8 @@ yaw:reset(player.facing)
 ```
 
 `sampleFor(physics)` returns the newest value when physics is paused or interpolation is disabled,
-matching Body3D. `sample(alpha)` accepts an explicit 0..1 alpha. Capture exactly once per step; capturing
+matching Body3D (`StepValue.alphaOf(physics)` is the alpha it uses: 1 in those cases, otherwise
+`physics.interpolationAlpha`). `sample(alpha)` accepts an explicit 0..1 alpha. Capture exactly once per step; capturing
 per frame defeats the purpose.
 
 Camera2D follows the interpolated pose of its target, so a camera following a Body2D does not

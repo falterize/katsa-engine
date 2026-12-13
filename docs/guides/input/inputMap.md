@@ -218,5 +218,5 @@ editor for the map.
 ---
 **Katsa book** · chapter 8, Input · page 1 of 4
 
-[← Microphones and webcams (`mediaDevices` plugin)](../audio/mediaDevices.md) · [Contents](../../book/README.md) · [Scene-owned input actions →](actions.md)
+[← Microphones and webcams (`mediaDevices` plugin)](../audio/mediaDevices.md) · [Contents](../../book/README.md) · [Example runtime: touch controls and scene actions →](actions.md)
 <!-- /book:nav -->

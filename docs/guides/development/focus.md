@@ -51,8 +51,8 @@ end
 (the orbiting panel windows) work this way. A system that needs the focus inside `update` can read
 `self.state.scene.focused` itself.
 
-The old `conf.lua` key `runInBackground`, the `updateInBackground` hook and the debug menu toggle
-are gone; `runInBackground` in a `conf.lua` now fails with a pointer to this page.
+There is no `runInBackground` key in `conf.lua`: a game that sets it fails with a pointer to this
+page. Scenes decide in `main.lua` what to do while unfocused.
 
 ## Which delta you receive
 

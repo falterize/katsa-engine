@@ -193,7 +193,7 @@ nav:
       - 'Микрофоны и веб-камеры (плагин `mediaDevices`)': guides/audio/mediaDevices.md
     - 'Ввод':
       - 'InputMap: именованные действия': guides/input/inputMap.md
-      - 'Действия ввода, принадлежащие сцене': guides/input/actions.md
+      - 'Рантайм примеров: сенсорное управление и действия сцены': guides/input/actions.md
       - 'Геймпады, вибрация и гироскоп': guides/input/gamepad.md
       - 'Button2D и Button3D': guides/input/buttons.md
     - 'Мультиплеер':

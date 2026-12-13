@@ -190,7 +190,7 @@ nav:
       - 'Microphones and webcams (`mediaDevices` plugin)': guides/audio/mediaDevices.md
     - 'Input':
       - 'InputMap: named actions': guides/input/inputMap.md
-      - 'Scene-owned input actions': guides/input/actions.md
+      - 'Example runtime: touch controls and scene actions': guides/input/actions.md
       - 'Gamepads, vibration and gyro': guides/input/gamepad.md
       - 'Button2D and Button3D': guides/input/buttons.md
     - 'Multiplayer':

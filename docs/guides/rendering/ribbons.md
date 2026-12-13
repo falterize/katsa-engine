@@ -12,7 +12,7 @@ with particles. There is a demo scene, `ribbonLab`.
 ## The two ends: any Node3D
 
 `attachment0` / `attachment1` accept **any Node3D** (an `Attachment3D` works too). A model therefore needs no
-extra attachment: use one of its bones or meshes. `curveSize` uses the node's X axis, a flat strip uses its Y
+extra attachment: use one of its bones or meshes. `curveSize0` and `curveSize1` use the node's X axis, a flat strip uses its Y
 axis as the face normal.
 
 ## Beam3D

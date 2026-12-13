@@ -72,8 +72,8 @@ one's phase).
 ### Additive clips and filters
 
 Clips under `Add2`/`Add3` (and a `OneShot` with `mode = 'Add'`) are additive tracks: the Animator
-adds their difference to a reference pose on top of the mixed pose (`reference = 'firstFrame'`,
-the default, or `'rest'`). Rotations compose, translations and scales add. Any of these nodes,
+adds their difference to a reference pose on top of the mixed pose (`reference = 'FirstFrame'`,
+the default, or `'Rest'`). Rotations compose, translations and scales add. Any of these nodes,
 and `Blend`, accept `filter` (bone names, or `{ Bone = weight }`) and `filterChildren = true`
 (adds the descendants); the filter becomes the bone mask of the clips below.
 
@@ -98,12 +98,12 @@ out and ends with its longest clip. `restart = true` restarts it when requested 
 
 ```lua
 -- fragment
-{ type = 'Transition', param = 'stance', fade = 0.25, curve = 'smooth',
+{ type = 'Transition', param = 'stance', fade = 0.25, curve = 'Smooth',
   inputs = { { 'Stand', stand }, { 'Crouch', crouch } } }
 tree:set('stance', 'Crouch')   -- an input name or its 1-based index
 ```
 
-`curve`: `'linear'`, `'smooth'`, `'easeIn'`, `'easeOut'` or a function of 0..1. `reset = false`
+`curve`: `'Linear'`, `'Smooth'`, `'EaseIn'`, `'EaseOut'` or a function of 0..1. `reset = false`
 keeps the chosen input where it was. A change during a fade continues from the reached weights.
 
 ### StateMachine
