@@ -44,13 +44,14 @@ Layout, text, images, scrolling, styling and world-space UI.
 1. [Responsive UI](../guides/ui/uiLayout.md)
 2. [Shared image component and viewport resolution](../guides/ui/images.md)
 3. [Text rendering](../guides/ui/textRendering.md)
-4. [TextBox](../guides/ui/textBox.md)
-5. [ScrollFrame](../guides/ui/scrolling.md)
-6. [TileMap](../guides/ui/tileMap.md)
-7. [VideoFrame](../guides/ui/video.md)
-8. [Independent worlds and ViewportFrame](../guides/ui/viewportFrame.md)
-9. [UI modifiers](../guides/ui/uiModifiers.md)
-10. [UIStyler plugin](../guides/ui/uiStyler.md)
+4. [UI nodes at a glance](../guides/ui/widgets.md)
+5. [TextBox](../guides/ui/textBox.md)
+6. [ScrollFrame](../guides/ui/scrolling.md)
+7. [TileMap](../guides/ui/tileMap.md)
+8. [VideoFrame](../guides/ui/video.md)
+9. [Independent worlds and ViewportFrame](../guides/ui/viewportFrame.md)
+10. [UI modifiers](../guides/ui/uiModifiers.md)
+11. [UIStyler plugin](../guides/ui/uiStyler.md)
 
 ## 4. Rendering
 

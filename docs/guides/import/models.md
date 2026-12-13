@@ -1,4 +1,4 @@
-# Models, opacity and surface materials
+# Importing models
 
 See [the skeletal API](hierarchy.md) for tracks, masks, markers and root motion.
 
@@ -55,22 +55,22 @@ gets a collider. `settings.lod` sets the group properties, `settings.lod.groups 
 overrides them per group, `lod = false` turns the grouping off. Skinned levels on one armature keep
 playing the same animation. See `docs/guides/rendering/lod.md`.
 
-## Node3D.Transparency
+## Opacity: Node3D.transparency
 
-Range 0..1, default 0. Opacity is the product of `1-Transparency` over a node and
-all Node3D ancestors. A parent at .5 and child at .4 yield opacity .3.
-Child properties are never overwritten. Meshes, particles and spatial UI inherit
-this opacity; fully transparent meshes leave render/picking/shadow selection.
-Physics, transforms, animation and attachments continue updating. Screen World2D
-uses its existing UI transparency rules rather than spatial group opacity.
+`transparency` runs from 0 (opaque, the default) to 1 (invisible). A node's opacity is the product of
+`1 - transparency` over the node and all its Node3D ancestors: a parent at 0.5 and a child at 0.4 give an
+opacity of 0.3. Child properties are never overwritten. Meshes, particles and spatial UI inherit this opacity;
+a fully transparent mesh leaves rendering, picking and shadow selection, while physics, transforms, animation
+and attachments keep updating. A screen `World2D` uses its own UI transparency rules instead.
 
-## SurfaceAppearance3D
+## Materials: SurfaceAppearance3D
 
-Place one enabled SurfaceAppearance3D directly under a Mesh3D. Enabled=false
-restores that mesh's original material. Paths can be project paths or registered
-image assets. Empty paths omit a map. Images use the mesh's TEXCOORD_0.
+Put one enabled `SurfaceAppearance3D` directly under a `Mesh3D`; `enabled = false` restores the mesh's original
+material. Paths are project paths or registered image names, an empty path omits a map, and images use the
+mesh's `TEXCOORD_0`. Imported glTF material maps beyond the base colour must be assigned explicitly.
 
 ```lua
+-- fragment
 local cube = model.byNodeName.Cube.instance
 world:create('SurfaceAppearance3D', {
     normalMap = 'assets/textures/materials/normal.png',
@@ -80,30 +80,25 @@ world:create('SurfaceAppearance3D', {
     roughness = 0.45,
     metalness = 0.35,
     emissionStrength = 1,
-    pixelate = false,
 }, cube)
-root.Transparency = 0.5
+root.transparency = 0.5
 ```
 
 | Property | Meaning |
 | --- | --- |
-| ColorMap | Replaces base-color image; Color multiplies RGB |
-| NormalMap / NormalScale | Tangent-space RGB normal, positive Y; strength >=0 |
-| RoughnessMap / Roughness | Red channel times factor 0..1 |
-| MetalnessMap / Metalness | Red channel times factor 0..1 |
-| OcclusionMap / OcclusionStrength | Red ambient-occlusion channel, strength 0..1 |
-| EmissionMap / EmissionColor / EmissionStrength | RGB emission added before tone mapping; strength >=0 |
-| Pixelate | Independent nearest sampling for this appearance's maps |
-| AlphaMode | Inherit original mode, Opaque, Mask, or Blend |
-| AlphaCutoff | Mask threshold 0..1; appears only in Mask mode |
+| `colorMap`, `color` | Replaces the base-colour image; `color` multiplies RGB. |
+| `normalMap`, `normalScale` | Tangent-space RGB normal with positive Y; strength 0 or more. |
+| `roughnessMap`, `roughness` | The red channel times a factor of 0 to 1. |
+| `metalnessMap`, `metalness` | The red channel times a factor of 0 to 1. |
+| `occlusionMap`, `occlusionStrength` | The red ambient-occlusion channel, strength 0 to 1. |
+| `emissionMap`, `emissionColor`, `emissionStrength` | RGB emission added before tone mapping; strength 0 or more. |
+| `pixelate` | Nearest sampling for this appearance's maps. |
+| `alphaMode`, `alphaCutoff` | `Inherit`, `Opaque`, `Mask` or `Blend`; the Mask threshold, 0 to 1, shown only in Mask mode. |
 
-Lua field names use lower camel case; standard Pascal aliases are supported for
-ColorMap, NormalMap, RoughnessMap, MetalnessMap, EmissionMap and EmissionStrength.
-Use the lower camel names for other fields. Alpha participates in shadow masking.
-Derivative tangent frames work with GPU-deformed geometry; meshes need UVs and normals.
-The renderer approximates roughness/metalness using direct-light specular shading.
-There is no image-based lighting, displacement, parallax or full glTF PBR fidelity.
-Additional imported glTF material maps must currently be assigned explicitly.
+Alpha takes part in shadow masking. Tangent frames are derived per pixel, so they work with GPU-deformed
+geometry; a mesh needs UVs and normals. Roughness and metalness are approximated with direct-light specular
+shading: there is no image-based lighting, displacement, parallax or full glTF PBR fidelity. Several appearances
+on one mesh are blended ([Surfaces](../rendering/surfaces.md#surfaceappearance3d-layered-materials)).
 
 ## Fast loading
 
@@ -139,7 +134,6 @@ Do not add `--static` for a rig: it deliberately removes bones/animation.
 Mixamo downloads without animation contain a skeleton but no motion clip. Download
 separate animation-bearing assets to obtain real clips; loading a skeleton does not
 create Idle/Walk automatically. The included XBot states are procedural examples.
-Blender conversion was not executed in this update because Blender is unavailable.
 
 <!-- book:nav -->
 ---

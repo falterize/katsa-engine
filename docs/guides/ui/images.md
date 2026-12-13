@@ -126,7 +126,7 @@ through world-space cells. Valid material texture sizing is unchanged.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 3, User interface · page 2 of 10
+**Katsa book** · chapter 3, User interface · page 2 of 11
 
 [← Responsive UI](uiLayout.md) · [Contents](../../book/README.md) · [Text rendering →](textRendering.md)
 <!-- /book:nav -->

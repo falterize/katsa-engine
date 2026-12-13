@@ -1,35 +1,35 @@
-# Playing and Enabled
+# Playing and enabled
 
-Both lowercase `playing/enabled` and `Playing/Enabled` assignments are supported.
-Properties are mediated by the node API, so assignments take effect immediately.
+`playing` and `enabled` are ordinary properties; assigning them takes effect immediately.
 
-| Node | Playing = false | Playing = true | Enabled = false |
+| Node | `playing = false` | `playing = true` | `enabled = false` |
 | --- | --- | --- | --- |
-| Sound | Pause the source | Play/resume it | Set dry gain to zero and disconnect effect sends; playback continues |
-| Ramp, Animated | Pause and retain values | Restart playback from time zero | Advance time but suppress target writes |
-
-Sound play/pause/stop/seek/tell remain available. Stop releases its voice; Playing true
-loads it again. Enabled true restores current gain immediately. Sound effects and
-platform audio output still depend on device/OpenAL support. Null-audio validation
-checks source state/gain, not audible output or effect tails on a physical device.
-
-Animated Ramp play/stop/pause/resume remain available. Explicit resume continues
-elapsed time; Playing true restarts. Enabled true immediately applies the current
-sample when a track exists. It never changes the target's Enabled/Transparency.
-Completion sets Playing false. Static Ramp has no Playing inspector field; its
-Enabled switch disables application of its gradient/property effect.
+| Sound | Pauses the source | Plays or resumes it | Sets the dry gain to zero and disconnects effect sends; playback continues |
+| Animated Ramp | Pauses and keeps its values | Restarts from time zero | Time advances but writes to the target are suppressed |
 
 ```lua
-ramp.Playing = true
-ramp.Enabled = false -- Timeline continues, target holds its last applied values.
-ramp.Enabled = true -- Apply the current timeline sample.
-ramp.Playing = false -- Pause.
-ramp.Playing = true -- Restart, unlike ramp:resume().
-sound.Playing = true
-sound.Enabled = false -- Inaudible while the source keeps running.
+-- fragment
+ramp.playing = true
+ramp.enabled = false   -- the timeline continues, the target holds its last applied values
+ramp.enabled = true    -- applies the current timeline sample
+ramp.playing = false   -- pause
+ramp.playing = true    -- restarts, unlike ramp:resume()
+sound.playing = true
+sound.enabled = false  -- inaudible while the source keeps running
 ```
 
-The Ramp/Tween and Sound example panels demonstrate these switches separately.
+## Sound
+
+`play`, `pause`, `stop`, `seek` and `tell` stay available. `stop` releases the voice and `playing = true` loads it
+again; `enabled = true` restores the current gain at once. Effects and output depend on the device and OpenAL;
+the null-audio checks verify source state and gain, not audible output.
+
+## Ramp
+
+An Animated Ramp has `play`, `stop`, `pause` and `resume`. An explicit `resume` continues the elapsed time;
+`playing = true` restarts. `enabled = true` immediately applies the current sample when a track exists, and
+never changes the target's own `enabled` or `transparency`. Completion sets `playing` to false. A Static Ramp has
+no `playing`: its `enabled` switch turns the application of its gradient or property effect on and off.
 
 <!-- book:nav -->
 ---

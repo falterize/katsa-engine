@@ -116,6 +116,7 @@ nav:
       - 'The frame loop and frame times': guides/development/frameLoop.md
       - 'Window focus': guides/development/focus.md
       - 'Nodes, hierarchy and lifecycle': guides/development/nodeLifecycle.md
+      - 'Worlds and cameras': guides/development/worlds.md
       - 'Node classes and naming': guides/development/classSystem.md
       - 'Spatial transforms': guides/development/spatialTransforms.md
       - 'Scenes as prefabs': guides/development/prefabs.md
@@ -131,6 +132,7 @@ nav:
         - 'Shared image component and viewport resolution': guides/ui/images.md
         - 'Text rendering': guides/ui/textRendering.md
       - 'Widgets':
+        - 'UI nodes at a glance': guides/ui/widgets.md
         - 'TextBox': guides/ui/textBox.md
         - 'ScrollFrame': guides/ui/scrolling.md
         - 'TileMap': guides/ui/tileMap.md
@@ -144,6 +146,7 @@ nav:
         - 'Render quality': guides/rendering/renderQuality.md
         - 'Camera3D projection': guides/rendering/camera3D.md
         - 'Lighting, shadows and the environment': guides/rendering/lighting.md
+        - 'Sky, fog and tone mapping': guides/rendering/environment.md
       - 'Shaders and effects':
         - 'Shaders': guides/rendering/shaders.md
         - 'SurfaceUI and Decal': guides/rendering/surfaces.md

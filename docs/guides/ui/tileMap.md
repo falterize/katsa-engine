@@ -64,7 +64,7 @@ Tests: `validation/tests/versions/v108_7/tileMap.lua`. The example tileset is ma
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 3, User interface · page 6 of 10
+**Katsa book** · chapter 3, User interface · page 7 of 11
 
 [← ScrollFrame](scrolling.md) · [Contents](../../book/README.md) · [VideoFrame →](video.md)
 <!-- /book:nav -->

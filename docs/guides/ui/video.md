@@ -122,7 +122,7 @@ Android/iOS backends. Not verified outside Linux: Windows DLL layout, macOS, And
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 3, User interface · page 7 of 10
+**Katsa book** · chapter 3, User interface · page 8 of 11
 
 [← TileMap](tileMap.md) · [Contents](../../book/README.md) · [Independent worlds and ViewportFrame →](viewportFrame.md)
 <!-- /book:nav -->

@@ -119,6 +119,7 @@ nav:
       - 'Цикл кадра и время кадра': guides/development/frameLoop.md
       - 'Фокус окна': guides/development/focus.md
       - 'Узлы, иерархия и жизненный цикл': guides/development/nodeLifecycle.md
+      - 'Миры и камеры': guides/development/worlds.md
       - 'Классы узлов и именование': guides/development/classSystem.md
       - 'Пространственные преобразования': guides/development/spatialTransforms.md
       - 'Сцены как префабы': guides/development/prefabs.md
@@ -134,6 +135,7 @@ nav:
         - 'Общий компонент изображений и разрешение вьюпорта': guides/ui/images.md
         - 'Отрисовка текста': guides/ui/textRendering.md
       - 'Виджеты':
+        - 'Узлы UI: обзор': guides/ui/widgets.md
         - 'TextBox': guides/ui/textBox.md
         - 'ScrollFrame': guides/ui/scrolling.md
         - 'TileMap': guides/ui/tileMap.md
@@ -147,6 +149,7 @@ nav:
         - 'Качество рендера': guides/rendering/renderQuality.md
         - 'Проекция Camera3D': guides/rendering/camera3D.md
         - 'Освещение, тени и окружение': guides/rendering/lighting.md
+        - 'Небо, туман и тональная компрессия': guides/rendering/environment.md
       - 'Шейдеры и эффекты':
         - 'Шейдеры': guides/rendering/shaders.md
         - 'SurfaceUI и Decal': guides/rendering/surfaces.md

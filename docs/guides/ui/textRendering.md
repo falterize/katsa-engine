@@ -65,7 +65,7 @@ ui:create('Label', { text = '<b>Score</b> 120', richText = true, fontSize = 18 }
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 3, User interface · page 3 of 10
+**Katsa book** · chapter 3, User interface · page 3 of 11
 
-[← Shared image component and viewport resolution](images.md) · [Contents](../../book/README.md) · [TextBox →](textBox.md)
+[← Shared image component and viewport resolution](images.md) · [Contents](../../book/README.md) · [UI nodes at a glance →](widgets.md)
 <!-- /book:nav -->

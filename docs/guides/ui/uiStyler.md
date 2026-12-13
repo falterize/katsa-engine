@@ -70,7 +70,7 @@ The plugin also provides a `UIStyler` node (`world:create('UIStyler', { theme = 
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 3, User interface · page 10 of 10
+**Katsa book** · chapter 3, User interface · page 11 of 11
 
 [← UI modifiers](uiModifiers.md) · [Contents](../../book/README.md) · [Render quality →](../rendering/renderQuality.md)
 <!-- /book:nav -->

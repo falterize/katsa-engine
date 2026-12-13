@@ -93,7 +93,7 @@ A flung frame that reaches an end keeps its speed into the stretch and springs b
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 3, User interface · page 5 of 10
+**Katsa book** · chapter 3, User interface · page 6 of 11
 
 [← TextBox](textBox.md) · [Contents](../../book/README.md) · [TileMap →](tileMap.md)
 <!-- /book:nav -->

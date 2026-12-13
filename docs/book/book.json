@@ -42,6 +42,7 @@
         "docs/guides/ui/uiLayout.md",
         "docs/guides/ui/images.md",
         "docs/guides/ui/textRendering.md",
+        "docs/guides/ui/widgets.md",
         "docs/guides/ui/textBox.md",
         "docs/guides/ui/scrolling.md",
         "docs/guides/ui/tileMap.md",
@@ -57,7 +58,7 @@
         },
         {
           "title": "Widgets",
-          "count": 5
+          "count": 6
         },
         {
           "title": "Styling",

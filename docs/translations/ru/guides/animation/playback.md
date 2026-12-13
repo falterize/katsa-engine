@@ -1,32 +1,33 @@
-# Playing и Enabled
+# Playing и enabled
 
-Поддерживаются присваивания и в нижнем регистре `playing/enabled`, и `Playing/Enabled`.
-Свойства опосредованы API узла, поэтому присваивания действуют немедленно.
+`playing` и `enabled` — обычные свойства; присваивание действует сразу.
 
-| Узел | Playing = false | Playing = true | Enabled = false |
+| Узел | `playing = false` | `playing = true` | `enabled = false` |
 | --- | --- | --- | --- |
-| Sound | Приостановить источник | Воспроизвести или возобновить | Установить сухое усиление в ноль и отключить отправки эффектов; воспроизведение продолжается |
-| Ramp, Animated | Приостановить и сохранить значения | Перезапустить воспроизведение с нулевого времени | Продвигать время, но подавлять запись в цель |
-
-Sound play/pause/stop/seek/tell остаются доступными. Stop освобождает его голос; Playing true
-загружает его снова. Enabled true немедленно восстанавливает текущее усиление. Звуковые эффекты и
-вывод звука платформы по-прежнему зависят от поддержки устройства и OpenAL. Проверка с пустым аудио
-проверяет состояние источника и усиление, но не слышимый вывод и не хвосты эффектов на физическом устройстве.
-
-Animated Ramp play/stop/pause/resume остаются доступными. Явный resume продолжает
-прошедшее время; Playing true перезапускает. Enabled true немедленно применяет текущий
-сэмпл, если дорожка существует. Он никогда не меняет Enabled/Transparency цели.
-Завершение устанавливает Playing false. У статического Ramp нет поля Playing в инспекторе; его
-переключатель Enabled отключает применение эффекта градиента или свойства.
+| Sound | Ставит источник на паузу | Запускает или возобновляет его | Обнуляет сухое усиление и отключает посылы эффектов; воспроизведение продолжается |
+| Animated Ramp | Ставит на паузу, сохраняя значения | Перезапускает с нулевого времени | Время идёт, но запись в цель подавлена |
 
 ```lua
-ramp.Playing = true
-ramp.Enabled = false -- Timeline continues, target holds its last applied values.
-ramp.Enabled = true -- Apply the current timeline sample.
-ramp.Playing = false -- Pause.
-ramp.Playing = true -- Restart, unlike ramp:resume().
-sound.Playing = true
-sound.Enabled = false -- Inaudible while the source keeps running.
+-- fragment
+ramp.playing = true
+ramp.enabled = false   -- шкала времени идёт, цель держит последние применённые значения
+ramp.enabled = true    -- применяет текущий отсчёт шкалы
+ramp.playing = false   -- пауза
+ramp.playing = true    -- перезапуск, в отличие от ramp:resume()
+sound.playing = true
+sound.enabled = false  -- не слышно, пока источник продолжает идти
 ```
 
-Панели примеров Ramp/Tween и Sound показывают эти переключатели по отдельности.
+## Sound
+
+`play`, `pause`, `stop`, `seek` и `tell` остаются доступными. `stop` освобождает голос, а `playing = true` загружает
+его заново; `enabled = true` сразу восстанавливает текущее усиление. Эффекты и вывод зависят от устройства и
+OpenAL; проверки с нулевым аудио подтверждают состояние источника и усиление, но не слышимый звук.
+
+## Ramp
+
+У Animated Ramp есть `play`, `stop`, `pause` и `resume`. Явный `resume` продолжает прошедшее время;
+`playing = true` перезапускает. `enabled = true` сразу применяет текущий отсчёт, если дорожка есть, и никогда не
+меняет собственные `enabled` или `transparency` цели. Завершение ставит `playing` в false. У Static Ramp нет
+`playing`: его переключатель `enabled` включает и выключает применение градиента или эффекта свойства.
+

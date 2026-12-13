@@ -69,7 +69,7 @@ node and shared focus/clipboard routing as screen-space fields.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 3, User interface · page 4 of 10
+**Katsa book** · chapter 3, User interface · page 5 of 11
 
-[← Text rendering](textRendering.md) · [Contents](../../book/README.md) · [ScrollFrame →](scrolling.md)
+[← UI nodes at a glance](widgets.md) · [Contents](../../book/README.md) · [ScrollFrame →](scrolling.md)
 <!-- /book:nav -->

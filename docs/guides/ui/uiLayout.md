@@ -1,20 +1,18 @@
 # Responsive UI
 
-The engine uses lowerCamelCase properties. UI coordinates are logical pixels;
-Device DPI determines physical pixels. A new World2D defaults to
-`layoutMode = 'Viewport'`: call `ui:fit(windowWidth, windowHeight)` on resize.
-The safe viewport becomes ui.width/ui.height after conversion to logical units.
-On Windows, Viewport uses the monitor scale divided by katsa graphics DPI, so SDL
-native-pixel coordinates do not make controls smaller at 125% or 150%. A 48-unit
-button occupies 60 physical pixels at 125%. Font rasterization and hit-testing use
-the same conversion. Platforms already exposing logical coordinates retain their
-normal DPI path without a second scale. Moving between Windows monitors refits UI
-when the DPI changes. Relative UDim2 sizing adapts to different aspect ratios;
-consistent logical control sizes do not force identical layouts on every screen.
-Offset is never converted: it is always real pixels, and only Scale follows the parent.
-`textScaled` is a plain per-node setting (default off) with `minTextSize`/`maxTextSize`.
-Scenes that keep a fixed 1280x720 canvas set `Fit` on their World2D, which maps that
-reference canvas into the safe area; do not confuse its reference pixels with display pixels.
+UI sizes follow the UDim2 model. A size or position has a **Scale** part (a fraction of the parent) and an
+**Offset** part (units). Offset is not adapted to the screen: there is no reference resolution that stretches a
+layout, so a button 120 units wide is 120 units wide on every window. Only the operating system's display scale
+applies, and only to everything at once: at 125% scaling on Windows a 48-unit button takes 60 physical pixels,
+and fonts and hit-testing use the same conversion. Use Scale where a layout must follow the window and Offset
+where a size must stay fixed. Pixel-exact sizes do not change when the window is resized; relative sizes adapt
+to different aspect ratios.
+
+A new World2D has `layoutMode = 'Viewport'`: call `ui:fit(windowWidth, windowHeight)` when the window changes
+size. The safe area of the window, converted to units, becomes `ui.width` and `ui.height`; moving between
+monitors of different scale refits the UI. A scene that wants a fixed 1280x720 canvas sets the `Canvas` layout
+mode on its World2D, which maps that canvas into the safe area (its units are then canvas units, not display
+pixels). `textScaled` is a plain per-node setting (off by default) with `minTextSize` and `maxTextSize`.
 
 ```lua
 local frame = ui:create('Frame', {
@@ -206,7 +204,7 @@ the screen, allocated in steps of 64 px). With `clip = true` the canvas is exact
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 3, User interface · page 1 of 10
+**Katsa book** · chapter 3, User interface · page 1 of 11
 
 [← Localization](../development/localization.md) · [Contents](../../book/README.md) · [Shared image component and viewport resolution →](images.md)
 <!-- /book:nav -->
