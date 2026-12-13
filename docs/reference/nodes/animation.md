@@ -181,7 +181,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 
 ### Ramp
 
-Tween helper node: moves a set of properties toward goals over a playback time with interpolation, repeat and reverse.
+Reusable sequence data. Static, it supplies a gradient or ramp sample (UI colour/alpha goals, emitter lifetime curves); Animated, it moves its target properties toward the goals over a playback time with interpolation, repeat and reverse.
 
 Base class and inherited properties: [Node](core.md#node).
 
