@@ -1,6 +1,6 @@
 local Physics = require('source.engine.physics.3d')
 local Game = require('game.runtime.application')
-local Catalog = require('game.examples.catalog')
+local Catalog = require('game.sceneCatalog')
 local GLB = require('source.engine.import.formats.glb')
 
 local Tests = {}
@@ -45,8 +45,14 @@ function Tests:draw()
         'lights32',
         'objects',
     }
-    for zone in pairs(Catalog) do
-        zones[#zones + 1] = zone
+    local known = {}
+    for _, zone in ipairs(zones) do
+        known[zone] = true
+    end
+    for _, entry in ipairs(Catalog.entries) do
+        if not known[entry.id] then
+            zones[#zones + 1] = entry.id
+        end
     end
     table.sort(zones)
     local previous = Physics.backends.default
@@ -62,8 +68,10 @@ function Tests:draw()
             end
             self.manager:draw()
             katsa.graphics.present()
-            local capture = scene.renderer.canvas:newImageData()
-            capture:release()
+            -- Scenes without a 3D camera never render a world canvas.
+            if scene.renderer.canvas then
+                scene.renderer.canvas:newImageData():release()
+            end
             scenes = scenes + 1
             katsa.event.pump()
             print('PASS STRUCTURE SCENE', backend, zone)
