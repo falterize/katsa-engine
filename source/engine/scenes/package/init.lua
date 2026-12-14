@@ -1,6 +1,7 @@
 local Paths = require('source.engine.scenes.package.paths')
 local Archive = require('source.engine.scenes.package.archive')
 local Layout = require('source.engine.scenes.package.layout')
+local ClassNames = require('source.engine.core.classNames')
 
 local Relative = require('source.katsa.core.native.relativeRequire')
 
@@ -87,7 +88,10 @@ function Package.open(source)
     local archive = not directory and mountArchive(source)
     local root = directory and Paths.normalize(source) or archive.root
     local self =
-        setmetatable({ root = root, archive = archive, modules = {}, references = 1 }, Package)
+        setmetatable(
+        { root = root, archive = archive, modules = {}, classes = {}, references = 1 },
+        Package
+    )
     local ok, message = pcall(function()
         assert(rootAt(root), 'Scene requires main.lua: ' .. root)
         -- conf.lua is optional: a scene (or prefab) without settings has none.
@@ -103,6 +107,8 @@ function Package.open(source)
             'Scene id in menu-settings.lua must be a non-empty stable name'
         )
         Layout.validate(root, self.settings)
+        -- The scene's own scripts/ classes; a name the project already uses is an error.
+        self.classes = ClassNames.scan(root, ClassNames.project())
         -- `version` is the engine version the scene was made for; a mismatch is reported, not fatal.
         local status, note =
             require('source.engine.core.version').check(self.settings.version, 'Scene ' .. self.id)
@@ -174,7 +180,19 @@ function Package:require(name)
                 end
                 return import(module)
             end,
-        }, { __index = _G })
+        }, {
+            -- A scene class loads on its first read; everything else is a plain global (project
+            -- classes load through the metatable of _G).
+            __index = function(_, key)
+                local entry = self.classes[key]
+                if entry then
+                    local value = self:loadClass(entry)
+                    rawset(self.environment, key, value)
+                    return value
+                end
+                return _G[key]
+            end,
+        })
     end
     setfenv(chunk, self.environment)
     local ok, value = pcall(chunk)
@@ -184,6 +202,20 @@ function Package:require(name)
     end
     self.modules[name] = value == nil and true or value
     return self.modules[name]
+end
+
+-- The module of one scene class (see core/classNames), loaded once.
+function Package:loadClass(entry)
+    return ClassNames.resolve(entry, function(found)
+        return self:require(found.module)
+    end)
+end
+
+-- Loads every class of this scene so an error hidden by lazy loading shows up (smoke tests).
+function Package:loadClasses()
+    return ClassNames.loadAll(self.classes, function(found)
+        return self:require(found.module)
+    end)
 end
 
 function Package:registerNodes(world, names)

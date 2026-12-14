@@ -20,6 +20,52 @@ Projects, scenes and prefabs use the value classes and `Signal` without a `requi
 A global a project defines itself is never replaced. Engine modules still `require` what they use,
 so they load on their own (tools, tests, worker threads, which have no globals).
 
+## Class names
+
+A module of `scripts/` can name itself as a global. It returns a table with `className` on the first
+line of the table (one indent deep) and every other script uses the name without a `require`:
+
+```lua
+-- scripts/inventory.lua
+local Inventory = {
+    className = 'Inventory',
+}
+
+function Inventory.new()
+    return { items = {} }
+end
+
+return Inventory
+```
+
+```lua
+-- any script of the project or the scene
+local bag = Inventory.new()
+```
+
+How it works:
+
+- The engine reads the text of `scripts/` once (the project's `scripts/` and each scene's own
+  `scripts/`, subfolders included) and never runs a file for that. A module loads when its global is
+  first read, so unused classes cost nothing.
+- Scope: a class of the project's `scripts/` is a global everywhere; a class of a scene's `scripts/`
+  is visible only to that scene's modules and is gone with the scene. A scene cannot reuse a name of
+  the project.
+- The name is PascalCase (letters and digits), must not be an engine global (`Signal`, `CFrame`, `Color`,
+  `UDim2`, `Vector2`, `Vector3`) and must be unique in its scope. A mistake is an error with the file
+  paths. The loaded module must return a table with the same `className`.
+- A module without `className` is an ordinary module (`require`). Custom nodes in `nodes/` keep
+  their own rule: the file name is the node type.
+- Classes load lazily, so an error inside one shows up on first use. `--smoke-test` loads all of them,
+  and `package:loadClasses()` does the same in tests.
+- Two classes can use each other as globals inside functions; a cycle at load time (a file reading the
+  other class while it loads) is reported as a circular dependency.
+- Editor support: `python tools/project/writeLuarc.py <project folder>` writes `.luarc.json` with these names as
+  known globals for LuaLS.
+
+Use classes for types and helpers. State shared between nodes belongs in signals and attributes;
+long-lived services are a separate topic.
+
 ## Signal
 
 `Signal.new()` makes a list of callbacks. Nodes use the same class for their signals.

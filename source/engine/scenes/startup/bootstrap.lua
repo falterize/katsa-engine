@@ -30,6 +30,8 @@ function Bootstrap.install(options)
     -- A project (conf.lua) can add scenes, a start scene and `shared://` folders; the engine's own
     -- `assets` always come first.
     local opened = require('source.engine.scenes.package.project').read(project)
+    -- Modules of the project's scripts/ that declare `className` become globals (lazy).
+    require('source.engine.core.classNames').installProject()
     local shared = opened.shared
     require('source.engine.plugins').setDefaults(project.plugins)
     local createScene = options.createScene
@@ -267,6 +269,13 @@ function Bootstrap.install(options)
                             manager.journal.entries[1] and manager.journal.entries[1].message
                         )
                 )
+                -- Classes load lazily; the smoke run loads them all so a broken one fails here.
+                local ClassNames = require('source.engine.core.classNames')
+                ClassNames.loadAll(ClassNames.project(), ClassNames.requireRooted)
+                local scene = Runtime.activeScene()
+                if scene and scene.package then
+                    scene.package:loadClasses()
+                end
                 print('PASSED SMOKE: ten update/render frames')
                 katsa.event.quit()
             end
