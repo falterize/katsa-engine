@@ -152,12 +152,12 @@ function UI:bindBillboard(owner)
     self.owner, self.content, self.children = owner, owner, owner.children
 end
 
--- A clickable text: a Label with the theme's button look and a Button2D inside. Connect
+-- A clickable text: a Label with the default dark-blue button color and a Button2D inside. Connect
 -- `press`/`click` on the returned Label, or on its Button2D child (`node._button2D`).
 function UI:labelButton(settings, parent)
     settings = settings or {}
     if settings.backgroundColor == nil then
-        settings.backgroundColor = { unpack(require('source.engine.ui.style.theme').button) }
+        settings.backgroundColor = { 0.085, 0.135, 0.19 }
         if settings.backgroundTransparency == nil then
             settings.backgroundTransparency = 0
         end

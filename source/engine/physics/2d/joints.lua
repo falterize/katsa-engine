@@ -68,9 +68,9 @@ end
 -- Keeps the Box2D joint in step with the node every physics step: creates it, applies motors and
 -- limits, and releases it when disabled or broken.
 function Joints.step(self)
-    if self.destroyed or self.enabled == false or self.broken then
+    if self.destroyed or self.enabled == false or self.isBroken then
         self:releaseJoint()
-        self.status = self.broken and 'Broken' or 'Disabled'
+        self.status = self.isBroken and 'Broken' or 'Disabled'
         return
     end
     local a, x0, y0, angle = endpoint(
@@ -162,7 +162,7 @@ function Joints.checkBreak(self, dt)
         self.breakForce > 0 and self.reactionForce > self.breakForce
         or self.breakTorque > 0 and self.reactionTorque > self.breakTorque
     then
-        self.broken = true
+        self.isBroken = true
         self:releaseJoint()
         self.status = 'Broken'
         Signals.emit(self, 'broken', self.reactionForce, self.reactionTorque)

@@ -2,7 +2,7 @@ local Array = require('../../math.array')
 local ipairs = require('../../math.array').ipairs
 local pairs = require('../../math.array').pairs
 local Properties = require('./properties')
-local buttonColor = require('../../ui.style.theme').button
+local buttonColor = { 0.085, 0.135, 0.19 }
 
 local function clear(node)
     while #node.children > 0 do

@@ -206,7 +206,7 @@ Methods:
 - `World2D:invalidate()` — Marks the layout dirty: it is recomputed before the next draw. Property setters call it; call it after changing nodes behind the engine's back.
 - `World2D:invalidatePaint()` — Marks the picture dirty without a new layout, for changes that only affect painting (colour, transparency).
 - `World2D:isWorking(node)` — Returns true when the node and its ancestors are enabled and their layer is shown, so the node takes part in input and materials.
-- `World2D:labelButton(settings, parent)` — A clickable text: a Label with the theme's button look and a Button2D inside. Connect `press`/`click` on the returned Label, or on its Button2D child (`node._button2D`).
+- `World2D:labelButton(settings, parent)` — A clickable text: a Label with the default dark-blue button color and a Button2D inside. Connect `press`/`click` on the returned Label, or on its Button2D child (`node._button2D`).
 - `World2D:layerVisible(node)` — Returns true when the layer group of the node is visible to the viewer of this UI.
 - `World2D:layout()` — Computes the position and size of every node when the layout is dirty. Drawing and picking call it; scripts rarely need to.
 - `World2D:layoutOnce()` — Lays out at most once per frame unless something known changed (a vector write, a structural change: `epoch` and `revision`). The absolute getters use it, so reading the layout of many nodes costs one scan instead of one per call. A plain scalar write (`node.text = ...`) is seen by the next frame's scan, or at once with `ui:layout()`.

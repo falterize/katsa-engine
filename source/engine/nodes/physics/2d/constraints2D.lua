@@ -90,7 +90,7 @@ Constraint2D.checkBreak = Joints.checkBreak
 
 -- Repairs a broken constraint: clears broken and builds the joint again.
 function Constraint2D:repair()
-    self.broken = false
+    self.isBroken = false
     self:releaseJoint()
 end
 

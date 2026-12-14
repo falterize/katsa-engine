@@ -55,7 +55,7 @@
  "A bare UINode (an effect or a modifier) paints nothing; Frame draws the background.": "Голый UINode (эффект или модификатор) ничего не рисует; фон рисует Frame.",
  "A body collides, is queried or triggers when any enabled collider does; the first enabled collider names its collision group.": "Тело сталкивается, участвует в запросах или срабатывает как триггер, если это делает любой включённый коллайдер; первый включённый коллайдер называет группу столкновений.",
  "A body entered or left a trigger": "Тело вошло в триггер или вышло из него",
- "A clickable text: a Label with the theme's button look and a Button2D inside. Connect `press`/`click` on the returned Label, or on its Button2D child (`node._button2D`).": "Кликабельный текст: Label с видом кнопки темы и Button2D внутри. Подключайте `press`/`click` к возвращённому Label или к его дочерней Button2D (`node._button2D`).",
+ "A clickable text: a Label with the default dark-blue button color and a Button2D inside. Connect `press`/`click` on the returned Label, or on its Button2D child (`node._button2D`).": "Кликабельный текст: Label с тёмно-синим цветом кнопки по умолчанию и Button2D внутри. Подключайте `press`/`click` к возвращённому Label или к его дочерней Button2D (`node._button2D`).",
  "A clip marker was passed": "Пройден маркер клипа",
  "A clip of this model plays as it is; a clip of another skeleton is retargeted onto this one by bone name (see animation/retarget.lua) and cached per clip and bone map.": "Клип этой модели играет как есть; клип другого скелета переносится на этот по именам костей (см. animation/retarget.lua) и кэшируется для каждого клипа и карты костей.",
  "A copy of the resolved settings.": "Копия рассчитанных настроек.",
