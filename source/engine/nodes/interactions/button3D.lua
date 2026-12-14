@@ -1,7 +1,9 @@
 local Node = require('../core.baseNode')
 local M = require('../../math.math3d')
+local Signals = require('../core.signals')
 
 local Class = Node.define('Button3D', 'Node')
+Signals.declare(Class, { 'press', 'release', 'click', 'cancel' })
 
 require('../../components.ordering.priority').describe(Class)
 

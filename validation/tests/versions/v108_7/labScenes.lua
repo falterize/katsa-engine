@@ -61,7 +61,7 @@ function Module.run(self)
         for _, agent in ipairs(lab.agents) do
             local name = agent.name
             peak[name], jumps[name], climbs[name] = 0, 0, 0
-            agent:connect('linkReached', function(link)
+            agent.linkReached:connect(function(link)
                 local counts = link.action == 'jump' and jumps or climbs
                 counts[name] = counts[name] + 1
             end)

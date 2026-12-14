@@ -16,7 +16,7 @@ function Editor.open(popup)
             text = 'Clear mask (all bones)',
             fontSize = 13,
         }, popup.body)
-        node:connect('press', function()
+        node.press:connect(function()
             popup.target.boneMask = {}
             Editor.open(popup)
         end)
@@ -41,7 +41,7 @@ function Editor.open(popup)
                     text = (weight ~= nil and '- ' or '+ ') .. name,
                     fontSize = 11,
                 }, popup.body)
-                node:connect('press', function()
+                node.press:connect(function()
                     if popup.workspace.editing and not popup:commitInput() then
                         return
                     end
@@ -62,7 +62,7 @@ function Editor.open(popup)
                         max = 1,
                         value = weight,
                     }, popup.body)
-                    node:connect('changed', function(value)
+                    node.changed:connect(function(value)
                         popup.target.boneMask[name] = value
                     end)
                 end

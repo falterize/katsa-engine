@@ -13,7 +13,7 @@
 
 ```lua
 local layer = world:create('ImGuiLayer', { theme = 'Dark', scale = 1 })
-layer:connect('gui', function(ig)
+layer.gui:connect(function(ig)
     if ig.begin('Spawner') then
         if ig.button('Spawn') then spawn() end
     end
@@ -129,7 +129,7 @@ if not agent:isNavigationFinished() then
     local action = agent:getNextAction()       -- '' or 'jump', 'climb', 'door' ...
     local landing = agent:getActionTarget()    -- where that action ends (or nil)
 end
-agent:connect('arrived', f)  -- also 'pathFailed' and 'linkReached' (link)
+agent.arrived:connect(f)  -- also 'pathFailed' and 'linkReached' (link)
 ```
 
 Базовый класс и унаследованные свойства: [Node](core.md#node).

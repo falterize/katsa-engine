@@ -48,7 +48,7 @@ local activate = panel.ui:labelButton({
     textScaled = true,
     backgroundColor = { 0.1, 0.3, 0.5 },
 }, panel)
-activate:connect('click', function()
+activate.click:connect(function()
     print('Activated')
 end)
 ```

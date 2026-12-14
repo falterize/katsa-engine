@@ -21,8 +21,12 @@ local function listing(path)
     return names
 end
 
--- Signal names the page builds from two parts (`'collision' .. 'Enter'`).
+-- Names on the signals page that are not signals of one class: methods that return a signal, and
+-- names the page builds from two parts (`'collision' .. 'Enter'`).
 local COMPUTED = {
+    getAttributeSignal = true,
+    getPropertySignal = true,
+    getMarkerSignal = true,
     collisionEnter = true,
     collisionExit = true,
     triggerEnter2D = true,

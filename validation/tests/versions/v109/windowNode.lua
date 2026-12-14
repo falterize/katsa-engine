@@ -34,7 +34,7 @@ function Module.run(self)
     self:check(node.width == 500 and node.height == 300, 'A resize by the player is written back')
 
     local drawn = 0
-    node:connect('draw', function()
+    node.draw:connect(function()
         drawn = drawn + 1
     end)
     world:updateNodes(0.05)
@@ -72,7 +72,7 @@ function Module.run(self)
     world:updateNodes(0.02)
     self:check(not window:isOpen() and node:getWindow() == nil, 'open = false closes the window')
     local closed = 0
-    node:connect('closed', function()
+    node.closed:connect(function()
         closed = closed + 1
     end)
     node.open = true
@@ -163,7 +163,7 @@ function Module.run(self)
         'Widgets created with the node as parent go into its UI'
     )
     local clicks = 0
-    box:connect('click', function()
+    box.click:connect(function()
         clicks = clicks + 1
     end)
     local draws = 0
@@ -219,7 +219,7 @@ function Module.run(self)
         zoomed
     )
     local zclicks = 0
-    zbox:connect('click', function()
+    zbox.click:connect(function()
         zclicks = zclicks + 1
     end)
     scaled_world:updateNodes(0.1)

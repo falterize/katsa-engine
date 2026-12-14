@@ -44,7 +44,7 @@ function Tests.run(tester)
     )
     tester:check(visual.parent == collider, 'Visual widgets can belong directly to Collider2D')
     -- A plain Label takes no input; a press connection makes the widget hit-testable.
-    visual:connect('press', function() end)
+    visual.press:connect(function() end)
     ui:layout()
     tester:check(
         visual._width == 40 and visual._height == 20 and visual._x == 0,

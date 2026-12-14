@@ -32,7 +32,7 @@ function Popup.new(workspace, field)
             backgroundColor = { 0, 0, 0 },
             backgroundTransparency = 0.4,
         }, self.group)
-        node:connect('press', function()
+        node.press:connect(function()
             self:close(false)
         end)
     end
@@ -72,7 +72,7 @@ function Popup.new(workspace, field)
             fontSize = 15,
             backgroundColor = { 0.1, 0.32, 0.45 },
         }, self.panel)
-        node:connect('press', function()
+        node.press:connect(function()
             self:close(true)
         end)
     end
@@ -85,7 +85,7 @@ function Popup.new(workspace, field)
             fontSize = 15,
             backgroundColor = { 0.1, 0.16, 0.23 },
         }, self.panel)
-        node:connect('press', function()
+        node.press:connect(function()
             self:close(false)
         end)
     end
@@ -179,7 +179,7 @@ function Popup:input(label, value, y, callback)
         fontSize = 14,
         backgroundColor = { 0.085, 0.135, 0.19 },
     }, self.body)
-    node:connect('press', function()
+    node.press:connect(function()
         local ws = self.workspace
         if self.focusNode == node and ws.editing then
             return

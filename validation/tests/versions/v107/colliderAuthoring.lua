@@ -91,10 +91,10 @@ function Tests.run(tester)
     local solid = body(600, 100, 'Static')
     local actor = body(600, 100)
     local solidExits, sensorEnters = 0, 0
-    solid:connect('collisionExit', function()
+    solid.collisionExit:connect(function()
         solidExits = solidExits + 1
     end)
-    solid:connect('triggerEnter', function()
+    solid.triggerEnter:connect(function()
         sensorEnters = sensorEnters + 1
     end)
     physics:update(1 / 60)

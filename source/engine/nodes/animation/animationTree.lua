@@ -15,8 +15,10 @@ local Node = require('../core.baseNode')
 local Animator = require('./animator')
 local Tree = require('../../animation.tree')
 local FromNodes = require('../../animation.tree.fromNodes')
+local Signals = require('../core.signals')
 
 local Class = Node.define('AnimationTree', 'Node')
+Signals.declare(Class, { 'stateChanged' })
 Class.propertySchema = {
     active = {},
     liveEdit = {},
@@ -79,7 +81,7 @@ function Class:connect()
         self.tree:set(name, value)
     end
     self.tree.onStateChanged = function(machine, from, to)
-        self:emit('stateChanged', machine.name, from, to)
+        Signals.emit(self, 'stateChanged', machine.name, from, to)
     end
     self:onDestroy(function()
         if self.tree then

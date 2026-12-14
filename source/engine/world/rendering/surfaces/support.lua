@@ -35,7 +35,7 @@ function Support.set(node, reference)
     node._adorneeLost = false
     node.supportStatus = 'Ready'
     if reference then
-        node._adorneeConnection = reference:connect('destroying', function()
+        node._adorneeConnection = reference.destroying:connect(function()
             rawset(node, '_adornee', nil)
             node._adorneeLost = true
             node.drawable = false

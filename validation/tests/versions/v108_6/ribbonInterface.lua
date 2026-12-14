@@ -8,12 +8,11 @@ function Module.run(self)
     local ui = {}
     function ui:labelButton(props)
         buttons[#buttons + 1] = props
-        function props:connect(_, handler)
-            self.handler = handler
-        end
-        function props:press()
-            self.handler()
-        end
+        props.press = {
+            connect = function(_, handler)
+                props.handler = handler
+            end,
+        }
         return props
     end
     function ui:create(_, props)
@@ -52,7 +51,7 @@ function Module.run(self)
     local function press(text)
         for _, button in ipairs(buttons) do
             if button.text:find(text, 1, true) then
-                button:press()
+                button.handler()
                 return button
             end
         end

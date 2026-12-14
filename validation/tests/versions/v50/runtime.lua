@@ -147,7 +147,7 @@ function Runtime:update(dt)
             self:check(panel.visible, 'Lab toggle expands content')
         end
     elseif scene.zone == 'collisionBox' then
-        scene.state.focusButton:press()
+        scene.state.focusButton:pointerDown()
         scene.renderer:prepare(scene.world, scene.camera, scene.time.elapsed)
         local board = scene.state.board
         self:check(

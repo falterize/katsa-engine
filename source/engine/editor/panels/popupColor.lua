@@ -56,7 +56,7 @@ function PopupColor.install(Popup)
                     text = '',
                     backgroundColor = c,
                 }, self.body)
-                node:connect('press', function()
+                node.press:connect(function()
                     self:setRGB({ unpack(c) })
                 end)
             end
@@ -77,7 +77,7 @@ function PopupColor.install(Popup)
                 size = { 0.6, -12, 0, 38 },
                 value = self.rgb[i],
             }, self.body)
-            self.channels[i]:connect('changed', function(v)
+            self.channels[i].changed:connect(function(v)
                 local rgb = { unpack(self.rgb) }
                 rgb[index] = v
                 self:setRGB(rgb)

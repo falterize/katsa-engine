@@ -37,7 +37,7 @@ function DebugMenu:created()
         backgroundColor = { 0.08, 0.16, 0.25 },
         backgroundTransparency = 0.05,
     }, controls)
-    scene.debugButton:connect('press', function()
+    scene.debugButton.press:connect(function()
         self:toggle()
     end)
     ToolKey.bind(scene, 'debug', 'f4', function()

@@ -1,8 +1,10 @@
 local ipairs = require('source.engine.math.array').ipairs
 local Node = require('../../core.baseNode')
 local Snapshot = require('source.engine.ui.layout.valueSnapshot')
+local Signals = require('../../core.signals')
 
 local Class = Node.define('Body3D', 'Node3D')
+Signals.declare(Class, { 'contactBegin', 'contactEnd', 'triggerEnter', 'triggerExit' })
 
 -- Live solver state, read and written through `node.physics` (docs/guides/physics/nodeAccess.md).
 -- Before the body exists a written value is kept and handed to the body when it is created.

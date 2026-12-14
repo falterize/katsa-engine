@@ -9,6 +9,7 @@
 --   * a Label that sits right above a Slider names that slider ("Gravity: 0.50" -> "Gravity");
 --   * buttons that share a row in the engine layout (same top) share a row here;
 --   * a button whose text ends in ": ON" / ": OFF" (any case) is a checkbox.
+local Signals = require('source.engine.nodes.core.signals')
 local ControlPanels = {}
 
 local WIDTH = 360
@@ -67,13 +68,13 @@ local function slider(ig, node, name)
         ig.sliderFloat(name or '##slider', node.value, node.min, node.max, '%.2f')
     if changed then
         node.value = value
-        node:emit('changed', value, node)
+        Signals.emit(node, 'changed', value, node)
     end
     ig.popID()
 end
 
 local function press(node)
-    node:emit('press', node, 0, 0, 'imgui')
+    Signals.emit(node, 'press', node, 0, 0, 'imgui')
 end
 
 -- Draws one row of buttons as wide as their engine columns (1/3 of the row -> three per row), but

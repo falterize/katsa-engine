@@ -1,3 +1,4 @@
+local Signals = require('../../nodes.core.signals')
 local Contacts = {}
 
 local function queue(physics, phase, a, b, contact, impulse)
@@ -74,9 +75,7 @@ local function emit(body, name, other, event)
     if body.destroyed or body._pendingDestroy or body.node.destroyed then
         return
     end
-    if body.node.emit then
-        body.node:emit(name, other.node, event)
-    end
+    Signals.emit(body.node, name, other.node, event)
     local callback = body[name]
     if callback then
         callback(body.node, other.node, event)

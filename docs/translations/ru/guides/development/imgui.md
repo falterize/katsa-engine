@@ -21,7 +21,7 @@ Rendering, Directions, Diagnostics) с переключателями старо
 
 ```lua
 local layer = world:create('ImGuiLayer', { name = 'Gui', theme = 'Dark', scale = 1 })
-layer:connect('gui', function(ig)
+layer.gui:connect(function(ig)
     if ig.begin('Spawner') then
         if ig.button('Spawn') then spawn() end
         ig.text('Bodies: ' .. count)

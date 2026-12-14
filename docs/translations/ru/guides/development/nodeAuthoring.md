@@ -67,15 +67,16 @@ world:create -> Node.instantiate -> inherited Mesh3D.mount -> world:addObject
 | `removeTag(tag)` | Удалить тег; вернуть self. |
 | `hasTag(tag)` | Вернуть булево значение. |
 | `getTags()` | Отсортированный массив-снимок строк-тегов. |
-| `setAttribute(name, value)` | Сохранить именованное значение (булево, число, строка, вектор, любая таблица или функция либо ссылка на узел); `nil` удаляет. Вызывает `AttributeChanged(name, value)` и `AttributeChanged:<name>(value)`. |
+| `setAttribute(name, value)` | Сохранить именованное значение (булево, число, строка, вектор, любая таблица или функция либо ссылка на узел); `nil` удаляет. Вызывает сигнал `attributeChanged(name, value)` и сигнал самого атрибута. |
 | `getAttribute(name, default)` | Прочитать атрибут; ссылка на уничтоженный узел читается как nil. |
 | `getAttributes()`, `getAttributeNames()` | Новая таблица `{ name = value }` / отсортированные имена. |
-| `onAttributeChanged(name, callback)` | Подписаться на один атрибут; вернуть соединение. |
+| `getAttributeSignal(name)` | Сигнал одного атрибута (`node:getAttributeSignal('health'):connect(fn)`). |
+| `getPropertySignal(key)` | Сигнал одного свойства; срабатывает при записи из инспектора. |
 | `setAttributeReference(name, node)` | Держать слот типа «узел», который может быть пустым («None» в инспекторе). |
 | `attachment(properties)` | Создать потомка Attachment3D через низкоуровневый конструктор узла. |
 | `setProcess(enabled)` | Включить или отключить планирование NodeTree этого мира; требует живого присоединённого узла с методом update. |
-| `connect(eventName, callback)` | Подписаться на именованный сигнал; вернуть соединение. |
-| `emit(eventName, ...)` | Синхронно доставить аргументы слушателям. |
+| `node.<signal>:connect(callback)` | Подписаться на сигнал, объявленный классом; вернуть соединение. |
+| `node.<signal>:emit(...)` | Синхронно доставить аргументы слушателям. |
 | `connection:disconnect()` | Остановить подписку; повторный вызов безопасен. |
 | `trackConnection(connection)` | Автоматически отключать внешнюю подписку при уничтожении этого узла. |
 | `own(resource)` | Освободить ресурс, которым узел владеет единолично, при уничтожении; у ресурса должен быть release. |
@@ -163,7 +164,7 @@ world:create -> Node.instantiate -> inherited Mesh3D.mount -> world:addObject
 | `Button3D:getTarget()` | Определить явную цель или родителя. |
 | `Button3D:canActivate()` | Проверить включённость и живость цели, видимость, источник взаимодействия и радиус. |
 | `Button3D:contains(mesh)` | Истина, если меш является целью или лежит под ней. |
-| `Button3D:press(id, checked)` / `release(id)` / `cancel(id)` / `click(id, checked)` | Глаголы указателя; сигналы `press`, `release`, `click`, `cancel`; `checked` применяет `canActivate`. |
+| `Button3D:pointerDown(id, checked)` / `pointerUp(id)` / `pointerCancel(id)` / `tap(id, checked)` | Глаголы указателя; сигналы `press`, `release`, `click`, `cancel`; `checked` применяет `canActivate`. |
 | `Decal3D:setAdornee(node)` | Сменить его опорный узел поверхности. |
 | `Decal3D:update(world, camera)` | Обновление поверхности и проекции, управляемое рендерером. |
 | `SurfaceUI:update(world, camera)` | Обновление холста и проекции граней, управляемое рендерером. |
@@ -183,7 +184,7 @@ world:create -> Node.instantiate -> inherited Mesh3D.mount -> world:addObject
 | `ParticleEmitter3D:setAdornee(node)` | Сменить его опорный узел излучения. |
 | `ParticleEmitter3D:emissionMatrix(render)` | Точная или визуальная система координат излучения. |
 | `ParticleEmitter3D:getWorldMatrix()` / `getRenderWorldMatrix()` | Специализируют пространственные геттеры, используя систему координат излучения. |
-| `ParticleEmitter3D:emit(count)` | Выпустить пачку частиц; строка в качестве первого аргумента вместо этого вызывает общий API сигналов. |
+| `ParticleEmitter3D:emit(count)` | Выпустить пачку частиц. |
 | `ParticleEmitter3D:clear()` | Вернуть существующие частицы в пул и сбросить liveCount. |
 | `ParticleEmitter3D:setSeed(seed)` | Сбросить зерно его генератора случайных чисел. |
 | `Animator:load(identifier, settings)` | Создать дорожку по индексу клипа, имени или таблице клипа. |
@@ -302,6 +303,33 @@ local spinner = world3D:create('Spinner', {
 `Mesh3D` добавляет отображаемую геометрию. Определения могут открывать ваши собственные обычные
 методы и сигналы. Хуки start/update узла получают self, а не состояние сцены;
 храните нужные ссылки приложения явно, а не рассчитывайте на глобальные переменные.
+
+### Свои сигналы
+
+Сигналы класса узла объявляются простым списком; каждое имя становится полем только для чтения с `Signal`:
+
+```lua
+local Door = {
+    base = 'Mesh3D',
+    signals = { 'opened', 'closed' },
+}
+
+function Door:open(who)
+    self.opened:emit(who)
+end
+
+-- в другом месте
+door.opened:connect(function(who)
+    print(who, 'opened the door')
+end)
+```
+
+Правила: сигнал не может называться так же, как метод или свойство класса; необъявленное имя даёт `nil`.
+Аргументы описывайте комментарием или в документации. Форма-таблица
+`signals = { opened = { 'who' }, closed = {} }` тоже принимается: список аргументов служит только
+заметкой для читателя и не проверяется во время работы. Движок и примеры используют простой список.
+Динамические имена: `node:getAttributeSignal(name)`, `node:getPropertySignal(key)` и
+`track:getMarkerSignal(name)`.
 
 ## Скрипты, системы и код UI
 

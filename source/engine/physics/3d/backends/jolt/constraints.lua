@@ -2,6 +2,7 @@ local Jobs = require('./native.jobs')
 local Library = require('./library')
 local NativeMath = require('./nativeMath')
 local O = require('../oimo.types')
+local Signals = require('source.engine.nodes.core.signals')
 
 local C, ffi = Library.C, Library.ffi
 local vector, cast = NativeMath.vector, NativeMath.cast
@@ -314,7 +315,7 @@ function Constraints:checkBreaks(dt)
                 if owner and not owner.destroyed then
                     owner.enabled = false
                     owner.status = 'Broken'
-                    owner:emit('broken', owner)
+                    Signals.emit(owner, 'broken', owner)
                 end
             end
         end

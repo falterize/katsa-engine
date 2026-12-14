@@ -295,10 +295,10 @@ local circleBodies = physics:overlapCircle({ 400, 100 }, 50)
 ## Контакты, триггеры и группы
 
 ```lua
-ball:connect('collisionEnter', function(otherNode, contact)
+ball.collisionEnter:connect(function(otherNode, contact)
     print(otherNode.name)
 end)
-ball:connect('triggerEnter', function(otherNode, contact)
+ball.triggerEnter:connect(function(otherNode, contact)
     otherNode:destroy()
 end)
 physics:setGroupsCollidable('Player', 'Decoration', false)

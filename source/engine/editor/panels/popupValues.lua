@@ -16,7 +16,7 @@ function PopupValues.install(Popup)
                     fontSize = 16,
                     backgroundColor = { 0.085, 0.135, 0.19 },
                 }, self.body)
-                node:connect('press', function()
+                node.press:connect(function()
                     local ok, err = require('source.engine.editor.inspectors.properties').set(
                         self.workspace.scene,
                         self.target,
@@ -108,7 +108,7 @@ function PopupValues.install(Popup)
                     maxTextSize = 13,
                     backgroundColor = { 0.085, 0.135, 0.19 },
                 }, self.body)
-                node:connect('press', function()
+                node.press:connect(function()
                     self.workspace:cancelEdit()
                     self.focusNode, self.inputCallback = nil, nil
                     local ok, err = require('source.engine.editor.inspectors.properties').set(

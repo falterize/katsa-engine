@@ -65,7 +65,7 @@ function Module.run(self)
     require('source.engine.plugins').activate(world, { 'imgui' })
     local layer = world:create('ImGuiLayer', { name = 'Gui', theme = 'Light', scale = 1.5 })
     local seen
-    layer:connect('gui', function(ig)
+    layer.gui:connect(function(ig)
         seen = ig
     end)
     gui:frame(1 / 60, function()

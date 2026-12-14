@@ -216,7 +216,7 @@ katsa.window.broadcast('theme', 'dark')           -- every window's handlers
 
 ```lua
 local tools = world:create('Window', { title = 'Tools', width = 320, height = 480, scene = 'toolsPanel', parentWindow = main })
-tools:connect('closed', function() print('tools closed') end)
+tools.closed:connect(function() print('tools closed') end)
 tools.title = 'Tools (2)'          -- applied on the next update
 tools.open = false                 -- closes the window; true opens it again
 ```
@@ -237,7 +237,7 @@ tools.open = false                 -- closes the window; true opens it again
 | `clearColor` | Background of a window without `scene`. |
 | `focused` (read only) | Whether the window has input focus. |
 
-Signals: `opened(window)`, `closed`, `resized(w, h)`, `closeRequested` (when connected, the close button only raises it; set `open = false` to close), `draw(window)` for a window without `scene` (the window is the render target: use `katsa.graphics`), and every window event under the katsa callback's name (`mousepressed`, `keypressed`, `textinput`, ...). Methods: `getWindow()` (the `katsa.window` object, nil while closed), `getHost()` (the scene host).
+Signals: `opened(window)`, `closed`, `resized(w, h)`, `focusChanged`, `visibilityChanged`, `closeRequested` (when connected, the close button only raises it; set `open = false` to close), `draw(window)` for a window without `scene` (the window is the render target: use `katsa.graphics`), and every window event under the katsa callback's name (`mousepressed`, `keypressed`, `textinput`, ...). Methods: `getWindow()` (the `katsa.window` object, nil while closed), `getHost()` (the scene host).
 
 **Why a node.** A window then behaves like everything else in the scene: it is authored once in the scene file and shows its properties in the inspector with hints; it is created and closed with its scene (destroying the node closes the window and its scene, so no window is left behind when a scene is switched or released); its properties can be scripted or animated and are read back when the player changes them (resize, close), so what the node says is what the window is; a nested `parentWindow` reference is a normal node reference that the editor checks and resolves; and several windows are several siblings with ordinary names and clones instead of ids kept in a script. The runtime API (`katsa.window`, `runScene`, `katsa.scene.open`) stays the way for windows made from code; the node drives the same calls, so both can be mixed. Properties are applied from the node's update, so a node in a world that is not updated opens no window. Code can change the window too (`katsa.window` calls, the player moving or resizing it): the node reads those changes back, so what it says is what the window is.
 
@@ -249,7 +249,7 @@ A Window node without `scene` has a UI of its own, so a window can be built from
 local tools = world:create('Window', { title = 'Tools', width = 260, height = 320 })
 local panel = world:create('Frame', { size = { 1, 0, 1, 0 }, backgroundColor = { 0.1, 0.12, 0.16 } }, tools)
 local button = world:create('Frame', { position = { 0, 12, 0, 12 }, size = { 0, 120, 0, 36 } }, panel)
-button:connect('click', function() print('clicked in the Tools window') end)
+button.click:connect(function() print('clicked in the Tools window') end)
 ```
 
 - The node owns a `World2D` child named `UI` (`tools.ui`, its `content` is the HUD group). Widgets created with the **node as parent** go into it (`world:create(widget, props, tools)` works like `world:create(widget, props, tools.ui.content)`), so in the Explorer they sit below the window: `Window > UI > HUD > ...`.

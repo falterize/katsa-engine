@@ -65,27 +65,25 @@ actor:send('config', settings)                           -- fire and forget
 - `Node:attachment(properties)` — Создаёт дочерний Attachment3D этого узла: именованную точку, следующую за ним. Возвращает крепление.
 - `Node:attributeView()` — Таблица, поля которой читают и пишут атрибуты (для редакторов, ожидающих контейнер).
 - `Node:clone(properties, parent)` — Глубокая копия этого узла и его потомков; `properties` переопределяет поля копии (например { Name = 'Copy' }), а `parent` по умолчанию — родитель этого узла.
-- `Node:connect(event, callback)` — Подключает колбэк к сигналу по имени: node:connect('click', function(...) end). Возвращает соединение с методом disconnect. Новый колбэк впервые срабатывает при следующем испускании сигнала.
 - `Node:create(className, properties)` — Создаёт узел как потомка этого и возвращает потомка, так что вызовы выстраиваются в цепочку: `world:create('Mesh3D', {...}):create('Decal', {...})`. Его строит ближайший World3D/World2D выше (для мира — сам узел), поэтому 2D- и 3D-классы получают правильного владельца и значения по умолчанию.
 - `Node:destroy()` — Уничтожает узел и всех его потомков: запускает колбэки onDestroy, убирает его из родителя и освобождает то, чем он владеет. Повторное уничтожение ничего не делает.
-- `Node:emit(event)` — Испускает сигнал: вызывает все подключённые колбэки с переданными аргументами в порядке подключения. Ошибка в колбэке выбрасывается после выполнения всех колбэков.
 - `Node:find(nameOrFilter, recursive)` — `find(name)` / `find(path)`: только прямые дети. С `recursive` первый шаг ищется во всём поддереве (в глубину), а остальное идёт по детям. `find({ className = 'World3D' })` принимает ту же таблицу-фильтр, что findAll, и возвращает первое совпадение (прямые дети или всё поддерево с `recursive`).
 - `Node:findAll(filter, recursive)` — Возвращает всех детей, подходящих под таблицу-фильтр { name = ..., className = ..., tag = ... } (должны совпасть все заданные ключи). С recursive true ищет среди всех потомков.
 - `Node:findAncestor(filter)` — Ближайший предок с этим именем или подходящий под таблицу-фильтр, как у findAll (`{ className = 'World3D' }`, `{ tag = 'Level' }`, `{ name = 'Map' }`).
 - `Node:getAttribute(name, default)` — Возвращает значение пользовательского атрибута или default, если он не задан (или это ссылка на уничтоженный узел).
 - `Node:getAttributeNames()` — Имена в стабильном порядке (включая пустые слоты узлов), для редакторов.
+- `Node:getAttributeSignal(name)` — Сигнал одного атрибута: `node:getAttributeSignal('health'):connect(function(value) end)` срабатывает при изменении атрибута и получает новое значение.
 - `Node:getAttributes()` — Новая таблица { name = value } с живыми атрибутами.
 - `Node:getChildren()` — Возвращает новый список прямых детей по порядку.
 - `Node:getDescendants()` — Возвращает новый список всех потомков, дети перед своими детьми.
 - `Node:getFullName(relativeTo)` — Путь от верхнего узла (или от `relativeTo`, который должен быть предком) до этого узла: `node:getFullName(root)` можно передать обратно в `root:find`.
+- `Node:getPropertySignal(key)` — Сигнал одного свойства: `node:getPropertySignal('size'):connect(function(value, component) end)` срабатывает, когда редактор записывает это свойство, как `propertyChanged` для одного свойства.
 - `Node:getTags()` — Возвращает теги узла как отсортированный список.
-- `Node:hasConnections(event)` — Есть ли у события хотя бы одно живое соединение (UI при определении попадания считает такие узлы целями ввода).
 - `Node:hasTag(tag)` — Возвращает true, если у узла есть тег.
 - `Node:isA(className)` — Возвращает true, если узел принадлежит классу или производному от него: part:isA('Node3D').
 - `Node:isAttributeReference(name)` — True, если атрибут хранит (или зарезервирован под) ссылку на узел.
 - `Node:isDescendantOf(other)` — Возвращает true, если other — предок этого узла (его родитель, родитель родителя и так далее).
 - `Node:isStored()` — True внутри ReplicatedStorage/ServerStorage: хранимые узлы — шаблоны; они скрыты (контейнеры невидимы) и не владеют активным физическим телом.
-- `Node:onAttributeChanged(name, callback)` — Подключает колбэк, срабатывающий при изменении атрибута с этим именем; он получает новое значение. Возвращает соединение.
 - `Node:onDestroy(callback)` — Регистрирует колбэк, который срабатывает один раз при уничтожении узла.
 - `Node:own(resource)` — Передаёт узлу ресурс с методом release (канвас, звук, буфер): он освобождается, когда узел уничтожается.
 - `Node:removeTag(tag)` — Удаляет тег. Возвращает узел.
@@ -116,7 +114,7 @@ Folder, дети которого — шаблоны: они хранятся, �
 
 ```lua
 local tools = world:create('Window', { title = 'Tools', width = 320, height = 480, scene = 'toolsPanel' })
-tools:connect('closed', function() print('tools closed') end)
+tools.closed:connect(function() print('tools closed') end)
 tools.title = 'Tools (2)'                -- applied on the next update
 ```
 

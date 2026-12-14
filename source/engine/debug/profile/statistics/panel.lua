@@ -50,7 +50,7 @@ function Panel.new(ui, parent, definitions)
             text = 'Export Stats logs...',
             fontSize = 13,
         }, self.scroll)
-        node:connect('press', function()
+        node.press:connect(function()
             self:showExport()
         end)
     end
@@ -81,7 +81,7 @@ function Panel.new(ui, parent, definitions)
             text = 'Export logs...',
             fontSize = 12,
         }, self.popup)
-        node:connect('press', function()
+        node.press:connect(function()
             self:showExport()
         end)
     end
@@ -91,7 +91,7 @@ function Panel.new(ui, parent, definitions)
             size = { 0, 32, 0, 28 },
             text = 'X',
         }, self.popup)
-        node:connect('press', function()
+        node.press:connect(function()
             self:close()
         end)
     end
@@ -103,7 +103,7 @@ function Panel.new(ui, parent, definitions)
                 text = 'Last ' .. seconds .. 's',
                 fontSize = 12,
             }, self.popup)
-            node:connect('press', function()
+            node.press:connect(function()
                 self.seconds = seconds
                 self:refreshChart()
             end)
@@ -151,7 +151,7 @@ function Panel:buildExport(parent)
             textScaled = true,
             maxTextSize = 13,
         }, self.exportDialog)
-        self.exportButtons[index]:connect('press', function()
+        self.exportButtons[index].press:connect(function()
             self:export(scope, seconds)
         end)
     end
@@ -164,7 +164,7 @@ function Panel:buildExport(parent)
             text = 'Open log folder',
             fontSize = 13,
         }, self.exportDialog)
-        node:connect('press', function()
+        node.press:connect(function()
             katsa.filesystem.createDirectory('stats-logs')
             local path = (katsa.filesystem.getSaveDirectory() .. '/stats-logs'):gsub('\\', '/')
             katsa.system.openURL(
@@ -178,7 +178,7 @@ function Panel:buildExport(parent)
             size = { 0.45, -12, 0, 30 },
             text = 'Close',
         }, self.exportDialog)
-        node:connect('press', function()
+        node.press:connect(function()
             self.exportDialog.visible = false
             self.exportBlocker.visible = false
         end)
@@ -237,7 +237,7 @@ function Panel:ensureRows()
             align = 'Left',
             backgroundTransparency = 0.6,
         }, self.scroll)
-        self.rows[index]:connect('press', function()
+        self.rows[index].press:connect(function()
             self:select(index)
         end)
     end

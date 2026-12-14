@@ -76,8 +76,6 @@ function Node:setProcess(enabled)
     tree:setProcess(self, enabled)
     return self
 end
-Node.connect, Node.emit = Signals.connect, Signals.emit
-Node.hasConnections = Signals.hasConnections
 
 local function unlink(node)
     local parent = rawget(node, '_parent')
@@ -166,7 +164,7 @@ function Node:setParent(parent)
     if parent then
         Hierarchy.announce(self, parent)
     end
-    self:emit('parentChanged', parent, oldParent)
+    Signals.emit(self, 'parentChanged', parent, oldParent)
     return self
 end
 
@@ -195,8 +193,15 @@ end
 
 Node.setAttribute, Node.getAttribute = Attributes.set, Attributes.get
 Node.getAttributes, Node.getAttributeNames = Attributes.all, Attributes.names
-Node.setAttributeReference, Node.onAttributeChanged = Attributes.setReference, Attributes.onChanged
+Node.setAttributeReference, Node.getAttributeSignal = Attributes.setReference, Attributes.signal
 Node.isAttributeReference, Node.attributeView = Attributes.isReference, Attributes.view
+
+-- The signal of one property: `node:getPropertySignal('size'):connect(function(value, component) end)`
+-- runs when the editor writes that property, like `propertyChanged` for that one property.
+function Node:getPropertySignal(key)
+    assert(type(key) == 'string' and key ~= '', 'Property name must be a nonempty string')
+    return Signals.get(self, 'propertyChanged:' .. key)
+end
 
 -- Deep copy of this node and its descendants; `properties` overrides the copy's fields
 -- (for example { Name = 'Copy' }) and `parent` defaults to this node's parent.
@@ -231,6 +236,14 @@ function Node:attachment(properties)
     return Node.new('Attachment3D', properties or {}, self)
 end
 local BaseNode = Node.define('Node')
+Signals.declare(BaseNode, {
+    'started',
+    'destroying',
+    'parentChanged',
+    'descendantAdded',
+    'attributeChanged',
+    'propertyChanged',
+})
 -- Network: a node with `replicated = true` is mirrored on every client (net/replication/init.lua).
 -- The class default makes the flag visible and editable in the inspector without a field per node.
 BaseNode.replicated = false
@@ -243,9 +256,6 @@ for _, key in ipairs({
     'attachment',
     'create',
     'clone',
-    'connect',
-    'hasConnections',
-    'emit',
     'setProcess',
     'isStored',
     'trackConnection',
@@ -266,7 +276,8 @@ for _, key in ipairs({
     'getAttributes',
     'getAttributeNames',
     'setAttributeReference',
-    'onAttributeChanged',
+    'getAttributeSignal',
+    'getPropertySignal',
     'isAttributeReference',
     'attributeView',
 }) do

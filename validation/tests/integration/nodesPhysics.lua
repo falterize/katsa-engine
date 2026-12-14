@@ -88,7 +88,7 @@ return function(test)
     local Input = require('source.engine.input.input')
     local input = Input.new({ ui = ui })
     local clicks = 0
-    button:connect('press', function()
+    button.press:connect(function()
         clicks = clicks + 1
     end)
     input:press('scroll', 1100, 345)

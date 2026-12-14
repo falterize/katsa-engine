@@ -155,10 +155,10 @@ function Tests:physics()
     )
     sensor:addCollider({ shape = 'Box', size = { 30, 30, 30 }, isTrigger = true })
     local entered, exited = 0, 0
-    sensor:connect('triggerEnter', function()
+    sensor.triggerEnter:connect(function()
         entered = entered + 1
     end)
-    sensor:connect('triggerExit', function()
+    sensor.triggerExit:connect(function()
         exited = exited + 1
     end)
     body:setVelocity({ 600, 0, 0 })

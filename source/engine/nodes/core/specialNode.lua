@@ -4,6 +4,7 @@ local ipairs = require('../../math.array').ipairs
 local pairs = require('../../math.array').pairs
 -- Definitions are reusable game modules; registrations belong to one World3D.
 local Node = require('./baseNode')
+local Signals = require('./signals')
 
 local Registry = {}
 
@@ -42,7 +43,12 @@ function Registry.register(world, name, definition)
     class.propertySchema = Tables.copyAuthored(properties)
     class.scriptUpdate = definition.update or base.scriptUpdate
     for key, value in pairs(definition) do
-        if key ~= 'base' and key ~= 'properties' and (key ~= 'update' or not base.update) then
+        if
+            key ~= 'base'
+            and key ~= 'properties'
+            and key ~= 'signals'
+            and (key ~= 'update' or not base.update)
+        then
             class[key] = value
         end
     end
@@ -60,6 +66,9 @@ function Registry.register(world, name, definition)
         if initialize then
             initialize(node)
         end
+    end
+    if definition.signals then
+        Signals.declare(class, definition.signals)
     end
     class.registrationWorld = world
     return class

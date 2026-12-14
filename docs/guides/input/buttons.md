@@ -34,8 +34,8 @@ A button answers only while it can be used: it is `enabled`, its target is visib
 - Every finger and the mouse are separate pointers, each with its own id (`'mouse'` for the mouse),
   so two fingers can hold two buttons at the same time.
 
-Code can do the same without a pointer: `button:press(id)`, `button:release(id)`, `button:cancel(id)`
-and `button:click(id)` (press and release in one go). The id defaults to `'code'`. Each returns
+Code can do the same without a pointer: `button:pointerDown(id)`, `button:pointerUp(id)`, `button:pointerCancel(id)`
+and `button:tap(id)` (press and release in one go). The id defaults to `'code'`. Each returns
 `false` when nothing happened: the button cannot be activated, or there was no press to release.
 
 ```lua
@@ -45,19 +45,19 @@ local quit = ui:labelButton({ text = 'Quit' }, ui.content)
 
 -- The same by hand:
 local play = ui:create('Label', { text = 'Play', size = { 0, 160, 0, 48 } }, ui.content)
-ui:create('Button2D', {}, play):connect('click', function(button, id, target)
+ui:create('Button2D', {}, play).click:connect(function(button, id, target)
     startGame()
 end)
 
 -- A physical 2D object: its UI children are the hit area while it moves.
-ui:create('Button2D', {}, body):connect('click', function() end)
+ui:create('Button2D', {}, body).click:connect(function() end)
 ```
 
 ```lua
 -- A 3D button on a model: clickable when the player stands within 4 units.
 world:setInteractionSource(player)
 local door = world:create('Button3D', { radius = 4 }, doorModel)
-door:connect('click', function(button, id, target)
+door.click:connect(function(button, id, target)
     openDoor(target)
 end)
 ```

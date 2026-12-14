@@ -28,10 +28,10 @@ function Tests.run(tester)
     a:setAttribute('spawn', { 1, 2, 3 })
     a:setAttribute('target', b)
     local seen, named = {}, 0
-    a:connect('attributeChanged', function(name, value)
+    a.attributeChanged:connect(function(name, value)
         seen[#seen + 1] = name .. '=' .. tostring(value)
     end)
-    a:onAttributeChanged('health', function()
+    a:getAttributeSignal('health'):connect(function()
         named = named + 1
     end)
     a:setAttribute('health', 70)

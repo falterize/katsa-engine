@@ -1,7 +1,15 @@
 local Node = require('../../core.baseNode')
 local Spatial = require('../../spatial.node2D')
+local Signals = require('../../core.signals')
 
 local Body2D = Node.define('Body2D', 'Node2D')
+Signals.declare(Body2D, {
+    'collisionEnter',
+    'collisionExit',
+    'collisionHit',
+    'triggerEnter',
+    'triggerExit',
+})
 Body2D.propertySchema = {
     bodyType = { options = { 'Static', 'Dynamic', 'Kinematic' } },
     mass = { min = 0.001 },

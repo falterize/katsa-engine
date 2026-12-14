@@ -122,12 +122,12 @@ return function(test)
     world:create('Collider3D', { shape = 'Box', size = { 30, 30, 30 }, isTrigger = true }, sensor)
     world:updateNodes(0.01) -- the body reads its collider children on the next step
     local entered, exited = 0, 0
-    sensor:connect('triggerEnter', function(other)
+    sensor.triggerEnter:connect(function(other)
         if other == body then
             entered = entered + 1
         end
     end)
-    sensor:connect('triggerExit', function(other)
+    sensor.triggerExit:connect(function(other)
         if other == body then
             exited = exited + 1
         end
@@ -152,7 +152,7 @@ return function(test)
     world:updateNodes(0.01)
     world.physics:update(1 / 60)
     check(entered == 3, 'Re-enabled colliders may enter trigger volumes again')
-    sensor:connect('triggerEnter', function(other)
+    sensor.triggerEnter:connect(function(other)
         if other == nested then
             other.physics:set({ type = 'Kinematic' })
             other.physics:setCollider({ shape = 'Sphere', size = { 2, 2, 2 } })
@@ -167,7 +167,7 @@ return function(test)
             and close(nested:getWorldPosition()[3], 80),
         'Contact-time mode/shape/teleport changes are deferred safely'
     )
-    sensor:connect('triggerEnter', function(other)
+    sensor.triggerEnter:connect(function(other)
         if other.name == 'DeleteInTrigger' then
             other:destroy()
         end

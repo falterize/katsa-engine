@@ -4,7 +4,7 @@ local Panel = require('source.engine.debug.console.consolePanel')
 local Module = {}
 
 local function node(props)
-    props.connect = function() end
+    props.press = { connect = function() end }
     return props
 end
 

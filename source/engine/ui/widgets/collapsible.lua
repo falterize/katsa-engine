@@ -19,7 +19,7 @@ function Collapsible.create(scene, panel, title, position, options)
         backgroundColor = { 0.09, 0.2, 0.29 },
         radius = require('source.engine.ui.style.theme').corner,
     }, parent)
-    toggle:connect('press', function()
+    toggle.press:connect(function()
         expanded = not expanded
         panel.visible = expanded
         toggle.text = (expanded and '− ' or '+ ') .. title

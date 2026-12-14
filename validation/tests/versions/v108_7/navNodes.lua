@@ -52,7 +52,7 @@ function Tests.run(tester)
     local agent = world:create('NavAgent3D', { navMap = map, speed = 6 })
     agent:setPosition({ -10, 0, 0 })
     local arrived = 0
-    agent:connect('arrived', function()
+    agent.arrived:connect(function()
         arrived = arrived + 1
     end)
     world:updateNodes(1 / 60)

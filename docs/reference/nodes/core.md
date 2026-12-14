@@ -65,27 +65,25 @@ Methods:
 - `Node:attachment(properties)` — Creates an Attachment3D child of this node: a named point that follows it. Returns the attachment.
 - `Node:attributeView()` — A table whose fields read and write the attributes (for editors that expect a container).
 - `Node:clone(properties, parent)` — Deep copy of this node and its descendants; `properties` overrides the copy's fields (for example { Name = 'Copy' }) and `parent` defaults to this node's parent.
-- `Node:connect(event, callback)` — Connects a callback to a signal by name: node:connect('click', function(...) end). Returns a connection with a disconnect method. A new callback first runs on the next emission of the signal.
 - `Node:create(className, properties)` — Creates a node as a child of this one and returns the child, so calls chain: `world:create('Mesh3D', {...}):create('Decal', {...})`. The nearest World3D/World2D above (the node itself for a world) builds it, so 2D and 3D classes get the right owner and defaults.
 - `Node:destroy()` — Destroys the node and all its descendants: runs the onDestroy callbacks, removes it from its parent and releases what it owns. Destroying twice does nothing.
-- `Node:emit(event)` — Fires a signal: calls every connected callback with the given arguments, in connection order. An error in a callback is raised after all callbacks ran.
 - `Node:find(nameOrFilter, recursive)` — `find(name)` / `find(path)`: direct children only. With `recursive` the first step is searched in the whole subtree (depth first) and the rest follows child by child. `find({ className = 'World3D' })` takes the same filter table as findAll and returns the first match (direct children, or the whole subtree with `recursive`).
 - `Node:findAll(filter, recursive)` — Returns every child matching a filter table { name = ..., className = ..., tag = ... } (all given keys must match). With recursive true it searches all descendants.
 - `Node:findAncestor(filter)` — The nearest ancestor with this name, or matching a filter table like findAll's (`{ className = 'World3D' }`, `{ tag = 'Level' }`, `{ name = 'Map' }`).
 - `Node:getAttribute(name, default)` — Returns the value of a custom attribute, or default when it is not set (or a node reference that was destroyed).
 - `Node:getAttributeNames()` — Names in a stable order (empty node slots included), for editors.
+- `Node:getAttributeSignal(name)` — The signal of one attribute: `node:getAttributeSignal('health'):connect(function(value) end)` runs when the attribute changes and receives the new value.
 - `Node:getAttributes()` — A fresh { name = value } table of the live attributes.
 - `Node:getChildren()` — Returns a new list with the direct children, in order.
 - `Node:getDescendants()` — Returns a new list with every descendant, children before their own children.
 - `Node:getFullName(relativeTo)` — The path from the top node (or from `relativeTo`, which must be an ancestor) to this node: `node:getFullName(root)` can be given back to `root:find`.
+- `Node:getPropertySignal(key)` — The signal of one property: `node:getPropertySignal('size'):connect(function(value, component) end)` runs when the editor writes that property, like `propertyChanged` for that one property.
 - `Node:getTags()` — Returns the tags of the node as a sorted list.
-- `Node:hasConnections(event)` — Whether the event has at least one live connection (UI hit-testing treats such nodes as input targets).
 - `Node:hasTag(tag)` — Returns true when the node carries the tag.
 - `Node:isA(className)` — Returns true when the node is of the class or of a class derived from it: part:isA('Node3D').
 - `Node:isAttributeReference(name)` — True when the attribute holds (or is reserved for) a node reference.
 - `Node:isDescendantOf(other)` — Returns true when other is an ancestor of this node (its parent, the parent's parent, and so on).
 - `Node:isStored()` — True inside ReplicatedStorage/ServerStorage: stored nodes are templates; they are hidden (the containers are invisible) and own no active physics body.
-- `Node:onAttributeChanged(name, callback)` — Connects a callback that runs when the attribute with that name changes; it receives the new value. Returns the connection.
 - `Node:onDestroy(callback)` — Registers a callback that runs once when the node is destroyed.
 - `Node:own(resource)` — Hands a resource with a release method (a canvas, a sound, a buffer) to the node: it is released when the node is destroyed.
 - `Node:removeTag(tag)` — Removes a tag. Returns the node.
@@ -116,7 +114,7 @@ Example from the source:
 
 ```lua
 local tools = world:create('Window', { title = 'Tools', width = 320, height = 480, scene = 'toolsPanel' })
-tools:connect('closed', function() print('tools closed') end)
+tools.closed:connect(function() print('tools closed') end)
 tools.title = 'Tools (2)'                -- applied on the next update
 ```
 

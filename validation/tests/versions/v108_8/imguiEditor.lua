@@ -195,11 +195,11 @@ function Module.run(self)
         end
     end
     local presses = 0
-    button:connect('press', function()
+    button.press:connect(function()
         presses = presses + 1
     end)
     frames(physical:module('editor').imgui, 3)
-    button:emit('press', button, 0, 0, 'imgui')
+    button.press:emit(button, 0, 0, 'imgui')
     self:check(
         presses == 1 and physical:module('editor').imgui.backend.renderer ~= nil,
         'The mirrored panel draws and its buttons keep their handlers'

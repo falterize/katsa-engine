@@ -80,7 +80,7 @@ function R:update()
         end
         assert(toggle)
         local old = bodyRow.replicated == true
-        toggle.button:click()
+        toggle.button:tap()
         ws:update(0.016)
         self:check(
             (bodyRow.replicated == true) == not old and ws.selected == bodyRow,

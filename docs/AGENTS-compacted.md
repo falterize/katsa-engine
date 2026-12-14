@@ -36,7 +36,7 @@ Read this first after a context reset; read `AGENTS.md` for anything it does not
 - Property writes: fields set once live in the node table (assigning again does not reach `__newindex`); observed fields (`propertyChanges.lua`) are Node3D/material keys only. Do not build features on intercepting assignments.
 - GL state cache must never claim state the driver lacks (suspect it first for intermittent render bugs).
 - Spatial 2D/3D are Y up, screen UDim2 Y down. Advance each simulation exactly once. Never sort authoritative `children`.
-- UI handlers are signals (`node:connect('press', fn)`), never properties. Scene code reaches nodes via `scene.root:find('World3D/World2D')`; `scene.ui` / `world.root` no longer exist.
+- UI handlers are signals (`node.press:connect(fn)`), never properties. Scene code reaches nodes via `scene.root:find('World3D/World2D')`; `scene.ui` / `world.root` no longer exist.
 - Plugins that add features show up as nodes with properties in the inspector (except provider-only `ads`).
 - Empty directories are never stored in git (`tools/project/emptyDirectories.txt`, `python tools/build/restoreEmptyDirs.py`).
 

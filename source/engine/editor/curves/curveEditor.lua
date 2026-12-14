@@ -4,8 +4,10 @@ local ipairs = require('../../math.array').ipairs
 local Node = require('../../nodes')
 local Sequence = require('../../animation.clips.sequence')
 local Axes = require('./curveAxes')
+local Signals = require('../../nodes.core.signals')
 
 local Curve = Node.define('CurveEditor2D', 'Frame')
+Signals.declare(Curve, { 'changed' })
 Curve.interactive = true
 Curve.editorOnly = true
 
@@ -185,7 +187,7 @@ function Curve:pointer(ui, phase, x, y, id)
         end
         self.selected = best
         self._rangeLock = { range(self) }
-        self:emit('changed')
+        Signals.emit(self, 'changed')
         self.drag = { id = id, index = best }
     elseif phase == 'move' and self.drag and self.drag.id == id then
         local index = self.drag.index
@@ -231,7 +233,7 @@ function Curve:pointer(ui, phase, x, y, id)
                 self.points[index + 1].incoming = nil
             end
         end
-        self:emit('changed')
+        Signals.emit(self, 'changed')
     elseif phase == 'release' or phase == 'cancel' then
         self.drag, self._rangeLock = nil, nil
         local last = self.points[#self.points]
@@ -241,7 +243,7 @@ function Curve:pointer(ui, phase, x, y, id)
         if self.onSettle then
             self.onSettle()
         end
-        self:emit('changed')
+        Signals.emit(self, 'changed')
     end
 end
 

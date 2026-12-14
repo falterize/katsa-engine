@@ -8,6 +8,7 @@ local A = require('source.engine.math.affine')
 local Inputs = require('source.engine.physics.3d.constraints.inputs')
 local Settings = require('source.engine.physics.3d.constraints.settings')
 local Distance = require('source.engine.physics.3d.constraints.distance')
+local Signals = require('../../core.signals')
 
 local settingFields = {
     'lowerLimit',
@@ -21,6 +22,7 @@ local settingFields = {
     'breakTorque',
 }
 local C = Node.define('Constraint3D', 'Node')
+Signals.declare(C, { 'broken' })
 C.kind = 'Spherical'
 C.propertySchema = {
     attachment0 = { kind = 'node' },

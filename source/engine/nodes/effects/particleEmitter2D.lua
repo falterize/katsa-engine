@@ -118,12 +118,8 @@ function Class:getRenderWorldMatrix()
     return self:emissionMatrix(true)
 end
 Class.clear, Class.setSeed = Source.clear, Source.setSeed
--- Emits count particles at once: emitter:emit(20). A string argument is a signal name and behaves
--- like Node:emit.
-function Class:emit(count, ...)
-    if type(count) == 'string' then
-        return Node.emit(self, count, ...)
-    end
+-- Emits count particles at once: emitter:emit(20).
+function Class:emit(count)
     assert(not self.destroyed, 'Cannot emit from a destroyed ParticleEmitter2D')
     self:getWorldMatrix()
     return self._particleSystem:emit(self, count)

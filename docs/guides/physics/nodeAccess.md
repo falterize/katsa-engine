@@ -46,7 +46,7 @@ if hit then
     hit.node.physics:applyImpulse({ 0, 10, 0 })  -- and, when you need it, its physics object
 end
 
-ball:connect('contactBegin', function(other)   -- `other` is a node
+ball.contactBegin:connect(function(other)   -- `other` is a node
     print(other.name)
     other.physics:applyImpulse({ 0, 5, 0 })
 end)

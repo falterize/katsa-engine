@@ -70,7 +70,7 @@ function Lifecycle.destroy(self)
             firstError = firstError or message
         end
     end
-    attempt(self.emit, self, 'destroying', self)
+    attempt(Signals.emit, self, 'destroying', self)
     for _, child in ipairs(children) do
         attempt(child.destroy, child)
     end

@@ -42,15 +42,16 @@ Newly registered nodes wait until the next NodeTree update. Nodes destroyed/deta
 ## Events and owned cleanup
 
 ```lua
-local receiver = world:create('Node', { name = 'Receiver' })
-local connection = receiver:connect('ping', function(value)
+-- Signals are fields declared by the node class (`signals = { 'ping' }`).
+local receiver = world:create('Receiver', { name = 'Receiver' })
+local connection = receiver.ping:connect(function(value)
     print(value)
 end)
-receiver:emit('ping', 42)
+receiver.ping:emit(42)
 connection:disconnect()
 
 -- A node can own its subscriptions to other nodes/services.
-actor:trackConnection(receiver:connect('ping', function(value)
+actor:trackConnection(receiver.ping:connect(function(value)
     print(actor.name, value)
 end))
 actor:onDestroy(function()
@@ -60,7 +61,7 @@ end)
 -- actor:own(katsa.graphics.newCanvas(64, 64))
 ```
 
-Connections added during an emission wait until its next emission; disconnections take effect immediately. Nested emission has its own starting listener count. Dead records are compacted at safe boundaries. Destroying an emitter disconnects remaining callbacks. Listener errors allow other still-connected listeners to finish before propagating the first error.
+Declare your own signals on a custom node class with `signals = { 'ping' }` (see Node authoring); a name that is not declared is `nil`, and a signal cannot share a name with a method or property. Connections added during an emission wait until its next emission; disconnections take effect immediately. Nested emission has its own starting listener count. Dead records are compacted at safe boundaries. Destroying an emitter disconnects remaining callbacks. Listener errors allow other still-connected listeners to finish before propagating the first error.
 
 `trackConnection` owns external disconnectable subscriptions. `own` owns an exclusive resource with `release`; do not register shared cached resources here, and do not also put the same resource in the scene Resources owner. `onDestroy` cleanup runs in reverse registration order. These helpers reject closing nodes.
 

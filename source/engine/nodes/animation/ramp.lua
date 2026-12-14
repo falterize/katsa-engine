@@ -4,8 +4,10 @@ local pairs = require('../../math.array').pairs
 local Node = require('../core.baseNode')
 local Sequence = require('../../animation.clips.sequence')
 local Tint = require('../../components.rendering.tint')
+local Signals = require('../core.signals')
 
 local Ramp = Node.define('Ramp', 'Node')
+Signals.declare(Ramp, { 'started', 'completed', 'stopped', 'resumed' })
 Ramp.propertySchema = {
     layerGroup = {
         visibleWhen = function(node)
@@ -270,7 +272,7 @@ function Ramp:play()
             if event == 'completed' or event == 'stopped' then
                 rawset(self, '_playing', false)
             end
-            self:emit(event, track)
+            Signals.emit(self, event, track)
         end)
     end
     self.track:play()

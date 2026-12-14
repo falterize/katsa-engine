@@ -19,11 +19,11 @@ Base class and inherited properties: [Node](core.md#node).
 Methods:
 
 - `Button2D:canActivate()` — A Button2D answers pointer hits only while it is on and its target is visible.
-- `Button2D:cancel(id)` — Cancels a press that is held by the pointer id (default 'code') without a click. Returns false when nothing was held.
-- `Button2D:click(id, checked)` — Press and release in one go: emits press, release and click.
+- `Button2D:pointerCancel(id)` — Cancels a press that is held by the pointer id (default 'code') without a click. Returns false when nothing was held.
+- `Button2D:tap(id, checked)` — Press and release in one go: emits press, release and click.
 - `Button2D:getTarget()` — Returns the node the button acts for: its parent.
-- `Button2D:press(id, checked)` — Presses the button for a pointer id (default 'code'), as a finger or the mouse would. Returns false when it cannot be pressed.
-- `Button2D:release(id)` — Releases the press of a pointer id (default 'code'); a release over the button fires click. Returns false when nothing was held.
+- `Button2D:pointerDown(id, checked)` — Presses the button for a pointer id (default 'code'), as a finger or the mouse would. Returns false when it cannot be pressed.
+- `Button2D:pointerUp(id)` — Releases the press of a pointer id (default 'code'); a release over the button fires click. Returns false when nothing was held.
 
 ### Button3D
 
@@ -42,12 +42,12 @@ Base class and inherited properties: [Node](core.md#node).
 Methods:
 
 - `Button3D:canActivate()` — Returns true when the button may be pressed: enabled, alive and, with a radius, with the player inside it.
-- `Button3D:cancel(id)` — Cancels a press that is held by the pointer id (default 'code') without a click. Returns false when nothing was held.
-- `Button3D:click(id, checked)` — Press and release in one go: emits press, release and click.
+- `Button3D:pointerCancel(id)` — Cancels a press that is held by the pointer id (default 'code') without a click. Returns false when nothing was held.
+- `Button3D:tap(id, checked)` — Press and release in one go: emits press, release and click.
 - `Button3D:contains(mesh)` — True when `mesh` is the target or (with `includeDescendants`) lies anywhere below it, so one button on a Node3D covers a whole model of many parts.
 - `Button3D:getTarget()` — Returns the node the button acts for: its adornee, or its parent.
-- `Button3D:press(id, checked)` — Presses the button for a pointer id (default 'code'), as a finger or the mouse would. Returns false when it cannot be pressed.
-- `Button3D:release(id)` — Releases the press of a pointer id (default 'code'); a release over the button fires click. Returns false when nothing was held.
+- `Button3D:pointerDown(id, checked)` — Presses the button for a pointer id (default 'code'), as a finger or the mouse would. Returns false when it cannot be pressed.
+- `Button3D:pointerUp(id)` — Releases the press of a pointer id (default 'code'); a release over the button fires click. Returns false when nothing was held.
 - `Button3D:setAdornee(node)` — Sets the adornee: the Node3D the button is attached to instead of its parent; nil clears it.
 
 <!-- book:nav -->

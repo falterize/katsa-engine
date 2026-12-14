@@ -21,7 +21,7 @@ local preview = overlay:labelButton({
     size = { 0, 100, 0, 32 },
     text = 'Preview input',
 }, overlay.content)
-preview:connect('press', function()
+preview.press:connect(function()
     print('Pressed')
 end)
 ```

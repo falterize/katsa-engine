@@ -104,7 +104,7 @@ return function(test)
     ui:layout()
     test:check(auto.absoluteCanvasSize[2] == 300, 'Manual Length remains authoritative')
     local presses = 0
-    button:connect('press', function()
+    button.press:connect(function()
         presses = presses + 1
     end)
     group.interactable = false

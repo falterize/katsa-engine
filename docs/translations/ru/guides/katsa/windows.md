@@ -200,7 +200,7 @@ katsa.window.broadcast('theme', 'dark')           -- every window's handlers
 
 ```lua
 local tools = world:create('Window', { title = 'Tools', width = 320, height = 480, scene = 'toolsPanel', parentWindow = main })
-tools:connect('closed', function() print('tools closed') end)
+tools.closed:connect(function() print('tools closed') end)
 tools.title = 'Tools (2)'          -- applied on the next update
 tools.open = false                 -- closes the window; true opens it again
 ```
@@ -221,7 +221,7 @@ tools.open = false                 -- closes the window; true opens it again
 | `clearColor` | Фон окна без `scene`. |
 | `focused` (только чтение) | Есть ли у окна фокус ввода. |
 
-Сигналы: `opened(window)`, `closed`, `resized(w, h)`, `closeRequested` (когда подключён, кнопка закрытия лишь вызывает его; задайте `open = false`, чтобы закрыть), `draw(window)` для окна без `scene` (окно — цель рендера: используйте `katsa.graphics`) и каждое событие окна под именем обратного вызова katsa (`mousepressed`, `keypressed`, `textinput`, ...). Методы: `getWindow()` (объект `katsa.window`, nil пока закрыто), `getHost()` (хост сцены).
+Сигналы: `opened(window)`, `closed`, `resized(w, h)`, `focusChanged`, `visibilityChanged`, `closeRequested` (когда подключён, кнопка закрытия лишь вызывает его; задайте `open = false`, чтобы закрыть), `draw(window)` для окна без `scene` (окно — цель рендера: используйте `katsa.graphics`) и каждое событие окна под именем обратного вызова katsa (`mousepressed`, `keypressed`, `textinput`, ...). Методы: `getWindow()` (объект `katsa.window`, nil пока закрыто), `getHost()` (хост сцены).
 
 **Зачем узел.** Окно тогда ведёт себя как всё остальное в сцене: его создают один раз в файле сцены, и его свойства с подсказками видны в инспекторе; оно создаётся и закрывается вместе со сценой (уничтожение узла закрывает окно и его сцену, так что при переключении или освобождении сцены не остаётся забытых окон); его свойствами можно управлять скриптами или анимацией, и они читаются обратно, когда игрок что-то меняет (размер, закрытие), так что сказанное узлом — это то, чем является окно; вложенная ссылка `parentWindow` — обычная ссылка на узел, которую редактор проверяет и разрешает; а несколько окон — это несколько соседних узлов с обычными именами и клонами, а не id в скрипте. Рабочий API (`katsa.window`, `runScene`, `katsa.scene.open`) остаётся способом для окон из кода; узел управляет теми же вызовами, так что их можно смешивать. Свойства применяются из update узла, поэтому узел в мире, который не обновляется, не откроет окна. Код тоже может менять окно (вызовы `katsa.window`, перемещение или изменение размера игроком): узел читает эти изменения обратно, так что сказанное им — это то, чем является окно.
 
@@ -233,7 +233,7 @@ tools.open = false                 -- closes the window; true opens it again
 local tools = world:create('Window', { title = 'Tools', width = 260, height = 320 })
 local panel = world:create('Frame', { size = { 1, 0, 1, 0 }, backgroundColor = { 0.1, 0.12, 0.16 } }, tools)
 local button = world:create('Frame', { position = { 0, 12, 0, 12 }, size = { 0, 120, 0, 36 } }, panel)
-button:connect('click', function() print('clicked in the Tools window') end)
+button.click:connect(function() print('clicked in the Tools window') end)
 ```
 
 - Узел владеет дочерним `World2D` с именем `UI` (`tools.ui`, его `content` — группа HUD). Виджеты, созданные с **узлом в качестве родителя**, попадают в него (`world:create(widget, props, tools)` работает как `world:create(widget, props, tools.ui.content)`), поэтому в Explorer они находятся под окном: `Window > UI > HUD > ...`.

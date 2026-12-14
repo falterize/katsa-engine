@@ -2,7 +2,7 @@
 -- scene needs `plugins = { imgui = true }` and the platform's native library (see the guide).
 --
 --   local layer = world:create('ImGuiLayer', { theme = 'Dark', scale = 1 })
---   layer:connect('gui', function(ig)
+--   layer.gui:connect(function(ig)
 --       if ig.begin('Spawner') then
 --           if ig.button('Spawn') then spawn() end
 --       end
@@ -12,11 +12,13 @@
 -- The properties style every ImGui window of the scene (they belong to the one context).
 local ffi = require('ffi')
 local Layers = require('../layers')
+local Signals = require('source.engine.nodes.core.signals')
 
 local THEMES = { 'Dark', 'Light', 'Classic' }
 
 local Definition = {
     base = 'Node',
+    signals = { 'gui' },
     properties = {
         theme = {
             default = 'Dark',
@@ -66,7 +68,7 @@ function Definition:draw(gui)
         gui.C.igShowDemoWindow(open)
         self.showDemo = open[0]
     end
-    self:emit('gui', gui.ig)
+    Signals.emit(self, 'gui', gui.ig)
 end
 
 return Definition

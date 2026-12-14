@@ -57,10 +57,10 @@ function T:backend(name)
     )
     local cube = body(w, 'Cube', { 0, 100, 0 })
     local beginCount, endCount = 0, 0
-    cube:connect('contactBegin', function()
+    cube.contactBegin:connect(function()
         beginCount = beginCount + 1
     end)
-    cube:connect('contactEnd', function()
+    cube.contactEnd:connect(function()
         endCount = endCount + 1
     end)
     step(w, 180)
@@ -98,10 +98,10 @@ function T:backend(name)
     sensor:getCollider().isTrigger = true
     local target = body(w, 'Target', { 70, 30, 0 }, 'Static')
     local enters, exits = 0, 0
-    sensor:connect('triggerEnter', function()
+    sensor.triggerEnter:connect(function()
         enters = enters + 1
     end)
-    sensor:connect('triggerExit', function()
+    sensor.triggerExit:connect(function()
         exits = exits + 1
     end)
     step(w, 1)
@@ -216,7 +216,7 @@ function T:backend(name)
     p = w.physics
     local a = body(w, 'CloseStatic', { 0, 0, 0 }, 'Static')
     local b = body(w, 'CloseDynamic', { 0, 0, 0 })
-    b:connect('contactBegin', function()
+    b.contactBegin:connect(function()
         w:release()
     end)
     p:update(1 / 60)
@@ -290,7 +290,7 @@ function T:draw()
         { attachment0 = aa, attachment1 = bb, breakForce = 0.0001 }
     )
     local broken = false
-    constraint:connect('broken', function()
+    constraint.broken:connect(function()
         broken = true
     end)
     step(w, 2)

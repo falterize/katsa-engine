@@ -1,10 +1,12 @@
 # Node signals
 
-Every signal the engine emits on its own, by node class. Connect with
-`node:connect('name', function(...) end)`; the callback receives the arguments in the **Arguments**
-column. A signal name is case sensitive: `connect` warns about a near miss such as `clicked`.
-Custom signals may use any other name (`node:emit('ping', 42)`), see
-[node lifecycle](../../guides/development/nodeLifecycle.md).
+Every signal the engine emits on its own, by node class. A signal is a field of the node:
+`node.click:connect(function(...) end)`; the callback receives the arguments in the **Arguments**
+column. A signal name is case sensitive, and reading a name the class does not declare
+(`node.clicked`) is nil, so connecting to it fails at once. The signal of one attribute, property or
+clip marker comes from `node:getAttributeSignal(name)`, `node:getPropertySignal(key)` and
+`track:getMarkerSignal(name)`. Your own signals are declared on your node class
+(`signals = { 'opened', 'closed' }`), see [node lifecycle](../../guides/development/nodeLifecycle.md).
 
 ## Every node
 
@@ -15,15 +17,16 @@ Custom signals may use any other name (`node:emit('ping', 42)`), see
 | `parentChanged` | `parent`, `oldParent` | The node was reparented |
 | `descendantAdded` | `node` | A node joined below this one (only emitted while something is connected) |
 | `attributeChanged` | `name`, `value` | `setAttribute` changed an attribute |
-| `attributeChanged:<name>` | `value` | The same, for one attribute |
+| `getAttributeSignal(name)` | `value` | The same, for one attribute |
 | `propertyChanged` | `key`, `value`, `component` | The editor wrote a property |
+| `getPropertySignal(key)` | `value`, `component` | The same, for one property |
 
 ## UI and interaction
 
 | Class | Signal | Arguments | When |
 | --- | --- | --- | --- |
 | Any pressed UI node | `click` | `node`, `x`, `y`, `id` | A pointer released over the node it pressed |
-| Button2D, Button3D | `press` | `node`, `id`, `target` | The button was pressed (pointer or `button:press()`) |
+| Button2D, Button3D | `press` | `node`, `id`, `target` | The button was pressed (pointer or `button:pointerDown()`) |
 | Button2D, Button3D | `release` | `node`, `id`, `target` | A held press ended |
 | Button2D, Button3D | `click` | `node`, `id`, `target` | A release over the button |
 | Button2D, Button3D | `cancel` | `node`, `id`, `target` | A held press was cancelled without a click |
@@ -34,7 +37,7 @@ Custom signals may use any other name (`node:emit('ping', 42)`), see
 | TextBox | `focusLost` | `box` | The box lost focus |
 | TileMap | `cellPointer` | `phase`, `x`, `y`, `id` | A pointer acted on a cell |
 | VideoFrame | `finished` | `video` | Playback reached the end |
-| VideoFrame | `looped` | `video` | A looping video started over |
+| VideoFrame | `restarted` | `video` | A looping video started over |
 | ImGuiLayer | `gui` | `ig` | Draw ImGui widgets here |
 
 ## Windows
@@ -47,8 +50,12 @@ Custom signals may use any other name (`node:emit('ping', 42)`), see
 | `resized` | `width`, `height` | The size changed |
 | `draw` | `window` | The window draws a frame |
 
-A Window also emits the window events it receives under their own names (for example `keypressed`,
-`mousepressed`, `focus`, `visible`); see [windows](../../guides/katsa/windows.md).
+A Window also emits the window events it receives under their katsa names: `mousepressed`,
+`mousemoved`, `mousereleased`, `wheelmoved`, `touchpressed`, `touchmoved`, `touchreleased`,
+`textinput`, `keypressed`, `keyreleased`, `filedropped` and `gamepadadded`, `gamepadremoved`,
+`gamepadpressed`, `gamepadreleased`, `gamepadaxis`. The events `focus` and `visible` are the signals
+`focusChanged` and `visibilityChanged` (a Window has the property `visible` and the method
+`focus`); see [windows](../../guides/katsa/windows.md).
 
 ## Animation
 
@@ -56,7 +63,7 @@ A Window also emits the window events it receives under their own names (for exa
 | --- | --- | --- | --- |
 | AnimationTrack | `started`, `stopped`, `completed` | `track` | Playback state changes |
 | AnimationTrack | `marker` | `name`, `value`, `track` | A clip marker was passed |
-| AnimationTrack | `marker:<name>` | `value`, `track` | The same, for one marker |
+| AnimationTrack | `getMarkerSignal(name)` | `value`, `track` | The same, for one marker |
 | AnimationTree | `stateChanged` | `machine`, `from`, `to` | A state machine changed state (names) |
 | Ramp | `started`, `completed`, `stopped`, `resumed` | `track` | Playback state changes |
 

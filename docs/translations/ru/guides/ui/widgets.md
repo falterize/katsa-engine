@@ -34,8 +34,8 @@ camelCase, а значения-перечисления — строки PascalC
 ## Сигналы указателя
 
 Каждый узел UI испускает `enter`, `leave`, `hover`, `press`, `move`, `release`, `cancel` и `click` (отпускание над
-узлом, на который нажали). Подключайтесь через `node:connect(name, fn)`, который возвращает соединение с
-`:disconnect()`; узел с соединением `press` или `click` участвует в определении попаданий. `node:click()` вызывает
+узлом, на который нажали). Подключайтесь через `node.press:connect(fn)`, который возвращает соединение с
+`:disconnect()`; узел с соединением `press` или `click` участвует в определении попаданий. `node:tap()` вызывает
 те же сигналы из кода.
 
 ```lua
@@ -50,7 +50,7 @@ ui:create('UICorner', { radius = 12 }, panel)
 local title = ui:create('Label', { text = 'Volume', size = { 1, 0, 0, 32 } }, panel)
 local volume = ui:create('Slider', { position = { 0, 16, 0, 48 }, size = { 1, -32, 0, 24 } }, panel)
 local play = ui:labelButton({ text = 'Play', position = { 0, 16, 0, 96 }, size = { 0, 120, 0, 40 } }, panel)
-play:connect('click', function(node, x, y, pointerId)
+play.click:connect(function(node, x, y, pointerId)
     print('play at', x, y)
 end)
 ```

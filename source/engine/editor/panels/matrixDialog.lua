@@ -38,7 +38,7 @@ function MatrixDialog.button(popup, text, x, y, width, fn, enabled)
         enabled = enabled ~= false,
         backgroundColor = { 0.09, 0.16, 0.23 },
     }, popup.body)
-    node:connect('press', function()
+    node.press:connect(function()
         local ok, err = pcall(fn)
         if not ok then
             popup.message.text = tostring(err)

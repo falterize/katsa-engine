@@ -18,8 +18,10 @@ local Layer = require('../../tilemap.layer')
 local TileSet = require('../../tilemap.tileSet')
 local Terrain = require('../../tilemap.terrain')
 local Colliders = require('../../tilemap.colliders')
+local Signals = require('../../nodes.core.signals')
 
 local Class = Node.define('TileMap', 'Frame')
+Signals.declare(Class, { 'cellPointer' })
 -- Takes part in hit testing like a Slider; `interactable` (off by default) decides whether it
 -- really receives the pointer, so a plain tile background never blocks clicks.
 Class.interactive = true
@@ -289,7 +291,7 @@ end
 -- under the pointer (it can lie outside the node while a drag goes on).
 function Class:pointer(ui, phase, px, py, id)
     local x, y = self:cellAt((px - ui.offsetX) / ui.scale, (py - ui.offsetY) / ui.scale)
-    self:emit('cellPointer', phase, x, y, id)
+    Signals.emit(self, 'cellPointer', phase, x, y, id)
 end
 
 -- Drawing --------------------------------------------------------------------------------

@@ -42,7 +42,7 @@ function Debug.new(scene)
             backgroundColor = { 0.2, 0.3, 0.4 },
             backgroundTransparency = 0,
         }, panel)
-        node:connect('press', function()
+        node.press:connect(function()
             overlay.visible = false
         end)
     end
@@ -63,7 +63,7 @@ function Debug.new(scene)
             backgroundTransparency = 0,
         }, panel)
         if callback then
-            button:connect('press', callback)
+            button.press:connect(callback)
         end
         register(button)
         y = y + 54
@@ -224,7 +224,7 @@ function Debug.new(scene)
             min = min,
             max = max,
         }, panel)
-        control:connect('changed', function(v)
+        control.changed:connect(function(v)
             callback(v)
             text.text = string.format('%s %.2f', label, v)
         end)
@@ -500,7 +500,7 @@ function Debug.new(scene)
             text = name,
             fontSize = 16,
         }, overlay)
-        tabs[name]:connect('press', function()
+        tabs[name].press:connect(function()
             overlay:setDebugSection(name)
         end)
     end

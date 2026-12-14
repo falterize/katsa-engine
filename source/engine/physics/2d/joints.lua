@@ -1,5 +1,6 @@
 local bodyOf = require('../bodyOf')
 local Builders = require('./constraints')
+local Signals = require('../../nodes.core.signals')
 local Joints = {}
 local settings = {
     'enabled',
@@ -164,7 +165,7 @@ function Joints.checkBreak(self, dt)
         self.broken = true
         self:releaseJoint()
         self.status = 'Broken'
-        self:emit('broken', self.reactionForce, self.reactionTorque)
+        Signals.emit(self, 'broken', self.reactionForce, self.reactionTorque)
     end
 end
 

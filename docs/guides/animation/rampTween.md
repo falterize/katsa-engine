@@ -21,7 +21,7 @@ local ramp = world:create('Ramp', {
     repeatDelay = 0.5,
     goals = { position = { 40, 10, 0 }, rotation = { 0, 90, 0 } },
 }, object)
-ramp:connect('completed', function()
+ramp.completed:connect(function()
     print('Motion complete')
 end)
 ramp:play() -- No automatic start at scene creation.

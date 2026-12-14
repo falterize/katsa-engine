@@ -163,7 +163,7 @@ function Tests:ui()
         { 'all', 5 },
         { 'all', 30 },
     }) do
-        panel.exportButtons[index]:click()
+        panel.exportButtons[index]:tap()
         local path = panel.lastExport
         local content = assert(path and katsa.filesystem.read(path))
         self:check(

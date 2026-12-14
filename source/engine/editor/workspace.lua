@@ -61,7 +61,7 @@ function Workspace.new(scene)
         fontSize = 13,
         backgroundColor = buttonColor,
     }, self.panel)
-    self.groupsButton:connect('press', function()
+    self.groupsButton.press:connect(function()
         require('source.engine.editor.panels.groupEditor').open(self)
     end)
     self.shaderLayersButton = ui:labelButton({
@@ -72,7 +72,7 @@ function Workspace.new(scene)
         fontSize = 12,
         backgroundColor = buttonColor,
     }, self.panel)
-    self.shaderLayersButton:connect('press', function()
+    self.shaderLayersButton.press:connect(function()
         require('source.engine.editor.panels.shaderLayers').open(self)
     end)
     self.close = ui:labelButton({
@@ -82,7 +82,7 @@ function Workspace.new(scene)
         text = 'Close',
         backgroundColor = buttonColor,
     }, self.panel)
-    self.close:connect('press', function()
+    self.close.press:connect(function()
         self:toggle(false)
     end)
     self.search = ui:labelButton({
@@ -93,7 +93,7 @@ function Workspace.new(scene)
         align = 'Left',
         backgroundColor = buttonColor,
     }, self.panel)
-    self.search:connect('press', function()
+    self.search.press:connect(function()
         self:beginSearch()
     end)
     self.tree = ui:create('ScrollFrame', {
@@ -137,7 +137,7 @@ function Workspace.new(scene)
             self.buffer = node.text
         end,
     }, self.panel)
-    self.entry:connect('press', function()
+    self.entry.press:connect(function()
         self:showKeyboard()
     end)
     self.apply = ui:labelButton({
@@ -148,7 +148,7 @@ function Workspace.new(scene)
         fontSize = 15,
         backgroundColor = { 0.1, 0.3, 0.4 },
     }, self.panel)
-    self.apply:connect('press', function()
+    self.apply.press:connect(function()
         self:commit()
     end)
     self.cancel = ui:labelButton({
@@ -159,7 +159,7 @@ function Workspace.new(scene)
         fontSize = 15,
         backgroundColor = buttonColor,
     }, self.panel)
-    self.cancel:connect('press', function()
+    self.cancel.press:connect(function()
         self:cancelEdit()
     end)
     self.tab = ui:labelButton({
@@ -174,7 +174,7 @@ function Workspace.new(scene)
         maxTextSize = 17,
         backgroundColor = buttonColor,
     }, self.group)
-    self.tab:connect('press', function()
+    self.tab.press:connect(function()
         self:toggle()
     end)
     self.settingsRoot = { name = 'Debug / Input', className = 'Settings', children = {} }

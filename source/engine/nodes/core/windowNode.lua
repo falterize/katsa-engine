@@ -12,7 +12,7 @@
 -- Explorer uses it to list every window (editor/tree/windowRows.lua).
 --
 --   local tools = world:create('Window', { title = 'Tools', width = 320, height = 480, scene = 'toolsPanel' })
---   tools:connect('closed', function() print('tools closed') end)
+--   tools.closed:connect(function() print('tools closed') end)
 --   tools.title = 'Tools (2)'                -- applied on the next update
 --
 -- Without `scene` the window has a UI of its own: the node's `ui` child (a World2D named UI), drawn
@@ -33,8 +33,38 @@ local WindowInput = require('../../ui.scene.windowInput')
 local Display = require('source.katsa.host.displayDpi')
 local WindowSchema = require('./windowSchema')
 local Sync = require('./windowSync')
+local Signals = require('./signals')
 
 local Window = Node.define('Window', 'Node')
+Signals.declare(Window, {
+    'opened',
+    'closeRequested',
+    'closed',
+    'resized',
+    'draw',
+    'focusChanged',
+    'visibilityChanged',
+    'mousepressed',
+    'mousemoved',
+    'mousereleased',
+    'wheelmoved',
+    'touchpressed',
+    'touchmoved',
+    'touchreleased',
+    'textinput',
+    'keypressed',
+    'keyreleased',
+    'filedropped',
+    'gamepadadded',
+    'gamepadremoved',
+    'gamepadpressed',
+    'gamepadreleased',
+    'gamepadaxis',
+})
+
+-- The katsa event names that would clash with a property or a method of the window are signalled
+-- under another name; 'resize' is the `resized` signal.
+local SIGNAL_OF_EVENT = { focus = 'focusChanged', visible = 'visibilityChanged' }
 
 -- A disabled window is frozen, not closed: its update still runs to apply that (see update).
 Window.runsWhenDisabled = true
@@ -163,7 +193,7 @@ function Window:_create()
             self:_event(name, ...)
         end)
     end
-    self:emit('opened', window)
+    Signals.emit(self, 'opened', window)
 end
 
 -- Events that a modal window above this one holds back.
@@ -229,8 +259,8 @@ function Window:_event(name, ...)
     end
     routeToUI(self, name, ...)
     if name == 'close' then
-        if self:hasConnections('closeRequested') then
-            self:emit('closeRequested')
+        if Signals.has(self, 'closeRequested') then
+            Signals.emit(self, 'closeRequested')
             local current = rawget(self, '_window')
             if current then
                 current._record.closeRequested = false
@@ -240,7 +270,7 @@ function Window:_event(name, ...)
         end
         return
     end
-    self:emit(name, ...)
+    Signals.emit(self, SIGNAL_OF_EVENT[name] or name, ...)
 end
 
 function Window:_close()
@@ -310,7 +340,7 @@ function Window:_pull(window)
     end
     if resized then
         self._dirty = true
-        self:emit('resized', self.width, self.height)
+        Signals.emit(self, 'resized', self.width, self.height)
     end
 end
 
@@ -362,7 +392,7 @@ function Window:_draw(window, dt)
     if scale ~= self._scale then
         self._scale, self._dirty = scale, true
     end
-    if ui and not self._dirty and not self:hasConnections('draw') then
+    if ui and not self._dirty and not Signals.has(self, 'draw') then
         local revision = ui:changed()
         if revision == self._revision and not ui.animated then
             return
@@ -380,7 +410,7 @@ function Window:_draw(window, dt)
             ui:setDensity(scale * katsa.graphics.getDPIScale())
             ui:draw()
         end
-        self:emit('draw', window)
+        Signals.emit(self, 'draw', window)
     end)
     -- Drawing lays the UI out, which bumps its revision: remember the one that was drawn.
     if ui then
@@ -398,7 +428,7 @@ function Window:update(dt)
         if self.open ~= false then
             self.open = false
         end
-        self:emit('closed')
+        Signals.emit(self, 'closed')
     end
     local wanted = self.open ~= false
     if wanted and not window then
@@ -409,7 +439,7 @@ function Window:update(dt)
         end
     elseif not wanted and window then
         self:_close()
-        self:emit('closed')
+        Signals.emit(self, 'closed')
         return
     end
     if not window then

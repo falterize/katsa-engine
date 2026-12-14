@@ -19,7 +19,7 @@ function PopupBody.button(popup, text, x, y, width, callback)
         fontSize = 13,
         backgroundColor = { 0.085, 0.135, 0.19 },
     }, popup.body)
-    node:connect('press', function()
+    node.press:connect(function()
         if popup.workspace.editing and not popup:commitInput() then
             return
         end

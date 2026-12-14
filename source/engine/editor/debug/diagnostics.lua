@@ -32,7 +32,7 @@ function D.open(workspace)
                 fontSize = 13,
             }, popup.body)
             if fn then
-                node:connect('press', fn)
+                node.press:connect(fn)
             end
         end
     end

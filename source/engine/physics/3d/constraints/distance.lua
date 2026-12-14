@@ -1,6 +1,7 @@
 -- Rope/spring impulses are engine policy shared by both simulation adapters.
 local M = require('source.engine.math.math3d')
 local Inputs = require('./inputs')
+local Signals = require('source.engine.nodes.core.signals')
 
 local Distance = {}
 
@@ -85,7 +86,7 @@ function Distance.step(self, a, b, p0, p1, m0, m1, dt)
     if self.breakForce > 0 and math.abs(impulse) / dt > self.breakForce then
         self.enabled = false
         self.status = 'Broken'
-        self:emit('broken', self)
+        Signals.emit(self, 'broken', self)
         return
     end
     self._impulse = self._impulse or {}

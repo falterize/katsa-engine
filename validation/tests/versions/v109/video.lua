@@ -414,7 +414,7 @@ function Module.node(self)
         playing = true,
         fitMode = 'Stretch',
     }, ui.content)
-    video:connect('finished', function()
+    video.finished:connect(function()
         finished = finished + 1
     end)
     local canvas = katsa.graphics.newCanvas(160, 90)

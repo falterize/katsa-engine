@@ -146,14 +146,14 @@ function Runtime:update()
         self:check(s.world.byName['FBX.1'] ~= nil, 'Blender-converted FBX loads as GLB')
         self.screenshot = 'models'
     elseif self.frame == 35 then
-        s.buttons.effects:press()
+        s.buttons.effects:pointerDown()
         self.screenshot = 'materials'
     elseif self.frame == 36 then
         s.mixerOverlay.visible = true
         self.screenshot = 'mixer'
     elseif self.frame == 37 then
         s.mixerOverlay.visible = false
-        s.buttons.effects:press()
+        s.buttons.effects:pointerDown()
     elseif self.frame == 38 then
         m:switch(require('game.runtime.application').new, 'objects')
     elseif self.frame == 42 then

@@ -183,7 +183,7 @@ function Tests:draw()
         end
         local button = find(scene.root:find('World3D/World2D').content)
         if button then
-            button:press()
+            button:pointerDown()
         end
     end
     if self.frame == 70 and os.getenv('KATSA_EXPORT') and scene then

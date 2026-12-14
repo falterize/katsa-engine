@@ -133,12 +133,8 @@ function C:getRenderWorldMatrix()
     return self:emissionMatrix(true)
 end
 
--- Emits count particles at once: emitter:emit(20). A string argument is a signal name and behaves
--- like Node:emit.
-function C:emit(count, ...)
-    if type(count) == 'string' then
-        return Node.emit(self, count, ...)
-    end
+-- Emits count particles at once: emitter:emit(20).
+function C:emit(count)
     assert(not self.destroyed, 'Cannot emit from a destroyed ParticleEmitter3D')
     return self._world.particles:emit(self, count)
 end

@@ -80,6 +80,7 @@ Methods:
 
 - `AnimationTrack:advance(dt)` — Advances the track by dt seconds: moves the playback time by speed, applies the fade and the loop mode, and stops at the end of a clip that does not loop. The animator calls it every frame.
 - `AnimationTrack:fade(weight, duration)` — Fades the track weight to a value 0..1 over a duration in seconds.
+- `AnimationTrack:getMarkerSignal(name)` — The signal of one clip marker: `track:getMarkerSignal('hit'):connect(function(value, track) end)` runs when the track passes a marker with that name.
 - `AnimationTrack:pause()` — Pauses the track; resume continues from the same time. Returns the track.
 - `AnimationTrack:play(fade, speed, weight)` — Starts the track. Optional fade (seconds to blend in), speed and weight are applied first. Returns the track.
 - `AnimationTrack:range()` — The part of the clip that plays: `startTime` .. `endTime` (the whole clip by default).

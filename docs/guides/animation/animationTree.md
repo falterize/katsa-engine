@@ -25,7 +25,7 @@ tree:set('speed', 1.4)
 tree:set('grounded', true)
 tree:trigger('jump')
 tree:travel('Air')
-tree:connect('stateChanged', function(machine, from, to) end)
+tree.stateChanged:connect(function(machine, from, to) end)
 ```
 
 Place the node under the model instance (or set `animator`); it connects as soon as the model

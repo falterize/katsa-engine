@@ -114,7 +114,7 @@
 
 - `ParticleEmitter2D:clear()` — Удаляет все живые частицы эмиттера.
 - `ParticleEmitter2D:emissionMatrix(render)` — Возвращает матрицу, из которой излучаются частицы: поза узла или его adornee, если он задан. render выбирает интерполированную позу.
-- `ParticleEmitter2D:emit(count)` — Излучает count частиц сразу: emitter:emit(20). Строковый аргумент — имя сигнала, и вызов ведёт себя как Node:emit.
+- `ParticleEmitter2D:emit(count)` — Сразу выпускает count частиц: emitter:emit(20).
 - `ParticleEmitter2D:getEffectiveOpacity()` — Возвращает непрозрачность эмиттера: 1 минус прозрачность его и его видимых предков; 0, если один из них скрыт.
 - `ParticleEmitter2D:getRenderWorldMatrix()` — Возвращает интерполированную мировую матрицу, из которой эмиттер рисуется в этом кадре.
 - `ParticleEmitter2D:getWorldMatrix()` — Возвращает мировую матрицу, из которой эмиттер излучает на этом физическом шаге.
@@ -195,7 +195,7 @@
 
 - `ParticleEmitter3D:clear()` — Удаляет все живые частицы эмиттера.
 - `ParticleEmitter3D:emissionMatrix(render)` — Возвращает матрицу, из которой излучаются частицы: поза узла или его adornee, если он задан. render выбирает интерполированную позу.
-- `ParticleEmitter3D:emit(count)` — Излучает count частиц сразу: emitter:emit(20). Строковый аргумент — имя сигнала, и вызов ведёт себя как Node:emit.
+- `ParticleEmitter3D:emit(count)` — Сразу выпускает count частиц: emitter:emit(20).
 - `ParticleEmitter3D:getRenderWorldMatrix()` — Возвращает интерполированную мировую матрицу, из которой эмиттер рисуется в этом кадре.
 - `ParticleEmitter3D:getWorldMatrix()` — Возвращает мировую матрицу, из которой эмиттер излучает на этом физическом шаге.
 - `ParticleEmitter3D:setAdornee(node)` — Задаёт adornee: узел (или поверхность), к которому прикреплён эмиттер вместо родителя; nil очищает.

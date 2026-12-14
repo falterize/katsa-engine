@@ -39,10 +39,10 @@ function Module.run(self)
     ui:layout()
     self:check(ui:hit(15, 15) == label, 'a title Label inside a button does not take the press')
     local seen = 0
-    button:connect('click', function(_, id, target)
+    button.click:connect(function(_, id, target)
         seen = seen + (target == label and id == 'code' and 1 or 0)
     end)
-    label:click()
+    label:tap()
     self:check(seen == 1, 'Button2D emits click with (button, pointer id, target) like Button3D')
     button.enabled = false
     ui:invalidate()
@@ -56,7 +56,7 @@ function Module.run(self)
     local groupButton = ui:create('Button2D', {}, group)
     ui:layout()
     local seenGroup = 0
-    groupButton:connect('click', function()
+    groupButton.click:connect(function()
         seenGroup = seenGroup + 1
     end)
     local found = ui:hit(75, 25)
@@ -83,7 +83,7 @@ function Module.physics(self)
     })
     local picture = ui:create('Frame', { size = { 0, 40, 0, 40 } }, body)
     local clicks = 0
-    ui:create('Button2D', {}, body):connect('click', function()
+    ui:create('Button2D', {}, body).click:connect(function()
         clicks = clicks + 1
     end)
     ui:layout()

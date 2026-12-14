@@ -1,11 +1,13 @@
 local Node = require('../../nodes')
 local ImageDraw = require('../drawing.image')
+local Signals = require('../../nodes.core.signals')
 
 -- Plays a video file; its sound plays through the Sound node in `sound` (silent without one): Ogg Theora (.ogv) on the built-in decoder, other formats
 -- with a video decoder plugin.
 -- Decoding runs on a worker thread; the node shows the frame that is due, so it works on screen UI,
 -- BillboardUI and SurfaceUI alike. Playback pauses by itself while the node is not drawn.
 local Class = Node.define('VideoFrame', 'Frame')
+Signals.declare(Class, { 'finished', 'restarted' })
 
 local function player(self)
     return rawget(self, '_player')
@@ -215,10 +217,10 @@ local function load(self, ui)
         maxHeight = self.maxResolution,
         onFinished = function()
             self.playing = false
-            self:emit('finished', self)
+            Signals.emit(self, 'finished', self)
         end,
         onLooped = function()
-            self:emit('looped', self)
+            Signals.emit(self, 'restarted', self)
         end,
     })
     if not created then

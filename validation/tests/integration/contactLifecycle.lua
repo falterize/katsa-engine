@@ -12,7 +12,7 @@ return function(test)
     local groundBody = physics:addBody(ground, { type = 'Static' })
     local movingBody = physics:addBody(moving, { type = 'Dynamic' })
     local contacted, replacement = false, nil
-    moving:connect('contactBegin', function()
+    moving.contactBegin:connect(function()
         contacted = true
         moving:destroy()
         replacement = box('Replacement', { 20, 0, 0 })

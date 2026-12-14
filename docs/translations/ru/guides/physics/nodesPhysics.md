@@ -45,7 +45,7 @@ world:create('Mesh3D', { shape = 'Sphere', size = { 2, 2, 2 } }, ball)   -- the 
 
 local zone = world:create('Body3D', { bodyType = 'Static', position = { 0, 1, 0 } })
 zone:addCollider({ shape = 'Box', size = { 6, 2, 6 }, isTrigger = true })
-zone:connect('triggerEnter', function(other) print('entered', other) end)
+zone.triggerEnter:connect(function(other) print('entered', other) end)
 ball.physics:teleport({ 0, 20, 0 })   -- moves the solver body and the visual together
 ball.velocity = { 3, 0, 0 }           -- live solver state as a node property
 ```

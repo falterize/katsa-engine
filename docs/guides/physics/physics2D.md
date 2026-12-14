@@ -313,10 +313,10 @@ does not report an entry hit for that shape. Queries are not reentrant.
 ## Contacts, triggers and groups
 
 ```lua
-ball:connect('collisionEnter', function(otherNode, contact)
+ball.collisionEnter:connect(function(otherNode, contact)
     print(otherNode.name)
 end)
-ball:connect('triggerEnter', function(otherNode, contact)
+ball.triggerEnter:connect(function(otherNode, contact)
     otherNode:destroy()
 end)
 physics:setGroupsCollidable('Player', 'Decoration', false)

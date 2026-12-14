@@ -78,7 +78,7 @@ return function(test)
         root
     )
     local observed = false
-    child:connect('parentChanged', function()
+    child.parentChanged:connect(function()
         observed = close(child:getWorldMatrix(), old)
     end)
     child:setParent(b, { keepWorldTransform = true })

@@ -21,7 +21,7 @@ function Viewport.run(tests, ui, density)
             text = 'Viewport text',
             fontSize = 13,
         }, scroll)
-        node:connect('press', function()
+        node.press:connect(function()
             clicks = clicks + 1
         end)
     end

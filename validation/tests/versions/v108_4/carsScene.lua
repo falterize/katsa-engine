@@ -329,15 +329,15 @@ function Tests:draw()
             'walker gravity follows the world gravity (' .. ('%.2f'):format(g) .. ' m/s2)'
         )
         -- Phone toggles: tapping Run / Crouch latches the input.
-        session.hud.runButton:press()
-        session.hud.crouchButton:press()
+        session.hud.runButton:pointerDown()
+        session.hud.crouchButton:pointerDown()
         host.input:update(0.016)
         self:check(
             walker.input.sprint and walker.input.crouch,
             'the Run and Crouch buttons latch sprint and crouch'
         )
-        session.hud.runButton:press()
-        session.hud.crouchButton:press()
+        session.hud.runButton:pointerDown()
+        session.hud.crouchButton:pointerDown()
         host.input:update(0.016)
         self:check(
             not walker.input.sprint and not walker.input.crouch,
@@ -362,10 +362,10 @@ function Tests:draw()
         host.input.actions.keys.w = heldW
         -- Zoom: buttons and a two-finger pinch move the orbit camera.
         local before = session.orbit.distance
-        session.hud.zoomIn:press()
+        session.hud.zoomIn:pointerDown()
         self:check(session.orbit.distance < before, 'the zoom button brings the camera closer')
-        session.hud.zoomOut:press()
-        session.hud.zoomOut:press()
+        session.hud.zoomOut:pointerDown()
+        session.hud.zoomOut:pointerDown()
         local fx, fy = self:freeSpot(session.scene.root:find('World3D/World2D'), 260)
         session:pointerpressed(1, fx, fy)
         session:pointerpressed(2, fx + 100, fy)
@@ -655,7 +655,7 @@ function Tests:draw()
         end
         self:check(button ~= nil, 'the host sees a Kick button in the player list')
         if button then
-            button:press()
+            button:pointerDown()
         end
         self:check(kicked ~= nil, 'the Kick button asks to kick that player')
         social.callbacks.kick = original

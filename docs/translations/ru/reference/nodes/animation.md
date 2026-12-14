@@ -80,6 +80,7 @@ world:create('AnimationGraphNode', { type = 'Animation', clip = 'Walk', pointX =
 
 - `AnimationTrack:advance(dt)` — Продвигает трек на dt секунд: сдвигает время воспроизведения на speed, применяет затухание и режим зацикливания и останавливается в конце клипа, который не зациклен. Animator вызывает его каждый кадр.
 - `AnimationTrack:fade(weight, duration)` — Плавно меняет вес трека до значения 0..1 за заданное число секунд.
+- `AnimationTrack:getMarkerSignal(name)` — Сигнал одного маркера клипа: `track:getMarkerSignal('hit'):connect(function(value, track) end)` срабатывает, когда дорожка проходит маркер с этим именем.
 - `AnimationTrack:pause()` — Ставит трек на паузу; resume продолжает с того же времени. Возвращает трек.
 - `AnimationTrack:play(fade, speed, weight)` — Запускает трек. Необязательные fade (секунды нарастания), speed и weight применяются первыми. Возвращает трек.
 - `AnimationTrack:range()` — Проигрываемая часть клипа: `startTime` .. `endTime` (по умолчанию весь клип).

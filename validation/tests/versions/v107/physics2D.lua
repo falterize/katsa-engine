@@ -52,7 +52,7 @@ function Tests:motion()
     local floor = body(200, 300, 'Static', { shape = 'Box', size = { 500, 20 } })
     local ball = body(200, 0, 'Dynamic', { shape = 'Circle', radius = 10 })
     local enters = 0
-    ball:connect('collisionEnter', function(other)
+    ball.collisionEnter:connect(function(other)
         if other == floor then
             enters = enters + 1
         end
@@ -242,10 +242,10 @@ function Tests:triggersAndLifetime()
     sensor.isTrigger = true
     local item = body(0, 0)
     local enters, exits = 0, 0
-    sensor:connect('triggerEnter', function()
+    sensor.triggerEnter:connect(function()
         enters = enters + 1
     end)
-    sensor:connect('triggerExit', function()
+    sensor.triggerExit:connect(function()
         exits = exits + 1
     end)
     physics:update(1 / 60)
@@ -266,7 +266,7 @@ function Tests:triggersAndLifetime()
         physics:update(1 / 60)
     end
     self:check(enters == 2, 'Changing group interaction refilters existing fixtures')
-    sensor:connect('triggerEnter', function(other)
+    sensor.triggerEnter:connect(function(other)
         other:destroy()
     end)
     local doomed = body(0, 0)
@@ -276,7 +276,7 @@ function Tests:triggersAndLifetime()
         'Nodes can be destroyed safely from contact events'
     )
     local blocked = body(400, 0)
-    blocked:connect('collisionEnter', function()
+    blocked.collisionEnter:connect(function()
         physics:update(1 / 60)
     end)
     local same = body(400, 0, 'Static')

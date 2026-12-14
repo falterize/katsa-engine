@@ -1,4 +1,5 @@
 local pairs = require('../../math.array').pairs
+local Signals = require('./signals')
 
 -- Attributes: named values any node can carry, like Roblox's Instance:SetAttribute. A value can be
 -- a boolean, number, string, vector (a list of numbers), any table, a function or a reference to
@@ -8,8 +9,8 @@ local pairs = require('../../math.array').pairs
 --   node:setAttribute('health', 80)          node:getAttribute('health')        --> 80
 --   node:setAttribute('target', otherNode)   node:getAttribute('target')        --> otherNode
 --   node:setAttribute('health', nil)         -- removes it
---   node:onAttributeChanged('health', function(value) ... end)
---   node:connect('attributeChanged', function(name, value) ... end)
+--   node:getAttributeSignal('health'):connect(function(value) ... end)
+--   node.attributeChanged:connect(function(name, value) ... end)
 --
 -- A reference to a node that was destroyed reads as nil. `setAttributeReference(name, node)` keeps
 -- an empty node slot while the value is nil (the inspector uses it for "None").
@@ -29,8 +30,8 @@ local function changed(self, name, value)
     if name:find('haderDepth.', 1, true) then
         require('source.engine.graphics.shaders.tags').changed(self, name)
     end
-    self:emit('attributeChanged', name, value)
-    self:emit('attributeChanged:' .. name, value)
+    Signals.emit(self, 'attributeChanged', name, value)
+    Signals.emitKeyed(self, 'attributeChanged', name, value)
 end
 
 -- Sets a custom attribute: a named value of any kind kept on the node (nil removes it). Fires
@@ -129,11 +130,11 @@ function Attributes.isReference(self, name)
     return isNode(value) or (self._attributeSlots ~= nil and self._attributeSlots[name] == true)
 end
 
--- Connects a callback that runs when the attribute with that name changes; it receives the new
--- value. Returns the connection.
-function Attributes.onChanged(self, name, callback)
+-- The signal of one attribute: `node:getAttributeSignal('health'):connect(function(value) end)` runs
+-- when the attribute changes and receives the new value.
+function Attributes.signal(self, name)
     assert(type(name) == 'string' and name ~= '', 'Attribute name must be a nonempty string')
-    return self:connect('attributeChanged:' .. name, callback)
+    return Signals.get(self, 'attributeChanged:' .. name)
 end
 
 -- A table whose fields read and write the attributes (for editors that expect a container).

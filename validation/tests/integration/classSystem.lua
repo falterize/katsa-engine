@@ -62,14 +62,14 @@ return function(test)
         'Custom UI class uses polymorphic drawing without kind aliases'
     )
     local called = 0
-    local connection = node:connect('press', function()
+    local connection = node.press:connect(function()
         called = called + 1
     end)
     ui:pointer(node, 'press', 10, 10, 'first')
     connection:disconnect()
     ui:pointer(node, 'press', 10, 10, 'second')
     test:check(called == 1, 'Node event connections support explicit disconnection')
-    local ownedConnection = first:connect('destroying', function()
+    local ownedConnection = first.destroying:connect(function()
         first:destroy()
     end)
     first:destroy()

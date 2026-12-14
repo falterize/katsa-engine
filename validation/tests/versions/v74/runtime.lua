@@ -37,7 +37,7 @@ function T:draw()
             ui:hit(x * ui.scale + ui.offsetX, y * ui.scale + ui.offsetY) == last,
             'Last tag remains tappable after rotation'
         )
-        last:click()
+        last:tap()
         self:check(next(menu.state.selectedTags) ~= nil, 'Last tag selects the matching scenes')
         menu.state.setTags({})
     end
@@ -85,7 +85,7 @@ function T:draw()
         ancestor.visible = true
         ancestor = ancestor.parent
     end
-    s.stressMotion.cubeButton:click()
+    s.stressMotion.cubeButton:tap()
     local y = cube.position[2]
     s.stressMotion:update3D(0.1)
     draw()
@@ -93,8 +93,8 @@ function T:draw()
         cube.position[2] ~= y and not r.stats.frameReused and r.stats.updatedMeshes == 1,
         'Cube toggle animates and invalidates only its mesh'
     )
-    s.stressMotion.cubeButton:click()
-    s.stressMotion.lightButton:click()
+    s.stressMotion.cubeButton:tap()
+    s.stressMotion.lightButton:tap()
     local x = w.lights[1].position[1]
     s.stressMotion:update3D(0.1)
     draw()
@@ -102,7 +102,7 @@ function T:draw()
         w.lights[1].position[1] ~= x and not r.stats.frameReused and r.stats.updatedMeshes == 0,
         'Light toggle animates without rebuilding static meshes'
     )
-    s.stressMotion.lightButton:click()
+    s.stressMotion.lightButton:tap()
     for i = 1, 40 do
         draw()
     end

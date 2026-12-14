@@ -287,7 +287,7 @@ Base class and inherited properties: [Node](core.md#node).
 
 Methods:
 
-- `UINode:click(id)` — Presses and releases the node at once, like a tap: node:click(). Connected click handlers run.
+- `UINode:tap(id)` — Presses and releases the node at once, like a tap: node:tap(). Connected click handlers run.
 - `UINode:drawSelf(ui)` — A bare UINode (an effect or a modifier) paints nothing; Frame draws the background.
 - `UINode:getAbsolutePosition()` — Top-left corner measured from the top-left of the UI, scroll offsets included.
 - `UINode:getAbsoluteSize()` — Resolved layout in interface units (the UI's own logical resolution, before the window scales it). Layout is lazy, so ask the owner to resolve it first. A node that is not laid out yet (no UI) reports zeros.
@@ -297,8 +297,8 @@ Methods:
 - `UINode:getPixelSize()` — The same size in window pixels (interface units times the UI scale).
 - `UINode:getScreenCenter()` — Centre of the node in window pixels, where a finger would touch (screen UI only).
 - `UINode:pointer(ui, phase, x, y, id)` — Handles a pointer phase for the node; the base node does nothing, classes such as Slider and TextBox override it.
-- `UINode:press(id)` — Pointer verbs for code, the same three as Button3D: the node gets the events a touch at its centre would give (`press`, `release`, and `click` when released over the node). `id` names the pointer ('code' by default). They go straight to this node, whatever covers it; use `input:tap(x, y)` for a touch that respects what is on top.
-- `UINode:release(id)` — Releases the node as a finger or the mouse would, for a pointer id (default 'code').
+- `UINode:pointerDown(id)` — Pointer verbs for code, the same as Button3D: the node gets the events a touch at its centre would give (`press`, `release`, and `click` when released over the node). `id` names the pointer ('code' by default). They go straight to this node, whatever covers it; use `input:tap(x, y)` for a touch that respects what is on top.
+- `UINode:pointerUp(id)` — Releases the node as a finger or the mouse would, for a pointer id (default 'code').
 
 ### UIStroke
 

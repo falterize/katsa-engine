@@ -114,7 +114,7 @@ function WorkspaceRows.install(Workspace)
                     fontSize = 13,
                     backgroundColor = ROW_COLOR,
                 }, self.tree)
-                item.background:connect('press', function()
+                item.background.press:connect(function()
                     if item.row then
                         self:select(item.row.node)
                     end
@@ -124,7 +124,7 @@ function WorkspaceRows.install(Workspace)
                     fontSize = 15,
                     backgroundTransparency = 1,
                 }, self.tree)
-                item.fold:connect('press', function()
+                item.fold.press:connect(function()
                     if item.row then
                         local node = item.row.node
                         self.collapsed[node] = not self.collapsed[node]

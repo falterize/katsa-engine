@@ -3,6 +3,7 @@ local pairs = require('../../math.array').pairs
 -- Query the backend BVH, then perform exact narrow phase outside traversal callbacks.
 local O = require('./valueTypes')
 local bit = require('bit')
+local Signals = require('../../nodes.core.signals')
 
 local Triggers = {}
 
@@ -97,7 +98,7 @@ function Triggers.step(physics)
                         if hit then
                             current[other] = true
                             if not previous[other] then
-                                body.node:emit('triggerEnter', other.node)
+                                Signals.emit(body.node, 'triggerEnter', other.node)
                             end
                         end
                         if body.destroyed then
@@ -109,7 +110,7 @@ function Triggers.step(physics)
             if not body.destroyed then
                 for other in pairs(previous) do
                     if not current[other] then
-                        body.node:emit('triggerExit', other.node)
+                        Signals.emit(body.node, 'triggerExit', other.node)
                     end
                 end
                 if not body.destroyed then

@@ -1,5 +1,6 @@
 local ipairs = require('../../math.array').ipairs
 local Hierarchy = require('./hierarchy')
+local Signals = require('./signals')
 
 local function process(record, dt, tree)
     local node = record.node
@@ -9,7 +10,7 @@ local function process(record, dt, tree)
             node:start()
         end
         if not node.destroyed then
-            node:emit('started', node)
+            Signals.emit(node, 'started', node)
         end
     end
     -- A disabled node is not updated, unless its class says it must notice being disabled.

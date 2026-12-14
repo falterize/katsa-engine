@@ -15,7 +15,7 @@ return function(test)
         local previous = node.parent
         local count = previous and #previous.children
         local events = 0
-        local connection = node:connect('parentChanged', function()
+        local connection = node.parentChanged:connect(function()
             events = events + 1
         end)
         local ok = pcall(node.setParent, node, parent)
@@ -47,7 +47,7 @@ return function(test)
     reject(folder, dying, 'Destroying parents reject transfers')
     dying._destroying = nil
     local moved = 0
-    local connection = folder:connect('parentChanged', function(parent, old)
+    local connection = folder.parentChanged:connect(function(parent, old)
         moved = moved + 1
         check(
             parent == dying and old == a and folder.parent == dying,

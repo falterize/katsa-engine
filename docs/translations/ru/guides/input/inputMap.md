@@ -167,9 +167,9 @@ map:loadData(data)          -- defines or rebinds every action in data; others s
 | Нажать и сразу отпустить | `map:triggerAction(name)` (также `input:trigger(name)`) |
 | Отклонить стик вектором | `map:pressVector('left', 'right', 'forward', 'back', { -0.3, -0.5 })`, `map:releaseVector(...)` |
 | Подделать событие устройства | `map:setEventStrength('key:space', 1)`, затем `0`; `map:tapEvent('wheel:up')` |
-| Кликнуть по узлу интерфейса | `node:click()`; удержание через `node:press()` и `node:release()` |
+| Кликнуть по узлу интерфейса | `node:tap()`; удержание через `node:press()` и `node:release()` |
 | Коснуться точки экрана | `input:tap(x, y)`: настоящий путь, достигает интерфейса, интерфейса-билборда и мешей Button3D под ней и учитывает то, что их закрывает |
-| Кликнуть по Button3D | `detector:click()`; удержание через `detector:press(id)`, `detector:release(id)`, `detector:cancel(id)` |
+| Кликнуть по Button3D | `detector:tap()`; удержание через `detector:pointerDown(id)`, `detector:pointerUp(id)`, `detector:pointerCancel(id)` |
 
 `pressVector` разделяет вектор на четыре действия так, как это делает стик (отрицательный x нажимает
 `left`, положительный x — `right`, y аналогично), поэтому `getVector` и `getAxis` читают его обратно, а экранный
@@ -177,12 +177,12 @@ map:loadData(data)          -- defines or rebinds every action in data; others s
 
 ```lua
 -- A touch button that holds "sprint" while it is pressed.
-button:connect('press', function() scene.input.map:pressAction('sprint') end)
-button:connect('release', function() scene.input.map:releaseAction('sprint') end)
+button.press:connect(function() scene.input.map:pressAction('sprint') end)
+button.release:connect(function() scene.input.map:releaseAction('sprint') end)
 ```
 
 Глаголы указателя принимают `id` указателя ('mouse', идентификатор касания или `'code'` по умолчанию), чтобы обработчики
-различали пальцы. `UINode:click()` идёт прямо в этот узел, что бы его ни закрывало;
+различали пальцы. `UINode:tap()` идёт прямо в этот узел, что бы его ни закрывало;
 `input:tap(x, y)` ведёт себя как палец. Узлы интерфейса в экранном интерфейсе поддерживаются; пространственные (World2D)
 узлы достигаются через `input:tap` по их положению на экране.
 
@@ -191,13 +191,13 @@ button:connect('release', function() scene.input.map:releaseAction('sprint') end
 ```lua
 local car = world:create('Node3D', { name = 'Car' })          -- many meshes below
 local detector = world:create('Button3D', { radius = 20, priority = 1 }, car)
-detector:connect('press', function(id) print('pressed by', id) end)
-detector:connect('release', function(id) print('released') end)
-detector:connect('click', function(button, id, target) openDoor() end)
-detector:connect('cancel', function(id) print('finger left') end)
+detector.press:connect(function(id) print('pressed by', id) end)
+detector.release:connect(function(id) print('released') end)
+detector.click:connect(function(button, id, target) openDoor() end)
+detector.cancel:connect(function(id) print('finger left') end)
 
-detector:click()          -- from code: no distance or visibility check
-detector:click('code', true)   -- checked: radius, visibility and the interaction source apply
+detector:tap()          -- from code: no distance or visibility check
+detector:tap('code', true)   -- checked: radius, visibility and the interaction source apply
 ```
 
 Детектор на Node3D покрывает каждый меш под ним. Когда несколько детекторов покрывают нажатый

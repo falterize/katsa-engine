@@ -43,7 +43,7 @@ return function(test, scene)
         'Invisible CanvasGroup hides the entire subtree'
     )
     local presses = 0
-    b:connect('press', function()
+    b.press:connect(function()
         presses = presses + 1
     end)
     ui:pointer(b, 'press', 8, 8, 'disabled')

@@ -28,7 +28,7 @@ L:onChange(function(locale) end)
 
 ```lua
 local more = ui:labelButton({ textKey = 'lab.more' }, panel)
-more:connect('click', function() print('more') end)
+more.click:connect(function() print('more') end)
 ui:create('Label', { textKey = 'lab.items', textParams = params }, panel)   -- change params.count in place
 ```
 

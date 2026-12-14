@@ -137,7 +137,7 @@ function Inspector.install(Workspace)
                         align = 'Left',
                         backgroundColor = buttonColor,
                     }, self.properties)
-                    node:connect('press', function()
+                    node.press:connect(function()
                         self.categoryCollapsed[name] = not self.categoryCollapsed[name]
                         self:select(node)
                     end)
@@ -179,13 +179,13 @@ function Inspector.install(Workspace)
                                     maxTextSize = 13,
                                     align = 'Left',
                                 }, self.properties)
-                                node:connect('press', function()
+                                node.press:connect(function()
                                     if blockedHint then
                                         self.status.text = blockedHint
                                     end
                                     self:showHint(field)
                                 end)
-                                node:connect('enter', function()
+                                node.enter:connect(function()
                                     if blockedHint then
                                         self.status.text = blockedHint
                                     elseif field.hint then
@@ -236,7 +236,7 @@ function Inspector.install(Workspace)
                                     maxTextSize = 13,
                                     backgroundColor = buttonColor,
                                 }, self.properties)
-                                button:connect('press', function()
+                                button.press:connect(function()
                                     if field.readOnly then
                                         self.status.text = field.reason or 'Read-only property'
                                         -- A read-only text row still opens, so its value can be read.

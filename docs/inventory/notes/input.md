@@ -55,7 +55,7 @@ keys and text before anything else.
 
 **UI nodes** (screen UI, Node2D worlds, SurfaceUI, BillboardUI): connect to the node:
 
-    button:connect('click', function(node, x, y, id) ... end)
+    button.click:connect(function(node, x, y, id) ... end)
 
 Phases emitted by `UI:pointer`: `press`, `move`, `release`, `cancel`, `enter`, `leave`, `hover`;
 `click` follows a `release` that lands inside the node. Arguments are `(node, x, y, id)`; `id` is

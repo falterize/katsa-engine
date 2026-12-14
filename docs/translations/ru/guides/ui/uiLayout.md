@@ -95,17 +95,17 @@ ui:create('Label', {
 ## Сигналы указателя
 
 Каждый узел UI испускает `enter`, `leave`, `hover`, `press`, `move`, `release`, `cancel` и `click` (отпускание
-над узлом, который был нажат). Подключайтесь к ним через `node:connect(name, fn)`; обратные вызовы получают
+над узлом, который был нажат). Подключайтесь к ним через `node.press:connect(fn)`; обратные вызовы получают
 `(node, x, y, pointerId)`, а `connect` возвращает соединение с `:disconnect()`. Узел с соединением `press` или
 `click` является целью ввода при проверке попаданий.
 
 ```lua
 local button = ui:labelButton({ text = 'Play', size = { 0, 120, 0, 40 } }, panel)
-local hover = button:connect('enter', function() button.backgroundColor = { 0.2, 0.4, 0.6 } end)
-button:connect('leave', function() button.backgroundColor = { 0.1, 0.2, 0.3 } end)
-button:connect('click', function(_, x, y, id) print('clicked by', id) end)
+local hover = button.enter:connect(function() button.backgroundColor = { 0.2, 0.4, 0.6 } end)
+button.leave:connect(function() button.backgroundColor = { 0.1, 0.2, 0.3 } end)
+button.click:connect(function(_, x, y, id) print('clicked by', id) end)
 hover:disconnect()
-button:click()   -- the same signals from code (press + release)
+button:tap()   -- the same signals from code (press + release)
 ```
 
 Наведение мыши даёт enter/leave/hover. Касание сохраняет независимые захваты и press/move/release/cancel.

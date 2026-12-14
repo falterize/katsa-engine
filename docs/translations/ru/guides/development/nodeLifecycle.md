@@ -42,15 +42,16 @@ local tags = actor:getTags()
 ## События и очистка владельца
 
 ```lua
-local receiver = world:create('Node', { name = 'Receiver' })
-local connection = receiver:connect('ping', function(value)
+-- Сигналы - поля, объявленные классом узла (`signals = { 'ping' }`).
+local receiver = world:create('Receiver', { name = 'Receiver' })
+local connection = receiver.ping:connect(function(value)
     print(value)
 end)
-receiver:emit('ping', 42)
+receiver.ping:emit(42)
 connection:disconnect()
 
 -- A node can own its subscriptions to other nodes/services.
-actor:trackConnection(receiver:connect('ping', function(value)
+actor:trackConnection(receiver.ping:connect(function(value)
     print(actor.name, value)
 end))
 actor:onDestroy(function()

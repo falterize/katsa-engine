@@ -1,4 +1,5 @@
 local Node = require('../core.baseNode')
+local Signals = require('../core.signals')
 
 -- The 2D twin of Button3D. Put it under any node of a World2D (a UI node, a Node2D, a Body2D,
 -- a plain Node) and that node becomes clickable without a look of its own: with `includeDescendants`
@@ -6,6 +7,7 @@ local Node = require('../core.baseNode')
 -- whole picture. A text button is a Label with a Button2D inside. Same settings and signals as
 -- Button3D (`enabled`, `priority`, `includeDescendants`; press, release, click, cancel).
 local Class = Node.define('Button2D', 'Node')
+Signals.declare(Class, { 'press', 'release', 'click', 'cancel' })
 
 require('../../components.ordering.priority').describe(Class)
 

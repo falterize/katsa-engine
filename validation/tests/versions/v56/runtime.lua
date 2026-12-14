@@ -54,7 +54,7 @@ function R:update()
         local function press(text)
             for _, child in ipairs(scene.state.toolbar.children) do
                 if child.text == text then
-                    child:click()
+                    child:tap()
                     return
                 end
             end

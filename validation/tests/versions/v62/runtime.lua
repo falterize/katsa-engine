@@ -70,7 +70,7 @@ function Test:update()
             text = 'UI test',
             zIndex = 500,
         }, scene.root:find('World3D/World2D').content)
-        button:connect('press', function()
+        button.press:connect(function()
             fired = true
         end)
         scene.root:find('World3D/World2D'):layout()
@@ -105,7 +105,7 @@ function Test:update()
         require('source.engine.editor.curves.sequenceEditor').open(popup, 'position')
         for _, n in ipairs(popup.body.children) do
             if n.text == 'Interpolation: Curve' then
-                n:click()
+                n:tap()
                 break
             end
         end

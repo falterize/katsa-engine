@@ -166,9 +166,9 @@ Every input path can be driven by code, so a touch layout needs nothing special.
 | Press and release at once | `map:triggerAction(name)` (also `input:trigger(name)`) |
 | Push a stick by a vector | `map:pressVector('left', 'right', 'forward', 'back', { -0.3, -0.5 })`, `map:releaseVector(...)` |
 | Fake a device event | `map:setEventStrength('key:space', 1)` then `0`; `map:tapEvent('wheel:up')` |
-| Click a UI node | `node:click()`; hold with `node:press()` and `node:release()` |
+| Click a UI node | `node:tap()`; hold with `node:pointerDown()` and `node:pointerUp()` |
 | Tap a screen point | `input:tap(x, y)`: the real path, reaches UI, billboard UI and Button3D meshes under it and respects what covers them |
-| Click a Button3D | `detector:click()`; hold with `detector:press(id)`, `detector:release(id)`, `detector:cancel(id)` |
+| Click a Button3D | `detector:tap()`; hold with `detector:pointerDown(id)`, `detector:pointerUp(id)`, `detector:pointerCancel(id)` |
 
 `pressVector` splits the vector into the four actions the way a stick does (negative x presses
 `left`, positive x `right`, y likewise), so `getVector` and `getAxis` read it back and a screen
@@ -176,12 +176,12 @@ joystick drives the same code as a real stick.
 
 ```lua
 -- A touch button that holds "sprint" while it is pressed.
-button:connect('press', function() scene.input.map:pressAction('sprint') end)
-button:connect('release', function() scene.input.map:releaseAction('sprint') end)
+button.press:connect(function() scene.input.map:pressAction('sprint') end)
+button.release:connect(function() scene.input.map:releaseAction('sprint') end)
 ```
 
 Pointer verbs take the pointer `id` ('mouse', a touch id, or `'code'` by default) so handlers can
-tell fingers apart. `UINode:click()` goes straight to that node, whatever covers it;
+tell fingers apart. `UINode:tap()` goes straight to that node, whatever covers it;
 `input:tap(x, y)` behaves like a finger. UI nodes in screen UI are supported; spatial (World2D)
 nodes are reached with `input:tap` at their screen position.
 
@@ -190,13 +190,13 @@ nodes are reached with `input:tap` at their screen position.
 ```lua
 local car = world:create('Node3D', { name = 'Car' })          -- many meshes below
 local detector = world:create('Button3D', { radius = 20, priority = 1 }, car)
-detector:connect('press', function(id) print('pressed by', id) end)
-detector:connect('release', function(id) print('released') end)
-detector:connect('click', function(button, id, target) openDoor() end)
-detector:connect('cancel', function(id) print('finger left') end)
+detector.press:connect(function(id) print('pressed by', id) end)
+detector.release:connect(function(id) print('released') end)
+detector.click:connect(function(button, id, target) openDoor() end)
+detector.cancel:connect(function(id) print('finger left') end)
 
-detector:click()          -- from code: no distance or visibility check
-detector:click('code', true)   -- checked: radius, visibility and the interaction source apply
+detector:tap()          -- from code: no distance or visibility check
+detector:tap('code', true)   -- checked: radius, visibility and the interaction source apply
 ```
 
 A detector on a Node3D covers every mesh below it. When several detectors cover the clicked

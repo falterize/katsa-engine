@@ -1,6 +1,7 @@
 local Array = require('../../math.array')
 local ipairs = require('../../math.array').ipairs
 local pairs = require('../../math.array').pairs
+local Signals = require('./signals')
 -- Queries return snapshots: callers can safely modify the live tree afterward.
 local Hierarchy = {}
 
@@ -202,7 +203,7 @@ function Hierarchy.waitFor(self, path, callback)
         callback(found)
         return handle
     end
-    connection = self:connect('descendantAdded', function()
+    connection = self.descendantAdded:connect(function()
         local node = not handle.done and self:find(path)
         if node then
             handle.cancel()
@@ -218,8 +219,8 @@ end
 function Hierarchy.announce(node, parent)
     local ancestor = parent
     while ancestor do
-        if ancestor._signals and ancestor:hasConnections('descendantAdded') then
-            ancestor:emit('descendantAdded', node)
+        if ancestor._signals and Signals.has(ancestor, 'descendantAdded') then
+            Signals.emit(ancestor, 'descendantAdded', node)
         end
         ancestor = ancestor.parent
     end

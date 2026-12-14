@@ -34,8 +34,8 @@ camelCase and enum-like values are PascalCase strings.
 ## Pointer signals
 
 Every UI node emits `enter`, `leave`, `hover`, `press`, `move`, `release`, `cancel` and `click` (a release over
-the node that was pressed). Connect with `node:connect(name, fn)`, which returns a connection with
-`:disconnect()`; a node with a `press` or `click` connection takes part in hit-testing. `node:click()` fires the
+the node that was pressed). Connect with `node.press:connect(fn)`, which returns a connection with
+`:disconnect()`; a node with a `press` or `click` connection takes part in hit-testing. `node:tap()` fires the
 same signals from code.
 
 ```lua
@@ -50,7 +50,7 @@ ui:create('UICorner', { radius = 12 }, panel)
 local title = ui:create('Label', { text = 'Volume', size = { 1, 0, 0, 32 } }, panel)
 local volume = ui:create('Slider', { position = { 0, 16, 0, 48 }, size = { 1, -32, 0, 24 } }, panel)
 local play = ui:labelButton({ text = 'Play', position = { 0, 16, 0, 96 }, size = { 0, 120, 0, 40 } }, panel)
-play:connect('click', function(node, x, y, pointerId)
+play.click:connect(function(node, x, y, pointerId)
     print('play at', x, y)
 end)
 ```

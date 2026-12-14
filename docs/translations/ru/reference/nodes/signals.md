@@ -1,10 +1,12 @@
 # Сигналы узлов
 
-Все сигналы, которые движок испускает сам, по классам узлов. Подключайтесь через
-`node:connect('name', function(...) end)`; колбэк получает аргументы из колонки **Arguments**.
-Имя сигнала чувствительно к регистру: `connect` предупреждает о близкой опечатке, например `clicked`.
-Собственные сигналы могут называться как угодно (`node:emit('ping', 42)`), см.
-[жизненный цикл узла](../../guides/development/nodeLifecycle.md).
+Все сигналы, которые движок испускает сам, по классам узлов. Сигнал — это поле узла:
+`node.click:connect(function(...) end)`; колбэк получает аргументы из столбца **Arguments**
+Имя сигнала чувствительно к регистру, а чтение имени, которое класс не объявляет
+(`node.clicked`), даёт nil, поэтому подключение к нему сразу падает с ошибкой. Сигнал одного атрибута, свойства или
+маркера клипа берётся из `node:getAttributeSignal(name)`, `node:getPropertySignal(key)` и
+`track:getMarkerSignal(name)`. Свои сигналы объявляются в классе вашего узла
+(`signals = { 'opened', 'closed' }`), см. [жизненный цикл узла](../../guides/development/nodeLifecycle.md).
 
 ## Каждый узел
 
@@ -15,15 +17,16 @@
 | `parentChanged` | `parent`, `oldParent` | Узел переподчинён |
 | `descendantAdded` | `node` | Узел присоединился ниже этого (испускается, только пока что-то подключено) |
 | `attributeChanged` | `name`, `value` | `setAttribute` изменил атрибут |
-| `attributeChanged:<name>` | `value` | То же, для одного атрибута |
+| `getAttributeSignal(name)` | `value` | То же, для одного атрибута |
 | `propertyChanged` | `key`, `value`, `component` | Редактор записал свойство |
+| `getPropertySignal(key)` | `value`, `component` | То же для одного свойства |
 
 ## UI и взаимодействие
 
 | Класс | Сигнал | Аргументы | Когда |
 | --- | --- | --- | --- |
 | Any pressed UI node | `click` | `node`, `x`, `y`, `id` | Указатель отпущен над узлом, на котором был нажат |
-| Button2D, Button3D | `press` | `node`, `id`, `target` | Кнопка нажата (указателем или `button:press()`) |
+| Button2D, Button3D | `press` | `node`, `id`, `target` | Кнопка нажата (указателем или `button:pointerDown()`) |
 | Button2D, Button3D | `release` | `node`, `id`, `target` | Удерживаемое нажатие закончилось |
 | Button2D, Button3D | `click` | `node`, `id`, `target` | Отпускание над кнопкой |
 | Button2D, Button3D | `cancel` | `node`, `id`, `target` | Удерживаемое нажатие отменено без клика |
@@ -34,7 +37,7 @@
 | TextBox | `focusLost` | `box` | Поле потеряло фокус |
 | TileMap | `cellPointer` | `phase`, `x`, `y`, `id` | Указатель подействовал на ячейку |
 | VideoFrame | `finished` | `video` | Воспроизведение дошло до конца |
-| VideoFrame | `looped` | `video` | Зацикленное видео началось заново |
+| VideoFrame | `restarted` | `video` | Зацикленное видео началось заново |
 | ImGuiLayer | `gui` | `ig` | Рисуйте виджеты ImGui здесь |
 
 ## Окна
@@ -47,8 +50,12 @@
 | `resized` | `width`, `height` | Размер изменился |
 | `draw` | `window` | Окно рисует кадр |
 
-Window также испускает полученные оконные события под их собственными именами (например, `keypressed`,
-`mousepressed`, `focus`, `visible`); см. [окна](../../guides/katsa/windows.md).
+Окно также испускает полученные им события окна под их именами katsa: `mousepressed`,
+`mousemoved`, `mousereleased`, `wheelmoved`, `touchpressed`, `touchmoved`, `touchreleased`,
+`textinput`, `keypressed`, `keyreleased`, `filedropped` и `gamepadadded`, `gamepadremoved`,
+`gamepadpressed`, `gamepadreleased`, `gamepadaxis`. События `focus` и `visible` — это сигналы
+`focusChanged` и `visibilityChanged` (у Window есть свойство `visible` и метод
+`focus`); см. [окна](../../guides/katsa/windows.md).
 
 ## Анимация
 
@@ -56,7 +63,7 @@ Window также испускает полученные оконные соб�
 | --- | --- | --- | --- |
 | AnimationTrack | `started`, `stopped`, `completed` | `track` | Изменения состояния воспроизведения |
 | AnimationTrack | `marker` | `name`, `value`, `track` | Пройден маркер клипа |
-| AnimationTrack | `marker:<name>` | `value`, `track` | То же, для одного маркера |
+| AnimationTrack | `getMarkerSignal(name)` | `value`, `track` | То же, для одного маркера |
 | AnimationTree | `stateChanged` | `machine`, `from`, `to` | Конечный автомат сменил состояние (имена) |
 | Ramp | `started`, `completed`, `stopped`, `resumed` | `track` | Изменения состояния воспроизведения |
 

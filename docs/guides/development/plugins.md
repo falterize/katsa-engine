@@ -133,8 +133,11 @@ return {
 ### Node types (`nodes`)
 
 A module returns the same definition table `world:registerNodeType(name, definition)` takes:
-`base`, `properties` (descriptors with `default`, `min`, `max`, `hint`), `initialize`, `update`
-and any methods. Properties appear in the editor inspector with their hints.
+`base`, `properties` (descriptors with `default`, `min`, `max`, `hint`), `signals` (a plain list such as
+`{ 'arrived', 'pathFailed' }`; each name becomes a signal field of the node, e.g. `agent.arrived:connect(fn)`),
+`initialize`, `update` and any methods. Properties appear in the editor inspector with their hints.
+The map form `signals = { arrived = { 'agent' } }` is accepted too (the lists are only notes), but the
+engine itself uses the plain list.
 
 ### Extending existing nodes (`extend`)
 

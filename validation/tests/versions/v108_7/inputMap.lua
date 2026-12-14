@@ -240,20 +240,20 @@ function Tests.run(tester)
     tester:check(Picking.before(whole, part), 'equal priorities run in creation order')
     local log = {}
     for _, name in ipairs({ 'press', 'release', 'click', 'cancel' }) do
-        whole:connect(name, function(_, id)
+        whole[name]:connect(function(_, id)
             log[#log + 1] = name .. ':' .. tostring(id)
         end)
     end
-    whole:click()
+    whole:tap()
     tester:check(
         table.concat(log, ',') == 'press:code,release:code,click:code',
-        'click() emits press, release and click for the pointer "code"'
+        'tap() emits press, release and click for the pointer "code"'
     )
     log = {}
-    whole:press('finger')
-    whole:cancel('finger')
+    whole:pointerDown('finger')
+    whole:pointerCancel('finger')
     tester:check(
-        table.concat(log, ',') == 'press:finger,cancel:finger' and not whole:release('finger'),
+        table.concat(log, ',') == 'press:finger,cancel:finger' and not whole:pointerUp('finger'),
         'a cancelled press never clicks'
     )
 

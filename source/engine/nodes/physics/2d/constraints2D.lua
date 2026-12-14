@@ -1,7 +1,9 @@
 local Node = require('../../core.baseNode')
 local Joints = require('source.engine.physics.2d.joints')
+local Signals = require('../../core.signals')
 
 local Constraint2D = Node.define('Constraint2D', 'Node')
+Signals.declare(Constraint2D, { 'broken' })
 Constraint2D.kind = 'Hinge'
 Constraint2D.propertySchema = {
     attachment0 = { kind = 'node', nodeClass = 'Attachment2D' },

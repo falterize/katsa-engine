@@ -94,7 +94,7 @@ function Panel.new(ui, parent)
                 self.scopeButton = node
             end
             if button[2] then
-                node:connect('press', function()
+                node.press:connect(function()
                     button[2](node)
                 end)
             end

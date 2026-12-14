@@ -18,7 +18,7 @@ local video = ui:create('VideoFrame', {
 | --- | --- |
 | `source` | File path (`scene://`, `shared://` or a plain path). Changing it reloads. |
 | `playing` | Plays while true; pauses while false. Default true. |
-| `looped` | Restart at the end. Emits `looped` instead of `finished`. |
+| `looped` | Restart at the end. Emits `restarted` instead of `finished`. |
 | `volume` | 0..1. |
 | `playbackSpeed` | 0.1..4. The sound pitch follows it. |
 | `time` | Playback position in seconds (writable: seeks). |

@@ -373,7 +373,7 @@ check(
     demo.sound._voice.source.pitch == 1.4,
     'Listening pitch preset changes the Source playback speed'
 )
-demo.spatialButton:press()
+demo.spatialButton:pointerDown()
 labAudio:update()
 check(
     demo.sound.spatial and demo.sound._voice.source.position[3] == -25,

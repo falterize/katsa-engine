@@ -1,5 +1,6 @@
 local Node = require('source.engine.nodes')
 local Tree = require('source.engine.nodes.core.nodeTree')
+local Signals = require('source.engine.nodes.core.signals')
 return function(test)
     local function check(ok, msg)
         test:check(ok, msg)
@@ -49,50 +50,52 @@ return function(test)
     )
     local original, late, skipped = 0, 0, 0
     local connection
-    one:connect('event', function()
+    one.propertyChanged:connect(function()
         original = original + 1
         if original == 1 then
             connection:disconnect()
-            one:connect('event', function()
+            one.propertyChanged:connect(function()
                 late = late + 1
             end)
         end
     end)
-    connection = one:connect('event', function()
+    connection = one.propertyChanged:connect(function()
         skipped = skipped + 1
     end)
-    one:emit('event')
+    Signals.emit(one, 'propertyChanged')
     check(original == 1 and skipped == 0 and late == 0, 'Signal mutation uses emission boundaries')
-    one:emit('event')
+    Signals.emit(one, 'propertyChanged')
     check(late == 1, 'New connections run on the next emission')
     for i = 1, 100 do
-        local c = one:connect('transient', function() end)
+        local c = one.attributeChanged:connect(function() end)
         c:disconnect()
     end
-    one:emit('transient')
-    check(#one._signals.transient == 0, 'Disconnected signal records are compacted')
+    Signals.emit(one, 'attributeChanged')
+    check(#one._signals.attributeChanged == 0, 'Disconnected signal records are compacted')
     local nested = 0
-    one:connect('nested', function()
+    one.descendantAdded:connect(function()
         nested = nested + 1
         if nested == 1 then
-            one:emit('nested')
+            Signals.emit(one, 'descendantAdded')
         end
     end)
-    one:emit('nested')
+    Signals.emit(one, 'descendantAdded')
     check(nested == 2, 'Nested emissions remain safe')
     local afterError = 0
-    one:connect('error', function()
+    one.parentChanged:connect(function()
         error('expected signal failure')
     end)
-    one:connect('error', function()
+    one.parentChanged:connect(function()
         afterError = afterError + 1
     end)
     check(
-        not pcall(one.emit, one, 'error') and afterError == 1 and one._signals.error.depth == 0,
+        not pcall(Signals.emit, one, 'parentChanged')
+            and afterError == 1
+            and one._signals.parentChanged.depth == 0,
         'Signal errors propagate after other listeners and restore bookkeeping'
     )
     local external = Node.new('Node', {})
-    local tracked = one:trackConnection(external:connect('external', function() end))
+    local tracked = one:trackConnection(external.started:connect(function() end))
     local released = 0
     one:own({
         release = function()
@@ -119,7 +122,7 @@ return function(test)
     check(released == 1, 'Repeated destruction does not release resources twice')
     local parent = Node.new('Folder', {}, a)
     local child = Node.new('Node', {}, parent)
-    child:connect('destroying', function()
+    child.destroying:connect(function()
         parent:destroy()
     end)
     child:destroy()
@@ -142,7 +145,7 @@ return function(test)
     local p = Node.new('TestLifecycleProcess', {}, folder)
     p:setProcess(true)
     local started = 0
-    p:connect('started', function()
+    p.started:connect(function()
         started = started + 1
     end)
     tree:update(0)
@@ -243,13 +246,13 @@ return function(test)
     )
     local emitter = Node.new('Node', {}, folder)
     local unwanted = 0
-    emitter:connect('closing', function()
+    emitter.attributeChanged:connect(function()
         emitter:destroy()
     end)
-    emitter:connect('closing', function()
+    emitter.attributeChanged:connect(function()
         unwanted = unwanted + 1
     end)
-    emitter:emit('closing')
+    Signals.emit(emitter, 'attributeChanged')
     check(
         emitter.destroyed and unwanted == 0,
         'Destroy during emission cancels remaining listeners'
@@ -257,7 +260,7 @@ return function(test)
     local closing = Node.new('Folder', {}, a)
     local escape = Node.new('Node', {}, closing)
     local escaped
-    closing:connect('destroying', function()
+    closing.destroying:connect(function()
         escaped = pcall(escape.setParent, escape, folder)
     end)
     closing:destroy()

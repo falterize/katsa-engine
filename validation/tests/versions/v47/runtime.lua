@@ -83,13 +83,13 @@ function Runtime:update()
         local hit = panel:hit(scene.world, scene.camera, x, y)
         self:check(hit == button, 'Surface ray hit transforms to local UI coordinates')
         local entered, hoverY, left = false, nil, false
-        button:connect('enter', function()
+        button.enter:connect(function()
             entered = true
         end)
-        button:connect('hover', function(_, _, hy)
+        button.hover:connect(function(_, _, hy)
             hoverY = hy
         end)
-        button:connect('leave', function()
+        button.leave:connect(function()
             left = true
         end)
         scene.input:hover(x, y)
@@ -99,7 +99,7 @@ function Runtime:update()
             'Surface mouse hover uses local coordinates and leave events'
         )
         local released
-        button:connect('release', function(_, rx, ry)
+        button.release:connect(function(_, rx, ry)
             released = { rx, ry }
         end)
         scene:pointerpressed('surface-test', x, y)

@@ -1,9 +1,20 @@
 local ipairs = require('../../math.array').ipairs
 local Node = require('../../nodes')
+local Signals = require('../../nodes.core.signals')
 
 -- Base of every UI node: layout (position, size, anchor), `enabled` and `layerGroup`. What is drawn
 -- (`visible`, background, `interactable`) belongs to Frame, so effects and modifiers have none.
 local UINode = Node.define('UINode', 'Node')
+Signals.declare(UINode, {
+    'press',
+    'release',
+    'move',
+    'cancel',
+    'click',
+    'enter',
+    'leave',
+    'hover',
+})
 UINode.propertySchema = { layerGroup = {} }
 
 function UINode.initialize(self)
@@ -70,25 +81,25 @@ function UINode:getScreenCenter()
     return x + width / 2, y + height / 2
 end
 
--- Pointer verbs for code, the same three as Button3D: the node gets the events a touch at
--- its centre would give (`press`, `release`, and `click` when released over the node). `id` names the pointer ('code' by
--- default). They go straight to this node, whatever covers it; use `input:tap(x, y)` for a touch
--- that respects what is on top.
-function UINode:press(id)
+-- Pointer verbs for code, the same as Button3D: the node gets the events a touch at its centre
+-- would give (`press`, `release`, and `click` when released over the node). `id` names the pointer
+-- ('code' by default). They go straight to this node, whatever covers it; use `input:tap(x, y)` for
+-- a touch that respects what is on top.
+function UINode:pointerDown(id)
     local x, y = self:getScreenCenter()
     self.ui:pointer(self, 'press', x, y, id or 'code')
 end
 
 -- Releases the node as a finger or the mouse would, for a pointer id (default 'code').
-function UINode:release(id)
+function UINode:pointerUp(id)
     local x, y = self:getScreenCenter()
     self.ui:pointer(self, 'release', x, y, id or 'code')
 end
 
--- Presses and releases the node at once, like a tap: node:click(). Connected click handlers run.
-function UINode:click(id)
-    self:press(id)
-    self:release(id)
+-- Presses and releases the node at once, like a tap: node:tap(). Connected click handlers run.
+function UINode:tap(id)
+    self:pointerDown(id)
+    self:pointerUp(id)
 end
 
 -- Returns the horizontal offset added to the children; 0 for a normal node.

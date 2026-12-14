@@ -3,6 +3,7 @@
 -- signals. Run it before and after a signal change and compare the lines.
 local World = require('source.engine.world.world')
 local Signal = require('source.engine.core.signal')
+local Signals = require('source.engine.nodes.core.signals')
 
 local Module = {}
 
@@ -18,20 +19,14 @@ local function memory()
     return collectgarbage('count')
 end
 
--- Works on both signal APIs: the string API (node:connect('name', fn)) and the field API
--- (node.name:connect(fn)).
+-- Node signals: connect through the field (`node.name:connect(fn)`), emit the way the engine does
+-- (`Signals.emit(node, name, ...)`), and read the field once per call to price a script's access.
 local function nodeConnect(node, name, fn)
-    if type(node.connect) == 'function' then
-        return node:connect(name, fn)
-    end
     return node[name]:connect(fn)
 end
 
 local function nodeEmit(node, name, ...)
-    if type(node.emit) == 'function' then
-        return node:emit(name, ...)
-    end
-    return node[name]:emit(...)
+    return Signals.emit(node, name, ...)
 end
 
 local function newSignal()
@@ -94,6 +89,11 @@ function Module.run(self)
     end
     report('node emit, 3 listeners', timeEmits(function(i)
         nodeEmit(nodes[i % 64 + 1], 'descendantAdded', i)
+    end))
+
+    report('node field read, node.descendantAdded', timeEmits(function(i)
+        local signal = nodes[i % 64 + 1].descendantAdded
+        sink = sink + (signal and 1 or 0)
     end))
 
     local signals, verb = {}, nil

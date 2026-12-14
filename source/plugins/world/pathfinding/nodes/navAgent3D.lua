@@ -14,7 +14,7 @@
 --       local action = agent:getNextAction()       -- '' or 'jump', 'climb', 'door' ...
 --       local landing = agent:getActionTarget()    -- where that action ends (or nil)
 --   end
---   agent:connect('arrived', f)  -- also 'pathFailed' and 'linkReached' (link)
+--   agent.arrived:connect(f)  -- also 'pathFailed' and 'linkReached' (link)
 --
 -- Actions: a NavLink3D on the route shows up as `getNextAction()` while the agent is on its way to
 -- the link's start and during the action itself; `getNextPathPosition()` is the link start until
@@ -32,8 +32,10 @@
 -- `maxSlope`); nothing is measured from the body. `radius` and `height` describe this agent so
 -- `fits` can say whether the baked mesh keeps it clear of walls and ceilings (`fitProblem` tells
 -- what to raise on the map). `radius` also sets the space the agent takes when avoiding others.
+local Signals = require('source.engine.nodes.core.signals')
 local Definition = {
     base = 'Node',
+    signals = { 'arrived', 'pathFailed', 'linkReached' },
     properties = {
         navMap = {
             default = nil,
@@ -384,15 +386,15 @@ function Definition:update(dt)
     end
     if agent.crossed ~= self._crossed then
         self._crossed = agent.crossed
-        self:emit('linkReached', agent.lastLink)
+        Signals.emit(self, 'linkReached', agent.lastLink)
     end
     -- The crowd runs from the NavMap3D node's own update; report only changes of its state.
     if agent.state ~= self.state then
         self.state = agent.state
         if agent.state == 'arrived' then
-            self:emit('arrived')
+            Signals.emit(self, 'arrived')
         elseif agent.state == 'failed' then
-            self:emit('pathFailed')
+            Signals.emit(self, 'pathFailed')
         end
     end
 end

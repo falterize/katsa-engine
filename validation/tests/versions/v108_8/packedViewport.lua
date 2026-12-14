@@ -30,7 +30,7 @@ function Module.run(self)
     )
     local button = own.content:find('CrateButton')
     local presses = 0
-    button:connect('press', function()
+    button.press:connect(function()
         presses = presses + 1
     end)
     local canvas = katsa.graphics.newCanvas(480, 320, { dpiscale = 1 })

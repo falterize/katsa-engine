@@ -236,8 +236,8 @@ function Tests:allScenes()
                     )
                     local motion = scene.stressMotion
                     -- With ImGui the engine buttons are hidden mirrors; fire their handlers.
-                    motion.cubeButton:emit('press', motion.cubeButton)
-                    motion.lightButton:emit('press', motion.lightButton)
+                    motion.cubeButton.press:emit(motion.cubeButton)
+                    motion.lightButton.press:emit(motion.lightButton)
                     local cubeY = motion.cube.position.y
                     self.manager:update(1 / 60)
                     self:check(

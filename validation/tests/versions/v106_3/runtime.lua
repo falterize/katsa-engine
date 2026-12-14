@@ -115,7 +115,7 @@ function Tests:scrolling(ui, scale)
         size = { 0, 600, 0, 500 },
         text = 'Content',
     }, frame)
-    child:connect('press', function()
+    child.press:connect(function()
         clicks = clicks + 1
     end)
     for _, axis in ipairs({ 'X', 'Y' }) do

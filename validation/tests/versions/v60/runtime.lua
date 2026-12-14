@@ -53,7 +53,7 @@ function Test:update()
         )
         local events = {}
         for _, event in ipairs({ 'started', 'stopped', 'resumed' }) do
-            ramp:connect(event, function()
+            ramp[event]:connect(function()
                 events[event] = true
             end)
         end
@@ -118,7 +118,7 @@ function Test:update()
             visual
         )
         local completed = false
-        goal:connect('completed', function()
+        goal.completed:connect(function()
             completed = true
         end)
         goal:play()

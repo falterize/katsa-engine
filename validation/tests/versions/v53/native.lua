@@ -178,12 +178,12 @@ return function(test)
     world:updateNodes(0.01)
     local entered, exited = 0, 0
     local nearbyBody = nearby
-    sensor:connect('triggerEnter', function(other)
+    sensor.triggerEnter:connect(function(other)
         if other == nearbyBody then
             entered = entered + 1
         end
     end)
-    sensor:connect('triggerExit', function(other)
+    sensor.triggerExit:connect(function(other)
         if other == nearbyBody then
             exited = exited + 1
         end

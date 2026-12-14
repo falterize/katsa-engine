@@ -5,12 +5,18 @@ local spatialKeys =
     { position = true, rotation = true, scale = true, size = true, spatialPosition = true }
 local ClassDefinition = {}
 
--- Live runtime state (`class.computed[key] = {get, set}`), looked up through the base classes: a
--- subclass that defines its own table (Body3D) still has the ones its bases define (Node3D).
+-- Live runtime state (`class.computed[key] = {get, set}`) and signals (`class.signalSet[name]`, see
+-- nodes/core/signals.lua; read-only), looked up through the base classes: a subclass that defines
+-- its own table (Body3D) still has the ones its bases define (Node3D).
 local function computedEntry(class, key)
     while class do
         local computed = rawget(class, 'computed')
         local entry = computed and computed[key]
+        if entry then
+            return entry
+        end
+        local signals = rawget(class, 'signalSet')
+        entry = signals and signals[key]
         if entry then
             return entry
         end

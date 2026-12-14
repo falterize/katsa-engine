@@ -34,8 +34,8 @@
 - Каждый палец и мышь — отдельные указатели со своим id (`'mouse'` для мыши), поэтому два пальца могут
   держать две кнопки одновременно.
 
-То же можно сделать без указателя: `button:press(id)`, `button:release(id)`, `button:cancel(id)` и
-`button:click(id)` (нажатие и отпускание сразу). Id по умолчанию — `'code'`. Каждый метод возвращает
+То же можно сделать без указателя: `button:pointerDown(id)`, `button:pointerUp(id)`, `button:pointerCancel(id)` и
+`button:tap(id)` (нажатие и отпускание сразу). Id по умолчанию — `'code'`. Каждый метод возвращает
 `false`, если ничего не произошло: кнопкой нельзя пользоваться или не было нажатия, которое можно отпустить.
 
 ```lua
@@ -45,19 +45,19 @@ local quit = ui:labelButton({ text = 'Quit' }, ui.content)
 
 -- То же вручную:
 local play = ui:create('Label', { text = 'Play', size = { 0, 160, 0, 48 } }, ui.content)
-ui:create('Button2D', {}, play):connect('click', function(button, id, target)
+ui:create('Button2D', {}, play).click:connect(function(button, id, target)
     startGame()
 end)
 
 -- Физический 2D-объект: его UI-потомки служат областью попадания, пока он движется.
-ui:create('Button2D', {}, body):connect('click', function() end)
+ui:create('Button2D', {}, body).click:connect(function() end)
 ```
 
 ```lua
 -- 3D-кнопка на модели: кликабельна, когда игрок стоит ближе 4 единиц.
 world:setInteractionSource(player)
 local door = world:create('Button3D', { radius = 4 }, doorModel)
-door:connect('click', function(button, id, target)
+door.click:connect(function(button, id, target)
     openDoor(target)
 end)
 ```

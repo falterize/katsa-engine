@@ -35,6 +35,6 @@ end
 -- In the scene:
 BouncePad.register(world)
 local pad = world:create('BouncePad', { position = { 0, 0.5, 0 }, force = 20 })
-local connection = pad:connect('destroying', function() print('pad removed') end)
+local connection = pad.destroying:connect(function() print('pad removed') end)
 connection:disconnect()      -- every connect returns a connection with :disconnect()
 ```

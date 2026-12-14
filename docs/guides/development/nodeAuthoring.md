@@ -67,15 +67,16 @@ Names use `:` because the instance is passed as self.
 | `removeTag(tag)` | Remove a tag; return self. |
 | `hasTag(tag)` | Return a boolean. |
 | `getTags()` | Sorted snapshot array of tag strings. |
-| `setAttribute(name, value)` | Store a named value (boolean, number, string, vector, any table or function, or a node reference); `nil` removes it. Emits `AttributeChanged(name, value)` and `AttributeChanged:<name>(value)`. |
+| `setAttribute(name, value)` | Store a named value (boolean, number, string, vector, any table or function, or a node reference); `nil` removes it. Emits the `attributeChanged(name, value)` signal and the signal of that attribute. |
 | `getAttribute(name, default)` | Read an attribute; a reference to a destroyed node reads as nil. |
 | `getAttributes()`, `getAttributeNames()` | A fresh `{ name = value }` table / the sorted names. |
-| `onAttributeChanged(name, callback)` | Subscribe to one attribute; return a connection. |
+| `getAttributeSignal(name)` | The signal of one attribute (`node:getAttributeSignal('health'):connect(fn)`). |
+| `getPropertySignal(key)` | The signal of one property; fires when the inspector writes it. |
 | `setAttributeReference(name, node)` | Keep a node-typed slot that may be empty (the inspector's "None"). |
 | `attachment(properties)` | Create an Attachment3D child through the low-level node constructor. |
 | `setProcess(enabled)` | Enable/disable this world's NodeTree scheduling; requires a live attached node with an update method. |
-| `connect(eventName, callback)` | Subscribe to a named signal; return a connection. |
-| `emit(eventName, ...)` | Deliver arguments to listeners synchronously. |
+| `node.<signal>:connect(callback)` | Subscribe to a signal declared by the class; returns a connection. |
+| `node.<signal>:emit(...)` | Deliver arguments to listeners synchronously. |
 | `connection:disconnect()` | Stop a subscription; safe to repeat. |
 | `trackConnection(connection)` | Disconnect an external subscription automatically when this node is destroyed. |
 | `own(resource)` | Release an exclusively owned resource at destruction; resource must expose release. |
@@ -165,7 +166,7 @@ calling them again from gameplay can double-update the same work.
 | `Button3D:getTarget()` | Resolve explicit target or parent. |
 | `Button3D:canActivate()` | Check enabled/live target, visibility, interaction source and radius. |
 | `Button3D:contains(mesh)` | True when the mesh is the target or lies below it. |
-| `Button3D:press(id, checked)` / `release(id)` / `cancel(id)` / `click(id, checked)` | Pointer verbs; signals `press`, `release`, `click`, `cancel`; `checked` applies `canActivate`. |
+| `Button3D:pointerDown(id, checked)` / `pointerUp(id)` / `pointerCancel(id)` / `tap(id, checked)` | Pointer verbs; signals `press`, `release`, `click`, `cancel`; `checked` applies `canActivate`. |
 | `Decal3D:setAdornee(node)` | Change its surface support node. |
 | `Decal3D:update(world, camera)` | Renderer-managed surface/projection refresh. |
 | `SurfaceUI:update(world, camera)` | Renderer-managed canvas and face projection refresh. |
@@ -185,7 +186,7 @@ calling them again from gameplay can double-update the same work.
 | `ParticleEmitter3D:setAdornee(node)` | Change its emission support node. |
 | `ParticleEmitter3D:emissionMatrix(render)` | Exact or visual emission frame. |
 | `ParticleEmitter3D:getWorldMatrix()` / `getRenderWorldMatrix()` | Specialize spatial getters using the emission frame. |
-| `ParticleEmitter3D:emit(count)` | Burst particles; a string first argument instead uses the common signal API. |
+| `ParticleEmitter3D:emit(count)` | Burst particles. |
 | `ParticleEmitter3D:clear()` | Return existing particles to its pool and reset liveCount. |
 | `ParticleEmitter3D:setSeed(seed)` | Reset its random generator seed. |
 | `Animator:load(identifier, settings)` | Create a track from a clip index, name or clip table. |
@@ -305,6 +306,34 @@ For custom constraints, validate inputs in your own methods when required.
 `Mesh3D` adds renderable geometry. Definitions can expose your own ordinary
 methods and signals. A node's start/update hooks receive self, not scene state;
 store any required application references explicitly instead of assuming globals.
+
+### Custom signals
+
+Declare the signals of a node class with a plain list; each name becomes a read-only field
+holding a `Signal`:
+
+```lua
+local Door = {
+    base = 'Mesh3D',
+    signals = { 'opened', 'closed' },
+}
+
+function Door:open(who)
+    self.opened:emit(who)
+end
+
+-- elsewhere
+door.opened:connect(function(who)
+    print(who, 'opened the door')
+end)
+```
+
+Rules: a signal cannot share its name with a method or property of the class; reading a name that
+is not declared gives `nil`. Describe the arguments in a comment or in your docs. The map form
+`signals = { opened = { 'who' }, closed = {} }` is also accepted; the lists are only notes for readers
+and are not checked at runtime. Engine code and examples use the plain list.
+Dynamic names are available through `node:getAttributeSignal(name)`,
+`node:getPropertySignal(key)` and `track:getMarkerSignal(name)`.
 
 ## Scripts, systems and UI code
 

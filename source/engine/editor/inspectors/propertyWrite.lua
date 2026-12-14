@@ -5,6 +5,7 @@ local ipairs = require('../../math.array').ipairs
 -- Install one cohesive responsibility on the public class.
 local Schema = require('./schema')
 local limits = require('./propertyPolicy').limits
+local Signals = require('../../nodes.core.signals')
 local PropertyWrite = {}
 
 function PropertyWrite.install(Properties)
@@ -475,8 +476,9 @@ function PropertyWrite.install(Properties)
             scene.renderer.lights.nextSelection = 0
         end
         -- The shared cache detects pose/property changes without invalidating unrelated sources.
-        if target.emit then
-            target:emit('propertyChanged', key, value, component)
+        if target._node then
+            Signals.emit(target, 'propertyChanged', key, value, component)
+            Signals.emitKeyed(target, 'propertyChanged', key, value, component)
         end
         return true
     end

@@ -81,6 +81,7 @@ end
 
 function Tests:nodeAuthoring()
     local Node = require('source.engine.nodes')
+    local Signals = require('source.engine.nodes.core.signals')
     local Package = require('source.engine.scenes.package')
     local package = Package.open('validation/tests/fixtures/lifecycle/basic')
     local resources = self.manager.resources:scope(nil, package.paths)
@@ -130,7 +131,7 @@ function Tests:nodeAuthoring()
         'Hierarchy query results do not expose the live child array'
     )
     local received, releases = 0, 0
-    local connection = spinner:connect('guidePing', function(value)
+    local connection = spinner.propertyChanged:connect(function(value)
         received = value
     end)
     child:trackConnection(connection)
@@ -139,11 +140,11 @@ function Tests:nodeAuthoring()
             releases = releases + 1
         end,
     })
-    spinner:emit('guidePing', 7)
+    Signals.emit(spinner, 'propertyChanged', 7)
     self:check(received == 7, 'Custom signal arguments reach connected callbacks')
     raw:destroy()
     raw:destroy()
-    spinner:emit('guidePing', 9)
+    Signals.emit(spinner, 'propertyChanged', 9)
     self:check(
         child.destroyed and not connection.connected and releases == 1 and received == 7,
         'Destroy recursively releases owned resources and tracked external connections once'

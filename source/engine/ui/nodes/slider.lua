@@ -1,6 +1,8 @@
 local Node = require('../../nodes')
+local Signals = require('../../nodes.core.signals')
 
 local Class = Node.define('Slider', 'Frame')
+Signals.declare(Class, { 'changed' })
 local trackColor = { 0.18, 0.25, 0.34, 1 }
 local fillColor = { 0.25, 0.72, 1, 1 }
 Class.interactive = true
@@ -36,7 +38,7 @@ function Class:pointer(ui, phase, x, y, id)
     if value ~= self.value then
         self.value = value
         ui:invalidate()
-        self:emit('changed', value, self)
+        Signals.emit(self, 'changed', value, self)
     end
 end
 

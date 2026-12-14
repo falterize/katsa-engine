@@ -106,7 +106,7 @@ function Editor.open(popup, property)
         end
         popup.ui:invalidate()
     end
-    local change = graph:connect('changed', refresh)
+    local change = graph.changed:connect(refresh)
     timeInput = popup:input(
         seconds and 'Time (s)' or 'Time 0..1',
         timeText(points[1].time),
@@ -139,7 +139,7 @@ function Editor.open(popup, property)
         max = 1,
         value = points[1].time,
     }, popup.body)
-    slider:connect('changed', function(v)
+    slider.changed:connect(function(v)
         local index = graph.selected
         if index == 1 or index == #points then
             return
@@ -156,7 +156,7 @@ function Editor.open(popup, property)
         originalRefresh()
     end
     change:disconnect()
-    graph:connect('changed', refresh)
+    graph.changed:connect(refresh)
     local y = 386
     local value = points[1].value
     local dimensions = Array.is(value) and #value or 1
@@ -274,7 +274,7 @@ function Editor.open(popup, property)
         end
         popup.body.canvasSize[4] = y + #points * 38 + 12
     end
-    graph:connect('changed', list)
+    graph.changed:connect(list)
     -- Buttons and typed edits keep the point list synchronized as well as the graph.
     local baseRefresh = refresh
     refresh = function()

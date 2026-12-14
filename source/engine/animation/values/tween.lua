@@ -32,10 +32,6 @@ function Tween.new(target, options, goals)
     return self
 end
 
-function Tween:connect(event, callback)
-    return assert(self[event], 'Unknown Tween event'):connect(callback)
-end
-
 function Tween:play()
     assert(self.state ~= 'Destroyed', 'Tween was destroyed')
     local duration = self.options.playbackTime or 1

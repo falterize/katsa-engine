@@ -410,7 +410,7 @@ return function(test)
     world:setInteractionSource(camera)
     check(detector:canActivate(), 'Explicit spectator source enables distance checks')
     local count = 0
-    detector:connect('click', function()
+    detector.click:connect(function()
         count = count + 1
     end)
     ui.width, ui.height = 640, 360

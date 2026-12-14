@@ -2,7 +2,9 @@ local Node = require('../../nodes')
 local Editor = require('../widgets.textEditor')
 local Focus = require('../widgets.textFocus')
 local utf8 = require('utf8')
+local Signals = require('../../nodes.core.signals')
 local Class = Node.define('TextBox', 'Label')
+Signals.declare(Class, { 'textChanged', 'submitted', 'focused', 'focusLost' })
 Class.interactive, Class.dragCapture = true, true
 Class.propertySchema = {
     placeholderText = {},
@@ -38,7 +40,7 @@ function Class:changedText()
     self.text = self._editor.text
     self.ui:invalidatePaint()
     if old ~= self.text then
-        self:emit('textChanged', self, self.text)
+        Signals.emit(self, 'textChanged', self, self.text)
         if self.onTextChanged then
             self.onTextChanged(self, self.text)
         end
@@ -56,7 +58,7 @@ function Class:focus(selectAll)
         self._repeatBefore = katsa.keyboard.hasKeyRepeat()
         katsa.keyboard.setKeyRepeat(true)
         katsa.mouse.setRelativeMode(false)
-        self:emit('focused', self)
+        Signals.emit(self, 'focused', self)
     end
     if selectAll then
         self._editor.anchor, self._editor.cursor = 0, #self.text
@@ -83,7 +85,7 @@ function Class:blur()
     self._dragging = nil
     katsa.keyboard.setTextInput(false)
     katsa.keyboard.setKeyRepeat(self._repeatBefore == true)
-    self:emit('focusLost', self)
+    Signals.emit(self, 'focusLost', self)
     if self.onFocusLost then
         self.onFocusLost(self)
     end
@@ -112,7 +114,7 @@ function Class:sendKey(key)
         if self.multiline and not mods.ctrl then
             self:insertText('\n')
         else
-            self:emit('submitted', self, self.text)
+            Signals.emit(self, 'submitted', self, self.text)
             if self.onSubmit then
                 self.onSubmit(self, self.text)
             end

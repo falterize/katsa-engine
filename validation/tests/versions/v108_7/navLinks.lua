@@ -97,10 +97,10 @@ function Tests.run(tester)
         'agent cost texts are parsed per agent'
     )
     local reached, arrived = 0, false
-    agent:connect('linkReached', function()
+    agent.linkReached:connect(function()
         reached = reached + 1
     end)
-    agent:connect('arrived', function()
+    agent.arrived:connect(function()
         arrived = true
     end)
     -- The script's side: walk toward the advised corner; at the link start do the action by hand.

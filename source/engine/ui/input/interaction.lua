@@ -1,6 +1,7 @@
 local ipairs = require('../../math.array').ipairs
+local Signals = require('../../nodes.core.signals')
 -- Pointer phases a Button2D answers; hover, enter and leave stay with the node.
-local ButtonPhases = { press = true, release = true, cancel = true }
+local ButtonPhases = { press = 'pointerDown', release = 'pointerUp', cancel = 'pointerCancel' }
 local Interaction = {}
 
 local function layerVisible(node)
@@ -45,8 +46,8 @@ function Interaction.install(UI)
             node.interactive
             or node.capture
             or rawget(node, '_button2D')
-            or node:hasConnections('press')
-            or node:hasConnections('click')
+            or Signals.has(node, 'press')
+            or Signals.has(node, 'click')
         then
             return node
         end
@@ -85,9 +86,13 @@ function Interaction.install(UI)
                 end
                 if
                     inClip
-                    and (n.interactive or n.capture or buttonOf(n) or n:hasConnections('press') or n:hasConnections(
-                        'click'
-                    ))
+                    and (
+                        n.interactive
+                        or n.capture
+                        or buttonOf(n)
+                        or Signals.has(n, 'press')
+                        or Signals.has(n, 'click')
+                    )
                     and UI.contains(n, x, y)
                 then
                     return n
@@ -210,10 +215,10 @@ function Interaction.install(UI)
             px, py = px * self.scale + self.offsetX, py * self.scale + self.offsetY
         end
         node:pointer(self, phase, px, py, id)
-        node:emit(phase, node, x, y, id)
+        Signals.emit(node, phase, node, x, y, id)
         local button = buttonOf(node)
         if button and ButtonPhases[phase] then
-            button[phase](button, id)
+            button[ButtonPhases[phase]](button, id)
         end
         if phase == 'release' then
             -- A release over the node that was pressed is a click.
@@ -224,7 +229,7 @@ function Interaction.install(UI)
                 and ly >= node._y
                 and ly < node._y + node._height
             then
-                node:emit('click', node, x, y, id)
+                Signals.emit(node, 'click', node, x, y, id)
             end
         end
     end
