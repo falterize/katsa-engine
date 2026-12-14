@@ -1,4 +1,3 @@
-local unpack = require('source.engine.math.array').unpack
 local ipairs = require('source.engine.math.array').ipairs
 local Geometry = require('source.engine.graphics.geometry.primitives')
 
@@ -78,7 +77,11 @@ function Skin.build(vertices, resources, requestedLimit, usage)
             lookup[joint] = #palette - 1
         end
         for k = i, i + 2 do
-            local v = { unpack(vertices[k]) }
+            local source = vertices[k]
+            local v = {}
+            for n = 1, #source do
+                v[n] = source[n]
+            end
             for j = 1, influences do
                 local index = 8 + j + (j > 4 and 4 or 0)
                 v[index] = lookup[v[index]] or 0

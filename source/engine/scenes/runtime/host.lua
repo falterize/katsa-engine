@@ -22,6 +22,31 @@ local Host = {}
 require('./sceneCamera').install(Host)
 require('./frame').install(Host)
 
+-- A scene field that is built the first time something reads it (`scene:lazyField(key, build)`):
+-- the cost of an optional service is paid by the scenes that use it, not by every load.
+local readField = Host.__index
+
+function Host.__index(self, key)
+    local lazy = rawget(self, 'lazyFields')
+    local build = lazy and lazy[key]
+    if build then
+        lazy[key] = nil
+        local value = build(self)
+        rawset(self, key, value)
+        return value
+    end
+    return readField(self, key)
+end
+
+function Host:lazyField(key, build)
+    local lazy = rawget(self, 'lazyFields')
+    if not lazy then
+        lazy = {}
+        rawset(self, 'lazyFields', lazy)
+    end
+    lazy[key] = build
+end
+
 -- The modules a scene gets when neither the runtime nor its conf names a list: the enabled
 -- plugins' modules (devTools) and the Stats/Console overlay. A conf lists `modules = { ... }` to
 -- replace it.

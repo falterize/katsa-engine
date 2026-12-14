@@ -106,11 +106,27 @@ function Editor:ready()
     ToolKey.bind(scene, 'editor', 'f2', function()
         self:toggleEditor()
     end)
-    scene.workspace = require('source.engine.editor.workspace').new(scene)
     local presentation = scene.settings.presentation
-    if self.imgui or presentation and presentation.navigation == false then
-        scene.workspace.tab.visible = false
+    local hideTab = self.imgui ~= nil or presentation ~= nil and presentation.navigation == false
+    local function build()
+        local workspace = require('source.engine.editor.workspace').new(scene)
+        if hideTab then
+            workspace.tab.visible = false
+        end
+        return workspace
     end
+    if self.imgui then
+        -- The ImGui editor only needs the old Workspace model (selection, tree, popups) once a
+        -- tool asks for it, so its UI is not built on every load.
+        scene:lazyField('workspace', build)
+    else
+        scene.workspace = build()
+    end
+end
+
+-- The Workspace once it exists; never builds it.
+local function built(scene)
+    return rawget(scene, 'workspace')
 end
 
 function Editor:controlPanel(entry)
@@ -129,22 +145,24 @@ function Editor:immersion(captured)
     local scene = self.scene
     if self.imgui then
         self.imgui.hidden = captured
-    elseif scene.workspace then
+    elseif built(scene) then
         scene.workspace.tab.visible = not captured
     end
-    if captured and scene.workspace then
+    if captured and built(scene) then
         scene.workspace:toggle(false)
     end
 end
 
 function Editor:resize()
-    if self.scene.workspace then
+    if built(self.scene) then
         self.scene.workspace:resize()
     end
 end
 
 function Editor:update(dt)
-    self.scene.workspace:update(dt)
+    if built(self.scene) then
+        self.scene.workspace:update(dt)
+    end
 end
 
 function Editor:pointerpressed(id, x, y)
@@ -174,7 +192,7 @@ function Editor:keypressed(key)
     then
         return false
     end
-    return scene.workspace:keypressed(key)
+    return built(scene) ~= nil and scene.workspace:keypressed(key)
 end
 
 function Editor:keyreleased(key)
@@ -187,7 +205,7 @@ function Editor:textinput(text)
     if self.imgui and self.imgui:textinput(text) then
         return true
     end
-    if self.scene.workspace.editing then
+    if built(self.scene) and self.scene.workspace.editing then
         self.scene.workspace:textinput(text)
         return true
     end
@@ -206,17 +224,19 @@ end
 
 -- Typing in a Workspace field or an open popup pauses gameplay input.
 function Editor:blocksInput()
-    local workspace = self.scene.workspace
+    local workspace = built(self.scene)
     return workspace ~= nil and (workspace.editing or workspace.popup) and true or false
 end
 
 function Editor:capturesInput()
-    local workspace = self.scene.workspace
+    local workspace = built(self.scene)
     return workspace ~= nil and workspace.opened == true
 end
 
 function Editor:pause()
-    self.scene.workspace:cancelEdit()
+    if built(self.scene) then
+        self.scene.workspace:cancelEdit()
+    end
 end
 
 Editor.exit = Editor.pause

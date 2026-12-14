@@ -44,7 +44,15 @@ function Models.decode(path, resources)
             .. '. Convert FBX to GLB on desktop; see docs/guides/import/models.md'
     )
 end
--- Model instances own mutable node poses and animation state, while GPU assets are shared.
+-- Model instances own mutable node poses and animation state, while GPU assets are shared. An
+-- animation channel is copied (it names the instance's own node), but its key times and values are
+-- read-only samples shared by every instance: they are most of a model's tables.
+local function isChannel(value)
+    return rawget(value, 'times') ~= nil
+        and rawget(value, 'values') ~= nil
+        and rawget(value, 'target') ~= nil
+end
+
 local function copy(value, seen)
     if require('source.engine.math.managedValue').is(value) then
         return value:clone()
@@ -58,8 +66,13 @@ local function copy(value, seen)
     end
     local result = {}
     seen[value] = result
+    local channel = isChannel(value)
     for key, item in pairs(value) do
-        result[key] = copy(item, seen)
+        if channel and (key == 'times' or key == 'values') then
+            result[key] = item
+        else
+            result[key] = copy(item, seen)
+        end
     end
     return setmetatable(result, getmetatable(value))
 end

@@ -40,6 +40,19 @@ function Module.run(self)
     self:check(pressed == 0, 'A tool hotkey is consumed before a game action bound to it')
     local host = scene:module('editor').imgui
     if host then
+        self:check(
+            rawget(scene, 'workspace') == nil,
+            'The ImGui editor does not build the Workspace panel on load'
+        )
+        scene:keypressed('x')
+        scene:update(0.01)
+        self:check(rawget(scene, 'workspace') == nil, 'Frames and keys do not build it either')
+        local workspace = scene.workspace
+        self:check(
+            workspace ~= nil and rawget(scene, 'workspace') == workspace,
+            'The Workspace is built on first use and kept'
+        )
+        self:check(workspace.tab.visible == false, 'A late Workspace keeps its tab hidden')
         local labels = {}
         for _, item in ipairs(host:toolbarItems()) do
             labels[#labels + 1] = item.label
