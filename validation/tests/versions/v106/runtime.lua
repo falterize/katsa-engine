@@ -197,6 +197,7 @@ function Tests:draw()
         time = Time.new(),
         focused = true,
         inputMap = require('source.engine.input.inputMap').new(),
+        services = { update = function() end },
         stack = { { update = function() end } },
     }, Manager)
     probe:update(0.01, 0.25)

@@ -85,6 +85,10 @@ function Host:load()
     self.package:registerNodes(self.world, self.settings.nodes or {})
     require('source.engine.plugins').activateFor(self.world, self.settings.plugins)
     mark('Node types and plugins')
+    if not prefab then
+        self.manager.services:enter(self)
+        self.servicesEntered = true
+    end
     -- A prefab runs the scene's own `main`, never the dedicated-server entry.
     self.lifecycle =
         require('source.engine.scenes.package.layout').lifecycle(self.package, prefab and 'main' or nil)
@@ -342,6 +346,12 @@ end
 
 function Host:resume()
     self.audio:resume()
+    self.manager.services:resumeScene(self)
+end
+
+-- The scene is frozen under a key (manager:freeze): its services pause until it is thawed.
+function Host:suspend()
+    self.manager.services:suspend(self)
 end
 
 -- Leaving the scene: modules close their panels, input and audio stop, application time resets.
@@ -359,6 +369,11 @@ function Host:release()
     self.released = true
     self:emit('release')
     Cleanup.run({
+        function()
+            if self.servicesEntered then
+                self.manager.services:leave(self)
+            end
+        end,
         function()
             if self.input then
                 self.input:reset()

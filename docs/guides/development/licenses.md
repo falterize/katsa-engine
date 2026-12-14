@@ -22,7 +22,7 @@ Upstream: https://github.com/rxi/json.lua, https://github.com/saharan/OimoPhysic
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 13, Notes and limits · page 5 of 6
+**Katsa book** · chapter 13, Notes and limits · page 6 of 7
 
 [← Current limitations](limitations.md) · [Contents](../../book/README.md) · [Stare Shooter scene →](stareShooter.md)
 <!-- /book:nav -->

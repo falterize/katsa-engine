@@ -24,7 +24,7 @@ and [new games](newGame.md).
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 13, Notes and limits · page 4 of 6
+**Katsa book** · chapter 13, Notes and limits · page 5 of 7
 
-[← Public libraries](libraries.md) · [Contents](../../book/README.md) · [Dependencies and licenses →](licenses.md)
+[← Services](services.md) · [Contents](../../book/README.md) · [Dependencies and licenses →](licenses.md)
 <!-- /book:nav -->

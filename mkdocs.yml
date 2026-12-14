@@ -262,6 +262,7 @@ nav:
       - 'katsa runtime layer': guides/katsa/platform.md
       - 'Windows: transparency and extra OS windows': guides/katsa/windows.md
       - 'Public libraries': guides/development/libraries.md
+      - 'Services': guides/development/services.md
       - 'Current limitations': guides/development/limitations.md
       - 'Dependencies and licenses': guides/development/licenses.md
       - 'Stare Shooter scene': guides/development/stareShooter.md

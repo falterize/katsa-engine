@@ -159,6 +159,10 @@ function ClassNames.installProject(base)
     meta.__index = function(env, key)
         local entry = index[key]
         if entry then
+            -- A service answers for itself: it may be off, or not created yet (scenes/runtime/services).
+            if entry.access then
+                return entry.access(entry)
+            end
             local value = ClassNames.resolve(entry, ClassNames.requireRooted)
             rawset(env, key, value)
             return value

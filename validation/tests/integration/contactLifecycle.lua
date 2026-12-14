@@ -8,7 +8,8 @@ return function(test)
         return Node.new('Mesh3D', { name = name, position = position, size = { 4, 4, 4 } }, root)
     end
     local ground = box('Ground', { 0, 0, 0 })
-    local moving = box('Mover', { 0, 0, 0 })
+    -- Contact signals belong to Body3D; the solver emits them on the node it was given.
+    local moving = Node.new('Body3D', { name = 'Mover', position = { 0, 0, 0 } }, root)
     local groundBody = physics:addBody(ground, { type = 'Static' })
     local movingBody = physics:addBody(moving, { type = 'Dynamic' })
     local contacted, replacement = false, nil

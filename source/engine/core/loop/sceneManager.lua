@@ -30,6 +30,7 @@ function Manager.new(options)
         -- Project-wide named actions (see input/inputMap/); scenes read and extend it.
         inputMap = require('source.engine.input.inputMap').new(),
     }, Manager)
+    self.services = require('source.engine.scenes.runtime.services').new(self)
     require('source.engine.plugins').installServices(self)
     -- Development aid (see debug/hotReload.lua); `options.hotReload` carries its settings.
     if options.hotReload then
@@ -329,6 +330,7 @@ function Manager:update(dt, realDt)
     -- Axes and edges of the named actions are published once per frame, before any scene reads them.
     self.inputMap:pollGamepads(katsa.gamepad)
     self.inputMap:update()
+    self.services:update(frameDelta)
     local scene = self.stack[#self.stack]
     -- The scene is always updated: an unfocused or minimised window does not freeze it. The scene's
     -- own code decides what to skip (`scene.focused`, see docs/guides/development/focus.md), so a
@@ -490,6 +492,11 @@ function Manager:release()
         actions[#actions + 1] = function()
             dispose(scene)
         end
+    end
+    -- Scenes close for good: services are not paused or recreated on the way, only destroyed.
+    self.services.closing = true
+    actions[#actions + 1] = function()
+        self.services:release()
     end
     actions[#actions + 1] = function()
         self.audio:release()

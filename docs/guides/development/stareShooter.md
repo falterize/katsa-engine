@@ -91,7 +91,7 @@ engine. Godot and its project files are not runtime dependencies.
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 13, Notes and limits · page 6 of 6
+**Katsa book** · chapter 13, Notes and limits · page 7 of 7
 
 [← Dependencies and licenses](licenses.md) · [Contents](../../book/README.md)
 <!-- /book:nav -->

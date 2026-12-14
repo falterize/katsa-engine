@@ -102,6 +102,12 @@ return {
 call it right after `nodes` are registered). A scene that does not list the plugin sees none of
 its node types, debug sections or editor entries. `Plugins.require` alone only loads the Lua API.
 
+## Settings
+
+A conf can give a plugin settings: `plugins = { pathfinding = { cellSize = 2 } }` (the scene's table is merged
+onto the project's). The manifest declares them, `options = { cellSize = 1 }` (name to default; a wrong
+type or an unknown name is an error), and the plugin reads them with `Plugins.options(world, name)`.
+
 ## What a manifest can contribute
 
 ```lua

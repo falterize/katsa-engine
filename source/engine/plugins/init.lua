@@ -6,6 +6,7 @@
 --   local pathfinding = Plugins.require('pathfinding')
 --   Plugins.list()          -- manifests of every plugin in this build
 local Extensions = require('./extensions')
+local Options = require('../core.options')
 
 local Plugins = {}
 
@@ -113,6 +114,9 @@ end
 -- A manifest can extend the engine for the scenes that opt in with `plugins = { name = true }` in
 -- their conf.lua. Nothing is added for scenes that do not list the plugin.
 --
+--   options = { cellSize = 2 }
+--       The settings a conf can give the plugin (`plugins = { name = { cellSize = 4 } }`): name to
+--       default value. Read them with `Plugins.options(world, name)`.
 --   nodes = { NavMap3D = 'source.plugins.world.pathfinding.nodes.navMap3D' }
 --       Node types, registered in the scene's world exactly like `world:registerNodeType`
 --       (the module returns the definition table).
@@ -195,66 +199,78 @@ function Plugins.setDefaults(plugins)
     defaults = Plugins.checked(plugins, 'Project plugins')
 end
 
--- Validates a conf `plugins` table: `{ name = true | false }`.
+-- Validates a conf `plugins` table: `{ name = true | false | { settings } }`.
 function Plugins.checked(plugins, label)
-    for name, value in pairs(plugins or {}) do
-        assert(
-            type(name) == 'string' and type(value) == 'boolean',
-            label .. ' must look like { ik = true, pathfinding = false }'
-        )
+    local example = '{ ik = true, pathfinding = { cellSize = 2 }, devTools = false }'
+    Options.checked(plugins, label, example)
+    for name in pairs(plugins or {}) do
         assert(manifest(name), label .. ' names an unknown plugin: ' .. name)
     end
     return plugins or {}
 end
 
--- The sorted names a scene runs with: project defaults plus the scene's table.
-function Plugins.forScene(plugins)
-    local merged = {}
-    for name, value in pairs(defaults) do
-        merged[name] = value
-    end
-    for name, value in pairs(Plugins.checked(plugins, 'Scene plugins')) do
-        merged[name] = value
-    end
-    -- A plugin brings the ones it `requires`.
-    local enabled, names = {}, {}
-    local function enable(name)
-        if enabled[name] then
+-- What a scene runs with: `{ names = sorted plugin names, options = { name = settings } }`. The
+-- project's table and the scene's are laid together (`false` switches a plugin off for the scene, a
+-- table of settings is merged key by key onto the project's) and each plugin's settings are checked
+-- against the `options` its manifest declares (`options = { cellSize = 2 }`: name -> default).
+function Plugins.resolve(plugins)
+    local merged = Options.layer(
+        Plugins.checked(defaults, 'Project plugins'),
+        Plugins.checked(plugins, 'Scene plugins')
+    )
+    local options, names = {}, {}
+    -- A plugin brings the ones it `requires`, with their default settings.
+    local function enable(name, values)
+        if options[name] then
             return
         end
-        enabled[name] = true
+        local info = assert(manifest(name), 'Unknown plugin: ' .. name)
+        options[name] = Options.resolve(info.options, values, 'Plugin "' .. name .. '"')
         names[#names + 1] = name
-        for _, dependency in ipairs(assert(manifest(name), 'Unknown plugin: ' .. name).requires or {}) do
-            enable(dependency)
+        for _, dependency in ipairs(info.requires or {}) do
+            enable(dependency, {})
         end
     end
     local requested = {}
-    for name, value in pairs(merged) do
-        if value then
-            requested[#requested + 1] = name
-        end
+    for name in pairs(merged) do
+        requested[#requested + 1] = name
     end
     table.sort(requested)
     for _, name in ipairs(requested) do
-        enable(name)
+        enable(name, merged[name].values)
     end
     table.sort(names)
-    return names
+    return { names = names, options = options }
+end
+
+-- The sorted names a scene runs with: project defaults plus the scene's table.
+function Plugins.forScene(plugins)
+    return Plugins.resolve(plugins).names
 end
 
 -- Activates what a scene's conf asks for, on top of the project's defaults.
 function Plugins.activateFor(world, plugins)
-    Plugins.activate(world, Plugins.forScene(plugins))
+    local resolved = Plugins.resolve(plugins)
+    Plugins.activate(world, resolved.names, resolved.options)
 end
 
-function Plugins.activate(world, names)
-    world.plugins = world.plugins or { names = {}, debug = {}, importers = {}, quality = {} }
+-- The settings `name` runs with in `world` (its manifest defaults plus the conf's), nil when the
+-- plugin is not active there.
+function Plugins.options(world, name)
+    return world.plugins and world.plugins.options[name]
+end
+
+function Plugins.activate(world, names, options)
+    world.plugins =
+        world.plugins or { names = {}, debug = {}, importers = {}, quality = {}, options = {} }
     local state = world.plugins
     rawset(world.environment, '_pluginDebug', state.debug) -- read by the editor tree
     for _, name in ipairs(names or {}) do
         if not state.names[name] then
             state.names[name] = true
             local info = assert(manifest(name), 'Unknown plugin: ' .. tostring(name))
+            state.options[name] = options and options[name]
+                or Options.resolve(info.options, {}, 'Plugin "' .. name .. '"')
             Plugins.require(name)
             for typeName, modulePath in pairs(info.nodes or {}) do
                 world:registerNodeType(typeName, load(name, modulePath))

@@ -70,7 +70,7 @@ function Picking.before(a, b)
     return a._order < b._order
 end
 
--- Calls one pointer verb (`press`, `release`, `cancel`) on every detector of a list.
+-- Calls one pointer verb (`pointerDown`, `pointerUp`, `pointerCancel`) on every detector of a list.
 function Picking.each(detectors, method, id)
     for i = 1, #detectors do
         detectors[i][method](detectors[i], id)

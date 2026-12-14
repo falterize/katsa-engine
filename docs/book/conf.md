@@ -42,6 +42,7 @@ return {
     nodes = { 'vehicle' },             -- node types private to the scene
     plugins = { ik = true, pathfinding = false }, -- project: for every scene; scene: true adds,
                                        -- false removes a project plugin for this scene
+    services = { Audio = { volume = 0.8 }, Hud = true }, -- see Services below
     server = 'server.main',            -- dedicated server entry (`--server`)
 }
 ```
@@ -123,8 +124,14 @@ falls back to `katsa-engine`.
 
 ## Plugins
 
-`plugins = { name = true | false }` everywhere. A project turns plugins on for all scenes; a scene
-can add more or set one to `false` for itself. An unknown plugin name is an error.
+`plugins = { name = true | false | { settings } }` everywhere. A project turns plugins on for all scenes; a scene
+can add more, change the settings (its table is merged onto the project's) or set one to `false` for
+itself. An unknown plugin name or setting is an error.
+
+## Services
+
+`services = { Name = true | false | { settings } }` in the same way, for the `className` modules of
+`scripts/` that start with the program or the scene: see [Services](../guides/development/services.md).
 
 ## What is not in conf.lua
 

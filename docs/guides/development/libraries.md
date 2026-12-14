@@ -66,7 +66,7 @@ How it works:
   known globals for LuaLS.
 
 Use classes for types and helpers. State shared between nodes belongs in signals and attributes;
-long-lived services are a separate topic.
+a single long-lived object with its own frame loop is a [service](services.md).
 
 ## Signal
 
@@ -102,7 +102,7 @@ scene.audio:play('assets/audio/effects/hit.wav', { position = { 4, 0, 2 }, maxDi
 
 <!-- book:nav -->
 ---
-**Katsa book** · chapter 13, Notes and limits · page 3 of 6
+**Katsa book** · chapter 13, Notes and limits · page 3 of 7
 
-[← Windows: transparency and extra OS windows](../katsa/windows.md) · [Contents](../../book/README.md) · [Current limitations →](limitations.md)
+[← Windows: transparency and extra OS windows](../katsa/windows.md) · [Contents](../../book/README.md) · [Services →](services.md)
 <!-- /book:nav -->

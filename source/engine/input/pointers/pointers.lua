@@ -86,7 +86,7 @@ function Pointers.install(Input)
         if not self.controller or not hasWorldCamera(scene) then
             if pending then
                 self.captures[id] = { kind = 'click', pendingClick = pending }
-                Picking.each(pending.detectors, 'press', id)
+                Picking.each(pending.detectors, 'pointerDown', id)
             end
             return
         end
@@ -112,7 +112,7 @@ function Pointers.install(Input)
             )
         then
             c.pendingClick.moved = true
-            Picking.each(c.pendingClick.detectors, 'cancel', id)
+            Picking.each(c.pendingClick.detectors, 'pointerCancel', id)
         end
         if c.node then
             c.lastX, c.lastY = x, y
@@ -166,12 +166,12 @@ function Pointers.install(Input)
                     stays = stays or other == detector
                 end
                 if stays then
-                    detector:release(id)
+                    detector:pointerUp(id)
                 end
             end
         end
         if pending then
-            Picking.each(pending.detectors, 'cancel', id)
+            Picking.each(pending.detectors, 'pointerCancel', id)
         end
         self:control('release', c, id)
         if c.node then

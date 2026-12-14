@@ -275,6 +275,7 @@
         "docs/guides/katsa/platform.md",
         "docs/guides/katsa/windows.md",
         "docs/guides/development/libraries.md",
+        "docs/guides/development/services.md",
         "docs/guides/development/limitations.md",
         "docs/guides/development/licenses.md",
         "docs/guides/development/stareShooter.md"

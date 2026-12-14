@@ -42,6 +42,7 @@ return {
     nodes = { 'vehicle' },             -- node types private to the scene
     plugins = { ik = true, pathfinding = false }, -- project: for every scene; scene: true adds,
                                        -- false removes a project plugin for this scene
+    services = { Audio = { volume = 0.8 }, Hud = true }, -- see Services below
     server = 'server.main',            -- dedicated server entry (`--server`)
 }
 ```
@@ -123,8 +124,14 @@ end
 
 ## Плагины
 
-`plugins = { name = true | false }` везде. Проект включает плагины для всех сцен; сцена
-может добавить ещё или выключить один для себя значением `false`. Неизвестное имя плагина — ошибка.
+`plugins = { name = true | false | { настройки } }` везде. Проект включает плагины для всех сцен; сцена
+может добавить ещё, изменить настройки (её таблица накладывается на таблицу проекта) или выключить один для себя
+значением `false`. Неизвестное имя плагина или настройка — ошибка.
+
+## Сервисы
+
+`services = { Имя = true | false | { настройки } }` так же, для модулей `className` из `scripts/`, которые
+стартуют с программой или сценой: см. [Сервисы](../guides/development/services.md).
 
 ## Чего нет в conf.lua
 

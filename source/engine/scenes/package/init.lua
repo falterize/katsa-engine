@@ -186,6 +186,9 @@ function Package:require(name)
             __index = function(_, key)
                 local entry = self.classes[key]
                 if entry then
+                    if entry.access then
+                        return entry.access(entry)
+                    end
                     local value = self:loadClass(entry)
                     rawset(self.environment, key, value)
                     return value

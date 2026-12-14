@@ -190,7 +190,7 @@ function Class:pointer(ui, phase, x, y, id)
             and require('source.engine.world.simulation.picking').detectors(world, world.activeCamera, lx, ly)
         self._captures[id] = { click = click, x = lx, y = ly }
         if click then
-            require('source.engine.world.simulation.picking').each(click, 'press', id)
+            require('source.engine.world.simulation.picking').each(click, 'pointerDown', id)
         end
     else
         local capture = self._captures[id]
@@ -219,11 +219,11 @@ function Class:pointer(ui, phase, x, y, id)
                     stays = stays or other == detector
                 end
                 if stays then
-                    detector:release(id)
+                    detector:pointerUp(id)
                 end
             end
             if phase == 'release' or phase == 'cancel' then
-                Picking.each(capture.click, 'cancel', id)
+                Picking.each(capture.click, 'pointerCancel', id)
             end
         end
         if phase == 'release' or phase == 'cancel' then

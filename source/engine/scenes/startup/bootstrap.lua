@@ -123,6 +123,8 @@ function Bootstrap.install(options)
         katsa.graphics.setDefaultFilter('linear', 'linear')
         manager = Manager.new(options.managerOptions)
         manager.sceneFactory, manager.startScene = createScene, source
+        -- Services the project's conf.lua switches on live from here to the end of the program.
+        manager.services:startProject(project.services)
         -- The project's own start scene (not a `--scene` override): where a Menu button returns.
         manager.homeScene = opened.start
         host = WindowHost.attach(manager, {
