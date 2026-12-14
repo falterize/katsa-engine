@@ -11,6 +11,31 @@ local whiteImage = 'builtin:white'
 local Resources = {}
 Resources.__index = Resources
 
+-- While a scene loads (`hold`), an asset whose last lease ends is kept idle instead of freed, so
+-- the next prefab or node that asks for it gets the same copy: a scene that builds three prefabs
+-- around one model imports it once. `settle` frees what nobody took again.
+local holds = 0
+local idleStores = setmetatable({}, { __mode = 'k' })
+
+function Resources.hold()
+    holds = holds + 1
+end
+
+function Resources.settle()
+    holds = math.max(0, holds - 1)
+    if holds > 0 then
+        return
+    end
+    for store in pairs(idleStores) do
+        idleStores[store] = nil
+        local idle = store.idle
+        store.idle = nil
+        for _, entry in pairs(idle or {}) do
+            entry.owner:release()
+        end
+    end
+end
+
 function Resources.new(manifest, store, paths)
     store = store or { entries = {} }
     store.imageErrors = store.imageErrors or {}
@@ -60,6 +85,11 @@ function Resources:cached(kind, key, loader)
     assert(not self.released, 'Resource scope is released')
     local id = kind .. ':' .. key
     local entry = self.store.entries[id]
+    local idle = self.store.idle
+    if not entry and idle and idle[id] then
+        entry, idle[id] = idle[id], nil
+        self.store.entries[id] = entry
+    end
     if not entry then
         local owner = Resources.new(self.manifest, self.store, self.paths)
         local started = katsa.loadNote and katsa.timer.getTime()
@@ -95,7 +125,13 @@ function Resources:releaseAsset(kind, key)
     entry.references = entry.references - 1
     if entry.references == 0 then
         self.store.entries[id] = nil
-        entry.owner:release()
+        if holds > 0 then
+            self.store.idle = self.store.idle or {}
+            self.store.idle[id] = entry
+            idleStores[self.store] = true
+        else
+            entry.owner:release()
+        end
     end
 end
 

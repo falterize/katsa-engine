@@ -18,6 +18,29 @@ function Module.run(self)
         first.node == a.nodes[first.node.index] and second.node == b.nodes[second.node.index],
         'Each channel still targets the node of its own instance'
     )
+    local root = Resources.new({})
+    local loads = 0
+    local function loader(owner)
+        loads = loads + 1
+        return { owner = owner }
+    end
+    Resources.hold()
+    local one = root:scope()
+    local value = one:cached('thing', 'k', loader)
+    one:release()
+    local two = root:scope()
+    local again = two:cached('thing', 'k', loader)
+    self:check(again == value and loads == 1, 'An asset freed during a load is reused')
+    two:release()
+    Resources.settle()
+    self:check(
+        value.owner.released == true and root.store.entries['thing:k'] == nil,
+        'Settling frees what nobody took again'
+    )
+    local three = root:scope()
+    three:cached('thing', 'k', loader)
+    self:check(loads == 2, 'and a later request loads it again')
+    three:release()
     local Host = require('source.engine.scenes.runtime.host')
     local scene = setmetatable({}, Host)
     local built = 0

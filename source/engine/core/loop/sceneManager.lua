@@ -4,6 +4,7 @@ local Time = require('./time')
 local Audio = require('../../audio')
 local Data = require('../../persistence.data')
 local Traceback = require('../util.traceback')
+local Resources = require('../resources')
 
 local Manager = {}
 Manager.__index = Manager
@@ -66,6 +67,7 @@ function Manager:prepare(factory, ...)
     local arguments = { ... }
     local argumentCount = select('#', ...)
     local scene
+    Resources.hold()
     local ok, err = xpcall(function()
         scene = factory(self, unpack(arguments, 1, argumentCount))
         if scene.load then
@@ -80,9 +82,11 @@ function Manager:prepare(factory, ...)
         if scene and scene.release then
             pcall(scene.release, scene)
         end
+        Resources.settle()
         self.lastSceneError = tostring(err)
         error('Scene load failed: ' .. tostring(err), 0)
     end
+    Resources.settle()
     return scene
 end
 
