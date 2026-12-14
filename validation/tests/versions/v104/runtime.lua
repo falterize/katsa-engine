@@ -42,7 +42,7 @@ function Tests:adapter(name)
     advance(world)
     self:check(constraint.joint == original, name .. ': unchanged inputs keep the joint')
 
-    weight.physics:setCollider({ shape = 'Sphere', radius = 10, position = { 0, 5, 0 } })
+    weight.physics:setCollider({ shape = 'Sphere', size = { 20, 20, 20 }, position = { 0, 5, 0 } })
     advance(world)
     self:check(constraint.joint ~= original, name .. ': changed collider invalidates joint frame')
     local replacement = constraint.joint
@@ -51,7 +51,7 @@ function Tests:adapter(name)
 
     local before = weight.physics.shapes[1].raw
     local ok = pcall(function()
-        weight.physics:setCollider({ shape = 'Sphere', radius = -1 })
+        weight.physics:setCollider({ shape = 'Sphere', size = { -2, -2, -2 } })
     end)
     self:check(
         not ok and weight.physics.shapes[1].raw == before,

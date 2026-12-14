@@ -147,8 +147,6 @@ local groups = {
     Collider3D = {
         'shape',
         'size',
-        'radius',
-        'height',
         'position',
         'rotation',
         'canCollide',

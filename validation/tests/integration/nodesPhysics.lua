@@ -153,10 +153,10 @@ return function(test)
     test:check(hit and hit.node == floor, 'canQuery excludes a body independently from rendering')
     local sphere = Node.new('Mesh3D', { position = { 40, 80, 0 }, size = { 20, 20, 20 } }, world)
     local capsule = Node.new('Mesh3D', { position = { -40, 80, 0 }, size = { 20, 20, 20 } }, world)
-    physics:addBody(sphere, { collider = { shape = 'Sphere', radius = 10 }, restitution = 0.5 })
+    physics:addBody(sphere, { collider = { shape = 'Sphere', size = { 20, 20, 20 } }, restitution = 0.5 })
     physics:addBody(
         capsule,
-        { collider = { shape = 'Capsule', radius = 10, height = 20 }, rotationFactor = { 0, 0, 0 } }
+        { collider = { shape = 'Capsule', size = { 20, 40, 20 } }, rotationFactor = { 0, 0, 0 } }
     )
     for i = 1, 180 do
         physics:update(1 / 60)

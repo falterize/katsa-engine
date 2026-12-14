@@ -1,6 +1,6 @@
 local Snapshot = require('source.engine.ui.layout.valueSnapshot')
 
-local scalarFields = { 'shape', 'enabled', 'radius', 'height' }
+local scalarFields = { 'shape', 'enabled' }
 local vectorFields = { 'size', 'position', 'rotation' }
 local readValue = require('source.engine.math.managedValue').read
 local unpack = require('source.engine.math.array').unpack
@@ -64,8 +64,6 @@ Class.propertySchema = {
 function Class.initialize(self)
     self.shape = self.shape or 'Box'
     self.size = self.size or { 1, 1, 1 }
-    self.radius = self.radius or 0.5
-    self.height = self.height or 1
     self.position = self.position or { 0, 0, 0 }
     self.rotation = self.rotation or { 0, 0, 0 }
     self.enabled = self.enabled ~= false
@@ -126,9 +124,6 @@ function Class:descriptor(body)
         .. table.concat(readValue(self.size), ':')
         .. table.concat(readValue(self.position), ':')
         .. table.concat(readValue(self.rotation), ':')
-        .. self.radius
-        .. ':'
-        .. self.height
     if self.shape == 'Points' then
         local builder = require('source.engine.physics.3d.pointCollider')
         signature = signature
@@ -187,8 +182,6 @@ function Class:descriptor(body)
         self._descriptor = {
             shape = self.shape,
             size = { unpack(self.size) },
-            radius = self.radius,
-            height = self.height,
             position = { unpack(self.position) },
             rotation = { unpack(self.rotation) },
         }

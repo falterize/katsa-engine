@@ -17,8 +17,7 @@ function Player.create(scene, world)
     body:addCollider({
         name = 'PlayerCollider',
         shape = 'Capsule',
-        radius = RADIUS,
-        height = HEIGHT - 2 * RADIUS,
+        size = { RADIUS * 2, HEIGHT, RADIUS * 2 },
     })
     world:create('Mesh3D', {
         name = 'PlayerMesh',

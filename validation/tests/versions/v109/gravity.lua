@@ -25,7 +25,7 @@ local function fall3D(self, units)
     local world = World.new(self.manager.resources:scope())
     world.physics = require('source.engine.physics.3d').new({ unitsPerMeter = units })
     local body = world:create('Body3D', { name = 'Faller', position = { 0, 0, 0 }, linearDamping = 0 })
-    body:addCollider({ shape = 'Sphere', radius = 0.5 * units })
+    body:addCollider({ shape = 'Sphere', size = { units, units, units } })
     for _ = 1, 60 do
         world.physics:update(1 / 60)
     end

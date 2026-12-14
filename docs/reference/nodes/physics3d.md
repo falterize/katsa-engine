@@ -20,7 +20,7 @@ Rigid body of a 3D physics world. Collider3D children give it shape.
 ```lua
 -- example
 local ball = world:create('Body3D', { name = 'Ball', position = { 0, 10, 0 } })
-world:create('Collider3D', { shape = 'Sphere', radius = 1 }, ball)
+world:create('Collider3D', { shape = 'Sphere', size = { 2, 2, 2 } }, ball)
 world:create('Mesh3D', { shape = 'Sphere', size = { 2, 2, 2 } }, ball)
 ball.velocity = { 0, 5, 0 }
 ```
@@ -62,9 +62,7 @@ Base class and inherited properties: [Node](core.md#node).
 | --- | --- | --- | --- | --- |
 | `enabled` | boolean | `true` | — | Off: the body ignores this collider (no collision, query or trigger). |
 | `shape` | string | `Box` | `Box`, `Sphere`, `Capsule`, `Cylinder`, `Cone`, `Geometry`, `Points` | Shape of the collider or emitter. |
-| `size` | table | `{1, 1, 1}` | — | Size of the node. UI nodes use a UDim2 (scale and pixels). |
-| `radius` | number | `0.5` | — | Radius of the Sphere, Capsule, Cylinder and Cone shapes, in world units. |
-| `height` | number | `1` | — | Height of the shape. |
+| `size` | table | `{1, 1, 1}` | — | Size in world units, like a Mesh3D. Box: edge lengths. Sphere: diameters (an unequal size makes an ellipsoid). Cylinder and Cone: X and Z are the diameters, Y the height. Capsule: X and Z are the diameters, Y the total height. Geometry sources use it as a local scale. |
 | `position` | table | `{0, 0, 0}` | — | Position in the parent space (Y up). For UI nodes see the UDim2 position of the layout. |
 | `rotation` | table | `{0, 0, 0}` | — | Rotation in degrees. |
 | `canCollide` | boolean | `true` | — | Whether the body takes part in collisions. |

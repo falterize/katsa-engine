@@ -88,7 +88,7 @@ function T:backend(name)
     self:check(cube.physics:getVelocity()[1] > 18, name .. ': impulse changes velocity immediately')
     cube.physics:teleport({ 0, 50, 0 }, { 0, 0, 0 })
     cube.physics:setVelocity({ 0, 0, 0 })
-    cube.physics:setCollider({ shape = 'Sphere', radius = 15 })
+    cube.physics:setCollider({ shape = 'Sphere', size = { 30, 30, 30 } })
     hit = p:raycast({ 0, 100, 0 }, { 0, 0, 0 })
     self:check(
         hit and hit.node == cube and math.abs(hit.position[2] - 65) < 0.2,

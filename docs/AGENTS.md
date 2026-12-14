@@ -260,6 +260,7 @@ General: UINodes are in `source/engine/ui`; layout is lazy (`ui:layout()`), chan
 - **Input**: scenes read `InputMap` actions declared in their `conf.lua`, not `katsa.keyboard.isDown`. Actions have `priority` and `consume`. Developer tool hotkeys (F1 console, F2 editor, F3 stats, F4 debug, F6 export, F10 menu) are actions `tool.<id>` bound through `source/engine/debug/toolKey.lua`; the one-frame delay of tool hotkeys is accepted.
 - **Skeleton and transforms**: `Bone3D.transform` (offset over the animated pose, bends the skin) is processed only for bones that have one (`animation/skeleton/boneOffsets.lua`). `Node3D.cframe` / `worldCFrame` are properties; detaching in place is `setParent(parent, { keepWorldTransform = true })`. `RemoteTransform3D` copies a pose by reference; classes with `lateUpdate = true` run in a second NodeTree pass after all others.
 - **GL caches key on never-reused identities**, not on GL object ids (a deleted buffer id is handed out again): cached vertex arrays use `Mesh._identity`. Instancing past eight members froze because of this (fixed v109.2).
+- **Collider3D primitives use `size`, not `radius`/`height`** (2026-12-14): Sphere = diameters, Cylinder/Cone = X,Z diameters + Y height, Capsule = X,Z diameters + Y total height, like a Mesh3D of that shape. Round sizes are native shapes; other sizes are convex hulls (`physics/3d/primitiveShape.lua`).
 - When the owner asks a question ("how does X work?", "show me") answer it and do not change code; change code only on an explicit request ("do it", "make").
 
 ---

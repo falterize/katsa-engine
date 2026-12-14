@@ -20,7 +20,7 @@
 ```lua
 -- example
 local ball = world:create('Body3D', { name = 'Ball', position = { 0, 10, 0 } })
-world:create('Collider3D', { shape = 'Sphere', radius = 1 }, ball)
+world:create('Collider3D', { shape = 'Sphere', size = { 2, 2, 2 } }, ball)
 world:create('Mesh3D', { shape = 'Sphere', size = { 2, 2, 2 } }, ball)
 ball.velocity = { 0, 5, 0 }
 ```
@@ -62,9 +62,7 @@ ball.velocity = { 0, 5, 0 }
 | --- | --- | --- | --- | --- |
 | `enabled` | boolean | `true` | — | Выкл.: тело игнорирует этот коллайдер (ни столкновений, ни запросов, ни триггера). |
 | `shape` | string | `Box` | `Box`, `Sphere`, `Capsule`, `Cylinder`, `Cone`, `Geometry`, `Points` | Форма коллайдера или эмиттера. |
-| `size` | table | `{1, 1, 1}` | — | Размер узла. UI-узлы используют UDim2 (масштаб и пиксели). |
-| `radius` | number | `0.5` | — | Радиус форм Sphere, Capsule, Cylinder и Cone в мировых единицах. |
-| `height` | number | `1` | — | Высота формы. |
+| `size` | table | `{1, 1, 1}` | — | Размер в мировых единицах, как у Mesh3D. Box: длины рёбер. Sphere: диаметры (неравный размер даёт эллипсоид). Cylinder и Cone: X и Z — диаметры, Y — высота. Capsule: X и Z — диаметры, Y — полная высота. Источники геометрии используют его как локальный масштаб. |
 | `position` | table | `{0, 0, 0}` | — | Позиция в пространстве родителя (Y вверх). У UI-узлов см. позицию UDim2 раскладки. |
 | `rotation` | table | `{0, 0, 0}` | — | Поворот в градусах. |
 | `canCollide` | boolean | `true` | — | Участвует ли тело в столкновениях. |

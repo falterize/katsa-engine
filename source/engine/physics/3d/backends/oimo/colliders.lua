@@ -3,6 +3,7 @@ local O = require('./types')
 local Math = require('source.engine.math.math3d')
 local Policy = require('../../internal.bodyPolicy')
 local Contacts = require('./contacts')
+local PrimitiveShape = require('source.engine.physics.3d.primitiveShape')
 local ipairs = require('source.engine.math.array').ipairs
 local vec, valid = Policy.vec, Policy.valid
 local Colliders = {}
@@ -18,6 +19,8 @@ function Colliders.add(body, collider)
         end
         return
     end
+    -- Sphere, Capsule, Cylinder and Cone are sized by `size`; see primitiveShape.lua.
+    collider = PrimitiveShape.resolve(collider, self.node.size)
     local sc = O.ShapeConfig.new()
     sc.density = collider.density or self.settings.density or 1
     sc.friction = collider.friction or self.settings.friction or 0.5
@@ -33,11 +36,11 @@ function Colliders.add(body, collider)
         end
         sc.geometry = O.BoxGeometry.new(vec(size, 0.5 * scale / u))
     elseif shape == 'Sphere' then
-        valid(collider.radius, 'Collider3D.radius', 0.001)
+        valid(collider.radius, 'Collider3D.size', 0.001)
         sc.geometry = O.SphereGeometry.new(collider.radius * scale / u)
     elseif shape == 'Capsule' or shape == 'Cylinder' or shape == 'Cone' then
-        valid(collider.radius, 'Collider3D.radius', 0.001)
-        valid(collider.height, 'Collider3D.height', 0.001)
+        valid(collider.radius, 'Collider3D.size', 0.001)
+        valid(collider.height, 'Collider3D.size', 0.001)
         local factory = shape == 'Capsule' and O.CapsuleGeometry
             or shape == 'Cylinder' and O.CylinderGeometry
             or O.ConeGeometry

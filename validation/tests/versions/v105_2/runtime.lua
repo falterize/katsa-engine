@@ -141,7 +141,7 @@ function Tests:physics()
         body.raw._joltMirrorEpoch == driver.poseEpoch,
         'Debug drawing explicitly refreshes current mirror geometry'
     )
-    body:setCollider({ shape = 'Sphere', radius = 10 })
+    body:setCollider({ shape = 'Sphere', size = { 20, 20, 20 } })
     body:setAngularVelocity({ 0, 0, 0 })
     body:teleport({ 80, 50, 0 }, { 0, 0, 0 })
     local replacement = body.shapes[1].raw:getTransform():getPosition()

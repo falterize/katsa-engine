@@ -74,8 +74,7 @@ local function createBody(owner, segment, settings)
     segment.body:addCollider({
         name = 'Capsule',
         shape = 'Capsule',
-        radius = radius,
-        height = math.max(length - 2 * radius, 1e-3),
+        size = { radius * 2, length, radius * 2 },
     })
     if settings.velocity then
         segment.body.velocity = settings.velocity

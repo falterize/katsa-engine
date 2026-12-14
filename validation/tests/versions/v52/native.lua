@@ -27,7 +27,7 @@ return function(test)
         'Body3D',
         { name = 'Independent', position = { 0, 0, 60 }, size = { 8, 8, 8 }, gravityScale = 0 }
     )
-    local collider = world:create('Collider3D', { shape = 'Sphere', radius = 4 }, body)
+    local collider = world:create('Collider3D', { shape = 'Sphere', size = { 8, 8, 8 } }, body)
     world:updateNodes(0.01)
     check(
         #body.physics.shapes == 1 and body.physics.shapes[1].collider.shape == 'Sphere',
@@ -43,7 +43,7 @@ return function(test)
     )
     local old = body.physics.shapes[1].raw
     check(
-        not pcall(body.physics.setCollider, body.physics, { shape = 'Sphere', radius = -1 })
+        not pcall(body.physics.setCollider, body.physics, { shape = 'Sphere', size = { -2, -2, -2 } })
             and body.physics.shapes[1].raw == old,
         'Invalid collider rebuild preserves the old shape'
     )
@@ -155,7 +155,7 @@ return function(test)
     sensor:connect('triggerEnter', function(other)
         if other == nested then
             other.physics:set({ type = 'Kinematic' })
-            other.physics:setCollider({ shape = 'Sphere', radius = 1 })
+            other.physics:setCollider({ shape = 'Sphere', size = { 2, 2, 2 } })
             other.physics:teleport({ 30, 0, 80 })
         end
     end)

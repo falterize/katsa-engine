@@ -8,7 +8,31 @@ Convex one hull; Trimesh thin triangle prisms and requires a Static body; Multip
 Convex cuts a concave model into several hulls. maxTriangles bounds the work. Skinned models
 use bind geometry, not live GPU vertex deformation. Source transforms and geometry
 changes rebuild cached shapes; stable geometry reuses them. Status reports invalid
-or unavailable sources. Primitive Box/Sphere/Capsule/Cylinder remain available.
+or unavailable sources.
+
+## Primitive shapes
+
+Box, Sphere, Capsule, Cylinder and Cone are sized by `size`, in world units, the same way a
+Mesh3D of that shape is:
+
+| Shape | `size` |
+| --- | --- |
+| `Box` | edge lengths X, Y, Z |
+| `Sphere` | diameters X, Y, Z |
+| `Cylinder`, `Cone` | X and Z are the diameters, Y is the height |
+| `Capsule` | X and Z are the diameters, Y is the total height (both end caps included) |
+
+There is no radius or height property. When the size is round (a sphere with equal X, Y, Z; the
+other round shapes with X equal to Z) the backend builds its native sphere, capsule, cylinder or
+cone. Any other size makes a convex hull of the stretched shape, so `size = { 2, 4, 2 }` on a
+Sphere is an ellipsoid that fills exactly that box. A capsule no taller than it is wide is a
+sphere. The hull costs a little more than a native shape, so keep round sizes for many bodies.
+
+```lua
+-- fragment
+world:create('Collider3D', { shape = 'Capsule', size = { 0.8, 1.8, 0.8 } }, body) -- a person
+world:create('Collider3D', { shape = 'Sphere', size = { 2, 1, 2 } }, body)        -- a flat ellipsoid
+```
 
 ## Model files
 

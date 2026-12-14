@@ -38,17 +38,18 @@ return {
         canCollide = 'Whether the body takes part in collisions.',
         canQuery = 'Whether ray casts and overlap queries can hit it.',
         collisionGroup = 'Collision group name; groups decide which bodies collide.',
-        height = 'Height of the shape.',
         isTrigger = 'Reports overlaps but does not collide.',
         position = 'Position in the parent space (Y up). For UI nodes see the UDim2 position of '
             .. 'the layout.',
         rotation = 'Rotation in degrees.',
         shape = 'Shape of the collider or emitter.',
-        size = 'Size of the node. UI nodes use a UDim2 (scale and pixels).',
+        size = 'Size in world units, like a Mesh3D. Box: edge lengths. Sphere: diameters (an '
+            .. 'unequal size makes an ellipsoid). Cylinder and Cone: X and Z are the diameters, Y '
+            .. 'the height. Capsule: X and Z are the diameters, Y the total height. Geometry '
+            .. 'sources use it as a local scale.',
         status = 'Read-only text describing the current state of the node (for example why it is '
             .. 'not working).',
         enabled = 'Off: the body ignores this collider (no collision, query or trigger).',
-        radius = 'Radius of the Sphere, Capsule, Cylinder and Cone shapes, in world units.',
         collisionLevel = 'Trimesh: exact triangles (static bodies). Single Convex: one hull for '
             .. 'the whole source. Simplified Convex: one hull with few vertices. Multiple Convex: '
             .. 'several hulls that follow a concave model (cars, rooms, arches). Bounding Box: '
