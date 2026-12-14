@@ -15,8 +15,9 @@ See [UI layout](../ui/uiLayout.md) for units, assignment and inspector editing.
 
 ## Globals
 
-Projects, scenes and prefabs use the value classes and `Signal` without a `require`: `CFrame`, `Color`,
-`UDim2`, `Vector2`, `Vector3` and `Signal`. The list is one table in `source/engine/core/globals.lua`.
+Projects, scenes and prefabs use the value classes, `Signal` and `Cleanup` without a `require`: `CFrame`, `Color`,
+`UDim2`, `Vector2`, `Vector3`, `Signal` and `Cleanup` (runs every shutdown action, then raises the first
+error). The list is one table in `source/engine/core/globals.lua`.
 A global a project defines itself is never replaced. Engine modules still `require` what they use,
 so they load on their own (tools, tests, worker threads, which have no globals).
 

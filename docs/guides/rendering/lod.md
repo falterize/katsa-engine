@@ -119,7 +119,7 @@ quad is a child called `<group name>Billboard`; clearing `billboardImage` remove
 ## From a model file
 
 Name the objects in Blender (or any tool) `Tree-lod0`, `Tree-lod1`, `Tree-lod2` ... (the most detailed
-first) and `Models.instantiate` / `world:loadModel` builds a `LODGroup` called `TreeLOD` for you, in the
+first) and `world3D:loadModel` builds a `LODGroup` called `TreeLOD` for you, in the
 place of the level 0 node. This is the recommended style: every level says what it is. A plain `Tree`
 means level 0 as well, but a plain name next to `Tree-lod0` is an error that names both nodes. Matching
 ignores letter case and Blender's `.001` copy suffix. The levels may have different parents: they move

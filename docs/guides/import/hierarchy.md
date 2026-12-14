@@ -1,8 +1,8 @@
 # Hierarchical models and skeleton animation
 
 `world:loadModel(path, settings)` returns the named Node3D root, its model instance
-and the flat list of render meshes. `Models.load` + `Models.instantiate` remain
-available; instantiate returns the meshes first and the root second. Instances
+and the flat list of render meshes (`world3D:loadModel`, also on the World3D node). To read a
+model's data without building nodes use `scene.resources:loadModel(path)`. Instances
 own mutable poses, tracks and palettes; GPU geometry/textures use the resource cache.
 Load a new instance to mount an asset twice. Destroying the root destroys its tracks,
 bones, attachments and children. GPU assets remain cached under their resource scope.

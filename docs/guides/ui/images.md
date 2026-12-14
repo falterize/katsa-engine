@@ -107,7 +107,7 @@ through the resource journal for missing/undecodable files.
 SurfaceAppearance3D already handles missing texture paths, including model material
 maps. A deliberately untextured mesh remains its authored solid color; empty
 optional normal/roughness/etc. maps do not turn a material into an error texture.
-Loading an absent model file through Models.load produces a shared cube asset with
+Loading an absent model file through `loadModel` produces a shared cube asset with
 checker material and independent instances instead of terminating the scene.
 Invalid model syntax or unsupported formats still report import errors.
 

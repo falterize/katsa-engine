@@ -115,6 +115,13 @@ function Resources:cached(kind, key, loader)
     return entry.value
 end
 
+-- Loads a model file as data, without building nodes: `model.parts`, `model.nodes`, clips. Each
+-- call returns an own copy of the shared import. To put a model into a world use
+-- `world3D:loadModel(path, settings)`.
+function Resources:loadModel(path)
+    return require('source.engine.import.models').load(path, self)
+end
+
 function Resources:releaseAsset(kind, key)
     local id = kind .. ':' .. key
     if not self.leases[id] then

@@ -9,7 +9,7 @@ keys) поддерживаются.
 Имена следуют `MeshInstance3D` из Godot. Индексы **с единицы** (Lua); форму можно указать по имени или индексу.
 
 ```lua
-local objects = Models.instantiate(world, model, { name = 'Face' })
+local _, _, objects = world3D:loadModel('assets/face.glb', { name = 'Face' })
 local face = objects[1]
 
 face:getBlendShapeCount()              -- number of shapes, 0 for a mesh without any

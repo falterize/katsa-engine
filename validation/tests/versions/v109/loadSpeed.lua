@@ -41,15 +41,35 @@ function Module.run(self)
     three:cached('thing', 'k', loader)
     self:check(loads == 2, 'and a later request loads it again')
     three:release()
+    local data = resources:loadModel('assets/models/characters/player.glb')
+    self:check(#data.parts > 0 and data.root == nil, 'resources:loadModel gives data only')
+    self:check(
+        require('source.engine.core.globals').list().Cleanup ~= nil,
+        'Cleanup is a project global'
+    )
+    local scene = require('game.runtime.application').new(self.manager, 'physics2D')
+    scene:load()
+    local world3D = scene.root:find({ className = 'World3D' })
+    local root, model, meshes = world3D:loadModel('assets/models/characters/player.glb', {
+        name = 'Probe',
+    })
+    self:check(root.name == 'Probe' and model.root == root and #meshes > 0, 'world3D:loadModel')
+    local ui = scene.root:find('World3D/World2D')
+    local group = ui:create('CanvasGroup', { name = 'ProbeGroup', size = { 1, 0, 1, 0 } })
+    local panel = ui:create('Frame', { name = 'ProbePanel', size = { 0, 100, 0, 100 } }, group)
+    local toggle = scene:addControlPanel(panel, 'Probe')
+    self:check(toggle ~= nil and scene.controlPanels[#scene.controlPanels].panel == panel, 'panel')
+    scene:addControls('Loose', panel)
+    self:check(scene.controlPanels[#scene.controlPanels].title == 'Loose', 'addControls')
     local Host = require('source.engine.scenes.runtime.host')
-    local scene = setmetatable({}, Host)
+    local lazy = setmetatable({}, Host)
     local built = 0
-    scene:lazyField('thing', function()
+    lazy:lazyField('thing', function()
         built = built + 1
         return { 1 }
     end)
-    self:check(built == 0 and rawget(scene, 'thing') == nil, 'A lazy field is not built on load')
-    self:check(scene.thing[1] == 1 and scene.thing == scene.thing, 'It is built on first read')
+    self:check(built == 0 and rawget(lazy, 'thing') == nil, 'A lazy field is not built on load')
+    self:check(lazy.thing[1] == 1 and lazy.thing == lazy.thing, 'It is built on first read')
     self:check(built == 1, 'and only once')
 end
 

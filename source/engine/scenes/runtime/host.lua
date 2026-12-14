@@ -155,6 +155,25 @@ function Host:preparePresentation()
     end
 end
 
+-- Control panels of a scene's UI (the example scenes' collapsible tool panels). `panel` is a Frame
+-- of the scene's HUD; a toggle button shows and hides it, and a module that presents controls
+-- itself (the ImGui editor) mirrors it in a window. Returns the toggle button.
+function Host:addControlPanel(panel, title, position, options)
+    return require('source.engine.ui.widgets.collapsible').create(
+        self,
+        panel,
+        title,
+        position,
+        options
+    )
+end
+
+-- Loose controls (a Frame, or a list of buttons and sliders) that have no panel of their own, shown
+-- in the editor's control window under `title`. Returns the entry.
+function Host:addControls(title, nodes, onAdopt)
+    return require('source.engine.ui.widgets.collapsible').adopt(self, title, nodes, onAdopt)
+end
+
 function Host:createPhysics2D(options, ui)
     return require('source.engine.scenes.runtime.physics2D').create(self, options, ui)
 end

@@ -10,7 +10,7 @@ The names follow Godot's `MeshInstance3D`. Indices are **1-based** (Lua); a shap
 name or by index.
 
 ```lua
-local objects = Models.instantiate(world, model, { name = 'Face' })
+local _, _, objects = world3D:loadModel('assets/face.glb', { name = 'Face' })
 local face = objects[1]
 
 face:getBlendShapeCount()              -- number of shapes, 0 for a mesh without any

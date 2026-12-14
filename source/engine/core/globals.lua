@@ -1,4 +1,4 @@
--- The names project code uses without a `require`: the value classes and `Signal`. One table is the
+-- The names project code uses without a `require`: the value classes, `Signal` and `Cleanup`. One table is the
 -- whole list, so a new global is one line here (plus its guide entry).
 --
 -- Engine modules do NOT rely on these globals: they require what they use, so a module still loads
@@ -7,6 +7,7 @@ local Globals = {}
 
 local registry = {
     CFrame = 'source.engine.math.cframe',
+    Cleanup = 'source.engine.core.util.cleanup',
     Color = 'source.engine.math.color',
     Signal = 'source.engine.core.signal',
     UDim2 = 'source.engine.math.udim2',

@@ -15,7 +15,7 @@ read-only diagnostics. Invalid fractions or values outside the range are rejecte
 
 ```lua
 -- All skinned parts in one model instance:
-Models.instantiate(world, model, {
+world3D:loadModel('assets/models/characters/player.glb', {
     name = 'Character',
     maxBoneInfluences = 2,
     bonePaletteLimit = 16,

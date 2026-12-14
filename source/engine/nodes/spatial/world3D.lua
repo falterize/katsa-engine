@@ -91,6 +91,13 @@ function C:create(name, properties, parent)
     return self._world:create(name, properties, parent)
 end
 
+-- Loads a model file (GLB, OBJ, ...) and builds its nodes in this world: returns the root Node3D,
+-- the model (animator, clips, bones) and the Mesh3D parts. settings: name, position, rotation,
+-- scale, parent, colorMap. The file is imported once per scene and shared by every copy.
+function C:loadModel(path, settings)
+    return self._world:loadModel(path, settings)
+end
+
 -- Steps the world's scripts, animations, particles and other processed nodes by `dt` (seconds,
 -- already scaled by this world's TimeScale). A scene calls it once per frame after the physics.
 function C:updateNodes(dt)

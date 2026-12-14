@@ -32,7 +32,7 @@ way Godot does. The first import takes a few seconds; the GLB is cached in the s
 
 ## Collision from node names
 
-Name objects in Blender (or any DCC tool) with a suffix and `Models.instantiate` / `world:loadModel`
+Name objects in Blender (or any DCC tool) with a suffix and `world3D:loadModel`
 builds the physics for you when the world has physics (`autoCollision = false` in the settings turns
 it off; `settings.friction`, `restitution`, `collisionGroup` and `collisionLevel` tune the bodies):
 

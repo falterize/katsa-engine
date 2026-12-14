@@ -29,7 +29,7 @@ Every solver is also available as one node, so rigs can be set up in the inspect
 ### Setting one up
 
 1. The scene loads the plugin: `plugins = { ik = true }` in its `conf.lua`.
-2. The model is instantiated (`Models.instantiate`) and has an `Animator` (every animated glTF does).
+2. The model is instantiated (`world3D:loadModel`) and has an `Animator` (every animated glTF does).
 3. Create the node **anywhere under the model's root node**. It walks up its parents to the first
    one that carries the model and registers with that model's Animator. Created before the model
    exists? It keeps looking every frame until it finds it.

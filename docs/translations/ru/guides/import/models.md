@@ -27,8 +27,7 @@ Godot. Первый импорт занимает несколько секун�
 
 ## Коллизия из имён узлов
 
-Назовите объекты в Blender (или любом DCC-инструменте) с суффиксом, и `Models.instantiate` /
-`world:loadModel` построит физику за вас, когда в мире есть физика (`autoCollision = false` в настройках
+Назовите объекты в Blender (или любом DCC-инструменте) с суффиксом, и `world3D:loadModel` построит физику за вас, когда в мире есть физика (`autoCollision = false` в настройках
 отключает это; `settings.friction`, `restitution`, `collisionGroup` и `collisionLevel` настраивают тела):
 
 | Имя | Результат |
