@@ -68,7 +68,7 @@ function ClientReplication:create(op)
     -- The server's flag is not sent; a replica shows it so the Explorer reads like the server tree.
     node.replicated = true
     self.records[op.id] = node
-    self.endpoint.nodeCreated:fire(node)
+    self.endpoint.nodeCreated:emit(node)
 end
 
 function ClientReplication:change(op)

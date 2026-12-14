@@ -15,7 +15,7 @@ local Ping = require('../link.ping')
 local Registry = require('../rpc.registry')
 local Remote = require('../rpc.remote')
 local Replication = require('../replication')
-local Signal = require('../rpc.signal')
+local Signal = require('../../core.signal')
 local Input = require('./input')
 local Interpolate = require('./interpolate')
 local Receive = require('./receive')
@@ -163,7 +163,7 @@ local function finish(self, reason)
     for netId in pairs(self.entities) do
         State.removeEntity(self, netId)
     end
-    self.disconnected:fire(self.rejection or reason)
+    self.disconnected:emit(self.rejection or reason)
 end
 
 -- Exposed so tests can drive them without a socket.

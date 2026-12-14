@@ -15,6 +15,7 @@ function Bootstrap.install(options)
             require('source.engine.core.util.traceback').report(message)
         )
     end
+    require('source.engine.core.globals').install()
     Runtime.initialize()
     if jit then
         katsa.log.write(

@@ -3,7 +3,7 @@ local ipairs = require('../../math.array').ipairs
 local pairs = require('../../math.array').pairs
 local Sequence = require('../clips.sequence')
 local Bindings = require('../clips.bindings')
-local Signal = require('./signal')
+local Signal = require('../../core.signal')
 
 local Tween = {}
 Tween.__index = Tween
@@ -181,7 +181,7 @@ function Tween:destroy()
     end
     self.state = 'Destroyed'
     for _, name in ipairs({ 'started', 'completed', 'stopped', 'resumed' }) do
-        self[name]:release()
+        self[name]:clear()
     end
 end
 

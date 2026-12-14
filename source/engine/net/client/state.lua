@@ -19,7 +19,7 @@ function State.removeEntity(self, netId)
     local entity = self.entities[netId]
     if entity then
         self.entities[netId] = nil
-        self.entityRemoved:fire(entity.object, entity.kind, netId)
+        self.entityRemoved:emit(entity.object, entity.kind, netId)
         if entity.definition.destroy then
             entity.definition.destroy(entity.object)
         end

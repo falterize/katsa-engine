@@ -39,6 +39,10 @@ local entries = {
         module = 'validation.tests.versions.v109.pointerProbe',
         mode = 'default',
     },
+    ['--test-v109.signal.cost'] = {
+        module = 'validation.tests.versions.v109.signalCostOnly',
+        mode = 'default',
+    },
     ['--test-v109.videoshots'] = {
         module = 'validation.tests.versions.v109.videoShots',
         mode = 'default',

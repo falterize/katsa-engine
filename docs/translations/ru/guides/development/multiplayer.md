@@ -89,7 +89,7 @@ invalid messages` (клиент покидает сервер с `Too many inval
 
 `server.playerAdded` / `playerRemoved`, `client.connected` / `disconnected` / `playerJoined` /
 `playerLeft` / `entitySpawned` / `entityRemoved` — сигналы (`signal:connect(fn)` возвращает
-функцию отписки). Входящий клиент сначала получает все существующие объекты. Объекты ушедшего игрока
+соединение; `connection:disconnect()` отписывает). Входящий клиент сначала получает все существующие объекты. Объекты ушедшего игрока
 удаляются, если только его определение не задаёт `despawnWithAuthority = false`. Полный сервер
 отклоняет с `client.rejection == 'Server is full'`.
 

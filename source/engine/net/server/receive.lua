@@ -30,7 +30,7 @@ local function removePlayer(self, player)
     for _, other in pairs(self.players) do
         send(other, writer, P.RELIABLE)
     end
-    self.playerRemoved:fire(player)
+    self.playerRemoved:emit(player)
     self:refreshAdvertisement()
 end
 
@@ -109,7 +109,7 @@ local function handleHello(self, peer, reader)
     for _, other in ipairs(others) do
         send(other, join, P.RELIABLE)
     end
-    self.playerAdded:fire(player)
+    self.playerAdded:emit(player)
     local ids = {}
     for id in pairs(self.entities) do
         ids[#ids + 1] = id
@@ -163,7 +163,7 @@ local function handleClientState(self, player, reader)
                 end
             end
             if ok == false then
-                self.stateRejected:fire(player, entity.object, reason)
+                self.stateRejected:emit(player, entity.object, reason)
             else
                 Registry.apply(definition, entity.object, state)
                 entity.lastStateTime = self.time

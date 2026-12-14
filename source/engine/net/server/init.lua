@@ -12,7 +12,7 @@ local P = require('../wire.protocol')
 local Registry = require('../rpc.registry')
 local Remote = require('../rpc.remote')
 local Replication = require('../replication')
-local Signal = require('../rpc.signal')
+local Signal = require('../../core.signal')
 local Entities = require('./entities')
 local Receive = require('./receive')
 local Snapshots = require('./snapshots')
@@ -185,7 +185,7 @@ function Server:update(dt)
         self.tick = self.tick + 1
         self.time = self.time + self.tickDelta
         Snapshots.simulatePlayers(self)
-        self.ticked:fire(self.tickDelta)
+        self.ticked:emit(self.tickDelta)
         if self.tick % self.snapshotEvery == 0 then
             Snapshots.sendSnapshots(self, self.tick % self.keyframeEvery == 0)
             if self.replication then

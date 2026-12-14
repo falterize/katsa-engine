@@ -13,12 +13,35 @@ Vector2 и UDim2 — значения, совместимые с массива�
 AnchorPoint использует Vector2 X/Y. UI.udim2 передаёт в тот же конструктор UDim2.new.
 См. [раскладку UI](../ui/uiLayout.md) об единицах, присваивании и редактировании в инспекторе.
 
+## Глобальные имена
+
+Проекты, сцены и префабы используют классы значений и `Signal` без `require`: `CFrame`, `Color`,
+`UDim2`, `Vector2`, `Vector3` и `Signal`. Список — одна таблица в `source/engine/core/globals.lua`.
+Глобальное имя, которое проект определил сам, не заменяется. Модули движка по-прежнему подключают
+то, что используют, через `require`, поэтому загружаются сами по себе (инструменты, тесты, рабочие
+потоки, где глобалов нет).
+
+## Signal
+
+`Signal.new()` создаёт список колбэков. Сигналы узлов — тот же класс.
+
+```lua
+local died = Signal.new()
+local connection = died:connect(function(killer) print('killed by', killer) end)
+died:once(function() print('first death only') end)
+died:emit('lava')            -- колбэки вызываются в порядке подключения
+connection:disconnect()      -- или died:disconnect(fn)
+print(died:isConnected(fn), died:hasConnections())
+died:clear()                 -- отключить всё
+```
+
+Колбэк, подключённый во время вызова, впервые срабатывает при следующем; отключение действует сразу;
+колбэк может снова вызвать тот же сигнал. Ошибка в колбэке не останавливает остальные: первая
+ошибка поднимается после того, как отработали все, вместе со стеком колбэка.
+
 ## Примеры
 
 ```lua
-local Vector3 = require('source.engine.math.vector3')
-local CFrame = require('source.engine.math.cframe')
-
 local a, b = Vector3.new(1, 0, 0), Vector3.new(0, 1, 0)
 print(a:dot(b), a:cross(b), (a + b):unit(), a:lerp(b, 0.5))
 

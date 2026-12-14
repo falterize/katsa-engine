@@ -74,6 +74,7 @@ function Tests:draw()
     require('validation.tests.versions.v109.netFaults').run(self)
     require('validation.tests.versions.v109.quitBlock').run(self)
     require('validation.tests.versions.v109.signalNames').run(self)
+    require('validation.tests.versions.v109.signal').run(self)
     print('PASSED ' .. self.count .. ' v109 focused checks')
     katsa.event.quit()
 end

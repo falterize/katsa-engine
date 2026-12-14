@@ -15,7 +15,7 @@
 -- (the Microphone and Webcam nodes call it). Backends are replaceable:
 -- registerMicrophoneBackend({ name, list() -> names, default; open(name, rate) -> capture }) and
 -- registerWebcamBackend({ name, list() -> { id, name }; open(id, w, h, fps) -> capture }).
-local Signal = require('source.engine.net.rpc.signal')
+local Signal = require('source.engine.core.signal')
 local OpenAL = require('./microphone.openal')
 local Microphone = require('./microphone.microphone')
 local Webcam = require('./webcam.webcam')
@@ -262,7 +262,7 @@ function Devices.refresh()
     local changed = known ~= nil and now ~= known
     known, elapsed = now, 0
     if changed then
-        Devices.devicesChanged:fire()
+        Devices.devicesChanged:emit()
     end
     return changed
 end

@@ -27,7 +27,7 @@ local function handleWelcome(self, reader)
     self.localPlayer = { id = self.playerId, name = self.options.name or 'Player', isLocal = true }
     self.players[self.playerId] = self.localPlayer
     self.state = 'connected'
-    self.connected:fire(self.localPlayer)
+    self.connected:emit(self.localPlayer)
 end
 
 local function handleSpawn(self, reader)
@@ -52,7 +52,7 @@ local function handleSpawn(self, reader)
         local_ = authorityId == self.playerId,
     }
     self.entities[netId] = entity
-    self.entitySpawned:fire(object, kind, netId, entity.local_)
+    self.entitySpawned:emit(object, kind, netId, entity.local_)
 end
 
 local function replay(self, entity, ack)
@@ -144,7 +144,7 @@ local function handleMessage(self, data)
                     state = Registry.capture(entity.definition, entity.object),
                 },
             }
-            self.authorityChanged:fire(entity.object, id, entity.local_)
+            self.authorityChanged:emit(entity.object, id, entity.local_)
         end
     elseif kind == P.SNAPSHOT then
         handleSnapshot(self, reader)
@@ -158,12 +158,12 @@ local function handleMessage(self, data)
     elseif kind == P.PLAYER_JOIN then
         local player = { id = reader:u16(), name = reader:string() }
         self.players[player.id] = player
-        self.playerJoined:fire(player)
+        self.playerJoined:emit(player)
     elseif kind == P.PLAYER_LEAVE then
         local player = self.players[reader:u16()]
         if player then
             self.players[player.id] = nil
-            self.playerLeft:fire(player)
+            self.playerLeft:emit(player)
         end
     elseif kind == P.NODES then
         if self.replication then

@@ -14,12 +14,12 @@ function Module.run(self)
         'The microphone dropdown starts with Default, then every device'
     )
     local changed = 0
-    local disconnect = Devices.devicesChanged:connect(function()
+    local connection = Devices.devicesChanged:connect(function()
         changed = changed + 1
     end)
     Devices.enableTestDevices(false)
     Devices.enableTestDevices(true)
-    disconnect()
+    connection:disconnect()
     self:check(changed == 2, 'Plugging and unplugging devices fires devicesChanged')
 
     local mic = assert(Devices.openMicrophone({ device = 'Test tone (440 Hz)', sampleRate = 8000 }))

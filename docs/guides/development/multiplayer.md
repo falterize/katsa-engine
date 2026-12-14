@@ -88,8 +88,8 @@ check names and arguments itself.
 ## Joining, leaving and lists
 
 `server.playerAdded` / `playerRemoved`, `client.connected` / `disconnected` / `playerJoined` /
-`playerLeft` / `entitySpawned` / `entityRemoved` are signals (`signal:connect(fn)` returns an
-unsubscribe function). A joining client first receives every existing object. A leaving player's
+`playerLeft` / `entitySpawned` / `entityRemoved` are signals (`signal:connect(fn)` returns a
+connection; `connection:disconnect()` unsubscribes). A joining client first receives every existing object. A leaving player's
 objects are despawned unless their definition sets `despawnWithAuthority = false`. A full server
 rejects with `client.rejection == 'Server is full'`.
 

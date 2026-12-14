@@ -13,12 +13,34 @@ UDim2 has four Scale/Offset components. Scalar UI lengths use Vector2 Scale/Offs
 AnchorPoint uses Vector2 X/Y. UI.udim2 forwards to the same UDim2.new constructor.
 See [UI layout](../ui/uiLayout.md) for units, assignment and inspector editing.
 
+## Globals
+
+Projects, scenes and prefabs use the value classes and `Signal` without a `require`: `CFrame`, `Color`,
+`UDim2`, `Vector2`, `Vector3` and `Signal`. The list is one table in `source/engine/core/globals.lua`.
+A global a project defines itself is never replaced. Engine modules still `require` what they use,
+so they load on their own (tools, tests, worker threads, which have no globals).
+
+## Signal
+
+`Signal.new()` makes a list of callbacks. Nodes use the same class for their signals.
+
+```lua
+local died = Signal.new()
+local connection = died:connect(function(killer) print('killed by', killer) end)
+died:once(function() print('first death only') end)
+died:emit('lava')            -- callbacks run in connection order
+connection:disconnect()      -- or died:disconnect(fn)
+print(died:isConnected(fn), died:hasConnections())
+died:clear()                 -- disconnect everything
+```
+
+A callback connected during an emission first runs on the next one; a disconnect is at once; a
+callback may emit the same signal again. An error in a callback does not stop the others: the first
+error is raised after all ran, with the stack of the callback.
+
 ## Examples
 
 ```lua
-local Vector3 = require('source.engine.math.vector3')
-local CFrame = require('source.engine.math.cframe')
-
 local a, b = Vector3.new(1, 0, 0), Vector3.new(0, 1, 0)
 print(a:dot(b), a:cross(b), (a + b):unit(), a:lerp(b, 0.5))
 
