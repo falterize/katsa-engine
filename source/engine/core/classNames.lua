@@ -10,15 +10,33 @@ local ClassNames = {}
 
 local FOLDER = 'scripts'
 
--- The line a module declares its name on: a field of its returned table, one indent deep.
-local DECLARATION = "\n    className = '([^']*)'"
+-- The two ways a module declares its name, in a line that is not a comment: a field on its own
+-- line, one indent deep, or a one-line table at the start of a line (`local module = { className =
+-- 'Inventory' }`, `return { className = ... }`). A call such as `find({ className = 'Mesh3D' })` is
+-- not a declaration.
+local FIELD = '^    className%s*=%s*([\'"])(.-)%1'
+local INLINE_LOCAL = '^local%s+[%w_]+%s*=%s*{%s*className%s*=%s*([\'"])(.-)%1'
+local INLINE_RETURN = '^return%s*{%s*className%s*=%s*([\'"])(.-)%1'
 
 local previousMeta
 local installed
 
 -- The name a source text declares, or nil.
 function ClassNames.parse(text)
-    return ('\n' .. text):match(DECLARATION)
+    for line in text:gmatch('[^\n]+') do
+        if not line:match('^%s*%-%-') then
+            local _, name = line:match(FIELD)
+            if not name then
+                _, name = line:match(INLINE_LOCAL)
+            end
+            if not name then
+                _, name = line:match(INLINE_RETURN)
+            end
+            if name then
+                return name
+            end
+        end
+    end
 end
 
 local function modulePath(path)

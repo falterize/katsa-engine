@@ -18,8 +18,17 @@ function Module.run(self)
         'className is read from the table'
     )
     self:check(
-        ClassNames.parse("-- className = 'Bag'\nreturn {}") == nil,
+        ClassNames.parse("-- className = 'Bag'\n-- { className = 'Bag' }\nreturn {}") == nil,
         'a comment does not declare a class'
+    )
+    self:check(
+        ClassNames.parse('local module = { className = "TestClass" }') == 'TestClass'
+            and ClassNames.parse("local module = {className = 'Tight'}\nreturn module") == 'Tight',
+        'a one-line table declares a class, with either kind of quotes'
+    )
+    self:check(
+        ClassNames.parse("local world = root:find({ className = 'World3D' })") == nil,
+        'a call with a className argument is not a declaration'
     )
 
     local index = ClassNames.installProject(FIXTURES .. 'project')

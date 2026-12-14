@@ -22,8 +22,8 @@ so they load on their own (tools, tests, worker threads, which have no globals).
 
 ## Class names
 
-A module of `scripts/` can name itself as a global. It returns a table with `className` on the first
-line of the table (one indent deep) and every other script uses the name without a `require`:
+A module of `scripts/` can name itself as a global. It returns a table with a `className` field and
+every other script uses the name without a `require`:
 
 ```lua
 -- scripts/inventory.lua
@@ -42,6 +42,8 @@ return Inventory
 -- any script of the project or the scene
 local bag = Inventory.new()
 ```
+
+The field sits on its own line one indent deep, or in a one-line `local module = { className = 'Inventory' }` / `return { className = ... }`; both quote kinds work, comments are ignored.
 
 How it works:
 

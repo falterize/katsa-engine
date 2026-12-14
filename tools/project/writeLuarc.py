@@ -11,7 +11,9 @@ import json
 import re
 import sys
 
-DECLARATION = re.compile(r"^    className = '([A-Z][A-Za-z0-9]*)'", re.MULTILINE)
+DECLARATION = re.compile(
+    r'''^(?:    |local\s+\w+\s*=\s*\{\s*|return\s*\{\s*)className\s*=\s*['"]([A-Z][A-Za-z0-9]*)['"]''', re.MULTILINE
+)
 ENGINE = ('katsa', 'CFrame', 'Color', 'Signal', 'UDim2', 'Vector2', 'Vector3')
 
 
