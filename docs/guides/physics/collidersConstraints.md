@@ -22,16 +22,18 @@ Mesh3D of that shape is:
 | `Cylinder`, `Cone` | X and Z are the diameters, Y is the height |
 | `Capsule` | X and Z are the diameters, Y is the total height (both end caps included) |
 
-There is no radius or height property. When the size is round (a sphere with equal X, Y, Z; the
-other round shapes with X equal to Z) the backend builds its native sphere, capsule, cylinder or
-cone. Any other size makes a convex hull of the stretched shape, so `size = { 2, 4, 2 }` on a
-Sphere is an ellipsoid that fills exactly that box. A capsule no taller than it is wide is a
-sphere. The hull costs a little more than a native shape, so keep round sizes for many bodies.
+There is no radius or height property, and these shapes are always round, like a Roblox ball: a
+Sphere uses the largest of X, Y, Z for all three, and a Capsule, Cylinder or Cone uses the larger of X
+and Z for both diameters (Y stays the height). A size that is not round is fixed that way and the
+console says so once, naming the collider and its body, also when the size is changed during play
+(`Collider3D Egg (body Ball): Sphere size { 1, 2, 4 } is not round, so it is used as { 4, 4, 4 }`). A
+capsule no taller than it is wide is a sphere. A stretched shape (an ellipsoid, a pancake) needs a
+`Geometry` or `Points` collider with your own model, see `collisionLevels.md`.
 
 ```lua
 -- fragment
 world:create('Collider3D', { shape = 'Capsule', size = { 0.8, 1.8, 0.8 } }, body) -- a person
-world:create('Collider3D', { shape = 'Sphere', size = { 2, 1, 2 } }, body)        -- a flat ellipsoid
+world:create('Collider3D', { shape = 'Sphere', size = { 2, 2, 2 } }, body)        -- a ball
 ```
 
 ## Model files

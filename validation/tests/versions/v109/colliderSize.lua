@@ -1,5 +1,5 @@
--- Sphere, Capsule, Cylinder and Cone colliders are sized by `size` like a Mesh3D: a round size is
--- a native shape, any other size is a convex hull of the stretched shape.
+-- Sphere, Capsule, Cylinder and Cone colliders are sized by `size` like a Mesh3D but stay round:
+-- an unequal size takes the largest value and reports it in the console.
 local World = require('source.engine.world.world')
 
 local Module = {}
@@ -10,27 +10,28 @@ local function newWorld(self)
     return world
 end
 
--- Returns the resolved collider the physics body built for the first collider child.
+-- Returns the resolved collider the physics body built for the collider and the collider node.
 local function build(world, properties)
-    local body = world:create('Body3D', { name = 'Probe', gravityScale = 0 })
-    body:addCollider(properties)
+    local body = world:create('Body3D', { name = 'Probe', gravityScale = 0, position = { 0, 50, 0 } })
+    local collider = body:addCollider(properties)
     world.physics:update(1 / 60)
-    return body.physics.shapes[1].collider, body
-end
-
-local function extent(vertices)
-    local low, high = { math.huge, math.huge, math.huge }, { -math.huge, -math.huge, -math.huge }
-    for _, v in ipairs(vertices) do
-        for axis = 1, 3 do
-            low[axis] = math.min(low[axis], v[axis])
-            high[axis] = math.max(high[axis], v[axis])
-        end
-    end
-    return high[1] - low[1], high[2] - low[2], high[3] - low[3]
+    return body.physics.shapes[1].collider, collider, body
 end
 
 local function near(a, b)
     return math.abs(a - b) < 1e-3
+end
+
+-- Runs `fn` and returns the warnings written to the console meanwhile.
+local function warnings(fn)
+    local list, warn = {}, katsa.log.warn
+    katsa.log.warn = function(message, ...)
+        list[#list + 1] = tostring(message)
+    end
+    local ok, err = pcall(fn)
+    katsa.log.warn = warn
+    assert(ok, err)
+    return list
 end
 
 function Module.run(self)
@@ -56,44 +57,44 @@ function Module.run(self)
         'A round Cone size is a native cone'
     )
 
-    local ellipsoid = build(world, { shape = 'Sphere', size = { 2, 4, 6 } })
-    local x, y, z = extent(ellipsoid.vertices)
+    local stretched, node
+    local list = warnings(function()
+        stretched, node = build(world, { name = 'Egg', shape = 'Sphere', size = { 1, 2, 4 } })
+    end)
     self:check(
-        ellipsoid.shape == 'Convex' and near(x, 2) and near(y, 4) and near(z, 6),
-        'An unequal Sphere size is an ellipsoid that fills the size'
+        stretched.shape == 'Sphere' and near(stretched.radius, 2),
+        'An unequal Sphere size takes the largest value'
     )
-    local cylinder = build(world, { shape = 'Cylinder', size = { 2, 3, 1 } })
-    x, y, z = extent(cylinder.vertices)
     self:check(
-        cylinder.shape == 'Convex' and near(x, 2) and near(y, 3) and near(z, 1),
-        'An elliptic Cylinder size becomes a hull of the stretched cylinder'
+        #list == 1 and list[1]:find('Egg', 1, true) and list[1]:find('not round', 1, true),
+        'The console names the collider that got a size that is not round: ' .. table.concat(list)
     )
-    local stretched = build(world, { shape = 'Capsule', size = { 1, 4, 2 } })
-    x, y, z = extent(stretched.vertices)
+    local pole = build(world, { shape = 'Capsule', size = { 2, 8, 5 } })
     self:check(
-        stretched.shape == 'Convex' and near(x, 1) and near(y, 4) and near(z, 2),
-        'An elliptic Capsule size becomes a hull with the size as its total height'
+        pole.shape == 'Capsule' and near(pole.radius, 2.5) and near(pole.height, 3),
+        'A Capsule takes the larger of X and Z and keeps its height'
+    )
+    local cylinder = build(world, { shape = 'Cylinder', size = { 4, 3, 2 } })
+    self:check(
+        cylinder.shape == 'Cylinder' and near(cylinder.radius, 2) and near(cylinder.height, 3),
+        'A Cylinder takes the larger of X and Z and keeps its height'
+    )
+
+    -- A size changed during play is checked again, and the same bad value is reported once.
+    list = warnings(function()
+        node.size = { 3, 3, 3 }
+        world:updateNodes(1 / 60)
+        node.size = { 1, 6, 1 }
+        world:updateNodes(1 / 60)
+        world:updateNodes(1 / 60)
+    end)
+    self:check(
+        #list == 1 and list[1]:find('{ 1, 6, 1 }', 1, true),
+        'A bad size set during play is reported once: ' .. table.concat(list, ' | ')
     )
     self:check(
         not pcall(build, world, { shape = 'Sphere', size = { 0, 1, 1 } }),
         'A collider size must be positive'
-    )
-
-    -- The hull works in the solver: a flat ellipsoid 2 high rests on the ground with its centre 1 above
-    -- the ground top (a tall one would tip over its pole).
-    -- (A fresh world: the probes above overlap at the origin.)
-    world:release()
-    world = newWorld(self)
-    local ground = world:create('Body3D', { name = 'Ground', bodyType = 'Static', size = { 20, 2, 20 } })
-    ground:addCollider({ shape = 'Box', size = { 20, 2, 20 } })
-    local ball = world:create('Body3D', { name = 'Ball', position = { 0, 6, 0 } })
-    ball:addCollider({ shape = 'Sphere', size = { 4, 2, 4 } })
-    for _ = 1, 240 do
-        world.physics:update(1 / 60)
-    end
-    self:check(
-        math.abs(ball.position[2] - 2) < 0.1,
-        'An ellipsoid collider rests with its own height on the ground (' .. ball.position[2] .. ')'
     )
     world:release()
 end

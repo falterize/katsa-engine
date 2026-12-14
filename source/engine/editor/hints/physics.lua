@@ -43,10 +43,10 @@ return {
             .. 'the layout.',
         rotation = 'Rotation in degrees.',
         shape = 'Shape of the collider or emitter.',
-        size = 'Size in world units, like a Mesh3D. Box: edge lengths. Sphere: diameters (an '
-            .. 'unequal size makes an ellipsoid). Cylinder and Cone: X and Z are the diameters, Y '
-            .. 'the height. Capsule: X and Z are the diameters, Y the total height. Geometry '
-            .. 'sources use it as a local scale.',
+        size = 'Size in world units, like a Mesh3D. Box: edge lengths. Sphere: the diameter (the '
+            .. 'largest of X, Y, Z is used). Cylinder and Cone: the diameter (the larger of X and '
+            .. 'Z) and the height Y. Capsule: the diameter (the larger of X and Z) and the total '
+            .. 'height Y. Geometry sources use it as a local scale.',
         status = 'Read-only text describing the current state of the node (for example why it is '
             .. 'not working).',
         enabled = 'Off: the body ignores this collider (no collision, query or trigger).',

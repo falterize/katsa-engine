@@ -7,6 +7,7 @@ local unpack = require('source.engine.math.array').unpack
 local Node = require('../../core.baseNode')
 local Level = require('source.engine.physics.3d.collisionLevel')
 local Decomposition = require('source.engine.physics.3d.decomposition')
+local PrimitiveShape = require('source.engine.physics.3d.primitiveShape')
 
 local Class = Node.define('Collider3D', 'Node')
 Class.propertySchema = {
@@ -99,6 +100,19 @@ function Class.mount(world, properties, parent)
     return node
 end
 
+-- Reports a size that was made round (see primitiveShape.lua) in the console, with the collider
+-- and its body named, so a size set during play shows up too.
+function Class:warnSize(message)
+    local store = self._world and self._world.resources and self._world.resources.store
+    local owner = self.parent and self.parent.name or '?'
+    local text = 'Collider3D ' .. tostring(self.name) .. ' (body ' .. tostring(owner) .. '): '
+    if store and store.journal then
+        store.journal:warn('Physics', text .. message)
+    else
+        katsa.log.warn(text .. message, 'Physics')
+    end
+end
+
 -- Keeps the collider description up to date every frame.
 function Class:update(dt) end
 
@@ -179,9 +193,18 @@ function Class:descriptor(body)
             self._descriptor = descriptor
         end
     else
+        local size = { unpack(self.size) }
+        if PrimitiveShape.round[self.shape] and PrimitiveShape.valid(size) then
+            -- Round shapes cannot be stretched: say so, once for each size that was set.
+            local message, fixed = PrimitiveShape.describe(self.shape, size)
+            if message then
+                self:warnSize(message)
+            end
+            size = fixed
+        end
         self._descriptor = {
             shape = self.shape,
-            size = { unpack(self.size) },
+            size = size,
             position = { unpack(self.position) },
             rotation = { unpack(self.rotation) },
         }

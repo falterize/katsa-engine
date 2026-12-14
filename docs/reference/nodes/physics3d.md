@@ -62,7 +62,7 @@ Base class and inherited properties: [Node](core.md#node).
 | --- | --- | --- | --- | --- |
 | `enabled` | boolean | `true` | — | Off: the body ignores this collider (no collision, query or trigger). |
 | `shape` | string | `Box` | `Box`, `Sphere`, `Capsule`, `Cylinder`, `Cone`, `Geometry`, `Points` | Shape of the collider or emitter. |
-| `size` | table | `{1, 1, 1}` | — | Size in world units, like a Mesh3D. Box: edge lengths. Sphere: diameters (an unequal size makes an ellipsoid). Cylinder and Cone: X and Z are the diameters, Y the height. Capsule: X and Z are the diameters, Y the total height. Geometry sources use it as a local scale. |
+| `size` | table | `{1, 1, 1}` | — | Size in world units, like a Mesh3D. Box: edge lengths. Sphere: the diameter (the largest of X, Y, Z is used). Cylinder and Cone: the diameter (the larger of X and Z) and the height Y. Capsule: the diameter (the larger of X and Z) and the total height Y. Geometry sources use it as a local scale. |
 | `position` | table | `{0, 0, 0}` | — | Position in the parent space (Y up). For UI nodes see the UDim2 position of the layout. |
 | `rotation` | table | `{0, 0, 0}` | — | Rotation in degrees. |
 | `canCollide` | boolean | `true` | — | Whether the body takes part in collisions. |
