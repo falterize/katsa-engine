@@ -50,8 +50,9 @@ function Editor:toggleEditor()
     end
 end
 
--- A control panel registered through ui/widgets/collapsible becomes an ImGui window; the engine
--- panel and its toggle stay hidden and keep owning the behaviour. Does nothing without ImGui.
+-- A control panel a scene registers in `scene.controlPanels` (and announces with the
+-- `controlPanel` hook) becomes an ImGui window; the engine panel and its toggle stay hidden and
+-- keep owning the behaviour. Does nothing without ImGui.
 function Editor:adoptControlPanel(entry)
     if not self.imgui or entry.adopted or entry.demo then
         return

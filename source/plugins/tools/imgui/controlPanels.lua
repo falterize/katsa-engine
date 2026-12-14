@@ -1,5 +1,5 @@
 -- Scene control panels as one ImGui window. A scene builds its controls once as engine UI (frames
--- of buttons, sliders and labels registered through `ui/widgets/collapsible`); with ImGui this
+-- of buttons, sliders and labels a scene registers in `scene.controlPanels`); with ImGui this
 -- window mirrors them, so the engine nodes stay the single source of behaviour (their handlers
 -- also rewrite button texts) and the legacy panels still work without the native library.
 --

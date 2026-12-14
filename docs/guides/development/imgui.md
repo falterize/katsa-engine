@@ -140,7 +140,7 @@ The top bar of a scene is an ImGui toolbar built from `host:addToolbarItem` entr
 
 ## Scene control panels
 
-Panels registered through the scene (`scene:addControlPanel`, or `scene:addControls` for loose controls) show up as ImGui windows when the library loads; the engine panel stays hidden and keeps the behaviour, the window only mirrors its buttons, sliders, text boxes and labels in order. Open the editor from a scene with `local editor = scene:module('editor'); if editor then editor:inspect(node) end`: the editor is the optional module `game/runtime/editor.lua` (see `game/runtime/modules.lua`), so a scene must work when `scene:module('editor')` is nil. A new scene panel needs no ImGui code: build the panel and call `scene:addControlPanel(panel, title)` (toggle) or `scene:addControls(title, nodes)`.
+Panels registered through the scene (the example project's `ControlPanels.add` / `ControlPanels.adopt`, which fill `scene.controlPanels` and emit the `controlPanel` hook; the engine has no panel widget of its own) show up as ImGui windows when the library loads; the engine panel stays hidden and keeps the behaviour, the window only mirrors its buttons, sliders, text boxes and labels in order. Open the editor from a scene with `local editor = scene:module('editor'); if editor then editor:inspect(node) end`: the editor is the optional module `game/runtime/editor.lua` (see `game/runtime/modules.lua`), so a scene must work when `scene:module('editor')` is nil. A new scene panel needs no ImGui code: build the panel and call `ControlPanels.add(scene, panel, title)` (toggle) or `ControlPanels.adopt(scene, title, nodes)`.
 
 <!-- book:nav -->
 ---

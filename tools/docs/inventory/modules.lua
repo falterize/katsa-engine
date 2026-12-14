@@ -15,7 +15,6 @@ local ENGINE = {
     'source.engine.math.affine',
     'source.engine.math.cframe',
     'source.engine.import.models',
-    'source.engine.ui.widgets.collapsible',
     'source.engine.ui.widgets.textFocus',
     'source.engine.ui.style.theme',
     'source.engine.graphics.geometry.primitives',
