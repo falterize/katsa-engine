@@ -2,7 +2,7 @@
 
 The one list of what is still open. It is not part of `AGENTS.md`: that file holds rules and how things
 work, this one holds what is left to do. Keep it current: add an item when something is found, delete
-it when it is done (the details of finished work go to `docs/changelog.md` and the guides).
+it when it is done (the details of finished work go to `docs/changelog.md` and the manual).
 
 Rules that still apply to everything here: do not cut features, verify with a probe before shipping a
 fix, say plainly what only real hardware can confirm, and the launcher UI is the last stage.
