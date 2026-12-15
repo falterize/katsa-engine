@@ -392,15 +392,162 @@ nav:
       - 'Участие в разработке': manual/internals/03-contributing.md
     - 'Справочник классов':
       - 'Классы узлов':
+        - 'Actor': manual/classes/nodes/Actor.md
+        - 'AnimationGraphNode': manual/classes/nodes/AnimationGraphNode.md
+        - 'AnimationTrack': manual/classes/nodes/AnimationTrack.md
+        - 'AnimationTransition': manual/classes/nodes/AnimationTransition.md
+        - 'AnimationTree': manual/classes/nodes/AnimationTree.md
+        - 'Animator': manual/classes/nodes/Animator.md
+        - 'Attachment2D': manual/classes/nodes/Attachment2D.md
+        - 'Attachment3D': manual/classes/nodes/Attachment3D.md
+        - 'AudioListener': manual/classes/nodes/AudioListener.md
+        - 'BallSocketConstraint2D': manual/classes/nodes/BallSocketConstraint2D.md
+        - 'BallSocketConstraint3D': manual/classes/nodes/BallSocketConstraint3D.md
+        - 'Beam3D': manual/classes/nodes/Beam3D.md
+        - 'BillboardUI': manual/classes/nodes/BillboardUI.md
         - 'Body2D': manual/classes/nodes/Body2D.md
         - 'Body3D': manual/classes/nodes/Body3D.md
+        - 'Bone3D': manual/classes/nodes/Bone3D.md
+        - 'Button2D': manual/classes/nodes/Button2D.md
+        - 'Button3D': manual/classes/nodes/Button3D.md
         - 'Camera2D': manual/classes/nodes/Camera2D.md
         - 'Camera3D': manual/classes/nodes/Camera3D.md
+        - 'CanvasGroup': manual/classes/nodes/CanvasGroup.md
         - 'Collider2D': manual/classes/nodes/Collider2D.md
+        - 'Collider3D': manual/classes/nodes/Collider3D.md
+        - 'Constraint2D': manual/classes/nodes/Constraint2D.md
+        - 'Constraint3D': manual/classes/nodes/Constraint3D.md
+        - 'CylindricalConstraint3D': manual/classes/nodes/CylindricalConstraint3D.md
+        - 'Decal3D': manual/classes/nodes/Decal3D.md
+        - 'DirectionalLight3D': manual/classes/nodes/DirectionalLight3D.md
+        - 'DistanceConstraint2D': manual/classes/nodes/DistanceConstraint2D.md
+        - 'Environment': manual/classes/nodes/Environment.md
+        - 'Folder': manual/classes/nodes/Folder.md
         - 'Frame': manual/classes/nodes/Frame.md
+        - 'FrictionConstraint2D': manual/classes/nodes/FrictionConstraint2D.md
+        - 'GearConstraint2D': manual/classes/nodes/GearConstraint2D.md
+        - 'GenericConstraint3D': manual/classes/nodes/GenericConstraint3D.md
+        - 'HingeConstraint2D': manual/classes/nodes/HingeConstraint2D.md
+        - 'HingeConstraint3D': manual/classes/nodes/HingeConstraint3D.md
+        - 'ImGuiLayer': manual/classes/nodes/ImGuiLayer.md
+        - 'ImageRect': manual/classes/nodes/ImageRect.md
+        - 'InverseKinematics3D': manual/classes/nodes/InverseKinematics3D.md
+        - 'LODGroup': manual/classes/nodes/LODGroup.md
         - 'Label': manual/classes/nodes/Label.md
         - 'Mesh3D': manual/classes/nodes/Mesh3D.md
+        - 'Microphone': manual/classes/nodes/Microphone.md
+        - 'MotorConstraint2D': manual/classes/nodes/MotorConstraint2D.md
+        - 'MouseConstraint2D': manual/classes/nodes/MouseConstraint2D.md
+        - 'NavAgent3D': manual/classes/nodes/NavAgent3D.md
+        - 'NavArea3D': manual/classes/nodes/NavArea3D.md
+        - 'NavLink3D': manual/classes/nodes/NavLink3D.md
+        - 'NavMap3D': manual/classes/nodes/NavMap3D.md
+        - 'NavObstacle3D': manual/classes/nodes/NavObstacle3D.md
+        - 'Node': manual/classes/nodes/Node.md
+        - 'Node2D': manual/classes/nodes/Node2D.md
+        - 'Node3D': manual/classes/nodes/Node3D.md
         - 'ParticleEmitter2D': manual/classes/nodes/ParticleEmitter2D.md
+        - 'ParticleEmitter3D': manual/classes/nodes/ParticleEmitter3D.md
+        - 'PointLight3D': manual/classes/nodes/PointLight3D.md
+        - 'PrismaticConstraint2D': manual/classes/nodes/PrismaticConstraint2D.md
+        - 'PulleyConstraint2D': manual/classes/nodes/PulleyConstraint2D.md
+        - 'Ragdoll3D': manual/classes/nodes/Ragdoll3D.md
+        - 'RagdollConstraint3D': manual/classes/nodes/RagdollConstraint3D.md
+        - 'Ramp': manual/classes/nodes/Ramp.md
+        - 'RemoteTransform3D': manual/classes/nodes/RemoteTransform3D.md
+        - 'Root': manual/classes/nodes/Root.md
+        - 'RopeConstraint2D': manual/classes/nodes/RopeConstraint2D.md
+        - 'RopeConstraint3D': manual/classes/nodes/RopeConstraint3D.md
+        - 'ScrollFrame': manual/classes/nodes/ScrollFrame.md
+        - 'Shader2D': manual/classes/nodes/Shader2D.md
+        - 'Shader3D': manual/classes/nodes/Shader3D.md
+        - 'Slider': manual/classes/nodes/Slider.md
+        - 'SliderConstraint3D': manual/classes/nodes/SliderConstraint3D.md
+        - 'Sound': manual/classes/nodes/Sound.md
+        - 'SoundChorus': manual/classes/nodes/SoundChorus.md
+        - 'SoundDistortion': manual/classes/nodes/SoundDistortion.md
+        - 'SoundEcho': manual/classes/nodes/SoundEcho.md
+        - 'SoundEffect': manual/classes/nodes/SoundEffect.md
+        - 'SoundFilter': manual/classes/nodes/SoundFilter.md
+        - 'SoundGroup': manual/classes/nodes/SoundGroup.md
+        - 'SoundPitch': manual/classes/nodes/SoundPitch.md
+        - 'SoundReverb': manual/classes/nodes/SoundReverb.md
+        - 'SpotLight3D': manual/classes/nodes/SpotLight3D.md
+        - 'SpringConstraint2D': manual/classes/nodes/SpringConstraint2D.md
+        - 'SpringConstraint3D': manual/classes/nodes/SpringConstraint3D.md
+        - 'StatisticsChart': manual/classes/nodes/StatisticsChart.md
+        - 'StorageFolder': manual/classes/nodes/StorageFolder.md
+        - 'SurfaceAppearance3D': manual/classes/nodes/SurfaceAppearance3D.md
+        - 'SurfaceUI': manual/classes/nodes/SurfaceUI.md
+        - 'TextBox': manual/classes/nodes/TextBox.md
+        - 'TileMap': manual/classes/nodes/TileMap.md
+        - 'Trail3D': manual/classes/nodes/Trail3D.md
+        - 'UICorner': manual/classes/nodes/UICorner.md
+        - 'UINode': manual/classes/nodes/UINode.md
+        - 'UIStroke': manual/classes/nodes/UIStroke.md
+        - 'UIStyler': manual/classes/nodes/UIStyler.md
+        - 'UniversalConstraint3D': manual/classes/nodes/UniversalConstraint3D.md
+        - 'VideoFrame': manual/classes/nodes/VideoFrame.md
+        - 'ViewportFrame': manual/classes/nodes/ViewportFrame.md
+        - 'Webcam': manual/classes/nodes/Webcam.md
+        - 'WeldConstraint2D': manual/classes/nodes/WeldConstraint2D.md
+        - 'WeldConstraint3D': manual/classes/nodes/WeldConstraint3D.md
+        - 'WheelConstraint2D': manual/classes/nodes/WheelConstraint2D.md
+        - 'Window': manual/classes/nodes/Window.md
+        - 'World2D': manual/classes/nodes/World2D.md
+        - 'World3D': manual/classes/nodes/World3D.md
+      - 'Модули API':
+        - 'engine.animation.clips.formats.flipbookXml': manual/classes/api/engine.animation.clips.formats.flipbookXml.md
+        - 'engine.animation.clips.sequence': manual/classes/api/engine.animation.clips.sequence.md
+        - 'engine.animation.values.stepValue': manual/classes/api/engine.animation.values.stepValue.md
+        - 'engine.animation.values.tween': manual/classes/api/engine.animation.values.tween.md
+        - 'engine.audio.muLaw': manual/classes/api/engine.audio.muLaw.md
+        - 'engine.cameras.controller': manual/classes/api/engine.cameras.controller.md
+        - 'engine.core.resources': manual/classes/api/engine.core.resources.md
+        - 'engine.core.util.cleanup': manual/classes/api/engine.core.util.cleanup.md
+        - 'engine.core.util.stateMachine': manual/classes/api/engine.core.util.stateMachine.md
+        - 'engine.core.version': manual/classes/api/engine.core.version.md
+        - 'engine.graphics.geometry.primitives': manual/classes/api/engine.graphics.geometry.primitives.md
+        - 'engine.graphics.quality.profiles': manual/classes/api/engine.graphics.quality.profiles.md
+        - 'engine.import.models': manual/classes/api/engine.import.models.md
+        - 'engine.input.inputMap': manual/classes/api/engine.input.inputMap.md
+        - 'engine.localization': manual/classes/api/engine.localization.md
+        - 'engine.math.affine': manual/classes/api/engine.math.affine.md
+        - 'engine.math.array': manual/classes/api/engine.math.array.md
+        - 'engine.math.cframe': manual/classes/api/engine.math.cframe.md
+        - 'engine.net': manual/classes/api/engine.net.md
+        - 'engine.nodes.core.clone': manual/classes/api/engine.nodes.core.clone.md
+        - 'engine.plugins': manual/classes/api/engine.plugins.md
+        - 'engine.scenes.runtime.host': manual/classes/api/engine.scenes.runtime.host.md
+        - 'engine.scenes.runtime.rootNode': manual/classes/api/engine.scenes.runtime.rootNode.md
+        - 'engine.scenes.runtime.stateSystem': manual/classes/api/engine.scenes.runtime.stateSystem.md
+        - 'engine.scenes.runtime.systems': manual/classes/api/engine.scenes.runtime.systems.md
+        - 'engine.ui.widgets.textFocus': manual/classes/api/engine.ui.widgets.textFocus.md
+        - 'engine.world.simulation.picking': manual/classes/api/engine.world.simulation.picking.md
+        - 'engine.world.world': manual/classes/api/engine.world.world.md
+        - 'katsa.app': manual/classes/api/katsa.app.md
+        - 'katsa.arg': manual/classes/api/katsa.arg.md
+        - 'katsa.event': manual/classes/api/katsa.event.md
+        - 'katsa.filesystem': manual/classes/api/katsa.filesystem.md
+        - 'katsa.gamepad': manual/classes/api/katsa.gamepad.md
+        - 'katsa.graphics': manual/classes/api/katsa.graphics.md
+        - 'katsa.handlers': manual/classes/api/katsa.handlers.md
+        - 'katsa.image': manual/classes/api/katsa.image.md
+        - 'katsa.keyboard': manual/classes/api/katsa.keyboard.md
+        - 'katsa.launchArguments': manual/classes/api/katsa.launchArguments.md
+        - 'katsa.log': manual/classes/api/katsa.log.md
+        - 'katsa.math': manual/classes/api/katsa.math.md
+        - 'katsa': manual/classes/api/katsa.md
+        - 'katsa.mouse': manual/classes/api/katsa.mouse.md
+        - 'katsa.physics': manual/classes/api/katsa.physics.md
+        - 'katsa.platform': manual/classes/api/katsa.platform.md
+        - 'katsa.process': manual/classes/api/katsa.process.md
+        - 'katsa.profiler': manual/classes/api/katsa.profiler.md
+        - 'katsa.projectConfig': manual/classes/api/katsa.projectConfig.md
+        - 'katsa.scene': manual/classes/api/katsa.scene.md
+        - 'katsa.system': manual/classes/api/katsa.system.md
+        - 'katsa.timer': manual/classes/api/katsa.timer.md
+        - 'katsa.window': manual/classes/api/katsa.window.md
   - 'Проект':
     - 'Changelog': changelog.md
     - 'Aliases and legacy fallbacks': aliases.md
