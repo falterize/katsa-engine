@@ -146,6 +146,44 @@
                 "docs/manual/effects/02-ribbons.md",
                 "docs/manual/effects/03-post-processing.md"
             ]
+        },
+        {
+            "title": "Networking",
+            "pages": [
+                "docs/manual/networking/01-server-and-client.md",
+                "docs/manual/networking/02-replication.md",
+                "docs/manual/networking/03-remotes-and-voice.md",
+                "docs/manual/networking/04-hosting-and-testing.md"
+            ]
+        },
+        {
+            "title": "Plugins and tools",
+            "pages": [
+                "docs/manual/plugins-and-tools/01-plugins.md",
+                "docs/manual/plugins-and-tools/02-ui-styler.md",
+                "docs/manual/plugins-and-tools/03-pathfinding.md",
+                "docs/manual/plugins-and-tools/04-developer-tools.md",
+                "docs/manual/plugins-and-tools/05-console-and-logs.md",
+                "docs/manual/plugins-and-tools/06-profiler.md",
+                "docs/manual/plugins-and-tools/07-level-editor.md"
+            ]
+        },
+        {
+            "title": "Platforms and export",
+            "pages": [
+                "docs/manual/platforms/01-running-and-packaging.md",
+                "docs/manual/platforms/02-windows.md",
+                "docs/manual/platforms/03-android.md",
+                "docs/manual/platforms/04-performance.md"
+            ]
+        },
+        {
+            "title": "Engine internals",
+            "pages": [
+                "docs/manual/internals/01-architecture.md",
+                "docs/manual/internals/02-native-layer.md",
+                "docs/manual/internals/03-contributing.md"
+            ]
         }
     ],
     "classes": [

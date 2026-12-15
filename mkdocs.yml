@@ -365,6 +365,28 @@ nav:
       - 'Particles': manual/effects/01-particles.md
       - 'Ribbons': manual/effects/02-ribbons.md
       - 'Post-processing': manual/effects/03-post-processing.md
+    - 'Networking':
+      - 'Server and client': manual/networking/01-server-and-client.md
+      - 'Replication': manual/networking/02-replication.md
+      - 'Remotes and voice': manual/networking/03-remotes-and-voice.md
+      - 'Hosting and testing': manual/networking/04-hosting-and-testing.md
+    - 'Plugins and tools':
+      - 'Plugins': manual/plugins-and-tools/01-plugins.md
+      - 'UI styler': manual/plugins-and-tools/02-ui-styler.md
+      - 'Pathfinding': manual/plugins-and-tools/03-pathfinding.md
+      - 'Developer tools': manual/plugins-and-tools/04-developer-tools.md
+      - 'Console and logs': manual/plugins-and-tools/05-console-and-logs.md
+      - 'Profiler': manual/plugins-and-tools/06-profiler.md
+      - 'Level editor': manual/plugins-and-tools/07-level-editor.md
+    - 'Platforms and export':
+      - 'Running and packaging': manual/platforms/01-running-and-packaging.md
+      - 'Windows and windows': manual/platforms/02-windows.md
+      - 'Android': manual/platforms/03-android.md
+      - 'Performance': manual/platforms/04-performance.md
+    - 'Engine internals':
+      - 'Architecture': manual/internals/01-architecture.md
+      - 'The native layer': manual/internals/02-native-layer.md
+      - 'Contributing': manual/internals/03-contributing.md
     - 'Class reference':
       - 'Node classes':
         - 'Body2D': manual/classes/nodes/Body2D.md

@@ -50,7 +50,7 @@ pages together.
 | 3 | **Your first 2D game and Core concepts** (done) | The 2D tutorial (6) and Core concepts (14) |
 | 4 | **Input, UI, 2D** (done) | Input (4), User interface (12), 2D (6) |
 | 5 | **3D, Physics, Audio, Effects** (done; 3D has 15 pages) | 3D (16), Physics (6), Audio (3), Effects (3) |
-| 6 | **Networking, Plugins and tools, Platforms, Internals** | Networking (4), Plugins and tools (7), Platforms and export (4), Engine internals (3) |
+| 6 | **Networking, Plugins and tools, Platforms, Internals** (done) | Networking (4), Plugins and tools (7), Platforms and export (4), Engine internals (3) |
 | 7 | **Class reference** | All 160 class pages: generated tables, written descriptions and examples, Russian |
 | 8 | **Switch-over** | The old guides and reference pages are removed, the navigation and the home page point to the new set, links and translations are checked, changelog |
 

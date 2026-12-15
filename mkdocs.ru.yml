@@ -368,6 +368,28 @@ nav:
       - 'Частицы': manual/effects/01-particles.md
       - 'Ленты': manual/effects/02-ribbons.md
       - 'Постобработка': manual/effects/03-post-processing.md
+    - 'Сеть':
+      - 'Сервер и клиент': manual/networking/01-server-and-client.md
+      - 'Репликация': manual/networking/02-replication.md
+      - 'Удалённые вызовы и голос': manual/networking/03-remotes-and-voice.md
+      - 'Хостинг и тесты': manual/networking/04-hosting-and-testing.md
+    - 'Плагины и инструменты':
+      - 'Плагины': manual/plugins-and-tools/01-plugins.md
+      - 'UI styler': manual/plugins-and-tools/02-ui-styler.md
+      - 'Поиск пути': manual/plugins-and-tools/03-pathfinding.md
+      - 'Инструменты разработчика': manual/plugins-and-tools/04-developer-tools.md
+      - 'Консоль и журналы': manual/plugins-and-tools/05-console-and-logs.md
+      - 'Профилировщик': manual/plugins-and-tools/06-profiler.md
+      - 'Редактор уровней': manual/plugins-and-tools/07-level-editor.md
+    - 'Платформы и экспорт':
+      - 'Запуск и упаковка': manual/platforms/01-running-and-packaging.md
+      - 'Windows и окна': manual/platforms/02-windows.md
+      - 'Android': manual/platforms/03-android.md
+      - 'Производительность': manual/platforms/04-performance.md
+    - 'Устройство движка':
+      - 'Архитектура': manual/internals/01-architecture.md
+      - 'Нативный слой': manual/internals/02-native-layer.md
+      - 'Участие в разработке': manual/internals/03-contributing.md
     - 'Справочник классов':
       - 'Классы узлов':
         - 'Body2D': manual/classes/nodes/Body2D.md

@@ -1,0 +1,34 @@
+# Android
+
+Building an APK and what is different on a phone.
+
+**You will learn**
+
+- the toolchain,
+- building and installing,
+- what changes on a touch device.
+
+## Toolchain
+
+You need Android SDK 34, NDK r26 or newer, JDK 17 and Gradle. The project in `android/` is prepared by a script:
+
+```text
+python android/prepare.py --game <folder> --abis arm64-v8a
+cd android && ./gradlew assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+`--game` or `--project` names what to bundle; `--abis` picks the processors (`arm64-v8a` for modern phones). Jolt is built for arm64 and arm only, so an x86_64 emulator falls back to the Oimo physics backend.
+
+## On a phone
+
+- Rendering uses a height of 720 pixels (`katsa.renderHeight`) and the screen is scaled, to keep fill rate low. UI is laid out in about 540 units tall, so use `Scale` sizes and `anchorPoint`.
+- Touch is the primary pointer; `pointerId` tells fingers apart. Mouse-style dragging in scroll frames is off by default; touch always swipes ([Scrolling](../user-interface/07-scrolling.md)).
+- The joystick relocates away from scene UI; keep runner touch actions reachable. Hide free-camera controls when there is no 3D camera.
+- Three fingers on the screen open the console.
+- `ffmpeg` video is not available; use formats the platform decodes.
+
+!!! info "Real hardware"
+    The Android package and the macOS build are not yet verified on real hardware in the project's own tests. Treat first runs as tests and report problems with the log from the console.
+
+**Next:** [Performance](04-performance.md).
