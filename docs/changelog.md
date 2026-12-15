@@ -3,6 +3,7 @@
 Per-version notes. Test results and logs for each release live in Git history and tags.
 
 ## v109.3 (documentation switch)
+- **A static `Shader3D` no longer forces a full mesh refresh every frame**: any enabled `Shader3D` used to put the frame cache on its fast path, so every mesh was re-prepared, re-culled and regrouped each frame (`voxelWorld`: 179 chunk meshes, ~16000 batch comparisons, ≈15 ms of Lua per frame in the sandbox). Now only `animated = true` does that; a static shader keeps mesh snapshots and batches (comparisons 0, prepare ≈0.2 ms). Editing a shader node or its layers still refreshes the meshes once. `voxelWorld`: Space jumps and flies again (the key returned before reaching the InputMap).
 - **The new manual replaces the old documentation**: `docs/guides` (94 pages), `docs/book`, `docs/architecture.md` and their Russian copies are removed, with `buildBook.py` and `embedDiagrams.py`. The site navigation and the home page now come from `docs/manual/manual.json` (tabs *Getting started*, *Guides*, *Class reference*, *Project*). Topics that the manual did not yet cover became pages: hot reload, parallel physics, skin limits, the device benchmark and the current limitations. File and comment references to old guide paths point to the manual. `docs/reference` stays as generated data that the reference tests check; it is no longer published.
 
 ## v109.2 (source restructure, breaking)

@@ -97,11 +97,18 @@ function Cache.inspect(renderer, world, camera, time, offscreen)
     if Objects.isObject(world.environment.sky.texture) then
         fastReason = 'External sky texture'
     end
+    -- A static Shader3D (`animated = false`) only changes how meshes are shaded: the meshes keep
+    -- their snapshots and batches, and the frame is still redrawn (see `live` below). Only an
+    -- animated shader can change anything per frame, so only it takes the full-refresh path.
+    local staticShader = false
     if not fastReason or fastReason == 'Animation' or fastReason == 'Physics' then
         for _, shader in ipairs(world.shaderNodes or empty) do
             if shader.enabled ~= false and shader.shaderPath ~= '' then
-                fastReason = 'Custom shader'
-                break
+                if shader.animated then
+                    fastReason = 'Custom shader'
+                    break
+                end
+                staticShader = true
             end
         end
     end
@@ -157,7 +164,7 @@ function Cache.inspect(renderer, world, camera, time, offscreen)
     local phase = katsa.timer.getTime()
     Properties.begin(c)
     c.meshSnapshots = true
-    c.meshesStable = spatial or dynamic
+    c.meshesStable = spatial or dynamic or staticShader
     local sceneChanged = scalar(c.options, 'world', world)
     local casterChanged = sceneChanged
     local cameraChanged = scalar(c.options, 'camera', camera) or motion
@@ -365,9 +372,10 @@ function Cache.inspect(renderer, world, camera, time, offscreen)
         for _, n in ipairs(list) do
             if name == 'shaderNodes' then
                 local changed = node(n)
-                sceneChanged = scalar(c.nodes[n], 'shaderPath', n.shaderPath)
-                    or changed
-                    or sceneChanged
+                local pathChanged = scalar(c.nodes[n], 'shaderPath', n.shaderPath)
+                sceneChanged = pathChanged or changed or sceneChanged
+                -- A shader edit changes how meshes resolve their material: refresh them once.
+                resetMeshes = pathChanged or changed or listChanged or resetMeshes
                 if n.enabled ~= false and n.shaderPath ~= '' then
                     live('Custom shader')
                 end
@@ -402,13 +410,15 @@ function Cache.inspect(renderer, world, camera, time, offscreen)
     sceneChanged = settings(c.settings.gizmos, world.environment.debug.gizmos) or sceneChanged
     sceneChanged = fields(c.options, world.environment, environmentScalars, environmentVectors)
         or sceneChanged
+    local shaderLayersChanged = scalar(c.options, 'shaderRevision', world.shaderLayers.revision)
+    resetMeshes = shaderLayersChanged or resetMeshes
     local refreshMeshes = scalar(c.options, 'materialViewer', camera.layerGroup)
     refreshMeshes = scalar(c.options, 'materialCamera', camera) or refreshMeshes
     refreshMeshes = scalar(c.options, 'groupRevision', world.layerGroups.revision)
         or refreshMeshes
         or resetMeshes
     sceneChanged = refreshMeshes or sceneChanged
-    sceneChanged = scalar(c.options, 'shaderRevision', world.shaderLayers.revision) or sceneChanged
+    sceneChanged = shaderLayersChanged or sceneChanged
     refreshMeshes = scalar(c.options, 'invalidate', renderer._renderInvalidationRevision)
         or refreshMeshes
     refreshMeshes = scalar(c.options, 'worldInvalidate', world._renderInvalidationRevision)

@@ -36,7 +36,7 @@ world:create('Shader3D', {
 }, mesh)
 ```
 
-A `Shader3D` is a Folder with a material modifier. Parent it to a mesh (it affects that subtree) or to the world (every 3D object). It exists only in 3D: for the interface use `Shader2D`. `animated = true` redraws every frame, as `TIME` changes; leave it off for a static effect.
+A `Shader3D` is a Folder with a material modifier. Parent it to a mesh (it affects that subtree) or to the world (every 3D object). It exists only in 3D: for the interface use `Shader2D`. `animated = true` redraws every frame, as `TIME` changes; leave it off for a static effect. A static shader costs almost nothing per frame, an animated one makes the renderer refresh every mesh every frame, so use it only when the effect needs `TIME`.
 
 ## Entry functions
 

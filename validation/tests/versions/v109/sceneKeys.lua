@@ -25,6 +25,22 @@ function Module.run(self)
     )
     scene:keyreleased('w')
     scene:keyreleased('d')
+    for _ = 1, 600 do
+        scene:update(1 / 60, 1 / 60)
+    end
+    local startY = walker.y
+    scene:keypressed('space')
+    map:update()
+    scene:update(1 / 60, 1 / 60)
+    self:check(walker.jump == true, 'Holding space sets the walker jump flag through the action')
+    for _ = 1, 10 do
+        scene:update(1 / 60, 1 / 60)
+    end
+    self:check(
+        (walker.y) > startY + 0.5,
+        'Pressing space lifts a standing player'
+    )
+    scene:keyreleased('space')
     scene:release()
 end
 
