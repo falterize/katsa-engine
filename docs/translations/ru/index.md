@@ -95,7 +95,7 @@ manager:pop()                      -- back to the scene below
 
 ## Обзор документации
 
-### Начало работы
+### Первые шаги
 
 <div class="grid cards" markdown>
 

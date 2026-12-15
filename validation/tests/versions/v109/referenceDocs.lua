@@ -69,6 +69,7 @@ end
 
 function Module.run(self)
     require('validation.tests.versions.v109.docsCode').run(self)
+    require('validation.tests.versions.v109.tutorialDocs').run(self)
     local missingSignals = signalProblems()
     self:check(
         #missingSignals == 0,

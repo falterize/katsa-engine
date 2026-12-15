@@ -9,9 +9,12 @@ from pathlib import Path
 import argparse
 import re
 import shutil
+import sys
 import tempfile
 
 import sceneTemplate
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'build'))
+import restoreEmptyDirs  # noqa: E402
 
 
 def create(source: Path, target: Path, name: str, identity: str | None = None,
@@ -34,7 +37,7 @@ def create(source: Path, target: Path, name: str, identity: str | None = None,
         sceneTemplate.install(starter, stage / 'game/scenes', 'start')
         if bundle_engine:
             for directory in (
-                'source/engine', 'vendor', 'assets/shaders',
+                'source/engine', 'source/katsa', 'vendor', 'assets/shaders',
                 'assets/textures/engine', 'assets/fonts/engine', 'tools/run',
                 'tools/build',
             ):
@@ -44,6 +47,11 @@ def create(source: Path, target: Path, name: str, identity: str | None = None,
                 shutil.copy2(source / name_on_disk, stage / name_on_disk)
             (stage / 'docs').mkdir(exist_ok=True)
             shutil.copy2(source / 'docs/AGENTS.md', stage / 'docs/AGENTS.md')
+            # The packager recreates the project's intentionally empty folders from this list.
+            (stage / 'tools/project').mkdir(parents=True, exist_ok=True)
+            for category in ('models', 'textures', 'audio', 'shaders', 'fonts'):
+                (stage / 'assets' / category).mkdir(parents=True, exist_ok=True)
+            restoreEmptyDirs.update(stage, stage / 'tools/project/emptyDirectories.txt')
         else:
             # A project the engine checkout opens; main.lua belongs to the bundled form only.
             (stage / 'main.lua').unlink()

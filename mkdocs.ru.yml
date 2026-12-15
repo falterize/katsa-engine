@@ -103,7 +103,7 @@ extra:
       lang: ru
 nav:
   - 'Главная': index.md
-  - 'Начало работы':
+  - 'Первые шаги':
     - 'Первые шаги':
       - 'Проекты и сцены': book/projects.md
       - 'conf.lua': book/conf.md
@@ -272,6 +272,24 @@ nav:
   - 'Руководство (новое)':
     - 'Введение':
       - 'Руководство по Katsa': manual/index.md
+      - 'О Katsa': manual/introduction/about.md
+      - 'Что умеет Katsa': manual/introduction/features.md
+      - 'Платформы': manual/introduction/platforms.md
+      - 'Слова этого руководства': manual/introduction/glossary.md
+    - 'Первые шаги':
+      - 'Установка и запуск': manual/getting-started/install.md
+      - 'Файлы вашего проекта': manual/getting-started/project-layout.md
+      - 'Инструменты в работе': manual/getting-started/tools.md
+    - 'Ваша первая 3D-игра':
+      - 'Ваша первая 3D-игра: создаём проект': manual/tutorials/first-3d-game/01-create-the-project.md
+      - 'Ваша первая 3D-игра: как устроен проект': manual/tutorials/first-3d-game/02-how-the-project-works.md
+      - 'Ваша первая 3D-игра: строим уровень': manual/tutorials/first-3d-game/03-build-the-level.md
+      - 'Ваша первая 3D-игра: игрок': manual/tutorials/first-3d-game/04-the-player.md
+      - 'Ваша первая 3D-игра: монеты': manual/tutorials/first-3d-game/05-coins.md
+      - 'Ваша первая 3D-игра: текст на экране': manual/tutorials/first-3d-game/06-the-screen-text.md
+      - 'Ваша первая 3D-игра: победа, перезапуск и сохранение': manual/tutorials/first-3d-game/07-win-restart-save.md
+      - 'Ваша первая 3D-игра: шлифовка': manual/tutorials/first-3d-game/08-polish.md
+      - 'Ваша первая 3D-игра: поделитесь игрой': manual/tutorials/first-3d-game/09-share-your-game.md
     - 'Справочник классов':
       - 'Классы узлов':
         - 'Body3D': manual/classes/nodes/Body3D.md

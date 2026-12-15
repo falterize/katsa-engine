@@ -5,7 +5,7 @@
   "This page is not translated yet, so the English text is shown.": "Эта страница ещё не переведена, поэтому показан английский текст.",
   "Home": "Главная",
   "Project": "Проект",
-  "Getting started": "Начало работы",
+  "Getting started": "Первые шаги",
   "Engine guides": "Руководства",
   "Reference": "Справочник",
   "First steps": "Первые шаги",
@@ -81,5 +81,6 @@
   "Introduction": "Введение",
   "Class reference": "Справочник классов",
   "Node classes": "Классы узлов",
-  "API modules": "Модули API"
+  "API modules": "Модули API",
+  "Your first 3D game": "Ваша первая 3D-игра"
 }

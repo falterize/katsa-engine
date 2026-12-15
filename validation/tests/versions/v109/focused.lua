@@ -78,6 +78,7 @@ function Tests:draw()
     require('validation.tests.versions.v109.classNames').run(self)
     require('validation.tests.versions.v109.services').run(self)
     require('validation.tests.versions.v109.loadSpeed').run(self)
+    require('validation.tests.versions.v109.tutorialDocs').smoke(self, false)
     print('PASSED ' .. self.count .. ' v109 focused checks')
     katsa.event.quit()
 end

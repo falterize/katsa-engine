@@ -9,6 +9,10 @@ local entries = {
         module = 'validation.tests.versions.v109.referenceOnly',
         mode = 'default',
     },
+    ['--test-v109.tutorial'] = {
+        module = 'validation.tests.versions.v109.tutorialOnly',
+        mode = 'default',
+    },
     ['--test-v109.cars.stale'] = {
         module = 'validation.tests.versions.v109.carsStale',
         mode = 'default',

@@ -45,8 +45,8 @@ pages together.
 
 | # | Stage | Result |
 | --- | --- | --- |
-| 1 | **Foundation** | This plan, the style guide, the section skeleton, the "Manual (new)" site tab, the class-page generator with three finished sample pages |
-| 2 | **Introduction and Your first 3D game** | Introduction (4) and Getting started (3 + the 3D tutorial, 9 pages); every tutorial step is a tested example |
+| 1 | **Foundation** (done) | This plan, the style guide, the section skeleton, the "Manual (new)" site tab, the class-page generator with three finished sample pages |
+| 2 | **Introduction and Your first 3D game** (done) | Introduction (4) and Getting started (3 + the 3D tutorial, 9 pages); every tutorial step is a tested example |
 | 3 | **Your first 2D game and Core concepts** | The 2D tutorial (6) and Core concepts (14) |
 | 4 | **Input, UI, 2D** | Input (4), User interface (12), 2D (6) |
 | 5 | **3D, Physics, Audio, Effects** | 3D (16), Physics (6), Audio (3), Effects (3) |

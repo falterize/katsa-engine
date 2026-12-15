@@ -269,6 +269,24 @@ nav:
   - 'Manual (new)':
     - 'Introduction':
       - 'The Katsa manual': manual/index.md
+      - 'About Katsa': manual/introduction/about.md
+      - 'What Katsa can do': manual/introduction/features.md
+      - 'Platforms': manual/introduction/platforms.md
+      - 'Words used in this manual': manual/introduction/glossary.md
+    - 'Getting started':
+      - 'Install and run': manual/getting-started/install.md
+      - 'Your project''s files': manual/getting-started/project-layout.md
+      - 'The tools while you work': manual/getting-started/tools.md
+    - 'Your first 3D game':
+      - 'Your first 3D game: create the project': manual/tutorials/first-3d-game/01-create-the-project.md
+      - 'Your first 3D game: how the project works': manual/tutorials/first-3d-game/02-how-the-project-works.md
+      - 'Your first 3D game: build the level': manual/tutorials/first-3d-game/03-build-the-level.md
+      - 'Your first 3D game: the player': manual/tutorials/first-3d-game/04-the-player.md
+      - 'Your first 3D game: coins': manual/tutorials/first-3d-game/05-coins.md
+      - 'Your first 3D game: the screen text': manual/tutorials/first-3d-game/06-the-screen-text.md
+      - 'Your first 3D game: winning, restarting and saving': manual/tutorials/first-3d-game/07-win-restart-save.md
+      - 'Your first 3D game: polish': manual/tutorials/first-3d-game/08-polish.md
+      - 'Your first 3D game: share your game': manual/tutorials/first-3d-game/09-share-your-game.md
     - 'Class reference':
       - 'Node classes':
         - 'Body3D': manual/classes/nodes/Body3D.md

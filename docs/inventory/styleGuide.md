@@ -47,4 +47,6 @@ what is inside.
 ## Russian
 
 The Russian page has the same path under `docs/translations/ru/manual/`, the same headings in the
-same order, the same code (comments translated), the same links. Technical names are not translated.
+same order, the same links and the same code. In `-- example` blocks the comments are translated;
+project files of a tutorial (`lua title="path"` blocks) are identical in both languages, and the
+test compares them. Technical names are not translated.

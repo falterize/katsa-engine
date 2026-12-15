@@ -1,10 +1,47 @@
 {
   "title": "Manual (new)",
   "sections": [
-    { "title": "Introduction", "pages": ["docs/manual/index.md"] }
+    {
+      "title": "Introduction",
+      "pages": [
+        "docs/manual/index.md",
+        "docs/manual/introduction/about.md",
+        "docs/manual/introduction/features.md",
+        "docs/manual/introduction/platforms.md",
+        "docs/manual/introduction/glossary.md"
+      ]
+    },
+    {
+      "title": "Getting started",
+      "pages": [
+        "docs/manual/getting-started/install.md",
+        "docs/manual/getting-started/project-layout.md",
+        "docs/manual/getting-started/tools.md"
+      ]
+    },
+    {
+      "title": "Your first 3D game",
+      "pages": [
+        "docs/manual/tutorials/first-3d-game/01-create-the-project.md",
+        "docs/manual/tutorials/first-3d-game/02-how-the-project-works.md",
+        "docs/manual/tutorials/first-3d-game/03-build-the-level.md",
+        "docs/manual/tutorials/first-3d-game/04-the-player.md",
+        "docs/manual/tutorials/first-3d-game/05-coins.md",
+        "docs/manual/tutorials/first-3d-game/06-the-screen-text.md",
+        "docs/manual/tutorials/first-3d-game/07-win-restart-save.md",
+        "docs/manual/tutorials/first-3d-game/08-polish.md",
+        "docs/manual/tutorials/first-3d-game/09-share-your-game.md"
+      ]
+    }
   ],
   "classes": [
-    { "title": "Node classes", "folder": "docs/manual/classes/nodes" },
-    { "title": "API modules", "folder": "docs/manual/classes/api" }
+    {
+      "title": "Node classes",
+      "folder": "docs/manual/classes/nodes"
+    },
+    {
+      "title": "API modules",
+      "folder": "docs/manual/classes/api"
+    }
   ]
 }

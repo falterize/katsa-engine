@@ -17,6 +17,10 @@ until it is complete; then it replaces them.
 
 ## What exists now
 
+Stages 1 and 2 are written: the **Introduction**, **Getting started** and the tutorial
+[Your first 3D game](tutorials/first-3d-game/01-create-the-project.md) (nine pages; each step is started by
+the tests). The other sections follow in the stages listed in the plan.
+
 The class reference pages are generated from the engine and their descriptions are written by hand.
 Three pages are finished as a model of the format: [Mesh3D](classes/nodes/Mesh3D.md),
 [Body3D](classes/nodes/Body3D.md) and [Camera3D](classes/nodes/Camera3D.md). The plan and the
