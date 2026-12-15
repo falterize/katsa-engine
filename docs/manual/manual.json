@@ -62,6 +62,43 @@
                 "docs/manual/core-concepts/13-time-and-pausing.md",
                 "docs/manual/core-concepts/14-errors-and-debugging.md"
             ]
+        },
+        {
+            "title": "Input",
+            "pages": [
+                "docs/manual/input/01-actions.md",
+                "docs/manual/input/02-devices.md",
+                "docs/manual/input/03-pointers-and-picking.md",
+                "docs/manual/input/04-text-input.md"
+            ]
+        },
+        {
+            "title": "User interface",
+            "pages": [
+                "docs/manual/user-interface/01-layout.md",
+                "docs/manual/user-interface/02-frames-and-containers.md",
+                "docs/manual/user-interface/03-labels-and-text.md",
+                "docs/manual/user-interface/04-images.md",
+                "docs/manual/user-interface/05-buttons-and-pointer-events.md",
+                "docs/manual/user-interface/06-sliders.md",
+                "docs/manual/user-interface/07-scrolling.md",
+                "docs/manual/user-interface/08-styling.md",
+                "docs/manual/user-interface/09-world-space-ui.md",
+                "docs/manual/user-interface/10-viewport-frames.md",
+                "docs/manual/user-interface/11-video.md",
+                "docs/manual/user-interface/12-a-menu-screen.md"
+            ]
+        },
+        {
+            "title": "2D",
+            "pages": [
+                "docs/manual/2d/01-camera-2d.md",
+                "docs/manual/2d/02-sprites-and-atlases.md",
+                "docs/manual/2d/03-tile-maps.md",
+                "docs/manual/2d/04-physics-2d.md",
+                "docs/manual/2d/05-joints.md",
+                "docs/manual/2d/06-2d-effects.md"
+            ]
         }
     ],
     "classes": [

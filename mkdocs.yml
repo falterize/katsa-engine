@@ -309,6 +309,31 @@ nav:
       - 'Localization': manual/core-concepts/12-localization.md
       - 'Time and pausing': manual/core-concepts/13-time-and-pausing.md
       - 'Errors and debugging': manual/core-concepts/14-errors-and-debugging.md
+    - 'Input':
+      - 'Actions': manual/input/01-actions.md
+      - 'Devices': manual/input/02-devices.md
+      - 'Pointers and picking': manual/input/03-pointers-and-picking.md
+      - 'Text input': manual/input/04-text-input.md
+    - 'User interface':
+      - 'Layout': manual/user-interface/01-layout.md
+      - 'Frames and containers': manual/user-interface/02-frames-and-containers.md
+      - 'Labels and text': manual/user-interface/03-labels-and-text.md
+      - 'Images': manual/user-interface/04-images.md
+      - 'Buttons and pointer events': manual/user-interface/05-buttons-and-pointer-events.md
+      - 'Sliders': manual/user-interface/06-sliders.md
+      - 'Scrolling': manual/user-interface/07-scrolling.md
+      - 'Styling': manual/user-interface/08-styling.md
+      - 'World-space UI': manual/user-interface/09-world-space-ui.md
+      - 'Viewport frames': manual/user-interface/10-viewport-frames.md
+      - 'Video': manual/user-interface/11-video.md
+      - 'A menu screen': manual/user-interface/12-a-menu-screen.md
+    - '2D':
+      - 'Camera2D': manual/2d/01-camera-2d.md
+      - 'Sprites and atlases': manual/2d/02-sprites-and-atlases.md
+      - 'Tile maps': manual/2d/03-tile-maps.md
+      - '2D physics': manual/2d/04-physics-2d.md
+      - 'Joints': manual/2d/05-joints.md
+      - '2D effects': manual/2d/06-2d-effects.md
     - 'Class reference':
       - 'Node classes':
         - 'Body2D': manual/classes/nodes/Body2D.md

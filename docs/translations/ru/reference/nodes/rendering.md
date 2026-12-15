@@ -42,15 +42,15 @@ UI-поверхность в 3D-пространстве, поворачиваю
 
 Методы:
 
-- `BillboardUI:extentDimensions()`
-- `BillboardUI:getWorldMatrix()` — Возвращает мировую трансформацию как матрицу 4x4 по строкам, с переносом в элементах 4, 8 и 12.
-- `BillboardUI:hit(world, camera, x, y)`
-- `BillboardUI:localPoint(x, y)`
-- `BillboardUI:refresh()`
-- `BillboardUI:resolveCanvas(camera)`
-- `BillboardUI:resolvedSize(camera)`
-- `BillboardUI:setAdornee(reference)`
-- `BillboardUI:update(world, camera)`
+- `BillboardUI:extentDimensions()` — Возвращает ширину, высоту и глубину опоры, к которой прикреплена панель.
+- `BillboardUI:getWorldMatrix()` — Возвращает мировую матрицу панели; пересчитывается только при изменении входных данных.
+- `BillboardUI:hit(world, camera, x, y)` — Возвращает виджет под точкой экрана или nil, если по панели не попали.
+- `BillboardUI:localPoint(x, y)` — Переводит точку экрана в точку на холсте панели и возвращает расстояние луча.
+- `BillboardUI:refresh()` — Пересоздаёт текстуру холста, когда изменились его размер или фильтр.
+- `BillboardUI:resolveCanvas(camera)` — Вычисляет логический размер холста в пикселях с учётом бюджета текстур.
+- `BillboardUI:resolvedSize(camera)` — Возвращает размер панели в единицах её sizeMode.
+- `BillboardUI:setAdornee(reference)` — Прикрепляет панель к Node3D (или открепляет при nil).
+- `BillboardUI:update(world, camera)` — Проверяет панель и проецирует её на экран для заданной камеры.
 
 ### Decal3D
 

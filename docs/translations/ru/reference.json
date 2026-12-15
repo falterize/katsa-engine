@@ -2124,5 +2124,14 @@
  "Presses and releases the node at once, like a tap: node:tap(). Connected click handlers run.": "Сразу нажимает и отпускает узел, как касание: node:tap(). Подключённые обработчики click срабатывают.",
  "Pointer verbs for code, the same as Button3D: the node gets the events a touch at its centre would give (`press`, `release`, and `click` when released over the node). `id` names the pointer ('code' by default). They go straight to this node, whatever covers it; use `input:tap(x, y)` for a touch that respects what is on top.": "Глаголы указателя для кода, те же, что у Button3D: узел получает события, которые дало бы касание в его центре (`press`, `release` и `click`, если отпущено над узлом). `id` называет указатель (по умолчанию 'code'). Они идут прямо в этот узел, что бы его ни перекрывало; для касания с учётом того, что сверху, используйте `input:tap(x, y)`.",
  "Off here or on any ancestor: no new particles; disabledBehavior decides whether the living ones finish or are cleared.": "Выключено здесь или у любого предка: новых частиц нет; disabledBehavior решает, доживают ли живые частицы или очищаются.",
- "Suspend input and material time in this UI branch; modifiers stop applying. BillboardUI retains its last canvas. Visible content remains displayed.": "Приостановить ввод и время материала в этой ветке интерфейса; модификаторы перестают применяться. BillboardUI сохраняет последний холст. Видимое содержимое остаётся на экране."
+ "Suspend input and material time in this UI branch; modifiers stop applying. BillboardUI retains its last canvas. Visible content remains displayed.": "Приостановить ввод и время материала в этой ветке интерфейса; модификаторы перестают применяться. BillboardUI сохраняет последний холст. Видимое содержимое остаётся на экране.",
+ "Returns the width, height and depth of the support the panel is attached to.": "Возвращает ширину, высоту и глубину опоры, к которой прикреплена панель.",
+ "Returns the world matrix of the panel, rebuilt only when its inputs changed.": "Возвращает мировую матрицу панели; пересчитывается только при изменении входных данных.",
+ "Returns the widget under a screen point, or nil when the panel is not hit.": "Возвращает виджет под точкой экрана или nil, если по панели не попали.",
+ "Converts a screen point to a point on the panel's canvas, plus the ray distance.": "Переводит точку экрана в точку на холсте панели и возвращает расстояние луча.",
+ "Rebuilds the canvas texture when its resolved size or filter changed.": "Пересоздаёт текстуру холста, когда изменились его размер или фильтр.",
+ "Resolves the logical canvas size in pixels, limited by the texture budget.": "Вычисляет логический размер холста в пикселях с учётом бюджета текстур.",
+ "Returns the panel size in the units of its sizeMode.": "Возвращает размер панели в единицах её sizeMode.",
+ "Attaches the panel to a Node3D (or detaches it with nil).": "Прикрепляет панель к Node3D (или открепляет при nil).",
+ "Validates the panel and projects it to the screen for the given camera.": "Проверяет панель и проецирует её на экран для заданной камеры."
 }

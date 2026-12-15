@@ -125,7 +125,7 @@ manager:pop()                      -- back to the scene below
 
 <div class="grid cards" markdown>
 
--   :material-view-dashboard: **Интерфейс**
+-   :material-view-dashboard: **Пользовательский интерфейс**
 
     ---
 

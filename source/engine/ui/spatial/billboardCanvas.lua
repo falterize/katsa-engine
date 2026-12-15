@@ -3,6 +3,7 @@ local ContentBounds = require('./contentBounds')
 local BillboardCanvas = {}
 
 function BillboardCanvas.install(BillboardUI)
+    -- Resolves the logical canvas size in pixels, limited by the texture budget.
     function BillboardUI:resolveCanvas(camera)
         self._camera = camera or self._camera
         local w, h = self:resolvedSize(self._camera)
@@ -22,6 +23,7 @@ function BillboardCanvas.install(BillboardUI)
         self.resolvedCanvasSize[1], self.resolvedCanvasSize[2] = cw, ch
     end
 
+    -- Returns the panel size in the units of its sizeMode.
     function BillboardUI:resolvedSize(camera)
         local rw, rh = camera and camera.width or 1280, camera and camera.height or 720
         if self.sizeMode == 'World3D' then
@@ -39,6 +41,7 @@ function BillboardCanvas.install(BillboardUI)
         )
     end
 
+    -- Returns the width, height and depth of the support the panel is attached to.
     function BillboardUI:extentDimensions()
         local support = require('source.engine.world.rendering.surfaces.support').resolve(self)
         local d = self.supportSize
@@ -52,6 +55,7 @@ function BillboardCanvas.install(BillboardUI)
         return d[1], d[2], d[3]
     end
 
+    -- Rebuilds the canvas texture when its resolved size or filter changed.
     function BillboardUI:refresh()
         local filter = require('source.engine.components.media.image').pixelate(
             self,

@@ -5,6 +5,7 @@ local Validate = require('../../core.util.validate')
 local BillboardProjection = {}
 
 function BillboardProjection.install(BillboardUI)
+    -- Validates the panel and projects it to the screen for the given camera.
     function BillboardUI:update(world, camera)
         assert(self.scale == nil, 'World3D UI uses Size rather than scale')
         for _, key in ipairs({

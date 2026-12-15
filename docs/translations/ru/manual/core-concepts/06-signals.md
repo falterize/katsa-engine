@@ -46,9 +46,9 @@ body.triggerEnter:connect(function(other)
 end)
 ```
 
-Другие сигналы, которые вам встретятся: `triggerExit`, `destroying`, сигналы указателя у узлов интерфейса (`pointerDown`, `pointerUp`, `tap`) и сигналы `Window`. Их имена — на страницах классов. Динамические имена закрывают два помощника: `node:getAttributeSignal(name)` и `node:getPropertySignal(key)`.
+Другие сигналы, которые вам встретятся: `triggerExit`, `destroying`, сигналы указателя у узлов интерфейса (`press`, `release`, `click`, `enter`, `leave`) и сигналы `Window`. Их имена — на страницах классов. Динамические имена закрывают два помощника: `node:getAttributeSignal(name)` и `node:getPropertySignal(key)`.
 
-Имя сигнала никогда не совпадает с именем метода или свойства класса. Поэтому события указателя называются `pointerDown` и `tap`, а не `click`.
+Имя сигнала никогда не совпадает с именем метода или свойства класса. Поэтому сигнал называется `click`, а вызов, который запускает его из кода, — `node:tap()`.
 
 ## Уборка
 

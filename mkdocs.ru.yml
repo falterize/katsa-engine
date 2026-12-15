@@ -129,7 +129,7 @@ nav:
       - 'Данные сохранений': guides/development/saveData.md
       - 'Локализация': guides/development/localization.md
   - 'Руководства':
-    - 'Интерфейс':
+    - 'Пользовательский интерфейс':
       - 'Раскладка и изображения':
         - 'Адаптивный UI': guides/ui/uiLayout.md
         - 'Общий компонент изображений и разрешение вьюпорта': guides/ui/images.md
@@ -312,6 +312,31 @@ nav:
       - 'Локализация': manual/core-concepts/12-localization.md
       - 'Время и пауза': manual/core-concepts/13-time-and-pausing.md
       - 'Ошибки и отладка': manual/core-concepts/14-errors-and-debugging.md
+    - 'Ввод':
+      - 'Действия': manual/input/01-actions.md
+      - 'Устройства': manual/input/02-devices.md
+      - 'Указатели и выбор': manual/input/03-pointers-and-picking.md
+      - 'Ввод текста': manual/input/04-text-input.md
+    - 'Пользовательский интерфейс':
+      - 'Раскладка': manual/user-interface/01-layout.md
+      - 'Рамки и контейнеры': manual/user-interface/02-frames-and-containers.md
+      - 'Надписи и текст': manual/user-interface/03-labels-and-text.md
+      - 'Изображения': manual/user-interface/04-images.md
+      - 'Кнопки и события указателя': manual/user-interface/05-buttons-and-pointer-events.md
+      - 'Ползунки': manual/user-interface/06-sliders.md
+      - 'Прокрутка': manual/user-interface/07-scrolling.md
+      - 'Стили': manual/user-interface/08-styling.md
+      - 'Интерфейс в мире': manual/user-interface/09-world-space-ui.md
+      - 'Окна просмотра': manual/user-interface/10-viewport-frames.md
+      - 'Видео': manual/user-interface/11-video.md
+      - 'Экран меню': manual/user-interface/12-a-menu-screen.md
+    - '2D':
+      - 'Camera2D': manual/2d/01-camera-2d.md
+      - 'Спрайты и атласы': manual/2d/02-sprites-and-atlases.md
+      - 'Карты тайлов': manual/2d/03-tile-maps.md
+      - '2D-физика': manual/2d/04-physics-2d.md
+      - 'Соединения': manual/2d/05-joints.md
+      - '2D-эффекты': manual/2d/06-2d-effects.md
     - 'Справочник классов':
       - 'Классы узлов':
         - 'Body2D': manual/classes/nodes/Body2D.md

@@ -42,15 +42,15 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 
 Methods:
 
-- `BillboardUI:extentDimensions()`
-- `BillboardUI:getWorldMatrix()` — Returns the world transform as a 4x4 row-major matrix, with the translation in elements 4, 8 and 12.
-- `BillboardUI:hit(world, camera, x, y)`
-- `BillboardUI:localPoint(x, y)`
-- `BillboardUI:refresh()`
-- `BillboardUI:resolveCanvas(camera)`
-- `BillboardUI:resolvedSize(camera)`
-- `BillboardUI:setAdornee(reference)`
-- `BillboardUI:update(world, camera)`
+- `BillboardUI:extentDimensions()` — Returns the width, height and depth of the support the panel is attached to.
+- `BillboardUI:getWorldMatrix()` — Returns the world matrix of the panel, rebuilt only when its inputs changed.
+- `BillboardUI:hit(world, camera, x, y)` — Returns the widget under a screen point, or nil when the panel is not hit.
+- `BillboardUI:localPoint(x, y)` — Converts a screen point to a point on the panel's canvas, plus the ray distance.
+- `BillboardUI:refresh()` — Rebuilds the canvas texture when its resolved size or filter changed.
+- `BillboardUI:resolveCanvas(camera)` — Resolves the logical canvas size in pixels, limited by the texture budget.
+- `BillboardUI:resolvedSize(camera)` — Returns the panel size in the units of its sizeMode.
+- `BillboardUI:setAdornee(reference)` — Attaches the panel to a Node3D (or detaches it with nil).
+- `BillboardUI:update(world, camera)` — Validates the panel and projects it to the screen for the given camera.
 
 ### Decal3D
 

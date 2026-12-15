@@ -4,6 +4,7 @@ local Node = require('../../nodes')
 local BillboardPicking = {}
 
 function BillboardPicking.install(BillboardUI)
+    -- Converts a screen point to a point on the panel's canvas, plus the ray distance.
     function BillboardUI:localPoint(x, y)
         local bx, by, t =
             require('source.engine.world.rendering.surfaces.faces').point(self, self._camera, x, y)
@@ -15,6 +16,7 @@ function BillboardPicking.install(BillboardUI)
         return b[1] + bx / c[1] * (b[3] - b[1]), b[2] + by / c[2] * (b[4] - b[2]), t
     end
 
+    -- Returns the widget under a screen point, or nil when the panel is not hit.
     function BillboardUI:hit(world, camera, x, y)
         if
             not self.enabled
@@ -35,6 +37,7 @@ function BillboardPicking.install(BillboardUI)
         return self.ui:hit(bx, by)
     end
 
+    -- Returns the world matrix of the panel, rebuilt only when its inputs changed.
     function BillboardUI:getWorldMatrix()
         if self:isA('SurfaceUI') then
             return Node.getClass('Node3D').getWorldMatrix(self)
@@ -66,6 +69,7 @@ function BillboardPicking.install(BillboardUI)
         return self._transform
     end
 
+    -- Attaches the panel to a Node3D (or detaches it with nil).
     function BillboardUI:setAdornee(reference)
         return require('source.engine.world.rendering.surfaces.support').set(self, reference)
     end

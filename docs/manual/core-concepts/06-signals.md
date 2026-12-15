@@ -46,9 +46,9 @@ body.triggerEnter:connect(function(other)
 end)
 ```
 
-Other signals you will meet: `triggerExit`, `destroying`, the pointer signals of UI nodes (`pointerDown`, `pointerUp`, `tap`), and the signals of `Window`. Their names are in the class pages. Two helpers cover dynamic names: `node:getAttributeSignal(name)` and `node:getPropertySignal(key)`.
+Other signals you will meet: `triggerExit`, `destroying`, the pointer signals of UI nodes (`press`, `release`, `click`, `enter`, `leave`), and the signals of `Window`. Their names are in the class pages. Two helpers cover dynamic names: `node:getAttributeSignal(name)` and `node:getPropertySignal(key)`.
 
-A signal never has the same name as a method or a property of its class. That is why the pointer events are `pointerDown` and `tap`, not `click`.
+A signal never has the same name as a method or a property of its class. That is why the signal is `click` and the call that fires it from code is `node:tap()`.
 
 ## Cleaning up
 
