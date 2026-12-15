@@ -10,7 +10,7 @@ How to split a game into files, and how to share a class between them without wr
 
 ## Modules
 
-A file in `scripts/` returns a table. Another file loads it with `context:require`:
+A file in `scripts/` returns a table. Another file loads it with `require('scene.…')`, where `scene.` stands for the scene's folder:
 
 ```lua
 -- fragment
@@ -27,7 +27,7 @@ return Coins
 ```lua
 -- fragment
 -- scripts/game.lua
-local coins = context:require('scripts.coins').create(world, COINS)
+local coins = require('scene.scripts.coins').create(world, COINS)
 ```
 
 Group scripts by responsibility (`builders`, `behaviors`, `ui`, `data`), one file for one idea. The scene's `main.lua` stays a list of three hooks.

@@ -45,11 +45,11 @@ return Scene
 
 ## Загрузка своих файлов
 
-`context` принадлежит сцене. `context:require('scripts.level')` загружает `scripts/level.lua` этой сцены, и тот файл тоже может вызывать `context:require`. Модуль загружается один раз и кэшируется.
+`require('scene.scripts.level')` загружает `scripts/level.lua` этой сцены: префикс `scene.` означает «из папки этой сцены», в `main.lua` и в каждом файле, который грузит сцена. Модуль загружается один раз и кэшируется. `require('scripts.level')` без префикса ищет в движке, а не в вашей сцене. `context:require('scripts.level')` делает то же, что запись с префиксом, и нужен коду, у которого `context` под рукой; `scene://` — только для путей к ассетам, например картинкам и моделям.
 
 ```lua
 -- fragment
-local Level = context:require('scripts.level')
+local Level = require('scene.scripts.level')
 Level.build(world)
 ```
 

@@ -45,11 +45,11 @@ return Scene
 
 ## Loading your own files
 
-`context` belongs to the scene. `context:require('scripts.level')` loads `scripts/level.lua` of this scene, and the file may call `context:require` again. A module is loaded once and cached.
+`require('scene.scripts.level')` loads `scripts/level.lua` of this scene: the prefix `scene.` means "from the folder of this scene", in `main.lua` and in every file the scene loads. A module is loaded once and cached. `require('scripts.level')` without the prefix looks in the engine, not in your scene. `context:require('scripts.level')` does the same as the prefixed form and is there for code that has the `context` at hand; `scene://` is only for asset paths such as images and models.
 
 ```lua
 -- fragment
-local Level = context:require('scripts.level')
+local Level = require('scene.scripts.level')
 Level.build(world)
 ```
 

@@ -45,7 +45,7 @@ return {
 local Scene = {}
 
 function Scene.create(scene, context)
-    return context:require('scripts.game').create(scene, context)
+    return require('scene.scripts.game').create(scene, context)
 end
 
 function Scene.update(game, dt)
@@ -59,7 +59,7 @@ end
 return Scene
 ```
 
-- `create(scene, context)` вызывается один раз. `scene` — запущенная сцена (узлы, ввод, время, сохранение); `context` загружает файлы самой сцены: `context:require('scripts.game')` — это файл `scripts/game.lua`. Что вернёт `create`, то получат `update` и `destroy`.
+- `create(scene, context)` вызывается один раз. `scene` — запущенная сцена (узлы, ввод, время, сохранение); `context` загружает файлы самой сцены: `require('scene.scripts.game')` — это файл `scripts/game.lua`. Что вернёт `create`, то получат `update` и `destroy`.
 - `update(game, dt)` вызывается каждый кадр; `dt` — время с прошлого кадра в секундах.
 - `destroy(game)` вызывается при закрытии сцены.
 
@@ -91,8 +91,8 @@ function Game.create(scene, context)
     world.physics = scene.physics3D
 
     local self = setmetatable({ scene = scene, world = world }, Game)
-    context:require('scripts.level').build(world)
-    self.player = context:require('scripts.player').create(scene, world)
+    require('scene.scripts.level').build(world)
+    self.player = require('scene.scripts.player').create(scene, world)
     return self
 end
 

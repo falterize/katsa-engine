@@ -127,8 +127,8 @@ function Game.create(scene, context)
     })
 
     local self = setmetatable({ scene = scene, world = world }, Game)
-    context:require('scripts.level').build(world)
-    self.player = context:require('scripts.player').create(scene, world)
+    require('scene.scripts.level').build(world)
+    self.player = require('scene.scripts.player').create(scene, world)
     return self
 end
 

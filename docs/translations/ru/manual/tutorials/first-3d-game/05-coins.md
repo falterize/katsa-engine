@@ -108,9 +108,9 @@ function Game.create(scene, context)
     world.physics = scene.physics3D
 
     local self = setmetatable({ scene = scene, world = world }, Game)
-    context:require('scripts.level').build(world)
-    self.player = context:require('scripts.player').create(scene, world)
-    self.coins = context:require('scripts.coins').create(world, COINS, function(total)
+    require('scene.scripts.level').build(world)
+    self.player = require('scene.scripts.player').create(scene, world)
+    self.coins = require('scene.scripts.coins').create(world, COINS, function(total)
         print('coins collected: ' .. total)
     end)
     return self

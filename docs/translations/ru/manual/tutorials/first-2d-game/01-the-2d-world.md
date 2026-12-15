@@ -67,7 +67,7 @@ function Game.create(scene, context)
     })
 
     local self = setmetatable({ scene = scene, world = world }, Game)
-    context:require('scripts.level').build(world)
+    require('scene.scripts.level').build(world)
     world:create('Camera2D', { name = 'Camera', position = { 640, 300 } })
     return self
 end

@@ -2,7 +2,7 @@
 local Scene = {}
 
 function Scene.create(scene, context)
-    return context:require('scripts.game').create(scene, context)
+    return require('scene.scripts.game').create(scene, context)
 end
 
 function Scene.update(game, dt)

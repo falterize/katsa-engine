@@ -45,7 +45,7 @@ The scene's `main.lua` has only the lifecycle. The engine calls three functions 
 local Scene = {}
 
 function Scene.create(scene, context)
-    return context:require('scripts.game').create(scene, context)
+    return require('scene.scripts.game').create(scene, context)
 end
 
 function Scene.update(game, dt)
@@ -59,7 +59,7 @@ end
 return Scene
 ```
 
-- `create(scene, context)` runs once. `scene` is the running scene (its nodes, input, time, saving); `context` loads the scene's own files: `context:require('scripts.game')` is the file `scripts/game.lua`. What `create` returns is handed back to `update` and `destroy`.
+- `create(scene, context)` runs once. `scene` is the running scene (its nodes, input, time, saving); `context` loads the scene's own files: `require('scene.scripts.game')` is the file `scripts/game.lua`. What `create` returns is handed back to `update` and `destroy`.
 - `update(game, dt)` runs every frame; `dt` is the time since the last frame in seconds.
 - `destroy(game)` runs when the scene closes.
 
@@ -91,8 +91,8 @@ function Game.create(scene, context)
     world.physics = scene.physics3D
 
     local self = setmetatable({ scene = scene, world = world }, Game)
-    context:require('scripts.level').build(world)
-    self.player = context:require('scripts.player').create(scene, world)
+    require('scene.scripts.level').build(world)
+    self.player = require('scene.scripts.player').create(scene, world)
     return self
 end
 

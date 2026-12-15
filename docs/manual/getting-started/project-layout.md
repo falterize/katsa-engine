@@ -42,7 +42,7 @@ The full list is in [conf.lua](../core-concepts/10-conf-lua.md).
 
 - `shared://textures/x.png`: the shared `assets` folder (the engine's own, then those added with `sharedAssets`).
 - `scene://assets/x.png`: next to the current scene.
-- Paths in scene scripts that load Lua code are relative to the scene root: `context:require('scripts.level')`.
+- Paths in scene scripts that load Lua code are relative to the scene root: `require('scene.scripts.level')`.
 
 ## Rules the code follows
 

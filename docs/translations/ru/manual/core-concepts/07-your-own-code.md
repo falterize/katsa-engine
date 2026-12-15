@@ -10,7 +10,7 @@
 
 ## Модули
 
-Файл в `scripts/` возвращает таблицу. Другой файл загружает её через `context:require`:
+Файл в `scripts/` возвращает таблицу. Другой файл загружает её через `require('scene.…')`, где `scene.` — папка сцены:
 
 ```lua
 -- fragment
@@ -27,7 +27,7 @@ return Coins
 ```lua
 -- fragment
 -- scripts/game.lua
-local coins = context:require('scripts.coins').create(world, COINS)
+local coins = require('scene.scripts.coins').create(world, COINS)
 ```
 
 Группируйте скрипты по ответственности (`builders`, `behaviors`, `ui`, `data`), один файл — одна идея. `main.lua` сцены остаётся списком из трёх функций.
