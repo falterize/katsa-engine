@@ -44,12 +44,12 @@ print(ui.currentCamera == camera)
 ```lua
 -- fragment
 local sx, sy = katsa.mouse.getPosition()
-local wx, wy = camera:screenToWorld(sx, sy)
-local back_x, back_y = camera:worldToScreen(wx, wy)
-local width, height = camera:getVisibleSize()   -- что видит камера, в единицах мира
+local point = camera:unproject(sx, sy)            -- { x, y } в мире
+local screen = camera:project(point)              -- обратно в пиксели экрана
+local width, height = camera:getVisibleSize(1280, 720)   -- что видит камера, в единицах мира
 ```
 
-`getVisibleSize` нужен, чтобы расставлять объекты у края экрана: генератор чуть дальше `width / 2`, линия гибели ниже `-height / 2`. Ему нужно окно, поэтому спрашивайте его, пока игра идёт, а не в начале теста.
+`getVisibleSize(width, height)` принимает размер вида в пикселях. Он нужен, чтобы расставлять объекты у края экрана: генератор чуть дальше `width / 2`, линия гибели ниже `-height / 2`. Ему нужно окно, поэтому спрашивайте его, пока игра идёт, а не в начале теста.
 
 ## Смена и тряска
 

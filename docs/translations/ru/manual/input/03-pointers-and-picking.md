@@ -64,6 +64,79 @@ print(button:tap())   -- из кода: без проверки расстоян
 
 `radius` (по умолчанию 32 единицы) измеряется от цели кнопки до `positionSource` или до источника взаимодействия мира: `world:setInteractionSource(player)`. Запасного варианта в виде камеры нет: без источника `Button3D` по указателю не срабатывает никогда. `button:canActivate()` говорит, может ли она. Отпускание далеко от нажатия или перетаскивание камеры отменяет нажатие, а не кликает.
 
+## Где указатель?
+
+Есть три способа, от самого удобного.
+
+**1. Хуки указателя в сцене.** Состояние, которое возвращает ваш `create`, может определить `pointerpressed`, `pointermoved` и `pointerreleased`. Они получают `(id, x, y)` для мыши (`'mouse'`, только левая кнопка) и для каждого пальца, в пикселях экрана с Y вниз, до того как событие увидит интерфейс. Это самый простой способ узнать, куда попал клик или касание:
+
+```lua
+-- fragment
+function Scene.create(scene, context)
+    local state = {}
+
+    function state:pointerpressed(id, x, y)
+        local world2D = scene.root:find('World3D/World2D')
+        local point = world2D.currentCamera:unproject(x, y)     -- { x, y } в 2D-мире
+        print(id, 'screen', x, y, 'world', point[1], point[2])
+    end
+
+    function state:pointermoved(id, x, y, dx, dy)
+        -- вызывается, пока двигается мышь или палец
+    end
+
+    function state:pointerreleased(id, x, y) end
+
+    return state
+end
+```
+
+`id` отличает пальцы (число на палец) и мышь (`'mouse'`). Держите таблицу `down[id] = { x, y }`, чтобы следить за несколькими пальцами сразу.
+
+**2. Собственные сигналы виджета.** Положите прозрачный `Frame` на весь экран как «зону касания». Его сигналы тоже дают `(node, x, y, pointerId)`, и виджет участвует в порядке «кому достаётся клик», поэтому меню поверх него всё равно выигрывает:
+
+```lua
+-- example
+local area = ui:create('Frame', { size = { 1, 0, 1, 0 }, backgroundTransparency = 1 }, ui.content)
+local seen = {}
+area.press:connect(function(node, x, y, id) seen[#seen + 1] = { x, y, id } end)
+area.move:connect(function(node, x, y, id) seen[#seen] = { x, y, id } end)
+area:pointerDown('finger1')
+area:pointerUp('finger1')
+print(#seen, seen[1] and seen[1][3])
+```
+
+**3. Опрос.** `katsa.mouse.getPosition()` даёт мышь прямо сейчас (логические пиксели). Опроса для пальцев нет: используйте хуки или сигналы выше.
+
+### От экрана к миру
+
+Числа выше — пиксели экрана. Чтобы получить точку в мире:
+
+```lua
+-- example
+local camera = ui:create('Camera2D', { position = { 100, 50 }, zoom = 1 })
+ui:setCurrentCamera(camera)
+local point = camera:unproject(0, 0)         -- точка экрана в { x, y } 2D-мира
+local back = camera:project(point)           -- и обратно в пиксели экрана
+print(point ~= nil, back ~= nil)
+```
+
+В 3D точка экрана — это **луч**, а не точка; спросите, во что он попадает:
+
+```lua
+-- fragment
+local origin, direction = camera3D:screenRay(x, y)          -- луч через этот пиксель
+local t = -origin[2] / direction[2]                          -- расстояние до плоскости земли y = 0
+if t > 0 then
+    local hit = { origin[1] + direction[1] * t, 0, origin[3] + direction[3] * t }
+end
+```
+
+Чтобы найти тело, пустите тот же луч в физическом мире; чтобы найти меш, используйте `Button3D`. Если нужно лишь знать, над меню ли курсор, спросите `ui:blocksWorldClick(x, y)` до действий в мире.
+
+!!! note
+    Касания на реальном устройстве, несколько пальцев и уход мыши за окно проверяются только на железе; песочница шлёт синтетические события.
+
 ## Кто получает клик
 
 Порядок такой: экранный интерфейс, затем экранный стик, затем интерфейс в мире (`BillboardUI`, `SurfaceUI`), затем 3D-мир, затем поворот камеры. `ui:blocksWorldClick(x, y)` сообщает вашему игровому коду, находится ли курсор над интерфейсом, чтобы выстрел не проходил сквозь меню.

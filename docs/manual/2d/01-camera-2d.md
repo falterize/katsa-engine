@@ -44,12 +44,12 @@ To find where a click lands in the world, use the camera:
 ```lua
 -- fragment
 local sx, sy = katsa.mouse.getPosition()
-local wx, wy = camera:screenToWorld(sx, sy)
-local back_x, back_y = camera:worldToScreen(wx, wy)
-local width, height = camera:getVisibleSize()   -- what the camera sees, in world units
+local point = camera:unproject(sx, sy)            -- { x, y } in the world
+local screen = camera:project(point)              -- back to { x, y } screen pixels
+local width, height = camera:getVisibleSize(1280, 720)   -- what the camera sees, in world units
 ```
 
-`getVisibleSize` is how you place things at the edge of the screen: a spawner a little beyond `width / 2`, a death line below `-height / 2`. It needs a window, so ask for it while the game runs, not at the start of a test.
+`getVisibleSize(width, height)` takes the size of the view in pixels. It is how you place things at the edge of the screen: a spawner a little beyond `width / 2`, a death line below `-height / 2`. It needs a window, so ask for it while the game runs, not at the start of a test.
 
 ## Cuts and shakes
 
