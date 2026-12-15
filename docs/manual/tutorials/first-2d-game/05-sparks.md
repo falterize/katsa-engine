@@ -132,7 +132,7 @@ function Game:destroy() end
 return Game
 ```
 
-Run the game: each star sends a puff of sparks. The sparks are small and pale on the blue sky on purpose; see the class page [ParticleEmitter2D](../../classes/nodes/ParticleEmitter2D.md) and the [2D particles guide](../../../guides/physics/particles2D.md) for colors over lifetime and shapes.
+Run the game: each star sends a puff of sparks. The sparks are small and pale on the blue sky on purpose; see the class page [ParticleEmitter2D](../../classes/nodes/ParticleEmitter2D.md) and the [2D particles guide](../../2d/06-2d-effects.md) for colors over lifetime and shapes.
 
 !!! info "Real hardware"
     How the sparks look on the screen is for you to judge; the burst was started in a test with the pickups scripted, and a screenshot of the first frames after a pickup shows the particles.

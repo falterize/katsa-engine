@@ -15,10 +15,3 @@ operating system queries and shell integration.
 | `katsa.system.openURL(url)` | Opens a web address (or a file path) in the default program of the system. Returns true on success. |
 | `katsa.system.setClipboardText(text)` | Puts text on the system clipboard. |
 | `katsa.system.setPlatform(p)` | Connects the window layer that reads the system. Called once by the host at start; games do not call it. |
-
-<!-- book:nav -->
----
-**Katsa book** · chapter 12, API reference · page 22 of 25
-
-[← katsa.sound](sound.md) · [Contents](../../book/README.md) · [katsa.thread →](thread.md)
-<!-- /book:nav -->

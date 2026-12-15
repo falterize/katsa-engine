@@ -29,10 +29,3 @@ SoundData and decoders (Ogg Vorbis via stb_vorbis, MP3 via dr_mp3, FLAC via dr_f
 | `soundData:setSample(i, a, b)` | Sets the sample. |
 | `soundData:type()` | Returns the type name of the object. |
 | `soundData:typeOf(name)` | Returns `true` when the object is of the given type name or derives from it. |
-
-<!-- book:nav -->
----
-**Katsa book** · chapter 12, API reference · page 21 of 25
-
-[← katsa.process](process.md) · [Contents](../../book/README.md) · [katsa.system →](system.md)
-<!-- /book:nav -->

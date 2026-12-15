@@ -21,7 +21,7 @@ Read this first after a context reset; read `AGENTS.md` for anything it does not
 
 ## Daily commands (repo root)
 
-- `conf.lua` returns a table everywhere (game/project/scene, `docs/book/conf.md`); scenes set physics/environment/assets in code. Examples live in the separate repo `falterize/katsa-engine-examples` (same branch name as the engine); the engine has no `game/`. Run projects with `luajit tools/dev/katsa.lua <scene|project>`; `runTests.sh` mounts `../katsa-engine-examples`. Docs are a book: edit `docs/book/book.json`, run `python tools/docs/buildBook.py`.
+- `conf.lua` returns a table everywhere (game/project/scene, `docs/manual/core-concepts/10-conf-lua.md`); scenes set physics/environment/assets in code. Examples live in the separate repo `falterize/katsa-engine-examples` (same branch name as the engine); the engine has no `game/`. Run projects with `luajit tools/dev/katsa.lua <scene|project>`; `runTests.sh` mounts `../katsa-engine-examples`. Docs are a book: edit `docs/book/book.json`, run `python tools/docs/buildBook.py`.
 - One suite: `tools/dev/runTests.sh --test-v109 [timeoutSeconds]`. Full regressions: `--test-v106.8` (1137 checks) and `--test` (1508, about 95 s) must pass.
 - Which suites a change needs: `luajit tools/dev/testChanged.lua [--since REF] [--run]` (map: `tools/dev/testMap.lua`).
 - Visual probe: `KATSA_SHOT=tmp/<dir> KATSA_SCENE=<scene> KATSA_FRAMES=<n> xvfb-run -a luajit tools/dev/katsa.lua . --test-v108.4.shadow`, PNGs in `~/.local/share/Katsa/katsa-engine/tmp/<dir>/`, look at them with Read.
@@ -45,7 +45,7 @@ Read this first after a context reset; read `AGENTS.md` for anything it does not
 - `world.prefabs:load(src[, { name = }])` → handle `:instantiate(props, parent)`; `src` = folder, archive, FileData, `scene://prefabs/x`. A copy is a `Node3D` holding what the scene's World3D built; its World2D becomes `Copy/World2D`.
 - Scene `main.lua`: `Prefab.define(build, hooks)`; hooks `create/update/destroy` + `systems/` run per copy; `scene.world` is a `WorldView` (spatial nodes under the copy, UI/2D into the copy's World2D, resource strings rewritten).
 - Paths: `scene://` (also `./`) = this prefab; `../scene://` = the scene that loaded it; `<id>://` or `{ name = }` = a loaded prefab's assets from anywhere in the world (explicit names strict, default names best-effort, `scene`/`shared` reserved). Strings assigned later to an existing node are not rewritten.
-- Reference scene: `replicationLab` (`assets/prefabs/{avatar,player,maps}`). Docs: `docs/guides/development/prefabs.md`.
+- Reference scene: `replicationLab` (`assets/prefabs/{avatar,player,maps}`). Docs: `docs/manual/core-concepts/09-prefabs.md`.
 
 ## Where things are
 

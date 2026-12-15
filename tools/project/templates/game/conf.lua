@@ -1,4 +1,4 @@
--- Your game's settings (see docs/book/conf.md in the engine). Keep `identity` unchanged across
+-- Your game's settings (see docs/manual/core-concepts/10-conf-lua.md in the engine). Keep `identity` unchanged across
 -- updates: it names the save folder.
 return {
     title = 'My Game',
@@ -6,7 +6,7 @@ return {
     startScene = 'game/scenes/start',
     scenes = 'game/scenes',
     -- About the program: file properties of the .exe, the .app bundle, the Android label.
-    -- Every field is optional; see "Application info" in docs/book/conf.md.
+    -- Every field is optional; see "Application info" in docs/manual/core-concepts/10-conf-lua.md.
     app = {
         company = 'My Studio',
         description = 'My Game',

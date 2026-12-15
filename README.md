@@ -38,9 +38,7 @@ Useful flags: `--physics-jolt` or `--physics-oimo` (3D physics backend; auto pre
 ## Learn Katsa
 
 The documentation lives on the website: **[falterize.github.io/katsa-engine](https://falterize.github.io/katsa-engine/eng/)** (English and
-Russian). It is a book: start at the contents and turn the pages with the links at the bottom of each
-one. The same pages are kept in this repository as a fallback, in [`docs/`](docs/book/README.md). Chapters go from first steps through scenes and nodes, UI,
-rendering, animation, physics, audio, input and multiplayer to tools and reference.
+Russian). It is a manual in the style of the Godot docs: tutorials for a first 3D and a first 2D game, core concepts, one section per area (input, UI, 2D, 3D, physics, audio, effects, networking, plugins and tools, platforms, engine internals) and a class reference with one page per node class and API module. The same pages are kept in this repository in [`docs/manual`](docs/manual/index.md).
 
 ## Project layout
 
@@ -54,7 +52,7 @@ rendering, animation, physics, audio, input and multiplayer to tools and referen
 | `assets/` | Only what the engine itself needs: shaders, the default font, fallback textures, the click sound |
 | `vendor/` | Pinned third-party dependencies and licenses (Box2D, stb, Jolt, Oimo, json) |
 | `tools/` | Asset generation, importing, building, documentation and dependency verification |
-| `docs/` | The [book](docs/book/README.md) (also published as the [website](https://falterize.github.io/katsa-engine/eng/)), architecture, instructions for AI agents (`docs/AGENTS.md`), changelog and images |
+| `docs/` | The [manual](docs/manual/index.md) (also published as the [website](https://falterize.github.io/katsa-engine/eng/)), instructions for AI agents (`docs/AGENTS.md`), changelog and images |
 
 Every World2D/World3D automatically owns an `Environment` with categorized Debug and particle
 settings. Both world dimensions select their view through `currentCamera`.

@@ -243,10 +243,3 @@ end
 | `texture:setWrap(s, t)` | Sets the wrap. |
 | `texture:type()` | Returns the type name of the object. |
 | `texture:typeOf(name)` | Returns `true` when the object is of the given type name or derives from it. |
-
-<!-- book:nav -->
----
-**Katsa book** · chapter 12, API reference · page 9 of 25
-
-[← katsa.gamepad](gamepad.md) · [Contents](../../book/README.md) · [katsa.image →](image.md)
-<!-- /book:nav -->

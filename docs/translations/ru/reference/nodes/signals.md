@@ -6,7 +6,7 @@
 (`node.clicked`), даёт nil, поэтому подключение к нему сразу падает с ошибкой. Сигнал одного атрибута, свойства или
 маркера клипа берётся из `node:getAttributeSignal(name)`, `node:getPropertySignal(key)` и
 `track:getMarkerSignal(name)`. Свои сигналы объявляются в классе вашего узла
-(`signals = { 'opened', 'closed' }`), см. [жизненный цикл узла](../../guides/development/nodeLifecycle.md).
+(`signals = { 'opened', 'closed' }`), см. [жизненный цикл узла](../../manual/core-concepts/02-nodes-and-the-tree.md).
 
 ## Каждый узел
 
@@ -55,7 +55,7 @@
 `textinput`, `keypressed`, `keyreleased`, `filedropped` и `gamepadadded`, `gamepadremoved`,
 `gamepadpressed`, `gamepadreleased`, `gamepadaxis`. События `focus` и `visible` — это сигналы
 `focusChanged` и `visibilityChanged` (у Window есть свойство `visible` и метод
-`focus`); см. [окна](../../guides/katsa/windows.md).
+`focus`); см. [окна](../../manual/platforms/02-windows.md).
 
 ## Анимация
 
@@ -91,4 +91,4 @@
 Сцена (не узел) испускает `created`, `ready`, `presentation`, `update`, `beforeUpdate`,
 `afterUpdate`, `beforeUI`, `afterUI`, `afterRender`, `resize`, `pause`, `exit`, `release` и
 сигналы ввода, такие как `pointerreleased`, `pointercancelled`, `keyreleased` и `mousebutton`. См.
-[цикл кадра](../../guides/development/frameLoop.md).
+[цикл кадра](../../manual/core-concepts/03-the-frame.md).

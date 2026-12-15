@@ -1,6 +1,6 @@
 local Paths = require('./paths')
 
--- What the project's conf.lua (see docs/book/conf.md) says about scenes and assets:
+-- What the project's conf.lua (see docs/manual/core-concepts/10-conf-lua.md) says about scenes and assets:
 --   startScene   = 'scenes/menu'          -- scene folder or id (none: pick from the list)
 --   scenes       = 'scenes'               -- folder whose children are scenes (default: scenes/)
 --   sharedAssets = { 'assets', '/abs/x' } -- extra `shared://` folders after the engine's own

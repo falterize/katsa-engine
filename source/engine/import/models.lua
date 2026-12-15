@@ -41,7 +41,7 @@ function Models.decode(path, resources)
     error(
         'Unsupported runtime format: '
             .. tostring(extension)
-            .. '. Convert FBX to GLB on desktop; see docs/guides/import/models.md'
+            .. '. Convert FBX to GLB on desktop; see docs/manual/3d/03-models.md'
     )
 end
 -- Model instances own mutable node poses and animation state, while GPU assets are shared. An

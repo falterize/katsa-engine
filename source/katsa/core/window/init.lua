@@ -509,7 +509,7 @@ function Window.center()
     platform:center()
 end
 
--- Lets the desktop show through where the frame is cleared with alpha 0 (see guides/katsa/windows).
+-- Lets the desktop show through where the frame is cleared with alpha 0 (see docs/manual/platforms/02-windows.md).
 function Window.setTransparent(enabled)
     return platform:setTransparent(enabled)
 end

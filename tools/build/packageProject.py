@@ -5,7 +5,7 @@
     python tools/build/packageProject.py --output dist --with-validation   (adds validation/ for `katsa x.katsa --test`)
 
 The archive is named after source/engine/core/version.lua. Run it with `katsa Katsa-<version>.katsa`.
-See docs/guides/katsa/building.md for every target platform.
+See docs/manual/platforms/01-running-and-packaging.md for every target platform.
 """
 
 from pathlib import Path

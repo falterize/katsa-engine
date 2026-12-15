@@ -13,7 +13,7 @@ set(KATSA_LUAJIT "${KATSA_DEPS}/luajit/${ANDROID_ABI}")
 foreach(path IN ITEMS "${KATSA_DEPS}/SDL2/CMakeLists.txt" "${KATSA_DEPS}/openal-soft/CMakeLists.txt"
         "${KATSA_LUAJIT}/lib/libluajit-5.1.a")
     if(NOT EXISTS "${path}")
-        message(FATAL_ERROR "Missing ${path}. Run: python3 android/prepare.py (see docs/guides/katsa/building.md)")
+        message(FATAL_ERROR "Missing ${path}. Run: python3 android/prepare.py (see docs/manual/platforms/01-running-and-packaging.md)")
     endif()
 endforeach()
 

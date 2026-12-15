@@ -1,6 +1,6 @@
 # ffmpeg plugin
 
-Video formats beyond Ogg Theora for `VideoFrame` (WebM, MKV, MP4 ...). Guide: `docs/guides/ui/video.md`.
+Video formats beyond Ogg Theora for `VideoFrame` (WebM, MKV, MP4 ...). Guide: `docs/manual/user-interface/11-video.md`.
 
 > **Platforms.** Ships a binary for Windows only. Linux and macOS work when FFmpeg 5.1+ is
 > installed on the machine; Android is not supported (use Ogg Theora `.ogv`, which needs no plugin).

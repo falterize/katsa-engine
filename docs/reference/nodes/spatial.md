@@ -192,13 +192,6 @@ Methods:
 - `World3D:setCurrentCamera(camera, seconds)` — `seconds` blends from the previous camera when it has a controller.
 - `World3D:configure(values)` — Merges lighting/environment settings (`{ sky = { enabled = false } }`) into this world.
 - `World3D:setInteractionSource(node)` — The Node3D whose interaction (pick/hover) range is measured from, for example the player.
-- `World3D:registerNodeType(name, definition)` — Defines a custom node class for this world (see docs/guides/development/plugins.md).
+- `World3D:registerNodeType(name, definition)` — Defines a custom node class for this world (see docs/manual/plugins-and-tools/01-plugins.md).
 - `World3D.environment`, `World3D.resources`, `World3D.prefabs`, `World3D.byName`, `World3D.lights`, `World3D.particles`, `World3D.shaderLayers`, `World3D.layerGroups`, `World3D.audio` — The world's services (read only); `World3D.physics` is read and written (`world3D.physics = scene.physics3D`).
 - `World3D:advance(dt)` — A World3D with no scene to step it (a nested viewport): its physics, UI, nodes and cameras by its own TimeScale. The 2D counterpart is World2D:advance; a scene steps its own worlds itself.
-
-<!-- book:nav -->
----
-**Katsa book** · chapter 11, Node reference · page 3 of 14
-
-[← Core nodes](core.md) · [Contents](../../book/README.md) · [Rendering nodes →](rendering.md)
-<!-- /book:nav -->

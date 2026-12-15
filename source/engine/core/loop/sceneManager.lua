@@ -337,7 +337,7 @@ function Manager:update(dt, realDt)
     self.services:update(frameDelta)
     local scene = self.stack[#self.stack]
     -- The scene is always updated: an unfocused or minimised window does not freeze it. The scene's
-    -- own code decides what to skip (`scene.focused`, see docs/guides/development/focus.md), so a
+    -- own code decides what to skip (`scene.focused`, see docs/manual/core-concepts/01-scenes.md), so a
     -- hosted server can keep answering while the gameplay waits.
     if scene and scene.update then
         self._busy = true

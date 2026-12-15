@@ -29,7 +29,7 @@ Body2D.propertySchema = {
     enabled = {},
 }
 
--- Live solver state, read and written through `node.physics` (docs/guides/physics/nodeAccess.md).
+-- Live solver state, read and written through `node.physics` (docs/manual/physics/01-bodies-and-colliders.md).
 Body2D.computed = {
     velocity = {
         get = function(self)

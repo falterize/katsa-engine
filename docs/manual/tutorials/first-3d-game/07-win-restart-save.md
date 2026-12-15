@@ -13,7 +13,7 @@ The game needs an end. When the last coin is taken, you stop the timer, show the
 Add `restart` to the actions of the scene. Replace `conf.lua` of the scene (`game/scenes/start/conf.lua`):
 
 ```lua title="game/scenes/start/conf.lua"
--- Scene settings: the input actions this scene reads (see docs/guides/input/inputMap.md).
+-- Scene settings: the input actions this scene reads (see docs/manual/input/01-actions.md).
 return {
     input = {
         moveLeft = { 'key:a', 'key:left', 'axis:leftx.left' },
@@ -188,6 +188,6 @@ return Game
 Run the game, collect all five coins. The message shows your time and the best one. Press **R**: the player returns to the start, the coins come back, the timer restarts. Close the game and run it again, win again: the best time is the lowest of all your runs, because it was read back from the file.
 
 !!! note "Where is the save file?"
-    `katsa.filesystem.getSaveDirectory()` prints the folder. On Linux it is under `~/.local/share/Katsa/katsa-coin-run`; on Windows `%APPDATA%/Katsa/katsa-coin-run`. Delete `saves/coinrun/best.txt` there to reset the best time. Save data is explained in [Save data](../../../guides/development/saveData.md).
+    `katsa.filesystem.getSaveDirectory()` prints the folder. On Linux it is under `~/.local/share/Katsa/katsa-coin-run`; on Windows `%APPDATA%/Katsa/katsa-coin-run`. Delete `saves/coinrun/best.txt` there to reset the best time. Save data is explained in [Save data](../../core-concepts/11-saving-data.md).
 
 **Next:** [Polish](08-polish.md).

@@ -1,5 +1,5 @@
 -- Instancing: identical opaque Mesh3D nodes share one draw call, and graphics.drawInstanced draws
--- a mesh several times with per-instance attributes or katsa_InstanceID (docs/guides/rendering/instancing.md).
+-- a mesh several times with per-instance attributes or katsa_InstanceID (docs/manual/3d/09-lod-and-instancing.md).
 local Resources = require('source.engine.core.resources')
 local World3D = require('source.engine.world.world')
 local Renderer = require('source.engine.graphics.pipeline.renderer')

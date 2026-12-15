@@ -25,10 +25,3 @@ seeded random generators and polygon triangulation. The generator is xorshift128
 | `randomGenerator:randomNormal(stddev, mean)` | Returns a normally distributed random number. |
 | `randomGenerator:setSeed(low, high)` | Sets the seed. |
 | `randomGenerator:setState(text)` | Sets the state. |
-
-<!-- book:nav -->
----
-**Katsa book** · chapter 12, API reference · page 14 of 25
-
-[← katsa.log](log.md) · [Contents](../../book/README.md) · [katsa.mouse →](mouse.md)
-<!-- /book:nav -->

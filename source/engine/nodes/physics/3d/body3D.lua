@@ -6,7 +6,7 @@ local Signals = require('../../core.signals')
 local Class = Node.define('Body3D', 'Node3D')
 Signals.declare(Class, { 'contactBegin', 'contactEnd', 'triggerEnter', 'triggerExit' })
 
--- Live solver state, read and written through `node.physics` (docs/guides/physics/nodeAccess.md).
+-- Live solver state, read and written through `node.physics` (docs/manual/physics/01-bodies-and-colliders.md).
 -- Before the body exists a written value is kept and handed to the body when it is created.
 Class.computed = {
     velocity = {

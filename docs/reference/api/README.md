@@ -51,10 +51,3 @@ Modules load lazily: `katsa.graphics` is required the first time you touch it.
 
 - [katsa.dialog](dialog.md) — Native message and file dialogs. (3 functions)
 - [katsa.notification](notification.md) — System notifications. (5 functions)
-
-<!-- book:nav -->
----
-**Katsa book** · chapter 12, API reference · page 1 of 25
-
-[← Node signals](../nodes/signals.md) · [Contents](../../book/README.md) · [katsa.app →](app.md)
-<!-- /book:nav -->

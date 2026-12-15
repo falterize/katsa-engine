@@ -26,7 +26,7 @@ luajit tools/dev/katsa.lua .
 
 The last command opens a black window and prints a message: the engine ships no scenes, so there is nothing to run yet. That is the expected result and it proves the runtime starts.
 
-Every platform has its own details (where the DLLs go, how to build the Windows host, Android): they are in [Running and building Katsa](../../guides/katsa/building.md).
+Every platform has its own details (where the DLLs go, how to build the Windows host, Android): they are in [Running and building Katsa](../platforms/01-running-and-packaging.md).
 
 ## Check it with a project
 

@@ -1,4 +1,4 @@
--- Camera uniforms every spatial program may declare (see docs/guides/rendering/shaders.md).
+-- Camera uniforms every spatial program may declare (see docs/manual/3d/08-shaders.md).
 local CameraUniforms = {}
 
 local size = {}

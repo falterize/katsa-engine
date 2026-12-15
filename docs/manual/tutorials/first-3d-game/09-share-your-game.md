@@ -36,7 +36,7 @@ or with a `katsa` runtime program: `katsa dist/Katsa-v109.katsa`.
 
 ## One program
 
-`--host` fuses the archive to a host executable, giving one program that starts by double-click, and `--platform windows` also writes the platform files (for Windows an `.ico`). The program's name, company, version and icon come from the `app` table of your `conf.lua`. The host itself is built per platform; the steps for Windows, Linux, macOS and Android are in [Running and building Katsa](../../../guides/katsa/building.md).
+`--host` fuses the archive to a host executable, giving one program that starts by double-click, and `--platform windows` also writes the platform files (for Windows an `.ico`). The program's name, company, version and icon come from the `app` table of your `conf.lua`. The host itself is built per platform; the steps for Windows, Linux, macOS and Android are in [Running and building Katsa](../../platforms/01-running-and-packaging.md).
 
 !!! info "Real hardware"
     The `.katsa` archive was packed and started here. The Windows `.exe`, macOS app and Android package depend on their own toolchains and were not run in this tutorial's check; try them on the target system.

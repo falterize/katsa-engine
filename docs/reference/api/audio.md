@@ -120,10 +120,3 @@ sources, listener and effects. Playback state lives here; a driver (OpenAL, or t
 | `source:tell(unit)` | Returns the current position. |
 | `source:type()` | Returns the type name of the object. |
 | `source:typeOf(name)` | Returns `true` when the object is of the given type name or derives from it. |
-
-<!-- book:nav -->
----
-**Katsa book** · chapter 12, API reference · page 3 of 25
-
-[← katsa.app](app.md) · [Contents](../../book/README.md) · [katsa.data →](data.md)
-<!-- /book:nav -->

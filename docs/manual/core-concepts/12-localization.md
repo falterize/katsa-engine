@@ -52,7 +52,7 @@ local label = ui:create('Label', { textKey = 'menu.play', textParams = { count =
 print(label.textKey)
 ```
 
-Choose a font per language yourself from `L:getMeta().font`: a font without Cyrillic or CJK glyphs shows empty boxes. The [localization guide](../../guides/development/localization.md) has the rest.
+Choose a font per language yourself from `L:getMeta().font`: a font without Cyrillic or CJK glyphs shows empty boxes. The [localization guide](12-localization.md) has the rest.
 
 !!! note
     Localization is the one place where this manual still shows a `require` of an engine module: there is no global for it yet.

@@ -192,6 +192,6 @@ ui:setCurrentCamera(camera)
 - `World3D:setCurrentCamera(camera, seconds)` — `seconds` плавно переходит от предыдущей камеры, если у неё есть контроллер.
 - `World3D:configure(values)` — Вливает настройки освещения/окружения (`{ sky = { enabled = false } }`) в этот мир.
 - `World3D:setInteractionSource(node)` — Node3D, от которого отмеряется дальность взаимодействия (выбор/наведение), например игрок.
-- `World3D:registerNodeType(name, definition)` — Определяет пользовательский класс узла для этого мира (см. docs/guides/development/plugins.md).
+- `World3D:registerNodeType(name, definition)` — Определяет пользовательский класс узла для этого мира (см. docs/manual/plugins-and-tools/01-plugins.md).
 - `World3D.environment`, `World3D.resources`, `World3D.prefabs`, `World3D.byName`, `World3D.lights`, `World3D.particles`, `World3D.shaderLayers`, `World3D.layerGroups`, `World3D.audio` — Сервисы мира (только чтение); `World3D.physics` читается и записывается (`world3D.physics = scene.physics3D`).
 - `World3D:advance(dt)` — World3D без сцены, которая его шагает (вложенный viewport): физика, UI, узлы и камеры по собственному TimeScale. 2D-аналог — World2D:advance; сцена шагает свои миры сама.

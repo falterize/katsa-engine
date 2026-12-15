@@ -5,7 +5,7 @@
 -- turns `void vertex() { ... }` into a real GLSL function with exactly these parameters, and
 -- the engine template declares locals with the same names before it calls the function.
 --
--- Documented in docs/guides/rendering/shaders.md; keep that guide in step with this file.
+-- Documented in docs/manual/3d/08-shaders.md; keep that guide in step with this file.
 local Builtins = {}
 
 local function p(qualifier, type, name)

@@ -83,10 +83,3 @@ local text = katsa.filesystem.read('save.txt')
 | `fileData:release()` | Frees the native resources of the object now instead of waiting for garbage collection. |
 | `fileData:type()` | Returns the type name of the object. |
 | `fileData:typeOf(name)` | Returns `true` when the object is of the given type name or derives from it. |
-
-<!-- book:nav -->
----
-**Katsa book** · chapter 12, API reference · page 7 of 25
-
-[← katsa.event](event.md) · [Contents](../../book/README.md) · [katsa.gamepad →](gamepad.md)
-<!-- /book:nav -->

@@ -25,7 +25,7 @@ katsa_native (`font.c`, `image`, ...) selects katsa_native. Examples:
     python tools/native/build.py windows katsa_net threads    # only these two DLLs
 
 Output goes to native/build/<target>/ (android: native/build/android/<abi>/).
-See docs/guides/katsa/building.md.
+See docs/manual/platforms/01-running-and-packaging.md.
 """
 import os
 import pathlib
@@ -192,7 +192,7 @@ def build_host(tc, out, target, required):
         if not lib:
             if required:
                 sys.exit('Set LUAJIT_WIN_LIB to a Windows libluajit-5.1.a '
-                         '(see docs/guides/katsa/building.md)')
+                         '(see docs/manual/platforms/01-running-and-packaging.md)')
             return False
         include = os.environ.get('LUAJIT_WIN_INCLUDE', LUAJIT + '/include/luajit-2.1')
         subsystem = '-mwindows' if os.environ.get('KATSA_GUI') else '-mconsole'

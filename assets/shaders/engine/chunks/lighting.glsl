@@ -3,7 +3,7 @@
 // shadeLights() walks the selected lights, resolves shadows and cones, and hands each light to
 // applyLight(): the engine's default Lambert + GGX, or the user's light() function when a shader
 // defines one. Surface state lives in the file-scope `surface*` variables so the user function
-// receives exactly the built-ins documented in docs/guides/rendering/shaders.md.
+// receives exactly the built-ins documented in docs/manual/3d/08-shaders.md.
 uniform highp vec4 lightPosition[32];
 uniform highp vec4 lightDirection[32];
 uniform highp vec4 lightColor[32];

@@ -1,5 +1,5 @@
 -- Engine networking: authoritative Server and predicting Client over katsa.net.
--- See docs/guides/development/multiplayer.md.
+-- See docs/manual/networking/01-server-and-client.md.
 local Net = {
     Server = require('source.engine.net.server'),
     Client = require('source.engine.net.client'),

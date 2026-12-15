@@ -1,6 +1,6 @@
 -- Resolves the `app` block of conf.lua: defaults and validation, with no engine dependency, so the
 -- running game (katsa.app) and the packager (tools/build/appInfo.py, through LuaJIT) read the same
--- rules. Fields are documented in docs/book/conf.md.
+-- rules. Fields are documented in docs/manual/core-concepts/10-conf-lua.md.
 local AppInfo = {}
 
 local MAX_LENGTH = 250

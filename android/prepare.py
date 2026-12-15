@@ -14,7 +14,7 @@ Steps (each one is skipped when its output already exists):
   3. build katsa_native, katsa_box2d and katsa_net per ABI (tools/native/build.py android) and copy
      them, plus libjoltc.so, to android/app/src/main/jniLibs/<abi>/;
   4. pack the game with the Lua runtime into android/app/src/main/assets/game.katsa.
-Then build the APK:  cd android && gradle assembleDebug   (see docs/guides/katsa/building.md).
+Then build the APK:  cd android && gradle assembleDebug   (see docs/manual/platforms/01-running-and-packaging.md).
 """
 
 import argparse

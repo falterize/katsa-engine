@@ -6,7 +6,7 @@ column. A signal name is case sensitive, and reading a name the class does not d
 (`node.clicked`) is nil, so connecting to it fails at once. The signal of one attribute, property or
 clip marker comes from `node:getAttributeSignal(name)`, `node:getPropertySignal(key)` and
 `track:getMarkerSignal(name)`. Your own signals are declared on your node class
-(`signals = { 'opened', 'closed' }`), see [node lifecycle](../../guides/development/nodeLifecycle.md).
+(`signals = { 'opened', 'closed' }`), see [node lifecycle](../../manual/core-concepts/02-nodes-and-the-tree.md).
 
 ## Every node
 
@@ -55,7 +55,7 @@ A Window also emits the window events it receives under their katsa names: `mous
 `textinput`, `keypressed`, `keyreleased`, `filedropped` and `gamepadadded`, `gamepadremoved`,
 `gamepadpressed`, `gamepadreleased`, `gamepadaxis`. The events `focus` and `visible` are the signals
 `focusChanged` and `visibilityChanged` (a Window has the property `visible` and the method
-`focus`); see [windows](../../guides/katsa/windows.md).
+`focus`); see [windows](../../manual/platforms/02-windows.md).
 
 ## Animation
 
@@ -91,11 +91,4 @@ A Window also emits the window events it receives under their katsa names: `mous
 The scene (not a node) emits `created`, `ready`, `presentation`, `update`, `beforeUpdate`,
 `afterUpdate`, `beforeUI`, `afterUI`, `afterRender`, `resize`, `pause`, `exit`, `release` and
 input signals such as `pointerreleased`, `pointercancelled`, `keyreleased` and `mousebutton`. See
-[the frame loop](../../guides/development/frameLoop.md).
-
-<!-- book:nav -->
----
-**Katsa book** · chapter 11, Node reference · page 14 of 14
-
-[← Plugin nodes](plugins.md) · [Contents](../../book/README.md) · [katsa API reference →](../api/README.md)
-<!-- /book:nav -->
+[the frame loop](../../manual/core-concepts/03-the-frame.md).

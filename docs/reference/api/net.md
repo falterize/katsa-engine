@@ -37,10 +37,3 @@ UDP networking (ENet) with reliable/unreliable channels and LAN discovery.  loca
 | `peer:isConnected()` | Returns a boolean: connected. |
 | `peer:new(host, id)` | Creates a new instance. |
 | `peer:send(data, channel)` | Sends a value. |
-
-<!-- book:nav -->
----
-**Katsa book** · chapter 12, API reference · page 16 of 25
-
-[← katsa.mouse](mouse.md) · [Contents](../../book/README.md) · [katsa.net.lan →](net.lan.md)
-<!-- /book:nav -->

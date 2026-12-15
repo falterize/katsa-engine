@@ -23,10 +23,3 @@ leveled log with a bounded in-memory history, live listeners and an optional `.l
 | `katsa.log.tail(count)` | The newest `count` entries, oldest first. |
 | `katsa.log.warn(message, source, silent)` | Log.log, Log.warn and Log.error(message, source, silent) write a message at that level (see write). `source` names where it came from; `silent` skips the console echo. |
 | `katsa.log.write(level, message, source, silent)` | `silent` skips the stdout/stderr echo (the caller already printed the text). |
-
-<!-- book:nav -->
----
-**Katsa book** · chapter 12, API reference · page 13 of 25
-
-[← katsa.keyboard](keyboard.md) · [Contents](../../book/README.md) · [katsa.math →](math.md)
-<!-- /book:nav -->

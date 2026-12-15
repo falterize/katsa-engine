@@ -52,6 +52,6 @@ return {
 
 Because the service is a class by name, you reach it from anywhere as `Audio`. Plugins take the same `true`, `false` or table of settings under `plugins = {...}`.
 
-The full rules, including what `false` does to a service that has `pause` and `resume`, are in the [services guide](../../guides/development/services.md).
+The full rules, including what `false` does to a service that has `pause` and `resume`, are in the [services guide](08-services.md).
 
 **Next:** [Prefabs](09-prefabs.md).

@@ -79,7 +79,7 @@
 | `katsa.window.setResizable(resizable)` | Позволяет пользователю менять размер окна, потянув за край (true), или нет (false). |
 | `katsa.window.setSize(width, height)` | Состояние окна главного окна, названное по DisplayServer Godot. Размеры — сырые пиксели. |
 | `katsa.window.setTitle(title)` | Задаёт заголовок окна. |
-| `katsa.window.setTransparent(enabled)` | Позволяет рабочему столу просвечивать там, где кадр очищен с альфой 0 (см. guides/katsa/windows). |
+| `katsa.window.setTransparent(enabled)` | Позволяет рабочему столу просвечивать там, где кадр очищен с альфой 0 (см. docs/manual/platforms/02-windows.md). |
 | `katsa.window.setVSync(interval)` | Задаёт вертикальную синхронизацию: true или 1 вкл., false или 0 выкл., -1 адаптивная. |
 | `katsa.window.setVisible(visible)` | Вызовы состояния окна, общие для главного окна и каждого другого (см. object.lua). |
 | `katsa.window.showMessageBox(...)` | Системное окно сообщения; обе формы см. в messageBox.lua. Привязано к главному окну, если `attach` не false (форма со списком кнопок передаёт его пятым). |

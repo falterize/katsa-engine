@@ -50,7 +50,7 @@ vertex()  ->  rasterise  ->  fragment()  ->  per light: light()  ->  fog / tone 
 | `fragment()` | per pixel, before lighting | `ALBEDO`, `ALPHA`, `NORMAL`, `ROUGHNESS`, `METALLIC`, `EMISSION`, `AO`, `UV`, `SCREEN_UV`, `WORLD_POSITION`, `VIEW`, `TIME`, `TEXTURE` |
 | `light()` | per light, replacing the default shading | `NORMAL`, `VIEW`, `LIGHT`, `ATTENUATION` and the output |
 
-Writing `ALPHA` or calling `discard` keeps the alpha test on. The complete list of built-ins, the render modes and the notes about screen, depth and velocity textures are in `docs/guides/rendering/shaders.md` until the class reference replaces it.
+Writing `ALPHA` or calling `discard` keeps the alpha test on. The complete list of built-ins, the render modes and the notes about screen, depth and velocity textures are in `docs/manual/3d/08-shaders.md` until the class reference replaces it.
 
 ## Uniforms
 

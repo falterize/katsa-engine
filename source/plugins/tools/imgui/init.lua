@@ -1,7 +1,7 @@
 -- ImGui for katsa: Dear ImGui (through cimgui) bound with the LuaJIT FFI. The plugin is
 -- self-contained: sources in vendor/, binaries in native/, bindings in binding/, the katsa backend
 -- (input, textures, rendering) in backend/ and the engine's own tool windows in tools/.
--- See docs/guides/development/imgui.md; the same layout is the template for binding any other
+-- See docs/manual/plugins-and-tools/04-developer-tools.md; the same layout is the template for binding any other
 -- library written in another language.
 --
 --   local ImGui = require('source.engine.plugins').require('imgui')

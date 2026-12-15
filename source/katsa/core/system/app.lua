@@ -1,5 +1,5 @@
 -- katsa.app: what the application says about itself (name, company, version, icon). The values come
--- from the `app` block of conf.lua (docs/book/conf.md) and are the same ones the packager writes
+-- from the `app` block of conf.lua (docs/manual/core-concepts/10-conf-lua.md) and are the same ones the packager writes
 -- into the .exe, Info.plist, AndroidManifest and .desktop file. At run time the window icon, the
 -- window title and (on Linux) the process name can be changed; the properties baked into the
 -- executable by the packager cannot.

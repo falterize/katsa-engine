@@ -172,10 +172,3 @@ Base class and inherited properties: [SoundEffect](audio.md#soundeffect) → [No
 | `density` | number | `1` | — | Reverb density: how thickly the late reverb is packed with modes (1 is the full effect). |
 | `diffusion` | number | `1` | — | Echo density of the reverb. |
 | `decayTime` | number | `1.8` | — | Reverb decay time in seconds. |
-
-<!-- book:nav -->
----
-**Katsa book** · chapter 11, Node reference · page 8 of 14
-
-[← Animation](animation.md) · [Contents](../../book/README.md) · [Interaction →](interaction.md)
-<!-- /book:nav -->

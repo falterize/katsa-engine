@@ -23,7 +23,6 @@ jobs:
         run: pip install -r tools/docs/requirements.txt
       - name: Book and site configuration are up to date
         run: |
-          python tools/docs/buildBook.py --check
           python tools/docs/buildSite.py --check
           python tools/docs/buildClasses.py --check
       - name: Build the site (one folder per language, and a root page that opens the right one)

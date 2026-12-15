@@ -10,7 +10,7 @@
 -- class, name, parent (the nearest replicated ancestor), attributes (booleans, numbers, strings and
 -- tables of them) and the properties it lists in `replicatedProperties`. Nothing else leaves the
 -- machine, and `ServerStorage` is never scanned. Server writes win over a client's local edit of
--- the same property at the next change. Guide: docs/guides/development/replication.md.
+-- the same property at the next change. Guide: docs/manual/networking/02-replication.md.
 return {
     Server = require('./server'),
     Client = require('./client'),

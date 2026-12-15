@@ -36,7 +36,7 @@ return {
 }
 ```
 
-The full list is in [conf.lua](../../book/conf.md).
+The full list is in [conf.lua](../core-concepts/10-conf-lua.md).
 
 ## Asset paths
 

@@ -38,10 +38,3 @@ start another program (typically this game as a dedicated server) and watch it. 
 | `child:getPid()` | Returns the pid. |
 | `child:isRunning()` | Returns a boolean: running. |
 | `child:kill()` | Ends the child at once (use a shutdown command first when it should save or say goodbye). |
-
-<!-- book:nav -->
----
-**Katsa book** · chapter 12, API reference · page 20 of 25
-
-[← katsa.physics](physics.md) · [Contents](../../book/README.md) · [katsa.sound →](sound.md)
-<!-- /book:nav -->

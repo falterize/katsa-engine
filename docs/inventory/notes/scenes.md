@@ -89,7 +89,7 @@ Note: `physicsMixed/main.lua` copies the discovery loop by hand instead of calli
 
 ## Prefab scenes
 
-See `docs/guides/development/prefabs.md`; `build(scene, package)` runs once at pack time on a
+See `docs/manual/core-concepts/09-prefabs.md`; `build(scene, package)` runs once at pack time on a
 private Host (`options.prefab`), `create/update/destroy` + `systems/` run per copy with `scene.node`,
 `scene.prefabs`, `scene.resources`; `scene.world` is hidden for copies.
 

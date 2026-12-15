@@ -27,10 +27,3 @@ end
 | `katsa.keyboard.setPlatform(p)` | Connects the window layer that reads the real keyboard. Called once by the host at start; games do not call it. |
 | `katsa.keyboard.setTextInput(enabled)` | Turns text input on or off. On shows the on-screen keyboard on phones and delivers textinput events with typed characters. |
 | `katsa.keyboard.tap(key)` | Presses the key now and releases it at the start of the next frame. |
-
-<!-- book:nav -->
----
-**Katsa book** · chapter 12, API reference · page 12 of 25
-
-[← katsa (root)](katsa.md) · [Contents](../../book/README.md) · [katsa.log →](log.md)
-<!-- /book:nav -->

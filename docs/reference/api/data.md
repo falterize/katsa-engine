@@ -28,10 +28,3 @@ hashing, encoding, compression and binary packing.
 | `byteData:release()` | Frees the native resources of the object now instead of waiting for garbage collection. |
 | `byteData:type()` | Returns the type name of the object. |
 | `byteData:typeOf(name)` | Returns `true` when the object is of the given type name or derives from it. |
-
-<!-- book:nav -->
----
-**Katsa book** · chapter 12, API reference · page 4 of 25
-
-[← katsa.audio](audio.md) · [Contents](../../book/README.md) · [katsa.dialog →](dialog.md)
-<!-- /book:nav -->

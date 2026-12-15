@@ -49,10 +49,3 @@ The root table: the engine's own runtime API (graphics, audio, physics, filesyst
 ### katsa.arg.parseGameArguments(argv)
 
 Returns the game arguments of `argv`: everything after the game path (`katsa <game> --flag` gives `--flag`), and everything after a lone `--`. Options before the game path belong to the runtime.
-
-<!-- book:nav -->
----
-**Katsa book** · chapter 12, API reference · page 11 of 25
-
-[← katsa.image](image.md) · [Contents](../../book/README.md) · [katsa.keyboard →](keyboard.md)
-<!-- /book:nav -->

@@ -3,7 +3,7 @@
 
 Linux:   g++ (libstdc++ and libgcc are linked statically; only libc and libm remain).
 Windows: run from an MSYS2 MinGW-w64 shell (g++ on PATH); produces native/win-x64/cimgui.dll.
-Android: build with the NDK (see docs/guides/development/imgui.md); this script prints the
+Android: build with the NDK (see docs/manual/plugins-and-tools/04-developer-tools.md); this script prints the
          command for the ABI named in --android-abi when ANDROID_NDK_HOME is set.
 The sources in vendor/cimgui are compiled as they are; nothing outside this plugin is touched.
 """

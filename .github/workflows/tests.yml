@@ -22,8 +22,10 @@ jobs:
       - name: Python tools (Pillow for the packaging tests)
         run: pip install -r tools/build/requirements.txt
       - uses: ./.github/actions/setup-engine
-      - name: Documentation book is up to date
-        run: python3 tools/docs/buildBook.py --check
+      - name: Documentation site and class pages are up to date
+        run: |
+          python3 tools/docs/buildSite.py --check
+          python3 tools/docs/buildClasses.py --check
       - name: Regression suites
         env:
           KATSA_LIB_DIR: ${{ github.workspace }}/native/build/linux

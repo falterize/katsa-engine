@@ -63,7 +63,7 @@ rectangle minus padding.
 - ScrollFrame: `scrollingDirection` `X|Y|XY`, `scrollingEnabled`, `canvasSize` (UDim2), `canvasPosition`,
   `automaticCanvasSize` `None|X|Y|XY`, read-only `absoluteCanvasSize` / `absoluteWindowSize`,
   `contentPadding`, `scrollX/scrollY`, `inertia`, `overscroll`, `bounceSpeed`, `dragWithMouse`
-  (default false: touch always swipes, mouse only when true). See `docs/guides/ui/scrolling.md`.
+  (default false: touch always swipes, mouse only when true). See `docs/manual/user-interface/07-scrolling.md`.
 
 ## Pointer signals
 

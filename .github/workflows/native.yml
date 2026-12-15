@@ -129,7 +129,7 @@ jobs:
         with:
           name: katsa-android-apk
           path: android/app/build/outputs/apk/debug/*.apk
-      # Static LuaJIT per ABI: lets a Windows PC build the APK without make/gcc (docs/guides/katsa/building.md).
+      # Static LuaJIT per ABI: lets a Windows PC build the APK without make/gcc (docs/manual/platforms/01-running-and-packaging.md).
       - uses: actions/upload-artifact@v4
         with:
           name: katsa-android-luajit

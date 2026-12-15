@@ -81,10 +81,3 @@ Nodes added by plugins. Enable the plugin in the scene with `plugins = { name = 
 ## [Signals](signals.md)
 
 Every signal the engine emits, by class, with its arguments.
-
-<!-- book:nav -->
----
-**Katsa book** · chapter 11, Node reference · page 1 of 14
-
-[← Repeatable validation](../../guides/development/validation.md) · [Contents](../../book/README.md) · [Core nodes →](core.md)
-<!-- /book:nav -->

@@ -32,10 +32,3 @@ game controllers.  for _, pad in ipairs(katsa.gamepad.getGamepads()) do print(pa
 | `gamepad:setSensorEnabled(kind, enabled)` | Sets the sensor enabled. |
 | `gamepad:setTriggerVibration(left, right, duration)` | Impulse triggers (Xbox One / Series). Same arguments as setVibration. |
 | `gamepad:setVibration(low, high, duration)` | Both motors run for `duration` seconds (default 0.5); strengths 0..1. Returns false when this pad cannot vibrate. A new call replaces the running one; setVibration(0, 0) stops it. |
-
-<!-- book:nav -->
----
-**Katsa book** · chapter 12, API reference · page 8 of 25
-
-[← katsa.filesystem](filesystem.md) · [Contents](../../book/README.md) · [katsa.graphics →](graphics.md)
-<!-- /book:nav -->

@@ -25,7 +25,7 @@ local Layout = {
 local MENU_KEYS = { 'id', 'category', 'tags', 'description' }
 
 -- Keys that were once part of a scene's conf and are code now: the scene sets them when it builds
--- its world (see docs/book/conf.md). Reporting them beats silently ignoring them.
+-- its world (see docs/manual/core-concepts/10-conf-lua.md). Reporting them beats silently ignoring them.
 local REMOVED_KEYS = {
     layoutVersion = 'the layout is always the current one',
     catalog = "scenes are found in the project's scenes folder",
@@ -37,7 +37,7 @@ local REMOVED_KEYS = {
     assets = 'call scene.resources:define(name, { path = ... })',
     enabled = 'enable systems in main.lua',
     gammacorrect = 'it never did anything',
-    runInBackground = 'check `scene.focused` in main.lua (docs/guides/development/focus.md)',
+    runInBackground = 'check `scene.focused` in main.lua (docs/manual/core-concepts/01-scenes.md)',
 }
 
 function Layout.validate(root, settings)

@@ -31,7 +31,7 @@ For Android, include the supplied matching `libjoltc.so` in the APK's native
 library directory (`lib/arm64-v8a/` or `lib/armeabi-v7a/`). The loader first tries
 the application-packaged library. Recent Android versions may reject dlopen
 from writable save storage, so an Android build must package the library inside the
-APK (see `docs/guides/katsa/building.md`). Auto fallback is observable in Stats; explicit
+APK (see `docs/manual/platforms/01-running-and-packaging.md`). Auto fallback is observable in Stats; explicit
 `--physics-jolt` reports failure instead of silently using Oimo.
 
 To build from source, obtain joltc at the pinned commit and use its upstream
@@ -48,7 +48,7 @@ On Windows x64 and Linux x64, it handles contact materials, exclusions and event
 in C, allowing the native Jolt thread pool to execute safely. Lua consumes events
 after the synchronous Update boundary. Platforms without a bridge retain the
 single-caller callback job system. See
-[parallel execution](../../docs/guides/physics/parallel.md) for configuration and
+[parallel execution](../../docs/manual/physics/07-parallel-physics.md) for configuration and
 `python tools/build/jolt/buildBridge.py --verify` for bridge integrity checks.
 
 MIT notices for joltc, Jolt Physics and JoltPhysicsSharp are included here.

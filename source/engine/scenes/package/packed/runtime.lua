@@ -5,7 +5,7 @@ local Systems = require('../../runtime.systems')
 local Scope = require('./scope')
 
 -- The scripts of a prefab scene running inside the scene that holds a copy ("a scene in a scene").
--- A prefab scene whose `main.lua` has a `build` hook (docs/guides/development/prefabs.md) keeps the rest of the usual
+-- A prefab scene whose `main.lua` has a `build` hook (docs/manual/core-concepts/09-prefabs.md) keeps the rest of the usual
 -- scene lifecycle for every copy: `create(scene, context)` once, then `update` every frame,
 -- `destroy` when the copy is destroyed, plus the modules of its `systems/` folder.
 -- `scene` is the host scene with its own `resources`, `settings`, `package`, `systems`, `prefabs`

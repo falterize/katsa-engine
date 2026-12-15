@@ -40,6 +40,6 @@ local text = save:read('best.txt')       -- '12.5', or nothing when it does not 
 
 ## Versions
 
-When the shape of your save changes, give it a `version` and `migrations`: `migrations[1]` turns version 1 into 2, and so on. A newer save cannot be read by an older game. The details are in the [save data guide](../../guides/development/saveData.md) and the [persistence guide](../../guides/development/persistence.md).
+When the shape of your save changes, give it a `version` and `migrations`: `migrations[1]` turns version 1 into 2, and so on. A newer save cannot be read by an older game. The details are in the [save data guide](11-saving-data.md) and the [persistence guide](11-saving-data.md).
 
 **Next:** [Localization](12-localization.md).

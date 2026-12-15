@@ -627,7 +627,7 @@ Source: source/katsa/core/window/init.lua:513
 
     function Window.setTransparent(enabled)
 
-Lets the desktop show through where the frame is cleared with alpha 0 (see guides/katsa/windows).
+Lets the desktop show through where the frame is cleared with alpha 0 (see docs/manual/platforms/02-windows.md).
 
 ## `setVSync`
 

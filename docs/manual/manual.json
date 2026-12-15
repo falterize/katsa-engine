@@ -1,5 +1,5 @@
 {
-    "title": "Manual (new)",
+    "title": "Manual",
     "sections": [
         {
             "title": "Introduction",
@@ -8,7 +8,8 @@
                 "docs/manual/introduction/about.md",
                 "docs/manual/introduction/features.md",
                 "docs/manual/introduction/platforms.md",
-                "docs/manual/introduction/glossary.md"
+                "docs/manual/introduction/glossary.md",
+                "docs/manual/introduction/limitations.md"
             ]
         },
         {
@@ -117,7 +118,8 @@
                 "docs/manual/3d/12-animation-trees.md",
                 "docs/manual/3d/13-inverse-kinematics.md",
                 "docs/manual/3d/14-skeletons-and-blend-shapes.md",
-                "docs/manual/3d/15-render-quality.md"
+                "docs/manual/3d/15-render-quality.md",
+                "docs/manual/3d/16-skin-limits.md"
             ]
         },
         {
@@ -128,7 +130,8 @@
                 "docs/manual/physics/03-constraints.md",
                 "docs/manual/physics/04-queries-and-contacts.md",
                 "docs/manual/physics/05-characters.md",
-                "docs/manual/physics/06-vehicles.md"
+                "docs/manual/physics/06-vehicles.md",
+                "docs/manual/physics/07-parallel-physics.md"
             ]
         },
         {
@@ -165,7 +168,8 @@
                 "docs/manual/plugins-and-tools/04-developer-tools.md",
                 "docs/manual/plugins-and-tools/05-console-and-logs.md",
                 "docs/manual/plugins-and-tools/06-profiler.md",
-                "docs/manual/plugins-and-tools/07-level-editor.md"
+                "docs/manual/plugins-and-tools/07-level-editor.md",
+                "docs/manual/plugins-and-tools/08-hot-reload.md"
             ]
         },
         {
@@ -174,7 +178,8 @@
                 "docs/manual/platforms/01-running-and-packaging.md",
                 "docs/manual/platforms/02-windows.md",
                 "docs/manual/platforms/03-android.md",
-                "docs/manual/platforms/04-performance.md"
+                "docs/manual/platforms/04-performance.md",
+                "docs/manual/platforms/05-device-benchmark.md"
             ]
         },
         {

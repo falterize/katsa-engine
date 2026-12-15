@@ -1,5 +1,5 @@
 -- Reads a `conf.lua`. One format for every kind of source (game, project, scene): the file returns
--- a table of settings (see docs/book/conf.md).
+-- a table of settings (see docs/manual/core-concepts/10-conf-lua.md).
 local Conf = {}
 
 -- Runs the file through filesystem `FS` and returns its table.

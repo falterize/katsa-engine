@@ -49,10 +49,3 @@ OS threads that each run their own Lua state ("actors"), plus shared memory.  Th
 | `sharedArray:new(ctype, count)` | A zero-filled array of `count` elements of C type `ctype` ('double', 'int32_t', 'uint8_t', ...). |
 | `sharedArray:release()` | Frees the native resources of the object now instead of waiting for garbage collection. |
 | `sharedArray:store(index, value)` | Stores a value at an index. |
-
-<!-- book:nav -->
----
-**Katsa book** · chapter 12, API reference · page 23 of 25
-
-[← katsa.system](system.md) · [Contents](../../book/README.md) · [katsa.timer →](timer.md)
-<!-- /book:nav -->

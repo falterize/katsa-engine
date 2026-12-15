@@ -33,10 +33,3 @@ pointer state.
 | `katsa.mouse.setVisible(visible)` | Shows or hides the cursor. |
 | `katsa.mouse.setX(x)` | Moves the cursor horizontally to x (logical window pixels), keeping y. |
 | `katsa.mouse.setY(y)` | Moves the cursor vertically to y (logical window pixels), keeping x. |
-
-<!-- book:nav -->
----
-**Katsa book** · chapter 12, API reference · page 15 of 25
-
-[← katsa.math](math.md) · [Contents](../../book/README.md) · [katsa.net →](net.md)
-<!-- /book:nav -->

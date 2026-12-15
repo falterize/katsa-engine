@@ -13,7 +13,7 @@
 Добавьте `restart` в действия сцены. Замените `conf.lua` сцены (`game/scenes/start/conf.lua`):
 
 ```lua title="game/scenes/start/conf.lua"
--- Scene settings: the input actions this scene reads (see docs/guides/input/inputMap.md).
+-- Scene settings: the input actions this scene reads (see docs/manual/input/01-actions.md).
 return {
     input = {
         moveLeft = { 'key:a', 'key:left', 'axis:leftx.left' },
@@ -188,6 +188,6 @@ return Game
 Запустите игру и соберите все пять монет. В сообщении — ваше время и лучшее. Нажмите **R**: игрок вернётся на старт, монеты появятся снова, таймер начнётся заново. Закройте игру, запустите снова и выиграйте ещё раз: лучшее время — наименьшее из всех забегов, потому что оно читается из файла.
 
 !!! note "Где файл сохранения?"
-    `katsa.filesystem.getSaveDirectory()` печатает папку. В Linux это `~/.local/share/Katsa/katsa-coin-run`, в Windows `%APPDATA%/Katsa/katsa-coin-run`. Удалите там `saves/coinrun/best.txt`, чтобы сбросить лучшее время. Сохранения описаны в [Данные сохранения](../../../guides/development/saveData.md).
+    `katsa.filesystem.getSaveDirectory()` печатает папку. В Linux это `~/.local/share/Katsa/katsa-coin-run`, в Windows `%APPDATA%/Katsa/katsa-coin-run`. Удалите там `saves/coinrun/best.txt`, чтобы сбросить лучшее время. Сохранения описаны в [Данные сохранения](../../core-concepts/11-saving-data.md).
 
 **Дальше:** [Шлифовка](08-polish.md).

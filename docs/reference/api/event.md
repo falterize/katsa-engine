@@ -16,10 +16,3 @@ a FIFO of events plus the pump that moves OS events into it.
 | `katsa.event.quit(exitStatus)` | Asks the program to quit. exitStatus becomes the process exit code (0 when nil). Scenes may refuse through their quit callback. |
 | `katsa.event.setSource(iteratorFactory)` | The platform registers the function that yields OS events as tables { name, ... }. |
 | `katsa.event.wait()` | Pumps pending work and returns the next event, or nil when the queue is empty. It does not block. |
-
-<!-- book:nav -->
----
-**Katsa book** · chapter 12, API reference · page 6 of 25
-
-[← katsa.dialog](dialog.md) · [Contents](../../book/README.md) · [katsa.filesystem →](filesystem.md)
-<!-- /book:nav -->

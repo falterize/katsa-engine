@@ -19,10 +19,3 @@ local fps = katsa.timer.getFPS()
 | `katsa.timer.getTime()` | Returns the seconds since the program started (a monotonic clock, not the date). |
 | `katsa.timer.sleep(seconds)` | Pauses the program for that many seconds (fractions allowed). |
 | `katsa.timer.step()` | Advances the frame clock and returns the time since the previous step. |
-
-<!-- book:nav -->
----
-**Katsa book** · chapter 12, API reference · page 24 of 25
-
-[← katsa.thread](thread.md) · [Contents](../../book/README.md) · [katsa.window →](window.md)
-<!-- /book:nav -->

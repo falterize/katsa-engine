@@ -67,6 +67,6 @@ manager:pop()                       -- back to the scene below
 manager:requestSwitch(sceneFactory) -- the same as switch, at a safe point of the frame
 ```
 
-Use `requestSwitch` from a collision callback or a signal handler: a world must not be destroyed while its physics runs. The full manager is described in the [framework guide](../../guides/development/framework.md).
+Use `requestSwitch` from a collision callback or a signal handler: a world must not be destroyed while its physics runs. The full manager is described in the [framework guide](../internals/01-architecture.md).
 
 **Next:** [Nodes and the tree](02-nodes-and-the-tree.md).

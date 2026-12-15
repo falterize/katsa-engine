@@ -113,7 +113,7 @@ function C:setCurrentCamera(camera, seconds)
     return self._world:setCamera(camera, seconds)
 end
 
--- Defines a custom node class for this world (see docs/guides/development/plugins.md).
+-- Defines a custom node class for this world (see docs/manual/plugins-and-tools/01-plugins.md).
 function C:registerNodeType(name, definition)
     return self._world:registerNodeType(name, definition)
 end

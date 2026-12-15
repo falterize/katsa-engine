@@ -216,10 +216,3 @@ world:update(1 / 60)
 | `world:translateOrigin(x, y)` | Shifts the origin of the world. |
 | `world:typeOf(name)` | Returns `true` when the object is of the given type name or derives from it. |
 | `world:update(dt, velocityIterations, positionIterations)` | Advances it by one step. |
-
-<!-- book:nav -->
----
-**Katsa book** · chapter 12, API reference · page 19 of 25
-
-[← katsa.notification](notification.md) · [Contents](../../book/README.md) · [katsa.process →](process.md)
-<!-- /book:nav -->

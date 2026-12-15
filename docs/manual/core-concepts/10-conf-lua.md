@@ -1,6 +1,6 @@
 # conf.lua
 
-Every project and every scene has a `conf.lua`: a Lua file that returns a table. This page lists the keys you will use; the [full list](../../book/conf.md) has the rest.
+Every project and every scene has a `conf.lua`: a Lua file that returns a table. This page lists the keys you will use; the [full list](10-conf-lua.md) has the rest.
 
 **You will learn**
 

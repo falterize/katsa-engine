@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 import shutil
 
-# The categories every scene has, even when empty (see docs/guides/development/scenes.md).
+# The categories every scene has, even when empty (see docs/manual/core-concepts/01-scenes.md).
 REQUIRED_DIRECTORIES = (
     'assets/models', 'assets/textures', 'assets/audio', 'assets/shaders', 'assets/fonts',
     'nodes', 'systems', 'scripts', 'scripts/ui',

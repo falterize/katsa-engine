@@ -1,11 +1,11 @@
--- Every ```lua block of the guides and the reference must at least compile. A block that is a
+-- Every ```lua block of the manual and the reference must at least compile. A block that is a
 -- fragment on purpose starts with a `-- fragment` line and is skipped. A block that starts with
 -- `-- example` is also run: `world` is a World3D and `ui` a World2D inside it, both empty, with
 -- physics, and the block must finish without an error. It leaves the world to the next block only
 -- through `world`, so every example starts from scratch.
 local Module = {}
 
-local ROOTS = { 'docs/guides', 'docs/reference', 'docs/manual' }
+local ROOTS = { 'docs/reference', 'docs/manual' }
 
 local function files()
     local list = {}

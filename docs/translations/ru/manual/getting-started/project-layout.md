@@ -36,7 +36,7 @@ return {
 }
 ```
 
-Полный список — в [conf.lua](../../book/conf.md).
+Полный список — в [conf.lua](../core-concepts/10-conf-lua.md).
 
 ## Пути ресурсов
 

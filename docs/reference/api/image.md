@@ -31,10 +31,3 @@ ImageData backed by a plain FFI byte buffer.
 | `imageData:setPixel(x, y, r, g, b, a)` | Sets the pixel. |
 | `imageData:type()` | Returns the type name of the object. |
 | `imageData:typeOf(name)` | Returns `true` when the object is of the given type name or derives from it. |
-
-<!-- book:nav -->
----
-**Katsa book** · chapter 12, API reference · page 10 of 25
-
-[← katsa.graphics](graphics.md) · [Contents](../../book/README.md) · [katsa (root) →](katsa.md)
-<!-- /book:nav -->

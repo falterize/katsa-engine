@@ -79,7 +79,7 @@ window creation and queries.
 | `katsa.window.setResizable(resizable)` | Lets the user resize the window by dragging its edge (true) or not (false). |
 | `katsa.window.setSize(width, height)` | Window state of the main window, named after Godot's DisplayServer. Sizes are raw pixels. |
 | `katsa.window.setTitle(title)` | Sets the window title. |
-| `katsa.window.setTransparent(enabled)` | Lets the desktop show through where the frame is cleared with alpha 0 (see guides/katsa/windows). |
+| `katsa.window.setTransparent(enabled)` | Lets the desktop show through where the frame is cleared with alpha 0 (see docs/manual/platforms/02-windows.md). |
 | `katsa.window.setVSync(interval)` | Sets vertical sync: true or 1 on, false or 0 off, -1 adaptive. |
 | `katsa.window.setVisible(visible)` | Window state calls, shared by the main window and every other one (see object.lua). |
 | `katsa.window.showMessageBox(...)` | A system message box; see messageBox.lua for both forms. Attached to the main window unless `attach` is false (the button-list form passes it fifth). |
@@ -112,10 +112,3 @@ window creation and queries.
 | `windowObject:setModal(modal)` | Sets the modal. |
 | `windowObject:setParent(parent)` | `parent` is a window or an id; nil goes back to the main window. |
 | `windowObject:setQuitOnClose(quit)` | Closing this window by the user's hand ends the program too. The default is true for the main window and false for the others; any window can be switched (nil restores the default). When the main window is switched off, closing it only hides it and the program runs on until a window that quits on close is closed, or no window is left. |
-
-<!-- book:nav -->
----
-**Katsa book** · chapter 12, API reference · page 25 of 25
-
-[← katsa.timer](timer.md) · [Contents](../../book/README.md) · [katsa runtime layer →](../../guides/katsa/platform.md)
-<!-- /book:nav -->

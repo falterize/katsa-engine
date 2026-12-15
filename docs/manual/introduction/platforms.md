@@ -16,7 +16,7 @@ Where Katsa runs and how much of it has been checked.
 | macOS | the same | Xcode command line tools for the native libraries |
 | Android | an APK built from the host | Touch controls and a movable joystick are built in |
 
-Steps for each platform are in [Running and building Katsa](../../guides/katsa/building.md).
+Steps for each platform are in [Running and building Katsa](../platforms/01-running-and-packaging.md).
 
 ## What is checked, and how
 
