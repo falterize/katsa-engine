@@ -1,0 +1,86 @@
+# Camera3D
+
+The eye of a 3D world: where you look from and with which lens.
+
+**You will learn**
+
+- how to create a camera and make it current,
+- perspective and orthographic lenses,
+- turning a screen point into a ray and back.
+
+## Create and use
+
+```lua
+-- example
+local camera = world:create('Camera3D', {
+    name = 'Main',
+    position = { 0, 6, -10 },
+    rotation = { 25, 0, 0 },     -- pitch, yaw, roll in degrees
+    fov = 70,
+    near = 0.5,
+    far = 800,
+})
+print(camera.fov)
+```
+
+```lua
+-- fragment
+world:setCurrentCamera(camera)       -- on the World3D node of your scene
+```
+
+The world draws through its current camera. A camera looks along its local **+Z axis** (the gameplay forward of the engine). Rotation `{ 25, 0, 0 }` tips it down by 25 degrees. `world:setCurrentCamera(camera, seconds)` blends to another camera over some seconds: a cut with a fade.
+
+| Property | Meaning |
+| --- | --- |
+| `projectionMode` | `Perspective` (default) or `Orthographic` |
+| `fov` | vertical field of view in degrees, 1 to 179 (perspective only) |
+| `near`, `far` | clip distances; `0 < near < far` |
+| `drawDistance` | nothing farther than this is drawn |
+| `orthoSize`, `zoom`, `orthoNear` | the orthographic lens (see below) |
+| `followMode` | `Free`, `FirstPerson` or `ThirdPerson`: the style of the built-in free camera |
+
+## Following a target
+
+A camera has no follow property: you place it. The simplest follow is an assignment in your `update`, as in the first tutorial:
+
+```lua
+-- fragment
+function Scene.update(dt)
+    local target = player.position
+    camera.position = { target[1], target[2] + 4, target[3] - 8 }
+end
+```
+
+For a look direction you do not compute angles by hand: `camera:look(dx, dy, sensitivity)` turns the camera by mouse deltas (clamped when `pitchLimit` is set), `camera:move(x, z, y, dt, speed)` flies it along its heading, and `camera:getLookRotation()` returns pitch and yaw in degrees.
+
+## Orthographic
+
+An orthographic camera shows everything at one scale: a top-down map, an isometric game, a 2.5D side view.
+
+```lua
+-- example
+local top = world:create('Camera3D', { projectionMode = 'Orthographic', position = { 0, 40, 0 }, rotation = { 90, 0, 0 } })
+top.orthoSize = 12        -- 12 units from the middle to the top edge at zoom 1
+top.zoom = 2              -- magnify: now 6 units
+top:zoomBy(1)             -- one wheel step in: zoom * 1.1
+print(top:isOrthographic(), top.zoom)
+```
+
+The visible half-height is `orthoSize / zoom`; the width follows the window. To zoom, change `zoom` or `orthoSize`, never move the camera along its view direction: that does not change the scale. An orthographic camera has no eye, so geometry "behind" its position is visible: clipping starts at `-far` by default (`orthoNear` sets a hard near plane). `camera.nearClip` is the clip distance in effect for either lens.
+
+## Screen and world
+
+```lua
+-- fragment
+local origin, direction = camera:screenRay(x, y)     -- a ray through a screen pixel
+local sx, sy, depth = camera:project({ 4, 1, 10 })   -- a world point to a screen pixel
+local pixels = camera:pixelsPerUnitAt(10)            -- screen pixels per world unit at that depth
+if camera:visible({ 4, 1, 10 }, 2) then end          -- may a sphere (position, radius) be seen?
+```
+
+Always project, pick and cull through these methods and never divide by `camera.focal`: they are right for both lenses. `screenRay` fills and returns two tables; pass your own `origin, direction` tables to avoid garbage in a loop.
+
+!!! note
+    The sky is always drawn with the camera's `fov`, also in orthographic mode, because it is infinitely far away.
+
+**Next:** [Meshes and shapes](02-meshes-and-shapes.md).

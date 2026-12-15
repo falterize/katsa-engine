@@ -99,6 +99,53 @@
                 "docs/manual/2d/05-joints.md",
                 "docs/manual/2d/06-2d-effects.md"
             ]
+        },
+        {
+            "title": "3D",
+            "pages": [
+                "docs/manual/3d/01-camera-3d.md",
+                "docs/manual/3d/02-meshes-and-shapes.md",
+                "docs/manual/3d/03-models.md",
+                "docs/manual/3d/04-materials.md",
+                "docs/manual/3d/05-lights.md",
+                "docs/manual/3d/06-shadows.md",
+                "docs/manual/3d/07-environment-and-sky.md",
+                "docs/manual/3d/08-shaders.md",
+                "docs/manual/3d/09-lod-and-instancing.md",
+                "docs/manual/3d/10-decals-and-panels.md",
+                "docs/manual/3d/11-animation.md",
+                "docs/manual/3d/12-animation-trees.md",
+                "docs/manual/3d/13-inverse-kinematics.md",
+                "docs/manual/3d/14-skeletons-and-blend-shapes.md",
+                "docs/manual/3d/15-render-quality.md"
+            ]
+        },
+        {
+            "title": "Physics",
+            "pages": [
+                "docs/manual/physics/01-bodies-and-colliders.md",
+                "docs/manual/physics/02-collision-shapes.md",
+                "docs/manual/physics/03-constraints.md",
+                "docs/manual/physics/04-queries-and-contacts.md",
+                "docs/manual/physics/05-characters.md",
+                "docs/manual/physics/06-vehicles.md"
+            ]
+        },
+        {
+            "title": "Audio",
+            "pages": [
+                "docs/manual/audio/01-sounds.md",
+                "docs/manual/audio/02-3d-audio.md",
+                "docs/manual/audio/03-audio-effects.md"
+            ]
+        },
+        {
+            "title": "Effects",
+            "pages": [
+                "docs/manual/effects/01-particles.md",
+                "docs/manual/effects/02-ribbons.md",
+                "docs/manual/effects/03-post-processing.md"
+            ]
         }
     ],
     "classes": [

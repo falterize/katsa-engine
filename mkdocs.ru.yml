@@ -337,6 +337,37 @@ nav:
       - '2D-физика': manual/2d/04-physics-2d.md
       - 'Соединения': manual/2d/05-joints.md
       - '2D-эффекты': manual/2d/06-2d-effects.md
+    - '3D':
+      - 'Camera3D': manual/3d/01-camera-3d.md
+      - 'Меши и фигуры': manual/3d/02-meshes-and-shapes.md
+      - 'Модели': manual/3d/03-models.md
+      - 'Материалы': manual/3d/04-materials.md
+      - 'Свет': manual/3d/05-lights.md
+      - 'Тени': manual/3d/06-shadows.md
+      - 'Окружение и небо': manual/3d/07-environment-and-sky.md
+      - 'Шейдеры': manual/3d/08-shaders.md
+      - 'LOD и инстансинг': manual/3d/09-lod-and-instancing.md
+      - 'Декали и панели в мире': manual/3d/10-decals-and-panels.md
+      - 'Анимация': manual/3d/11-animation.md
+      - 'Деревья анимации': manual/3d/12-animation-trees.md
+      - 'Обратная кинематика': manual/3d/13-inverse-kinematics.md
+      - 'Скелеты и формы смешивания': manual/3d/14-skeletons-and-blend-shapes.md
+      - 'Качество рендера': manual/3d/15-render-quality.md
+    - 'Физика':
+      - 'Тела и коллайдеры': manual/physics/01-bodies-and-colliders.md
+      - 'Формы столкновения': manual/physics/02-collision-shapes.md
+      - 'Ограничения': manual/physics/03-constraints.md
+      - 'Запросы и контакты': manual/physics/04-queries-and-contacts.md
+      - 'Персонажи': manual/physics/05-characters.md
+      - 'Транспорт': manual/physics/06-vehicles.md
+    - 'Звук':
+      - 'Звуки': manual/audio/01-sounds.md
+      - '3D-звук': manual/audio/02-3d-audio.md
+      - 'Аудиоэффекты': manual/audio/03-audio-effects.md
+    - 'Эффекты':
+      - 'Частицы': manual/effects/01-particles.md
+      - 'Ленты': manual/effects/02-ribbons.md
+      - 'Постобработка': manual/effects/03-post-processing.md
     - 'Справочник классов':
       - 'Классы узлов':
         - 'Body2D': manual/classes/nodes/Body2D.md

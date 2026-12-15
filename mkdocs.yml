@@ -334,6 +334,37 @@ nav:
       - '2D physics': manual/2d/04-physics-2d.md
       - 'Joints': manual/2d/05-joints.md
       - '2D effects': manual/2d/06-2d-effects.md
+    - '3D':
+      - 'Camera3D': manual/3d/01-camera-3d.md
+      - 'Meshes and shapes': manual/3d/02-meshes-and-shapes.md
+      - 'Models': manual/3d/03-models.md
+      - 'Materials': manual/3d/04-materials.md
+      - 'Lights': manual/3d/05-lights.md
+      - 'Shadows': manual/3d/06-shadows.md
+      - 'Environment and sky': manual/3d/07-environment-and-sky.md
+      - 'Shaders': manual/3d/08-shaders.md
+      - 'LOD and instancing': manual/3d/09-lod-and-instancing.md
+      - 'Decals and world-space panels': manual/3d/10-decals-and-panels.md
+      - 'Animation': manual/3d/11-animation.md
+      - 'Animation trees': manual/3d/12-animation-trees.md
+      - 'Inverse kinematics': manual/3d/13-inverse-kinematics.md
+      - 'Skeletons and blend shapes': manual/3d/14-skeletons-and-blend-shapes.md
+      - 'Render quality': manual/3d/15-render-quality.md
+    - 'Physics':
+      - 'Bodies and colliders': manual/physics/01-bodies-and-colliders.md
+      - 'Collision shapes': manual/physics/02-collision-shapes.md
+      - 'Constraints': manual/physics/03-constraints.md
+      - 'Queries and contacts': manual/physics/04-queries-and-contacts.md
+      - 'Characters': manual/physics/05-characters.md
+      - 'Vehicles': manual/physics/06-vehicles.md
+    - 'Audio':
+      - 'Sounds': manual/audio/01-sounds.md
+      - '3D audio': manual/audio/02-3d-audio.md
+      - 'Audio effects': manual/audio/03-audio-effects.md
+    - 'Effects':
+      - 'Particles': manual/effects/01-particles.md
+      - 'Ribbons': manual/effects/02-ribbons.md
+      - 'Post-processing': manual/effects/03-post-processing.md
     - 'Class reference':
       - 'Node classes':
         - 'Body2D': manual/classes/nodes/Body2D.md

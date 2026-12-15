@@ -65,8 +65,8 @@ zone.triggerExit:connect(function(other) print(other.name .. ' left') end)
 ```lua
 -- fragment
 local body = player.physics                  -- физический объект узла Body2D
-body:setLinearVelocity(speed, vy)            -- сохранить вертикальную часть, задать горизонтальную
-body:applyImpulse(0, 400)
+body:setVelocity({ speed, vy })          -- сохранить вертикальную часть, задать горизонтальную
+body:applyImpulse({ 0, 400 })
 body:teleport({ 0, 100 }, 0)                 -- прыжок в место: позиция и угол
 ```
 

@@ -65,8 +65,8 @@ Let physics do the moving where you can (forces, gravity). A character is steere
 ```lua
 -- fragment
 local body = player.physics                  -- the physics object of a Body2D node
-body:setLinearVelocity(speed, vy)            -- keep the vertical part, set the horizontal
-body:applyImpulse(0, 400)
+body:setVelocity({ speed, vy })          -- keep the vertical part, set the horizontal
+body:applyImpulse({ 0, 400 })
 body:teleport({ 0, 100 }, 0)                 -- a jump to a place: position and angle
 ```
 

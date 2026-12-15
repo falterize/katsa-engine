@@ -17,12 +17,12 @@ until it is complete; then it replaces them.
 
 ## What exists now
 
-Stages 1 to 4 are written: the **Introduction**, **Getting started**, the tutorials
+Stages 1 to 5 are written: the **Introduction**, **Getting started**, the tutorials
 [Your first 3D game](tutorials/first-3d-game/01-create-the-project.md) (nine pages) and
 [Your first 2D game](tutorials/first-2d-game/01-the-2d-world.md) (six pages; the tests start every step), and
 the fourteen **Core concepts** pages, from [Scenes](core-concepts/01-scenes.md) to
 [Errors and debugging](core-concepts/14-errors-and-debugging.md). The sections **Input** (4 pages), **User interface** (12) and **2D** (6) follow
-([Actions](input/01-actions.md), [Layout](user-interface/01-layout.md), [Camera2D](2d/01-camera-2d.md)). The other sections follow in the stages
+([Actions](input/01-actions.md), [Layout](user-interface/01-layout.md), [Camera2D](2d/01-camera-2d.md)). The sections **3D** (15 pages, from [Camera3D](3d/01-camera-3d.md)), **Physics** (6, from [Bodies and colliders](physics/01-bodies-and-colliders.md)), **Audio** (3) and **Effects** (3) follow. The other sections follow in the stages
 listed in the plan.
 
 The class reference pages are generated from the engine and their descriptions are written by hand.
