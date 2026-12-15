@@ -1,4 +1,4 @@
-# Your first 3D game: build the level
+# Build the level
 
 The level is made of static boxes. You will learn what a physical object is made of and then describe the platforms as a table.
 

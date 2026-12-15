@@ -1,4 +1,4 @@
-# Your first 3D game: coins
+# Coins
 
 Coins are objects the player can touch but not bump into. You make them with a *trigger* and react to the touch with a signal.
 

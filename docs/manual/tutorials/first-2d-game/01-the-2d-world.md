@@ -1,4 +1,4 @@
-# Your first 2D game: the 2D world
+# The 2D world
 
 In this tutorial you build **Star Hop**, a small 2D platformer: you run and jump over platforms, collect five stars, see a counter, a timer result and sparks, and the game keeps your best time. It follows the same steps as [Your first 3D game](../first-3d-game/01-create-the-project.md), so do that one first if you can; this one explains only what is different in 2D.
 

@@ -1,4 +1,4 @@
-# Your first 3D game: create the project
+# Create the project
 
 In this tutorial you build **Coin Run**, a small 3D platformer: you run and jump over platforms, collect five coins, see a coin counter and a timer result on the screen, and the game remembers your best time. It takes about an hour and uses only nodes and a few Lua files.
 

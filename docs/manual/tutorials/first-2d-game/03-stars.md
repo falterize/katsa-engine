@@ -1,4 +1,4 @@
-# Your first 2D game: stars
+# Stars
 
 Stars are the same idea as the coins of the 3D game: static bodies whose collider is a *trigger*. Only the 2D details change.
 

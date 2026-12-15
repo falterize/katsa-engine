@@ -119,17 +119,17 @@ manager:pop()                      -- back to the scene below
 
     ---
 
-    [Your first 3D game: create the project](manual/tutorials/first-3d-game/01-create-the-project.md)  
-    [Your first 3D game: how the project works](manual/tutorials/first-3d-game/02-how-the-project-works.md)  
-    [Your first 3D game: build the level](manual/tutorials/first-3d-game/03-build-the-level.md)  
+    [Create the project](manual/tutorials/first-3d-game/01-create-the-project.md)  
+    [How the project works](manual/tutorials/first-3d-game/02-how-the-project-works.md)  
+    [Build the level](manual/tutorials/first-3d-game/03-build-the-level.md)  
 
 -   :material-gamepad-square: **Your first 2D game**
 
     ---
 
-    [Your first 2D game: the 2D world](manual/tutorials/first-2d-game/01-the-2d-world.md)  
-    [Your first 2D game: the player](manual/tutorials/first-2d-game/02-the-player.md)  
-    [Your first 2D game: stars](manual/tutorials/first-2d-game/03-stars.md)  
+    [The 2D world](manual/tutorials/first-2d-game/01-the-2d-world.md)  
+    [The player](manual/tutorials/first-2d-game/02-the-player.md)  
+    [Stars](manual/tutorials/first-2d-game/03-stars.md)  
 
 -   :material-family-tree: **Core concepts**
 

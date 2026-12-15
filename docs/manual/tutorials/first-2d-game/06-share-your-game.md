@@ -1,4 +1,4 @@
-# Your first 2D game: share your game
+# Share your game
 
 Packing a 2D game is exactly the same as packing a 3D one, because both are a project.
 

@@ -1,4 +1,4 @@
-# Your first 2D game: counter, win and save
+# Counter, win and save
 
 The game gets its screen text, an end and a remembered best time. The code is the 3D game's, with the 2D world in place of the 3D one.
 

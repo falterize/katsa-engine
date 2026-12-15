@@ -119,17 +119,17 @@ manager:pop()                      -- back to the scene below
 
     ---
 
-    [Ваша первая 3D-игра: создаём проект](manual/tutorials/first-3d-game/01-create-the-project.md)  
-    [Ваша первая 3D-игра: как устроен проект](manual/tutorials/first-3d-game/02-how-the-project-works.md)  
-    [Ваша первая 3D-игра: строим уровень](manual/tutorials/first-3d-game/03-build-the-level.md)  
+    [Создаём проект](manual/tutorials/first-3d-game/01-create-the-project.md)  
+    [Как устроен проект](manual/tutorials/first-3d-game/02-how-the-project-works.md)  
+    [Строим уровень](manual/tutorials/first-3d-game/03-build-the-level.md)  
 
 -   :material-gamepad-square: **Ваша первая 2D-игра**
 
     ---
 
-    [Ваша первая 2D-игра: 2D-мир](manual/tutorials/first-2d-game/01-the-2d-world.md)  
-    [Ваша первая 2D-игра: игрок](manual/tutorials/first-2d-game/02-the-player.md)  
-    [Ваша первая 2D-игра: звёзды](manual/tutorials/first-2d-game/03-stars.md)  
+    [2D-мир](manual/tutorials/first-2d-game/01-the-2d-world.md)  
+    [Игрок](manual/tutorials/first-2d-game/02-the-player.md)  
+    [Звёзды](manual/tutorials/first-2d-game/03-stars.md)  
 
 -   :material-family-tree: **Основные понятия**
 

@@ -1,4 +1,4 @@
-# Your first 2D game: the player
+# The player
 
 The player is a box that runs and jumps. There is no ready-made character controller in 2D: you set the velocity yourself, and a ray tells you whether the player stands on something.
 

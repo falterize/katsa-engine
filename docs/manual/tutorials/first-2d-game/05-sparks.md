@@ -1,4 +1,4 @@
-# Your first 2D game: sparks
+# Sparks
 
 A small burst of sparks makes a pickup feel good. In Katsa a burst is a *particle emitter*.
 

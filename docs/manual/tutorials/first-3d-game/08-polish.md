@@ -1,4 +1,4 @@
-# Your first 3D game: polish
+# Polish
 
 The game is complete. This page adds atmosphere with two small changes, then lists things to try on your own.
 

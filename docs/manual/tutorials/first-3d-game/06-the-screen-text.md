@@ -1,4 +1,4 @@
-# Your first 3D game: the screen text
+# The screen text
 
 The coin counter is text on the screen. The screen is itself a world: a `World2D` that sits inside the 3D world.
 

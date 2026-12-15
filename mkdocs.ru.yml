@@ -118,22 +118,22 @@ nav:
       - 'Файлы вашего проекта': manual/getting-started/project-layout.md
       - 'Инструменты в работе': manual/getting-started/tools.md
     - 'Ваша первая 3D-игра':
-      - 'Ваша первая 3D-игра: создаём проект': manual/tutorials/first-3d-game/01-create-the-project.md
-      - 'Ваша первая 3D-игра: как устроен проект': manual/tutorials/first-3d-game/02-how-the-project-works.md
-      - 'Ваша первая 3D-игра: строим уровень': manual/tutorials/first-3d-game/03-build-the-level.md
-      - 'Ваша первая 3D-игра: игрок': manual/tutorials/first-3d-game/04-the-player.md
-      - 'Ваша первая 3D-игра: монеты': manual/tutorials/first-3d-game/05-coins.md
-      - 'Ваша первая 3D-игра: текст на экране': manual/tutorials/first-3d-game/06-the-screen-text.md
-      - 'Ваша первая 3D-игра: победа, перезапуск и сохранение': manual/tutorials/first-3d-game/07-win-restart-save.md
-      - 'Ваша первая 3D-игра: шлифовка': manual/tutorials/first-3d-game/08-polish.md
-      - 'Ваша первая 3D-игра: поделитесь игрой': manual/tutorials/first-3d-game/09-share-your-game.md
+      - 'Создаём проект': manual/tutorials/first-3d-game/01-create-the-project.md
+      - 'Как устроен проект': manual/tutorials/first-3d-game/02-how-the-project-works.md
+      - 'Строим уровень': manual/tutorials/first-3d-game/03-build-the-level.md
+      - 'Игрок': manual/tutorials/first-3d-game/04-the-player.md
+      - 'Монеты': manual/tutorials/first-3d-game/05-coins.md
+      - 'Текст на экране': manual/tutorials/first-3d-game/06-the-screen-text.md
+      - 'Победа, перезапуск и сохранение': manual/tutorials/first-3d-game/07-win-restart-save.md
+      - 'Шлифовка': manual/tutorials/first-3d-game/08-polish.md
+      - 'Поделитесь игрой': manual/tutorials/first-3d-game/09-share-your-game.md
     - 'Ваша первая 2D-игра':
-      - 'Ваша первая 2D-игра: 2D-мир': manual/tutorials/first-2d-game/01-the-2d-world.md
-      - 'Ваша первая 2D-игра: игрок': manual/tutorials/first-2d-game/02-the-player.md
-      - 'Ваша первая 2D-игра: звёзды': manual/tutorials/first-2d-game/03-stars.md
-      - 'Ваша первая 2D-игра: счётчик, победа и сохранение': manual/tutorials/first-2d-game/04-counter-win-save.md
-      - 'Ваша первая 2D-игра: искры': manual/tutorials/first-2d-game/05-sparks.md
-      - 'Ваша первая 2D-игра: поделитесь игрой': manual/tutorials/first-2d-game/06-share-your-game.md
+      - '2D-мир': manual/tutorials/first-2d-game/01-the-2d-world.md
+      - 'Игрок': manual/tutorials/first-2d-game/02-the-player.md
+      - 'Звёзды': manual/tutorials/first-2d-game/03-stars.md
+      - 'Счётчик, победа и сохранение': manual/tutorials/first-2d-game/04-counter-win-save.md
+      - 'Искры': manual/tutorials/first-2d-game/05-sparks.md
+      - 'Поделитесь игрой': manual/tutorials/first-2d-game/06-share-your-game.md
     - 'Основные понятия':
       - 'Сцены': manual/core-concepts/01-scenes.md
       - 'Узлы и дерево': manual/core-concepts/02-nodes-and-the-tree.md

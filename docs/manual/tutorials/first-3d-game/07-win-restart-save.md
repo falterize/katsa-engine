@@ -1,4 +1,4 @@
-# Your first 3D game: winning, restarting and saving
+# Winning, restarting and saving
 
 The game needs an end. When the last coin is taken, you stop the timer, show the result and keep the best time for the next run.
 

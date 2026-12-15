@@ -1,4 +1,4 @@
-# Your first 3D game: share your game
+# Share your game
 
 A project is a folder. To give it to someone you pack it into one file.
 

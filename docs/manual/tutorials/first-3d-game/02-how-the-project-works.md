@@ -1,4 +1,4 @@
-# Your first 3D game: how the project works
+# How the project works
 
 Before changing anything, look at what `createProject.py` made. The page names every file you will touch.
 

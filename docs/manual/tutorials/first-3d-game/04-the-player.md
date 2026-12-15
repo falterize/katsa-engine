@@ -1,4 +1,4 @@
-# Your first 3D game: the player
+# The player
 
 The starter already has a walking capsule. In this page you read how it works, then tune it and add a way to put it back at the start.
 
