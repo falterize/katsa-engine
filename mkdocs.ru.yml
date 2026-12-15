@@ -290,11 +290,39 @@ nav:
       - 'Ваша первая 3D-игра: победа, перезапуск и сохранение': manual/tutorials/first-3d-game/07-win-restart-save.md
       - 'Ваша первая 3D-игра: шлифовка': manual/tutorials/first-3d-game/08-polish.md
       - 'Ваша первая 3D-игра: поделитесь игрой': manual/tutorials/first-3d-game/09-share-your-game.md
+    - 'Ваша первая 2D-игра':
+      - 'Ваша первая 2D-игра: 2D-мир': manual/tutorials/first-2d-game/01-the-2d-world.md
+      - 'Ваша первая 2D-игра: игрок': manual/tutorials/first-2d-game/02-the-player.md
+      - 'Ваша первая 2D-игра: звёзды': manual/tutorials/first-2d-game/03-stars.md
+      - 'Ваша первая 2D-игра: счётчик, победа и сохранение': manual/tutorials/first-2d-game/04-counter-win-save.md
+      - 'Ваша первая 2D-игра: искры': manual/tutorials/first-2d-game/05-sparks.md
+      - 'Ваша первая 2D-игра: поделитесь игрой': manual/tutorials/first-2d-game/06-share-your-game.md
+    - 'Основные понятия':
+      - 'Сцены': manual/core-concepts/01-scenes.md
+      - 'Узлы и дерево': manual/core-concepts/02-nodes-and-the-tree.md
+      - 'Кадр': manual/core-concepts/03-the-frame.md
+      - 'Миры и камеры': manual/core-concepts/04-worlds-and-cameras.md
+      - 'Преобразования': manual/core-concepts/05-transforms.md
+      - 'Сигналы': manual/core-concepts/06-signals.md
+      - 'Ваш собственный код': manual/core-concepts/07-your-own-code.md
+      - 'Сервисы': manual/core-concepts/08-services.md
+      - 'Префабы': manual/core-concepts/09-prefabs.md
+      - 'conf.lua': manual/core-concepts/10-conf-lua.md
+      - 'Сохранение данных': manual/core-concepts/11-saving-data.md
+      - 'Локализация': manual/core-concepts/12-localization.md
+      - 'Время и пауза': manual/core-concepts/13-time-and-pausing.md
+      - 'Ошибки и отладка': manual/core-concepts/14-errors-and-debugging.md
     - 'Справочник классов':
       - 'Классы узлов':
+        - 'Body2D': manual/classes/nodes/Body2D.md
         - 'Body3D': manual/classes/nodes/Body3D.md
+        - 'Camera2D': manual/classes/nodes/Camera2D.md
         - 'Camera3D': manual/classes/nodes/Camera3D.md
+        - 'Collider2D': manual/classes/nodes/Collider2D.md
+        - 'Frame': manual/classes/nodes/Frame.md
+        - 'Label': manual/classes/nodes/Label.md
         - 'Mesh3D': manual/classes/nodes/Mesh3D.md
+        - 'ParticleEmitter2D': manual/classes/nodes/ParticleEmitter2D.md
   - 'Проект':
     - 'Changelog': changelog.md
     - 'Aliases and legacy fallbacks': aliases.md

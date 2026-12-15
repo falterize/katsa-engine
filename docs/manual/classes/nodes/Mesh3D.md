@@ -20,6 +20,10 @@ crate.rotation = { 0, 45, 0 }
 `size` is the size of the geometry; `scale` scales the whole branch. `lightInfluence = 0` draws the mesh with its own
 colour, ignoring lights and fog.
 
+`size` means the same for the round shapes as for a `Collider3D`: a `Sphere` is as wide as `size[1]`, and a
+`Capsule` is `size[1]` wide and `size[2]` high **in total**, with round ends at any height, so
+`{ 0.8, 1.8, 0.8 }` is a 1.8 m person that matches the collider of the same size.
+
 <!-- generated:begin -->
 Base chain: Node3D → Node
 

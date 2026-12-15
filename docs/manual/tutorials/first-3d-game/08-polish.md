@@ -58,6 +58,9 @@ function Level.build(world)
     environment.fog.enabled = true
     environment.fog.density = 0.006
 
+    -- The editor view draws lights as yellow wireframes; the game does not need them.
+    environment.debug.gizmos.enabled = false
+
     -- A warm light over the island with the last coin.
     world:create('PointLight3D', {
         name = 'IslandLight',
@@ -76,9 +79,12 @@ return Level
 ```
 
 - `environment.fog.enabled` and `fog.density` add haze; a higher density hides the far platforms sooner.
+- `environment.debug.gizmos.enabled = false` hides the yellow wireframe that is drawn for a light while you develop. It belongs to the debug settings, and the wireframe is only a helper; turn it back on to see where a light is and how far it reaches.
 - `PointLight3D` lights its surroundings out to `range`. Its `color` is on a 0 to 255 scale (unlike the 0 to 1 of mesh colors); `brightness` is its strength.
 
 Run the game and walk to the island.
+
+![The finished game: the counter, platforms with coins, fog and the sky](../../../images/manual/first-3d-game/final.png)
 
 !!! info "Real hardware"
     How the light and fog look depends on the screen and the quality profile. The tutorial was checked by starting the game with them; look at the result and adjust the numbers to taste. `Environment:applyQualityProfile` lowers the cost on a slow computer without removing effects.

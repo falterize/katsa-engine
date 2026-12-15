@@ -10,6 +10,22 @@ local factories = { Box = 'cube', Sphere = 'sphere', Capsule = 'capsule', Plane 
 -- The old lowercase names of `kind`, for the hint of the error that reports a leftover `kind`.
 local shapeNames = { cube = 'Box', sphere = 'Sphere', capsule = 'Capsule', plane = 'Plane', quad = 'Quad' }
 
+-- Capsule meshes exist per diameter / height ratio (in steps of 1/64, at most 64 geometries),
+-- because a scale cannot keep the end caps round.
+local CAPSULE_STEPS = 64
+
+local function capsuleGeometry(world, size)
+    local height = math.max(size[2], 1e-6)
+    local ratio = math.min(math.max(size[1], size[3]) / height, 1)
+    local step = math.max(math.floor(ratio * CAPSULE_STEPS + 0.5), 1)
+    local key = 'Capsule' .. step
+    if not world.geometry[key] then
+        world.geometry[key] = Geometry.capsule(step / CAPSULE_STEPS)
+        world.resources:own(world.geometry[key].mesh)
+    end
+    return world.geometry[key]
+end
+
 function Objects.install(World3D)
     function World3D:addObject(o)
         assert(
@@ -53,7 +69,8 @@ function Objects.install(World3D)
                 .. '"'
         )
         o.shape = o.shape or 'Box'
-        if not o.geometry and not self.geometry[o.shape] then
+        o._capsuleShaped = not o.geometry and o.shape == 'Capsule'
+        if not o.geometry and o.shape ~= 'Capsule' and not self.geometry[o.shape] then
             local factory = Geometry[factories[o.shape]]
             assert(
                 type(factory) == 'function',
@@ -62,7 +79,11 @@ function Objects.install(World3D)
             self.geometry[o.shape] = factory()
             self.resources:own(self.geometry[o.shape].mesh)
         end
-        o.geometry = o.geometry or self.geometry[o.shape]
+        if o._capsuleShaped then
+            o.geometry = capsuleGeometry(self, o.size)
+        else
+            o.geometry = o.geometry or self.geometry[o.shape]
+        end
         o.image = self.resources:image('white')
         o.matrix = M.identity()
         o.normal = {}
@@ -107,6 +128,9 @@ function Objects.install(World3D)
         renderPose = renderPose and o._renderWasInterpolated == true or false
         local revision = renderPose and o._renderRevision or o._transformRevision
         local size = readValue(o.size)
+        if o._capsuleShaped then
+            o.geometry = capsuleGeometry(self, size)
+        end
         if
             o._usingRenderPose ~= renderPose
             or revision ~= o._worldRevision

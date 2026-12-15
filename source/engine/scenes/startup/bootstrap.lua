@@ -263,7 +263,14 @@ function Bootstrap.install(options)
         end
         if smoke then
             frames = frames + 1
-            if frames == 10 then
+            -- KATSA_SMOKE_FRAMES runs more frames (scripted checks, screenshots);
+            -- KATSA_SMOKE_SHOT=<file.png> saves the last frame.
+            local last = tonumber(os.getenv('KATSA_SMOKE_FRAMES')) or 10
+            local shot = os.getenv('KATSA_SMOKE_SHOT')
+            if shot and frames == last - 1 then
+                katsa.graphics.captureScreenshot(shot)
+            end
+            if frames == last then
                 assert(
                     #manager.journal.entries == 0,
                     'Scene reported runtime errors: '
@@ -278,7 +285,7 @@ function Bootstrap.install(options)
                 if scene and scene.package then
                     scene.package:loadClasses()
                 end
-                print('PASSED SMOKE: ten update/render frames')
+                print(('PASSED SMOKE: %d update/render frames'):format(last))
                 katsa.event.quit()
             end
         end

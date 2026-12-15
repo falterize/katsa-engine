@@ -3,8 +3,12 @@
 -- must start. `run` checks the pages (cheap); `smoke` starts the project after every page.
 local Module = {}
 
-local PAGES = 'docs/manual/tutorials/first-3d-game'
-local RUSSIAN = 'docs/translations/ru/manual/tutorials/first-3d-game'
+local TUTORIALS = {
+    { name = 'first-3d-game', project = 'coin-run', pages = 9 },
+    { name = 'first-2d-game', project = 'star-hop', pages = 6 },
+}
+local ENGLISH = 'docs/manual/tutorials/'
+local RUSSIAN = 'docs/translations/ru/manual/tutorials/'
 
 local function read(path)
     local handle = assert(io.open(path, 'rb'))
@@ -40,11 +44,11 @@ function Module.files(page)
     return out
 end
 
-function Module.run(self)
-    local english, russian = pages(PAGES), pages(RUSSIAN)
+local function check(self, tutorial)
+    local english, russian = pages(ENGLISH .. tutorial.name), pages(RUSSIAN .. tutorial.name)
     self:check(
-        #english >= 9 and #english == #russian,
-        'The 3D tutorial has the same pages in both languages'
+        #english == tutorial.pages and #russian == tutorial.pages,
+        ('The %s tutorial has %d pages in both languages'):format(tutorial.name, tutorial.pages)
     )
     local same, compiles = true, true
     for index, page in ipairs(english) do
@@ -56,8 +60,14 @@ function Module.run(self)
             compiles = compiles and loadstring(file.code, '=' .. page .. ':' .. file.path) ~= nil
         end
     end
-    self:check(same, 'English and Russian tutorial pages hold the same project files')
-    self:check(compiles, 'Every project file of the tutorial pages compiles')
+    self:check(same, tutorial.name .. ': English and Russian pages hold the same project files')
+    self:check(compiles, tutorial.name .. ': every project file of the pages compiles')
+end
+
+function Module.run(self)
+    for _, tutorial in ipairs(TUTORIALS) do
+        check(self, tutorial)
+    end
 end
 
 local function shell(command)
@@ -66,10 +76,11 @@ local function shell(command)
 end
 
 -- Builds the project of the first `count` pages in `target` and starts it for ten frames.
-local function start(count, target)
+local function start(tutorial, count, target)
     local lua = arg and arg[-1] or 'luajit'
-    local created = shell('python3 tools/project/createProject.py ' .. target .. ' --name coin-run >/dev/null')
-    for index, page in ipairs(pages(PAGES)) do
+    local create = 'python3 tools/project/createProject.py %s --name %s >/dev/null'
+    local created = shell(create:format(target, tutorial.project))
+    for index, page in ipairs(pages(ENGLISH .. tutorial.name)) do
         if index <= count then
             for _, file in ipairs(Module.files(page)) do
                 local handle = assert(io.open(target .. '/' .. file.path, 'wb'))
@@ -89,13 +100,15 @@ end
 function Module.smoke(self, every)
     local base = os.tmpname()
     os.remove(base)
-    local total = #pages(PAGES)
-    for count = every and 1 or total, total do
-        local target = base .. count
-        local ok, output = start(count, target)
-        local message = 'The tutorial project starts after page %d: %s'
-        self:check(ok, message:format(count, ok and '' or output:sub(-400)))
-        os.execute('rm -rf ' .. target)
+    for _, tutorial in ipairs(TUTORIALS) do
+        local total = tutorial.pages
+        for count = every and 1 or total, total do
+            local target = base .. tutorial.project .. count
+            local ok, output = start(tutorial, count, target)
+            local message = 'The %s project starts after page %d: %s'
+            self:check(ok, message:format(tutorial.name, count, ok and '' or output:sub(-400)))
+            os.execute('rm -rf ' .. target)
+        end
     end
 end
 

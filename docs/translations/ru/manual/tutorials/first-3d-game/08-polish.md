@@ -58,6 +58,9 @@ function Level.build(world)
     environment.fog.enabled = true
     environment.fog.density = 0.006
 
+    -- The editor view draws lights as yellow wireframes; the game does not need them.
+    environment.debug.gizmos.enabled = false
+
     -- A warm light over the island with the last coin.
     world:create('PointLight3D', {
         name = 'IslandLight',
@@ -76,9 +79,12 @@ return Level
 ```
 
 - `environment.fog.enabled` и `fog.density` добавляют дымку; чем выше плотность, тем раньше скрываются дальние платформы.
+- `environment.debug.gizmos.enabled = false` скрывает жёлтый каркас, который рисуется у света во время разработки. Это отладочная настройка, каркас — лишь помощник; включите его обратно, чтобы увидеть, где свет и как далеко он достаёт.
 - `PointLight3D` освещает окрестности на расстояние `range`. Его `color` задаётся в диапазоне 0–255 (в отличие от 0–1 у цветов мешей); `brightness` — сила.
 
 Запустите игру и дойдите до острова.
+
+![Готовая игра: счётчик, платформы с монетами, туман и небо](../../../images/manual/first-3d-game/final.png)
 
 !!! info "Реальное устройство"
     Как выглядят свет и туман, зависит от экрана и профиля качества. Урок проверен запуском игры с ними; посмотрите на результат и подберите числа по вкусу. `Environment:applyQualityProfile` снижает нагрузку на медленном компьютере, не убирая эффекты.

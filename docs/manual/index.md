@@ -17,13 +17,18 @@ until it is complete; then it replaces them.
 
 ## What exists now
 
-Stages 1 and 2 are written: the **Introduction**, **Getting started** and the tutorial
-[Your first 3D game](tutorials/first-3d-game/01-create-the-project.md) (nine pages; each step is started by
-the tests). The other sections follow in the stages listed in the plan.
+Stages 1 to 3 are written: the **Introduction**, **Getting started**, the tutorials
+[Your first 3D game](tutorials/first-3d-game/01-create-the-project.md) (nine pages) and
+[Your first 2D game](tutorials/first-2d-game/01-the-2d-world.md) (six pages; the tests start every step), and
+the fourteen **Core concepts** pages, from [Scenes](core-concepts/01-scenes.md) to
+[Errors and debugging](core-concepts/14-errors-and-debugging.md). The other sections follow in the stages
+listed in the plan.
 
 The class reference pages are generated from the engine and their descriptions are written by hand.
-Three pages are finished as a model of the format: [Mesh3D](classes/nodes/Mesh3D.md),
-[Body3D](classes/nodes/Body3D.md) and [Camera3D](classes/nodes/Camera3D.md). The plan and the
+Nine pages are finished: [Mesh3D](classes/nodes/Mesh3D.md), [Body3D](classes/nodes/Body3D.md),
+[Camera3D](classes/nodes/Camera3D.md), [Body2D](classes/nodes/Body2D.md), [Collider2D](classes/nodes/Collider2D.md),
+[Camera2D](classes/nodes/Camera2D.md), [ParticleEmitter2D](classes/nodes/ParticleEmitter2D.md),
+[Label](classes/nodes/Label.md) and [Frame](classes/nodes/Frame.md). The plan and the
 stages are in [docs/inventory/docsPlan.md](https://github.com/falterize/katsa-engine/blob/main/docs/inventory/docsPlan.md).
 
 Until the new manual is finished, use the **Getting started** and **Engine guides** tabs.

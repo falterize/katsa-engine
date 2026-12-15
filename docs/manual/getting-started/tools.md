@@ -31,7 +31,7 @@ luajit tools/dev/katsa.lua <project or scene> [options]
 | `--scene <id or path>` | Starts that scene of the project directly |
 | `--shared <folder>` | Adds a `shared://` folder (repeatable) |
 | `--physics-jolt`, `--physics-oimo` | Chooses the 3D physics backend |
-| `--smoke-test` | Starts, runs ten frames and exits: handy to check that a project still loads |
+| `--smoke-test` | Starts, runs ten frames and exits: handy to check that a project still loads. `KATSA_SMOKE_FRAMES=300` runs more frames, `KATSA_SMOKE_SHOT=shot.png` saves the last frame as an image in the save folder |
 
 ## When something goes wrong
 

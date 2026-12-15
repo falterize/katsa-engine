@@ -51,6 +51,24 @@ function Module.run(self)
         round.shape == 'Sphere' and near(round.radius, 0.5),
         'A Capsule no taller than it is wide is a sphere'
     )
+    -- The capsule Mesh3D has the same size: its scaled vertices span the diameter and the height.
+    local mesh = world:create('Mesh3D', { shape = 'Capsule', size = { 0.8, 1.8, 0.8 } })
+    local top, side = -math.huge, -math.huge
+    for _, vertex in ipairs(mesh.geometry.vertices) do
+        top = math.max(top, vertex[2] * 1.8)
+        side = math.max(side, vertex[1] * 0.8)
+    end
+    self:check(
+        near(top, 0.9) and near(side, 0.4),
+        'A Capsule mesh with size { 0.8, 1.8, 0.8 } is 1.8 high and 0.8 wide'
+    )
+    local tall = mesh.geometry
+    mesh.size = { 0.8, 3, 0.8 }
+    world:updateObject(mesh)
+    self:check(
+        mesh.geometry ~= tall,
+        'Changing the size of a Capsule mesh picks the geometry of the new ratio'
+    )
     local cone = build(world, { shape = 'Cone', size = { 2, 3, 2 } })
     self:check(
         cone.shape == 'Cone' and near(cone.radius, 1) and near(cone.height, 3),

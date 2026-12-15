@@ -1,47 +1,77 @@
 {
-  "title": "Manual (new)",
-  "sections": [
-    {
-      "title": "Introduction",
-      "pages": [
-        "docs/manual/index.md",
-        "docs/manual/introduction/about.md",
-        "docs/manual/introduction/features.md",
-        "docs/manual/introduction/platforms.md",
-        "docs/manual/introduction/glossary.md"
-      ]
-    },
-    {
-      "title": "Getting started",
-      "pages": [
-        "docs/manual/getting-started/install.md",
-        "docs/manual/getting-started/project-layout.md",
-        "docs/manual/getting-started/tools.md"
-      ]
-    },
-    {
-      "title": "Your first 3D game",
-      "pages": [
-        "docs/manual/tutorials/first-3d-game/01-create-the-project.md",
-        "docs/manual/tutorials/first-3d-game/02-how-the-project-works.md",
-        "docs/manual/tutorials/first-3d-game/03-build-the-level.md",
-        "docs/manual/tutorials/first-3d-game/04-the-player.md",
-        "docs/manual/tutorials/first-3d-game/05-coins.md",
-        "docs/manual/tutorials/first-3d-game/06-the-screen-text.md",
-        "docs/manual/tutorials/first-3d-game/07-win-restart-save.md",
-        "docs/manual/tutorials/first-3d-game/08-polish.md",
-        "docs/manual/tutorials/first-3d-game/09-share-your-game.md"
-      ]
-    }
-  ],
-  "classes": [
-    {
-      "title": "Node classes",
-      "folder": "docs/manual/classes/nodes"
-    },
-    {
-      "title": "API modules",
-      "folder": "docs/manual/classes/api"
-    }
-  ]
+    "title": "Manual (new)",
+    "sections": [
+        {
+            "title": "Introduction",
+            "pages": [
+                "docs/manual/index.md",
+                "docs/manual/introduction/about.md",
+                "docs/manual/introduction/features.md",
+                "docs/manual/introduction/platforms.md",
+                "docs/manual/introduction/glossary.md"
+            ]
+        },
+        {
+            "title": "Getting started",
+            "pages": [
+                "docs/manual/getting-started/install.md",
+                "docs/manual/getting-started/project-layout.md",
+                "docs/manual/getting-started/tools.md"
+            ]
+        },
+        {
+            "title": "Your first 3D game",
+            "pages": [
+                "docs/manual/tutorials/first-3d-game/01-create-the-project.md",
+                "docs/manual/tutorials/first-3d-game/02-how-the-project-works.md",
+                "docs/manual/tutorials/first-3d-game/03-build-the-level.md",
+                "docs/manual/tutorials/first-3d-game/04-the-player.md",
+                "docs/manual/tutorials/first-3d-game/05-coins.md",
+                "docs/manual/tutorials/first-3d-game/06-the-screen-text.md",
+                "docs/manual/tutorials/first-3d-game/07-win-restart-save.md",
+                "docs/manual/tutorials/first-3d-game/08-polish.md",
+                "docs/manual/tutorials/first-3d-game/09-share-your-game.md"
+            ]
+        },
+        {
+            "title": "Your first 2D game",
+            "pages": [
+                "docs/manual/tutorials/first-2d-game/01-the-2d-world.md",
+                "docs/manual/tutorials/first-2d-game/02-the-player.md",
+                "docs/manual/tutorials/first-2d-game/03-stars.md",
+                "docs/manual/tutorials/first-2d-game/04-counter-win-save.md",
+                "docs/manual/tutorials/first-2d-game/05-sparks.md",
+                "docs/manual/tutorials/first-2d-game/06-share-your-game.md"
+            ]
+        },
+        {
+            "title": "Core concepts",
+            "pages": [
+                "docs/manual/core-concepts/01-scenes.md",
+                "docs/manual/core-concepts/02-nodes-and-the-tree.md",
+                "docs/manual/core-concepts/03-the-frame.md",
+                "docs/manual/core-concepts/04-worlds-and-cameras.md",
+                "docs/manual/core-concepts/05-transforms.md",
+                "docs/manual/core-concepts/06-signals.md",
+                "docs/manual/core-concepts/07-your-own-code.md",
+                "docs/manual/core-concepts/08-services.md",
+                "docs/manual/core-concepts/09-prefabs.md",
+                "docs/manual/core-concepts/10-conf-lua.md",
+                "docs/manual/core-concepts/11-saving-data.md",
+                "docs/manual/core-concepts/12-localization.md",
+                "docs/manual/core-concepts/13-time-and-pausing.md",
+                "docs/manual/core-concepts/14-errors-and-debugging.md"
+            ]
+        }
+    ],
+    "classes": [
+        {
+            "title": "Node classes",
+            "folder": "docs/manual/classes/nodes"
+        },
+        {
+            "title": "API modules",
+            "folder": "docs/manual/classes/api"
+        }
+    ]
 }

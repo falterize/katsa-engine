@@ -115,8 +115,12 @@ function G.quad()
     })
 end
 
-function G.rounded(kind, segments, rings)
+-- A sphere, or a capsule whose mesh is built for `size = { diameter, height, diameter }`: the
+-- geometry is scaled by `size`, so `ratio` (diameter / height, 1 at most) is baked into the
+-- vertices to keep the caps round at any height.
+function G.rounded(kind, segments, rings, ratio)
     segments, rings = segments or 16, rings or 12
+    ratio = math.min(math.max(ratio or 1, 1e-3), 1)
     local vertices = {}
 
     local function vertex(i, j)
@@ -126,8 +130,25 @@ function G.rounded(kind, segments, rings)
             math.cos(latitude) * math.cos(angle),
             math.sin(latitude),
             math.cos(latitude) * math.sin(angle)
-        local offset = kind == 'capsule' and (ny >= 0 and 0.5 or -0.5) or 0
-        return { nx * 0.5, ny * 0.5 + offset, nz * 0.5, i / segments, 1 - j / rings, nx, ny, nz }
+        if kind ~= 'capsule' then
+            return { nx * 0.5, ny * 0.5, nz * 0.5, i / segments, 1 - j / rings, nx, ny, nz }
+        end
+        -- Y is divided by the height, which scales the mesh later: a cap of radius 0.5 * ratio
+        -- sits at +-(1 - ratio) / 2. The stored normal is pre-stretched so that the inverse
+        -- transpose of that scale gives back the round cap's normal.
+        local offset = (ny >= 0 and 0.5 or -0.5) * (1 - ratio)
+        local sx, sz = nx * ratio, nz * ratio
+        local length = math.sqrt(sx * sx + ny * ny + sz * sz)
+        return {
+            nx * 0.5,
+            ny * 0.5 * ratio + offset,
+            nz * 0.5,
+            i / segments,
+            1 - j / rings,
+            sx / length,
+            ny / length,
+            sz / length,
+        }
     end
 
     local function triangle(a, b, c)
@@ -154,8 +175,8 @@ function G.sphere()
     return G.rounded('sphere')
 end
 
-function G.capsule()
-    return G.rounded('capsule', 16, 12)
+function G.capsule(ratio)
+    return G.rounded('capsule', 16, 12, ratio)
 end
 
 return G

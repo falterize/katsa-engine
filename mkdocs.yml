@@ -287,11 +287,39 @@ nav:
       - 'Your first 3D game: winning, restarting and saving': manual/tutorials/first-3d-game/07-win-restart-save.md
       - 'Your first 3D game: polish': manual/tutorials/first-3d-game/08-polish.md
       - 'Your first 3D game: share your game': manual/tutorials/first-3d-game/09-share-your-game.md
+    - 'Your first 2D game':
+      - 'Your first 2D game: the 2D world': manual/tutorials/first-2d-game/01-the-2d-world.md
+      - 'Your first 2D game: the player': manual/tutorials/first-2d-game/02-the-player.md
+      - 'Your first 2D game: stars': manual/tutorials/first-2d-game/03-stars.md
+      - 'Your first 2D game: counter, win and save': manual/tutorials/first-2d-game/04-counter-win-save.md
+      - 'Your first 2D game: sparks': manual/tutorials/first-2d-game/05-sparks.md
+      - 'Your first 2D game: share your game': manual/tutorials/first-2d-game/06-share-your-game.md
+    - 'Core concepts':
+      - 'Scenes': manual/core-concepts/01-scenes.md
+      - 'Nodes and the tree': manual/core-concepts/02-nodes-and-the-tree.md
+      - 'The frame': manual/core-concepts/03-the-frame.md
+      - 'Worlds and cameras': manual/core-concepts/04-worlds-and-cameras.md
+      - 'Transforms': manual/core-concepts/05-transforms.md
+      - 'Signals': manual/core-concepts/06-signals.md
+      - 'Your own code': manual/core-concepts/07-your-own-code.md
+      - 'Services': manual/core-concepts/08-services.md
+      - 'Prefabs': manual/core-concepts/09-prefabs.md
+      - 'conf.lua': manual/core-concepts/10-conf-lua.md
+      - 'Saving data': manual/core-concepts/11-saving-data.md
+      - 'Localization': manual/core-concepts/12-localization.md
+      - 'Time and pausing': manual/core-concepts/13-time-and-pausing.md
+      - 'Errors and debugging': manual/core-concepts/14-errors-and-debugging.md
     - 'Class reference':
       - 'Node classes':
+        - 'Body2D': manual/classes/nodes/Body2D.md
         - 'Body3D': manual/classes/nodes/Body3D.md
+        - 'Camera2D': manual/classes/nodes/Camera2D.md
         - 'Camera3D': manual/classes/nodes/Camera3D.md
+        - 'Collider2D': manual/classes/nodes/Collider2D.md
+        - 'Frame': manual/classes/nodes/Frame.md
+        - 'Label': manual/classes/nodes/Label.md
         - 'Mesh3D': manual/classes/nodes/Mesh3D.md
+        - 'ParticleEmitter2D': manual/classes/nodes/ParticleEmitter2D.md
   - 'Project':
     - 'Changelog': changelog.md
     - 'Aliases and legacy fallbacks': aliases.md

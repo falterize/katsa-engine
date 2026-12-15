@@ -57,7 +57,7 @@ function Module.run(self)
 
     local capsule = world:create('Mesh3D', { name = 'Pill', shape = 'Capsule' })
     self:check(
-        capsule.shape == 'Capsule' and capsule.geometry == world.geometry.Capsule,
+        capsule.shape == 'Capsule' and capsule.geometry == world.geometry.Capsule64,
         'Mesh3D.shape picks the built-in geometry'
     )
     local old, hint = pcall(world.create, world, 'Mesh3D', { name = 'Old', kind = 'cube' })

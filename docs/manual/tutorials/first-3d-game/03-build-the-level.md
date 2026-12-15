@@ -78,6 +78,8 @@ return Level
 
 Run the game. You get five platforms that climb away from the start like stairs, ending on a golden island at the far side. The first jump to `StepOne` is easy, the last ones need a run-up.
 
+![The start of Coin Run: the capsule on the ground, platforms ahead](../../../images/manual/first-3d-game/level.png)
+
 ## What the rest of the file does
 
 - `DirectionalLight3D` is the sun. `rotation = { 50, 35, 0 }` tilts it down and turns it; `brightness` is its strength.

@@ -16,13 +16,17 @@
 
 ## Что есть сейчас
 
-Этапы 1 и 2 написаны: **Введение**, **Первые шаги** и урок
-[Ваша первая 3D-игра](tutorials/first-3d-game/01-create-the-project.md) (девять страниц; каждый шаг запускается тестами).
-Остальные разделы идут в этапах плана.
+Этапы 1–3 написаны: **Введение**, **Первые шаги**, уроки
+[Ваша первая 3D-игра](tutorials/first-3d-game/01-create-the-project.md) (девять страниц) и
+[Ваша первая 2D-игра](tutorials/first-2d-game/01-the-2d-world.md) (шесть страниц; тесты запускают каждый шаг),
+а также четырнадцать страниц **Основных понятий**: от [Сцен](core-concepts/01-scenes.md) до
+[Ошибок и отладки](core-concepts/14-errors-and-debugging.md). Остальные разделы идут в этапах плана.
 
-Страницы справочника классов генерируются из движка, а описания пишутся вручную. Три страницы
-готовы как образец формата: [Mesh3D](classes/nodes/Mesh3D.md), [Body3D](classes/nodes/Body3D.md) и
-[Camera3D](classes/nodes/Camera3D.md). План и этапы лежат в
+Страницы справочника классов генерируются из движка, а описания пишутся вручную. Девять страниц
+готовы: [Mesh3D](classes/nodes/Mesh3D.md), [Body3D](classes/nodes/Body3D.md),
+[Camera3D](classes/nodes/Camera3D.md), [Body2D](classes/nodes/Body2D.md), [Collider2D](classes/nodes/Collider2D.md),
+[Camera2D](classes/nodes/Camera2D.md), [ParticleEmitter2D](classes/nodes/ParticleEmitter2D.md),
+[Label](classes/nodes/Label.md) и [Frame](classes/nodes/Frame.md). План и этапы лежат в
 [docs/inventory/docsPlan.md](https://github.com/falterize/katsa-engine/blob/main/docs/inventory/docsPlan.md).
 
 Пока новое руководство не закончено, пользуйтесь вкладками **Getting started** и **Engine guides**.
