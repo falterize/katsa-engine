@@ -1,0 +1,10 @@
+{
+  "title": "Manual (new)",
+  "sections": [
+    { "title": "Introduction", "pages": ["docs/manual/index.md"] }
+  ],
+  "classes": [
+    { "title": "Node classes", "folder": "docs/manual/classes/nodes" },
+    { "title": "API modules", "folder": "docs/manual/classes/api" }
+  ]
+}

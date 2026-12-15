@@ -1,0 +1,58 @@
+# Camera3D
+
+*Класс узла*
+
+«Глаз» `World3D`. Мир рисует через `currentCamera`; движок сам камеру не создаёт.
+
+```lua
+-- example
+local camera = world:create('Camera3D', {
+    position = { 0, 6, -14 },
+    rotation = { 20, 0, 0 },
+    fov = 70,
+})
+world.currentCamera = camera
+```
+
+`projectionMode`: `'Perspective'` (`fov`, `near`, `far`) или `'Orthographic'` (`orthoSize`, `zoom`). Между экраном и
+миром переводят `camera:project`, `camera:screenRay` и `camera:pixelsPerUnitAt`.
+
+<!-- generated:begin -->
+Цепочка базовых классов: Node3D → Node
+
+## Свойства (14)
+
+| ключ | тип | по умолчанию | мин | макс | варианты | виден когда | описание |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| name | string | 'Probe' | — | — |  |  | Имя узла. Используется поиском в стиле `FindFirstChild` и путями; необязательно уникально. |
+| visible | function | function: 0x7f4efa352c40 | — | — |  |  | Скрыть этот узел и потомков; скрытые ветви не получают ввод и не участвуют в автоматической длине прокрутки. |
+| enabled | nil | — | — | — |  |  | Выкл.: узел пропускается покадровым обновлением (update, update3D, update2D). Его дети от этого не отключаются. |
+| replicated | boolean | false | — | — |  |  | Отправляется ли узел клиентам репликацией `katsa.net`. |
+| position | userdata | Vector3(0, 0, 0) | — | — |  |  | Позиция в пространстве родителя (Y вверх). У UI-узлов см. позицию UDim2 раскладки. |
+| rotation | userdata | Vector3(0, 0, 0) | — | — |  |  | Поворот в градусах. |
+| inheritScale | boolean | true | — | — |  |  | Включить масштаб пространственного родителя в систему координат этого узла и локальный перенос. False отбрасывает масштаб родителя; потомки наследуют получившуюся систему по собственной настройке. У Attachment3D по умолчанию false. |
+| layerGroup | nil | — | — | — | Default, Player, SceneCamera |  | Именованная группа видимости, выбираемая из матрицы сцены. Прежняя внутренняя маска: camera.layers и маски теней проверяют общие биты. Не группа физических столкновений. Пример: 1, 2 или 3 (обе). |
+| projectionMode | string | 'Perspective' | — | — | Perspective, Orthographic |  | Perspective уменьшает далёкие объекты; Orthographic сохраняет постоянный масштаб. |
+| fov | number | 83.974424991633 | 1 | 179 |  | projectionMode = 'Perspective' | Вертикальное поле зрения в градусах. |
+| near | number | 1 | 0.001 | — |  | projectionMode = 'Perspective' | Ближняя дистанция отсечения в перспективе; должна быть меньше far. |
+| far | number | 5000 | 0.002 | — |  |  | Дальняя дистанция отсечения; должна быть больше near. |
+| drawDistance | number | 244.94897427832 | — | — |  |  | Наибольшее расстояние от камеры, которое рисуется. |
+| followMode | string | 'Free' | — | — | Free, FirstPerson, ThirdPerson |  | Стиль слежения камеры. |
+
+## Собственные методы
+
+- `checkFov` — source/engine/cameras/camera.lua:62
+- `getLookRotation` — source/engine/cameras/camera.lua:233
+- `isOrthographic` — source/engine/cameras/camera.lua:76
+- `look` — source/engine/cameras/camera.lua:242
+- `mount` — source/engine/nodes/spatial/camera3D.lua:5
+- `move` — source/engine/cameras/camera.lua:250
+- `new` — source/engine/cameras/camera.lua:14
+- `pixelsPerUnitAt` — source/engine/cameras/camera.lua:196
+- `project` — source/engine/cameras/camera.lua:174
+- `screenRay` — source/engine/cameras/camera.lua:206
+- `update` — source/engine/cameras/camera.lua:80
+- `viewToScreen` — source/engine/cameras/camera.lua:187
+- `visible` — source/engine/cameras/camera.lua:228
+- `zoomBy` — source/engine/cameras/camera.lua:70
+<!-- generated:end -->

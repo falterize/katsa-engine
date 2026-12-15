@@ -76,5 +76,10 @@
   "Shared by 2D and 3D": "Общее для 2D и 3D",
   "Editors and plugins": "Редакторы и плагины",
   "Diagnostics": "Диагностика",
-  "Testing": "Тестирование"
+  "Testing": "Тестирование",
+  "Manual (new)": "Руководство (новое)",
+  "Introduction": "Введение",
+  "Class reference": "Справочник классов",
+  "Node classes": "Классы узлов",
+  "API modules": "Модули API"
 }

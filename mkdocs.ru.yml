@@ -269,6 +269,14 @@ nav:
       - 'Текущие ограничения': guides/development/limitations.md
       - 'Зависимости и лицензии': guides/development/licenses.md
       - 'Сцена Stare Shooter': guides/development/stareShooter.md
+  - 'Руководство (новое)':
+    - 'Введение':
+      - 'Руководство по Katsa': manual/index.md
+    - 'Справочник классов':
+      - 'Классы узлов':
+        - 'Body3D': manual/classes/nodes/Body3D.md
+        - 'Camera3D': manual/classes/nodes/Camera3D.md
+        - 'Mesh3D': manual/classes/nodes/Mesh3D.md
   - 'Проект':
     - 'Changelog': changelog.md
     - 'Aliases and legacy fallbacks': aliases.md

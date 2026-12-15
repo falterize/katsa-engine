@@ -216,6 +216,28 @@ def grouped(chapter):
     return out
 
 
+def manual_nav(code, tr):
+    """The tab of the new manual (docs/manual/manual.json): its hand-written sections, then one
+    entry per class page found in the class folders."""
+    manual = json.loads(buildBook.read(os.path.join(ROOT, 'docs', 'manual', 'manual.json')))
+    out = ['  - %s:' % quote(tr(manual['title']))]
+    for section in manual['sections']:
+        out.append('    - %s:' % quote(tr(section['title'])))
+        for page in section['pages']:
+            out.append('      - %s: %s' % (quote(page_title(page, code, tr)), page[len('docs/'):]))
+    out.append('    - %s:' % quote(tr('Class reference')))
+    for group in manual['classes']:
+        folder = os.path.join(ROOT, group['folder'])
+        names = sorted(n for n in os.listdir(folder) if n.endswith('.md')) if os.path.isdir(folder) else []
+        if not names:
+            continue
+        out.append('      - %s:' % quote(tr(group['title'])))
+        for name in names:
+            page = '%s/%s' % (group['folder'], name)
+            out.append('        - %s: %s' % (quote(page_title(page, code, tr)), page[len('docs/'):]))
+    return out
+
+
 def nav(book, code, tr):
     out = ['nav:', '  - %s: index.md' % quote(tr('Home'))]
     for tab, chapters in chapters_by_tab(book):
@@ -229,6 +251,7 @@ def nav(book, code, tr):
                     indent += '  '
                 for page in pages:
                     out.append('%s- %s: %s' % (indent, quote(page_title(page, code, tr)), page[len('docs/'):]))
+    out += manual_nav(code, tr)
     out.append('  - %s:' % quote(tr('Project')))
     for title, page in PROJECT_PAGES:
         out.append('    - %s: %s' % (quote(page_title(page, code, tr)), page[len('docs/'):]))

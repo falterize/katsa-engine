@@ -266,6 +266,14 @@ nav:
       - 'Current limitations': guides/development/limitations.md
       - 'Dependencies and licenses': guides/development/licenses.md
       - 'Stare Shooter scene': guides/development/stareShooter.md
+  - 'Manual (new)':
+    - 'Introduction':
+      - 'The Katsa manual': manual/index.md
+    - 'Class reference':
+      - 'Node classes':
+        - 'Body3D': manual/classes/nodes/Body3D.md
+        - 'Camera3D': manual/classes/nodes/Camera3D.md
+        - 'Mesh3D': manual/classes/nodes/Mesh3D.md
   - 'Project':
     - 'Changelog': changelog.md
     - 'Aliases and legacy fallbacks': aliases.md

@@ -5,7 +5,7 @@
 -- through `world`, so every example starts from scratch.
 local Module = {}
 
-local ROOTS = { 'docs/guides', 'docs/reference' }
+local ROOTS = { 'docs/guides', 'docs/reference', 'docs/manual' }
 
 local function files()
     local list = {}
