@@ -41,9 +41,9 @@ Base chain: Frame → UINode → Node
 
 ## Own methods
 
-- `drawSelf` — source/engine/ui/nodes/videoFrame.lua:351
-- `initialize` — source/engine/ui/nodes/videoFrame.lua:78
-- `pause` — source/engine/ui/nodes/videoFrame.lua:102
-- `play` — source/engine/ui/nodes/videoFrame.lua:98
-- `stop` — source/engine/ui/nodes/videoFrame.lua:107
-- `tickVideo` — source/engine/ui/nodes/videoFrame.lua:283
+- `drawSelf` — source/engine/ui/nodes/videoFrame.lua:356
+- `initialize` — source/engine/ui/nodes/videoFrame.lua:80
+- `pause` — source/engine/ui/nodes/videoFrame.lua:106
+- `play` — source/engine/ui/nodes/videoFrame.lua:101
+- `stop` — source/engine/ui/nodes/videoFrame.lua:111
+- `tickVideo` — source/engine/ui/nodes/videoFrame.lua:287

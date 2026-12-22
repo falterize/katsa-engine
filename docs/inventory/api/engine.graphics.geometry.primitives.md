@@ -4,9 +4,9 @@ Engine module `source.engine.graphics.geometry.primitives`.
 
 ## `capsule`
 
-Source: source/engine/graphics/geometry/primitives.lua:157
+Source: source/engine/graphics/geometry/primitives.lua:178
 
-    function G.capsule()
+    function G.capsule(ratio)
 
 NO COMMENT
 
@@ -53,15 +53,17 @@ NO COMMENT
 
 ## `rounded`
 
-Source: source/engine/graphics/geometry/primitives.lua:118
+Source: source/engine/graphics/geometry/primitives.lua:121
 
-    function G.rounded(kind, segments, rings)
+    function G.rounded(kind, segments, rings, ratio)
 
-NO COMMENT
+A sphere, or a capsule whose mesh is built for `size = { diameter, height, diameter }`: the
+geometry is scaled by `size`, so `ratio` (diameter / height, 1 at most) is baked into the
+vertices to keep the caps round at any height.
 
 ## `sphere`
 
-Source: source/engine/graphics/geometry/primitives.lua:153
+Source: source/engine/graphics/geometry/primitives.lua:174
 
     function G.sphere()
 

@@ -2,7 +2,7 @@
 
 Base chain: Node3D → Node
 
-## Properties (35)
+## Properties (34)
 
 | key | type | default | min | max | options | visible when | hint |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -28,7 +28,6 @@ Base chain: Node3D → Node
 | face | string | 'Front' | — | — | Front, Back, Left, Right, Top, Bottom |  | Face of the target surface the decal is projected onto. |
 | surfaceOffset | nil | — | — | — |  |  | Distance from the surface. |
 | image | string | '' | — | — |  |  | Path of the image. |
-| mode | nil | — | — | — | Decal, Texture, Tiles, Atlas |  | Operating mode. |
 | fitMode | string | 'Stretch' | — | — | Fit, Crop, Stretch | imageMode in Decal/Atlas/XML | How the image is fitted to the node (for example stretch or tile). |
 | pixelate | boolean | false | — | — |  |  | Draw with nearest-neighbour sampling instead of smoothing. |
 | imageOffset | table | {0, 0} | — | — |  | imageMode = 'Decal' | Offset of the image inside the decal. |
@@ -45,5 +44,5 @@ Base chain: Node3D → Node
 ## Own methods
 
 - `mount` — source/engine/nodes/render/decal3D.lua:11
-- `setAdornee` — source/engine/nodes/render/decal3D.lua:113
-- `update` — source/engine/nodes/render/decal3D.lua:83
+- `setAdornee` — source/engine/nodes/render/decal3D.lua:117
+- `update` — source/engine/nodes/render/decal3D.lua:85

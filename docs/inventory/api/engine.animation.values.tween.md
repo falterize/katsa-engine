@@ -4,23 +4,15 @@ Engine module `source.engine.animation.values.tween`.
 
 ## `apply`
 
-Source: source/engine/animation/values/tween.lua:102
+Source: source/engine/animation/values/tween.lua:98
 
     function Tween:apply(time)
 
 NO COMMENT
 
-## `connect`
-
-Source: source/engine/animation/values/tween.lua:35
-
-    function Tween:connect(event, callback)
-
-NO COMMENT
-
 ## `destroy`
 
-Source: source/engine/animation/values/tween.lua:178
+Source: source/engine/animation/values/tween.lua:174
 
     function Tween:destroy()
 
@@ -36,7 +28,7 @@ NO COMMENT
 
 ## `pause`
 
-Source: source/engine/animation/values/tween.lua:78
+Source: source/engine/animation/values/tween.lua:74
 
     function Tween:pause()
 
@@ -44,7 +36,7 @@ NO COMMENT
 
 ## `play`
 
-Source: source/engine/animation/values/tween.lua:39
+Source: source/engine/animation/values/tween.lua:35
 
     function Tween:play()
 
@@ -52,7 +44,7 @@ NO COMMENT
 
 ## `resume`
 
-Source: source/engine/animation/values/tween.lua:85
+Source: source/engine/animation/values/tween.lua:81
 
     function Tween:resume()
 
@@ -60,7 +52,7 @@ NO COMMENT
 
 ## `stop`
 
-Source: source/engine/animation/values/tween.lua:94
+Source: source/engine/animation/values/tween.lua:90
 
     function Tween:stop()
 
@@ -68,7 +60,7 @@ NO COMMENT
 
 ## `update`
 
-Source: source/engine/animation/values/tween.lua:125
+Source: source/engine/animation/values/tween.lua:121
 
     function Tween:update(dt)
 

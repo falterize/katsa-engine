@@ -47,7 +47,7 @@ Base chain: Node3D → Node
 | speed | table | {5, 15} | — | — |  |  | Local units per second: Min / Max at birth. |
 | spread | number | 25 | — | — |  |  | Cone half-angle in degrees, 0 to 180. |
 | startRotation | table | {0, 360} | — | — |  |  | Minimum and maximum starting rotation in degrees. |
-| startSize | table | {4, 8} | — | — |  |  | Full quad width/height in world units at birth, before sizeCurve. |
+| startSize | table | {4, 8} | — | — |  |  | Full quad width/height in world units at birth, before the lifetime `size` binding. |
 | supportStatus | string | 'Ready' | — | — |  |  | Read-only text telling whether the current hardware can do this. |
 | texture | string | 'assets/textures/engine/particles/soft.png' | — | — |  |  | Path of the particle texture. |
 | useWorldGravity | boolean | true | — | — |  |  | Use Physics.gravity when present; otherwise use the emitter gravity vector. Disable to author an independent field. |
@@ -55,12 +55,12 @@ Base chain: Node3D → Node
 
 ## Own methods
 
-- `clear` — source/engine/nodes/effects/particleEmitter3D.lua:138
-- `emissionMatrix` — source/engine/nodes/effects/particleEmitter3D.lua:106
-- `emit` — source/engine/nodes/effects/particleEmitter3D.lua:130
-- `getRenderWorldMatrix` — source/engine/nodes/effects/particleEmitter3D.lua:126
-- `getWorldMatrix` — source/engine/nodes/effects/particleEmitter3D.lua:122
+- `clear` — source/engine/nodes/effects/particleEmitter3D.lua:143
+- `emissionMatrix` — source/engine/nodes/effects/particleEmitter3D.lua:110
+- `emit` — source/engine/nodes/effects/particleEmitter3D.lua:137
+- `getRenderWorldMatrix` — source/engine/nodes/effects/particleEmitter3D.lua:132
+- `getWorldMatrix` — source/engine/nodes/effects/particleEmitter3D.lua:127
 - `initialize` — source/engine/nodes/effects/particleEmitter3D.lua:67
 - `mount` — source/engine/nodes/effects/particleEmitter3D.lua:84
-- `setAdornee` — source/engine/nodes/effects/particleEmitter3D.lua:102
-- `setSeed` — source/engine/nodes/effects/particleEmitter3D.lua:146
+- `setAdornee` — source/engine/nodes/effects/particleEmitter3D.lua:104
+- `setSeed` — source/engine/nodes/effects/particleEmitter3D.lua:152

@@ -38,10 +38,10 @@ Base chain: Frame → UINode → Node
 
 ## Own methods
 
-- `drawSelf` — source/engine/ui/nodes/viewportFrame.lua:57
-- `getTexture` — source/engine/ui/nodes/viewportFrame.lua:46
-- `getWorld` — source/engine/ui/nodes/viewportFrame.lua:36
+- `drawSelf` — source/engine/ui/nodes/viewportFrame.lua:60
+- `getTexture` — source/engine/ui/nodes/viewportFrame.lua:47
+- `getWorld` — source/engine/ui/nodes/viewportFrame.lua:37
 - `initialize` — source/engine/ui/nodes/viewportFrame.lua:27
-- `pointer` — source/engine/ui/nodes/viewportFrame.lua:159
-- `updateContents` — source/engine/ui/nodes/viewportFrame.lua:50
+- `pointer` — source/engine/ui/nodes/viewportFrame.lua:163
+- `updateContents` — source/engine/ui/nodes/viewportFrame.lua:52
 <!-- generated:end -->

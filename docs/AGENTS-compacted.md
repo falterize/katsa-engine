@@ -53,3 +53,4 @@ Read this first after a context reset; read `AGENTS.md` for anything it does not
 
 `source/engine` (services, nodes, ui, graphics, physics, scenes) · `source/katsa` (runtime on GL/SDL2) · `source/plugins/<group>/<name>` (groups: animation, media, services, tools, ui, world) · `validation/tests/{registry.lua,versions/vNNN}` · `tools/{dev,build,project,import,docs}` · `docs/{manual,reference,inventory,translations,aliases.md,changelog.md,AGENTS.md,TODO.md}` (the engine has no `game/`; examples are in the other repo).
 - Frame cache: only an animated Shader3D forces full mesh refresh each frame; static ones keep snapshots (v109/staticShader.lua). Keys must reach Base.keypressed.
+- Fast bodies need `bullet = true` (continuous collision; v109/bullet.lua).

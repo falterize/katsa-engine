@@ -38,7 +38,7 @@ Base chain: Frame → UINode → Node
 
 ## Own methods
 
-- `drawSelf` — source/engine/ui/nodes/slider.lua:14
-- `initialize` — source/engine/ui/nodes/slider.lua:8
-- `pointer` — source/engine/ui/nodes/slider.lua:26
+- `drawSelf` — source/engine/ui/nodes/slider.lua:17
+- `initialize` — source/engine/ui/nodes/slider.lua:10
+- `pointer` — source/engine/ui/nodes/slider.lua:31
 <!-- generated:end -->

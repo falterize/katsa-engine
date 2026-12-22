@@ -33,13 +33,14 @@
 
 ## Собственные методы
 
-- `advance` — source/engine/nodes/animation/animationTrack.lua:102
-- `fade` — source/engine/nodes/animation/animationTrack.lua:46
-- `initialize` — source/engine/nodes/animation/animationTrack.lua:23
-- `pause` — source/engine/nodes/animation/animationTrack.lua:81
-- `play` — source/engine/nodes/animation/animationTrack.lua:63
-- `range` — source/engine/nodes/animation/animationTrack.lua:56
-- `resume` — source/engine/nodes/animation/animationTrack.lua:87
-- `setPlaying` — source/engine/nodes/animation/animationTrack.lua:38
-- `stop` — source/engine/nodes/animation/animationTrack.lua:93
+- `advance` — source/engine/nodes/animation/animationTrack.lua:121
+- `fade` — source/engine/nodes/animation/animationTrack.lua:57
+- `getMarkerSignal` — source/engine/nodes/animation/animationTrack.lua:42
+- `initialize` — source/engine/nodes/animation/animationTrack.lua:25
+- `pause` — source/engine/nodes/animation/animationTrack.lua:95
+- `play` — source/engine/nodes/animation/animationTrack.lua:76
+- `range` — source/engine/nodes/animation/animationTrack.lua:67
+- `resume` — source/engine/nodes/animation/animationTrack.lua:102
+- `setPlaying` — source/engine/nodes/animation/animationTrack.lua:48
+- `stop` — source/engine/nodes/animation/animationTrack.lua:110
 <!-- generated:end -->

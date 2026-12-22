@@ -7,7 +7,7 @@ The shape of a 3D body: box, sphere, capsule, cylinder, cone, mesh or model, wit
 <!-- generated:begin -->
 Base chain: Node
 
-## Properties (15)
+## Properties (13)
 
 | key | type | default | min | max | options | visible when | hint |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -16,7 +16,7 @@ Base chain: Node
 | enabled | boolean | true | — | — |  |  | Off: the body ignores this collider (no collision, query or trigger). |
 | replicated | boolean | false | — | — |  |  | Whether the node is sent to clients by `katsa.net` replication. |
 | shape | string | 'Box' | — | — | Box, Sphere, Capsule, Cylinder, Cone, Geometry, Points |  | Shape of the collider or emitter. |
-| size | table | {1, 1, 1} | — | — |  |  | Size of the node. UI nodes use a UDim2 (scale and pixels). |
+| size | table | {1, 1, 1} | — | — |  |  | Size in world units, like a Mesh3D. Box: edge lengths. Sphere: the diameter (the largest of X, Y, Z is used). Cylinder and Cone: the diameter (the larger of X and Z) and the height Y. Capsule: the diameter (the larger of X and Z) and the total height Y. Geometry sources use it as a local scale. |
 | position | table | {0, 0, 0} | — | — |  |  | Position in the parent space (Y up). For UI nodes see the UDim2 position of the layout. |
 | rotation | table | {0, 0, 0} | — | — |  |  | Rotation in degrees. |
 | canCollide | boolean | true | — | — |  |  | Whether the body takes part in collisions. |
@@ -27,14 +27,15 @@ Base chain: Node
 
 ## Own methods
 
-- `decompositionKey` — source/engine/nodes/physics/3d/collider3D.lua:107
-- `descriptor` — source/engine/nodes/physics/3d/collider3D.lua:111
-- `getPointsFromMesh` — source/engine/nodes/physics/3d/collider3D.lua:198
-- `getPointsFromModel` — source/engine/nodes/physics/3d/collider3D.lua:198
-- `initialize` — source/engine/nodes/physics/3d/collider3D.lua:64
-- `mount` — source/engine/nodes/physics/3d/collider3D.lua:87
-- `setPoints` — source/engine/nodes/physics/3d/collider3D.lua:207
-- `setPointsFromMesh` — source/engine/nodes/physics/3d/collider3D.lua:221
-- `setPointsFromModel` — source/engine/nodes/physics/3d/collider3D.lua:221
-- `update` — source/engine/nodes/physics/3d/collider3D.lua:104
+- `decompositionKey` — source/engine/nodes/physics/3d/collider3D.lua:120
+- `descriptor` — source/engine/nodes/physics/3d/collider3D.lua:126
+- `getPointsFromMesh` — source/engine/nodes/physics/3d/collider3D.lua:219
+- `getPointsFromModel` — source/engine/nodes/physics/3d/collider3D.lua:219
+- `initialize` — source/engine/nodes/physics/3d/collider3D.lua:65
+- `mount` — source/engine/nodes/physics/3d/collider3D.lua:86
+- `setPoints` — source/engine/nodes/physics/3d/collider3D.lua:230
+- `setPointsFromMesh` — source/engine/nodes/physics/3d/collider3D.lua:245
+- `setPointsFromModel` — source/engine/nodes/physics/3d/collider3D.lua:245
+- `update` — source/engine/nodes/physics/3d/collider3D.lua:117
+- `warnSize` — source/engine/nodes/physics/3d/collider3D.lua:105
 <!-- generated:end -->

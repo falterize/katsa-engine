@@ -31,6 +31,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | --- | --- | --- | --- | --- |
 | `bodyType` | string | `Dynamic` | `Static`, `Dynamic`, `Kinematic` | Static, Kinematic or Dynamic. |
 | `autoSleep` | boolean | `true` | — | Allow the solver to put the body to sleep when it rests. |
+| `bullet` | boolean | `false` | — | Continuous collision detection against fast-moving bodies. |
 | `mass` | number | — | 1e-05… | Mass in kg. Shows density-derived mass until an explicit override is authored; effective only for dynamic bodies. |
 | `density` | number | `1` | 1e-05… | Mass per area (2D) or volume (3D). |
 | `friction` | number | `0.5` | — | Friction coefficient. |

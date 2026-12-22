@@ -57,7 +57,7 @@ world:create('ParticleEmitter3D', { position = { 0, 1, 0 } })
 | speed | table | {5, 15} | — | — |  |  | Локальные единицы в секунду: Min / Max при рождении. |
 | spread | number | 25 | — | — |  |  | Половина угла конуса в градусах, от 0 до 180. |
 | startRotation | table | {0, 360} | — | — |  |  | Минимальный и максимальный начальный поворот в градусах. |
-| startSize | table | {4, 8} | — | — |  |  | Full quad width/height in world units at birth, before sizeCurve. |
+| startSize | table | {4, 8} | — | — |  |  | Полная ширина/высота квада в мировых единицах при рождении, до привязки `size` времени жизни. |
 | supportStatus | string | 'Ready' | — | — |  |  | Текст только для чтения, сообщающий, может ли текущее оборудование это делать. |
 | texture | string | 'assets/textures/engine/particles/soft.png' | — | — |  |  | Путь к текстуре частицы. |
 | useWorldGravity | boolean | true | — | — |  |  | Использовать Physics.gravity, если есть; иначе вектор гравитации эмиттера. Отключите, чтобы задать независимое поле. |
@@ -65,13 +65,13 @@ world:create('ParticleEmitter3D', { position = { 0, 1, 0 } })
 
 ## Собственные методы
 
-- `clear` — source/engine/nodes/effects/particleEmitter3D.lua:138
-- `emissionMatrix` — source/engine/nodes/effects/particleEmitter3D.lua:106
-- `emit` — source/engine/nodes/effects/particleEmitter3D.lua:130
-- `getRenderWorldMatrix` — source/engine/nodes/effects/particleEmitter3D.lua:126
-- `getWorldMatrix` — source/engine/nodes/effects/particleEmitter3D.lua:122
+- `clear` — source/engine/nodes/effects/particleEmitter3D.lua:143
+- `emissionMatrix` — source/engine/nodes/effects/particleEmitter3D.lua:110
+- `emit` — source/engine/nodes/effects/particleEmitter3D.lua:137
+- `getRenderWorldMatrix` — source/engine/nodes/effects/particleEmitter3D.lua:132
+- `getWorldMatrix` — source/engine/nodes/effects/particleEmitter3D.lua:127
 - `initialize` — source/engine/nodes/effects/particleEmitter3D.lua:67
 - `mount` — source/engine/nodes/effects/particleEmitter3D.lua:84
-- `setAdornee` — source/engine/nodes/effects/particleEmitter3D.lua:102
-- `setSeed` — source/engine/nodes/effects/particleEmitter3D.lua:146
+- `setAdornee` — source/engine/nodes/effects/particleEmitter3D.lua:104
+- `setSeed` — source/engine/nodes/effects/particleEmitter3D.lua:152
 <!-- generated:end -->

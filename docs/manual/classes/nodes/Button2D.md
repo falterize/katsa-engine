@@ -27,12 +27,12 @@ Base chain: Node
 
 ## Own methods
 
-- `canActivate` — source/engine/nodes/interactions/button2D.lua:36
-- `cancel` — source/engine/components/interaction/pointerVerbs.lua:35
-- `click` — source/engine/components/interaction/pointerVerbs.lua:46
-- `getTarget` — source/engine/nodes/interactions/button2D.lua:31
-- `initialize` — source/engine/nodes/interactions/button2D.lua:12
-- `mount` — source/engine/nodes/interactions/button2D.lua:18
-- `press` — source/engine/components/interaction/pointerVerbs.lua:13
-- `release` — source/engine/components/interaction/pointerVerbs.lua:24
+- `canActivate` — source/engine/nodes/interactions/button2D.lua:39
+- `getTarget` — source/engine/nodes/interactions/button2D.lua:34
+- `initialize` — source/engine/nodes/interactions/button2D.lua:14
+- `mount` — source/engine/nodes/interactions/button2D.lua:20
+- `pointerCancel` — source/engine/components/interaction/pointerVerbs.lua:42
+- `pointerDown` — source/engine/components/interaction/pointerVerbs.lua:16
+- `pointerUp` — source/engine/components/interaction/pointerVerbs.lua:29
+- `tap` — source/engine/components/interaction/pointerVerbs.lua:53
 <!-- generated:end -->

@@ -75,6 +75,9 @@ function BodyProperties.install(Physics, Body3D)
         if values.autoSleep ~= nil then
             self.raw:setAutoSleep(values.autoSleep)
         end
+        if values.bullet ~= nil and self.raw.setContinuous then
+            self.raw:setContinuous(values.bullet == true)
+        end
         if values.type then
             assert(types[values.type] ~= nil, 'Unknown body type')
             self.type = values.type

@@ -9,6 +9,7 @@ local observedProperties = {
     'angularDamping',
     'gravityScale',
     'autoSleep',
+    'bullet',
     'collisionGroup',
     'canCollide',
     'canQuery',

@@ -39,4 +39,4 @@ Base chain: Frame → UINode → Node
 
 ## Own methods
 
-- `drawSelf` — source/engine/ui/nodes/label.lua:8
+- `drawSelf` — source/engine/ui/nodes/label.lua:9

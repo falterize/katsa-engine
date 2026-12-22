@@ -25,6 +25,7 @@ return {
         angularVelocity = 'Angular velocity.',
         autoSleep = 'Allow the solver to put the body to sleep when it rests.',
         bodyType = 'Static, Kinematic or Dynamic.',
+        bullet = 'Continuous collision detection against fast-moving bodies.',
         density = 'Mass per area (2D) or volume (3D).',
         friction = 'Friction coefficient.',
         gravityScale = 'Multiplier of the world gravity for this body.',

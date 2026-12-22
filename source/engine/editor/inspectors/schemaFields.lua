@@ -132,6 +132,7 @@ local groups = {
     Body3D = {
         'bodyType',
         'autoSleep',
+        'bullet',
         'mass',
         'density',
         'friction',

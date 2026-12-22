@@ -17,16 +17,16 @@ Base chain: Node
 
 ## Own methods
 
-- `broadcast` — source/engine/nodes/core/actor.lua:155
-- `getFallbackReason` — source/engine/nodes/core/actor.lua:135
-- `getStats` — source/engine/nodes/core/actor.lua:165
+- `broadcast` — source/engine/nodes/core/actor.lua:160
+- `getFallbackReason` — source/engine/nodes/core/actor.lua:137
+- `getStats` — source/engine/nodes/core/actor.lua:170
 - `initialize` — source/engine/nodes/core/actor.lua:44
-- `isRunning` — source/engine/nodes/core/actor.lua:125
-- `isThreaded` — source/engine/nodes/core/actor.lua:130
+- `isRunning` — source/engine/nodes/core/actor.lua:127
+- `isThreaded` — source/engine/nodes/core/actor.lua:132
 - `mount` — source/engine/nodes/core/actor.lua:52
-- `on` — source/engine/nodes/core/actor.lua:144
-- `request` — source/engine/nodes/core/actor.lua:160
-- `send` — source/engine/nodes/core/actor.lua:151
+- `on` — source/engine/nodes/core/actor.lua:146
+- `request` — source/engine/nodes/core/actor.lua:165
+- `send` — source/engine/nodes/core/actor.lua:155
 - `start` — source/engine/nodes/core/actor.lua:72
-- `stop` — source/engine/nodes/core/actor.lua:118
-- `update` — source/engine/nodes/core/actor.lua:169
+- `stop` — source/engine/nodes/core/actor.lua:119
+- `update` — source/engine/nodes/core/actor.lua:175

@@ -30,8 +30,8 @@ Base chain: Node
 
 ## Own methods
 
-- `initialize` — source/engine/nodes/physics/3d/constraints3D.lua:59
-- `mount` — source/engine/nodes/physics/3d/constraints3D.lua:79
-- `releaseJoint` — source/engine/nodes/physics/3d/constraints3D.lua:97
-- `step` — source/engine/nodes/physics/3d/constraints3D.lua:134
+- `initialize` — source/engine/nodes/physics/3d/constraints3D.lua:61
+- `mount` — source/engine/nodes/physics/3d/constraints3D.lua:81
+- `releaseJoint` — source/engine/nodes/physics/3d/constraints3D.lua:101
+- `step` — source/engine/nodes/physics/3d/constraints3D.lua:140
 <!-- generated:end -->

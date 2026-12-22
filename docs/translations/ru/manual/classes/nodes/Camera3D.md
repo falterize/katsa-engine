@@ -25,7 +25,7 @@ world.currentCamera = camera
 | ключ | тип | по умолчанию | мин | макс | варианты | виден когда | описание |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | name | string | 'Probe' | — | — |  |  | Имя узла. Используется поиском в стиле `FindFirstChild` и путями; необязательно уникально. |
-| visible | function | function: 0x7f4efa352c40 | — | — |  |  | Скрыть этот узел и потомков; скрытые ветви не получают ввод и не участвуют в автоматической длине прокрутки. |
+| visible | function | function: 0x7f4e867e9668 | — | — |  |  | Скрыть этот узел и потомков; скрытые ветви не получают ввод и не участвуют в автоматической длине прокрутки. |
 | enabled | nil | — | — | — |  |  | Выкл.: узел пропускается покадровым обновлением (update, update3D, update2D). Его дети от этого не отключаются. |
 | replicated | boolean | false | — | — |  |  | Отправляется ли узел клиентам репликацией `katsa.net`. |
 | position | userdata | Vector3(0, 0, 0) | — | — |  |  | Позиция в пространстве родителя (Y вверх). У UI-узлов см. позицию UDim2 раскладки. |
@@ -41,18 +41,18 @@ world.currentCamera = camera
 
 ## Собственные методы
 
-- `checkFov` — source/engine/cameras/camera.lua:62
-- `getLookRotation` — source/engine/cameras/camera.lua:233
-- `isOrthographic` — source/engine/cameras/camera.lua:76
-- `look` — source/engine/cameras/camera.lua:242
+- `checkFov` — source/engine/cameras/camera.lua:63
+- `getLookRotation` — source/engine/cameras/camera.lua:241
+- `isOrthographic` — source/engine/cameras/camera.lua:78
+- `look` — source/engine/cameras/camera.lua:252
 - `mount` — source/engine/nodes/spatial/camera3D.lua:5
-- `move` — source/engine/cameras/camera.lua:250
+- `move` — source/engine/cameras/camera.lua:262
 - `new` — source/engine/cameras/camera.lua:14
-- `pixelsPerUnitAt` — source/engine/cameras/camera.lua:196
-- `project` — source/engine/cameras/camera.lua:174
-- `screenRay` — source/engine/cameras/camera.lua:206
-- `update` — source/engine/cameras/camera.lua:80
-- `viewToScreen` — source/engine/cameras/camera.lua:187
-- `visible` — source/engine/cameras/camera.lua:228
-- `zoomBy` — source/engine/cameras/camera.lua:70
+- `pixelsPerUnitAt` — source/engine/cameras/camera.lua:202
+- `project` — source/engine/cameras/camera.lua:180
+- `screenRay` — source/engine/cameras/camera.lua:212
+- `update` — source/engine/cameras/camera.lua:84
+- `viewToScreen` — source/engine/cameras/camera.lua:193
+- `visible` — source/engine/cameras/camera.lua:235
+- `zoomBy` — source/engine/cameras/camera.lua:71
 <!-- generated:end -->

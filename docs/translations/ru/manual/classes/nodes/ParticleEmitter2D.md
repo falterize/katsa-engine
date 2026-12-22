@@ -70,13 +70,13 @@ sparks:emit(24)
 
 ## Собственные методы
 
-- `clear` — source/engine/nodes/effects/particleEmitter3D.lua:138
-- `emissionMatrix` — source/engine/nodes/effects/particleEmitter2D.lua:75
-- `emit` — source/engine/nodes/effects/particleEmitter2D.lua:115
-- `getEffectiveOpacity` — source/engine/nodes/effects/particleEmitter2D.lua:63
-- `getRenderWorldMatrix` — source/engine/nodes/effects/particleEmitter2D.lua:111
-- `getWorldMatrix` — source/engine/nodes/effects/particleEmitter2D.lua:107
+- `clear` — source/engine/nodes/effects/particleEmitter3D.lua:143
+- `emissionMatrix` — source/engine/nodes/effects/particleEmitter2D.lua:79
+- `emit` — source/engine/nodes/effects/particleEmitter2D.lua:122
+- `getEffectiveOpacity` — source/engine/nodes/effects/particleEmitter2D.lua:65
+- `getRenderWorldMatrix` — source/engine/nodes/effects/particleEmitter2D.lua:117
+- `getWorldMatrix` — source/engine/nodes/effects/particleEmitter2D.lua:112
 - `initialize` — source/engine/nodes/effects/particleEmitter2D.lua:36
 - `mount` — source/engine/nodes/effects/particleEmitter2D.lua:48
-- `setSeed` — source/engine/nodes/effects/particleEmitter3D.lua:146
+- `setSeed` — source/engine/nodes/effects/particleEmitter3D.lua:152
 <!-- generated:end -->

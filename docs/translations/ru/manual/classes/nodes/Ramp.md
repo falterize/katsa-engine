@@ -23,23 +23,23 @@
 ## Собственные методы
 
 - `addGoal` — source/engine/animation/ramp/rampLayout.lua:54
-- `apply` — source/engine/nodes/animation/ramp.lua:187
+- `apply` — source/engine/nodes/animation/ramp.lua:189
 - `applyLayout` — source/engine/animation/ramp/rampLayout.lua:69
-- `evaluate` — source/engine/nodes/animation/ramp.lua:181
-- `exportData` — source/engine/nodes/animation/ramp.lua:222
-- `getEnabled` — source/engine/nodes/animation/ramp.lua:48
+- `evaluate` — source/engine/nodes/animation/ramp.lua:183
+- `exportData` — source/engine/nodes/animation/ramp.lua:224
+- `getEnabled` — source/engine/nodes/animation/ramp.lua:50
 - `getTarget` — source/engine/animation/ramp/rampLayout.lua:16
 - `gradientStops` — source/engine/animation/ramp/rampLayout.lua:112
-- `initialize` — source/engine/nodes/animation/ramp.lua:73
+- `initialize` — source/engine/nodes/animation/ramp.lua:75
 - `isLifetime` — source/engine/animation/ramp/rampLayout.lua:22
 - `isSpatialGradient` — source/engine/animation/ramp/rampLayout.lua:30
-- `mount` — source/engine/nodes/animation/ramp.lua:120
-- `pause` — source/engine/nodes/animation/ramp.lua:283
-- `play` — source/engine/nodes/animation/ramp.lua:247
+- `mount` — source/engine/nodes/animation/ramp.lua:122
+- `pause` — source/engine/nodes/animation/ramp.lua:285
+- `play` — source/engine/nodes/animation/ramp.lua:249
 - `removeGoal` — source/engine/animation/ramp/rampLayout.lua:59
-- `resume` — source/engine/nodes/animation/ramp.lua:283
-- `setAdornee` — source/engine/nodes/animation/ramp.lua:166
-- `setEnabled` — source/engine/nodes/animation/ramp.lua:54
-- `setPlaying` — source/engine/nodes/animation/ramp.lua:65
-- `stop` — source/engine/nodes/animation/ramp.lua:283
+- `resume` — source/engine/nodes/animation/ramp.lua:285
+- `setAdornee` — source/engine/nodes/animation/ramp.lua:168
+- `setEnabled` — source/engine/nodes/animation/ramp.lua:56
+- `setPlaying` — source/engine/nodes/animation/ramp.lua:67
+- `stop` — source/engine/nodes/animation/ramp.lua:285
 <!-- generated:end -->

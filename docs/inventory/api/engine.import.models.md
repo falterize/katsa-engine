@@ -12,7 +12,7 @@ NO COMMENT
 
 ## `instantiate`
 
-Source: source/engine/import/models.lua:117
+Source: source/engine/import/models.lua:130
 
     function Models.instantiate(world, model, settings)
 
@@ -20,7 +20,7 @@ Source: source/engine/import/models.lua:117
 
 ## `load`
 
-Source: source/engine/import/models.lua:67
+Source: source/engine/import/models.lua:80
 
     function Models.load(path, resources)
 

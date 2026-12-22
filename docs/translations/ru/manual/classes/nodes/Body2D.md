@@ -53,6 +53,6 @@ zone.triggerEnter:connect(function(other) print(other.name .. ' entered') end)
 
 ## Собственные методы
 
-- `initialize` — source/engine/nodes/physics/2d/body2D.lua:62
-- `mount` — source/engine/nodes/physics/2d/body2D.lua:78
+- `initialize` — source/engine/nodes/physics/2d/body2D.lua:70
+- `mount` — source/engine/nodes/physics/2d/body2D.lua:86
 <!-- generated:end -->

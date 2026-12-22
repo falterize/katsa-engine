@@ -7,7 +7,7 @@
 <!-- generated:begin -->
 Цепочка базовых классов: Node3D → Node
 
-## Свойства (35)
+## Свойства (34)
 
 | ключ | тип | по умолчанию | мин | макс | варианты | виден когда | описание |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -33,7 +33,6 @@
 | face | string | 'Front' | — | — | Front, Back, Left, Right, Top, Bottom |  | Грань целевой поверхности, на которую проецируется декаль. |
 | surfaceOffset | nil | — | — | — |  |  | Расстояние от поверхности. |
 | image | string | '' | — | — |  |  | Путь к изображению. |
-| mode | nil | — | — | — | Decal, Texture, Tiles, Atlas |  | Operating mode. |
 | fitMode | string | 'Stretch' | — | — | Fit, Crop, Stretch | imageMode in Decal/Atlas/XML | Как изображение вписывается в узел (например, растянуть или замостить). |
 | pixelate | boolean | false | — | — |  |  | Рисовать с выборкой по ближайшему соседу вместо сглаживания. |
 | imageOffset | table | {0, 0} | — | — |  | imageMode = 'Decal' | Смещение изображения внутри декали. |
@@ -50,6 +49,6 @@
 ## Собственные методы
 
 - `mount` — source/engine/nodes/render/decal3D.lua:11
-- `setAdornee` — source/engine/nodes/render/decal3D.lua:113
-- `update` — source/engine/nodes/render/decal3D.lua:83
+- `setAdornee` — source/engine/nodes/render/decal3D.lua:117
+- `update` — source/engine/nodes/render/decal3D.lua:85
 <!-- generated:end -->

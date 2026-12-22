@@ -25,7 +25,7 @@ Base chain: Frame → UINode → Node
 | layoutStatus | nil | — | — | — |  |  | Read-only layout diagnostics. |
 | layerGroup | string | 'Default' | — | — | Default, Player, SceneCamera |  | Named visibility group chosen from the scene matrix. Legacy internal mask: camera.layers and shadow masks test shared bits. Not a physics collision group. Example: 1, 2 or 3 (both). |
 | scrollingDirection | string | 'Y' | — | — | X, Y, XY |  | Allowed scroll axes: X, Y or XY. Changing direction resets the disabled axis. |
-| scrollingEnabled | boolean | true | — | — |  |  | Allow wheel and pointer scrolling and show scrollbars. Programmatic CanvasPosition remains available. |
+| scrollingEnabled | boolean | true | — | — |  |  | Allow wheel and pointer scrolling and show scrollbars. Programmatic canvasPosition remains available. |
 | canvasSize | userdata | {0, 0, 0, 0} | — | — |  |  | UDim2 canvas dimensions relative to the frame plus logical pixels. AutomaticCanvasSize can extend the authored minimum. |
 | canvasPosition | userdata | Vector2(0, 0) | — | — |  |  | Logical-pixel scroll offset, clamped to the resolved canvas and viewport. |
 | automaticCanvasSize | string | 'None' | — | — | None, X, Y, XY |  | Extend the authored canvas minimum to visible descendant bounds on None, X, Y or XY axes. |
@@ -50,14 +50,14 @@ Base chain: Frame → UINode → Node
 
 ## Own methods
 
-- `dragBy` — source/engine/ui/nodes/scrollFrame.lua:175
-- `drawScrollBar` — source/engine/ui/nodes/scrollFrame.lua:103
-- `drawSelf` — source/engine/ui/nodes/scrollFrame.lua:124
-- `getChildOffset` — source/engine/ui/nodes/scrollFrame.lua:132
-- `getChildOffsetX` — source/engine/ui/nodes/scrollFrame.lua:128
-- `hasMotion` — source/engine/ui/nodes/scrollFrame.lua:166
+- `dragBy` — source/engine/ui/nodes/scrollFrame.lua:183
+- `drawScrollBar` — source/engine/ui/nodes/scrollFrame.lua:104
+- `drawSelf` — source/engine/ui/nodes/scrollFrame.lua:126
+- `getChildOffset` — source/engine/ui/nodes/scrollFrame.lua:138
+- `getChildOffsetX` — source/engine/ui/nodes/scrollFrame.lua:132
+- `hasMotion` — source/engine/ui/nodes/scrollFrame.lua:173
 - `initialize` — source/engine/ui/nodes/scrollFrame.lua:44
-- `pointer` — source/engine/ui/nodes/scrollFrame.lua:241
-- `scrollBarAt` — source/engine/ui/nodes/scrollFrame.lua:237
-- `stepMotion` — source/engine/ui/nodes/scrollFrame.lua:188
-- `stopMotion` — source/engine/ui/nodes/scrollFrame.lua:170
+- `pointer` — source/engine/ui/nodes/scrollFrame.lua:252
+- `scrollBarAt` — source/engine/ui/nodes/scrollFrame.lua:246
+- `stepMotion` — source/engine/ui/nodes/scrollFrame.lua:196
+- `stopMotion` — source/engine/ui/nodes/scrollFrame.lua:178

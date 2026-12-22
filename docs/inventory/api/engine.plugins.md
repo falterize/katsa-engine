@@ -4,15 +4,15 @@ Engine module `source.engine.plugins`.
 
 ## `activate`
 
-Source: source/engine/plugins/init.lua:250
+Source: source/engine/plugins/init.lua:263
 
-    function Plugins.activate(world, names)
+    function Plugins.activate(world, names, options)
 
 NO COMMENT
 
 ## `activateFor`
 
-Source: source/engine/plugins/init.lua:246
+Source: source/engine/plugins/init.lua:252
 
     function Plugins.activateFor(world, plugins)
 
@@ -20,7 +20,7 @@ Activates what a scene's conf asks for, on top of the project's defaults.
 
 ## `afterImport`
 
-Source: source/engine/plugins/init.lua:316
+Source: source/engine/plugins/init.lua:332
 
     function Plugins.afterImport(world, model, objects, settings)
 
@@ -28,15 +28,15 @@ Runs the importers of the plugins active in `world` on a model that was just ins
 
 ## `checked`
 
-Source: source/engine/plugins/init.lua:199
+Source: source/engine/plugins/init.lua:203
 
     function Plugins.checked(plugins, label)
 
-Validates a conf `plugins` table: `{ name = true | false }`.
+Validates a conf `plugins` table: `{ name = true | false | { settings } }`.
 
 ## `debugSections`
 
-Source: source/engine/plugins/init.lua:330
+Source: source/engine/plugins/init.lua:346
 
     function Plugins.debugSections(world)
 
@@ -44,7 +44,7 @@ NO COMMENT
 
 ## `drawDebug`
 
-Source: source/engine/plugins/init.lua:335
+Source: source/engine/plugins/init.lua:351
 
     function Plugins.drawDebug(world, camera)
 
@@ -52,7 +52,7 @@ Runs the draw hook of every enabled plugin debug section (called by the renderer
 
 ## `forScene`
 
-Source: source/engine/plugins/init.lua:211
+Source: source/engine/plugins/init.lua:247
 
     function Plugins.forScene(plugins)
 
@@ -60,7 +60,7 @@ The sorted names a scene runs with: project defaults plus the scene's table.
 
 ## `has`
 
-Source: source/engine/plugins/init.lua:58
+Source: source/engine/plugins/init.lua:59
 
     function Plugins.has(name)
 
@@ -68,7 +68,7 @@ NO COMMENT
 
 ## `installServices`
 
-Source: source/engine/plugins/init.lua:181
+Source: source/engine/plugins/init.lua:185
 
     function Plugins.installServices(manager)
 
@@ -79,7 +79,7 @@ not have is an error. Without the plugin the null object stays and costs nothing
 
 ## `list`
 
-Source: source/engine/plugins/init.lua:76
+Source: source/engine/plugins/init.lua:77
 
     function Plugins.list()
 
@@ -87,7 +87,7 @@ NO COMMENT
 
 ## `manifest`
 
-Source: source/engine/plugins/init.lua:62
+Source: source/engine/plugins/init.lua:63
 
     function Plugins.manifest(name)
 
@@ -95,7 +95,7 @@ NO COMMENT
 
 ## `module`
 
-Source: source/engine/plugins/init.lua:46
+Source: source/engine/plugins/init.lua:47
 
     function Plugins.module(name)
 
@@ -103,15 +103,24 @@ The module name of a plugin's folder ('source.plugins.group.name'), nil for an u
 
 ## `names`
 
-Source: source/engine/plugins/init.lua:67
+Source: source/engine/plugins/init.lua:68
 
     function Plugins.names()
 
 Names of the plugins present in this build (in any folder under source/plugins), sorted.
 
+## `options`
+
+Source: source/engine/plugins/init.lua:259
+
+    function Plugins.options(world, name)
+
+The settings `name` runs with in `world` (its manifest defaults plus the conf's), nil when the
+plugin is not active there.
+
 ## `owner`
 
-Source: source/engine/plugins/init.lua:86
+Source: source/engine/plugins/init.lua:87
 
     function Plugins.owner(className)
 
@@ -120,7 +129,7 @@ no plugin does. Used to say which plugin to enable when a class is unknown.
 
 ## `qualityValues`
 
-Source: source/engine/plugins/init.lua:323
+Source: source/engine/plugins/init.lua:339
 
     function Plugins.qualityValues(world, profile)
 
@@ -128,15 +137,26 @@ Extra Environment.render values the active plugins give a quality profile (or ni
 
 ## `require`
 
-Source: source/engine/plugins/init.lua:96
+Source: source/engine/plugins/init.lua:97
 
     function Plugins.require(name)
 
 Loads (once) and returns the plugin API. Dependencies listed in `requires` load first.
 
+## `resolve`
+
+Source: source/engine/plugins/init.lua:216
+
+    function Plugins.resolve(plugins)
+
+What a scene runs with: `{ names = sorted plugin names, options = { name = settings } }`. The
+project's table and the scene's are laid together (`false` switches a plugin off for the scene, a
+table of settings is merged key by key onto the project's) and each plugin's settings are checked
+against the `options` its manifest declares (`options = { cellSize = 2 }`: name -> default).
+
 ## `scan`
 
-Source: source/engine/plugins/init.lua:21
+Source: source/engine/plugins/init.lua:22
 
     function Plugins.scan(root, prefix, found, depth)
 
@@ -146,7 +166,7 @@ can be sorted into folders freely. Returns `name -> module prefix` ('source.plug
 
 ## `sceneModules`
 
-Source: source/engine/plugins/init.lua:166
+Source: source/engine/plugins/init.lua:170
 
     function Plugins.sceneModules(names)
 
@@ -155,7 +175,7 @@ installs where its module list says '@plugins'. A manifest lists them as `sceneM
 
 ## `setDefaults`
 
-Source: source/engine/plugins/init.lua:194
+Source: source/engine/plugins/init.lua:198
 
     function Plugins.setDefaults(plugins)
 

@@ -33,5 +33,5 @@ Base chain: Frame → UINode → Node
 
 ## Own methods
 
-- `drawSelf` — source/engine/ui/nodes/imageRect.lua:10
+- `drawSelf` — source/engine/ui/nodes/imageRect.lua:12
 - `initialize` — source/engine/ui/nodes/imageRect.lua:6

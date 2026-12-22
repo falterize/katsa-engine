@@ -125,6 +125,13 @@ function BodyBridge:wrapBody(body)
             C.JPH_BodyInterface_SetGravityFactor(world.interface, raw._joltId, v)
         end
     end)
+    -- Continuous collision: a fast body is swept (linear cast) instead of only tested at the end of
+    -- the step. Jolt applies it per body through its motion quality.
+    raw.setContinuous = function(raw, v)
+        if raw._joltPtr then
+            C.JPH_BodyInterface_SetMotionQuality(world.interface, raw._joltId, v and 1 or 0)
+        end
+    end
     override('setAutoSleep', function(raw, v)
         original.setAutoSleep(raw, v)
         if raw._joltPtr then

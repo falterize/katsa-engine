@@ -52,5 +52,5 @@ ui:create('PrismaticConstraint2D', { attachment0 = a, attachment1 = b }, ui)
 
 ## Собственные методы
 
-- `mount` — source/engine/nodes/physics/2d/constraints2D.lua:49
+- `mount` — source/engine/nodes/physics/2d/constraints2D.lua:51
 <!-- generated:end -->

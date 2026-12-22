@@ -21,7 +21,7 @@ world:create('Collider3D', { shape = 'Box', size = { 20, 1, 20 } }, floor)
 <!-- generated:begin -->
 Цепочка базовых классов: Node3D → Node
 
-## Свойства (24)
+## Свойства (25)
 
 | ключ | тип | по умолчанию | мин | макс | варианты | виден когда | описание |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -36,6 +36,7 @@ world:create('Collider3D', { shape = 'Box', size = { 20, 1, 20 } }, floor)
 | layerGroup | nil | — | — | — | Default, Player, SceneCamera |  | Именованная группа видимости, выбираемая из матрицы сцены. Прежняя внутренняя маска: camera.layers и маски теней проверяют общие биты. Не группа физических столкновений. Пример: 1, 2 или 3 (обе). |
 | bodyType | string | 'Dynamic' | — | — | Static, Dynamic, Kinematic |  | Static, Kinematic или Dynamic. |
 | autoSleep | boolean | true | — | — |  |  | Разрешить решателю усыплять тело, когда оно покоится. |
+| bullet | boolean | false | — | — |  |  | Непрерывное обнаружение столкновений с быстро движущимися телами. |
 | mass | nil | — | 1e-05 | — |  |  | Масса в кг. Показывает массу, выведенную из плотности, пока не задано явное значение; действует только для динамических тел. |
 | density | number | 1 | 1e-05 | — |  |  | Масса на площадь (2D) или объём (3D). |
 | friction | number | 0.5 | — | — |  |  | Коэффициент трения. |
@@ -52,10 +53,10 @@ world:create('Collider3D', { shape = 'Box', size = { 20, 1, 20 } }, floor)
 
 ## Собственные методы
 
-- `addCollider` — source/engine/nodes/physics/3d/body3D.lua:136
-- `applyCollision` — source/engine/nodes/physics/3d/body3D.lua:144
-- `getCollider` — source/engine/nodes/physics/3d/body3D.lua:128
-- `initialize` — source/engine/nodes/physics/3d/body3D.lua:53
-- `mount` — source/engine/nodes/physics/3d/body3D.lua:68
-- `update` — source/engine/nodes/physics/3d/body3D.lua:176
+- `addCollider` — source/engine/nodes/physics/3d/body3D.lua:142
+- `applyCollision` — source/engine/nodes/physics/3d/body3D.lua:150
+- `getCollider` — source/engine/nodes/physics/3d/body3D.lua:132
+- `initialize` — source/engine/nodes/physics/3d/body3D.lua:55
+- `mount` — source/engine/nodes/physics/3d/body3D.lua:71
+- `update` — source/engine/nodes/physics/3d/body3D.lua:185
 <!-- generated:end -->

@@ -26,7 +26,7 @@ Base chain: UINode → Node
 
 ## Own methods
 
-- `applyLayout` — source/engine/ui/nodes/uiStroke.lua:15
-- `drawSelf` — source/engine/ui/nodes/uiStroke.lua:22
+- `applyLayout` — source/engine/ui/nodes/uiStroke.lua:17
+- `drawSelf` — source/engine/ui/nodes/uiStroke.lua:25
 - `initialize` — source/engine/ui/nodes/uiStroke.lua:6
 <!-- generated:end -->

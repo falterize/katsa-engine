@@ -6,15 +6,15 @@ Base chain: Node
 
 ## Own methods
 
-- `addController` — source/engine/nodes/animation/animator.lua:202
-- `addModifier` — source/engine/nodes/animation/animator.lua:171
-- `applyRootMotion` — source/engine/nodes/animation/animator.lua:448
+- `addController` — source/engine/nodes/animation/animator.lua:207
+- `addModifier` — source/engine/nodes/animation/animator.lua:175
+- `applyRootMotion` — source/engine/nodes/animation/animator.lua:458
 - `fitClip` — source/engine/nodes/animation/animator.lua:59
 - `initialize` — source/engine/nodes/animation/animator.lua:12
-- `load` — source/engine/nodes/animation/animator.lua:89
+- `load` — source/engine/nodes/animation/animator.lua:91
 - `mount` — source/engine/nodes/animation/animator.lua:37
 - `of` — source/engine/nodes/animation/animator.lua:23
-- `removeController` — source/engine/nodes/animation/animator.lua:213
-- `removeModifier` — source/engine/nodes/animation/animator.lua:189
-- `transition` — source/engine/nodes/animation/animator.lua:138
-- `update` — source/engine/nodes/animation/animator.lua:273
+- `removeController` — source/engine/nodes/animation/animator.lua:219
+- `removeModifier` — source/engine/nodes/animation/animator.lua:194
+- `transition` — source/engine/nodes/animation/animator.lua:142
+- `update` — source/engine/nodes/animation/animator.lua:281

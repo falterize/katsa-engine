@@ -32,18 +32,18 @@
 
 ## Собственные методы
 
-- `click` — source/engine/ui/nodes/uiNode.lua:85
-- `drawSelf` — source/engine/ui/nodes/uiNode.lua:22
-- `getAbsolutePosition` — source/engine/ui/nodes/uiNode.lua:39
-- `getAbsoluteSize` — source/engine/ui/nodes/uiNode.lua:29
-- `getChildOffset` — source/engine/ui/nodes/uiNode.lua:94
-- `getChildOffsetX` — source/engine/ui/nodes/uiNode.lua:90
-- `getPixelPosition` — source/engine/ui/nodes/uiNode.lua:55
-- `getPixelSize` — source/engine/ui/nodes/uiNode.lua:48
-- `getScreenCenter` — source/engine/ui/nodes/uiNode.lua:65
-- `initialize` — source/engine/ui/nodes/uiNode.lua:9
-- `mount` — source/engine/ui/nodes/uiNode.lua:17
-- `pointer` — source/engine/ui/nodes/uiNode.lua:24
-- `press` — source/engine/ui/nodes/uiNode.lua:75
-- `release` — source/engine/ui/nodes/uiNode.lua:80
+- `drawSelf` — source/engine/ui/nodes/uiNode.lua:33
+- `getAbsolutePosition` — source/engine/ui/nodes/uiNode.lua:52
+- `getAbsoluteSize` — source/engine/ui/nodes/uiNode.lua:42
+- `getChildOffset` — source/engine/ui/nodes/uiNode.lua:112
+- `getChildOffsetX` — source/engine/ui/nodes/uiNode.lua:106
+- `getPixelPosition` — source/engine/ui/nodes/uiNode.lua:68
+- `getPixelSize` — source/engine/ui/nodes/uiNode.lua:61
+- `getScreenCenter` — source/engine/ui/nodes/uiNode.lua:78
+- `initialize` — source/engine/ui/nodes/uiNode.lua:20
+- `mount` — source/engine/ui/nodes/uiNode.lua:28
+- `pointer` — source/engine/ui/nodes/uiNode.lua:37
+- `pointerDown` — source/engine/ui/nodes/uiNode.lua:88
+- `pointerUp` — source/engine/ui/nodes/uiNode.lua:94
+- `tap` — source/engine/ui/nodes/uiNode.lua:100
 <!-- generated:end -->

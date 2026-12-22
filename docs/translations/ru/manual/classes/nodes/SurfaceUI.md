@@ -47,8 +47,8 @@
 
 ## Собственные методы
 
-- `hit` — source/engine/nodes/render/surfaceUI.lua:38
-- `localPoint` — source/engine/nodes/render/surfaceUI.lua:34
+- `hit` — source/engine/nodes/render/surfaceUI.lua:43
+- `localPoint` — source/engine/nodes/render/surfaceUI.lua:37
 - `mount` — source/engine/nodes/render/surfaceUI.lua:5
-- `update` — source/engine/nodes/render/surfaceUI.lua:29
+- `update` — source/engine/nodes/render/surfaceUI.lua:31
 <!-- generated:end -->

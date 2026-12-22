@@ -35,7 +35,7 @@ local list = ui:create('ScrollFrame', { size = { 0, 300, 0, 200 } }, ui.content)
 | layoutStatus | nil | — | — | — |  |  | Диагностика раскладки, только чтение. |
 | layerGroup | string | 'Default' | — | — | Default, Player, SceneCamera |  | Именованная группа видимости, выбираемая из матрицы сцены. Прежняя внутренняя маска: camera.layers и маски теней проверяют общие биты. Не группа физических столкновений. Пример: 1, 2 или 3 (обе). |
 | scrollingDirection | string | 'Y' | — | — | X, Y, XY |  | Допустимые оси прокрутки: X, Y или XY. Смена направления сбрасывает отключённую ось. |
-| scrollingEnabled | boolean | true | — | — |  |  | Allow wheel and pointer scrolling and show scrollbars. Programmatic CanvasPosition remains available. |
+| scrollingEnabled | boolean | true | — | — |  |  | Разрешить прокрутку колесом и указателем и показывать полосы. Программный canvasPosition остаётся доступным. |
 | canvasSize | userdata | {0, 0, 0, 0} | — | — |  |  | Размеры канваса UDim2 относительно фрейма плюс логические пиксели. AutomaticCanvasSize может расширить заданный минимум. |
 | canvasPosition | userdata | Vector2(0, 0) | — | — |  |  | Смещение прокрутки в логических пикселях, ограниченное рассчитанным канвасом и окном. |
 | automaticCanvasSize | string | 'None' | — | — | None, X, Y, XY |  | Расширять заданный минимум канваса до границ видимых потомков по осям None, X, Y или XY. |
@@ -60,15 +60,15 @@ local list = ui:create('ScrollFrame', { size = { 0, 300, 0, 200 } }, ui.content)
 
 ## Собственные методы
 
-- `dragBy` — source/engine/ui/nodes/scrollFrame.lua:175
-- `drawScrollBar` — source/engine/ui/nodes/scrollFrame.lua:103
-- `drawSelf` — source/engine/ui/nodes/scrollFrame.lua:124
-- `getChildOffset` — source/engine/ui/nodes/scrollFrame.lua:132
-- `getChildOffsetX` — source/engine/ui/nodes/scrollFrame.lua:128
-- `hasMotion` — source/engine/ui/nodes/scrollFrame.lua:166
+- `dragBy` — source/engine/ui/nodes/scrollFrame.lua:183
+- `drawScrollBar` — source/engine/ui/nodes/scrollFrame.lua:104
+- `drawSelf` — source/engine/ui/nodes/scrollFrame.lua:126
+- `getChildOffset` — source/engine/ui/nodes/scrollFrame.lua:138
+- `getChildOffsetX` — source/engine/ui/nodes/scrollFrame.lua:132
+- `hasMotion` — source/engine/ui/nodes/scrollFrame.lua:173
 - `initialize` — source/engine/ui/nodes/scrollFrame.lua:44
-- `pointer` — source/engine/ui/nodes/scrollFrame.lua:241
-- `scrollBarAt` — source/engine/ui/nodes/scrollFrame.lua:237
-- `stepMotion` — source/engine/ui/nodes/scrollFrame.lua:188
-- `stopMotion` — source/engine/ui/nodes/scrollFrame.lua:170
+- `pointer` — source/engine/ui/nodes/scrollFrame.lua:252
+- `scrollBarAt` — source/engine/ui/nodes/scrollFrame.lua:246
+- `stepMotion` — source/engine/ui/nodes/scrollFrame.lua:196
+- `stopMotion` — source/engine/ui/nodes/scrollFrame.lua:178
 <!-- generated:end -->

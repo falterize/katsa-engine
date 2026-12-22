@@ -21,6 +21,6 @@ Base chain: Node3D → Node
 
 ## Own methods
 
-- `initialize` — source/engine/nodes/core/specialNode.lua:50
-- `scriptUpdate` — source/plugins/world/pathfinding/nodes/navObstacle3D.lua:95
-- `update` — source/plugins/world/pathfinding/nodes/navObstacle3D.lua:95
+- `initialize` — source/engine/nodes/core/specialNode.lua:56
+- `scriptUpdate` — source/plugins/world/pathfinding/nodes/navObstacle3D.lua:96
+- `update` — source/plugins/world/pathfinding/nodes/navObstacle3D.lua:96

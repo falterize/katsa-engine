@@ -59,5 +59,5 @@ label.text = 'Stars: 1 / 5'
 
 ## Собственные методы
 
-- `drawSelf` — source/engine/ui/nodes/label.lua:8
+- `drawSelf` — source/engine/ui/nodes/label.lua:9
 <!-- generated:end -->

@@ -53,14 +53,14 @@ local box = ui:create('TextBox', { size = { 0, 200, 0, 32 }, text = '' }, ui.con
 
 ## Собственные методы
 
-- `blur` — source/engine/ui/nodes/textBox.lua:74
-- `changedText` — source/engine/ui/nodes/textBox.lua:34
-- `drawSelf` — source/engine/ui/nodes/textBox.lua:182
-- `focus` — source/engine/ui/nodes/textBox.lua:46
-- `initialize` — source/engine/ui/nodes/textBox.lua:15
-- `insertText` — source/engine/ui/nodes/textBox.lua:91
-- `lines` — source/engine/ui/nodes/textBox.lua:121
-- `pointer` — source/engine/ui/nodes/textBox.lua:134
-- `sendKey` — source/engine/ui/nodes/textBox.lua:96
-- `syncText` — source/engine/ui/nodes/textBox.lua:27
+- `blur` — source/engine/ui/nodes/textBox.lua:80
+- `changedText` — source/engine/ui/nodes/textBox.lua:38
+- `drawSelf` — source/engine/ui/nodes/textBox.lua:194
+- `focus` — source/engine/ui/nodes/textBox.lua:51
+- `initialize` — source/engine/ui/nodes/textBox.lua:17
+- `insertText` — source/engine/ui/nodes/textBox.lua:98
+- `lines` — source/engine/ui/nodes/textBox.lua:131
+- `pointer` — source/engine/ui/nodes/textBox.lua:145
+- `sendKey` — source/engine/ui/nodes/textBox.lua:105
+- `syncText` — source/engine/ui/nodes/textBox.lua:30
 <!-- generated:end -->

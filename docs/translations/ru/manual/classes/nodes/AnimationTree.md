@@ -23,13 +23,13 @@
 
 ## Собственные методы
 
-- `connect` — source/engine/nodes/animation/animationTree.lua:49
-- `get` — source/engine/nodes/animation/animationTree.lua:137
-- `initialize` — source/engine/nodes/animation/animationTree.lua:36
-- `mount` — source/engine/nodes/animation/animationTree.lua:41
-- `rebuild` — source/engine/nodes/animation/animationTree.lua:94
-- `set` — source/engine/nodes/animation/animationTree.lua:129
-- `travel` — source/engine/nodes/animation/animationTree.lua:147
-- `trigger` — source/engine/nodes/animation/animationTree.lua:141
-- `update` — source/engine/nodes/animation/animationTree.lua:110
+- `connect` — source/engine/nodes/animation/animationTree.lua:51
+- `get` — source/engine/nodes/animation/animationTree.lua:143
+- `initialize` — source/engine/nodes/animation/animationTree.lua:38
+- `mount` — source/engine/nodes/animation/animationTree.lua:43
+- `rebuild` — source/engine/nodes/animation/animationTree.lua:96
+- `set` — source/engine/nodes/animation/animationTree.lua:133
+- `travel` — source/engine/nodes/animation/animationTree.lua:156
+- `trigger` — source/engine/nodes/animation/animationTree.lua:148
+- `update` — source/engine/nodes/animation/animationTree.lua:114
 <!-- generated:end -->

@@ -45,11 +45,11 @@ Base chain: Node
 
 ## Own methods
 
-- `getHost` — source/engine/nodes/core/windowNode.lua:85
-- `getWindow` — source/engine/nodes/core/windowNode.lua:79
-- `initialize` — source/engine/nodes/core/windowNode.lua:50
-- `mount` — source/engine/nodes/core/windowNode.lua:60
-- `syncView` — source/engine/nodes/core/windowNode.lua:334
-- `update` — source/engine/nodes/core/windowNode.lua:391
-- `view` — source/engine/nodes/core/windowNode.lua:319
+- `getHost` — source/engine/nodes/core/windowNode.lua:115
+- `getWindow` — source/engine/nodes/core/windowNode.lua:109
+- `initialize` — source/engine/nodes/core/windowNode.lua:80
+- `mount` — source/engine/nodes/core/windowNode.lua:90
+- `syncView` — source/engine/nodes/core/windowNode.lua:364
+- `update` — source/engine/nodes/core/windowNode.lua:422
+- `view` — source/engine/nodes/core/windowNode.lua:349
 <!-- generated:end -->

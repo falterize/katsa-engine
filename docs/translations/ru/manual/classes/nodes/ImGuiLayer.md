@@ -21,7 +21,7 @@
 
 ## Собственные методы
 
-- `apply` — source/plugins/tools/imgui/nodes/imGuiLayer.lua:44
-- `draw` — source/plugins/tools/imgui/nodes/imGuiLayer.lua:59
-- `initialize` — source/engine/nodes/core/specialNode.lua:50
+- `apply` — source/plugins/tools/imgui/nodes/imGuiLayer.lua:46
+- `draw` — source/plugins/tools/imgui/nodes/imGuiLayer.lua:61
+- `initialize` — source/engine/nodes/core/specialNode.lua:56
 <!-- generated:end -->

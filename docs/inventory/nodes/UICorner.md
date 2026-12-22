@@ -13,6 +13,6 @@ Base chain: UINode → Node
 
 ## Own methods
 
-- `applyLayout` — source/engine/ui/nodes/uiCorner.lua:12
-- `drawSelf` — source/engine/ui/nodes/uiCorner.lua:19
+- `applyLayout` — source/engine/ui/nodes/uiCorner.lua:13
+- `drawSelf` — source/engine/ui/nodes/uiCorner.lua:21
 - `initialize` — source/engine/ui/nodes/uiCorner.lua:7

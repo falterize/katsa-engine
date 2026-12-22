@@ -23,8 +23,8 @@ Base chain: Node
 
 ## Own methods
 
-- `getBody` — source/plugins/animation/ragdoll/nodes/ragdoll3D.lua:121
-- `initialize` — source/engine/nodes/core/specialNode.lua:50
-- `process` — source/plugins/animation/ragdoll/nodes/ragdoll3D.lua:113
-- `scriptUpdate` — source/plugins/animation/ragdoll/nodes/ragdoll3D.lua:100
-- `update` — source/plugins/animation/ragdoll/nodes/ragdoll3D.lua:100
+- `getBody` — source/plugins/animation/ragdoll/nodes/ragdoll3D.lua:122
+- `initialize` — source/engine/nodes/core/specialNode.lua:56
+- `process` — source/plugins/animation/ragdoll/nodes/ragdoll3D.lua:114
+- `scriptUpdate` — source/plugins/animation/ragdoll/nodes/ragdoll3D.lua:101
+- `update` — source/plugins/animation/ragdoll/nodes/ragdoll3D.lua:101

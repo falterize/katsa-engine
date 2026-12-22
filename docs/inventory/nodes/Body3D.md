@@ -2,7 +2,7 @@
 
 Base chain: Node3D → Node
 
-## Properties (24)
+## Properties (25)
 
 | key | type | default | min | max | options | visible when | hint |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -17,6 +17,7 @@ Base chain: Node3D → Node
 | layerGroup | nil | — | — | — | Default, Player, SceneCamera |  | Named visibility group chosen from the scene matrix. Legacy internal mask: camera.layers and shadow masks test shared bits. Not a physics collision group. Example: 1, 2 or 3 (both). |
 | bodyType | string | 'Dynamic' | — | — | Static, Dynamic, Kinematic |  | Static, Kinematic or Dynamic. |
 | autoSleep | boolean | true | — | — |  |  | Allow the solver to put the body to sleep when it rests. |
+| bullet | boolean | false | — | — |  |  | Continuous collision detection against fast-moving bodies. |
 | mass | nil | — | 1e-05 | — |  |  | Mass in kg. Shows density-derived mass until an explicit override is authored; effective only for dynamic bodies. |
 | density | number | 1 | 1e-05 | — |  |  | Mass per area (2D) or volume (3D). |
 | friction | number | 0.5 | — | — |  |  | Friction coefficient. |
@@ -33,9 +34,9 @@ Base chain: Node3D → Node
 
 ## Own methods
 
-- `addCollider` — source/engine/nodes/physics/3d/body3D.lua:136
-- `applyCollision` — source/engine/nodes/physics/3d/body3D.lua:144
-- `getCollider` — source/engine/nodes/physics/3d/body3D.lua:128
-- `initialize` — source/engine/nodes/physics/3d/body3D.lua:53
-- `mount` — source/engine/nodes/physics/3d/body3D.lua:68
-- `update` — source/engine/nodes/physics/3d/body3D.lua:176
+- `addCollider` — source/engine/nodes/physics/3d/body3D.lua:142
+- `applyCollision` — source/engine/nodes/physics/3d/body3D.lua:150
+- `getCollider` — source/engine/nodes/physics/3d/body3D.lua:132
+- `initialize` — source/engine/nodes/physics/3d/body3D.lua:55
+- `mount` — source/engine/nodes/physics/3d/body3D.lua:71
+- `update` — source/engine/nodes/physics/3d/body3D.lua:185

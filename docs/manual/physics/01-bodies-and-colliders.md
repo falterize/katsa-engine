@@ -40,6 +40,7 @@ A **body** holds the physical state, a **collider** the shape, a **mesh** the pi
 | `linearDamping`, `angularDamping` | body | slow-down like air drag |
 | `gravityScale` | body | multiplier of the world gravity (0 floats) |
 | `autoSleep` | body | resting bodies stop costing time |
+| `bullet` | body | sweeps a fast body along its path so it cannot sink into or pass through a thin floor |
 | `canCollide`, `canQuery`, `isTrigger`, `collisionGroup` | collider | whether it collides, whether queries see it, is it only a zone, and its group name |
 
 The world's `gravity` (9.81 by default, in units per second squared) and `gravityDirection` (default down) are properties of the `World3D`. A zero direction switches gravity off.

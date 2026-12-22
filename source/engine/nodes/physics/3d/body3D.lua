@@ -62,6 +62,7 @@ function Class.initialize(self)
     self.linearDamping = self.linearDamping or 0.05
     self.angularDamping = self.angularDamping or 0.05
     self.autoSleep = self.autoSleep ~= false
+    self.bullet = self.bullet == true
 end
 
 -- Collision behaviour is authored on Collider3D; the body takes the combined result.
@@ -103,6 +104,7 @@ function Class.mount(world, properties, parent)
     for _, key in ipairs({
         'mass',
         'autoSleep',
+        'bullet',
         'density',
         'friction',
         'restitution',
@@ -168,6 +170,7 @@ end
 
 local settingsKeys = {
     'autoSleep',
+    'bullet',
     'density',
     'friction',
     'restitution',

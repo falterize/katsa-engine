@@ -45,6 +45,6 @@ ui:create('UICorner', { radius = { 0, 12 } }, panel)
 
 ## Собственные методы
 
-- `drawSelf` — source/engine/ui/nodes/frame.lua:30
+- `drawSelf` — source/engine/ui/nodes/frame.lua:31
 - `initialize` — source/engine/ui/nodes/frame.lua:7
 <!-- generated:end -->

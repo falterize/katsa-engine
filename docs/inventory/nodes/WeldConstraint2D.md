@@ -40,4 +40,4 @@ Base chain: Constraint2D → Node
 
 ## Own methods
 
-- `mount` — source/engine/nodes/physics/2d/constraints2D.lua:49
+- `mount` — source/engine/nodes/physics/2d/constraints2D.lua:51

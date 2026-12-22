@@ -25,13 +25,14 @@
 
 ## Собственные методы
 
-- `advance` — source/engine/nodes/spatial/world3D.lua:127
-- `configure` — source/engine/nodes/spatial/world3D.lua:115
+- `advance` — source/engine/nodes/spatial/world3D.lua:134
+- `configure` — source/engine/nodes/spatial/world3D.lua:122
 - `create` — source/engine/nodes/spatial/world3D.lua:90
 - `initialize` — source/engine/nodes/spatial/world3D.lua:43
+- `loadModel` — source/engine/nodes/spatial/world3D.lua:97
 - `mount` — source/engine/nodes/spatial/world3D.lua:48
-- `registerNodeType` — source/engine/nodes/spatial/world3D.lua:110
-- `setCurrentCamera` — source/engine/nodes/spatial/world3D.lua:101
-- `setInteractionSource` — source/engine/nodes/spatial/world3D.lua:121
-- `updateNodes` — source/engine/nodes/spatial/world3D.lua:96
+- `registerNodeType` — source/engine/nodes/spatial/world3D.lua:117
+- `setCurrentCamera` — source/engine/nodes/spatial/world3D.lua:108
+- `setInteractionSource` — source/engine/nodes/spatial/world3D.lua:128
+- `updateNodes` — source/engine/nodes/spatial/world3D.lua:103
 <!-- generated:end -->

@@ -25,7 +25,7 @@ Source: source/engine/world/simulation/picking.lua:74
 
     function Picking.each(detectors, method, id)
 
-Calls one pointer verb (`press`, `release`, `cancel`) on every detector of a list.
+Calls one pointer verb (`pointerDown`, `pointerUp`, `pointerCancel`) on every detector of a list.
 
 ## `raycast`
 

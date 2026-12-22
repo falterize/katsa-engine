@@ -12,7 +12,7 @@ Wires the core modules to a platform backend.
 
 ## `draw`
 
-Source: source/engine/scenes/startup/bootstrap.lua:253
+Source: source/engine/scenes/startup/bootstrap.lua:258
 
     function katsa.draw()
 
@@ -28,7 +28,7 @@ NO COMMENT
 
 ## `filedropped`
 
-Source: source/engine/scenes/startup/bootstrap.lua:225
+Source: source/engine/scenes/startup/bootstrap.lua:230
 
     function katsa.filedropped(file)
 
@@ -36,7 +36,7 @@ NO COMMENT
 
 ## `focus`
 
-Source: source/engine/scenes/startup/bootstrap.lua:312
+Source: source/engine/scenes/startup/bootstrap.lua:331
 
     katsa[name] = function(...)
 
@@ -44,7 +44,7 @@ NO COMMENT
 
 ## `gamepadadded`
 
-Source: source/engine/scenes/startup/bootstrap.lua:325
+Source: source/engine/scenes/startup/bootstrap.lua:344
 
     katsa[name] = function(...)
 
@@ -52,7 +52,7 @@ NO COMMENT
 
 ## `gamepadaxis`
 
-Source: source/engine/scenes/startup/bootstrap.lua:325
+Source: source/engine/scenes/startup/bootstrap.lua:344
 
     katsa[name] = function(...)
 
@@ -60,7 +60,7 @@ NO COMMENT
 
 ## `gamepadpressed`
 
-Source: source/engine/scenes/startup/bootstrap.lua:325
+Source: source/engine/scenes/startup/bootstrap.lua:344
 
     katsa[name] = function(...)
 
@@ -68,7 +68,7 @@ NO COMMENT
 
 ## `gamepadreleased`
 
-Source: source/engine/scenes/startup/bootstrap.lua:325
+Source: source/engine/scenes/startup/bootstrap.lua:344
 
     katsa[name] = function(...)
 
@@ -76,7 +76,7 @@ NO COMMENT
 
 ## `gamepadremoved`
 
-Source: source/engine/scenes/startup/bootstrap.lua:325
+Source: source/engine/scenes/startup/bootstrap.lua:344
 
     katsa[name] = function(...)
 
@@ -92,7 +92,7 @@ Runtime version: major, minor, revision, codename.
 
 ## `keypressed`
 
-Source: source/engine/scenes/startup/bootstrap.lua:312
+Source: source/engine/scenes/startup/bootstrap.lua:331
 
     katsa[name] = function(...)
 
@@ -100,7 +100,7 @@ NO COMMENT
 
 ## `keyreleased`
 
-Source: source/engine/scenes/startup/bootstrap.lua:312
+Source: source/engine/scenes/startup/bootstrap.lua:331
 
     katsa[name] = function(...)
 
@@ -108,7 +108,7 @@ NO COMMENT
 
 ## `load`
 
-Source: source/engine/scenes/startup/bootstrap.lua:68
+Source: source/engine/scenes/startup/bootstrap.lua:71
 
     function katsa.load(arguments)
 
@@ -116,7 +116,7 @@ NO COMMENT
 
 ## `mousemoved`
 
-Source: source/engine/scenes/startup/bootstrap.lua:312
+Source: source/engine/scenes/startup/bootstrap.lua:331
 
     katsa[name] = function(...)
 
@@ -124,7 +124,7 @@ NO COMMENT
 
 ## `mousepressed`
 
-Source: source/engine/scenes/startup/bootstrap.lua:312
+Source: source/engine/scenes/startup/bootstrap.lua:331
 
     katsa[name] = function(...)
 
@@ -132,7 +132,7 @@ NO COMMENT
 
 ## `mousereleased`
 
-Source: source/engine/scenes/startup/bootstrap.lua:312
+Source: source/engine/scenes/startup/bootstrap.lua:331
 
     katsa[name] = function(...)
 
@@ -140,7 +140,7 @@ NO COMMENT
 
 ## `quit`
 
-Source: source/engine/scenes/startup/bootstrap.lua:333
+Source: source/engine/scenes/startup/bootstrap.lua:352
 
     function katsa.quit()
 
@@ -150,7 +150,7 @@ profile and the scenes are released only once nobody refuses.
 
 ## `resize`
 
-Source: source/engine/scenes/startup/bootstrap.lua:275
+Source: source/engine/scenes/startup/bootstrap.lua:294
 
     function katsa.resize(w, h)
 
@@ -166,7 +166,7 @@ NO COMMENT
 
 ## `textinput`
 
-Source: source/engine/scenes/startup/bootstrap.lua:312
+Source: source/engine/scenes/startup/bootstrap.lua:331
 
     katsa[name] = function(...)
 
@@ -174,7 +174,7 @@ NO COMMENT
 
 ## `touchmoved`
 
-Source: source/engine/scenes/startup/bootstrap.lua:312
+Source: source/engine/scenes/startup/bootstrap.lua:331
 
     katsa[name] = function(...)
 
@@ -182,7 +182,7 @@ NO COMMENT
 
 ## `touchpressed`
 
-Source: source/engine/scenes/startup/bootstrap.lua:312
+Source: source/engine/scenes/startup/bootstrap.lua:331
 
     katsa[name] = function(...)
 
@@ -190,7 +190,7 @@ NO COMMENT
 
 ## `touchreleased`
 
-Source: source/engine/scenes/startup/bootstrap.lua:312
+Source: source/engine/scenes/startup/bootstrap.lua:331
 
     katsa[name] = function(...)
 
@@ -198,7 +198,7 @@ NO COMMENT
 
 ## `update`
 
-Source: source/engine/scenes/startup/bootstrap.lua:238
+Source: source/engine/scenes/startup/bootstrap.lua:243
 
     function katsa.update(dt)
 
@@ -206,7 +206,7 @@ NO COMMENT
 
 ## `visible`
 
-Source: source/engine/scenes/startup/bootstrap.lua:312
+Source: source/engine/scenes/startup/bootstrap.lua:331
 
     katsa[name] = function(...)
 
@@ -214,7 +214,7 @@ NO COMMENT
 
 ## `wheelmoved`
 
-Source: source/engine/scenes/startup/bootstrap.lua:312
+Source: source/engine/scenes/startup/bootstrap.lua:331
 
     katsa[name] = function(...)
 

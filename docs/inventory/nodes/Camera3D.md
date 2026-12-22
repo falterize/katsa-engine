@@ -7,7 +7,7 @@ Base chain: Node3D → Node
 | key | type | default | min | max | options | visible when | hint |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | name | string | 'Probe' | — | — |  |  | Name of the node. Used by `FindFirstChild`-style lookups and paths; need not be unique. |
-| visible | function | function: 0x7f4efa352c40 | — | — |  |  | Hide this node and descendants; hidden branches do not receive input or contribute to automatic scroll length. |
+| visible | function | function: 0x7f4e867e9668 | — | — |  |  | Hide this node and descendants; hidden branches do not receive input or contribute to automatic scroll length. |
 | enabled | nil | — | — | — |  |  | Off: the node is skipped by the per-frame update (update, update3D, update2D). Its children are not disabled by it. |
 | replicated | boolean | false | — | — |  |  | Whether the node is sent to clients by `katsa.net` replication. |
 | position | userdata | Vector3(0, 0, 0) | — | — |  |  | Position in the parent space (Y up). For UI nodes see the UDim2 position of the layout. |
@@ -23,17 +23,17 @@ Base chain: Node3D → Node
 
 ## Own methods
 
-- `checkFov` — source/engine/cameras/camera.lua:62
-- `getLookRotation` — source/engine/cameras/camera.lua:233
-- `isOrthographic` — source/engine/cameras/camera.lua:76
-- `look` — source/engine/cameras/camera.lua:242
+- `checkFov` — source/engine/cameras/camera.lua:63
+- `getLookRotation` — source/engine/cameras/camera.lua:241
+- `isOrthographic` — source/engine/cameras/camera.lua:78
+- `look` — source/engine/cameras/camera.lua:252
 - `mount` — source/engine/nodes/spatial/camera3D.lua:5
-- `move` — source/engine/cameras/camera.lua:250
+- `move` — source/engine/cameras/camera.lua:262
 - `new` — source/engine/cameras/camera.lua:14
-- `pixelsPerUnitAt` — source/engine/cameras/camera.lua:196
-- `project` — source/engine/cameras/camera.lua:174
-- `screenRay` — source/engine/cameras/camera.lua:206
-- `update` — source/engine/cameras/camera.lua:80
-- `viewToScreen` — source/engine/cameras/camera.lua:187
-- `visible` — source/engine/cameras/camera.lua:228
-- `zoomBy` — source/engine/cameras/camera.lua:70
+- `pixelsPerUnitAt` — source/engine/cameras/camera.lua:202
+- `project` — source/engine/cameras/camera.lua:180
+- `screenRay` — source/engine/cameras/camera.lua:212
+- `update` — source/engine/cameras/camera.lua:84
+- `viewToScreen` — source/engine/cameras/camera.lua:193
+- `visible` — source/engine/cameras/camera.lua:235
+- `zoomBy` — source/engine/cameras/camera.lua:71

@@ -62,13 +62,13 @@ Base chain: Node3D → Node
 
 ## Own methods
 
-- `findBlendShapeByName` — source/engine/nodes/render/mesh3D.lua:69
+- `findBlendShapeByName` — source/engine/nodes/render/mesh3D.lua:70
 - `getBlendShapeCount` — source/engine/nodes/render/mesh3D.lua:49
-- `getBlendShapeName` — source/engine/nodes/render/mesh3D.lua:64
-- `getBlendShapeValue` — source/engine/nodes/render/mesh3D.lua:73
+- `getBlendShapeName` — source/engine/nodes/render/mesh3D.lua:65
+- `getBlendShapeValue` — source/engine/nodes/render/mesh3D.lua:75
 - `getBlendShapes` — source/engine/nodes/render/mesh3D.lua:54
-- `getCollisionPoints` — source/engine/nodes/render/mesh3D.lua:84
+- `getCollisionPoints` — source/engine/nodes/render/mesh3D.lua:89
 - `initialize` — source/engine/nodes/render/mesh3D.lua:27
 - `mount` — source/engine/nodes/render/mesh3D.lua:36
-- `setBlendShapeValue` — source/engine/nodes/render/mesh3D.lua:79
+- `setBlendShapeValue` — source/engine/nodes/render/mesh3D.lua:82
 <!-- generated:end -->

@@ -29,7 +29,7 @@
 
 - `getImage` — source/plugins/media/mediaDevices/nodes/webcam.lua:86
 - `getWebcam` — source/plugins/media/mediaDevices/nodes/webcam.lua:81
-- `initialize` — source/engine/nodes/core/specialNode.lua:50
+- `initialize` — source/engine/nodes/core/specialNode.lua:56
 - `scriptUpdate` — source/plugins/media/mediaDevices/nodes/webcam.lua:101
 - `update` — source/plugins/media/mediaDevices/nodes/webcam.lua:101
 <!-- generated:end -->

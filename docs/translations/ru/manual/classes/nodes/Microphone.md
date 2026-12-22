@@ -25,7 +25,7 @@
 ## Собственные методы
 
 - `getMicrophone` — source/plugins/media/mediaDevices/nodes/microphone.lua:71
-- `initialize` — source/engine/nodes/core/specialNode.lua:50
+- `initialize` — source/engine/nodes/core/specialNode.lua:56
 - `read` — source/plugins/media/mediaDevices/nodes/microphone.lua:95
 - `scriptUpdate` — source/plugins/media/mediaDevices/nodes/microphone.lua:111
 - `update` — source/plugins/media/mediaDevices/nodes/microphone.lua:111
