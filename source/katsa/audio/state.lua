@@ -11,6 +11,9 @@ local State = {
     effects = {},
     driver = require('source.katsa.audio.nullDriver'),
     sources = setmetatable({}, { __mode = 'k' }),
+    -- Playing sources are held here so a sound played and dropped (`newSource(...):play()`) is not
+    -- collected, and its voice freed, before it ends.
+    playing = {},
 }
 State.Methods.__index = State.Methods
 

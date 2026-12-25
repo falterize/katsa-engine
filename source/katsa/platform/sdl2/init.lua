@@ -216,7 +216,8 @@ function Platform.new(config)
     if not sdl then
         return nil, message
     end
-    sdl.SDL_SetHint('SDL_HINT_VIDEO_X11_NET_WM_BYPASS_COMPOSITOR', '0')
+    -- SDL hints are read by their value, not by the SDL_HINT_* macro name.
+    sdl.SDL_SetHint('SDL_VIDEO_X11_NET_WM_BYPASS_COMPOSITOR', '0')
     -- A server has no display: SDL's offscreen video driver gives it a GL context without X or a
     -- desktop. An explicit SDL_VIDEODRIVER wins; if the driver is missing, the default one is used.
     local headless = config and config.headless and not os.getenv('SDL_VIDEODRIVER')
@@ -266,8 +267,12 @@ function Platform:setMode(width, height, flags)
     if existing then
         local scale = self:getUIScale(self:getShortSide())
         sdl.SDL_SetWindowSize(self.window, width * scale, height * scale)
-        if flags.borderless == nil then
-            -- keep current decorations
+        -- The same flags as a new window gets, so getMode reports what the window really is.
+        self:setResizable(flags.resizable == true)
+        self:setBordered(not flags.borderless)
+        self:setAlwaysOnTop(flags.alwaysontop == true)
+        if flags.title then
+            self:setTitle(flags.title)
         end
         if flags.fullscreen then
             sdl.SDL_SetWindowFullscreen(

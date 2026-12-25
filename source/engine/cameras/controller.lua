@@ -13,6 +13,22 @@ local function angle(a, b, t)
     return a + ((b - a + 180) % 360 - 180) * t
 end
 
+-- How often a follow camera looks again for a `followTarget` that does not exist (yet or any more:
+-- spawned later, respawned under the same name), in seconds.
+local SEARCH_INTERVAL = 0.5
+
+local function findTarget(camera)
+    local name = camera.followTarget
+    if name == '' then
+        return nil
+    end
+    for _, node in ipairs(camera._world._node:getDescendants()) do
+        if node.name == name and node.getWorldMatrix and not node.destroyed then
+            return node
+        end
+    end
+end
+
 function Controller.new(camera, options)
     options = options or {}
     local initial = { rotation = camera:getLookRotation() }
@@ -75,12 +91,11 @@ function Controller:update(dt, snap)
     end
     if self._targetName ~= camera.followTarget then
         self._targetName = camera.followTarget
-        self.target = nil
-        for _, node in ipairs(camera._world._node:getDescendants()) do
-            if node.name == camera.followTarget and node.getWorldMatrix then
-                self.target = node
-                break
-            end
+        self.target, self._searchWait = findTarget(camera), SEARCH_INTERVAL
+    elseif not self.target or self.target.destroyed then
+        self._searchWait = (self._searchWait or 0) - (dt or 0)
+        if self._searchWait <= 0 then
+            self.target, self._searchWait = findTarget(camera), SEARCH_INTERVAL
         end
     end
     self.mode, self.distance, self.positionSmooth =

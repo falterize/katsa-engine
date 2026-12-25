@@ -156,14 +156,7 @@ function Resolver.resolve(world, object)
             end
         end
     end
-    local defaults = material.program.defaults
-    for name, mapping in pairs(material.uniformMappings) do
-        local value = mapping.node.uniforms[mapping.key]
-        if value == nil then
-            value = defaults[name]
-        end
-        material.uniforms[name] = value
-    end
+    material:syncUniforms()
     object._shaderBoundsPadding = padding
     object._shaderBoundsUnknown = unknown
     object._resolvedMaterial = material

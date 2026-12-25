@@ -103,6 +103,24 @@ function Material.new(resources, options)
     return self
 end
 
+-- A material built from Shader3D nodes takes its values from them (`uniformMappings`: compiled
+-- name -> { node, key }). They are read again before every bind, so a write to
+-- `shader.uniforms.x` reaches meshes whose cached material was resolved earlier.
+function Material:syncUniforms()
+    local mappings = self.uniformMappings
+    if not mappings then
+        return
+    end
+    local defaults = self.program.defaults
+    for name, mapping in pairs(mappings) do
+        local value = mapping.node.uniforms[mapping.key]
+        if value == nil then
+            value = defaults[name]
+        end
+        self.uniforms[name] = value
+    end
+end
+
 -- Sends every material uniform the compiler kept. Uniforms a driver optimised away (declared
 -- but never read by the stage) are skipped instead of reported. Sampler uniforms hold a path, a
 -- node that offers a texture or a texture (see shaders/samplers.lua).
@@ -134,6 +152,7 @@ end
 
 function Material:bindShadow()
     if self.shadowShader then
+        self:syncUniforms()
         send(self, self.shadowShader)
     end
 end
@@ -153,6 +172,7 @@ function Material:bind(time)
     if time and self.shader:hasUniform('time') then
         self.shader:send('time', time)
     end
+    self:syncUniforms()
     send(self, self.shader)
 end
 

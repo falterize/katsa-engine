@@ -3,7 +3,8 @@ local World = require('source.engine.world.world')
 local Module = {}
 
 local function near(a, b)
-    return math.abs(a[1] - b[1]) < 1e-4 and math.abs(a[2] - b[2]) < 1e-4
+    return math.abs(a[1] - b[1]) < 1e-4
+        and math.abs(a[2] - b[2]) < 1e-4
         and math.abs(a[3] - b[3]) < 1e-4
 end
 
@@ -86,6 +87,20 @@ function Module.run(self)
     self:check(remote:apply() == false, 'An ancestor is refused as a target')
     remote.target = remote
     self:check(remote:apply() == false, 'The node itself is refused as a target')
+
+    -- A Camera3D keeps its rotation as a look direction; the copy must still give it the
+    -- source's orientation (it was mirrored).
+    local camera = world:create('Camera3D', {})
+    local head = world:create('Node3D', { position = { 3, 4, 5 }, rotation = { 20, 30, 0 } })
+    world:create('RemoteTransform3D', { source = head, target = camera, updateScale = false })
+    remote.enabled = false
+    world:updateNodes(1 / 60)
+    local a, b = head:getWorldMatrix(), camera:getWorldMatrix()
+    local same = true
+    for _, i in ipairs({ 1, 2, 3, 5, 6, 7, 9, 10, 11 }) do
+        same = same and math.abs(a[i] - b[i]) < 1e-4
+    end
+    self:check(same, 'A Camera3D target gets the orientation of the source')
 end
 
 return Module

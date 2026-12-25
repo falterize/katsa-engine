@@ -176,7 +176,9 @@ local function handleMessage(self, data)
             remote.clientHandler(unpack(args, 1, count))
         end
     elseif kind == P.RESPONSE then
-        local callback = self.requests[reader:u32()]
+        local id = reader:u32()
+        local callback = self.requests[id]
+        self.requests[id] = nil -- one answer per request
         if callback then
             local args, count = reader:values()
             callback(unpack(args, 1, count))

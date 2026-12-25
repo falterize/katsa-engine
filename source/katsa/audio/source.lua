@@ -6,8 +6,9 @@ local State = require('source.katsa.audio.state')
 local Audio = State.Audio
 local Methods = State.Methods
 
--- Creates a source from a file path, file data or sound data. kind is 'stream' (decoded while
--- playing, the default) or 'static' (decoded once into memory).
+-- Creates a source from a file path, file data or sound data. kind is 'stream' (the default) or
+-- 'static'; both decode the whole file now (incremental streaming is not implemented), the kind is
+-- kept for getType.
 function Audio.newSource(a, kind)
     local data
     if type(a) == 'table' and a.getSampleCount then
@@ -42,6 +43,7 @@ local function currentOffset(self)
             return elapsed % duration
         end
         self._state, self._offset = 'stopped', 0
+        State.playing[self] = nil
         State.driver.stop(self)
         return 0
     end
@@ -52,6 +54,11 @@ function Methods:play()
     if self._state == 'playing' then
         return true
     end
+    -- Let go of the sources that ended since the last play (their state updates when read).
+    for source in pairs(State.playing) do
+        currentOffset(source)
+    end
+    State.playing[self] = true
     self._startOffset = self._state == 'paused' and self._offset or 0
     self._startedAt = timer.getTime()
     self._state = 'playing'
@@ -61,6 +68,7 @@ end
 
 function Methods:stop()
     self._state, self._offset = 'stopped', 0
+    State.playing[self] = nil
     State.driver.stop(self)
 end
 
@@ -69,6 +77,7 @@ function Methods:pause()
         self._offset = currentOffset(self)
         if self._state == 'playing' then
             self._state = 'paused'
+            State.playing[self] = nil
             State.driver.pause(self)
         end
     end
@@ -302,6 +311,7 @@ end
 function Methods:release()
     State.driver.destroyVoice(self)
     self._state = 'stopped'
+    State.playing[self] = nil
     return true
 end
 

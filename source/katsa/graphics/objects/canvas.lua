@@ -111,9 +111,29 @@ local function fboFor(canvases, options)
 end
 Core.onFramebufferDeleted = dropFbo
 
--- Cache keys list their attachments as '<t|r><id>' (depth attachments carry a 'd' prefix).
+-- Deletes the shared depth-stencil buffer of a size once no cached framebuffer uses it (a resized
+-- window leaves the old size behind). `size` is the '<w>x<h>:<msaa>' part of an 's' key piece.
+local function releaseSharedDepth(size)
+    local token = 's' .. size
+    for key in pairs(fboCache) do
+        for piece in key:gmatch('[^,]+') do
+            if piece == token then
+                return
+            end
+        end
+    end
+    local id = sharedDepth[size]
+    if id then
+        sharedDepth[size] = nil
+        gl.glDeleteRenderbuffers(1, ffi.new('GLuint[1]', id))
+    end
+end
+
+-- Cache keys list their attachments as '<t|r><id>' (depth attachments carry a 'd' prefix, the
+-- shared depth-stencil buffer is 's<w>x<h>:<msaa>').
 Core.onAttachmentDeleted = function(kind, id)
     local token = kind .. id
+    local sizes = {}
     for key, fbo in pairs(fboCache) do
         for piece in key:gmatch('[^,]+') do
             if piece == token or piece == 'd' .. token then
@@ -123,9 +143,13 @@ Core.onAttachmentDeleted = function(kind, id)
                 end
                 Core.forgetFramebuffer(fbo)
                 gl.glDeleteFramebuffers(1, ffi.new('GLuint[1]', fbo))
+                sizes[#sizes + 1] = key:match(',s([^,]+)$') or key:match('^s([^,]+)$')
                 break
             end
         end
+    end
+    for _, size in ipairs(sizes) do
+        releaseSharedDepth(size)
     end
 end
 

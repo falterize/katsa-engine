@@ -130,4 +130,22 @@ for code, name in pairs(scancodeNames) do
 end
 Keys.scancodeByName = scancodeByName
 
+local overrideNames = {}
+for _, name in pairs(keyOverrides) do
+    overrideNames[name] = true
+end
+
+-- True for every name fromSDL can report: scancode names, single printable characters and the
+-- renamed keys.
+function Keys.isName(name)
+    if type(name) ~= 'string' then
+        return false
+    end
+    local byte = #name == 1 and name:byte()
+    return scancodeByName[name] ~= nil
+        or overrideNames[name] == true
+        or (byte and byte > 32 and byte < 127)
+        or false
+end
+
 return Keys

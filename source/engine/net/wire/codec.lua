@@ -38,12 +38,24 @@ local function push(self, text)
     self.parts[self.count] = text
 end
 
+-- A value that does not fit is an error on the sending side: cut to its low bits it would arrive
+-- as another number (a 300 entry list as 44).
+local function fits(value, limit, what)
+    if type(value) ~= 'number' or value % 1 ~= 0 or value < 0 or value > limit then
+        error(
+            what .. ' must be a whole number from 0 to ' .. limit .. ', got ' .. tostring(value),
+            3
+        )
+    end
+end
+
 function Writer:u8(value)
-    push(self, string.char(bit.band(value, 255)))
+    fits(value, 255, 'A u8 value')
+    push(self, string.char(value))
 end
 
 function Writer:u16(value)
-    value = bit.band(value, 65535)
+    fits(value, 65535, 'A u16 value')
     push(self, string.char(bit.band(value, 255), bit.rshift(value, 8)))
 end
 
@@ -78,13 +90,14 @@ function Writer:bool(value)
 end
 
 function Writer:string(value)
+    assert(#value <= 65535, 'A network string is at most 65535 bytes')
     self:u16(#value)
     push(self, value)
 end
 
--- Angle in degrees, quantized to 16 bits over a full turn.
+-- Angle in degrees, quantized to 16 bits over a full turn (a value just under 360 wraps to 0).
 function Writer:angle(value)
-    self:u16(math.floor((value % 360) / 360 * 65536 + 0.5))
+    self:u16(math.floor((value % 360) / 360 * 65536 + 0.5) % 65536)
 end
 
 local TAGS = { nil_ = 0, false_ = 1, true_ = 2, number = 3, string = 4, array = 5, map = 6 }
@@ -139,6 +152,7 @@ end
 
 -- A list of values with an explicit count (preserves nils).
 function Writer:values(list, count)
+    assert(count <= 255, 'At most 255 values cross the network in one call')
     self:u8(count)
     for index = 1, count do
         self:value(list[index])

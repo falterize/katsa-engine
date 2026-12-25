@@ -232,7 +232,8 @@ function Camera3D:screenRay(x, y, origin, direction)
 end
 
 -- Returns true when a sphere (world position and radius) may be inside the view frustum.
-function Camera3D:visible(position, radius)
+function Camera3D:canSee(position, radius)
+    -- Not called `visible`: that is the node property of every class, which this method shadowed.
     self._visibilityState = Frustum.capture(self, self._visibilityState)
     return Frustum.visible(self._visibilityState, position, radius)
 end
@@ -267,5 +268,5 @@ function Camera3D:move(x, z, y, dt, speed, verticalSpeed)
     self.position[3] = self.position[3] + (z * math.cos(yaw) - x * math.sin(yaw)) * dt * speed
     self.position[2] = self.position[2] + y * dt * (verticalSpeed or speed)
 end
-Frustum.defaultVisible = Camera3D.visible
+Frustum.defaultCanSee = Camera3D.canSee
 return Camera3D

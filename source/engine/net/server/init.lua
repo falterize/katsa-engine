@@ -21,11 +21,18 @@ local send = require('./send')
 local Server = {}
 Server.__index = Server
 
-
 Entities.install(Server)
 
 function Server.new(context, options)
     options = options or {}
+    -- Both rates travel as one byte in the welcome message.
+    for _, key in ipairs({ 'tickRate', 'snapshotRate' }) do
+        local rate = options[key]
+        assert(
+            rate == nil or rate % 1 == 0 and rate >= 1 and rate <= 255,
+            key .. ' must be a whole number from 1 to 255'
+        )
+    end
     local self = setmetatable({
         context = context,
         options = options,
@@ -35,6 +42,7 @@ function Server.new(context, options)
         maxPlayers = options.maxPlayers or 16,
         players = {},
         peerPlayers = {},
+        greeting = {}, -- transport peers waiting for their hello (peer id -> peer, since)
         entities = {},
         remotes = {},
         pendingRequests = 0,
@@ -133,7 +141,6 @@ function Server:getPlayers()
     return list
 end
 
-
 -- Disconnects a player. `reason` (text) is shown to them: the client's `disconnected` signal
 -- fires with it. They may join again afterwards.
 function Server:kick(player, reason)
@@ -178,6 +185,7 @@ end
 -- Advances the server by `dt` seconds of wall time: network, fixed ticks, snapshots.
 function Server:update(dt)
     self:poll()
+    Receive.dropSilent(self)
     self:logRate(dt)
     self.accumulator = math.min(self.accumulator + dt, self.tickDelta * 5)
     while self.accumulator >= self.tickDelta do
@@ -222,7 +230,7 @@ function Server:stop()
             entity.definition.destroy(entity.object)
         end
     end
-    self.entities, self.players, self.peerPlayers = {}, {}, {}
+    self.entities, self.players, self.peerPlayers, self.greeting = {}, {}, {}, {}
 end
 
 return Server

@@ -122,7 +122,8 @@ function World.new(physics, settings)
     self.settings = ffi.new('JPH_PhysicsSettings')
     C.JPH_PhysicsSystem_GetPhysicsSettings(self.system, self.settings)
     -- Jolt sweeps a continuous body only when it moves more than this fraction of its inner radius
-    -- in one step (default 0.75). A quarter catches a ball falling at 60 radii per second; discrete
+    -- in one step (default 0.75). A quarter sweeps from 15 radii per second at 60 steps per
+    -- second (the test ball lands at about 146 units/s, 0.49 of its radius a step); discrete
     -- bodies are not affected.
     self.settings.linearCastThreshold = 0.25
     C.JPH_PhysicsSystem_SetPhysicsSettings(self.system, self.settings)

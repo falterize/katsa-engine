@@ -12,7 +12,7 @@ local function camera()
         worldPosition = { 0, 0, 10 },
         position = { 0, 0, 10 },
         forward = { 0, 0, -1 },
-        visible = function()
+        canSee = function()
             return true
         end,
     }
@@ -196,8 +196,7 @@ function Module.run(self)
         'particles and ribbons share the shadow defaults'
     )
     self:check(
-        Schema.hint(emitter, 'shadowAlphaCutoff')
-            == Schema.hint(beam, 'shadowAlphaCutoff'),
+        Schema.hint(emitter, 'shadowAlphaCutoff') == Schema.hint(beam, 'shadowAlphaCutoff'),
         'particles and ribbons share the shadow hints'
     )
     self:check(

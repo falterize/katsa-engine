@@ -27,11 +27,11 @@ local function unsupported()
     return nil, 'There are no native dialogs on ' .. tostring(system)
 end
 
+-- Desktop systems only: Android reports itself as Linux to ffi.os.
 local function supported()
     local system = name()
-    return system == 'Windows'
-        or system == 'Linux'
-        or system == 'OSX' and require('source.katsa.core.native.native').os() ~= 'Android'
+    return (system == 'Windows' or system == 'Linux' or system == 'OSX')
+        and require('source.katsa.core.native.native').os() ~= 'Android'
 end
 
 -- Normalises the options table; `title` and the texts are always strings.

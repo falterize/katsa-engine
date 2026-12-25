@@ -58,8 +58,10 @@ function OBJ.load(path, resources)
     local positions, uvs, normals = {}, {}, {}
     local groups, group, mtl = {}, nil, {}
 
+    -- The active material (`usemtl`) carries over `o` and `g` lines, as in the OBJ format.
     local function newGroup(name)
-        group = { name = name, vertices = {}, material = { color = { 1, 1, 1 }, transparency = 0 } }
+        local material = group and group.material or { color = { 1, 1, 1 }, transparency = 0 }
+        group = { name = name, vertices = {}, material = material }
         groups[#groups + 1] = group
     end
     newGroup('default')

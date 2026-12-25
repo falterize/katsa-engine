@@ -239,30 +239,28 @@ function ImageData:mapPixel(fn, x, y, w, h)
     end
 end
 
+-- Copies the source rectangle sx, sy, sw, sh (default: all of it) to dx, dy. Parts outside either
+-- image are skipped, so no read or write leaves a buffer.
 function ImageData:paste(source, dx, dy, sx, sy, sw, sh)
     assert(source._format == self._format, 'ImageData formats must match')
     sx, sy = sx or 0, sy or 0
     sw, sh = sw or source._w - sx, sh or source._h - sy
-    local rowBytes = self._pixel
-    for row = 0, sh - 1 do
-        local y = dy + row
-        if y >= 0 and y < self._h and sy + row < source._h then
-            local from, to = sx, dx
-            local count = sw
-            if to < 0 then
-                from, count, to = from - to, count + to, 0
-            end
-            if to + count > self._w then
-                count = self._w - to
-            end
-            if count > 0 then
-                ffi.copy(
-                    self._buffer + (y * self._w + to) * rowBytes,
-                    source._buffer + ((sy + row) * source._w + from) * rowBytes,
-                    count * rowBytes
-                )
-            end
-        end
+    -- Clip the rectangle to the source, then to the destination, moving the other side along.
+    local left = math.max(0, -sx, -dx)
+    local top = math.max(0, -sy, -dy)
+    local right = math.min(sw, source._w - sx, self._w - dx)
+    local bottom = math.min(sh, source._h - sy, self._h - dy)
+    local count = right - left
+    if count <= 0 then
+        return
+    end
+    local bytes = self._pixel
+    for row = top, bottom - 1 do
+        ffi.copy(
+            self._buffer + ((dy + row) * self._w + dx + left) * bytes,
+            source._buffer + ((sy + row) * source._w + sx + left) * bytes,
+            count * bytes
+        )
     end
 end
 

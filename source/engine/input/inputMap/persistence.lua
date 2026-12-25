@@ -47,7 +47,8 @@ end
 
 -- Defines or rebinds every action of `data` (the format of toData). Actions of the map that
 -- `data` does not mention stay as they are, so a save from an older version keeps new actions at
--- their defaults.
+-- their defaults. An option an entry leaves out is its default, as toData writes it, so a save
+-- that put an option back to its default restores it over the scene's value.
 function InputMap:loadData(data)
     local names = {}
     for name in pairs(data) do
@@ -55,7 +56,13 @@ function InputMap:loadData(data)
     end
     table.sort(names)
     for _, name in ipairs(names) do
-        local events, options = Actions.split(data[name])
+        local events, given = Actions.split(data[name])
+        given = given or {}
+        local options = {
+            deadzone = given.deadzone or DEFAULT_DEADZONE,
+            priority = given.priority or 0,
+            consume = given.consume == true,
+        }
         if self.actions[name] then
             self:setEvents(name, events):configure(name, options)
         else

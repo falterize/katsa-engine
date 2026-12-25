@@ -129,14 +129,23 @@ function Class:getCell(x, y, layer)
     return found and found:get(math.floor(x), math.floor(y))
 end
 
+-- Calls `visit(x, y)` for every cell of the rectangle x0, y0 to x1, y1 (corners in any order,
+-- floored to cells like setCell).
+local function eachCell(x0, y0, x1, y1, visit)
+    x0, y0, x1, y1 = math.floor(x0), math.floor(y0), math.floor(x1), math.floor(y1)
+    for y = math.min(y0, y1), math.max(y0, y1) do
+        for x = math.min(x0, x1), math.max(x0, x1) do
+            visit(x, y)
+        end
+    end
+end
+
 -- Fills the rectangle of cells x0, y0 to x1, y1 with a tile id on a layer.
 function Class:fill(x0, y0, x1, y1, id, layer)
     local target = self:getLayer(layer)
-    for y = math.min(y0, y1), math.max(y0, y1) do
-        for x = math.min(x0, x1), math.max(x0, x1) do
-            target:set(x, y, id)
-        end
-    end
+    eachCell(x0, y0, x1, y1, function(x, y)
+        target:set(x, y, id)
+    end)
 end
 
 -- Paints a terrain cell (nil erases) and refreshes the tiles around it. Needs the tileset
@@ -150,11 +159,10 @@ end
 function Class:fillTerrain(x0, y0, x1, y1, terrain, layer, ui)
     local tileSet = assert(self:_tileSetFor(ui), 'fillTerrain needs a loaded tileSet')
     local target = self:getLayer(layer)
-    for y = math.min(y0, y1), math.max(y0, y1) do
-        for x = math.min(x0, x1), math.max(x0, x1) do
-            target:set(x, y, tileSet:terrainTile(terrain, 0))
-        end
-    end
+    local tile = tileSet:terrainTile(terrain, 0)
+    eachCell(x0, y0, x1, y1, function(x, y)
+        target:set(x, y, tile)
+    end)
     Terrain.refreshAll(target, tileSet)
 end
 

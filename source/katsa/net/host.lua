@@ -56,17 +56,25 @@ function Host:poll(timeout)
     end
 end
 
+-- After close() the handle is gone: sending, flushing and counting do nothing instead of handing
+-- the native library a NULL host.
 function Host:broadcast(data, channel)
+    if not self.handle then
+        return
+    end
     local flags = ({ [1] = 1, [2] = 0, [3] = 2 })[channel or 1]
     Binding.lib().knet_broadcast(self.handle, (channel or 1) - 1, data, #data, flags)
 end
 
 function Host:flush()
+    if not self.handle then
+        return
+    end
     Binding.lib().knet_flush(self.handle)
 end
 
 function Host:getPeerCount()
-    return Binding.lib().knet_connected_count(self.handle)
+    return self.handle and Binding.lib().knet_connected_count(self.handle) or 0
 end
 
 function Host:close()

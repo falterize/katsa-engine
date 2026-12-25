@@ -1,9 +1,26 @@
 -- Event text: the kinds, buttons and axes a binding can name, the `InputMap.event` constructors and
 -- the parser that turns `key:ctrl+key:s` or `pad:a@2` into a canonical binding.
 local ipairs = require('source.engine.math.array').ipairs
+local pairs = require('source.engine.math.array').pairs
 local InputMap = require('./class')
 
 local DEFAULT_DEADZONE = 0.2 -- same radial zone as katsa.gamepad sticks in Input
+-- Side keys -> the name that stands for either side: `key:ctrl` is down while lctrl or rctrl is
+-- (Input feeds both names), so `key:ctrl+key:s` works with either Ctrl key.
+local MODIFIERS = {
+    lctrl = 'ctrl',
+    rctrl = 'ctrl',
+    lshift = 'shift',
+    rshift = 'shift',
+    lalt = 'alt',
+    ralt = 'alt',
+    lgui = 'gui',
+    rgui = 'gui',
+}
+local EITHER_SIDE = {}
+for _, name in pairs(MODIFIERS) do
+    EITHER_SIDE[name] = true
+end
 local KINDS = { key = true, mouse = true, wheel = true, pad = true, axis = true }
 local BUTTONS = {
     a = true,
@@ -106,6 +123,10 @@ local function parseAtom(text)
             #value == 1 or not value:find('+', 1, true) or value:match('^kp%+$'),
             'A chord needs a prefix on every part (key:ctrl+key:s): ' .. text
         )
+        assert(
+            EITHER_SIDE[value] or katsa.keyboard.isKeyName(value),
+            'Unknown key name in "' .. text .. '" (key names are lower case: space, lctrl, a, f1)'
+        )
     elseif kind == 'mouse' then
         assert(tonumber(value), 'mouse event needs a button number: ' .. text)
         value = tostring(tonumber(value))
@@ -187,4 +208,9 @@ function InputMap.normalize(event)
     return parseBinding(event).text
 end
 
-return { DEFAULT_DEADZONE = DEFAULT_DEADZONE, AXES = AXES, parseBinding = parseBinding }
+return {
+    DEFAULT_DEADZONE = DEFAULT_DEADZONE,
+    AXES = AXES,
+    MODIFIERS = MODIFIERS,
+    parseBinding = parseBinding,
+}

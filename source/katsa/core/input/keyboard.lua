@@ -88,6 +88,11 @@ function Keyboard.getScancodeFromKey(key)
     return key
 end
 
+-- Returns true when `name` is a key name that key events can report ('space', 'lctrl', 'a', 'f1').
+function Keyboard.isKeyName(name)
+    return Keys.isName(name)
+end
+
 -- Returns the key name for a scancode. This layer names keys and scancodes the same way, so the
 -- value comes back unchanged.
 function Keyboard.getKeyFromScancode(scancode)

@@ -20,7 +20,7 @@ function V.point(emitter, camera, x, y, z, radius)
             M.distanceSquared(position, camera.worldPosition or camera.position),
             radius
         )
-    ) and camera:visible(position, radius)
+    ) and camera:canSee(position, radius)
 end
 
 function V.relevant(emitter, camera, renderPose)

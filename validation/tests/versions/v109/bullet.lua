@@ -1,5 +1,5 @@
 -- A fast ball must not sink into a thin floor: `bullet = true` sweeps it instead of testing only the
--- end of each step (a 10 unit ball at 190 units/s moves 3 units a step, 2 units of floor).
+-- end of each step (a 10 unit ball at about 146 units/s moves 2.4 units a step, 2 units of floor).
 local World = require('source.engine.world.world')
 
 local Module = {}
@@ -21,8 +21,10 @@ local function deepest(self, bullet)
         world.physics:update(1 / 60)
         lowest = math.min(lowest, ball.position[2])
     end
+    local rest = ball.position[2]
+    world:release()
     -- The ball rests at -44 (floor top -49 plus the radius).
-    return -44 - lowest, ball.position[2]
+    return -44 - lowest, rest
 end
 
 function Module.run(self)

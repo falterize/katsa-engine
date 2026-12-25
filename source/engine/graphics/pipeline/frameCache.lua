@@ -369,13 +369,18 @@ function Cache.inspect(renderer, world, camera, time, offscreen)
             c.objectsChanged = listChanged
         end
         sceneChanged = listChanged or sceneChanged
+        if name == 'shaderNodes' then
+            -- An added or removed shader changes how meshes resolve their material (also when
+            -- the last one goes and the loop below has nothing to visit): refresh them once.
+            resetMeshes = listChanged or resetMeshes
+        end
         for _, n in ipairs(list) do
             if name == 'shaderNodes' then
                 local changed = node(n)
                 local pathChanged = scalar(c.nodes[n], 'shaderPath', n.shaderPath)
                 sceneChanged = pathChanged or changed or sceneChanged
                 -- A shader edit changes how meshes resolve their material: refresh them once.
-                resetMeshes = pathChanged or changed or listChanged or resetMeshes
+                resetMeshes = pathChanged or changed or resetMeshes
                 if n.enabled ~= false and n.shaderPath ~= '' then
                     live('Custom shader')
                 end

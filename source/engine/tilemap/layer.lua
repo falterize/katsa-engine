@@ -33,6 +33,8 @@ function Layer:set(x, y, id)
         math.abs(x) < OFFSET and math.abs(y) < OFFSET,
         'Tile cell outside +-32767: ' .. x .. ', ' .. y
     )
+    -- Cells are whole numbers: a fractional key could never be read back (also data from a file).
+    assert(x % 1 == 0 and y % 1 == 0, 'Tile cell must be whole numbers: ' .. x .. ', ' .. y)
     local k = key(x, y)
     local old = self.cells[k]
     if old == id then

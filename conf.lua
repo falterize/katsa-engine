@@ -8,5 +8,4 @@ return {
     title = 'Katsa Engine ' .. Version.release,
     identity = 'katsa-engine', -- save folder name: Katsa/<identity>
     console = true,
-    externalStorage = true,
 }

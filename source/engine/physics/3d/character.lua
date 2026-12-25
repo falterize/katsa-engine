@@ -34,6 +34,9 @@ function Character.new(body, camera, settings)
         coyoteTime = settings.coyoteTime or 0.1,
         jumpBuffer = settings.jumpBuffer or 0.12,
         groundTolerance = settings.groundTolerance or 0.15 * units,
+        -- Rising faster than this (0.5 m/s), the body is leaving the ground (a jump): no probes,
+        -- so the step after a jump does not ground it again.
+        riseSpeed = 0.5 * units,
         moveX = 0,
         moveZ = 0,
         velocity = {},
@@ -63,7 +66,7 @@ function Character:step()
     local p, v = body.node.position, body:getVelocity(self.velocity)
     local foot = p[2] - self.height / 2
     self.grounded = false
-    if v[2] < 10 then
+    if v[2] < self.riseSpeed then
         local minNormal = math.cos(math.rad(self.maxSlopeAngle))
         for _, probe in ipairs(probes) do
             local x, z = p[1] + probe[1] * self.radius, p[3] + probe[2] * self.radius

@@ -366,7 +366,10 @@ function Animator:update(dt)
                     out[i] = 0
                 end
                 local index = 1
-                local reference = rest
+                -- Rotations are summed in the hemisphere of the first contributing sample (q and
+                -- -q are the same rotation). Lining them up with the rest pose instead made two
+                -- close rotations far from rest cancel out (179 and 181 degrees gave 0).
+                local reference
                 while index <= #active and remaining > 1e-6 do
                     local priority = active[index].order
                     local total = 0
@@ -389,11 +392,8 @@ function Animator:update(dt)
                                 track._buffers[channel] = value
                                 local sign = 1
                                 if path == 'rotation' then
-                                    local dot = 0
-                                    for i = 1, 4 do
-                                        dot = dot + value[i] * reference[i]
-                                    end
-                                    sign = dot < 0 and -1 or 1
+                                    reference = reference or value
+                                    sign = Pose.dot(value, reference) < 0 and -1 or 1
                                 end
                                 for i = 1, #rest do
                                     sum[i] = sum[i] + value[i] * weight * sign
@@ -410,8 +410,12 @@ function Animator:update(dt)
                         remaining = remaining - fraction
                     end
                 end
+                local restSign = 1
+                if path == 'rotation' and reference and Pose.dot(rest, reference) < 0 then
+                    restSign = -1
+                end
                 for i = 1, #rest do
-                    out[i] = out[i] + rest[i] * remaining
+                    out[i] = out[i] + rest[i] * remaining * restSign
                 end
             end
             for i, track in ipairs(additives) do

@@ -35,7 +35,7 @@ function G.clear(...)
         colors[1] = { args[1], args[2], args[3], args[4] == nil and 1 or args[4] }
         rest = 5
     else
-        colors[1] = { 0, 0, 0, 0 }
+        colors[1] = S.background -- setBackgroundColor (black until set)
         rest = 1
     end
     local clearStencil, clearDepth = args[rest], args[rest + 1]

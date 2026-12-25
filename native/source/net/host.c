@@ -15,8 +15,9 @@ static int initialized = 0;
 /* Helpers                                                                                        */
 /* ---------------------------------------------------------------------------------------------- */
 
+/* A closed host reaches C as NULL (Lua drops its handle on close): every entry point refuses it. */
 static int valid_peer(const KNetHost* h, int peer) {
-    return peer >= 0 && (size_t)peer < h->host->peerCount;
+    return h && peer >= 0 && (size_t)peer < h->host->peerCount;
 }
 
 static enet_uint32 packet_flags(int flags) {
@@ -119,6 +120,9 @@ KATSA_EXPORT void knet_host_destroy(KNetHost* h) {
  */
 KATSA_EXPORT int knet_connect(KNetHost* h, const char* name, int port, int channels) {
     ENetAddress address;
+    if (!h) {
+        return -1;
+    }
     if (enet_address_set_host(&address, name) != 0) {
         return -1;
     }
@@ -135,6 +139,10 @@ KATSA_EXPORT int knet_connect(KNetHost* h, const char* name, int port, int chann
  * The payload of a receive event stays valid until the next call on the same host.
  */
 KATSA_EXPORT int knet_service(KNetHost* h, int timeoutMs, KNetEvent* out) {
+    if (!h) {
+        out->type = KNET_EVENT_NONE;
+        return -1;
+    }
     release_last_packet(h);
     ENetEvent event;
     int status = enet_host_service(h->host, &event, (enet_uint32)timeoutMs);
@@ -174,12 +182,14 @@ KATSA_EXPORT int knet_service(KNetHost* h, int timeoutMs, KNetEvent* out) {
 
 /* Sends everything queued now instead of at the next knet_service. */
 KATSA_EXPORT void knet_flush(KNetHost* h) {
-    enet_host_flush(h->host);
+    if (h) {
+        enet_host_flush(h->host);
+    }
 }
 
 /* Number of peers in the connected state. */
 KATSA_EXPORT int knet_connected_count(KNetHost* h) {
-    return (int)h->host->connectedPeers;
+    return h ? (int)h->host->connectedPeers : 0;
 }
 
 /* ---------------------------------------------------------------------------------------------- */
@@ -206,6 +216,9 @@ KATSA_EXPORT int knet_send(KNetHost* h, int peer, int channel, const void* data,
 /* Queues `data` (copied) for every connected peer. */
 KATSA_EXPORT void knet_broadcast(KNetHost* h, int channel, const void* data, size_t length,
                                  int flags) {
+    if (!h) {
+        return;
+    }
     ENetPacket* packet = enet_packet_create(data, length, packet_flags(flags));
     if (packet) {
         enet_host_broadcast(h->host, (enet_uint8)channel, packet);

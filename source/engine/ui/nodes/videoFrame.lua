@@ -284,12 +284,11 @@ local function link(self)
 end
 
 -- Called every frame from UI:update and from drawSelf: picks up property edits, steps the player.
+-- The step is the wall time since the previous call, so the second call of a frame advances
+-- nothing but still applies edits made in between.
 function Class:tickVideo(ui)
     local now = katsa.timer.getTime()
     local last = rawget(self, '_lastTick')
-    if last and now - last < 0.0001 then
-        return
-    end
     rawset(self, '_lastTick', now)
     local dt = last and math.min(now - last, 0.25) or 0
     if rawget(self, '_loaded') ~= self.source then

@@ -75,8 +75,8 @@ function RenderPreparation.install(Renderer)
         camera:update(self.width, self.height)
         self._frustum = Frustum.capture(camera, self._frustum)
         local visible, cullState = Frustum.visible, self._frustum
-        if camera.visible ~= Frustum.defaultVisible then
-            visible, cullState = camera.visible, camera
+        if camera.canSee ~= Frustum.defaultCanSee then
+            visible, cullState = camera.canSee, camera
         end
         clear(self.visible)
         clear(self.opaque)

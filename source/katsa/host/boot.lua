@@ -103,15 +103,12 @@ local function chooseSource(host, FS, nativeLib)
 end
 
 -- What a scene run on its own may take from its conf.lua for the application itself.
-local SCENE_APPLICATION_KEYS =
-    { 'identity', 'title', 'window', 'audio', 'modules', 'console', 'externalStorage' }
+local SCENE_APPLICATION_KEYS = { 'identity', 'title', 'window', 'console' }
 
 local function defaultConfig()
     return {
         identity = nil,
-        version = '0.2.0',
         console = false,
-        audio = { mic = false, mixwithsystem = true },
         window = {
             title = 'Untitled',
             width = 800,
@@ -126,13 +123,10 @@ local function defaultConfig()
             msaa = 0,
             depth = nil,
             stencil = nil,
-            display = 1,
             highdpi = false,
-            usedpiscale = true,
             x = nil,
             y = nil,
         },
-        modules = {},
     }
 end
 

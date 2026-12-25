@@ -74,10 +74,17 @@ local function mountFolder(source)
         assert(kind or virtualFile, 'Cannot find the scene: ' .. source)
         return source
     end
-    local mount = '_sceneFolders/' .. source:gsub('[^%w]', '_')
+    -- The mount name is the path with other characters as `_`; two folders that differ only in
+    -- such characters (`a-b`, `a_b`) get a numbered name instead of sharing one mount.
+    local base = '_sceneFolders/' .. source:gsub('[^%w]', '_')
+    local mount, index = base, 1
+    while mounts[mount] and mounts[mount] ~= source do
+        index = index + 1
+        mount = base .. '_' .. index
+    end
     if not mounts[mount] then
         assert(katsa.filesystem.mount(source, mount, true))
-        mounts[mount] = true
+        mounts[mount] = source
     end
     return sceneRoot(mount)
 end
@@ -87,8 +94,7 @@ function Package.open(source)
     local directory = type(source) == 'string' and katsa.filesystem.getInfo(source, 'directory')
     local archive = not directory and mountArchive(source)
     local root = directory and Paths.normalize(source) or archive.root
-    local self =
-        setmetatable(
+    local self = setmetatable(
         { root = root, archive = archive, modules = {}, classes = {}, references = 1 },
         Package
     )

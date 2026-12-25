@@ -84,6 +84,9 @@ function ClientReplication:change(op)
     for key, value in pairs(op.props or {}) do
         node[key] = value
     end
+    for _, key in ipairs(op.removedProps or {}) do
+        node[key] = nil
+    end
     if op.props then
         listProperties(node, op.props)
     end

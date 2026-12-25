@@ -121,7 +121,7 @@ function T:draw()
         end
     end
     self:check(
-        not c:visible(farCaster.worldPosition, farCaster.radius) and submitted,
+        not c:canSee(farCaster.worldPosition, farCaster.radius) and submitted,
         'Off-camera caster remains in the Sun depth pass'
     )
     local original = self.manager:switch(require('game.runtime.application').new, 'original')

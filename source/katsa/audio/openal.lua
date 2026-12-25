@@ -156,10 +156,25 @@ local function bufferFor(data)
     return holder.id
 end
 
+-- Deletes the AL source (and its filter) of a Source that was collected without release(). The
+-- guard holds only the ids, never the Source, so it cannot keep the Source alive.
+local function voiceGuard(ids)
+    return ffi.gc(ffi.new('char[1]'), function()
+        if ids.filter then
+            efx.deleteFilters(1, ffi.new('unsigned int[1]', ids.filter))
+        end
+        al.alSourceStop(ids.voice)
+        al.alSourcei(ids.voice, AL.BUFFER, 0)
+        al.alDeleteSources(1, ffi.new('unsigned int[1]', ids.voice))
+    end)
+end
+
 function Driver.createVoice(source)
     local id = ffi.new('unsigned int[1]')
     al.alGenSources(1, id)
     voices[source] = id[0]
+    source._voiceIds = { voice = id[0] }
+    source._voiceGuard = voiceGuard(source._voiceIds)
     al.alSourcei(id[0], AL.BUFFER, bufferFor(source._data))
     Driver.update(source)
 end
@@ -182,6 +197,10 @@ function Driver.forget(source)
 end
 
 function Driver.destroyVoice(source)
+    if source._voiceGuard then
+        ffi.gc(source._voiceGuard, nil)
+        source._voiceGuard, source._voiceIds = nil, nil
+    end
     local id = voices[source]
     local filter = directFilters[source]
     if filter then
@@ -241,6 +260,9 @@ local function applyFilter(source, id)
         efx.genFilters(1, out)
         filter = out[0]
         directFilters[source] = filter
+        if source._voiceIds then
+            source._voiceIds.filter = filter
+        end
     end
     local kinds = { lowpass = EFX.LOWPASS, highpass = EFX.HIGHPASS, bandpass = EFX.BANDPASS }
     local kind = kinds[settings.type or 'lowpass']

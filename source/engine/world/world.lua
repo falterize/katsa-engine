@@ -312,7 +312,7 @@ function World3D:occluded(camera, x, y, distance)
         if
             o:isVisible()
             and o.transparency < 1
-            and camera:visible(o.worldPosition or o.position, o.radius)
+            and camera:canSee(o.worldPosition or o.position, o.radius)
         then
             local m = o.combined or o.matrix
             local vertices = o.geometry.vertices

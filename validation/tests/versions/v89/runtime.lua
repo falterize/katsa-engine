@@ -64,9 +64,9 @@ local function extra(test)
         r.stats.updatedMeshes == 1,
         'In-place raw matrix edits remain observable beside managed vectors'
     )
-    local visible = c._class.visible
+    local visible = c._class.canSee
     local visibilityCalls = 0
-    c._class.visible = function()
+    c._class.canSee = function()
         visibilityCalls = visibilityCalls + 1
         return false
     end
@@ -75,7 +75,7 @@ local function extra(test)
         visibilityCalls > 0,
         'Custom camera visibility overrides retain their renderer behavior'
     )
-    c._class.visible = visible
+    c._class.canSee = visible
     mesh.localMatrix = nil
     r:draw(w, c, 24, true)
     r:draw(w, c, 25, true)

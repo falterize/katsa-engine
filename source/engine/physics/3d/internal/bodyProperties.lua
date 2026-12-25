@@ -4,6 +4,7 @@ local Policy = require('./bodyPolicy')
 local vec, valid, types, observedProperties =
     Policy.vec, Policy.valid, Policy.types, Policy.observedProperties
 local BodyProperties = {}
+local warnedBullet = false -- the backend cannot sweep bodies; said once per run
 
 function BodyProperties.install(Physics, Body3D)
     function Body3D:set(values)
@@ -77,6 +78,9 @@ function BodyProperties.install(Physics, Body3D)
         end
         if values.bullet ~= nil and self.raw.setContinuous then
             self.raw:setContinuous(values.bullet == true)
+        elseif values.bullet == true and not warnedBullet then
+            warnedBullet = true
+            katsa.log.warn('bullet needs the Jolt backend; this one ignores it', 'Physics')
         end
         if values.type then
             assert(types[values.type] ~= nil, 'Unknown body type')

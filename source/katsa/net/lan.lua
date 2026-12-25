@@ -2,6 +2,7 @@
 -- an opaque info string; a client runs a Browser that broadcasts a query and collects replies.
 local ffi = require('ffi')
 local Binding = require('source.katsa.net.binding')
+local timer = require('source.katsa.core.system.timer')
 
 local Lan = {}
 
@@ -74,7 +75,7 @@ end
 
 -- Collects replies; returns { address, port, info, seen } entries sorted by address.
 function Browser:update(now)
-    now = now or os.clock()
+    now = now or timer.getTime() -- wall time: os.clock is CPU time
     for data, ip, port in receive(self.socket) do
         if data:sub(1, #REPLY) == REPLY then
             self.servers[ip .. ':' .. port] = {

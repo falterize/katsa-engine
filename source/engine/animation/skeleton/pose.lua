@@ -15,12 +15,14 @@ function P.normalize(q)
     return q
 end
 
+-- Dot product of two quaternions; negative when they lie in opposite hemispheres.
+function P.dot(a, b)
+    return a[1] * b[1] + a[2] * b[2] + a[3] * b[3] + a[4] * b[4]
+end
+
 function P.slerp(a, b, t, out)
     out = out or {}
-    local dot = 0
-    for i = 1, 4 do
-        dot = dot + a[i] * b[i]
-    end
+    local dot = P.dot(a, b)
     local sign = dot < 0 and -1 or 1
     dot = math.min(1, math.abs(dot))
     local wa, wb = 1 - t, t

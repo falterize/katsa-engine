@@ -30,6 +30,26 @@ function Module.run(self)
         renderer.stats.updatedMeshes > 0 and renderer.batches.comparisons > 0,
         'An animated Shader3D still refreshes and regroups meshes every frame'
     )
+    -- The chunk meshes are children of the shader and go with it; a tagged shader acts on a mesh
+    -- elsewhere, so removing it (the last one) must hand that mesh its own material back.
+    shader:destroy()
+    local world = scene.root:find({ className = 'World3D' })
+    local probe = world:create('Mesh3D', { name = 'Probe', shape = 'Box' })
+    probe:addTag('#shader-probe')
+    local tagged = world:create('Shader3D', {
+        name = 'ProbeShader',
+        shaderPath = 'scene://shaders/voxel.glsl',
+    })
+    tagged:addTag('#shader-probe')
+    scene:draw()
+    scene:draw()
+    local shaded = rawget(probe, '_resolvedMaterial') ~= nil
+    tagged:destroy()
+    scene:draw()
+    self:check(
+        shaded and rawget(probe, '_resolvedMaterial') == nil,
+        'Destroying the last static Shader3D gives the meshes their own material back'
+    )
     scene:release()
 end
 

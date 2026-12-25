@@ -266,9 +266,13 @@ function G.getStats(into)
 end
 Texture.counters = counters
 
--- Schedules a screenshot of the next presented frame. target is a file name to save a PNG to, a
--- function that receives the image data, or a channel.
+-- Schedules a screenshot of the next presented frame. target is a file name to save a PNG to or a
+-- function that receives the image data.
 function G.captureScreenshot(target)
+    assert(
+        type(target) == 'string' or type(target) == 'function',
+        'captureScreenshot takes a file name or a function'
+    )
     State.screenshots[#State.screenshots + 1] = target
 end
 

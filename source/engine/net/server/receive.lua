@@ -10,6 +10,8 @@ local Player = require('./player')
 local send = require('./send')
 
 local MAX_QUEUED_INPUTS = 12
+local HELLO_TIMEOUT = 5 -- seconds a connected peer may stay silent before its hello
+local MAX_PLAYER_ID = 65535 -- ids travel as u16; 0 means "no player"
 
 local Receive = {}
 
@@ -32,6 +34,20 @@ local function removePlayer(self, player)
     end
     self.playerRemoved:emit(player)
     self:refreshAdvertisement()
+end
+
+-- Ids count up so a recent id is not handed out again at once; past the u16 range they wrap to
+-- the lowest free one.
+function Receive.allocatePlayerId(self)
+    local id = self.nextPlayerId
+    if id > MAX_PLAYER_ID then
+        id = 1
+        while self.players[id] do
+            id = id + 1
+        end
+    end
+    self.nextPlayerId = id + 1
+    return id
 end
 
 local function handleHello(self, peer, reader)
@@ -63,7 +79,7 @@ local function handleHello(self, peer, reader)
         end
     end
     local player = setmetatable({
-        id = self.nextPlayerId,
+        id = Receive.allocatePlayerId(self),
         name = name,
         peer = peer,
         link = link,
@@ -78,7 +94,6 @@ local function handleHello(self, peer, reader)
         data = {},
         ready = false,
     }, Player)
-    self.nextPlayerId = self.nextPlayerId + 1
     self.players[player.id] = player
     self.peerPlayers[peer.id] = player
 
@@ -225,9 +240,12 @@ end
 
 function Receive.poll(self)
     for event in self.host:poll() do
-        if event.type == 'receive' then
+        if event.type == 'connect' then
+            self.greeting[event.peer.id] = { peer = event.peer, since = self.time }
+        elseif event.type == 'receive' then
             local player = self.peerPlayers[event.peer.id]
             if event.channel == P.RELIABLE and event.data:byte(1) == P.HELLO then
+                self.greeting[event.peer.id] = nil
                 if not player then
                     local ok = Guard.receive(
                         {},
@@ -250,10 +268,21 @@ function Receive.poll(self)
                 end)
             end
         elseif event.type == 'disconnect' then
+            self.greeting[event.peer.id] = nil
             local player = self.peerPlayers[event.peer.id]
             if player then
                 removePlayer(self, player)
             end
+        end
+    end
+end
+
+-- Disconnects peers that connected but sent no hello in time: they would hold a slot forever.
+function Receive.dropSilent(self)
+    for id, waiting in pairs(self.greeting) do
+        if self.time - waiting.since > HELLO_TIMEOUT then
+            self.greeting[id] = nil
+            waiting.peer:disconnect(1, 'now')
         end
     end
 end

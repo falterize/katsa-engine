@@ -77,6 +77,18 @@ function Module.run(self)
         'a transition requested during update runs after it'
     )
 
+    -- A thaw that would freeze under a key in use changes nothing (it released the scenes).
+    manager:freeze('spare', factory('spare'))
+    local spare = manager.stack[1]
+    manager:thaw('menu', { freeze = 'spare' })
+    self:check(
+        manager.stack[1] == spare
+            and manager:isFrozen('menu')
+            and manager:getFrozen('spare').name == 'late',
+        'thaw with a freeze key in use reports it and keeps every scene'
+    )
+    manager:thaw('spare')
+
     -- drop and release dispose what is frozen.
     for index in pairs(log) do
         log[index] = nil

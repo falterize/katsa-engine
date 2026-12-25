@@ -45,12 +45,14 @@ static void* forward_log(void* argument) {
     size_t used = 0;
     char c;
     while (read(pipe_read, &c, 1) == 1) {
+        if (c != '\n') {
+            line[used++] = c;
+        }
+        /* A full buffer is written out and the byte that filled it is kept, not dropped. */
         if (c == '\n' || used == sizeof line - 1) {
             line[used] = '\0';
             __android_log_write(ANDROID_LOG_INFO, LOG_TAG, line);
             used = 0;
-        } else {
-            line[used++] = c;
         }
     }
     return NULL;

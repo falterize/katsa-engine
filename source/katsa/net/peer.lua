@@ -28,8 +28,9 @@ function Peer:send(data, channel)
     channel = channel or 1
     local flags = assert(FLAGS[channel], 'Channel must be 1, 2 or 3')
     assert(type(data) == 'string', 'Network data must be a string')
-    local lib = Binding.lib()
-    return lib.knet_send(self.host.handle, self.id, channel - 1, data, #data, flags) == 0
+    local handle = self.host.handle
+    return handle ~= nil
+        and Binding.lib().knet_send(handle, self.id, channel - 1, data, #data, flags) == 0
 end
 
 -- mode: nil (normal handshake; unsent packets are dropped), 'now' (no handshake) or
@@ -39,7 +40,11 @@ function Peer:disconnect(reason, mode)
     Binding.lib().knet_disconnect(self.host.handle, self.id, reason or 0, code)
 end
 
+-- 'disconnected' once the host is closed.
 function Peer:getState()
+    if not self.host.handle then
+        return 'disconnected'
+    end
     return STATES[Binding.lib().knet_peer_state(self.host.handle, self.id)] or 'unknown'
 end
 

@@ -58,6 +58,12 @@ function TransformApi.install(Node3D)
         return pose(self, self:getWorldMatrix())
     end
 
+    -- Returns a 4x4 matrix as a table { position, rotation, scale } in this node's rotation
+    -- convention (a Camera3D rotation is its look direction), ready for its setters.
+    function Node3D:decomposeMatrix(matrix)
+        return pose(self, matrix)
+    end
+
     -- Sets the local transform from a table with any of position, rotation (Euler degrees) and
     -- scale; missing fields keep their value.
     function Node3D:setLocalTransform(transform)

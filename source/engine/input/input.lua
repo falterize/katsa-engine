@@ -1,4 +1,5 @@
 local pairs = require('../math.array').pairs
+local MODIFIERS = require('./inputMap.events').MODIFIERS
 
 -- Pointer routing, hover, the shared InputMap and text focus. How a scene turns pointers and keys
 -- into walking and looking is not the engine's business: a project installs a `controller` (any
@@ -25,17 +26,16 @@ function Input.new(scene)
     return setmetatable({
         scene = scene,
         map = map,
-        -- Actions the scene's `settings.input` added; `close` removes them with the scene.
-        sceneActions = map:addMissing(scene.settings and scene.settings.input),
+        -- Actions of the scene's `settings.input`; `close` lets go of them (InputMap counts the
+        -- scenes that declare each one, so a scene switch keeps the actions both scenes use).
+        sceneActions = map:useSceneActions(scene.settings and scene.settings.input),
         captures = {},
     }, Input)
 end
 
 -- Called when the scene ends: its own actions leave the shared map, project actions stay.
 function Input:close()
-    for _, name in ipairs(self.sceneActions) do
-        self.map:removeAction(name)
-    end
+    self.map:releaseSceneActions(self.sceneActions)
     self.sceneActions = {}
 end
 
@@ -65,12 +65,24 @@ end
 require('./pointers.pointers').install(Input)
 require('./pointers.update').install(Input)
 
+-- A side key also feeds its either-side name (`key:ctrl` for lctrl and rctrl), held while one
+-- of the two is.
+local function feedKey(map, key, strength)
+    map:setEventStrength('key:' .. key, strength)
+    local either = MODIFIERS[key]
+    if either then
+        local other = (key:sub(1, 1) == 'l' and 'r' or 'l') .. either
+        local state = map.atoms['key:' .. other]
+        map:setEventStrength('key:' .. either, math.max(strength, state and state.any or 0))
+    end
+end
+
 function Input:keypressed(key)
     local focused = require('source.engine.ui.widgets.textFocus').current
     if focused then
         return focused:sendKey(key)
     end
-    self.map:setEventStrength('key:' .. key, 1)
+    feedKey(self.map, key, 1)
     self:control('keypressed', key)
     return false
 end
@@ -85,7 +97,7 @@ function Input:textinput(text)
 end
 
 function Input:keyreleased(key)
-    self.map:setEventStrength('key:' .. key, 0)
+    feedKey(self.map, key, 0)
     self:control('keyreleased', key)
 end
 

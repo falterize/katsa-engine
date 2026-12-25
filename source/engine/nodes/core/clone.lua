@@ -82,8 +82,11 @@ local function build(node, overrides, parent)
     if world and world.create then
         copy = world:create(node.className, properties, parent)
     else
-        copy =
-            require('source.engine.nodes.core.baseNode').create(node.className, properties, parent)
+        copy = require('source.engine.nodes.core.baseNode').instantiate(
+            node.className,
+            properties,
+            parent
+        )
     end
     for _, name in ipairs(node:getAttributeNames()) do
         if node:isAttributeReference(name) then
@@ -105,11 +108,24 @@ function Clone.node(node, overrides, parent)
         parent = node.parent
     end
     local copy = build(node, overrides, parent)
+    -- A class may create required children itself (an Environment inside a World): each such
+    -- child stands for one source child of the same name and class. Only the children present
+    -- right after the build count, so siblings that share a name are all copied.
+    local created = {}
+    for _, child in ipairs(copy.children) do
+        created[#created + 1] = child
+    end
     for _, child in ipairs(node.children) do
         if not child.destroyed and not child._transientClone then
-            -- A class may create required children itself (an Environment inside a World).
-            local existing = copy:find(child.name)
-            if not (existing and existing.className == child.className) then
+            local own = false
+            for index, existing in ipairs(created) do
+                if existing.name == child.name and existing.className == child.className then
+                    table.remove(created, index)
+                    own = true
+                    break
+                end
+            end
+            if not own then
                 Clone.node(child, nil, copy)
             end
         end

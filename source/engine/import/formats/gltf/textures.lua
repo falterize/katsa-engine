@@ -1,4 +1,5 @@
 local Timing = require('../../timing')
+local Uri = require('./uri')
 
 local Textures = {}
 
@@ -37,7 +38,7 @@ function Textures.create(document, binary, path, resources)
                     sourceImage.uri and not sourceImage.uri:match('^data:'),
                     'Embedded data URI images require conversion to GLB bufferViews'
                 )
-                image = resources:image(directory .. sourceImage.uri)
+                image = resources:image(Uri.path(directory, sourceImage.uri))
             end
             local sampler = definition.sampler and document.samplers[definition.sampler + 1] or {}
             image:setFilter(

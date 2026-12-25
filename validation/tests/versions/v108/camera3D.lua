@@ -97,7 +97,7 @@ function Tests.projection(tester)
         'Orthographic clipping starts behind the camera and maps its range to -1..+1'
     )
     tester:check(
-        ortho:project({ 0, 0, -10 }) ~= nil and ortho:visible({ 0, 0, -10 }, 0.1),
+        ortho:project({ 0, 0, -10 }) ~= nil and ortho:canSee({ 0, 0, -10 }, 0.1),
         'Orthographic cameras keep geometry behind the camera plane'
     )
     ortho.orthoNear = 2
@@ -153,15 +153,15 @@ function Tests.culling(tester)
     })
     -- Half-width is 5 * 1280 / 720 = 8.89 units at every depth.
     tester:check(
-        camera:visible({ 8, 0, 400 }, 0.1),
+        camera:canSee({ 8, 0, 400 }, 0.1),
         'Orthographic frustum keeps edge objects at depth'
     )
     tester:check(
-        not camera:visible({ 12, 0, 400 }, 0.1),
+        not camera:canSee({ 12, 0, 400 }, 0.1),
         'Orthographic frustum rejects objects outside the constant side planes'
     )
     tester:check(
-        not camera:visible({ 0, 6, 10 }, 0.1) and camera:visible({ 0, 4.9, 10 }, 0.1),
+        not camera:canSee({ 0, 6, 10 }, 0.1) and camera:canSee({ 0, 4.9, 10 }, 0.1),
         'Orthographic vertical extent equals orthoSize'
     )
     release()
@@ -212,7 +212,7 @@ function Tests.zoom(tester)
         'Orthographic zoom 2 doubles the pixels per world unit'
     )
     tester:check(
-        camera:visible({ 4, 0, 10 }, 0.1) and not camera:visible({ 5, 0, 10 }, 0.1),
+        camera:canSee({ 4, 0, 10 }, 0.1) and not camera:canSee({ 5, 0, 10 }, 0.1),
         'Orthographic zoom narrows the visible extent to orthoSize / zoom'
     )
     local before = camera.zoom

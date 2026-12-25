@@ -125,7 +125,7 @@ function InlineWorker:poll(limit)
         end
         return 0
     end
-    local started = os.clock()
+    local started = katsa.timer.getTime()
     local limitJobs = limit or 64
     while #self.queue > 0 and count < limitJobs do
         local job = table.remove(self.queue, 1)
@@ -142,7 +142,7 @@ function InlineWorker:poll(limit)
         end
         count = count + 1
         self.received = self.received + 1
-        if (os.clock() - started) * 1000 >= SLICE_MS then
+        if (katsa.timer.getTime() - started) * 1000 >= SLICE_MS then
             break
         end
     end

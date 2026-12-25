@@ -219,16 +219,18 @@ function Plugins.resolve(plugins)
         Plugins.checked(plugins, 'Scene plugins')
     )
     local options, names = {}, {}
-    -- A plugin brings the ones it `requires`, with their default settings.
-    local function enable(name, values)
+    -- A plugin brings the ones it `requires`: with the settings the tables give them, else the
+    -- defaults (a dependency reached first must not lose its own settings).
+    local function enable(name)
         if options[name] then
             return
         end
         local info = assert(manifest(name), 'Unknown plugin: ' .. name)
+        local values = merged[name] and merged[name].values or {}
         options[name] = Options.resolve(info.options, values, 'Plugin "' .. name .. '"')
         names[#names + 1] = name
         for _, dependency in ipairs(info.requires or {}) do
-            enable(dependency, {})
+            enable(dependency)
         end
     end
     local requested = {}
@@ -237,7 +239,7 @@ function Plugins.resolve(plugins)
     end
     table.sort(requested)
     for _, name in ipairs(requested) do
-        enable(name, merged[name].values)
+        enable(name)
     end
     table.sort(names)
     return { names = names, options = options }
@@ -261,8 +263,8 @@ function Plugins.options(world, name)
 end
 
 function Plugins.activate(world, names, options)
-    world.plugins =
-        world.plugins or { names = {}, debug = {}, importers = {}, quality = {}, options = {} }
+    world.plugins = world.plugins
+        or { names = {}, debug = {}, importers = {}, quality = {}, options = {} }
     local state = world.plugins
     rawset(world.environment, '_pluginDebug', state.debug) -- read by the editor tree
     for _, name in ipairs(names or {}) do

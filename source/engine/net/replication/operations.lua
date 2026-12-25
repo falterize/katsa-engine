@@ -40,9 +40,10 @@ function Operations.change(id, sent, state)
     if sent.parent ~= state.parent then
         op.parent, different = state.parent, true
     end
-    local props = Values.diff(sent.props, state.props)
-    if props then
-        op.props, different = props, true
+    -- A property set to nil reaches the copy as a removed key (a map cannot carry nil).
+    local props, removedProps = Values.diff(sent.props, state.props)
+    if props or removedProps then
+        op.props, op.removedProps, different = props, removedProps, true
     end
     local attrs, removed = Values.diff(sent.attrs, state.attrs)
     if attrs or removed then

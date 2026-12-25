@@ -81,7 +81,7 @@ function System:prepare(camera, list)
                 local dx, dy, dz = cx - position[1], cy - position[2], cz - position[3]
                 if
                     RenderRange.within(node.maxDistance, dx * dx + dy * dy + dz * dz, radius)
-                    and camera:visible(center, radius)
+                    and camera:canSee(center, radius)
                 then
                     node._count = n
                     node.depth = dx * camera.forward[1]

@@ -84,7 +84,7 @@ function R.draw(system, camera, emitter)
                     + (z - camera.worldPosition[3]) ^ 2
                 if
                     RenderRange.within(emitter.maxDistance, distance, size)
-                    and camera:visible(p.boundPosition, size)
+                    and camera:canSee(p.boundPosition, size)
                 then
                     n = n + 1
                     order[n] = p

@@ -3,6 +3,7 @@ local JSON = require('vendor.json')
 local Geometry = require('../../graphics.geometry.primitives')
 local M = require('../../math.math3d')
 local MorphTargets = require('./gltf.morphTargets')
+local Uri = require('./gltf.uri')
 local Timing = require('../timing')
 
 local GLB = {}
@@ -17,7 +18,7 @@ function GLB.load(path, resources)
         local dir = path:match('^(.*[/])') or ''
         local uri = assert(document.buffers[1].uri, 'glTF buffer URI is required')
         local binary = uri:match('^data:') and katsa.data.decode('base64', uri:match(',([%s%S]+)$'))
-            or assert(katsa.filesystem.read(dir .. uri), 'Missing glTF binary buffer')
+            or assert(katsa.filesystem.read(Uri.path(dir, uri)), 'Missing glTF binary buffer')
         assert(#document.buffers == 1, 'Combine glTF buffers before import')
         return GLB.decode(document, binary, path, resources)
     end
@@ -70,8 +71,12 @@ function GLB.decode(document, binary, path, resources)
         'Required glTF extensions are unsupported; export core glTF 2.0'
     )
     local accessor = require('source.engine.import.formats.gltf.accessors').create(document, binary)
-    local texture =
-        require('source.engine.import.formats.gltf.textures').create(document, binary, path, resources)
+    local texture = require('source.engine.import.formats.gltf.textures').create(
+        document,
+        binary,
+        path,
+        resources
+    )
     local meshes = {}
     for meshIndex, mesh in ipairs(document.meshes or {}) do
         local parts = {}
@@ -157,7 +162,10 @@ function GLB.decode(document, binary, path, resources)
                 and MorphTargets.read(accessor, primitive, corners, shared)
             local geometryStart = Timing.start()
             local batches = joints
-                    and require('source.engine.import.formats.gltf.skinGeometry').build(vertices, resources)
+                    and require('source.engine.import.formats.gltf.skinGeometry').build(
+                        vertices,
+                        resources
+                    )
                 or { { geometry = Geometry.mesh(Geometry.normals(vertices)) } }
             Timing.stop('glb: geometry and GPU upload', geometryStart, mesh.name)
             for _, batch in ipairs(batches) do

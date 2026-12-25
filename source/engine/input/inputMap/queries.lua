@@ -2,6 +2,7 @@
 local ipairs = require('source.engine.math.array').ipairs
 local pairs = require('source.engine.math.array').pairs
 local Vector2 = require('source.engine.math.vector2')
+local Signal = require('source.engine.core.signal')
 local InputMap = require('./class')
 local Actions = require('./actions')
 
@@ -20,40 +21,30 @@ function InputMap:update()
         self.releasedNext[name] = nil
     end
     for name in pairs(self.pressedNow) do
-        local list = self.listeners[name]
-        for i = 1, list and #list or 0 do
-            if list[i].phase == 'pressed' then
-                list[i].callback(name)
-            end
+        local signals = self.listeners[name]
+        if signals then
+            signals.pressed:emit(name)
         end
     end
     for name in pairs(self.releasedNow) do
-        local list = self.listeners[name]
-        for i = 1, list and #list or 0 do
-            if list[i].phase == 'released' then
-                list[i].callback(name)
-            end
+        local signals = self.listeners[name]
+        if signals then
+            signals.released:emit(name)
         end
     end
 end
 
+-- Listeners are engine signals, so a listener may disconnect itself (or another one) while they
+-- run, and an error in one does not stop the others.
 local function connect(self, name, callback, phase)
     get(self, name)
     assert(type(callback) == 'function', 'listener needs a callback')
-    local list = self.listeners[name] or {}
-    self.listeners[name] = list
-    local connection = { callback = callback, phase = phase }
-    list[#list + 1] = connection
-    -- Same shape as node signals: the result has :disconnect().
-    function connection:disconnect()
-        for i, known in ipairs(list) do
-            if known == self then
-                table.remove(list, i)
-                return
-            end
-        end
+    local signals = self.listeners[name]
+    if not signals then
+        signals = { pressed = Signal.new(), released = Signal.new() }
+        self.listeners[name] = signals
     end
-    return connection
+    return signals[phase]:connect(callback)
 end
 
 -- Runs `callback(name)` when the action is pressed. Returns a connection with :disconnect().

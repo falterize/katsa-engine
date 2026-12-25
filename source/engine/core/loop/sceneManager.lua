@@ -160,7 +160,8 @@ function Manager:freeze(key, factory, ...)
 end
 
 -- Shows the scenes frozen under `key` again. The scenes shown now are released, or frozen under
--- `options.freeze` (a key) when given: two scenes can take turns without ever being reloaded.
+-- `options.freeze` (a key) when given: two scenes can take turns without ever being reloaded. A
+-- `freeze` key that is already in use is an error, like in freeze, and nothing changes.
 function Manager:thaw(key, options)
     return self:deferTransition(function()
         local back = self.frozen[key]
@@ -168,11 +169,15 @@ function Manager:thaw(key, options)
             self:reportError("No frozen scene named '" .. tostring(key) .. "'")
             return nil
         end
+        local keep = options and options.freeze
+        if keep ~= nil and keep ~= key and self.frozen[keep] then
+            self:reportError("A frozen scene named '" .. tostring(keep) .. "' already exists")
+            return nil
+        end
         self.frozen[key] = nil
         local current = self.stack
         self.stack = back
-        local keep = options and options.freeze
-        if keep ~= nil and self.frozen[keep] == nil then
+        if keep ~= nil then
             for i = #current, 1, -1 do
                 suspendScene(current[i])
             end
@@ -233,7 +238,7 @@ end
 
 function Manager:push(factory, ...)
     if self._busy then
-        self.pendingPush = { factory = factory, args = { ... } }
+        self.pendingPush = { factory = factory, args = { ... }, count = select('#', ...) }
         return
     end
     local ok, scene = pcall(self.prepare, self, factory, ...)
@@ -313,7 +318,7 @@ end
 -- Contact callbacks may request a transition, but never destroy a world while its solver is
 -- running.
 function Manager:requestSwitch(factory, ...)
-    self.pendingSwitch = { factory = factory, arguments = { ... } }
+    self.pendingSwitch = { factory = factory, arguments = { ... }, count = select('#', ...) }
 end
 
 function Manager:update(dt, realDt)
@@ -389,14 +394,14 @@ function Manager:flushTransitions()
     local pending = self.pendingSwitch
     if pending then
         self.pendingSwitch, self.pendingPop, self.pendingPush = nil, nil, nil
-        self:switch(pending.factory, unpack(pending.arguments))
+        self:switch(pending.factory, unpack(pending.arguments, 1, pending.count))
     elseif self.pendingPop then
         self.pendingPop = nil
         self:pop()
     elseif self.pendingPush then
         local push = self.pendingPush
         self.pendingPush = nil
-        self:push(push.factory, unpack(push.args))
+        self:push(push.factory, unpack(push.args, 1, push.count))
     end
 end
 

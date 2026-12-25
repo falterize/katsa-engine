@@ -6,7 +6,6 @@ function Config.apply(settings, project)
     Display.initialize()
     local window = project.window or {}
     settings.identity = assert(project.identity, 'Project requires a stable save identity')
-    settings.version = '11.5'
     settings.console = project.console == true
     settings.window.title = project.title or 'Katsa Game'
     settings.window.width, settings.window.height =
@@ -31,9 +30,6 @@ function Config.apply(settings, project)
     -- conf.lua says `vsync = true | false | 'adaptive'`; the platform takes the swap interval.
     local vsync = settings.window.vsync
     settings.window.vsync = vsync == 'adaptive' and -1 or vsync == true and 1 or 0
-    settings.modules.physics = true
-    settings.modules.video = false
-    settings.externalstorage = project.externalStorage == true
 end
 
 return Config

@@ -21,6 +21,7 @@ function InputMap.new(definitions)
         pressedNext = {},
         releasedNext = {},
         listeners = {},
+        sceneUses = {}, -- action added by scenes -> how many open scenes declare it
     }, InputMap)
     if definitions then
         self:loadData(definitions)
@@ -101,6 +102,39 @@ function InputMap:addMissing(definitions)
         end
     end
     return added
+end
+
+-- A scene's `settings.input`: adds the missing actions like addMissing and counts every scene
+-- that declares an action a scene added, so `releaseSceneActions` keeps it while another scene
+-- (the next one of a switch, which opens before the old one closes) still declares it. Actions
+-- that existed before (project actions) are not counted and stay. Returns the counted names.
+function InputMap:useSceneActions(definitions)
+    local uses = self.sceneUses
+    for _, name in ipairs(self:addMissing(definitions)) do
+        uses[name] = 0
+    end
+    local used = {}
+    for name in pairs(definitions or {}) do
+        if uses[name] then
+            uses[name] = uses[name] + 1
+            used[#used + 1] = name
+        end
+    end
+    return used
+end
+
+-- The scene that declared `names` (useSceneActions) closed: an action no open scene declares
+-- any more leaves the map.
+function InputMap:releaseSceneActions(names)
+    local uses = self.sceneUses
+    for _, name in ipairs(names) do
+        local count = uses[name]
+        if count and count > 1 then
+            uses[name] = count - 1
+        elseif count then
+            self:removeAction(name)
+        end
+    end
 end
 
 -- Replaces every binding of an action (the rebinding call).
@@ -216,7 +250,7 @@ function InputMap:removeAction(name)
     if not self.actions[name] then
         return self
     end
-    self.actions[name], self.listeners[name] = nil, nil
+    self.actions[name], self.listeners[name], self.sceneUses[name] = nil, nil, nil
     for i, known in ipairs(self.order) do
         if known == name then
             table.remove(self.order, i)

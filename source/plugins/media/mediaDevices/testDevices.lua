@@ -15,7 +15,7 @@ Tone.__index = Tone
 -- by hand, which keeps tests independent of the clock.
 function Tone:start()
     self.running = true
-    self.last = os.clock()
+    self.last = katsa.timer.getTime()
 end
 
 function Tone:stop()
@@ -28,7 +28,7 @@ end
 
 function Tone:read()
     if self.running then
-        local now = os.clock()
+        local now = katsa.timer.getTime()
         self.owed = self.owed + (now - self.last)
         self.last = now
     end
@@ -64,7 +64,7 @@ Test.microphone = {
             running = false,
             owed = 0,
             position = 0,
-            last = os.clock(),
+            last = katsa.timer.getTime(),
         }, Tone)
     end,
 }
@@ -91,7 +91,7 @@ end
 -- Fills `data` (RGBA ImageData of the camera's size) with the next frame when one is due.
 function Pattern:grab(data)
     if self.running then
-        local now = os.clock()
+        local now = katsa.timer.getTime()
         self.owed = self.owed + (now - self.last) * self.fps
         self.last = now
     end
@@ -130,7 +130,7 @@ Test.webcam = {
             frame = 0,
             owed = 1,
             running = false,
-            last = os.clock(),
+            last = katsa.timer.getTime(),
         }, Pattern)
     end,
 }
