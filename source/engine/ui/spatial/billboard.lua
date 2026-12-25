@@ -49,8 +49,10 @@ function BillboardUI.new(world, settings)
     end
     local adornee = settings.adornee
     if adornee then
-        local ok, reason =
-            require('source.engine.world.rendering.surfaces.support').valid({ _world = world }, adornee)
+        local ok, reason = require('source.engine.world.rendering.surfaces.support').valid(
+            { _world = world },
+            adornee
+        )
         assert(ok, reason)
     end
     rawset(settings, 'adornee', nil)

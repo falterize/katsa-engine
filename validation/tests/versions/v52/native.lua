@@ -43,8 +43,11 @@ return function(test)
     )
     local old = body.physics.shapes[1].raw
     check(
-        not pcall(body.physics.setCollider, body.physics, { shape = 'Sphere', size = { -2, -2, -2 } })
-            and body.physics.shapes[1].raw == old,
+        not pcall(
+                body.physics.setCollider,
+                body.physics,
+                { shape = 'Sphere', size = { -2, -2, -2 } }
+            ) and body.physics.shapes[1].raw == old,
         'Invalid collider rebuild preserves the old shape'
     )
     collider.enabled = false
@@ -240,10 +243,7 @@ return function(test)
     })
     local renderer = Renderer.new(resources)
     renderer:draw(world, camera, 0)
-    check(
-        renderer.stats.shadowFaces == 3,
-        'DirectionalLight3D renders three cascades'
-    )
+    check(renderer.stats.shadowFaces == 3, 'DirectionalLight3D renders three cascades')
     renderer:draw(world, camera, 0)
     check(
         renderer.stats.shadowFaces == 0,
@@ -297,7 +297,8 @@ return function(test)
         check(not found, kind .. ' inspector has Enabled but no Visible switch')
     end
     frame:destroy()
-    local label = ui:create('Label', 
+    local label = ui:create(
+        'Label',
         { size = { 1, 0, 1, 0 }, fontSize = 60, text = 'O', textTransparency = 1 },
         ui.content
     )

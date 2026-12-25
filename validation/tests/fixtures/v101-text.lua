@@ -226,7 +226,13 @@ function Text.drawLabel(ui, node)
         end
         local function draw(dx, dy)
             if exactOffsets then
-                g.printf(node.text, node._x + padding + dx, y + dy, width, (node.align or 'Center'):lower())
+                g.printf(
+                    node.text,
+                    node._x + padding + dx,
+                    y + dy,
+                    width,
+                    (node.align or 'Center'):lower()
+                )
             else
                 g.draw(glyphs[1], node._x + padding + dx, y + dy)
             end

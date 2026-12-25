@@ -141,7 +141,8 @@ function R:update()
         self.scene.state.emitters[2].blendMode = 'Multiply'
         self.scene.state.emitters[3].orientation = 'Axes'
     elseif self.frame == 3 then
-        local scene, err = self.manager:switch(require('game.runtime.application').new, 'nightPlayer')
+        local scene, err =
+            self.manager:switch(require('game.runtime.application').new, 'nightPlayer')
         assert(scene, err)
         self.scene = scene
         local rig = scene.state.firstController
@@ -190,12 +191,10 @@ function R:update()
             'Real Interact action ray toggles the aimed orange cube flashlight'
         )
         scene.workspace:select(scene.state.player)
-        self:check(
-            #scene.workspace.fields > 0,
-            'The player node stays editable in the inspector'
-        )
+        self:check(#scene.workspace.fields > 0, 'The player node stays editable in the inspector')
     elseif self.frame == 4 then
-        local scene, err = self.manager:switch(require('game.runtime.application').new, 'surfaceGallery')
+        local scene, err =
+            self.manager:switch(require('game.runtime.application').new, 'surfaceGallery')
         assert(scene, err)
         self:check(
             scene.zone == 'surfaceGallery',

@@ -59,11 +59,7 @@ return function(test)
             { time = 1, color = { 0, 0, 1 } },
         },
     }, label)
-    ui:create(
-        'UIStroke',
-        { target = 'Border', thickness = { 0, 2 }, color = { 1, 1, 1 } },
-        label
-    )
+    ui:create('UIStroke', { target = 'Border', thickness = { 0, 2 }, color = { 1, 1, 1 } }, label)
     local code = katsa.filesystem.read('assets/shaders/engine/uiGradient.glsl')
     local valid, message = katsa.graphics.validateShader(true, code, code)
     test:check(valid, 'Native GLES gradient shader validation: ' .. tostring(message))

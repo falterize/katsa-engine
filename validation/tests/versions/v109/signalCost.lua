@@ -66,59 +66,82 @@ function Module.run(self)
     end
     local created = clock() - start
     local after = memory()
-    print(('signalcost: create %d nodes: %.1f ms, %.1f KB (%.0f bytes per node)'):format(
-        NODES,
-        created,
-        after - before,
-        (after - before) * 1024 / NODES
-    ))
+    print(
+        ('signalcost: create %d nodes: %.1f ms, %.1f KB (%.0f bytes per node)'):format(
+            NODES,
+            created,
+            after - before,
+            (after - before) * 1024 / NODES
+        )
+    )
 
     -- Node signals: 64 different nodes are emitted in turn so the signal table is not a constant.
-    report('node emit, 0 listeners', timeEmits(function(i)
-        nodeEmit(nodes[i % 64 + 1], 'descendantAdded', i)
-    end))
+    report(
+        'node emit, 0 listeners',
+        timeEmits(function(i)
+            nodeEmit(nodes[i % 64 + 1], 'descendantAdded', i)
+        end)
+    )
     for k = 1, 64 do
         nodeConnect(nodes[k], 'descendantAdded', listener)
     end
-    report('node emit, 1 listener', timeEmits(function(i)
-        nodeEmit(nodes[i % 64 + 1], 'descendantAdded', i)
-    end))
+    report(
+        'node emit, 1 listener',
+        timeEmits(function(i)
+            nodeEmit(nodes[i % 64 + 1], 'descendantAdded', i)
+        end)
+    )
     for k = 1, 64 do
         nodeConnect(nodes[k], 'descendantAdded', listener)
         nodeConnect(nodes[k], 'descendantAdded', listener)
     end
-    report('node emit, 3 listeners', timeEmits(function(i)
-        nodeEmit(nodes[i % 64 + 1], 'descendantAdded', i)
-    end))
+    report(
+        'node emit, 3 listeners',
+        timeEmits(function(i)
+            nodeEmit(nodes[i % 64 + 1], 'descendantAdded', i)
+        end)
+    )
 
-    report('node field read, node.descendantAdded', timeEmits(function(i)
-        local signal = nodes[i % 64 + 1].descendantAdded
-        sink = sink + (signal and 1 or 0)
-    end))
+    report(
+        'node field read, node.descendantAdded',
+        timeEmits(function(i)
+            local signal = nodes[i % 64 + 1].descendantAdded
+            sink = sink + (signal and 1 or 0)
+        end)
+    )
 
     local signals, verb = {}, nil
     for k = 1, 64 do
         signals[k], verb = newSignal()
     end
-    report('standalone ' .. verb .. ', 0 listeners', timeEmits(function(i)
-        local signal = signals[i % 64 + 1]
-        signal[verb](signal, i)
-    end))
+    report(
+        'standalone ' .. verb .. ', 0 listeners',
+        timeEmits(function(i)
+            local signal = signals[i % 64 + 1]
+            signal[verb](signal, i)
+        end)
+    )
     for k = 1, 64 do
         signals[k]:connect(listener)
     end
-    report('standalone ' .. verb .. ', 1 listener', timeEmits(function(i)
-        local signal = signals[i % 64 + 1]
-        signal[verb](signal, i)
-    end))
+    report(
+        'standalone ' .. verb .. ', 1 listener',
+        timeEmits(function(i)
+            local signal = signals[i % 64 + 1]
+            signal[verb](signal, i)
+        end)
+    )
     for k = 1, 64 do
         signals[k]:connect(listener)
         signals[k]:connect(listener)
     end
-    report('standalone ' .. verb .. ', 3 listeners', timeEmits(function(i)
-        local signal = signals[i % 64 + 1]
-        signal[verb](signal, i)
-    end))
+    report(
+        'standalone ' .. verb .. ', 3 listeners',
+        timeEmits(function(i)
+            local signal = signals[i % 64 + 1]
+            signal[verb](signal, i)
+        end)
+    )
 
     -- Connect and disconnect churn: one connection per call.
     local churn = newSignal()

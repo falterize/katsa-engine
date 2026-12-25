@@ -187,7 +187,12 @@ function Class:pointer(ui, phase, x, y, id)
             end
         end
         local click = world.activeCamera
-            and require('source.engine.world.simulation.picking').detectors(world, world.activeCamera, lx, ly)
+            and require('source.engine.world.simulation.picking').detectors(
+                world,
+                world.activeCamera,
+                lx,
+                ly
+            )
         self._captures[id] = { click = click, x = lx, y = ly }
         if click then
             require('source.engine.world.simulation.picking').each(click, 'pointerDown', id)

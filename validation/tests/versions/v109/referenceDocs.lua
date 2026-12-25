@@ -50,7 +50,7 @@ local function signalProblems()
                 for name in cells[column]:gmatch('`([%a]+)') do
                     if not COMPUTED[name] then
                         local grep = io.popen(
-                            "grep -rlE \"'" .. name .. "'|'" .. name .. ":\" source 2>/dev/null"
+                            'grep -rlE "\'' .. name .. "'|'" .. name .. ':" source 2>/dev/null'
                         )
                         local found = grep:read('*l')
                         grep:close()

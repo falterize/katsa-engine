@@ -19,7 +19,7 @@ end
 
 local function pages(folder)
     local list = {}
-    local handle = io.popen('ls ' .. folder .. "/*.md | sort")
+    local handle = io.popen('ls ' .. folder .. '/*.md | sort')
     for path in handle:lines() do
         list[#list + 1] = path
     end

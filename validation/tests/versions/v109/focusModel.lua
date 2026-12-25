@@ -69,16 +69,27 @@ function Module.run(self)
         'scene.time keeps application and wall deltas apart'
     )
     self:check(
-        math.abs(time:scaled({ timeScale = 4 }) - 2) < 1e-9
-            and time:scaled({ timeScale = 0 }) == 0,
-        'scene.time:scaled(world) applies that world\'s TimeScale to the delta'
+        math.abs(time:scaled({ timeScale = 4 }) - 2) < 1e-9 and time:scaled({ timeScale = 0 }) == 0,
+        "scene.time:scaled(world) applies that world's TimeScale to the delta"
     )
     local UI = require('source.engine.ui')
     local emitted, followed, treeDt, treePlane
     local fake = setmetatable({
-        particles = { update = function(_, dt) emitted = dt end },
-        _tree = { update = function(_, dt, plane) treeDt, treePlane = dt, plane end },
-        currentCamera = { updateFollow = function() followed = true end },
+        particles = {
+            update = function(_, dt)
+                emitted = dt
+            end,
+        },
+        _tree = {
+            update = function(_, dt, plane)
+                treeDt, treePlane = dt, plane
+            end,
+        },
+        currentCamera = {
+            updateFollow = function()
+                followed = true
+            end,
+        },
     }, { __index = UI })
     fake:updateNodes(0.5)
     self:check(
@@ -101,15 +112,27 @@ function Module.run(self)
     }, { __index = class })
     local wallDt, focused = scene:beginFrame(0.2, 0.5)
     self:check(
-        wallDt == 0.5 and focused == false and scene.world.frameRealDelta == 0.5
+        wallDt == 0.5
+            and focused == false
+            and scene.world.frameRealDelta == 0.5
             and scene.time.delta == 0.2,
         'Host and Game share one frame start: frame times and the focus gate'
     )
     local order = {}
     local system = require('source.engine.scenes.runtime.stateSystem').create({
-        world = { updateNodes = function(_, dt) order[#order + 1] = '3D' .. dt end },
-        world2D = { updateNodes = function(_, dt) order[#order + 1] = '2D' .. dt end },
-        update = function(_, dt) order[#order + 1] = 'state' .. dt end,
+        world = {
+            updateNodes = function(_, dt)
+                order[#order + 1] = '3D' .. dt
+            end,
+        },
+        world2D = {
+            updateNodes = function(_, dt)
+                order[#order + 1] = '2D' .. dt
+            end,
+        },
+        update = function(_, dt)
+            order[#order + 1] = 'state' .. dt
+        end,
     })
     system:update3D(1)
     system:update2D(2)
@@ -122,13 +145,21 @@ function Module.run(self)
     Runtime.update({
         lifecycle = { update = function() end },
         state = {},
-        scope = { current2D = function() return { timeScale = 3 } end },
+        scope = {
+            current2D = function()
+                return { timeScale = 3 }
+            end,
+        },
         scene = {
             host = { time = { delta = 0.2 } },
             systems = {
                 update = function() end,
-                update3D = function(_, dt) seen.d3 = dt end,
-                update2D = function(_, dt) seen.d2 = dt end,
+                update3D = function(_, dt)
+                    seen.d3 = dt
+                end,
+                update2D = function(_, dt)
+                    seen.d2 = dt
+                end,
             },
         },
     }, 0.1)

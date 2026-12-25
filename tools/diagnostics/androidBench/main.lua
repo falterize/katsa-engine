@@ -113,7 +113,12 @@ local LOADS = {
         function(w)
             graphics.setColor(1, 1, 1, 1)
             for i = 1, 120 do
-                graphics.print('The quick brown fox jumps over the lazy dog 0123456789', 8, (i % 30) * 14, 0)
+                graphics.print(
+                    'The quick brown fox jumps over the lazy dog 0123456789',
+                    8,
+                    (i % 30) * 14,
+                    0
+                )
             end
         end,
     },
@@ -127,7 +132,11 @@ end
 
 local function start()
     rows, phase, phaseStarted, frames, cpuDraw = {}, 0, nil, 0, 0
-    katsa.log.write('log', 'bench: ' .. katsa.system.getOS() .. ', JIT ' .. (jit.status() and 'on' or 'off'), 'bench')
+    katsa.log.write(
+        'log',
+        'bench: ' .. katsa.system.getOS() .. ', JIT ' .. (jit.status() and 'on' or 'off'),
+        'bench'
+    )
     add('device', ('%s, %dx%d'):format(katsa.system.getOS(), katsa.graphics.getPixelDimensions()))
     add('Lua math, cold', ('%.0f ms'):format(time(luaWork)))
     add('Lua math, warm', ('%.0f ms'):format(time(luaWork)))
@@ -172,7 +181,12 @@ function katsa.draw()
     if phase <= #LOADS then
         graphics.print('running: ' .. LOADS[phase][1], 12, line, 0)
     else
-        graphics.print(('drag test: %d moves, most in one frame %d'):format(touchMoves, touchMax), 12, line, 0)
+        graphics.print(
+            ('drag test: %d moves, most in one frame %d'):format(touchMoves, touchMax),
+            12,
+            line,
+            0
+        )
     end
 end
 

@@ -240,7 +240,8 @@ function R:update()
             'Authored joystick placement survives resize'
         )
     elseif self.frame == 5 then
-        local scene, err = self.manager:switch(require('game.runtime.application').new, 'nightPlayer')
+        local scene, err =
+            self.manager:switch(require('game.runtime.application').new, 'nightPlayer')
         assert(scene, err)
         self.scene = scene
         local jumps = 0

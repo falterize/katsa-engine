@@ -26,7 +26,8 @@ function Module.run(self)
         'find with a filter table matches name, class and tag, recursively on request'
     )
     self:check(
-        socket:findAncestor({ className = 'World3D' }) == root and root:find('Actors/Enemy') == enemy,
+        socket:findAncestor({ className = 'World3D' }) == root
+            and root:find('Actors/Enemy') == enemy,
         'findAncestor and path find use the same filter vocabulary'
     )
     self:check(

@@ -97,8 +97,7 @@ function Runtime:update()
             'Viewport / UDim2 ' .. scene.zone .. ' ' .. ui.width .. 'x' .. ui.height
         )
         self:check(
-            scene.renderer.msaa == Quality.defaultSamples()
-                and scene.renderer.renderDensity == 1,
+            scene.renderer.msaa == Quality.defaultSamples() and scene.renderer.renderDensity == 1,
             'Platform default quality ' .. scene.zone
         )
         local ws = scene.workspace

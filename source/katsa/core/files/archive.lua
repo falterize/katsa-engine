@@ -109,7 +109,10 @@ function Archive.fromFile(path, nativeLib)
     local kind, size = nativeLib.stat(path)
     assert(kind == 'file', 'Archive not found: ' .. path)
     if nativeLib.readRange(path, 0, 6) == SEVEN_ZIP_SIGNATURE then
-        return require('source.katsa.core.compression.sevenZip').new(nativeLib.readRange(path, 0, size), path)
+        return require('source.katsa.core.compression.sevenZip').new(
+            nativeLib.readRange(path, 0, size),
+            path
+        )
     end
     return Archive.new(function(offset, length)
         return nativeLib.readRange(path, offset, length)

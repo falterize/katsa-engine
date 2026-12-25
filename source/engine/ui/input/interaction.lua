@@ -86,13 +86,10 @@ function Interaction.install(UI)
                 end
                 if
                     inClip
-                    and (
-                        n.interactive
-                        or n.capture
-                        or buttonOf(n)
-                        or Signals.has(n, 'press')
-                        or Signals.has(n, 'click')
-                    )
+                    and (n.interactive or n.capture or buttonOf(n) or Signals.has(n, 'press') or Signals.has(
+                        n,
+                        'click'
+                    ))
                     and UI.contains(n, x, y)
                 then
                     return n

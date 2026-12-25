@@ -6,9 +6,11 @@ local Node = require('../nodes')
 local Objects = {}
 
 -- Mesh3D.shape names and the generator of each one (engine/graphics/geometry/primitives.lua).
-local factories = { Box = 'cube', Sphere = 'sphere', Capsule = 'capsule', Plane = 'plane', Quad = 'quad' }
+local factories =
+    { Box = 'cube', Sphere = 'sphere', Capsule = 'capsule', Plane = 'plane', Quad = 'quad' }
 -- The old lowercase names of `kind`, for the hint of the error that reports a leftover `kind`.
-local shapeNames = { cube = 'Box', sphere = 'Sphere', capsule = 'Capsule', plane = 'Plane', quad = 'Quad' }
+local shapeNames =
+    { cube = 'Box', sphere = 'Sphere', capsule = 'Capsule', plane = 'Plane', quad = 'Quad' }
 
 -- Capsule meshes exist per diameter / height ratio (in steps of 1/64, at most 64 geometries),
 -- because a scale cannot keep the end caps round.
@@ -74,7 +76,9 @@ function Objects.install(World3D)
             local factory = Geometry[factories[o.shape]]
             assert(
                 type(factory) == 'function',
-                'Unknown Mesh3D.shape "' .. tostring(o.shape) .. '": use Box, Sphere, Capsule, Plane or Quad'
+                'Unknown Mesh3D.shape "'
+                    .. tostring(o.shape)
+                    .. '": use Box, Sphere, Capsule, Plane or Quad'
             )
             self.geometry[o.shape] = factory()
             self.resources:own(self.geometry[o.shape].mesh)

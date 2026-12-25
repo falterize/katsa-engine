@@ -169,7 +169,8 @@ function Tests:scenes()
             not panel.popup.visible and panel.scroll.scrollY > 70,
             'Dragging a numeric row scrolls without opening a chart: ' .. backend
         )
-        local custom = scene.root:find('World3D/World2D'):create('Frame', 
+        local custom = scene.root:find('World3D/World2D'):create(
+            'Frame',
             { size = { 0, 10, 0, 10 }, canvasSize = { 0, 10, 0, 10 } },
             scene.root:find('World3D/World2D').content
         )

@@ -32,7 +32,10 @@ function Module.run(self)
     pcm = mic:read()
     self:check(pcm[100] == 0 and mic:getLevel() == 0, 'Gain 0 silences what read() returns')
     local ok = mic:setDevice('Test silence')
-    self:check(ok and mic:getDevice() == 'Test silence' and mic:isRunning(), 'The microphone can switch device while running')
+    self:check(
+        ok and mic:getDevice() == 'Test silence' and mic:isRunning(),
+        'The microphone can switch device while running'
+    )
     self:check(
         not mic:setDevice('No such microphone') and mic:getDevice() == 'Test silence',
         'A device that does not exist is refused and the old one stays'
@@ -50,7 +53,10 @@ function Module.run(self)
     self:check(cam:update() and cam:getSize() == 32, 'A webcam delivers frames at its size')
     cam.source.capture:feed(1)
     cam:update()
-    self:check(cam:getImageData():getString() ~= before and cam:getFrameCount() == 2, 'Frames change')
+    self:check(
+        cam:getImageData():getString() ~= before and cam:getFrameCount() == 2,
+        'Frames change'
+    )
     cam.mirror = true
     cam.source.capture:feed(1)
     cam:update()
@@ -86,12 +92,19 @@ function Module.run(self)
     )
     node.device = 'Test silence'
     world:updateNodes(1 / 60)
-    self:check(node:getMicrophone():getDevice() == 'Test silence', 'Changing the node device reopens it')
+    self:check(
+        node:getMicrophone():getDevice() == 'Test silence',
+        'Changing the node device reopens it'
+    )
     node.active = false
     world:updateNodes(1 / 60)
-    self:check(node.status == 'stopped' and node:getMicrophone() == nil, 'An inactive node closes its microphone')
+    self:check(
+        node.status == 'stopped' and node:getMicrophone() == nil,
+        'An inactive node closes its microphone'
+    )
 
-    local camNode = world:create('Webcam', { device = 'Default', width = 16, height = 16, active = true })
+    local camNode =
+        world:create('Webcam', { device = 'Default', width = 16, height = 16, active = true })
     world:updateNodes(1 / 60)
     self:check(
         camNode.status == 'ready' and camNode.actualSize[1] == 16 and camNode:getImage() ~= nil,
@@ -102,7 +115,8 @@ function Module.run(self)
     self:check(camNode:getWebcam() == nil, 'An inactive Webcam node closes the camera')
     local Schema = require('source.engine.editor.inspectors.schema')
     self:check(
-        Schema.options(node, 'device')[1] == 'Default' and Schema.descriptor(camNode, 'status').readOnly,
+        Schema.options(node, 'device')[1] == 'Default'
+            and Schema.descriptor(camNode, 'status').readOnly,
         'The inspector offers the device list and a read-only status'
     )
     Devices.enableTestDevices(false)

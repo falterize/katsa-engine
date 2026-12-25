@@ -44,7 +44,8 @@ function PopupColor.install(Popup)
         for i = 1, 3 do
             self.rgb[i] = self.original[i] / self.field.colorMaximum
         end
-        self.preview = self.ui:create('Frame', 
+        self.preview = self.ui:create(
+            'Frame',
             { position = { 0, 6, 0, 0 }, size = { 1, -12, 0, 32 }, backgroundColor = self.rgb },
             self.body
         )

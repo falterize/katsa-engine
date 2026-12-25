@@ -21,8 +21,11 @@ function T:update() end
 local function fixture(manager, backend)
     local resources = manager.resources:scope()
     local world = require('source.engine.world.world').new(resources)
-    world.physics =
-        require('source.engine.physics.3d').new({ backend = backend, interpolate = true, gravity = 196.2 })
+    world.physics = require('source.engine.physics.3d').new({
+        backend = backend,
+        interpolate = true,
+        gravity = 196.2,
+    })
     return world, resources
 end
 

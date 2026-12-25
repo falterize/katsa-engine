@@ -58,7 +58,15 @@ function Tests:draw()
             for _, child in ipairs(node.children or {}) do
                 local name = path .. '/' .. tostring(child.name)
                 if child.text and not child.textScaled then
-                    print(('UNSCALED %s %s %s %s %q'):format(id, child.className or '?', name, tostring(child.fontSize), child.text))
+                    print(
+                        ('UNSCALED %s %s %s %s %q'):format(
+                            id,
+                            child.className or '?',
+                            name,
+                            tostring(child.fontSize),
+                            child.text
+                        )
+                    )
                 end
                 visit(child, name)
             end

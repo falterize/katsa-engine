@@ -71,10 +71,30 @@ end
 -- Callbacks the game defines itself (katsa.update, katsa.keypressed ...) are closures of the host
 -- with no comment of their own; their rows are written by hand.
 local HAND_WRITTEN = {
-    'draw', 'load', 'update', 'run', 'resize', 'visible', 'focus', 'errorhandler', 'filedropped',
-    'keypressed', 'keyreleased', 'textinput', 'mousemoved', 'mousepressed', 'mousereleased',
-    'wheelmoved', 'touchmoved', 'touchpressed', 'touchreleased', 'gamepadadded', 'gamepadaxis',
-    'gamepadpressed', 'gamepadreleased', 'gamepadremoved',
+    'draw',
+    'load',
+    'update',
+    'run',
+    'resize',
+    'visible',
+    'focus',
+    'errorhandler',
+    'filedropped',
+    'keypressed',
+    'keyreleased',
+    'textinput',
+    'mousemoved',
+    'mousepressed',
+    'mousereleased',
+    'wheelmoved',
+    'touchmoved',
+    'touchpressed',
+    'touchreleased',
+    'gamepadadded',
+    'gamepadaxis',
+    'gamepadpressed',
+    'gamepadreleased',
+    'gamepadremoved',
 }
 local handWritten = {}
 for _, name in ipairs(HAND_WRITTEN) do

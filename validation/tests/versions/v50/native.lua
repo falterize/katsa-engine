@@ -68,7 +68,8 @@ return function(test)
         ui:hit(button._x + 2, button._y + 2) ~= button,
         'Scrolling clips offscreen child input'
     )
-    local auto = ui:create('ScrollFrame', 
+    local auto = ui:create(
+        'ScrollFrame',
         { size = { 0, 100, 0, 60 }, automaticCanvasSize = 'Y', contentPadding = 10 },
         ui.content
     )
@@ -317,7 +318,8 @@ return function(test)
         canvasSize = { 100, 100 },
         transparency = 0.5,
     })
-    brightness.ui:create('Frame', 
+    brightness.ui:create(
+        'Frame',
         { size = { 1, 0, 1, 0 }, backgroundColor = { 0.2, 0.2, 0.2 } },
         brightness
     )

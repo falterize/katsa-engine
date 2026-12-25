@@ -9,7 +9,8 @@ local Module = {}
 local function build(mode, scrolled)
     local ui = UI.new(300, 200, Resources.new(require('validation.tests.fixtures.manifest')))
     ui.parent = Node.new('World3D', {})
-    local panel = ui:create('Frame', 
+    local panel = ui:create(
+        'Frame',
         { position = { 0, 20, 0, 20 }, size = { 0, 100, 0, 100 }, clip = true },
         ui.content
     )

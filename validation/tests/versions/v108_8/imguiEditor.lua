@@ -29,8 +29,7 @@ function Module.run(self)
     local host = scene:module('editor').imgui
 
     self:check(
-        scene.debugButton.visible == false
-            and scene.workspace.tab.visible == false,
+        scene.debugButton.visible == false and scene.workspace.tab.visible == false,
         'With ImGui the Debug button and WS tab are hidden'
     )
     scene:emit('immersion', false)

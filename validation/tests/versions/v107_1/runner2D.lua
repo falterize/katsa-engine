@@ -40,8 +40,7 @@ function Tests.layers(tester)
     ui:layout()
     tester:check(rectangle._rounded, 'Enabling a modifier layer restores its visual effect')
     tester:check(ui:layerVisible(hud), 'Layer matrix changes invalidate visibility caches')
-    local mesh =
-        world:create('Mesh3D', { name = 'LayeredMaterial', geometry = world.geometry.Box })
+    local mesh = world:create('Mesh3D', { name = 'LayeredMaterial', geometry = world.geometry.Box })
     local material = world:create('SurfaceAppearance3D', { layerGroup = 'TestHidden' }, mesh)
     world._materialCamera = { layerGroup = 'TestViewer' }
     world.layerGroups:set('TestViewer', 'TestHidden', false)

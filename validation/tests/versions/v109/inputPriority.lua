@@ -35,7 +35,10 @@ function Tests.run(tester)
         data.menu.priority == 5 and data.menu.consume == true and data.back.priority == 9,
         'toData keeps priority and consume'
     )
-    tester:check(type(data.save) == 'table' and data.save.consume == true, 'A consuming action saves')
+    tester:check(
+        type(data.save) == 'table' and data.save.consume == true,
+        'A consuming action saves'
+    )
     local plain = InputMap.new({ jump = { 'key:space' } })
     tester:check(
         type(plain:toData().jump[1]) == 'string',

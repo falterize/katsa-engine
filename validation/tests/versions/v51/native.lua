@@ -120,12 +120,11 @@ return function(test)
         'Fully transparent color stop fades alpha across the content area'
     )
     data:release()
-    local clip =
-        ui:create('Frame', {
-            position = { 0, 0, 0, 0 },
-            size = { 0, 80, 0, 100 },
-            clip = true,
-        }, group)
+    local clip = ui:create('Frame', {
+        position = { 0, 0, 0, 0 },
+        size = { 0, 80, 0, 100 },
+        clip = true,
+    }, group)
     frame.parent = clip
     data = pixels()
     r, green, b = data:getPixel(100, 60)
@@ -460,10 +459,8 @@ return function(test)
     input:release('touch', 320, 180)
     check(count == 1, 'Radius uses object spatial origin rather than nearer hit surface')
     detector.radius = 110
-    local blocker = world:create(
-        'Mesh3D',
-        { name = 'Blocker', position = { 0, 0, 50 }, size = { 20, 20, 10 } }
-    )
+    local blocker =
+        world:create('Mesh3D', { name = 'Blocker', position = { 0, 0, 50 }, size = { 20, 20, 10 } })
     input:press('touch', 320, 180)
     input:release('touch', 320, 180)
     check(count == 1, 'Closer object without detector blocks 3D interaction')
@@ -501,7 +498,8 @@ return function(test)
         },
         onTop = true,
     })
-    visualBoard.ui:create('Label', 
+    visualBoard.ui:create(
+        'Label',
         { size = { 1, 0, 1, 0 }, text = 'World3D caption', backgroundColor = { 1, 1, 1 } },
         visualBoard
     )

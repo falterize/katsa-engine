@@ -45,7 +45,10 @@ function Module.run(self)
     self:check(count == 1 and not once:hasConnections(), 'once runs one time and disconnects')
     once:connect(bump)
     self:check(once:isConnected(bump), 'isConnected finds a connected function')
-    self:check(once:disconnect(bump) == 1 and not once:isConnected(bump), 'disconnect(fn) removes it')
+    self:check(
+        once:disconnect(bump) == 1 and not once:isConnected(bump),
+        'disconnect(fn) removes it'
+    )
 
     local ran, failing = false, Signal.new()
     failing:connect(function()

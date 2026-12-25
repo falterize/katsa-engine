@@ -46,10 +46,7 @@ function T:draw()
     for _, row in ipairs(Tree.children(debugRow)) do
         hasGizmos = hasGizmos or row._editorTarget == environment.debug.gizmos
     end
-    self:check(
-        hasGizmos,
-        'Debug contains editable gizmos settings'
-    )
+    self:check(hasGizmos, 'Debug contains editable gizmos settings')
     local fields = {}
     for _, field in
         ipairs(require('source.engine.editor.inspectors.properties').list(environment.debug))

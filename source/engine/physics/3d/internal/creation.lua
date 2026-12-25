@@ -77,32 +77,37 @@ function Creation.install(Physics, Body3D)
         end
         self.adapter = driver.new(self, settings)
         self.world = self.adapter.world
-        self.collisionGroups = require('source.engine.world.simulation.groups').new(function(registry)
-            self.groups, self.masks = registry.bits, registry.masks
-            for _, body in ipairs(self.bodies) do
-                if registry.renamed and body.group == registry.renamed[1] then
-                    body.group = registry.renamed[2]
-                end
-                if not registry.bits[body.group] then
-                    body.group = 'Default'
-                end
-                body.settings.collisionGroup = body.group
-                -- The group is authored on the Collider3D children of an independent body.
-                if body.node._independentBody then
-                    for _, child in ipairs(body.node.children) do
-                        if child:isA('Collider3D') then
-                            if registry.renamed and child.collisionGroup == registry.renamed[1] then
-                                child.collisionGroup = registry.renamed[2]
-                            end
-                            if not registry.bits[child.collisionGroup] then
-                                child.collisionGroup = 'Default'
+        self.collisionGroups = require('source.engine.world.simulation.groups').new(
+            function(registry)
+                self.groups, self.masks = registry.bits, registry.masks
+                for _, body in ipairs(self.bodies) do
+                    if registry.renamed and body.group == registry.renamed[1] then
+                        body.group = registry.renamed[2]
+                    end
+                    if not registry.bits[body.group] then
+                        body.group = 'Default'
+                    end
+                    body.settings.collisionGroup = body.group
+                    -- The group is authored on the Collider3D children of an independent body.
+                    if body.node._independentBody then
+                        for _, child in ipairs(body.node.children) do
+                            if child:isA('Collider3D') then
+                                if
+                                    registry.renamed
+                                    and child.collisionGroup == registry.renamed[1]
+                                then
+                                    child.collisionGroup = registry.renamed[2]
+                                end
+                                if not registry.bits[child.collisionGroup] then
+                                    child.collisionGroup = 'Default'
+                                end
                             end
                         end
                     end
+                    body:refreshFilters()
                 end
-                body:refreshFilters()
             end
-        end)
+        )
         self.groups, self.masks = self.collisionGroups.bits, self.collisionGroups.masks
         self.ray.process = function(_, shape, hit)
             local body = shape.userData

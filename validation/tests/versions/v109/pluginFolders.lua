@@ -21,17 +21,23 @@ function Module.run(self)
         local clash = Plugins.scan('validation/tests/fixtures/plugins', 'a', {})
         Plugins.scan('validation/tests/fixtures/plugins', 'b', clash)
     end)
-    self:check(not ok and tostring(message):find('Two plugins are named', 1, true), 'A duplicate name is refused')
+    self:check(
+        not ok and tostring(message):find('Two plugins are named', 1, true),
+        'A duplicate name is refused'
+    )
     local created, report = pcall(require('source.engine.nodes').getClass, 'InverseKinematics3D')
     self:check(
-        not created and tostring(report):find('plugin "ik"', 1, true) and not tostring(report):find('plugin.lua', 1, true),
+        not created
+            and tostring(report):find('plugin "ik"', 1, true)
+            and not tostring(report):find('plugin.lua', 1, true),
         'An unknown class of a plugin that is not enabled names the plugin to enable'
     )
     local Relative = require('source.katsa.core.native.relativeRequire')
     self:check(
         Relative.resolve('./scripts/test/script', 'a/b/c.lua') == 'a.b.scripts.test.script'
             and Relative.resolve('../x/y', 'a/b/c.lua') == 'a.x.y'
-            and require('validation/tests/fixtures/manifest') == require('validation.tests.fixtures.manifest'),
+            and require('validation/tests/fixtures/manifest')
+                == require('validation.tests.fixtures.manifest'),
         'A slash works wherever a dot does in module names, relative ones included'
     )
 end

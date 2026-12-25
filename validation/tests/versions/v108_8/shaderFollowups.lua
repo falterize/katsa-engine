@@ -130,7 +130,8 @@ local function twoD(self)
     local ui = UI.new(WIDTH, HEIGHT, resources):bindWorld(world)
     ui.parent = world._node
     ui.layoutMode = 'Fit'
-    ui:create('Frame', 
+    ui:create(
+        'Frame',
         { position = { 0, 0, 0, 0 }, size = { 1, 0, 1, 0 }, backgroundColor = { 1, 0, 0 } },
         ui.content
     )

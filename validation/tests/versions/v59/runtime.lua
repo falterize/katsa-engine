@@ -29,8 +29,7 @@ function R:update()
             'Main World2D belongs to World3D'
         )
         self:check(
-            a.world.environment:isA('Environment')
-                and a.world.environment ~= b.world.environment,
+            a.world.environment:isA('Environment') and a.world.environment ~= b.world.environment,
             'Each World3D has its own EnvironmentLighting settings node'
         )
         self:check(
@@ -118,7 +117,8 @@ function R:update()
             'Particles render inside both independent worlds'
         )
         self:check(
-            a.ui.width == a.world._world.renderer.width and a.ui.height == a.world._world.renderer.height,
+            a.ui.width == a.world._world.renderer.width
+                and a.ui.height == a.world._world.renderer.height,
             'World2D overlay resolves against its viewport target'
         )
         local button = a.ui.content.children[2]

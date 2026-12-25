@@ -12,7 +12,10 @@ SceneTime.__index = SceneTime
 -- unscaledDelta / unscaledElapsed: wall-clock time, for what must not slow down or stop (network
 -- timeouts, UI motion, voice capture).
 function SceneTime.new()
-    return setmetatable({ elapsed = 0, delta = 0, unscaledElapsed = 0, unscaledDelta = 0 }, SceneTime)
+    return setmetatable(
+        { elapsed = 0, delta = 0, unscaledElapsed = 0, unscaledDelta = 0 },
+        SceneTime
+    )
 end
 
 -- Sets this frame's deltas once, before the hook runs.

@@ -33,7 +33,9 @@ function SourceComment.describe(value)
         table.insert(comment, 1, (lines[index]:gsub('^%s*%-%-%s?', '')))
         index = index - 1
     end
-    return signature, table.concat(comment, '\n'), ('%s:%d'):format(info.short_src, info.linedefined)
+    return signature,
+        table.concat(comment, '\n'),
+        ('%s:%d'):format(info.short_src, info.linedefined)
 end
 
 return SourceComment

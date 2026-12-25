@@ -36,10 +36,7 @@ function Module.run(self)
     for _ = 1, 10 do
         scene:update(1 / 60, 1 / 60)
     end
-    self:check(
-        (walker.y) > startY + 0.5,
-        'Pressing space lifts a standing player'
-    )
+    self:check(walker.y > startY + 0.5, 'Pressing space lifts a standing player')
     scene:keyreleased('space')
     scene:release()
 end

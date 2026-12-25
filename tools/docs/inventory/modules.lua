@@ -93,7 +93,12 @@ function Modules.run()
     for _, name in ipairs(ENGINE) do
         local ok, module = pcall(require, name)
         if ok and type(module) == 'table' then
-            total = total + write(name:gsub('^source%.', ''), 'Engine module `' .. name .. '`.', functionsOf(module))
+            total = total
+                + write(
+                    name:gsub('^source%.', ''),
+                    'Engine module `' .. name .. '`.',
+                    functionsOf(module)
+                )
         else
             print('Skipped ' .. name .. ': ' .. tostring(module):sub(1, 80))
         end
@@ -107,7 +112,12 @@ function Modules.run()
     table.sort(names)
     total = total + write('katsa', 'The `katsa` table itself.', functionsOf(katsa))
     for _, key in ipairs(names) do
-        total = total + write('katsa.' .. key, 'Low-level API `katsa.' .. key .. '`.', functionsOf(katsa[key]))
+        total = total
+            + write(
+                'katsa.' .. key,
+                'Low-level API `katsa.' .. key .. '`.',
+                functionsOf(katsa[key])
+            )
     end
     print('API inventory: ' .. total .. ' functions')
 end

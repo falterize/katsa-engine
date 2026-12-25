@@ -108,7 +108,11 @@ function Surface.image(resources, node, key, environment)
         if key == 'colorMap' then
             return Image.resolve(resources, node, node.colorMap, environment)
         end
-        require('source.engine.animation.clips.formats.flipbookXml').bind(resources, node, node.colorMap)
+        require('source.engine.animation.clips.formats.flipbookXml').bind(
+            resources,
+            node,
+            node.colorMap
+        )
     end
     local source = node[key]
     if source == '' or source == nil then

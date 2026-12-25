@@ -21,7 +21,8 @@ function T:update()
     self.frame = self.frame + 1
     if self.frame == 1 then
         katsa.window.setMode(960, 540, { vsync = 0, depth = 24, stencil = 8 })
-        local scene, err = self.manager:switch(require('game.runtime.application').new, 'platformer')
+        local scene, err =
+            self.manager:switch(require('game.runtime.application').new, 'platformer')
         assert(scene, err)
         self.scene = scene
         local demo = scene.state

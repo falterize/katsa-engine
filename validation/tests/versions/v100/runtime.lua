@@ -54,7 +54,11 @@ local function extra(test)
         scene.camera.position.X = math.sin(frame / 11) * 90
         scene.camera.rotation.Y = math.sin(frame / 17) * 100
         scene.camera:update(810, 456)
-        for _, object in ipairs({ scene.state.wall, scene.world.objects[1], scene.world.objects[20] }) do
+        for _, object in ipairs({
+            scene.state.wall,
+            scene.world.objects[1],
+            scene.world.objects[20],
+        }) do
             local old = reference.bounds(object, scene.camera, a)
             local new = Projection.bounds(object, scene.camera, b)
             assert((old ~= nil) == (new ~= nil), 'Near-plane projection validity differs')

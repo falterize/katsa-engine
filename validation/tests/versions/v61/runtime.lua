@@ -122,7 +122,8 @@ function Test:update()
         self.capture = 'points'
     elseif self.frame == 3 then
         local scene = self:load('uiGallery')
-        local node = scene.root:find('World3D/World2D'):create('Frame', 
+        local node = scene.root:find('World3D/World2D'):create(
+            'Frame',
             { size = { 0, 100, 0, 50 } },
             scene.root:find('World3D/World2D').content
         )
@@ -189,8 +190,9 @@ function Test:update()
             scene.state.emitter.lifetimeRamp:isLifetime(),
             'Particle lifetime Ramp is inferred from its owner'
         )
-        local candidates =
-            require('source.engine.animation.ramp.rampGoals').candidates(scene.state.emitter.lifetimeRamp)
+        local candidates = require('source.engine.animation.ramp.rampGoals').candidates(
+            scene.state.emitter.lifetimeRamp
+        )
         self:check(
             #candidates == 4,
             'Lifetime Goals exposes size, color, transparency and rotation'

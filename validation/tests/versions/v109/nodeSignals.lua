@@ -29,14 +29,14 @@ function Module.run(self)
     local world = World.new(self.manager.resources:scope())
     local frame = world:create('Node3D', { name = 'Quiet' })
     Signals.emit(frame, 'parentChanged')
-    self:check(rawget(frame, '_signals') == nil, 'Emitting a signal nobody asked for creates nothing')
-    self:check(frame.clicked == nil, 'A name the class does not declare is nil')
     self:check(
-        not pcall(function()
-            frame.parentChanged = 1
-        end),
-        'A signal field is read-only'
+        rawget(frame, '_signals') == nil,
+        'Emitting a signal nobody asked for creates nothing'
     )
+    self:check(frame.clicked == nil, 'A name the class does not declare is nil')
+    self:check(not pcall(function()
+        frame.parentChanged = 1
+    end), 'A signal field is read-only')
 
     local seen = {}
     frame.parentChanged:connect(function(parent)
@@ -69,10 +69,16 @@ function Module.run(self)
     door:setAttribute('health', 5)
     door:setAttribute('mana', 9)
     self:check(#values == 1 and values[1] == 5, 'getAttributeSignal fires for its attribute only')
-    self:check(door:getPropertySignal('size') == door:getPropertySignal('size'), 'One signal per key')
+    self:check(
+        door:getPropertySignal('size') == door:getPropertySignal('size'),
+        'One signal per key'
+    )
 
     local clash = clashes()
-    self:check(#clash == 0, 'No signal shares a name with a property or method: ' .. table.concat(clash, ', '))
+    self:check(
+        #clash == 0,
+        'No signal shares a name with a property or method: ' .. table.concat(clash, ', ')
+    )
 
     door:destroy()
     self:check(not pcall(function()

@@ -115,8 +115,10 @@ function Host:load()
         self.servicesEntered = true
     end
     -- A prefab runs the scene's own `main`, never the dedicated-server entry.
-    self.lifecycle =
-        require('source.engine.scenes.package.layout').lifecycle(self.package, prefab and 'main' or nil)
+    self.lifecycle = require('source.engine.scenes.package.layout').lifecycle(
+        self.package,
+        prefab and 'main' or nil
+    )
     if prefab then
         self.baseline = {}
         for _, node in ipairs(self.world._node:getDescendants()) do

@@ -4,7 +4,8 @@ local CFrame = require('source.engine.math.cframe')
 local Module = {}
 
 local function near(a, b)
-    return math.abs(a[1] - b[1]) < 1e-4 and math.abs(a[2] - b[2]) < 1e-4
+    return math.abs(a[1] - b[1]) < 1e-4
+        and math.abs(a[2] - b[2]) < 1e-4
         and math.abs(a[3] - b[3]) < 1e-4
 end
 

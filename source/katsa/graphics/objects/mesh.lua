@@ -387,7 +387,6 @@ function Methods:detachAttribute(name)
     return entry ~= nil
 end
 
-
 function Methods:_draw(instances)
     local gl, E = Core.gl, Core.enum
     local mode = E[drawModes[self._mode]]

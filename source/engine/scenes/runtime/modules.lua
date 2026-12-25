@@ -18,7 +18,8 @@ local EMPTY = {}
 -- scene runs with (`plugins` in conf.lua, project defaults included) put where the list says
 -- '@plugins'. A list without it gets none.
 function Modules.collect(scene, paths)
-    local plugins = Plugins.sceneModules(Plugins.forScene(scene.settings and scene.settings.plugins))
+    local plugins =
+        Plugins.sceneModules(Plugins.forScene(scene.settings and scene.settings.plugins))
     local list = {}
     for _, path in ipairs(paths or EMPTY) do
         if path == '@plugins' then

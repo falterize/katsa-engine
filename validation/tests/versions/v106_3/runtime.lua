@@ -238,12 +238,11 @@ function Tests:scrolling(ui, scale)
     frame.scrollBarImageTransparency = 0
     ui:layout()
     ui:scrollBy(frame, 100 - frame.scrollY, 100 - frame.scrollX)
-    local slider =
-        ui:create('Slider', {
-            position = { 0, 120, 0, 120 },
-            size = { 0, 150, 0, 32 },
-            value = 0.5,
-        }, frame)
+    local slider = ui:create('Slider', {
+        position = { 0, 120, 0, 120 },
+        size = { 0, 150, 0, 32 },
+        value = 0.5,
+    }, frame)
     ui:layout()
     local sx, sy = (slider._x + 75) * scale, (slider._y + 16) * scale
     input:press('slider', sx, sy)

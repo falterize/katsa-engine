@@ -176,8 +176,8 @@ function V4L2.open(path, width, height, fps)
     end
     local fd = C.open(path, O_RDWR + O_NONBLOCK, 0)
     if fd < 0 then
-        return nil, 'the webcam could not be opened (is it in use, or is access to ' .. path
-            .. ' denied?)'
+        return nil,
+            'the webcam could not be opened (is it in use, or is access to ' .. path .. ' denied?)'
     end
     local self = setmetatable({ fd = fd, running = false }, Capture)
     local format = ffi.new('katsa_v4l2_format')
@@ -213,8 +213,7 @@ function V4L2.open(path, width, height, fps)
         buffer.type, buffer.memory, buffer.index = CAPTURE, MEMORY_MMAP, index
         local pointer
         if request(fd, QUERYBUF, buffer) == 0 then
-            pointer =
-                C.mmap(nil, buffer.length, PROT_READ, MAP_SHARED, fd, buffer.m.offset)
+            pointer = C.mmap(nil, buffer.length, PROT_READ, MAP_SHARED, fd, buffer.m.offset)
         end
         if pointer == nil or pointer == ffi.cast('void*', -1) then
             release(self)

@@ -51,10 +51,7 @@ function Tests:layout()
             'Catalog entry has a scene folder: ' .. entry.id
         )
     end
-    self:check(
-        count >= #catalog.entries + 1,
-        'All gameplay and interface scenes use folders'
-    )
+    self:check(count >= #catalog.entries + 1, 'All gameplay and interface scenes use folders')
     local ok = pcall(Package.open, fixtures .. 'missingCategory.zip')
     self:check(ok, 'Archives without empty category folders still open')
 end

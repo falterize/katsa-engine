@@ -8,8 +8,11 @@ function Variants.get(renderer, object)
     local solid = Opaque.eligible(object, renderer)
     local earlyDepth = renderer.depthPrepassActive == true
     local noDirections = true
-    for _,light in ipairs(renderer.lights.selected) do
-        if light.type == 'DirectionalLight3D' and light.enabled and not light.destroyed then noDirections=false;break end
+    for _, light in ipairs(renderer.lights.selected) do
+        if light.type == 'DirectionalLight3D' and light.enabled and not light.destroyed then
+            noDirections = false
+            break
+        end
     end
     local noLights = renderer.lights.count == 0
     local noSkin = not (object and object.skin)
@@ -43,30 +46,40 @@ function Variants.get(renderer, object)
         .. (noShadows and ':clear' or ':shadow')
         .. (noMaps and ':plain' or ':mapped')
         .. (direct and ':direct' or ':masked')
-        .. (noShadows and '' or ':sources'
-            .. (standardShadows and ':pcf' .. tostring(filterSamples) or ':soft'))
-    key=key..(solid and ':solid' or ':alpha')..(earlyDepth and ':depth' or ':noDepth')
-        ..(noDirections and ':local' or ':directional')..(noLights and ':zero' or ':lit')
+        .. (
+            noShadows and ''
+            or ':sources' .. (standardShadows and ':pcf' .. tostring(filterSamples) or ':soft')
+        )
+    key = key
+        .. (solid and ':solid' or ':alpha')
+        .. (earlyDepth and ':depth' or ':noDepth')
+        .. (noDirections and ':local' or ':directional')
+        .. (noLights and ':zero' or ':lit')
     renderer.shaderVariants = renderer.shaderVariants or {}
-    local uses=renderer.shaderVariantUses or {}
-    renderer.shaderVariantUses=uses
-    uses[key]=renderer.frame
+    local uses = renderer.shaderVariantUses or {}
+    renderer.shaderVariantUses = uses
+    uses[key] = renderer.frame
     local shader = renderer.shaderVariants[key]
     if not shader then
         -- Historical baseline: the unspecialised general program (the composer replaced the
         -- text substitutions below, which now find nothing to replace).
-        local source = require('source.engine.graphics.shaders.composer')
-            .build('assets/shaders/engine/world.glsl').source
+        local source = require('source.engine.graphics.shaders.composer').build(
+            'assets/shaders/engine/world.glsl'
+        ).source
         if not earlyDepth then
-            source=source:gsub('// EARLY_DEPTH_BEGIN.-// EARLY_DEPTH_END','')
+            source = source:gsub('// EARLY_DEPTH_BEGIN.-// EARLY_DEPTH_END', '')
         end
         if solid then
-            source=source:gsub('if %(texel.a<=alphaCutoff%) discard;', '')
-            source=source:gsub('uniform bool decalTexture;', 'const bool decalTexture=false;')
-            source=source:gsub('uniform bool canvasTexture;', 'const bool canvasTexture=false;')
+            source = source:gsub('if %(texel.a<=alphaCutoff%) discard;', '')
+            source = source:gsub('uniform bool decalTexture;', 'const bool decalTexture=false;')
+            source = source:gsub('uniform bool canvasTexture;', 'const bool canvasTexture=false;')
         end
-        if noDirections then source=source:gsub('if%(lightExtra%[i%].y>1.5%)', 'if(false)') end
-        if noLights then source=source:gsub('uniform int lightCount;', 'const int lightCount=0;') end
+        if noDirections then
+            source = source:gsub('if%(lightExtra%[i%].y>1.5%)', 'if(false)')
+        end
+        if noLights then
+            source = source:gsub('uniform int lightCount;', 'const int lightCount=0;')
+        end
         if direct then
             source = source:gsub(
                 'uniform bool objectLightMaskEnabled;',
@@ -92,8 +105,10 @@ function Variants.get(renderer, object)
             -- calculations; custom materials retain their authored uniform interface.
             if standardShadows then
                 source = source:gsub('if%(shadowSoftness.x>0.5%)', 'if(false)')
-                source = source:gsub('int samples = int%(shadowParameters.w%);',
-                    'int samples = ' .. tostring(filterSamples) .. ';')
+                source = source:gsub(
+                    'int samples = int%(shadowParameters.w%);',
+                    'int samples = ' .. tostring(filterSamples) .. ';'
+                )
             end
         end
         if noMaps then
@@ -113,20 +128,24 @@ function Variants.get(renderer, object)
         end
         shader = renderer.resources:own(katsa.graphics.newShader(source))
         renderer.shaderVariants[key] = shader
-        renderer.shaderVariantCount=(renderer.shaderVariantCount or 0)+1
-        if renderer.shaderVariantCount>64 then
-            local oldest,oldFrame
-            for candidate,frame in pairs(uses) do
-                if candidate~=key and frame<renderer.frame and (not oldFrame or frame<oldFrame) then
-                    oldest,oldFrame=candidate,frame
+        renderer.shaderVariantCount = (renderer.shaderVariantCount or 0) + 1
+        if renderer.shaderVariantCount > 64 then
+            local oldest, oldFrame
+            for candidate, frame in pairs(uses) do
+                if
+                    candidate ~= key
+                    and frame < renderer.frame
+                    and (not oldFrame or frame < oldFrame)
+                then
+                    oldest, oldFrame = candidate, frame
                 end
             end
             if oldest then
-                local retired=renderer.shaderVariants[oldest]
-                renderer.shaderFrames[retired]=nil
+                local retired = renderer.shaderVariants[oldest]
+                renderer.shaderFrames[retired] = nil
                 renderer.resources:releaseOwned(retired)
-                renderer.shaderVariants[oldest],uses[oldest]=nil,nil
-                renderer.shaderVariantCount=renderer.shaderVariantCount-1
+                renderer.shaderVariants[oldest], uses[oldest] = nil, nil
+                renderer.shaderVariantCount = renderer.shaderVariantCount - 1
             end
         end
     end

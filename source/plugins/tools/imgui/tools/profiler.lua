@@ -154,7 +154,7 @@ function Profiler.draw(ig, scene, state, host)
         local profile, journal = scene.manager.profiler, scene.manager.journal
         if profile.isNull then
             ig.text('The profiler plugin is off.')
-            ig.text("Enable it with plugins = { profiler = true } in conf.lua.")
+            ig.text('Enable it with plugins = { profiler = true } in conf.lua.')
         else
             controls(ig, scene, profile, journal, state)
             ig.separator()

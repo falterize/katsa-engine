@@ -23,7 +23,8 @@ function Module.run(self)
     )
     self:check(
         ClassNames.parse('local module = { className = "TestClass" }') == 'TestClass'
-            and ClassNames.parse("local module = {className = 'Tight'}\nreturn module") == 'Tight',
+            and ClassNames.parse("local module = {className = 'Tight'}\nreturn module")
+                == 'Tight',
         'a one-line table declares a class, with either kind of quotes'
     )
     self:check(

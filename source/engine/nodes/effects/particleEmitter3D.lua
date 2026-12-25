@@ -87,7 +87,10 @@ function C.mount(world, properties, parent)
     if not world.particles then
         world.particles = require('source.engine.particles.system').new(world)
     end
-    require('source.engine.world.rendering.surfaces.support').initialize(node, node._requestedAdornee)
+    require('source.engine.world.rendering.surfaces.support').initialize(
+        node,
+        node._requestedAdornee
+    )
     node._requestedAdornee = nil
     world.particles:add(node)
     node.lifetimeRamp = world:create('Ramp', { name = 'LifetimeRamp', bindings = {} }, node)

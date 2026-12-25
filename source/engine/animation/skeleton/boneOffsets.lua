@@ -36,13 +36,8 @@ end
 function BoneOffsets.apply(node, offset)
     M.trs(ZERO, node.rotation, UNIT, rotation)
     local scale, translation = node.scale, node.translation
-    local x, y, z = M.transform(
-        rotation,
-        scale[1] * offset[4],
-        scale[2] * offset[8],
-        scale[3] * offset[12],
-        0
-    )
+    local x, y, z =
+        M.transform(rotation, scale[1] * offset[4], scale[2] * offset[8], scale[3] * offset[12], 0)
     translation[1], translation[2], translation[3] =
         translation[1] + x, translation[2] + y, translation[3] + z
     M.multiply(rotation, offset, combined)

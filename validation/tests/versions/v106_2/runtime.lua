@@ -29,7 +29,8 @@ function Tests:scrolling(scene, scale)
     local ui = UI.new(320, 220, resources):bindWorld(scene.world)
     ui.scale = scale
     ui:setDensity(scale)
-    local outer = ui:create('Frame', 
+    local outer = ui:create(
+        'Frame',
         { position = { 0, 30, 0, 30 }, size = { 0, 200, 0, 160 }, clip = true },
         ui.content
     )
@@ -41,7 +42,8 @@ function Tests:scrolling(scene, scale)
         scrollBarImageColor3 = { 0, 1, 0 },
         scrollBarImageTransparency = 0,
     }, outer)
-    ui:create('Frame', 
+    ui:create(
+        'Frame',
         { size = { 0, 500, 0, 400 }, backgroundColor = { 1, 0, 0 }, backgroundTransparency = 0 },
         frame
     )

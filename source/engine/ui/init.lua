@@ -65,10 +65,7 @@ end
 -- Checks that a node may be placed under a parent (the parent must be alive and accept that class);
 -- an error names both.
 function UI:validateParent(node, parent)
-    assert(
-        parent and parent._node and not parent.destroyed,
-        'UI nodes require a live parent'
-    )
+    assert(parent and parent._node and not parent.destroyed, 'UI nodes require a live parent')
     local class = node._registeredClass
         or node._class
         or Node.getClass(node.className or 'Frame', self)

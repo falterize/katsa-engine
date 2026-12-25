@@ -91,10 +91,7 @@ return function(test)
     world.physics = physics
     physics:addGroup('Ghost')
     physics:setGroupsCollidable('Ghost', 'Default', false)
-    local body = world:create(
-        'Body3D',
-        { name = 'Static', bodyType = 'Static' }
-    )
+    local body = world:create('Body3D', { name = 'Static', bodyType = 'Static' })
     local sensorCollider = world:create(
         'Collider3D',
         { shape = 'Box', isTrigger = true, collisionGroup = 'Ghost' },
@@ -134,11 +131,10 @@ return function(test)
     local UI = require('source.engine.ui')
     local ui = UI.new(320, 240, r)
     ui.parent = require('source.engine.nodes').new('World3D', {})
-    local scroll =
-        ui:create('ScrollFrame', {
-            size = { 0, 200, 0, 150 },
-            canvasSize = { 0, 0, 0, 500 },
-        }, ui.content)
+    local scroll = ui:create('ScrollFrame', {
+        size = { 0, 200, 0, 150 },
+        canvasSize = { 0, 0, 0, 500 },
+    }, ui.content)
     ui:layout()
     ui:pointer(scroll, 'press', 50, 100, 'finger')
     ui:pointer(scroll, 'hover', 50, 100, 'mouse')

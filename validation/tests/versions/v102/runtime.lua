@@ -94,7 +94,8 @@ local function extra(test)
     g.pop()
     shader:release()
     test:check(calls == 2, 'Inherited shaders can still paint zero-alpha backgrounds')
-    local parent = ui:create('Frame', 
+    local parent = ui:create(
+        'Frame',
         { position = { 0, 0, 0, 0 }, size = { 0, 100, 0, 100 }, clip = true },
         ui.content
     )

@@ -84,7 +84,9 @@ function Statistics.new(scene, parent)
     add(definitions, 'frame.limit', 'Configured frame ceiling', 'frames/s', function(c)
         local scene = c.scene
         local limit = scene.settings.frameRateLimit
-        return limit ~= nil and limit or require('source.engine.core.loop.runtime').frameRateLimit or 0
+        return limit ~= nil and limit
+            or require('source.engine.core.loop.runtime').frameRateLimit
+            or 0
     end)
     add(definitions, 'frame', 'Frame delta', 'ms', function(c)
         return c.scene.manager.frameDelta * 1000
@@ -270,11 +272,7 @@ function Statistics:sample()
         )
     end
     -- `replaced`: another UI (the ImGui Stats window) shows the same numbers.
-    self.panel:sample(
-        self.context,
-        scene.manager.frameTime,
-        scene.showStats and not self.replaced
-    )
+    self.panel:sample(self.context, scene.manager.frameTime, scene.showStats and not self.replaced)
 end
 
 return Statistics

@@ -4,7 +4,10 @@ local Module = {}
 
 function Module.run(self)
     local menu = assert(self.manager:switch(require('game.runtime.menu').new))
-    self:check(not menu:module('editor') and not menu.pauseMenu, 'The menu runs with its own short module list')
+    self:check(
+        not menu:module('editor') and not menu.pauseMenu,
+        'The menu runs with its own short module list'
+    )
     menu:update(0.016, 0.016)
     katsa.graphics.clear(0, 0, 0, 1)
     menu:draw()
@@ -19,7 +22,10 @@ function Module.run(self)
     catalog:update(0.016, 0.016)
     katsa.graphics.clear(0, 0, 0, 1)
     catalog:draw()
-    self:check(not catalog:module('editor') and not catalog.pauseMenu, 'The node catalog runs with its own short module list')
+    self:check(
+        not catalog:module('editor') and not catalog.pauseMenu,
+        'The node catalog runs with its own short module list'
+    )
     self.manager:switch(require('game.runtime.menu').new)
 end
 

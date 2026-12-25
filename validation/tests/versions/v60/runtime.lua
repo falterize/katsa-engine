@@ -106,7 +106,8 @@ function Test:update()
         scene.input:release('curve', gx, gy)
         self:check(#ramp.points == 3, 'Pointer inserts a serializable point on the Bezier curve')
         self:check(
-            require('source.engine.animation.clips.sequence').evaluate(ramp.points, 0.5, 'Curve') ~= nil,
+            require('source.engine.animation.clips.sequence').evaluate(ramp.points, 0.5, 'Curve')
+                ~= nil,
             'Inserted curve remains valid'
         )
         scene.workspace.popup:close(true)

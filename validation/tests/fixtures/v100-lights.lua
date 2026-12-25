@@ -9,9 +9,15 @@ local Lights = {}
 Lights.__index = Lights
 local function nearer(a, b)
     local ad, bd = a.type == 'DirectionalLight3D', b.type == 'DirectionalLight3D'
-    if ad ~= bd then return ad end
-    if ad and (a.priority or 0) ~= (b.priority or 0) then return (a.priority or 0) > (b.priority or 0) end
-    if a.selectionDistance ~= b.selectionDistance then return a.selectionDistance < b.selectionDistance end
+    if ad ~= bd then
+        return ad
+    end
+    if ad and (a.priority or 0) ~= (b.priority or 0) then
+        return (a.priority or 0) > (b.priority or 0)
+    end
+    if a.selectionDistance ~= b.selectionDistance then
+        return a.selectionDistance < b.selectionDistance
+    end
     return a._selectionOrder < b._selectionOrder
 end
 local function inputsChanged(self, light, save)
@@ -71,15 +77,22 @@ function Lights.new()
     return self
 end
 function Lights:update(world, camera, visible, time, dependencies)
-    self.poseUpdates=0
+    self.poseUpdates = 0
     for _, light in ipairs(world.lights) do
-        local snapshot=dependencies and dependencies.meshSnapshots and dependencies.nodes[light]
-        if not snapshot or snapshot.chainChanged or dependencies.refreshMeshes or not light._preparedLightPose then
-            local matrix=light:getRenderWorldMatrix()
-            light.worldPosition[1],light.worldPosition[2],light.worldPosition[3]=matrix[4],matrix[8],matrix[12]
-            light.worldDirection[1],light.worldDirection[2],light.worldDirection[3]=M.normalize(matrix[3],matrix[7],matrix[11])
-            light._preparedLightPose=true
-            self.poseUpdates=self.poseUpdates+1
+        local snapshot = dependencies and dependencies.meshSnapshots and dependencies.nodes[light]
+        if
+            not snapshot
+            or snapshot.chainChanged
+            or dependencies.refreshMeshes
+            or not light._preparedLightPose
+        then
+            local matrix = light:getRenderWorldMatrix()
+            light.worldPosition[1], light.worldPosition[2], light.worldPosition[3] =
+                matrix[4], matrix[8], matrix[12]
+            light.worldDirection[1], light.worldDirection[2], light.worldDirection[3] =
+                M.normalize(matrix[3], matrix[7], matrix[11])
+            light._preparedLightPose = true
+            self.poseUpdates = self.poseUpdates + 1
         end
     end
     local settings = world.lighting.lightSettings
@@ -98,7 +111,12 @@ function Lights:update(world, camera, visible, time, dependencies)
             local directional = l.type == 'DirectionalLight3D'
             l.eligible = false
             local relevant = directional or not settings.cullInvisible
-            if l.enabled and l:isVisible() and (directional or l.range > 0) and bit.band(l.layers or 1, camera.layers or -1) ~= 0 then
+            if
+                l.enabled
+                and l:isVisible()
+                and (directional or l.range > 0)
+                and bit.band(l.layers or 1, camera.layers or -1) ~= 0
+            then
                 if not relevant then
                     for _, o in ipairs(visible) do
                         if
@@ -123,13 +141,15 @@ function Lights:update(world, camera, visible, time, dependencies)
                 end
                 l.eligible = relevant
                 if relevant then
-                    l.selectionDistance = directional and 0 or M.distanceSquared(
-                        l.worldPosition or l.position,
-                        (camera.worldPosition or camera.position)
-                    ) * (l.selected and (1 - math.max(
-                        0,
-                        math.min(0.9, settings.selectionBias or 0.1)
-                    )) ^ 2 or 1)
+                    l.selectionDistance = directional and 0
+                        or M.distanceSquared(
+                                l.worldPosition or l.position,
+                                (camera.worldPosition or camera.position)
+                            )
+                            * (l.selected and (1 - math.max(
+                                0,
+                                math.min(0.9, settings.selectionBias or 0.1)
+                            )) ^ 2 or 1)
                     candidates[#candidates + 1] = l
                 end
             end
@@ -192,7 +212,10 @@ function Lights:update(world, camera, visible, time, dependencies)
                         self.color[count],
                         self.extra[count]
                     p[1], p[2], p[3], p[4] =
-                        l.worldPosition[1], l.worldPosition[2], l.worldPosition[3], l.type == 'DirectionalLight3D' and 0 or l.range
+                        l.worldPosition[1],
+                        l.worldPosition[2],
+                        l.worldPosition[3],
+                        l.type == 'DirectionalLight3D' and 0 or l.range
                     d[1], d[2], d[3] = unpack(l.worldDirection)
                     d[4] = l.range / math.sqrt(l.range ^ 2 + l.radius ^ 2)
                     c[1], c[2], c[3], c[4] =
@@ -202,7 +225,10 @@ function Lights:update(world, camera, visible, time, dependencies)
                         math.max(0, l.brightness)
                     e[1] = l.type == 'PointLight3D' and math.min(l.radius / l.range, 1)
                         or l.range / math.sqrt(l.range ^ 2 + l.radius ^ 2 * 0.5625)
-                    e[2], e[3], e[4] = l.type == 'DirectionalLight3D' and 2 or l.type == 'PointLight3D' and 1 or 0, l.rainbow and 1 or 0, 0
+                    e[2], e[3], e[4] =
+                        l.type == 'DirectionalLight3D' and 2 or l.type == 'PointLight3D' and 1 or 0,
+                        l.rainbow and 1 or 0,
+                        0
                     inputsChanged(self, l, true)
                 end
             elseif inputsChanged(self, l, false) then

@@ -1,5 +1,5 @@
-local Pose=require('source.engine.animation.skeleton.pose')
-local Animator={}
+local Pose = require('source.engine.animation.skeleton.pose')
+local Animator = {}
 local posePaths = { 'translation', 'rotation', 'scale' }
 local function higher(a, b)
     return a.order > b.order
@@ -38,8 +38,12 @@ function Animator:update(dt)
     self._nodeWeights, self._nodeLookups, self._maskedTracks =
         self._nodeWeights or {}, self._nodeLookups or {}, self._maskedTracks or {}
     local weights, lookups, masked = self._nodeWeights, self._nodeLookups, self._maskedTracks
-    for i = count + 1, #weights do weights[i], lookups[i], masked[i] = nil, nil, nil end
-    for i, track in ipairs(active) do masked[i] = next(track.boneMask) ~= nil end
+    for i = count + 1, #weights do
+        weights[i], lookups[i], masked[i] = nil, nil, nil
+    end
+    for i, track in ipairs(active) do
+        masked[i] = next(track.boneMask) ~= nil
+    end
     for _, node in ipairs(model.nodes) do
         -- Bone masks and effective weights are shared by translation/rotation/scale.
         -- Re-evaluate every pose so direct mask, weight and clip edits remain live.

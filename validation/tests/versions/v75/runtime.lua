@@ -122,17 +122,19 @@ function T:draw()
         size = { 0, 100, 0, 50 },
         canvasSize = { 0, 0, 0, 0 },
     }, ui.content)
-    local child =
-        ui:create('Label', {
-            position = { 0, 0, 0, 80 },
-            size = { 0, 80, 0, 25 },
-            text = 'Last',
-        }, scroll)
+    local child = ui:create('Label', {
+        position = { 0, 0, 0, 80 },
+        size = { 0, 80, 0, 25 },
+        text = 'Last',
+    }, scroll)
     ui:layout()
     scroll.automaticCanvasSize = 'Y'
     scroll.contentPadding = 7
     ui:layout()
-    self:check(scroll.absoluteCanvasSize[2] == 112, 'Automatic length and padding edits invalidate layout')
+    self:check(
+        scroll.absoluteCanvasSize[2] == 112,
+        'Automatic length and padding edits invalidate layout'
+    )
     local snapshot = scroll._lengthSnapshot
     scroll.scrollY = 20
     ui:layout()

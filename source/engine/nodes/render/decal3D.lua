@@ -54,14 +54,20 @@ function Class.mount(world, properties, parent)
     )
     local reference = properties.adornee
     if reference then
-        local ok, reason =
-            require('source.engine.world.rendering.surfaces.support').valid({ _world = world }, reference)
+        local ok, reason = require('source.engine.world.rendering.surfaces.support').valid(
+            { _world = world },
+            reference
+        )
         assert(ok, reason)
     end
     rawset(properties, 'adornee', nil)
     Brightness.normalize(properties, 1, 'Decal3D')
     properties.supportSize = properties.supportSize or { 1, 1, 1 }
-    require('source.engine.core.util.validate').vector(properties.supportSize, 'Decal3D.supportSize', 3)
+    require('source.engine.core.util.validate').vector(
+        properties.supportSize,
+        'Decal3D.supportSize',
+        3
+    )
     for i = 1, 3 do
         assert(properties.supportSize[i] > 0, 'Decal3D.supportSize must be positive')
     end

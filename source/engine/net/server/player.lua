@@ -2,7 +2,6 @@
 local Player = {}
 Player.__index = Player
 
-
 -- Round trip time in milliseconds, measured through the game link (so simulated conditions
 -- count); the transport's own estimate until the first answer.
 function Player:getPing()

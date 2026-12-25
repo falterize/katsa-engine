@@ -12,7 +12,8 @@ end
 
 -- Returns the resolved collider the physics body built for the collider and the collider node.
 local function build(world, properties)
-    local body = world:create('Body3D', { name = 'Probe', gravityScale = 0, position = { 0, 50, 0 } })
+    local body =
+        world:create('Body3D', { name = 'Probe', gravityScale = 0, position = { 0, 50, 0 } })
     local collider = body:addCollider(properties)
     world.physics:update(1 / 60)
     return body.physics.shapes[1].collider, collider, body

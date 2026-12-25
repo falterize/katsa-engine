@@ -130,7 +130,8 @@ return function(test)
     test:check(r > 0.95 and b > 0.95 and g < 0.02, 'UI shader changes billboard canvas pixels')
     board.ui.children[1].material = nil
     local ui = require('source.engine.ui').new(32, 32, resources)
-    ui:create('Frame', 
+    ui:create(
+        'Frame',
         { width = 32, height = 32, color = { 0, 1, 0 }, material = uiMaterial },
         ui.content
     )

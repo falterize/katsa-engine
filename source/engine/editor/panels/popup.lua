@@ -50,7 +50,8 @@ function Popup.new(workspace, field)
         fontSize = 18,
         align = 'Left',
     }, self.panel)
-    self.body = self.ui:create('ScrollFrame', 
+    self.body = self.ui:create(
+        'ScrollFrame',
         { position = { 0, 8, 0, 42 }, size = { 1, -16, 1, -102 }, canvasSize = { 0, 0, 0, 300 } },
         self.panel
     )

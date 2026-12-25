@@ -48,7 +48,8 @@ function Test:update()
             'Menu background touch and hover work without a camera'
         )
         self:check(
-            require('source.engine.world.simulation.picking').raycast(scene.world, nil, 959, 539) == nil,
+            require('source.engine.world.simulation.picking').raycast(scene.world, nil, 959, 539)
+                == nil,
             'Missing camera cannot generate a world ray'
         )
         scene = self:load('animationLab')

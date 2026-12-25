@@ -16,7 +16,8 @@ function D.open(workspace)
     local profile, journal = workspace.scene.manager.profiler, workspace.scene.manager.journal
     if profile.isNull then
         popup.title.text = 'CPU profiler'
-        popup.message.text = 'The profiler plugin is off: plugins = { profiler = true } in conf.lua.'
+        popup.message.text =
+            'The profiler plugin is off: plugins = { profiler = true } in conf.lua.'
         return
     end
     popup.title.text = 'CPU profiler / error journal'

@@ -250,7 +250,6 @@ function Methods:getExternVariable(name)
     return u.info and u.info[1] or 'unknown', u.info and u.info[2] or 1, u.count
 end
 
-
 -- Binds user sampler textures to their units.
 function Methods:_bindSamplers()
     for _, entry in ipairs(self._samplers) do

@@ -92,8 +92,12 @@ return function(test)
         'Main render and shadow passes consume the same interpolated geometry transform'
     )
     local projectedX, projectedY = camera:project(mesh:getRenderWorldPosition())
-    local picked =
-        require('source.engine.world.simulation.picking').raycast(world, camera, projectedX, projectedY)
+    local picked = require('source.engine.world.simulation.picking').raycast(
+        world,
+        camera,
+        projectedX,
+        projectedY
+    )
     check(picked == mesh, 'Visual triangle picking follows the displayed geometry')
     check(
         near(body:getWorldPosition()[1], 2),

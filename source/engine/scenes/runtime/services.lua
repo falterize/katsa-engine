@@ -212,9 +212,7 @@ function Services:access(entry, host)
         return self:ensure(entry, wanted.values, host).module
     end
     error(
-        ('%s is a service that is not on here: add it to `services` in conf.lua'):format(
-            entry.name
-        ),
+        ('%s is a service that is not on here: add it to `services` in conf.lua'):format(entry.name),
         0
     )
 end
