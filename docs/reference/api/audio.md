@@ -22,7 +22,7 @@ sources, listener and effects. Playback state lives here; a driver (OpenAL, or t
 | `katsa.audio.getVolume()` | Returns the master volume, 0 to 1. |
 | `katsa.audio.isEffectsSupported()` | Returns true when the audio driver supports effects such as reverb and echo. |
 | `katsa.audio.newQueueSource(sampleRate, channels)` | `channels` is 1 (default, positional) or 2 (stereo, not positioned). |
-| `katsa.audio.newSource(a, kind)` | Creates a source from a file path, file data or sound data. kind is 'stream' (the default) or 'static'; both decode the whole file now (incremental streaming is not implemented), the kind is kept for getType. |
+| `katsa.audio.newSource(a, kind)` | Creates a source from a file path, file data or sound data. kind is 'stream' (the default: the file is decoded while it plays, for music and long sounds) or 'static' (decoded once into memory, for short sounds played often). Sound data always plays from memory. |
 | `katsa.audio.pause(...)` | Pauses the given sources (or lists of sources); with no arguments pauses every playing source and returns the list of those it paused. |
 | `katsa.audio.play(...)` | Starts the given sources or lists of sources. |
 | `katsa.audio.setDistanceModel(model)` | Sets how volume falls with distance: 'none', 'inverse', 'inverseclamped', 'linear', 'linearclamped', 'exponent' or 'exponentclamped'. |
@@ -33,7 +33,9 @@ sources, listener and effects. Playback state lives here; a driver (OpenAL, or t
 | `katsa.audio.setPosition(x, y, z)` | Sets the listener position in 3D world units. |
 | `katsa.audio.setVelocity(x, y, z)` | Sets the listener velocity used by the Doppler effect. |
 | `katsa.audio.setVolume(value)` | Sets the master volume, 0 (silent) to 1 (full). |
+| `katsa.audio.startCapture(options)` | Starts recording the mix the game plays. options: rate (48000), channels (2, or 1), volume (1). Returns the capture, or nil and the reason (no audio device, no loopback support). |
 | `katsa.audio.stop(...)` | Stops the given sources; with no arguments stops every source. |
+| `katsa.audio.update()` | Once a frame (the frame loop calls it): lets go of the sources that ended and keeps the streaming sources fed. |
 
 ## QueueSource
 

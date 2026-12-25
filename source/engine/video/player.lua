@@ -10,24 +10,13 @@
 -- 'error' (player.error says why). Only real files can be decoded: a path inside an archive is
 -- copied to the save directory first.
 local Decoder = require('./decoder')
+local VideoThread = require('./thread')
 
 local Player = {}
 Player.__index = Player
 
 local MAX_RING_BYTES = 96 * 1024 * 1024
 local EPSILON = 1 / 240
-
-local function readSource(path)
-    local data = katsa.filesystem.read(path)
-    if not data then
-        local file = io.open(path, 'rb')
-        if file then
-            data = file:read('*a')
-            file:close()
-        end
-    end
-    return data
-end
 
 -- A path the decoders can open: a real file as it is, otherwise a copy in the save directory.
 function Player.resolveFile(path)
@@ -92,16 +81,7 @@ function Player.new(options)
         playing = false,
         rate = 0,
     }, Player)
-    local modules = {}
-    for name in pairs(Decoder.modules()) do
-        modules[name] = readSource((name:gsub('%.', '/')) .. '.lua')
-    end
-    self.thread = katsa.thread.spawn({
-        name = 'video',
-        script = assert(readSource('source/engine/video/worker.lua'), 'worker script missing'),
-        scriptName = 'video worker',
-        modules = modules,
-    })
+    self.thread = VideoThread.spawn('video', 'source/engine/video/worker.lua', Decoder.modules())
     self.thread.onError = function(text)
         self:fail(text)
     end
@@ -135,12 +115,13 @@ function Player:onOpened(info)
     self.width, self.height, self.duration, self.fps =
         info.width, info.height, info.duration, info.fps
     self.hasAudio, self.sampleRate, self.channels = info.hasAudio, info.sampleRate, info.channels
-    local frameBytes = info.width * info.height * 4
-    local slots = math.max(3, math.min(8, math.floor(MAX_RING_BYTES / frameBytes)))
-    self.slots, self.frameBytes = slots, frameBytes
+    -- A slot holds one picture and the room a decoder may write past it.
+    local slotBytes = info.width * info.height * 4 + Decoder.PADDING
+    local slots = math.max(3, math.min(8, math.floor(MAX_RING_BYTES / slotBytes)))
+    self.slots, self.slotBytes = slots, slotBytes
     self.control = SharedArray.new('int32_t', 4)
     self.times = SharedArray.new('double', slots)
-    self.frames = SharedArray.new('uint8_t', slots * frameBytes)
+    self.frames = SharedArray.new('uint8_t', slots * slotBytes)
     local blank = katsa.image.newImageData(self.width, self.height)
     self.image = katsa.graphics.newImage(blank)
     local filter = self.pixelate and 'nearest' or 'linear'
@@ -163,7 +144,7 @@ function Player:onOpened(info)
         times = self.times:getHandle(),
         frames = self.frames:getHandle(),
         slots = slots,
-        frameBytes = frameBytes,
+        slotBytes = slotBytes,
     }, function() end)
     self.state = 'ready'
     self.needFrame = true
@@ -302,7 +283,7 @@ end
 
 -- Uploads the ring frame at `slot` to the GPU image.
 local function upload(self, slot)
-    self.image:replaceRaw(self.frames.data + slot * self.frameBytes, self.width, self.height)
+    self.image:replaceRaw(self.frames.data + slot * self.slotBytes, self.width, self.height)
 end
 
 local function present(self, now)

@@ -1,5 +1,5 @@
--- katsa.sound: SoundData and decoders (Ogg Vorbis via stb_vorbis, MP3 via dr_mp3, FLAC via dr_flac,
--- PCM/float WAV in Lua).
+-- katsa.sound: SoundData and the pull decoder behind it and behind streaming sources (Ogg Vorbis
+-- via stb_vorbis, MP3, FLAC and WAV via dr_libs; native/source/native/audioStream.c).
 local ffi = require('ffi')
 local nativeLib = require('source.katsa.core.native.nativeLib')
 
@@ -19,130 +19,12 @@ local function make(samples, rate, bits, channels, frames)
     return self
 end
 
-local function le16(s, i)
-    local a, b = s:byte(i, i + 1)
-    return a + b * 256
-end
-
-local function le32(s, i)
-    local a, b, c, d = s:byte(i, i + 3)
-    return a + b * 256 + c * 65536 + d * 16777216
-end
-
-local function decodeWav(data)
-    if data:sub(1, 4) ~= 'RIFF' or data:sub(9, 12) ~= 'WAVE' then
-        return nil
-    end
-    local position, format, pcm = 13, nil, nil
-    while position + 8 <= #data do
-        local id, size = data:sub(position, position + 3), le32(data, position + 4)
-        local body = position + 8
-        if id == 'fmt ' then
-            format = {
-                tag = le16(data, body),
-                channels = le16(data, body + 2),
-                rate = le32(data, body + 4),
-                bits = le16(data, body + 14),
-            }
-            if format.tag == 0xFFFE and size >= 26 then
-                format.tag = le16(data, body + 24)
-            end
-        elseif id == 'data' then
-            pcm = { start = body, size = math.min(size, #data - body + 1) }
-            break
-        end
-        position = body + size + (size % 2)
-    end
-    if not format or not pcm then
-        return nil, 'Invalid WAV file'
-    end
-    local bytes = format.bits / 8
-    local frames = math.floor(pcm.size / (bytes * format.channels))
-    local count = frames * format.channels
-    local out = ffi.new('int16_t[?]', math.max(count, 1))
-    local start = pcm.start
-    local function sampleAt(i)
-        local at = start + i * bytes
-        if format.tag == 3 then
-            local raw = data:sub(at, at + bytes - 1)
-            local value = ffi.new(bytes == 8 and 'double[1]' or 'float[1]')
-            ffi.copy(value, raw, bytes)
-            return math.max(-1, math.min(1, value[0])) * 32767
-        elseif format.bits == 8 then
-            return (data:byte(at) - 128) * 256
-        elseif format.bits == 16 then
-            local v = le16(data, at)
-            return v >= 32768 and v - 65536 or v
-        elseif format.bits == 24 then
-            local v = data:byte(at + 1) + data:byte(at + 2) * 256 + data:byte(at + 3) * 65536
-            if v >= 8388608 then
-                v = v - 16777216
-            end
-            return v / 256
-        elseif format.bits == 32 then
-            local v = le32(data, at)
-            if v >= 2147483648 then
-                v = v - 4294967296
-            end
-            return v / 65536
-        end
-        error('Unsupported WAV bit depth: ' .. format.bits)
-    end
-    for i = 0, count - 1 do
-        out[i] = sampleAt(i)
-    end
-    return make(out, format.rate, format.bits == 8 and 8 or 16, format.channels, frames)
-end
-
--- Compressed formats, recognised by their first bytes. `decode` returns samples, channels, rate,
--- frames or nil plus a message.
-local FORMATS = {
-    {
-        name = 'Ogg Vorbis',
-        matches = function(data)
-            return data:sub(1, 4) == 'OggS' and not data:find('OpusHead', 1, true)
-        end,
-        decode = nativeLib.decodeVorbis,
-    },
-    {
-        name = 'FLAC',
-        matches = function(data)
-            return data:sub(1, 4) == 'fLaC'
-        end,
-        decode = nativeLib.decodeFlac,
-    },
-    {
-        name = 'MP3',
-        matches = function(data)
-            -- An ID3 tag, or an MPEG audio frame header (11 set sync bits).
-            local a, b = data:byte(1, 2)
-            return data:sub(1, 3) == 'ID3' or (a == 0xFF and b ~= nil and b >= 0xE0)
-        end,
-        decode = nativeLib.decodeMp3,
-    },
-}
-
-local function decodeCompressed(data)
-    if data:sub(1, 4) == 'OggS' and data:find('OpusHead', 1, true) then
-        return nil, 'Ogg Opus is not supported: use Ogg Vorbis, MP3, FLAC or WAV'
-    end
-    for _, format in ipairs(FORMATS) do
-        if format.matches(data) then
-            local samples, channels, rate, frames = format.decode(data)
-            if not samples then
-                return nil, channels or ('Could not decode ' .. format.name .. ' data')
-            end
-            return make(samples, rate, 16, channels, frames)
-        end
-    end
-    return nil
-end
-
-local function sourceString(source)
+-- `level` is the error level of a missing file, counted from this function's caller.
+local function sourceString(source, level)
     if type(source) == 'string' and #source < 1024 and not source:find('\0', 1, true) then
         local content = require('source.katsa.core.files.filesystem').read(source)
         if not content then
-            error('Could not open file ' .. source .. '. Does not exist.', 3)
+            error('Could not open file ' .. source .. '. Does not exist.', level + 1)
         end
         return content
     end
@@ -163,19 +45,66 @@ function Sound.newSoundData(a, b, c, d)
         assert(frames > 0, 'Invalid sample count')
         return make(ffi.new('int16_t[?]', frames * channels), rate, bits, channels, frames)
     end
-    local data = sourceString(a)
-    local decoded, message = decodeWav(data)
-    if not decoded and not message then
-        decoded, message = decodeCompressed(data)
+    local stream = Sound.openStream(a, 2)
+    local channels, rate = stream.channels, stream.rate
+    -- The length is known for every supported format; reading in steps also covers a file whose
+    -- header claims more frames than it holds.
+    local capacity = math.max(stream.frames, 4096)
+    local buffer, frames = ffi.new('int16_t[?]', capacity * channels), 0
+    while true do
+        if frames == capacity then
+            capacity = capacity * 2
+            local grown = ffi.new('int16_t[?]', capacity * channels)
+            ffi.copy(grown, buffer, frames * channels * 2)
+            buffer = grown
+        end
+        local got = stream:read(buffer + frames * channels, capacity - frames)
+        if got == 0 then
+            break
+        end
+        frames = frames + got
     end
-    if not decoded then
-        error(
-            message
-                or 'Could not decode sound data: only Ogg Vorbis, MP3, FLAC and WAV are supported',
-            2
-        )
+    stream:close()
+    return make(buffer, rate, 16, channels, frames)
+end
+
+local Stream = {}
+Stream.__index = Stream
+
+-- Opens a sound file (path, file data or encoded string) to decode a piece at a time, for
+-- streaming: a stream with `channels` (1 or 2), `rate`, `frames` (the length), `read(int16Buffer,
+-- count)` (interleaved frames, 0 at the end), `seek(frame)` and `close()`. `level` is the error
+-- level of a missing or unreadable file, as for `error`.
+function Sound.openStream(source, level)
+    level = (level or 1) + 1
+    local data = sourceString(source, level)
+    if data:sub(1, 4) == 'OggS' and data:find('OpusHead', 1, true) then
+        error('Ogg Opus is not supported: use Ogg Vorbis, MP3, FLAC or WAV', level)
     end
-    return decoded
+    local handle, channels, rate, frames = nativeLib.audioOpen(data)
+    if not handle then
+        error(channels, level)
+    end
+    -- `data` stays referenced: the decoder reads from it.
+    return setmetatable(
+        { _data = data, _handle = handle, channels = channels, rate = rate, frames = frames },
+        Stream
+    )
+end
+
+function Stream:read(out, count)
+    return nativeLib.audioRead(self._handle, out, count)
+end
+
+function Stream:seek(frame)
+    return nativeLib.audioSeek(self._handle, frame)
+end
+
+function Stream:close()
+    if self._handle then
+        nativeLib.audioClose(self._handle)
+        self._handle, self._data = nil, nil
+    end
 end
 
 function SoundData:getSampleCount()

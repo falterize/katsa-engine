@@ -49,6 +49,6 @@ Base chain: Node3D → Node
 ## Own methods
 
 - `mount` — source/engine/nodes/render/decal3D.lua:11
-- `setAdornee` — source/engine/nodes/render/decal3D.lua:117
-- `update` — source/engine/nodes/render/decal3D.lua:85
+- `setAdornee` — source/engine/nodes/render/decal3D.lua:123
+- `update` — source/engine/nodes/render/decal3D.lua:91
 <!-- generated:end -->

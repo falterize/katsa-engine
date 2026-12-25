@@ -68,6 +68,11 @@ function FrameLoop.run()
         if katsa.update then
             katsa.update(dt)
         end
+        -- Streaming sources are fed once a frame; a program that never touched audio skips it.
+        local audio = rawget(katsa, 'audio')
+        if audio then
+            audio.update()
+        end
         local drawn = katsa.timer.getTime()
         local update = (drawn - updated) * 1000
         local draw, present, sleep = 0, 0, 0

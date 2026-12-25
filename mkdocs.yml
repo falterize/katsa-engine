@@ -146,6 +146,7 @@ nav:
       - 'Localization': manual/core-concepts/12-localization.md
       - 'Time and pausing': manual/core-concepts/13-time-and-pausing.md
       - 'Errors and debugging': manual/core-concepts/14-errors-and-debugging.md
+      - 'Screenshots and recording': manual/core-concepts/15-screenshots-and-recording.md
   - 'Guides':
     - 'Input':
       - 'Actions': manual/input/01-actions.md

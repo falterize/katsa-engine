@@ -24,6 +24,16 @@ function Layers.visible(world, node, viewer)
     return result
 end
 
+-- True when the layer group of `node` is one of the bits of `mask` (a capture's layers).
+function Layers.inMask(world, node, mask)
+    local registry = world and world.layerGroups
+    if not registry then
+        return true
+    end
+    local bit = registry.bits[registry:canonical(node.layerGroup or 'Default')]
+    return bit ~= nil and require('bit').band(bit, mask) ~= 0
+end
+
 function Layers.viewer(ui, node)
     if ui.owner then
         local world = ui._sceneWorld or ui.owner._world or ui.owner._sceneWorld

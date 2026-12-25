@@ -41,7 +41,7 @@ video.finished:connect(function() print('the intro is over') end)
 ## Форматы
 
 - **Ogg Theora с Vorbis (`.ogv`)** играет везде без установки: Windows, Linux, macOS, Android.
-- **WebM, MKV, MP4, AVI** требуют необязательный плагин `ffmpeg` (`plugins = { ffmpeg = true }`) и библиотеки FFmpeg. Плагин описан в разделе «Плагины и инструменты».
+- **WebM, MKV, MP4, AVI** требуют необязательный плагин `ffmpeg` (`plugins = { ffmpeg = true }`) и библиотеки FFmpeg. Плагин описан в разделе «Плагины и инструменты». С ним `scene:record` пишет также `.webm`, `.mp4`, `.mkv` и `.mov` ([скриншоты и запись](../core-concepts/15-screenshots-and-recording.md)).
 
 Преобразовать ролик во встроенный формат: `ffmpeg -i clip.mp4 -c:v libtheora -q:v 6 -c:a libvorbis clip.ogv`.
 

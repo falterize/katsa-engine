@@ -149,6 +149,7 @@ nav:
       - 'Локализация': manual/core-concepts/12-localization.md
       - 'Время и пауза': manual/core-concepts/13-time-and-pausing.md
       - 'Ошибки и отладка': manual/core-concepts/14-errors-and-debugging.md
+      - 'Скриншоты и запись': manual/core-concepts/15-screenshots-and-recording.md
   - 'Руководства':
     - 'Ввод':
       - 'Действия': manual/input/01-actions.md

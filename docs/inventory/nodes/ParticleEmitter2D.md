@@ -49,7 +49,7 @@ Base chain: Node2D → Node
 
 ## Own methods
 
-- `clear` — source/engine/nodes/effects/particleEmitter3D.lua:143
+- `clear` — source/engine/nodes/effects/particleEmitter3D.lua:146
 - `emissionMatrix` — source/engine/nodes/effects/particleEmitter2D.lua:79
 - `emit` — source/engine/nodes/effects/particleEmitter2D.lua:122
 - `getEffectiveOpacity` — source/engine/nodes/effects/particleEmitter2D.lua:65
@@ -57,4 +57,4 @@ Base chain: Node2D → Node
 - `getWorldMatrix` — source/engine/nodes/effects/particleEmitter2D.lua:112
 - `initialize` — source/engine/nodes/effects/particleEmitter2D.lua:36
 - `mount` — source/engine/nodes/effects/particleEmitter2D.lua:48
-- `setSeed` — source/engine/nodes/effects/particleEmitter3D.lua:152
+- `setSeed` — source/engine/nodes/effects/particleEmitter3D.lua:155

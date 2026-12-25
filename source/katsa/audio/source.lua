@@ -3,15 +3,20 @@
 local Sound = require('source.katsa.sound')
 local timer = require('source.katsa.core.system.timer')
 local State = require('source.katsa.audio.state')
+local Streaming = require('source.katsa.audio.streaming')
 local Audio = State.Audio
 local Methods = State.Methods
 
--- Creates a source from a file path, file data or sound data. kind is 'stream' (the default) or
--- 'static'; both decode the whole file now (incremental streaming is not implemented), the kind is
--- kept for getType.
+-- Creates a source from a file path, file data or sound data. kind is 'stream' (the default:
+-- the file is decoded while it plays, for music and long sounds) or 'static' (decoded once into
+-- memory, for short sounds played often). Sound data always plays from memory.
 function Audio.newSource(a, kind)
-    local data
-    if type(a) == 'table' and a.getSampleCount then
+    kind = kind or 'stream'
+    local data, firstStream
+    local streaming = kind == 'stream' and not (type(a) == 'table' and a.getSampleCount)
+    if streaming then
+        data, firstStream = Streaming.open(a, 2)
+    elseif type(a) == 'table' and a.getSampleCount then
         data = a
     else
         data = Sound.newSoundData(a)
@@ -19,15 +24,21 @@ function Audio.newSource(a, kind)
     local self = setmetatable(
         State.newVoiceFields({
             _data = data,
-            _type = kind or 'stream',
+            _type = kind,
             _offset = 0,
             _state = 'stopped',
+            _streaming = streaming,
+            _firstStream = firstStream,
         }),
         Methods
     )
     State.ensureDriver()
     State.sources[self] = true
-    State.driver.createVoice(self)
+    if streaming then
+        State.driver.createQueue(self)
+    else
+        State.driver.createVoice(self)
+    end
     return self
 end
 
@@ -42,26 +53,51 @@ local function currentOffset(self)
         if self._looping and duration > 0 then
             return elapsed % duration
         end
+        -- The device runs a little behind the timer: its tail still plays.
+        if State.driver.isPlaying(self) then
+            return duration
+        end
         self._state, self._offset = 'stopped', 0
         State.playing[self] = nil
         State.driver.stop(self)
+        if self._streaming then
+            Streaming.restart(self)
+        end
         return 0
     end
     return elapsed
+end
+
+-- Lets go of the sources that ended (their state updates when read).
+local function releaseEnded()
+    for source in pairs(State.playing) do
+        currentOffset(source)
+    end
+end
+
+-- Once a frame (the frame loop calls it): lets go of the sources that ended and keeps the
+-- streaming sources fed.
+function Audio.update()
+    releaseEnded()
+    Streaming.update()
 end
 
 function Methods:play()
     if self._state == 'playing' then
         return true
     end
-    -- Let go of the sources that ended since the last play (their state updates when read).
-    for source in pairs(State.playing) do
-        currentOffset(source)
-    end
+    releaseEnded()
     State.playing[self] = true
     self._startOffset = self._state == 'paused' and self._offset or 0
     self._startedAt = timer.getTime()
+    local resuming = self._state == 'paused'
     self._state = 'playing'
+    if self._streaming then
+        if not resuming then
+            Streaming.restart(self)
+        end
+        Streaming.feed(self, false)
+    end
     State.driver.play(self)
     return true
 end
@@ -70,6 +106,9 @@ function Methods:stop()
     self._state, self._offset = 'stopped', 0
     State.playing[self] = nil
     State.driver.stop(self)
+    if self._streaming then
+        Streaming.restart(self)
+    end
 end
 
 function Methods:pause()
@@ -115,7 +154,14 @@ function Methods:seek(offset, unit)
     if self._state == 'playing' then
         self._startOffset, self._startedAt = offset, timer.getTime()
     end
-    State.driver.seek(self, offset)
+    if self._streaming then
+        Streaming.restart(self)
+        if self._state == 'playing' then
+            Streaming.feed(self, true)
+        end
+    else
+        State.driver.seek(self, offset)
+    end
 end
 
 function Methods:tell(unit)
@@ -292,7 +338,7 @@ function Methods:getActiveEffects()
 end
 
 function Methods:clone()
-    local copy = Audio.newSource(self._data, self._type)
+    local copy = Audio.newSource(self._streaming and self._data._encoded or self._data, self._type)
     copy._looping, copy._volume, copy._pitch = self._looping, self._volume, self._pitch
     copy._position = { unpack(self._position) }
     copy._velocity = { unpack(self._velocity) }
@@ -310,6 +356,7 @@ end
 
 function Methods:release()
     State.driver.destroyVoice(self)
+    Streaming.close(self)
     self._state = 'stopped'
     State.playing[self] = nil
     return true

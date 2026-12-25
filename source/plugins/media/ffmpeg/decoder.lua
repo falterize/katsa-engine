@@ -8,7 +8,8 @@
 --   decoder:seek(seconds)
 --   decoder:close()
 --
--- `readFrame` fills `rgbaPointer` (width * height * 4 bytes) with the next video frame and returns
+-- `readFrame` fills `rgbaPointer` (width * height * 4 bytes, plus the engine's Decoder.PADDING:
+-- swscale writes whole SIMD blocks, up to 32 bytes past the last row) with the next video frame and returns
 -- its time in seconds, or nil at the end of the file. Audio decoded on the way goes to the callback
 -- (pcm is a Lua string of `frames` interleaved int16 frames, `channels` per frame).
 local ffi = require('ffi')

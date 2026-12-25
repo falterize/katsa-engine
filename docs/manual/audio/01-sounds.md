@@ -20,7 +20,7 @@ local click = world:create('Sound', {
 click:play()
 ```
 
-`source` is a path in the usual forms (`scene://audio/jump.wav`, `shared://...`). Formats are the ones the platform decodes: wav, ogg and mp3. A missing file is an error with the path; no silent substitute is made. Stopping a sound releases its voice and `play()` loads it again; data of short sounds is cached for the scene, and every playback is a new voice, so quickly repeated effects overlap properly.
+`source` is a path in the usual forms (`scene://audio/jump.wav`, `shared://...`). Formats: WAV, Ogg Vorbis, MP3 and FLAC, the same on every platform (Ogg Opus is not read). A missing file is an error with the path; no silent substitute is made. Stopping a sound releases its voice and `play()` loads it again; data of short sounds is cached for the scene, and every playback is a new voice, so quickly repeated effects overlap properly.
 
 | Property | Meaning |
 | --- | --- |
@@ -29,7 +29,7 @@ click:play()
 | `volume` | 0 to 1 and above |
 | `playbackSpeed` | rate; also changes the pitch. Positive and finite |
 | `time`, `duration` | position in seconds (assignable) and length (read only) |
-| `stream` | not cached for the scene: the file is decoded when the sound plays and freed when it is released; use it for music and other long files. The whole file is decoded at once (there is no incremental streaming yet), so a long track still takes its decoded size in memory while it plays |
+| `stream` | decoded while it plays, a quarter of a second at a time with about a second and a half queued ahead, instead of decoded whole into memory; use it for music and other long files. Seeking, looping and pausing work as for any sound. The file's bytes stay in memory (not its decoded samples), and it is not cached for the scene |
 | `status` | `Stopped`, `Playing`, and the reason if it could not play |
 
 The methods are `play()`, `pause()`, `stop()`, `isPlaying()`, `seek(seconds)` and `tell()`. Pausing the scene keeps manually paused sounds paused when it resumes.

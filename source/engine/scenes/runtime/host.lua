@@ -21,6 +21,7 @@ local Modules = require('./modules')
 local Host = {}
 require('./sceneCamera').install(Host)
 require('./frame').install(Host)
+require('./capture').install(Host)
 
 -- A scene field that is built the first time something reads it (`scene:lazyField(key, build)`):
 -- the cost of an optional service is paid by the scenes that use it, not by every load.
@@ -241,6 +242,9 @@ function Host:draw()
         self.uiMilliseconds = (katsa.timer.getTime() - uiStamp) * 1000
     end
     profiler:finish('Screen UI', uiStamp)
+    if self._captures or self._recording then
+        self:drawCaptures()
+    end
 end
 
 -- A scene whose state has `canReuseWindowFrame()` (a static menu) lets the loop present the last
@@ -396,6 +400,9 @@ function Host:release()
     self.released = true
     self:emit('release')
     Cleanup.run({
+        function()
+            self:releaseCaptures()
+        end,
         function()
             if self.servicesEntered then
                 self.manager.services:leave(self)

@@ -1,4 +1,4 @@
--- LuaJIT binding to katsa_native (filesystem, image codecs, Vorbis, MP3, FLAC).
+-- LuaJIT binding to katsa_native (filesystem, image codecs, sound decoding, fonts).
 local ffi = require('ffi')
 local Native = require('source.katsa.core.native.native')
 
@@ -24,9 +24,12 @@ int katsa_font_glyph_index(void* font, int codepoint);
 void katsa_font_hmetrics(void* font, int codepoint, int* advance, int* lsb);
 int katsa_font_kern(void* font, int cp1, int cp2);
 uint8_t* katsa_font_bitmap(void* font, int codepoint, float scale, int* w, int* h, int* xoff, int* yoff);
-int16_t* katsa_vorbis_decode(const uint8_t* data, int size, int* channels, int* rate, int* frames);
-int16_t* katsa_mp3_decode(const uint8_t* data, int size, int* channels, int* rate, int* frames);
-int16_t* katsa_flac_decode(const uint8_t* data, int size, int* channels, int* rate, int* frames);
+typedef struct KatsaAudio KatsaAudio;
+KatsaAudio* katsa_audio_open(const uint8_t* data, int size, int* format, int* channels, int* rate,
+    int64_t* frames);
+int katsa_audio_read(KatsaAudio* audio, int16_t* out, int count);
+int katsa_audio_seek(KatsaAudio* audio, int64_t frame);
+void katsa_audio_close(KatsaAudio* audio);
 ]])
 
 local Lib = {}
@@ -142,38 +145,45 @@ function Lib.encodePng(buffer, width, height)
     return text
 end
 
--- Audio decoders: each returns interleaved int16 samples (buffer), channels, sample rate and frame
--- count, or nil plus a message. A katsa_native built before MP3/FLAC existed lacks the symbol.
-local function decodeAudio(symbol, label, data)
-    local library = lib()
-    local ok, decoder = pcall(function()
-        return library[symbol]
-    end)
-    if not ok then
-        return nil, label .. ' decoding needs a newer katsa_native: rebuild the native libraries'
+-- Sound decoding (Ogg Vorbis, MP3, FLAC, WAV) ---------------------------------------------------
+
+local AUDIO_FORMATS = { 'Ogg Vorbis', 'MP3', 'FLAC', 'WAV' }
+local audioInts = ffi.new('int[3]')
+local audioFrames = ffi.new('int64_t[1]')
+
+-- Opens a pull decoder over `data` (a string the caller keeps alive while the decoder lives).
+-- Returns the handle (closed on garbage collection), channels (1 or 2), sample rate and length in
+-- frames (-1 when unknown); or nil plus a message.
+function Lib.audioOpen(data)
+    local handle =
+        lib().katsa_audio_open(data, #data, audioInts, audioInts + 1, audioInts + 2, audioFrames)
+    if handle == nil then
+        local format = AUDIO_FORMATS[audioInts[0]]
+        return nil,
+            format and ('Invalid ' .. format .. ' data')
+                or 'Could not decode sound data: only Ogg Vorbis, MP3, FLAC and WAV are supported'
     end
-    local channels, rate, frames = ffi.new('int[1]'), ffi.new('int[1]'), ffi.new('int[1]')
-    local pointer = decoder(data, #data, channels, rate, frames)
-    if pointer == nil then
-        return nil, 'Invalid ' .. label .. ' data'
-    end
-    local count = frames[0] * channels[0]
-    local buffer = ffi.new('int16_t[?]', math.max(count, 1))
-    ffi.copy(buffer, pointer, count * 2)
-    library.katsa_free(pointer)
-    return buffer, channels[0], rate[0], frames[0]
+    return ffi.gc(handle, lib().katsa_audio_close),
+        audioInts[1],
+        audioInts[2],
+        tonumber(audioFrames[0])
 end
 
-function Lib.decodeVorbis(data)
-    return decodeAudio('katsa_vorbis_decode', 'Ogg Vorbis', data)
+-- Decodes up to `count` frames into the int16 buffer `out`; returns the frames written (0 at
+-- the end).
+function Lib.audioRead(handle, out, count)
+    return lib().katsa_audio_read(handle, out, count)
 end
 
-function Lib.decodeMp3(data)
-    return decodeAudio('katsa_mp3_decode', 'MP3', data)
+-- Moves the decoder to `frame`; returns true on success.
+function Lib.audioSeek(handle, frame)
+    return lib().katsa_audio_seek(handle, frame) ~= 0
 end
 
-function Lib.decodeFlac(data)
-    return decodeAudio('katsa_flac_decode', 'FLAC', data)
+-- Frees the decoder now instead of on garbage collection.
+function Lib.audioClose(handle)
+    ffi.gc(handle, nil)
+    lib().katsa_audio_close(handle)
 end
 
 -- Fonts -----------------------------------------------------------------------------------------

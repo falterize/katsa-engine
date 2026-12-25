@@ -37,4 +37,4 @@ For physics problems turn on `world:find('Environment').debug.physics.enabled = 
 - `KATSA_SMOKE_FRAMES=300` runs more frames, and `KATSA_SMOKE_SHOT=shot.png` saves the last frame as an image into the save folder: a quick way to look at a game on a machine with no display.
 - Run it on every platform you ship to: the engine's tests run on software OpenGL, so only a device shows the real speed and look.
 
-You have now seen the core of Katsa. The next sections explain one area each.
+**Next:** [Screenshots and recording](15-screenshots-and-recording.md).

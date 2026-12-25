@@ -65,13 +65,13 @@ world:create('ParticleEmitter3D', { position = { 0, 1, 0 } })
 
 ## Собственные методы
 
-- `clear` — source/engine/nodes/effects/particleEmitter3D.lua:143
-- `emissionMatrix` — source/engine/nodes/effects/particleEmitter3D.lua:110
-- `emit` — source/engine/nodes/effects/particleEmitter3D.lua:137
-- `getRenderWorldMatrix` — source/engine/nodes/effects/particleEmitter3D.lua:132
-- `getWorldMatrix` — source/engine/nodes/effects/particleEmitter3D.lua:127
+- `clear` — source/engine/nodes/effects/particleEmitter3D.lua:146
+- `emissionMatrix` — source/engine/nodes/effects/particleEmitter3D.lua:113
+- `emit` — source/engine/nodes/effects/particleEmitter3D.lua:140
+- `getRenderWorldMatrix` — source/engine/nodes/effects/particleEmitter3D.lua:135
+- `getWorldMatrix` — source/engine/nodes/effects/particleEmitter3D.lua:130
 - `initialize` — source/engine/nodes/effects/particleEmitter3D.lua:67
 - `mount` — source/engine/nodes/effects/particleEmitter3D.lua:84
-- `setAdornee` — source/engine/nodes/effects/particleEmitter3D.lua:104
-- `setSeed` — source/engine/nodes/effects/particleEmitter3D.lua:152
+- `setAdornee` — source/engine/nodes/effects/particleEmitter3D.lua:107
+- `setSeed` — source/engine/nodes/effects/particleEmitter3D.lua:155
 <!-- generated:end -->

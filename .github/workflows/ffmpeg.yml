@@ -1,6 +1,7 @@
 name: ffmpeg
 # Builds a small LGPL FFmpeg for Windows (x64) as ONE DLL, `ffmpeg_merged.dll`: only the decoders
-# VideoFrame needs, statically merged (avformat, avcodec, swscale, swresample, avutil), so the
+# VideoFrame needs and the VP9/Opus encoders and WebM/Matroska/MP4 muxers scene:record needs
+# (libvpx and Opus), statically merged (avformat, avcodec, swscale, swresample, avutil), so the
 # engine ships one file instead of five. By default only royalty-free formats are included
 # (VP8, VP9, AV1 through dav1d, Theora; Vorbis, Opus, FLAC, MP3): H.264, H.265, MPEG-4 and AAC are
 # patent-encumbered and are added only with the `patented` input. Run it by hand, take the `ffmpeg-merged-windows-x64`

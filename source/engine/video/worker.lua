@@ -9,7 +9,7 @@ local SharedArray = require('source.katsa.thread.sharedArray')
 Actor.manual = true
 
 local decoder, control, times, frames
-local slots, frameBytes = 0, 0
+local slots, slotBytes = 0, 0
 local epoch, atEnd = 0, false
 local lastPts = 0
 local AUDIO_AHEAD = 1.5 -- seconds of sound kept decoded beyond the last picture
@@ -37,10 +37,10 @@ Actor.on('open', function(data)
 end)
 
 Actor.on('attach', function(data)
-    slots, frameBytes = data.slots, data.frameBytes
+    slots, slotBytes = data.slots, data.slotBytes
     control = SharedArray.attach(data.control, 'int32_t', 4)
     times = SharedArray.attach(data.times, 'double', slots)
-    frames = SharedArray.attach(data.frames, 'uint8_t', slots * frameBytes)
+    frames = SharedArray.attach(data.frames, 'uint8_t', slots * slotBytes)
     return true
 end)
 
@@ -61,7 +61,7 @@ while not Actor.stopped() do
         local written = control:load(0)
         if written - control:load(1) < slots then
             local slot = written % slots
-            local pts = decoder:readFrame(frames.data + slot * frameBytes, sendAudio)
+            local pts = decoder:readFrame(frames.data + slot * slotBytes, sendAudio)
             if pts then
                 lastPts = pts
                 times.data[slot] = pts

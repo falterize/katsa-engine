@@ -9,6 +9,7 @@ SoundData and decoders (Ogg Vorbis via stb_vorbis, MP3 via dr_mp3, FLAC via dr_f
 | Function | Description |
 | --- | --- |
 | `katsa.sound.newSoundData(a, b, c, d)` | Creates sound data: newSoundData(frames [, rate [, bits [, channels]]]) a silent buffer (44100 Hz, 16 bit, mono by default), or newSoundData(file) decoded from a sound file. |
+| `katsa.sound.openStream(source, level)` | Opens a sound file (path, file data or encoded string) to decode a piece at a time, for streaming: a stream with `channels` (1 or 2), `rate`, `frames` (the length), `read(int16Buffer, count)` (interleaved frames, 0 at the end), `seek(frame)` and `close()`. `level` is the error level of a missing or unreadable file, as for `error`. |
 
 ## SoundData
 

@@ -27,14 +27,16 @@ void Listener::PostSolve(b2Contact* contact, const b2ContactImpulse* impulse) {
     if (!postSolve) {
         return;
     }
-    // Box2D 2.3 manifolds have at most two points; pass both slots, `count` says how many are real.
-    float impulses[4] = {
-        impulse->normalImpulses[0],
-        impulse->tangentImpulses[0],
-        impulse->normalImpulses[1],
-        impulse->tangentImpulses[1],
-    };
-    postSolve(user, contact, impulses, contact->GetManifold()->pointCount);
+    // Box2D 2.3 manifolds have at most two points; `count` says how many are real. Slots past it
+    // are zero: Box2D leaves them uninitialized, and a garbage float read from Lua can be a NaN
+    // that LuaJIT mistakes for an object reference.
+    int count = impulse->count;
+    float impulses[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
+    for (int i = 0; i < count && i < 2; i++) {
+        impulses[i * 2] = impulse->normalImpulses[i];
+        impulses[i * 2 + 1] = impulse->tangentImpulses[i];
+    }
+    postSolve(user, contact, impulses, count);
 }
 
 bool Listener::ShouldCollide(b2Fixture* a, b2Fixture* b) {

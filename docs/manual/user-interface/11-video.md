@@ -41,7 +41,7 @@ A video that cannot be opened draws the checker and logs the reason; it never th
 ## Formats
 
 - **Ogg Theora with Vorbis (`.ogv`)** plays everywhere with nothing to install: Windows, Linux, macOS, Android.
-- **WebM, MKV, MP4, AVI** need the optional `ffmpeg` plugin (`plugins = { ffmpeg = true }`) and the FFmpeg libraries. The plugin is covered in the Plugins and tools section.
+- **WebM, MKV, MP4, AVI** need the optional `ffmpeg` plugin (`plugins = { ffmpeg = true }`) and the FFmpeg libraries. The plugin is covered in the Plugins and tools section. With it `scene:record` also writes `.webm`, `.mp4`, `.mkv` and `.mov` ([screenshots and recording](../core-concepts/15-screenshots-and-recording.md)).
 
 To convert a clip to the built-in format: `ffmpeg -i clip.mp4 -c:v libtheora -q:v 6 -c:a libvorbis clip.ogv`.
 

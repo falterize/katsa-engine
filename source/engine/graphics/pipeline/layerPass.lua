@@ -13,7 +13,8 @@ local SceneTextures = require('./sceneTextures')
 local LayerPass = {}
 
 -- The bit mask of `names` (a comma separated string or a table), or nil for none.
-function LayerPass.mask(world, names)
+-- `what` names the setting in the error for an unknown group.
+function LayerPass.mask(world, names, what)
     if type(names) == 'string' then
         local list = {}
         for name in names:gmatch('[^,%s]+') do
@@ -28,7 +29,10 @@ function LayerPass.mask(world, names)
     local mask = 0
     for _, name in ipairs(names) do
         local group = registry:canonical(name)
-        assert(registry.bits[group], 'Unknown layer group in viewLayers: ' .. tostring(name))
+        assert(
+            registry.bits[group],
+            'Unknown layer group in ' .. (what or 'viewLayers') .. ': ' .. tostring(name)
+        )
         mask = bor(mask, registry.bits[group])
     end
     return mask
@@ -41,6 +45,22 @@ local function passes(ui)
         ui._layerPasses = list
     end
     return list
+end
+
+-- Draws `world` through `camera` with a renderer that is not the main one and returns its
+-- canvas. Drawing marks the world as drawn by that renderer and camera; the main renderer's
+-- frame cache and the interface still belong to the main pass, so those marks are put back.
+function LayerPass.drawAside(renderer, world, camera, time)
+    local owner, revision, shadows =
+        world._renderDependencyOwner,
+        world._renderDependencyRevision,
+        world._shadowDependencyRevision
+    local material, active = world._materialCamera, world._activeRenderer
+    local canvas = renderer:draw(world, camera, time, true)
+    world._renderDependencyOwner, world._renderDependencyRevision = owner, revision
+    world._shadowDependencyRevision = shadows
+    world._materialCamera, world._activeRenderer = material, active
+    return canvas
 end
 
 -- The colour canvas and the readable depth of the pass for `mask`, drawn from `main` (the
@@ -69,18 +89,7 @@ function LayerPass.get(ui, main, mask)
     renderer:resize(main.width, main.height)
     if pass.frame ~= main.frame then
         pass.frame = main.frame
-        local world = main.world
-        -- Drawing marks the world as drawn by this renderer and camera; the main renderer's frame
-        -- cache and the interface still belong to the main pass.
-        local owner, revision, shadows =
-            world._renderDependencyOwner,
-            world._renderDependencyRevision,
-            world._shadowDependencyRevision
-        local camera, active = world._materialCamera, world._activeRenderer
-        pass.color = renderer:draw(world, pass.proxy, main.time, true)
-        world._renderDependencyOwner, world._renderDependencyRevision = owner, revision
-        world._shadowDependencyRevision = shadows
-        world._materialCamera, world._activeRenderer = camera, active
+        pass.color = LayerPass.drawAside(renderer, main.world, pass.proxy, main.time)
     end
     return pass.color, SceneTextures.depth(renderer)
 end

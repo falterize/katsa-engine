@@ -11,7 +11,10 @@
 -- { module = '<decoder module>', library = '<module with locate()>', preload = { modules } }.
 -- `locate()` returns what the decoder needs to find its binaries, or nil and a reason.
 -- A decoder module has `open(path, options)` (options.library = what `locate` returned) and the
--- shared interface of decoders/theora.lua. A plan is plain data, so it can cross
+-- shared interface of decoders/theora.lua. `readFrame(target, sink)` may write up to
+-- Decoder.PADDING bytes past the width * height * 4 of a picture (FFmpeg's scaler finishes a row
+-- with whole SIMD blocks), so every frame buffer has that much room after it. A plan is plain
+-- data, so it can cross
 -- into the thread. This module runs inside the thread too, whose preloaded modules have no
 -- calling file for relative requires: absolute names only.
 local Theora = require('source.engine.video.decoders.theora')
@@ -20,6 +23,9 @@ local Extensions = require('source.engine.plugins.extensions')
 local Decoder = {}
 
 local KIND = 'videoDecoder'
+
+-- Room after each frame buffer for writes past the picture (see the top of this file).
+Decoder.PADDING = 64
 
 -- Module names the decoder thread needs, as a set.
 function Decoder.modules()

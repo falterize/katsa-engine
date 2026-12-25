@@ -10,12 +10,18 @@ KB2_EXPORT void kb2_contact_fixtures(void* contact, void** out) {
 }
 
 // out: { normal.x, normal.y, point1.x, point1.y [, point2.x, point2.y] } in world coordinates.
-// Returns the number of points (0..2); `out` needs room for 6 floats.
+// Returns the number of points (0..2); `out` needs room for 6 floats. Without points the normal
+// is 0, 0: Box2D leaves the world manifold uninitialized then, and garbage floats read as NaNs
+// with a payload that LuaJIT can mistake for an object reference (it corrupted the heap).
 KB2_EXPORT int kb2_contact_world_manifold(void* contact, float* out) {
     b2Contact* c = asContact(contact);
+    int count = c->GetManifold()->pointCount;
+    if (count == 0) {
+        out[0] = out[1] = 0.0f;
+        return 0;
+    }
     b2WorldManifold manifold;
     c->GetWorldManifold(&manifold);
-    int count = c->GetManifold()->pointCount;
     writeVec(out, manifold.normal);
     for (int i = 0; i < count; i++) {
         writeVec(out + 2 + i * 2, manifold.points[i]);

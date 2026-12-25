@@ -158,7 +158,7 @@ NO COMMENT
 
 ## `run`
 
-Source: source/engine/core/loop/frameLoop.lua:10
+Source: source/engine/core/loop/frameLoop.lua:13
 
     function FrameLoop.run()
 

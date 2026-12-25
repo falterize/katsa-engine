@@ -14,7 +14,7 @@ Libraries (all of them when none is named):
     katsa_box2d    Box2D bridge (native/source/box2d/*.cpp + vendor/box2d)
     katsa_net      ENet bridge (native/source/net/*.c + vendor/enet)
     katsa_threads  OS threads, message queues and shared memory for actors (native/source/threads/*.c)
-    katsa_video    built-in Ogg Theora/Vorbis video decoder (native/source/video/*.c + vendor/ogg, theora, vorbis)
+    katsa_video    built-in Ogg Theora/Vorbis video decoder and encoder (native/source/video/*.c + vendor/ogg, theora, vorbis)
     host           the katsa executable (native/source/host/*.c); built only when named or when
                    LUAJIT_PREFIX (linux, macos) / LUAJIT_WIN_LIB (windows) is set
 
@@ -41,17 +41,20 @@ LUAJIT = os.environ.get('LUAJIT_PREFIX', '/usr/local')
 
 # Source lists and flags per library -------------------------------------------------------------
 
-# Ogg Theora/Vorbis video (native/source/video/video.c, its own library katsa_video): libogg, libtheora (decoder) and libvorbis.
+# Ogg Theora/Vorbis video (native/source/video/*.c, its own library katsa_video): libogg, libtheora
+# (decoder and encoder) and libvorbis with libvorbisenc.
 OGV = [VENDOR / 'ogg', VENDOR / 'theora', VENDOR / 'vorbis']
 OGV_SOURCES = (
     [VENDOR / 'ogg' / 'src' / 'bitwise.c', VENDOR / 'ogg' / 'src' / 'framing.c']
     + [VENDOR / 'theora' / 'lib' / name for name in (
         'bitpack.c', 'decinfo.c', 'decode.c', 'dequant.c', 'fragment.c', 'huffdec.c', 'idct.c',
-        'info.c', 'internal.c', 'quant.c', 'state.c')]
+        'info.c', 'internal.c', 'quant.c', 'state.c',
+        'analyze.c', 'encfrag.c', 'encinfo.c', 'encode.c', 'enquant.c', 'fdct.c', 'huffenc.c',
+        'mathops.c', 'mcenc.c', 'rate.c', 'tokenize.c')]
     + [VENDOR / 'vorbis' / 'lib' / name for name in (
         'analysis.c', 'bitrate.c', 'block.c', 'codebook.c', 'envelope.c', 'floor0.c', 'floor1.c',
         'info.c', 'lookup.c', 'lpc.c', 'lsp.c', 'mapping0.c', 'mdct.c', 'psy.c', 'registry.c',
-        'res0.c', 'sharedbook.c', 'smallft.c', 'synthesis.c', 'window.c')]
+        'res0.c', 'sharedbook.c', 'smallft.c', 'synthesis.c', 'vorbisenc.c', 'window.c')]
 )
 OGV_FLAGS = ['-I' + str(root / 'include') for root in OGV] + [
     '-I' + str(VENDOR / 'vorbis' / 'lib'), '-I' + str(VENDOR / 'theora' / 'lib'),
@@ -281,7 +284,7 @@ TARGETS = ['linux', 'windows', 'macos', 'android']
 # `build.py windows font.c` builds katsa_native. File names shared by several libraries are
 # left out on purpose.
 FILE_LIBRARIES = {
-    'katsa_native': ('native', 'core', 'filesystem', 'audio', 'font'),
+    'katsa_native': ('native', 'core', 'filesystem', 'audio', 'audioFormats', 'audioStream', 'font'),
     'katsa_video': ('video',),
     'katsa_box2d': ('box2d', 'bridge', 'world', 'body', 'shape', 'fixture', 'contact', 'joint'),
     'katsa_net': ('net', 'lan'),

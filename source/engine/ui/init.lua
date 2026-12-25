@@ -55,10 +55,15 @@ function UI:invalidatePaint()
     end
 end
 
--- Returns true when the layer group of the node is visible to the viewer of this UI.
+-- Returns true when the layer group of the node is visible to the viewer of this UI. While a
+-- capture draws the UI (scene:capture, scene:record), `captureMask` keeps only its layers.
 function UI:layerVisible(node)
     local Layers = require('source.engine.world.rendering.visibilityLayers')
     local world = self._sceneWorld or self.owner and (self.owner._world or self.owner._sceneWorld)
+    local mask = self.captureMask
+    if mask and not Layers.inMask(world, node, mask) then
+        return false
+    end
     return Layers.visible(world, node, Layers.viewer(self, node))
 end
 

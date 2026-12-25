@@ -28,7 +28,7 @@ NO COMMENT
 
 ## `addObject`
 
-Source: source/engine/world/objects.lua:30
+Source: source/engine/world/objects.lua:32
 
     function World3D:addObject(o)
 
@@ -215,7 +215,7 @@ NO COMMENT
 
 ## `updateAppearance`
 
-Source: source/engine/world/objects.lua:98
+Source: source/engine/world/objects.lua:102
 
     function World3D:updateAppearance(o)
 
@@ -239,7 +239,7 @@ NO COMMENT
 
 ## `updateObject`
 
-Source: source/engine/world/objects.lua:120
+Source: source/engine/world/objects.lua:124
 
     function World3D:updateObject(o, renderPose, geometryOnly)
 

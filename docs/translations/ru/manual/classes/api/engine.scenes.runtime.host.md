@@ -19,7 +19,7 @@ waits, and the scene decides what else to skip with `scene.focused`.
 
 ## `canReuseWindowFrame`
 
-Source: source/engine/scenes/runtime/host.lua:247
+Source: source/engine/scenes/runtime/host.lua:253
 
     function Host:canReuseWindowFrame()
 
@@ -27,9 +27,18 @@ A scene whose state has `canReuseWindowFrame()` (a static menu) lets the loop pr
 image again while nothing changed; `_paintRevision` is the UI revision that image was drawn at.
 The Stats overlay animates by itself, so it always repaints.
 
+## `capture`
+
+Source: source/engine/scenes/runtime/capture.lua:132
+
+    local function capture(host, options)
+
+Screenshot of the next drawn frame. options: file (a PNG in the save directory) or
+done(imageData), plus layers, camera, size (see the top of this file).
+
 ## `consume`
 
-Source: source/engine/scenes/runtime/modules.lua:84
+Source: source/engine/scenes/runtime/modules.lua:85
 
     function Methods:consume(hook, ...)
 
@@ -37,7 +46,7 @@ Calls the hook until one module returns true; true when a module took the event.
 
 ## `createPhysics2D`
 
-Source: source/engine/scenes/runtime/host.lua:158
+Source: source/engine/scenes/runtime/host.lua:161
 
     function Host:createPhysics2D(options, ui)
 
@@ -45,7 +54,7 @@ NO COMMENT
 
 ## `createPhysics3D`
 
-Source: source/engine/scenes/runtime/host.lua:162
+Source: source/engine/scenes/runtime/host.lua:165
 
     function Host:createPhysics3D(options)
 
@@ -53,15 +62,23 @@ NO COMMENT
 
 ## `draw`
 
-Source: source/engine/scenes/runtime/host.lua:210
+Source: source/engine/scenes/runtime/host.lua:213
 
     function Host:draw()
 
 NO COMMENT
 
+## `drawCaptures`
+
+Source: source/engine/scenes/runtime/capture.lua:275
+
+    function Host:drawCaptures()
+
+After the scene drew its frame: pending screenshots and the recording's share.
+
 ## `emit`
 
-Source: source/engine/scenes/runtime/modules.lua:74
+Source: source/engine/scenes/runtime/modules.lua:75
 
     function Methods:emit(hook, ...)
 
@@ -69,7 +86,7 @@ Calls the hook on every module.
 
 ## `enter`
 
-Source: source/engine/scenes/runtime/host.lua:255
+Source: source/engine/scenes/runtime/host.lua:261
 
     function Host:enter()
 
@@ -77,7 +94,7 @@ NO COMMENT
 
 ## `exit`
 
-Source: source/engine/scenes/runtime/host.lua:383
+Source: source/engine/scenes/runtime/host.lua:389
 
     function Host:exit()
 
@@ -85,7 +102,7 @@ Leaving the scene: modules close their panels, input and audio stop, application
 
 ## `gamepadpressed`
 
-Source: source/engine/scenes/runtime/host.lua:339
+Source: source/engine/scenes/runtime/host.lua:345
 
     function Host:gamepadpressed(pad, button)
 
@@ -93,15 +110,23 @@ NO COMMENT
 
 ## `gamepadreleased`
 
-Source: source/engine/scenes/runtime/host.lua:345
+Source: source/engine/scenes/runtime/host.lua:351
 
     function Host:gamepadreleased(pad, button)
 
 NO COMMENT
 
+## `getRecording`
+
+Source: source/engine/scenes/runtime/capture.lua:270
+
+    function Host:getRecording()
+
+The recording in progress, or nil.
+
 ## `keypressed`
 
-Source: source/engine/scenes/runtime/host.lua:305
+Source: source/engine/scenes/runtime/host.lua:311
 
     function Host:keypressed(key)
 
@@ -109,7 +134,7 @@ NO COMMENT
 
 ## `keyreleased`
 
-Source: source/engine/scenes/runtime/host.lua:329
+Source: source/engine/scenes/runtime/host.lua:335
 
     function Host:keyreleased(key)
 
@@ -117,7 +142,7 @@ NO COMMENT
 
 ## `lazyField`
 
-Source: source/engine/scenes/runtime/host.lua:41
+Source: source/engine/scenes/runtime/host.lua:42
 
     function Host:lazyField(key, build)
 
@@ -125,7 +150,7 @@ NO COMMENT
 
 ## `load`
 
-Source: source/engine/scenes/runtime/host.lua:78
+Source: source/engine/scenes/runtime/host.lua:79
 
     function Host:load()
 
@@ -135,7 +160,7 @@ the world before the scene's create script ran.
 
 ## `module`
 
-Source: source/engine/scenes/runtime/modules.lua:47
+Source: source/engine/scenes/runtime/modules.lua:48
 
     function Methods:module(name)
 
@@ -143,7 +168,7 @@ The installed module with this name, or nil when it is not installed.
 
 ## `mousebutton`
 
-Source: source/engine/scenes/runtime/host.lua:334
+Source: source/engine/scenes/runtime/host.lua:340
 
     function Host:mousebutton(button, down)
 
@@ -151,7 +176,7 @@ NO COMMENT
 
 ## `new`
 
-Source: source/engine/scenes/runtime/host.lua:57
+Source: source/engine/scenes/runtime/host.lua:58
 
     function Host.new(manager, package, options)
 
@@ -159,7 +184,7 @@ NO COMMENT
 
 ## `onResize`
 
-Source: source/engine/scenes/runtime/modules.lua:54
+Source: source/engine/scenes/runtime/modules.lua:55
 
     function Methods:onResize(callback)
 
@@ -169,7 +194,7 @@ out earlier.
 
 ## `pause`
 
-Source: source/engine/scenes/runtime/host.lua:366
+Source: source/engine/scenes/runtime/host.lua:372
 
     function Host:pause()
 
@@ -177,7 +202,7 @@ NO COMMENT
 
 ## `pointercancelled`
 
-Source: source/engine/scenes/runtime/host.lua:300
+Source: source/engine/scenes/runtime/host.lua:306
 
     function Host:pointercancelled(id)
 
@@ -185,7 +210,7 @@ NO COMMENT
 
 ## `pointermoved`
 
-Source: source/engine/scenes/runtime/host.lua:286
+Source: source/engine/scenes/runtime/host.lua:292
 
     function Host:pointermoved(id, x, y, dx, dy)
 
@@ -193,7 +218,7 @@ NO COMMENT
 
 ## `pointerpressed`
 
-Source: source/engine/scenes/runtime/host.lua:278
+Source: source/engine/scenes/runtime/host.lua:284
 
     function Host:pointerpressed(id, x, y)
 
@@ -201,7 +226,7 @@ NO COMMENT
 
 ## `pointerreleased`
 
-Source: source/engine/scenes/runtime/host.lua:294
+Source: source/engine/scenes/runtime/host.lua:300
 
     function Host:pointerreleased(id, x, y)
 
@@ -209,7 +234,7 @@ NO COMMENT
 
 ## `preparePresentation`
 
-Source: source/engine/scenes/runtime/host.lua:151
+Source: source/engine/scenes/runtime/host.lua:154
 
     function Host:preparePresentation()
 
@@ -217,17 +242,35 @@ Announces that the scene's content is built so modules can attach their UI ('pre
 The host does it after `create`; a scene whose private UI must come first calls it from `create`
 itself. Only the first call counts.
 
+## `record`
+
+Source: source/engine/scenes/runtime/capture.lua:155
+
+    local function record(host, options)
+
+Starts a recording. options: file (required; its extension picks the format), fps (30),
+quality (0..1, 0.75), bitrate (bits per second, instead of quality), audio (true or
+{ volume, rate, channels }), layers, camera, size, done(ok, message) when the file is written.
+
 ## `release`
 
-Source: source/engine/scenes/runtime/host.lua:390
+Source: source/engine/scenes/runtime/host.lua:396
 
     function Host:release()
 
 NO COMMENT
 
+## `releaseCaptures`
+
+Source: source/engine/scenes/runtime/capture.lua:289
+
+    function Host:releaseCaptures()
+
+Scene release: a recording still running is written out, capture objects are freed.
+
 ## `resize`
 
-Source: source/engine/scenes/runtime/host.lua:261
+Source: source/engine/scenes/runtime/host.lua:267
 
     function Host:resize(width, height)
 
@@ -235,7 +278,7 @@ NO COMMENT
 
 ## `resume`
 
-Source: source/engine/scenes/runtime/host.lua:372
+Source: source/engine/scenes/runtime/host.lua:378
 
     function Host:resume()
 
@@ -243,7 +286,7 @@ NO COMMENT
 
 ## `suspend`
 
-Source: source/engine/scenes/runtime/host.lua:378
+Source: source/engine/scenes/runtime/host.lua:384
 
     function Host:suspend()
 
@@ -251,7 +294,7 @@ The scene is frozen under a key (manager:freeze): its services pause until it is
 
 ## `textinput`
 
-Source: source/engine/scenes/runtime/host.lua:323
+Source: source/engine/scenes/runtime/host.lua:329
 
     function Host:textinput(text)
 
@@ -259,7 +302,7 @@ NO COMMENT
 
 ## `update`
 
-Source: source/engine/scenes/runtime/host.lua:175
+Source: source/engine/scenes/runtime/host.lua:178
 
     function Host:update(dt, realDt)
 
@@ -277,7 +320,7 @@ own World2D (scrolling, video) and the UI of billboards, which has no scene to s
 
 ## `wheelmoved`
 
-Source: source/engine/scenes/runtime/host.lua:349
+Source: source/engine/scenes/runtime/host.lua:355
 
     function Host:wheelmoved(x, y)
 

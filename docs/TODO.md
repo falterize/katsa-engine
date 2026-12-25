@@ -84,7 +84,6 @@ Cross-cutting work that unlocks several rows:
   6. **Windows and input**: one canvas, so extra `Window` nodes (and the window functions: borderless, opacity, position) have no meaning; they must report that plainly (`warn`) instead of failing. Fullscreen and the pointer lock use the browser API. The main-loop must yield to the browser (`emscripten_set_main_loop`).
   7. **Cost**: the module is large (several MB), so a lean build profile (no ImGui tools, no FFmpeg plugin) and streaming load matter.
   Alternative to compare first: run the unmodified desktop build on a server and stream it (no port, but latency and hosting cost). A first prototype to prove the path: SDL2 + Lua + `katsa.graphics` clearing and drawing one mesh in a browser, then the dev host, then a scene. Say plainly what only a real browser can confirm (WebGL limits, audio unlock, memory).
-- **Audio streaming**: `newSource(path, 'stream')` and `Sound.stream` decode the whole file at once (they only skip the scene cache). Real streaming needs incremental decoders in the native library (stb_vorbis pull API, dr_mp3/dr_flac frame reads) feeding an OpenAL buffer queue like `audio/stream.lua`, with seek and looping.
 - **AnimationTree**: a Godot-style graph canvas does not exist.
 - **Models**: possible follow-ups `-convcol`, `-trigger`, per-mesh import settings.
 - **Packager**: fused `--test-*` flags without an explicit game path are not picked up by the registry (`katsa Game --test-v108.5` works); investigate if it matters.

@@ -26,7 +26,9 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 - Touch is the primary pointer; `pointerId` tells fingers apart. Mouse-style dragging in scroll frames is off by default; touch always swipes ([Scrolling](../user-interface/07-scrolling.md)).
 - The joystick relocates away from scene UI; keep runner touch actions reachable. Hide free-camera controls when there is no 3D camera.
 - Three fingers on the screen open the console.
-- `ffmpeg` video is not available; use formats the platform decodes.
+- `ffmpeg` video is not available; use Ogg Theora `.ogv`, which plays and records on the built-in codec.
+- A perf line is logged every few seconds (frame time, draw calls, `jit: ... cache flushes N`); read it with `adb logcat`. Many flushes mean the JIT keeps throwing compiled code away. `KATSA_PERFLOG=profile` adds sampling profiles of slow scenes; stopping a profile flushes every trace, so it is off by default.
+- `android/prepare.py` pins LuaJIT to a commit and rebuilds it when the pin changes.
 
 !!! info "Real hardware"
     The Android package and the macOS build are not yet verified on real hardware in the project's own tests. Treat first runs as tests and report problems with the log from the console.

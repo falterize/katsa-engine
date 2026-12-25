@@ -9,6 +9,7 @@ SoundData и декодеры (Ogg Vorbis через stb_vorbis, MP3 через 
 | Функция | Описание |
 | --- | --- |
 | `katsa.sound.newSoundData(a, b, c, d)` | Создаёт звуковые данные: newSoundData(frames [, rate [, bits [, channels]]]) — тихий буфер (по умолчанию 44100 Гц, 16 бит, моно) или newSoundData(file) — декодированный из звукового файла. |
+| `katsa.sound.openStream(source, level)` | Открывает звуковой файл (путь, данные файла или закодированную строку) для декодирования по частям, для потокового звука: поток с `channels` (1 или 2), `rate`, `frames` (длина), `read(int16Buffer, count)` (чередующиеся кадры, 0 в конце), `seek(frame)` и `close()`. `level` — уровень ошибки для отсутствующего или нечитаемого файла, как у `error`. |
 
 ## SoundData
 

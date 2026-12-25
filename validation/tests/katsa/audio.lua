@@ -16,6 +16,19 @@ return function(T)
     source:stop()
     T.check(source:isStopped(), 'stop')
 
+    -- A sound that ended leaves the playing set on the next update, whoever plays next.
+    local short = Audio.newSource(Sound.newSoundData(44, 44100, 16, 1), 'static')
+    short:play()
+    local timer = require('source.katsa.core.system.timer')
+    local wait = timer.getTime() + 0.01
+    while timer.getTime() < wait do
+    end
+    Audio.update()
+    T.check(
+        Audio.getActiveSourceCount() == 0 and short:isStopped(),
+        'Audio.update lets go of a source that ended'
+    )
+
     source:setPosition(1, 2, 3)
     local x, y, z = source:getPosition()
     T.check(x == 1 and y == 2 and z == 3, 'source position')

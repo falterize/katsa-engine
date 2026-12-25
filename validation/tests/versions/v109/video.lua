@@ -85,39 +85,34 @@ function Module.extensions(self)
     self:check(#Extensions.list('unknownKind') == 0, 'An unknown kind lists nothing')
 end
 
--- A queue source that ran dry (OpenAL leaves it STOPPED) plays again when more audio is queued.
+-- A queue source that ran dry (OpenAL leaves it stopped) is restarted by the next audio only
+-- while it is meant to run: the queue asks the driver to start it (`start`) unless it is paused.
 function Module.underrun(self)
-    local plays, state = 0, 4116 -- AL_STOPPED
-    local lib = setmetatable({}, {
-        __index = function()
-            return function() end
+    local Audio = katsa.audio
+    local previous = Audio.getDriver()
+    local starts = {}
+    local driver = setmetatable({
+        queue = function(_, _, _, _, _, start)
+            starts[#starts + 1] = start
         end,
-    })
-    lib.alGetSourcei = function(_, parameter, out)
-        out[0] = parameter == 0x1010 and state or 0 -- AL_SOURCE_STATE
-    end
-    lib.alSourcePlay = function()
-        plays = plays + 1
-    end
-    local source = setmetatable({
-        lib = lib,
-        id = 1,
-        rate = 8000,
-        channels = 1,
-        free = { 7 },
-        sizes = {},
-        played = 0,
-        autoplay = false,
-    }, require('source.katsa.audio.stream').Queue)
+    }, { __index = require('source.katsa.audio.nullDriver') })
+    Audio.setDriver(driver)
+    local source = Audio.newQueueSource(8000, 1)
+    source.autoplay = false
     local pcm = require('ffi').new('int16_t[4]')
     source:queue(pcm, 4)
-    self:check(plays == 0, 'A paused queue source stays silent when audio is queued')
     source:resume()
     source:queue(pcm, 4)
-    self:check(plays == 2, 'A resumed queue source that ran dry is played again by the next audio')
     source:pause()
     source:queue(pcm, 4)
-    self:check(plays == 2, 'A paused queue source is not restarted by queued audio')
+    source:release()
+    Audio.setDriver(previous)
+    self:check(starts[1] == false, 'A paused queue source stays silent when audio is queued')
+    self:check(
+        starts[2] == true,
+        'A resumed queue source that ran dry is played again by the next audio'
+    )
+    self:check(starts[3] == false, 'A paused queue source is not restarted by queued audio')
 end
 
 -- The per-frame window size cache is kept per window: pointing platform calls at an extra window
@@ -179,8 +174,11 @@ function Module.audioAhead(self)
         first = first or time
         frames = frames + count
     end
-    local pts =
-        decoder:readFrame(require('ffi').new('uint8_t[?]', decoder.width * decoder.height * 4), nil)
+    local PADDING = require('source.engine.video.decoder').PADDING
+    local pts = decoder:readFrame(
+        require('ffi').new('uint8_t[?]', decoder.width * decoder.height * 4 + PADDING),
+        nil
+    )
     decoder:feedAudio(sink, pts + 1.5)
     self:check(
         frames / decoder.sampleRate >= math.min(1.5, decoder.duration),
@@ -249,10 +247,81 @@ function Module.run(self)
     else
         print('SKIP WebM video: ' .. tostring(plugin.reason()))
     end
+    Module.ffmpegRecording(self, plugin)
     world:release()
     Module.node(self)
     Module.sound(self)
     Module.failed(self)
+end
+
+-- With the plugin active, scene:record writes .webm, .mp4, .mkv and .mov through FFmpeg: every
+-- picture and the sound come back from the plugin's decoder. The width (52: rows of 208 bytes)
+-- makes swscale write past the picture; it must stay inside Decoder.PADDING (it wrote 32 bytes
+-- past the player's frame ring and the test buffers, which corrupted the heap).
+function Module.ffmpegRecording(self, plugin)
+    local Encoder = require('source.engine.video.encoder')
+    local PADDING = require('source.engine.video.decoder').PADDING
+    local w, h = 52, 30
+    self:check(
+        require('source.engine.plugins.extensions').get('videoEncoder', 'ffmpeg'),
+        'The ffmpeg plugin adds its videoEncoder extension'
+    )
+    if not plugin.available() then
+        local plan, reason = Encoder.plan('clip.webm')
+        self:check(plan == nil and reason:find('webm'), 'Without FFmpeg .webm cannot be recorded')
+        print('SKIP WebM recording: ' .. tostring(plugin.reason()))
+        return
+    end
+    local ffi = require('ffi')
+    local Decoder = require('source.plugins.media.ffmpeg.decoder')
+    katsa.filesystem.createDirectory('test-capture')
+    for _, format in ipairs({ 'webm', 'mp4', 'mkv' }) do
+        local path = katsa.filesystem.getSaveDirectory() .. '/test-capture/clip.' .. format
+        local plan = Encoder.plan(path)
+        local encoder, message = Encoder.open(path, {
+            width = w,
+            height = h,
+            fps = 25,
+            audio = { rate = 48000, channels = 2 },
+        }, plan)
+        self:check(encoder ~= nil, 'FFmpeg records .' .. format .. ': ' .. tostring(message))
+        if encoder then
+            local rgba = ffi.new('uint8_t[?]', w * h * 4, 200)
+            local pcm = ffi.new('int16_t[?]', 1920 * 2)
+            for _ = 1, 25 do
+                encoder:frame(rgba, w * 4, false)
+                encoder:audio(pcm, 1920)
+            end
+            self:check(encoder:close() == true, 'The .' .. format .. ' file is written')
+            local decoder = assert(Decoder.open(path, { library = plan.library }))
+            -- A guard after the padding shows a write past it.
+            local bytes = decoder.width * decoder.height * 4
+            local out = ffi.new('uint8_t[?]', bytes + PADDING + 64)
+            ffi.fill(out + bytes + PADDING, 64, 0xAB)
+            local frames, sound = 0, 0
+            while
+                decoder:readFrame(out, function(_, _, count)
+                    sound = sound + count
+                end)
+            do
+                frames = frames + 1
+            end
+            decoder:close()
+            local clean = true
+            for i = 0, 63 do
+                clean = clean and out[bytes + PADDING + i] == 0xAB
+            end
+            self:check(clean, 'The .' .. format .. ' decoder writes nothing past Decoder.PADDING')
+            self:check(
+                frames == 25 and math.abs(sound - 48000) < 2048,
+                ('The .%s recording plays back: %d frames, %d sound frames'):format(
+                    format,
+                    frames,
+                    sound
+                )
+            )
+        end
+    end
 end
 
 -- The video's sound plays through the Sound node in `sound` (its volume and speed are one setting
