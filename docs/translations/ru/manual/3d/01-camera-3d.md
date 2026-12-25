@@ -37,15 +37,22 @@ world:setCurrentCamera(camera)       -- у узла World3D вашей сцен�
 | `near`, `far` | расстояния отсечения; `0 < near < far` |
 | `drawDistance` | дальше этого ничего не рисуется |
 | `orthoSize`, `zoom`, `orthoNear` | ортографический объектив (см. ниже) |
-| `followMode` | `Free`, `FirstPerson` или `ThirdPerson`: стиль встроенной свободной камеры |
+| `followMode` | `Free` (без слежения), `FirstPerson` или `ThirdPerson`: встроенное слежение (см. ниже) |
 
 ## Слежение за целью
 
-Свойства слежения у камеры нет: вы ставите её сами. Проще всего присваивание в вашем `update`, как в первом уроке:
+Встроенное слежение задаётся свойствами: `followTarget` (имя узла, за которым следить), `followMode` (`FirstPerson` ставит камеру в цель, `ThirdPerson` держит её на `followDistance` позади; `Free` выключает слежение), `followSmooth` (как быстро камера догоняет) и `followSensitivity` (обзор мышью). Цель, созданная позже или пересозданная с тем же именем, находится снова.
+
+```lua
+-- example
+local camera = world:create('Camera3D', { followTarget = 'Player', followMode = 'ThirdPerson', followDistance = 8 })
+```
+
+Для полного контроля ставьте камеру сами. Проще всего присваивание в вашем `update`, как в первом уроке:
 
 ```lua
 -- fragment
-function Scene.update(dt)
+function Scene.update(state, dt)
     local target = player.position
     camera.position = { target[1], target[2] + 4, target[3] - 8 }
 end
@@ -75,7 +82,7 @@ print(top:isOrthographic(), top.zoom)
 local origin, direction = camera:screenRay(x, y)     -- луч через пиксель экрана
 local sx, sy, depth = camera:project({ 4, 1, 10 })   -- точка мира в пиксель экрана
 local pixels = camera:pixelsPerUnitAt(10)            -- пикселей экрана на единицу мира на этой глубине
-if camera:visible({ 4, 1, 10 }, 2) then end          -- может ли быть видна сфера (позиция, радиус)?
+if camera:canSee({ 4, 1, 10 }, 2) then end          -- может ли быть видна сфера (позиция, радиус)?
 ```
 
 Проецируйте, выбирайте и отсекайте только этими методами и никогда не делите на `camera.focal`: они верны для обоих объективов. `screenRay` заполняет и возвращает две таблицы; передайте свои `origin, direction`, чтобы в цикле не было мусора.

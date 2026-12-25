@@ -4,7 +4,7 @@ Engine module `source.engine.plugins`.
 
 ## `activate`
 
-Source: source/engine/plugins/init.lua:263
+Source: source/engine/plugins/init.lua:265
 
     function Plugins.activate(world, names, options)
 
@@ -12,7 +12,7 @@ NO COMMENT
 
 ## `activateFor`
 
-Source: source/engine/plugins/init.lua:252
+Source: source/engine/plugins/init.lua:254
 
     function Plugins.activateFor(world, plugins)
 
@@ -20,7 +20,7 @@ Activates what a scene's conf asks for, on top of the project's defaults.
 
 ## `afterImport`
 
-Source: source/engine/plugins/init.lua:332
+Source: source/engine/plugins/init.lua:334
 
     function Plugins.afterImport(world, model, objects, settings)
 
@@ -36,7 +36,7 @@ Validates a conf `plugins` table: `{ name = true | false | { settings } }`.
 
 ## `debugSections`
 
-Source: source/engine/plugins/init.lua:346
+Source: source/engine/plugins/init.lua:348
 
     function Plugins.debugSections(world)
 
@@ -44,7 +44,7 @@ NO COMMENT
 
 ## `drawDebug`
 
-Source: source/engine/plugins/init.lua:351
+Source: source/engine/plugins/init.lua:353
 
     function Plugins.drawDebug(world, camera)
 
@@ -52,7 +52,7 @@ Runs the draw hook of every enabled plugin debug section (called by the renderer
 
 ## `forScene`
 
-Source: source/engine/plugins/init.lua:247
+Source: source/engine/plugins/init.lua:249
 
     function Plugins.forScene(plugins)
 
@@ -111,7 +111,7 @@ Names of the plugins present in this build (in any folder under source/plugins),
 
 ## `options`
 
-Source: source/engine/plugins/init.lua:259
+Source: source/engine/plugins/init.lua:261
 
     function Plugins.options(world, name)
 
@@ -129,7 +129,7 @@ no plugin does. Used to say which plugin to enable when a class is unknown.
 
 ## `qualityValues`
 
-Source: source/engine/plugins/init.lua:339
+Source: source/engine/plugins/init.lua:341
 
     function Plugins.qualityValues(world, profile)
 

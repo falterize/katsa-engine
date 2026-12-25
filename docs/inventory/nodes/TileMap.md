@@ -33,25 +33,25 @@ Base chain: Frame → UINode → Node
 
 ## Own methods
 
-- `buildColliders` — source/engine/ui/nodes/tileMap.lua:210
-- `cellAt` — source/engine/ui/nodes/tileMap.lua:167
-- `cellOrigin` — source/engine/ui/nodes/tileMap.lua:173
+- `buildColliders` — source/engine/ui/nodes/tileMap.lua:218
+- `cellAt` — source/engine/ui/nodes/tileMap.lua:175
+- `cellOrigin` — source/engine/ui/nodes/tileMap.lua:181
 - `clear` — source/engine/ui/nodes/tileMap.lua:76
-- `drawSelf` — source/engine/ui/nodes/tileMap.lua:300
+- `drawSelf` — source/engine/ui/nodes/tileMap.lua:308
 - `eraseCell` — source/engine/ui/nodes/tileMap.lua:122
-- `fill` — source/engine/ui/nodes/tileMap.lua:133
-- `fillTerrain` — source/engine/ui/nodes/tileMap.lua:150
+- `fill` — source/engine/ui/nodes/tileMap.lua:144
+- `fillTerrain` — source/engine/ui/nodes/tileMap.lua:159
 - `getCell` — source/engine/ui/nodes/tileMap.lua:127
 - `getLayer` — source/engine/ui/nodes/tileMap.lua:50
 - `getTileSet` — source/engine/ui/nodes/tileMap.lua:88
 - `initialize` — source/engine/ui/nodes/tileMap.lua:37
-- `isSolid` — source/engine/ui/nodes/tileMap.lua:178
+- `isSolid` — source/engine/ui/nodes/tileMap.lua:186
 - `layerNames` — source/engine/ui/nodes/tileMap.lua:62
-- `loadData` — source/engine/ui/nodes/tileMap.lua:260
-- `pointer` — source/engine/ui/nodes/tileMap.lua:292
+- `loadData` — source/engine/ui/nodes/tileMap.lua:268
+- `pointer` — source/engine/ui/nodes/tileMap.lua:300
 - `setCell` — source/engine/ui/nodes/tileMap.lua:117
 - `setLayerVisible` — source/engine/ui/nodes/tileMap.lua:71
-- `setTerrain` — source/engine/ui/nodes/tileMap.lua:144
-- `solidRects` — source/engine/ui/nodes/tileMap.lua:202
-- `tileProperty` — source/engine/ui/nodes/tileMap.lua:193
-- `toData` — source/engine/ui/nodes/tileMap.lua:239
+- `setTerrain` — source/engine/ui/nodes/tileMap.lua:153
+- `solidRects` — source/engine/ui/nodes/tileMap.lua:210
+- `tileProperty` — source/engine/ui/nodes/tileMap.lua:201
+- `toData` — source/engine/ui/nodes/tileMap.lua:247

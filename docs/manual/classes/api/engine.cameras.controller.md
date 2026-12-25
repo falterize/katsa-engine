@@ -9,7 +9,7 @@ Engine module `source.engine.cameras.controller`.
 
 ## `constrain`
 
-Source: source/engine/cameras/controller.lua:130
+Source: source/engine/cameras/controller.lua:145
 
     function Controller:constrain(position, origin)
 
@@ -17,7 +17,7 @@ NO COMMENT
 
 ## `look`
 
-Source: source/engine/cameras/controller.lua:57
+Source: source/engine/cameras/controller.lua:73
 
     function Controller:look(dx, dy)
 
@@ -25,7 +25,7 @@ NO COMMENT
 
 ## `new`
 
-Source: source/engine/cameras/controller.lua:16
+Source: source/engine/cameras/controller.lua:32
 
     function Controller.new(camera, options)
 
@@ -33,7 +33,7 @@ NO COMMENT
 
 ## `transitionTo`
 
-Source: source/engine/cameras/controller.lua:172
+Source: source/engine/cameras/controller.lua:187
 
     function Controller:transitionTo(position, rotation, seconds)
 
@@ -41,7 +41,7 @@ NO COMMENT
 
 ## `update`
 
-Source: source/engine/cameras/controller.lua:71
+Source: source/engine/cameras/controller.lua:87
 
     function Controller:update(dt, snap)
 
@@ -49,7 +49,7 @@ NO COMMENT
 
 ## `updateTransition`
 
-Source: source/engine/cameras/controller.lua:185
+Source: source/engine/cameras/controller.lua:200
 
     function Controller:updateTransition(dt)
 

@@ -46,10 +46,10 @@
 
 ## Собственные методы
 
-- `drawSelf` — source/engine/ui/nodes/videoFrame.lua:356
+- `drawSelf` — source/engine/ui/nodes/videoFrame.lua:355
 - `initialize` — source/engine/ui/nodes/videoFrame.lua:80
 - `pause` — source/engine/ui/nodes/videoFrame.lua:106
 - `play` — source/engine/ui/nodes/videoFrame.lua:101
 - `stop` — source/engine/ui/nodes/videoFrame.lua:111
-- `tickVideo` — source/engine/ui/nodes/videoFrame.lua:287
+- `tickVideo` — source/engine/ui/nodes/videoFrame.lua:289
 <!-- generated:end -->

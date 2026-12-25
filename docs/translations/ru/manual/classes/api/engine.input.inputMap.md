@@ -9,7 +9,7 @@ Engine module `source.engine.input.inputMap`.
 
 ## `addAction`
 
-Source: source/engine/input/inputMap/actions.lua:75
+Source: source/engine/input/inputMap/actions.lua:76
 
     function InputMap:addAction(name, events, options)
 
@@ -18,7 +18,7 @@ use `setEvents` to rebind.
 
 ## `addEvent`
 
-Source: source/engine/input/inputMap/actions.lua:181
+Source: source/engine/input/inputMap/actions.lua:215
 
     function InputMap:addEvent(name, event)
 
@@ -26,7 +26,7 @@ Adds one binding (a string or `{ text, deadzone = n }`); binding the same one tw
 
 ## `addMissing`
 
-Source: source/engine/input/inputMap/actions.lua:95
+Source: source/engine/input/inputMap/actions.lua:96
 
     function InputMap:addMissing(definitions)
 
@@ -43,7 +43,7 @@ NO COMMENT
 
 ## `clearEvents`
 
-Source: source/engine/input/inputMap/actions.lua:211
+Source: source/engine/input/inputMap/actions.lua:245
 
     function InputMap:clearEvents(name)
 
@@ -51,7 +51,7 @@ Removes every binding of an action but keeps the action (a rebinding screen star
 
 ## `configure`
 
-Source: source/engine/input/inputMap/actions.lua:55
+Source: source/engine/input/inputMap/actions.lua:56
 
     function InputMap:configure(name, options)
 
@@ -61,7 +61,7 @@ gets an event that several actions share (see `setPriority`). A bare number is t
 
 ## `getActions`
 
-Source: source/engine/input/inputMap/actions.lua:163
+Source: source/engine/input/inputMap/actions.lua:197
 
     function InputMap:getActions()
 
@@ -69,7 +69,7 @@ NO COMMENT
 
 ## `getAxis`
 
-Source: source/engine/input/inputMap/queries.lua:95
+Source: source/engine/input/inputMap/queries.lua:86
 
     function InputMap:getAxis(negative, positive)
 
@@ -77,7 +77,7 @@ Source: source/engine/input/inputMap/queries.lua:95
 
 ## `getConsume`
 
-Source: source/engine/input/inputMap/actions.lua:155
+Source: source/engine/input/inputMap/actions.lua:189
 
     function InputMap:getConsume(name)
 
@@ -85,7 +85,7 @@ NO COMMENT
 
 ## `getDeadzone`
 
-Source: source/engine/input/inputMap/actions.lua:131
+Source: source/engine/input/inputMap/actions.lua:165
 
     function InputMap:getDeadzone(name)
 
@@ -93,7 +93,7 @@ NO COMMENT
 
 ## `getEvents`
 
-Source: source/engine/input/inputMap/actions.lua:172
+Source: source/engine/input/inputMap/actions.lua:206
 
     function InputMap:getEvents(name)
 
@@ -101,7 +101,7 @@ The binding texts of an action (a copy): 'key:space', 'key:ctrl+key:s', 'pad:a@2
 
 ## `getPriority`
 
-Source: source/engine/input/inputMap/actions.lua:145
+Source: source/engine/input/inputMap/actions.lua:179
 
     function InputMap:getPriority(name)
 
@@ -109,7 +109,7 @@ NO COMMENT
 
 ## `getRawStrength`
 
-Source: source/engine/input/inputMap/queries.lua:90
+Source: source/engine/input/inputMap/queries.lua:81
 
     function InputMap:getRawStrength(name)
 
@@ -117,7 +117,7 @@ Strength before the deadzone, 0..1: what a stick reports. `getVector` works on i
 
 ## `getStrength`
 
-Source: source/engine/input/inputMap/queries.lua:85
+Source: source/engine/input/inputMap/queries.lua:76
 
     function InputMap:getStrength(name)
 
@@ -125,7 +125,7 @@ Source: source/engine/input/inputMap/queries.lua:85
 
 ## `getVector`
 
-Source: source/engine/input/inputMap/queries.lua:122
+Source: source/engine/input/inputMap/queries.lua:113
 
     function InputMap:getVector(left, right, up, down, out)
 
@@ -136,7 +136,7 @@ or returns a new Vector2. Y grows downwards like the screen; for a Y-up world us
 
 ## `getWorldVector`
 
-Source: source/engine/input/inputMap/queries.lua:132
+Source: source/engine/input/inputMap/queries.lua:123
 
     function InputMap:getWorldVector(left, right, up, down, out)
 
@@ -144,7 +144,7 @@ The same vector with Y up (y = up - down), the axes of Node2D and Node3D worlds.
 
 ## `hasAction`
 
-Source: source/engine/input/inputMap/actions.lua:159
+Source: source/engine/input/inputMap/actions.lua:193
 
     function InputMap:hasAction(name)
 
@@ -152,7 +152,7 @@ NO COMMENT
 
 ## `isDown`
 
-Source: source/engine/input/inputMap/queries.lua:68
+Source: source/engine/input/inputMap/queries.lua:59
 
     function InputMap:isDown(name)
 
@@ -160,7 +160,7 @@ NO COMMENT
 
 ## `justPressed`
 
-Source: source/engine/input/inputMap/queries.lua:74
+Source: source/engine/input/inputMap/queries.lua:65
 
     function InputMap:justPressed(name)
 
@@ -169,7 +169,7 @@ released again before that update.
 
 ## `justReleased`
 
-Source: source/engine/input/inputMap/queries.lua:79
+Source: source/engine/input/inputMap/queries.lua:70
 
     function InputMap:justReleased(name)
 
@@ -186,13 +186,14 @@ is consumed: no action sees it. Returns false while another listen is waiting.
 
 ## `loadData`
 
-Source: source/engine/input/inputMap/persistence.lua:51
+Source: source/engine/input/inputMap/persistence.lua:52
 
     function InputMap:loadData(data)
 
 Defines or rebinds every action of `data` (the format of toData). Actions of the map that
 `data` does not mention stay as they are, so a save from an older version keeps new actions at
-their defaults.
+their defaults. An option an entry leaves out is its default, as toData writes it, so a save
+that put an option back to its default restores it over the scene's value.
 
 ## `new`
 
@@ -204,7 +205,7 @@ NO COMMENT
 
 ## `normalize`
 
-Source: source/engine/input/inputMap/events.lua:186
+Source: source/engine/input/inputMap/events.lua:207
 
     function InputMap.normalize(event)
 
@@ -212,7 +213,7 @@ Returns the canonical text of a binding string or raises an error naming the bad
 
 ## `onPressed`
 
-Source: source/engine/input/inputMap/queries.lua:60
+Source: source/engine/input/inputMap/queries.lua:51
 
     function InputMap:onPressed(name, callback)
 
@@ -220,7 +221,7 @@ Runs `callback(name)` when the action is pressed. Returns a connection with :dis
 
 ## `onReleased`
 
-Source: source/engine/input/inputMap/queries.lua:64
+Source: source/engine/input/inputMap/queries.lua:55
 
     function InputMap:onReleased(name, callback)
 
@@ -247,7 +248,7 @@ Pressed from code stays down until `releaseAction`, independent of real devices.
 
 ## `pressVector`
 
-Source: source/engine/input/inputMap/queries.lua:143
+Source: source/engine/input/inputMap/queries.lua:134
 
     function InputMap:pressVector(left, right, up, down, vector)
 
@@ -279,9 +280,18 @@ Source: source/engine/input/inputMap/devices.lua:219
 
 NO COMMENT
 
+## `releaseSceneActions`
+
+Source: source/engine/input/inputMap/actions.lua:128
+
+    function InputMap:releaseSceneActions(names)
+
+The scene that declared `names` (useSceneActions) closed: an action no open scene declares
+any more leaves the map.
+
 ## `releaseVector`
 
-Source: source/engine/input/inputMap/queries.lua:152
+Source: source/engine/input/inputMap/queries.lua:143
 
     function InputMap:releaseVector(left, right, up, down)
 
@@ -289,7 +299,7 @@ NO COMMENT
 
 ## `removeAction`
 
-Source: source/engine/input/inputMap/actions.lua:215
+Source: source/engine/input/inputMap/actions.lua:249
 
     function InputMap:removeAction(name)
 
@@ -297,7 +307,7 @@ NO COMMENT
 
 ## `removeEvent`
 
-Source: source/engine/input/inputMap/actions.lua:196
+Source: source/engine/input/inputMap/actions.lua:230
 
     function InputMap:removeEvent(name, event)
 
@@ -321,7 +331,7 @@ A gamepad axis value -1..1 becomes the events of its two directions (a trigger h
 
 ## `setConsume`
 
-Source: source/engine/input/inputMap/actions.lua:149
+Source: source/engine/input/inputMap/actions.lua:183
 
     function InputMap:setConsume(name, consume)
 
@@ -329,7 +339,7 @@ NO COMMENT
 
 ## `setDeadzone`
 
-Source: source/engine/input/inputMap/actions.lua:120
+Source: source/engine/input/inputMap/actions.lua:154
 
     function InputMap:setDeadzone(name, deadzone)
 
@@ -347,7 +357,7 @@ the first pressed event goes to the listener and reaches no action.
 
 ## `setEvents`
 
-Source: source/engine/input/inputMap/actions.lua:107
+Source: source/engine/input/inputMap/actions.lua:141
 
     function InputMap:setEvents(name, events)
 
@@ -355,7 +365,7 @@ Replaces every binding of an action (the rebinding call).
 
 ## `setPriority`
 
-Source: source/engine/input/inputMap/actions.lua:139
+Source: source/engine/input/inputMap/actions.lua:173
 
     function InputMap:setPriority(name, priority)
 
@@ -392,10 +402,21 @@ Press and release in one go: the action reports `justPressed` and `justReleased`
 
 ## `update`
 
-Source: source/engine/input/inputMap/queries.lua:12
+Source: source/engine/input/inputMap/queries.lua:13
 
     function InputMap:update()
 
 Publishes the edges collected since the last call and runs the listeners. Call once per frame,
 before gameplay reads the map.
+
+## `useSceneActions`
+
+Source: source/engine/input/inputMap/actions.lua:111
+
+    function InputMap:useSceneActions(definitions)
+
+A scene's `settings.input`: adds the missing actions like addMissing and counts every scene
+that declares an action a scene added, so `releaseSceneActions` keeps it while another scene
+(the next one of a switch, which opens before the old one closes) still declares it. Actions
+that existed before (project actions) are not counted and stay. Returns the counted names.
 <!-- generated:end -->

@@ -2133,5 +2133,9 @@
  "Resolves the logical canvas size in pixels, limited by the texture budget.": "Вычисляет логический размер холста в пикселях с учётом бюджета текстур.",
  "Returns the panel size in the units of its sizeMode.": "Возвращает размер панели в единицах её sizeMode.",
  "Attaches the panel to a Node3D (or detaches it with nil).": "Прикрепляет панель к Node3D (или открепляет при nil).",
- "Validates the panel and projects it to the screen for the given camera.": "Проверяет панель и проецирует её на экран для заданной камеры."
+ "Validates the panel and projects it to the screen for the given camera.": "Проверяет панель и проецирует её на экран для заданной камеры.",
+ "Called every frame from UI:update and from drawSelf: picks up property edits, steps the player. The step is the wall time since the previous call, so the second call of a frame advances nothing but still applies edits made in between.": "Вызывается каждый кадр из UI:update и из drawSelf: подхватывает изменения свойств, продвигает проигрыватель. Шаг — время с предыдущего вызова, поэтому второй вызов за кадр ничего не продвигает, но всё равно применяет изменения, сделанные между вызовами.",
+ "Creates a source from a file path, file data or sound data. kind is 'stream' (the default) or 'static'; both decode the whole file now (incremental streaming is not implemented), the kind is kept for getType.": "Создаёт источник из пути к файлу, данных файла или звуковых данных. kind — 'stream' (по умолчанию) или 'static'; оба сейчас декодируют файл целиком (постепенного потокового чтения нет), kind сохраняется для getType.",
+ "Schedules a screenshot of the next presented frame. target is a file name to save a PNG to or a function that receives the image data.": "Планирует снимок следующего показанного кадра. target — имя файла для сохранения PNG или функция, получающая данные изображения.",
+ "Returns true when `name` is a key name that key events can report ('space', 'lctrl', 'a', 'f1').": "Возвращает true, если `name` — имя клавиши, которое могут сообщать события клавиш ('space', 'lctrl', 'a', 'f1')."
 }

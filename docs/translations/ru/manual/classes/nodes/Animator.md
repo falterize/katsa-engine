@@ -19,7 +19,7 @@ local track = world:create('AnimationTrack', { looped = true }, model)
 
 - `addController` — source/engine/nodes/animation/animator.lua:207
 - `addModifier` — source/engine/nodes/animation/animator.lua:175
-- `applyRootMotion` — source/engine/nodes/animation/animator.lua:458
+- `applyRootMotion` — source/engine/nodes/animation/animator.lua:462
 - `fitClip` — source/engine/nodes/animation/animator.lua:59
 - `initialize` — source/engine/nodes/animation/animator.lua:12
 - `load` — source/engine/nodes/animation/animator.lua:91

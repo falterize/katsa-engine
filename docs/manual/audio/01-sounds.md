@@ -29,7 +29,7 @@ click:play()
 | `volume` | 0 to 1 and above |
 | `playbackSpeed` | rate; also changes the pitch. Positive and finite |
 | `time`, `duration` | position in seconds (assignable) and length (read only) |
-| `stream` | stream from disk; use it for music and other long files |
+| `stream` | not cached for the scene: the file is decoded when the sound plays and freed when it is released; use it for music and other long files. The whole file is decoded at once (there is no incremental streaming yet), so a long track still takes its decoded size in memory while it plays |
 | `status` | `Stopped`, `Playing`, and the reason if it could not play |
 
 The methods are `play()`, `pause()`, `stop()`, `isPlaying()`, `seek(seconds)` and `tell()`. Pausing the scene keeps manually paused sounds paused when it resumes.

@@ -42,7 +42,7 @@ You see a capsule you can walk and jump with. This is what the first tutorial st
 ## If something fails
 
 - **"luajit not found"**: install LuaJIT 2.1 and open a new terminal.
-- **A native library is missing**: run the build step again and check that the files are in `lib/` (or `build/native/<platform>/`).
+- **A native library is missing**: run the build step again and check that the files are in `lib/` (or `native/build/<platform>/` when you run from the engine folder).
 - **A black window and nothing else**: correct for `.`; give it a project or scene folder.
 
 !!! info "Real hardware"

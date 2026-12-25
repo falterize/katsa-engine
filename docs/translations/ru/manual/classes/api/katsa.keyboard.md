@@ -17,7 +17,7 @@ True when repeated key presses should be delivered (used by the event translator
 
 ## `getKeyFromScancode`
 
-Source: source/katsa/core/input/keyboard.lua:93
+Source: source/katsa/core/input/keyboard.lua:98
 
     function Keyboard.getKeyFromScancode(scancode)
 
@@ -43,7 +43,7 @@ Returns true when key repeat is on, that is when a held key keeps sending keypre
 
 ## `hasTextInput`
 
-Source: source/katsa/core/input/keyboard.lua:106
+Source: source/katsa/core/input/keyboard.lua:111
 
     function Keyboard.hasTextInput()
 
@@ -56,6 +56,14 @@ Source: source/katsa/core/input/keyboard.lua:32
     function Keyboard.isDown(...)
 
 Keys and scancodes share names for the characters this layer maps, so one lookup serves both.
+
+## `isKeyName`
+
+Source: source/katsa/core/input/keyboard.lua:92
+
+    function Keyboard.isKeyName(name)
+
+Returns true when `name` is a key name that key events can report ('space', 'lctrl', 'a', 'f1').
 
 ## `isScancodeDown`
 
@@ -103,7 +111,7 @@ do not call it.
 
 ## `setTextInput`
 
-Source: source/katsa/core/input/keyboard.lua:99
+Source: source/katsa/core/input/keyboard.lua:104
 
     function Keyboard.setTextInput(enabled)
 

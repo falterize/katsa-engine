@@ -11,8 +11,9 @@ Katsa построен на работе других людей. Каждая �
 | [Jolt Physics](https://github.com/jrouwe/JoltPhysics), [joltc](https://github.com/amerkoleci/joltc), [JoltPhysicsSharp](https://github.com/amerkoleci/JoltPhysicsSharp) | Jorrit Rouwe; Amer Koleci | бэкенд 3D-физики, его C API и бинарные сборки |
 | [OimoPhysics](https://github.com/saharan/OimoPhysics) | Yuya Saito (saharan) | бэкенд 3D-физики на чистом Lua |
 | [ENet](https://github.com/lsalzman/enet) | Lee Salzman | надёжный UDP для `katsa.net` |
-| [stb](https://github.com/nothings/stb) | Sean Barrett | декодирование изображений, TrueType и Ogg Vorbis |
+| [stb](https://github.com/nothings/stb) | Sean Barrett | загрузка изображений и запись PNG, декодирование TrueType и Ogg Vorbis |
 | [dr_libs](https://github.com/mackron/dr_libs) | David Reid | декодирование MP3 и FLAC |
+| [libogg, libvorbis, libtheora](https://xiph.org/) | Xiph.Org Foundation | декодирование видео Ogg Theora (`VideoFrame`) |
 | [Dear ImGui](https://github.com/ocornut/imgui), [cimgui](https://github.com/cimgui/cimgui) | Omar Cornut; участники cimgui | окна инструментов движка (плагин `imgui`) |
 | [json.lua](https://github.com/rxi/json.lua) | rxi | JSON |
 | [DejaVu Sans](https://dejavu-fonts.github.io/) | Bitstream, Inc. и авторы DejaVu (Stepan Roh и другие) | шрифт интерфейса по умолчанию |

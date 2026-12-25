@@ -9,7 +9,7 @@ A Lua 2D and 3D engine and interactive example collection on its own LuaJIT + Op
 ## Run
 
 Full instructions for every platform (Windows, Linux, macOS, Android), packaging and
-troubleshooting: **[Running and building Katsa](https://falterize.github.io/katsa-engine/eng/guides/katsa/building.html)**.
+troubleshooting: **[Running and building Katsa](https://falterize.github.io/katsa-engine/eng/manual/platforms/01-running-and-packaging.html)**.
 
 Quick start from source:
 
@@ -29,11 +29,11 @@ Quick start from source:
 The engine ships no scenes. Clone [katsa-engine-examples](https://github.com/falterize/katsa-engine-examples)
 next to it and run `luajit tools/dev/katsa.lua ../katsa-engine-examples`: the menu lists every example
 scene, searchable by name and tags. Drop a scene or project on the window to switch to it. See
-[Projects and scenes](https://falterize.github.io/katsa-engine/eng/book/projects.html).
+[Projects and scenes](https://falterize.github.io/katsa-engine/eng/manual/core-concepts/01-scenes.html).
 
 Useful flags: `--physics-jolt` or `--physics-oimo` (3D physics backend; auto prefers Jolt),
 `--shared <folder>` (more `shared://` asset folders). See the
-[quality guide](https://falterize.github.io/katsa-engine/eng/guides/rendering/renderQuality.html) for resolution, VSync and sampling settings.
+[quality guide](https://falterize.github.io/katsa-engine/eng/manual/3d/15-render-quality.html) for resolution, VSync and sampling settings.
 
 ## Learn Katsa
 
@@ -45,12 +45,12 @@ Russian). It is a manual in the style of the Godot docs: tutorials for a first 3
 | Directory | Content |
 | --- | --- |
 | `source/engine/` | Reusable engine services and node APIs |
-| `game/runtime/` (examples) | The example project's runtime: `Game`, F4 debug menu, pause menu, navigation, editor |
-| `source/plugins/` | Optional features in category folders: `tools` (`devTools`, `imgui`), `media` (`ffmpeg`, `mediaDevices`), `animation` (`ik`, `ragdoll`), `world` (`lod`, `pathfinding`), `ui` (`uiStyler`), `services` (`ads`) |
+| `game/runtime/` (in the examples repository) | The example project's runtime: the menu, pause menu, navigation and on-screen controls |
+| `source/plugins/` | Optional features in category folders: `tools` (`devTools`, `imgui`, `profiler`), `media` (`ffmpeg`, `mediaDevices`), `animation` (`ik`, `ragdoll`), `world` (`lod`, `pathfinding`), `ui` (`uiStyler`), `services` (`ads`) |
 | `validation/` | All tests: integration, performance, fixtures and versioned regression suites (`validation/tests/`) |
 | `native/` | The project's C/C++ sources: one folder per native library in `native/source` |
 | `assets/` | Only what the engine itself needs: shaders, the default font, fallback textures, the click sound |
-| `vendor/` | Pinned third-party dependencies and licenses (Box2D, stb, Jolt, Oimo, json) |
+| `vendor/` | Pinned third-party dependencies and licenses (Box2D, ENet, stb, dr_libs, Ogg, Vorbis, Theora, Jolt, Oimo, json) |
 | `tools/` | Asset generation, importing, building, documentation and dependency verification |
 | `docs/` | The [manual](docs/manual/index.md) (also published as the [website](https://falterize.github.io/katsa-engine/eng/)), instructions for AI agents (`docs/AGENTS.md`), changelog and images |
 
@@ -58,8 +58,8 @@ Every World2D/World3D automatically owns an `Environment` with categorized Debug
 settings. Both world dimensions select their view through `currentCamera`.
 
 Build an archive with `python tools/build/packageProject.py --output dist`
-([packaging](https://falterize.github.io/katsa-engine/eng/guides/katsa/building.html#packaging-a-game)). Project code is MIT; see
-[LICENSE](LICENSE) and the [asset/dependency notices](https://falterize.github.io/katsa-engine/eng/guides/development/licenses.html).
+([packaging](https://falterize.github.io/katsa-engine/eng/manual/platforms/01-running-and-packaging.html#packaging)). Project code is MIT; see
+[LICENSE](LICENSE) and the [asset/dependency notices](https://falterize.github.io/katsa-engine/eng/credits.html).
 
 ## Credits
 
@@ -74,8 +74,9 @@ Katsa is built on the work of others. Each library keeps its own license next to
 | [Jolt Physics](https://github.com/jrouwe/JoltPhysics), [joltc](https://github.com/amerkoleci/joltc), [JoltPhysicsSharp](https://github.com/amerkoleci/JoltPhysicsSharp) | Jorrit Rouwe; Amer Koleci | 3D physics backend and its C API and binaries |
 | [OimoPhysics](https://github.com/saharan/OimoPhysics) | Yuya Saito (saharan) | pure Lua 3D physics backend |
 | [ENet](https://github.com/lsalzman/enet) | Lee Salzman | reliable UDP for `katsa.net` |
-| [stb](https://github.com/nothings/stb) | Sean Barrett | image, TrueType and Ogg Vorbis decoding |
+| [stb](https://github.com/nothings/stb) | Sean Barrett | image loading and PNG writing, TrueType and Ogg Vorbis decoding |
 | [dr_libs](https://github.com/mackron/dr_libs) | David Reid | MP3 and FLAC decoding |
+| [libogg, libvorbis, libtheora](https://xiph.org/) | Xiph.Org Foundation | Ogg Theora video decoding (`VideoFrame`) |
 | [Dear ImGui](https://github.com/ocornut/imgui), [cimgui](https://github.com/cimgui/cimgui) | Omar Cornut; the cimgui contributors | the engine tool windows (`imgui` plugin) |
 | [json.lua](https://github.com/rxi/json.lua) | rxi | JSON |
 | [DejaVu Sans](https://dejavu-fonts.github.io/) | Bitstream, Inc. and the DejaVu authors (Stepan Roh and others) | the default UI font |

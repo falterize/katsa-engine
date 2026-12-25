@@ -78,6 +78,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 
 Methods:
 
+- `Camera3D:canSee(position, radius)` — Returns true when a sphere (world position and radius) may be inside the view frustum.
 - `Camera3D:checkFov(fov)` — Raises an error unless fov is a number between 0 and 180 degrees (exclusive).
 - `Camera3D:getLookRotation()` — Returns the pitch, yaw and roll {x, y, 0} in degrees of the direction the camera looks.
 - `Camera3D:isOrthographic()` — Returns true when projectionMode is 'Orthographic'.
@@ -88,7 +89,6 @@ Methods:
 - `Camera3D:screenRay(x, y, origin, direction)` — World-space ray through a screen pixel. Perspective rays start at the eye; orthographic rays start on the near-parallel plane through the eye and share the forward direction. Fills and returns the optional out tables to keep picking allocation-free.
 - `Camera3D:update(width, height)` — Rebuilds the view and projection for a render target of width x height pixels, only when the pose or a lens property changed since the last call.
 - `Camera3D:viewToScreen(x, y, z)` — Screen position of a view-space point; the caller handles near-plane clipping.
-- `Camera3D:visible(position, radius)` — Returns true when a sphere (world position and radius) may be inside the view frustum.
 - `Camera3D:zoomBy(steps)` — Multiplies zoom by 1.1 per step (positive steps zoom in), clamped to a usable range.
 
 ### Node2D

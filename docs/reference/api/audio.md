@@ -22,7 +22,7 @@ sources, listener and effects. Playback state lives here; a driver (OpenAL, or t
 | `katsa.audio.getVolume()` | Returns the master volume, 0 to 1. |
 | `katsa.audio.isEffectsSupported()` | Returns true when the audio driver supports effects such as reverb and echo. |
 | `katsa.audio.newQueueSource(sampleRate, channels)` | `channels` is 1 (default, positional) or 2 (stereo, not positioned). |
-| `katsa.audio.newSource(a, kind)` | Creates a source from a file path, file data or sound data. kind is 'stream' (decoded while playing, the default) or 'static' (decoded once into memory). |
+| `katsa.audio.newSource(a, kind)` | Creates a source from a file path, file data or sound data. kind is 'stream' (the default) or 'static'; both decode the whole file now (incremental streaming is not implemented), the kind is kept for getType. |
 | `katsa.audio.pause(...)` | Pauses the given sources (or lists of sources); with no arguments pauses every playing source and returns the list of those it paused. |
 | `katsa.audio.play(...)` | Starts the given sources or lists of sources. |
 | `katsa.audio.setDistanceModel(model)` | Sets how volume falls with distance: 'none', 'inverse', 'inverseclamped', 'linear', 'linearclamped', 'exponent' or 'exponentclamped'. |

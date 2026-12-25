@@ -347,7 +347,7 @@ Methods:
 - `VideoFrame:pause()` — Pauses the video.
 - `VideoFrame:play()` — Starts or continues the video.
 - `VideoFrame:stop()` — Pauses and rewinds to the first frame.
-- `VideoFrame:tickVideo(ui)` — Called every frame from UI:update and from drawSelf: picks up property edits, steps the player.
+- `VideoFrame:tickVideo(ui)` — Called every frame from UI:update and from drawSelf: picks up property edits, steps the player. The step is the wall time since the previous call, so the second call of a frame advances nothing but still applies edits made in between.
 
 ### ViewportFrame
 

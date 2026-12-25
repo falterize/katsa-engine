@@ -20,6 +20,7 @@ end
 | `katsa.keyboard.hasKeyRepeat()` | Returns true when key repeat is on, that is when a held key keeps sending keypressed events. |
 | `katsa.keyboard.hasTextInput()` | Returns true while the on-screen or IME text input is active (see setTextInput). |
 | `katsa.keyboard.isDown(...)` | Keys and scancodes share names for the characters this layer maps, so one lookup serves both. |
+| `katsa.keyboard.isKeyName(name)` | Returns true when `name` is a key name that key events can report ('space', 'lctrl', 'a', 'f1'). |
 | `katsa.keyboard.isScancodeDown(...)` | Returns true when any of the given scancodes is held, a real one or one pressed through katsa.keyboard.press. |
 | `katsa.keyboard.press(key)` | Programmatic input: the same events and the same isDown state as a real key, so the game cannot tell the difference. `key` is a key name such as 'space', 'return' or 'a'. |
 | `katsa.keyboard.release(key)` | Programmatic input: releases a key that press held and pushes the keyreleased event. Does nothing for a key that is not held. |

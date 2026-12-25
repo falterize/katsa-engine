@@ -30,6 +30,7 @@ Base chain: Node
 
 ## Own methods
 
+- `decomposeMatrix` — source/engine/nodes/spatial/transformApi.lua:63
 - `getCFrame` — source/engine/nodes/spatial/node3D.lua:310
 - `getEffectiveOpacity` — source/engine/nodes/spatial/node3D.lua:44
 - `getLocalMatrix` — source/engine/nodes/spatial/transformApi.lua:44
@@ -43,15 +44,15 @@ Base chain: Node
 - `getWorldTransform` — source/engine/nodes/spatial/transformApi.lua:57
 - `initialize` — source/engine/nodes/spatial/node3D.lua:12
 - `isVisible` — source/engine/nodes/spatial/node3D.lua:78
-- `pointToLocalSpace` — source/engine/nodes/spatial/transformApi.lua:136
-- `pointToWorldSpace` — source/engine/nodes/spatial/transformApi.lua:129
+- `pointToLocalSpace` — source/engine/nodes/spatial/transformApi.lua:142
+- `pointToWorldSpace` — source/engine/nodes/spatial/transformApi.lua:135
 - `setCFrame` — source/engine/nodes/spatial/node3D.lua:315
-- `setLocalMatrix` — source/engine/nodes/spatial/transformApi.lua:89
-- `setLocalTransform` — source/engine/nodes/spatial/transformApi.lua:63
-- `setParent` — source/engine/nodes/spatial/transformApi.lua:166
-- `setWorldCFrame` — source/engine/nodes/spatial/transformApi.lua:122
-- `setWorldMatrix` — source/engine/nodes/spatial/transformApi.lua:95
-- `setWorldTransform` — source/engine/nodes/spatial/transformApi.lua:106
-- `vectorToLocalSpace` — source/engine/nodes/spatial/transformApi.lua:152
-- `vectorToWorldSpace` — source/engine/nodes/spatial/transformApi.lua:144
+- `setLocalMatrix` — source/engine/nodes/spatial/transformApi.lua:95
+- `setLocalTransform` — source/engine/nodes/spatial/transformApi.lua:69
+- `setParent` — source/engine/nodes/spatial/transformApi.lua:172
+- `setWorldCFrame` — source/engine/nodes/spatial/transformApi.lua:128
+- `setWorldMatrix` — source/engine/nodes/spatial/transformApi.lua:101
+- `setWorldTransform` — source/engine/nodes/spatial/transformApi.lua:112
+- `vectorToLocalSpace` — source/engine/nodes/spatial/transformApi.lua:158
+- `vectorToWorldSpace` — source/engine/nodes/spatial/transformApi.lua:150
 <!-- generated:end -->

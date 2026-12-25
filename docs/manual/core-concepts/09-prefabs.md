@@ -47,6 +47,6 @@ A prefab scene may also have the usual hooks, and they run for every copy: `crea
 
 `scene://x` in a prefab is the prefab scene's own asset. `../scene://x` is an asset of the scene that loaded it. This is how a prefab brings its own models, textures and sounds with it.
 
-A prefab uses the same `Scene.create(scene, context)` shape as a scene, so everything you know about scenes applies. The details (nested prefabs, systems per copy, `scene://` rewriting) are in the [prefabs guide](09-prefabs.md).
+A prefab uses the same `Scene.create(scene, context)` shape as a scene, so everything you know about scenes applies.
 
 **Next:** [conf.lua](10-conf-lua.md).

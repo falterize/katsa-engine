@@ -13,8 +13,8 @@ Source: source/katsa/graphics/gl/frame.lua:271
 
     function G.captureScreenshot(target)
 
-Schedules a screenshot of the next presented frame. target is a file name to save a PNG to, a
-function that receives the image data, or a channel.
+Schedules a screenshot of the next presented frame. target is a file name to save a PNG to or a
+function that receives the image data.
 
 ## `circle`
 
@@ -56,7 +56,7 @@ mesh; the transform arguments follow as in draw.
 
 ## `drawToWindow`
 
-Source: source/katsa/graphics/gl/frame.lua:445
+Source: source/katsa/graphics/gl/frame.lua:449
 
     function G.drawToWindow(record, fn)
 
@@ -91,7 +91,7 @@ Returns the blend mode ('alpha', 'add', 'multiply' ...) and its alpha mode ('alp
 
 ## `getCanvas`
 
-Source: source/katsa/graphics/objects/canvas.lua:271
+Source: source/katsa/graphics/objects/canvas.lua:295
 
     function G.getCanvas()
 
@@ -99,7 +99,7 @@ Returns the canvases that are drawn to now, or nothing when drawing goes to the 
 
 ## `getCanvasFormats`
 
-Source: source/katsa/graphics/objects/canvas.lua:308
+Source: source/katsa/graphics/objects/canvas.lua:332
 
     function G.getCanvasFormats(readable)
 
@@ -365,7 +365,7 @@ Draws a connected line through the points: line(x1, y1, x2, y2, ...) or line({ x
 
 ## `newCanvas`
 
-Source: source/katsa/graphics/objects/canvas.lua:280
+Source: source/katsa/graphics/objects/canvas.lua:304
 
     function G.newCanvas(width, height, settings)
 
@@ -382,7 +382,7 @@ Creates a font from a file path or data and a size, or the default font at a siz
 
 ## `newImage`
 
-Source: source/katsa/graphics/objects/canvas.lua:294
+Source: source/katsa/graphics/objects/canvas.lua:318
 
     function G.newImage(source, settings)
 
@@ -391,7 +391,7 @@ dpiscale.
 
 ## `newMesh`
 
-Source: source/katsa/graphics/objects/canvas.lua:300
+Source: source/katsa/graphics/objects/canvas.lua:324
 
     function G.newMesh(...)
 
@@ -469,7 +469,7 @@ Restores the state saved by the matching push. Popping more than was pushed is a
 
 ## `present`
 
-Source: source/katsa/graphics/gl/frame.lua:388
+Source: source/katsa/graphics/gl/frame.lua:392
 
     function G.present()
 
@@ -519,7 +519,7 @@ Re-applies the viewport and scissor after the window or the canvas changed size.
 
 ## `reset`
 
-Source: source/katsa/graphics/gl/frame.lua:456
+Source: source/katsa/graphics/gl/frame.lua:460
 
     function G.reset()
 
@@ -570,7 +570,7 @@ Sets how drawing mixes with what is already there: 'alpha', 'add', 'subtract', '
 
 ## `setCanvas`
 
-Source: source/katsa/graphics/objects/canvas.lua:260
+Source: source/katsa/graphics/objects/canvas.lua:284
 
     function G.setCanvas(...)
 
@@ -579,7 +579,7 @@ the screen. Options such as { depth = true, stencil = true } may follow.
 
 ## `setCanvasInternal`
 
-Source: source/katsa/graphics/objects/canvas.lua:195
+Source: source/katsa/graphics/objects/canvas.lua:219
 
     function G.setCanvasInternal(canvases, options)
 
@@ -765,7 +765,7 @@ true, or false and the compiler message. gles checks the mobile dialect.
 
 ## `withWindow`
 
-Source: source/katsa/graphics/gl/frame.lua:418
+Source: source/katsa/graphics/gl/frame.lua:422
 
     function G.withWindow(record, fn)
 

@@ -40,7 +40,7 @@ A **body** holds the physical state, a **collider** the shape, a **mesh** the pi
 | `linearDamping`, `angularDamping` | body | slow-down like air drag |
 | `gravityScale` | body | multiplier of the world gravity (0 floats) |
 | `autoSleep` | body | resting bodies stop costing time |
-| `bullet` | body | sweeps a fast body along its path so it cannot sink into or pass through a thin floor |
+| `bullet` | body | sweeps a fast body along its path so it cannot sink into or pass through a thin floor (Jolt only; Oimo ignores it and logs a warning) |
 | `canCollide`, `canQuery`, `isTrigger`, `collisionGroup` | collider | whether it collides, whether queries see it, is it only a zone, and its group name |
 
 The world's `gravity` (9.81 by default, in units per second squared) and `gravityDirection` (default down) are properties of the `World3D`. A zero direction switches gravity off.
@@ -77,6 +77,6 @@ Adding or removing bodies inside a contact callback is queued until the step end
 
 ## The step
 
-Physics runs in fixed steps (60 a second) with the picture interpolated between two steps, so a body is smooth at any frame rate. The world has a `timeScale` (0 pauses, 1 is normal). The engine steps each world exactly once per frame.
+Physics runs in fixed steps (60 a second) with the picture interpolated between two steps, so a body is smooth at any frame rate. The world has a `timeScale` (0 pauses, 1 is normal). Your scene steps its worlds once per frame in its `update` (`scene.physics3D:update(dt)`, see [The frame](../core-concepts/03-the-frame.md)); only a world with no scene, inside a `ViewportFrame`, steps itself.
 
 **Next:** [Collision shapes](02-collision-shapes.md).

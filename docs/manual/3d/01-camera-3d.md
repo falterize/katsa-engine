@@ -37,15 +37,22 @@ The world draws through its current camera. A camera looks along its local **+Z 
 | `near`, `far` | clip distances; `0 < near < far` |
 | `drawDistance` | nothing farther than this is drawn |
 | `orthoSize`, `zoom`, `orthoNear` | the orthographic lens (see below) |
-| `followMode` | `Free`, `FirstPerson` or `ThirdPerson`: the style of the built-in free camera |
+| `followMode` | `Free` (no following), `FirstPerson` or `ThirdPerson`: the built-in follow rig (see below) |
 
 ## Following a target
 
-A camera has no follow property: you place it. The simplest follow is an assignment in your `update`, as in the first tutorial:
+The built-in follow rig is set with properties: `followTarget` (the name of the node to follow), `followMode` (`FirstPerson` sits at the target, `ThirdPerson` stays `followDistance` behind it; `Free` turns following off), `followSmooth` (how fast the camera catches up) and `followSensitivity` (mouse look). A target that is spawned later or respawned under the same name is found again.
+
+```lua
+-- example
+local camera = world:create('Camera3D', { followTarget = 'Player', followMode = 'ThirdPerson', followDistance = 8 })
+```
+
+For full control, place the camera yourself. The simplest follow is an assignment in your `update`, as in the first tutorial:
 
 ```lua
 -- fragment
-function Scene.update(dt)
+function Scene.update(state, dt)
     local target = player.position
     camera.position = { target[1], target[2] + 4, target[3] - 8 }
 end
@@ -75,7 +82,7 @@ The visible half-height is `orthoSize / zoom`; the width follows the window. To 
 local origin, direction = camera:screenRay(x, y)     -- a ray through a screen pixel
 local sx, sy, depth = camera:project({ 4, 1, 10 })   -- a world point to a screen pixel
 local pixels = camera:pixelsPerUnitAt(10)            -- screen pixels per world unit at that depth
-if camera:visible({ 4, 1, 10 }, 2) then end          -- may a sphere (position, radius) be seen?
+if camera:canSee({ 4, 1, 10 }, 2) then end          -- may a sphere (position, radius) be seen?
 ```
 
 Always project, pick and cull through these methods and never divide by `camera.focal`: they are right for both lenses. `screenRay` fills and returns two tables; pass your own `origin, direction` tables to avoid garbage in a loop.

@@ -25,4 +25,4 @@ Base chain: Node3D → Node
 - `apply` — source/engine/nodes/spatial/remoteTransform3D.lua:89
 - `initialize` — source/engine/nodes/spatial/remoteTransform3D.lua:40
 - `mount` — source/engine/nodes/spatial/remoteTransform3D.lua:48
-- `update` — source/engine/nodes/spatial/remoteTransform3D.lua:110
+- `update` — source/engine/nodes/spatial/remoteTransform3D.lua:112

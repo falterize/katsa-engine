@@ -17,7 +17,7 @@ NO COMMENT
 
 ## `node`
 
-Source: source/engine/nodes/core/clone.lua:98
+Source: source/engine/nodes/core/clone.lua:101
 
     function Clone.node(node, overrides, parent)
 

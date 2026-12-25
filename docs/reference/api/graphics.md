@@ -14,7 +14,7 @@ end
 
 | Function | Description |
 | --- | --- |
-| `katsa.graphics.captureScreenshot(target)` | Schedules a screenshot of the next presented frame. target is a file name to save a PNG to, a function that receives the image data, or a channel. |
+| `katsa.graphics.captureScreenshot(target)` | Schedules a screenshot of the next presented frame. target is a file name to save a PNG to or a function that receives the image data. |
 | `katsa.graphics.circle(mode, x, y, radius, segments)` | Draws a circle: mode 'fill' or 'line', centre x, y, radius, and the number of polygon segments (default grows with the radius). |
 | `katsa.graphics.clear(...)` | Clears the screen or the active canvas. With no arguments it uses the background colour; otherwise pass r, g, b, a (0..1) or one colour table per canvas, and false to keep a canvas untouched. |
 | `katsa.graphics.draw(drawable, ...)` | Draws an image, canvas, mesh, text or sprite batch at x, y with optional rotation, scale, origin and shear: draw(drawable, x, y, r, sx, sy, ox, oy, kx, ky). An image may be preceded by a quad: draw(image, quad, x, y, ...). |

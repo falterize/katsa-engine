@@ -18,7 +18,7 @@ Keys and options that help you see what the game is doing.
 | **F6** | Export |
 | **F10** | The menu |
 
-These work in every scene of every project. They are input actions named `tool.<id>`, so a game can rebind them.
+F1, F3 and F6 are part of the engine and work in every scene. F2 and F4 come with the `devTools` plugin and F10 with the `imgui` plugin (`plugins = { devTools = true }` in `conf.lua` brings both, as in the example project). They are input actions named `tool.<id>`, so a game can rebind them.
 
 ## Command-line options
 

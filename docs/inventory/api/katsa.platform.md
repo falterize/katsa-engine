@@ -22,7 +22,7 @@ Makes `raw` the window every other platform call refers to, and its drawable cur
 
 ## `cancelFlash`
 
-Source: source/katsa/platform/sdl2/init.lua:501
+Source: source/katsa/platform/sdl2/init.lua:506
 
     function Platform:cancelFlash()
 
@@ -38,7 +38,7 @@ NO COMMENT
 
 ## `close`
 
-Source: source/katsa/platform/sdl2/init.lua:552
+Source: source/katsa/platform/sdl2/init.lua:557
 
     function Platform:close()
 
@@ -71,7 +71,7 @@ NO COMMENT
 
 ## `flashWindow`
 
-Source: source/katsa/platform/sdl2/init.lua:494
+Source: source/katsa/platform/sdl2/init.lua:499
 
     function Platform:flashWindow(untilFocused)
 
@@ -229,7 +229,7 @@ The size the game sees: the content size when the content is scaled, else the wi
 
 ## `getDPIScale`
 
-Source: source/katsa/platform/sdl2/init.lua:433
+Source: source/katsa/platform/sdl2/init.lua:438
 
     function Platform:getDPIScale()
 
@@ -261,7 +261,7 @@ NO COMMENT
 
 ## `getDrawableSize`
 
-Source: source/katsa/platform/sdl2/init.lua:419
+Source: source/katsa/platform/sdl2/init.lua:424
 
     function Platform:getDrawableSize()
 
@@ -285,7 +285,7 @@ NO COMMENT
 
 ## `getMode`
 
-Source: source/katsa/platform/sdl2/init.lua:413
+Source: source/katsa/platform/sdl2/init.lua:418
 
     function Platform:getMode()
 
@@ -309,7 +309,7 @@ NO COMMENT
 
 ## `getName`
 
-Source: source/katsa/platform/sdl2/init.lua:255
+Source: source/katsa/platform/sdl2/init.lua:256
 
     function Platform:getName()
 
@@ -349,7 +349,7 @@ NO COMMENT
 
 ## `getProcAddress`
 
-Source: source/katsa/platform/sdl2/init.lua:455
+Source: source/katsa/platform/sdl2/init.lua:460
 
     function Platform:getProcAddress(name)
 
@@ -365,7 +365,7 @@ NO COMMENT
 
 ## `getRawMode`
 
-Source: source/katsa/platform/sdl2/init.lua:400
+Source: source/katsa/platform/sdl2/init.lua:405
 
     function Platform:getRawMode()
 
@@ -384,7 +384,7 @@ NO COMMENT
 
 ## `getSafeArea`
 
-Source: source/katsa/platform/sdl2/init.lua:443
+Source: source/katsa/platform/sdl2/init.lua:448
 
     function Platform:getSafeArea()
 
@@ -402,7 +402,7 @@ the window or was just moved by the program.
 
 ## `getShortSide`
 
-Source: source/katsa/platform/sdl2/init.lua:391
+Source: source/katsa/platform/sdl2/init.lua:396
 
     function Platform:getShortSide()
 
@@ -419,7 +419,7 @@ names.
 
 ## `getTicks`
 
-Source: source/katsa/platform/sdl2/init.lua:508
+Source: source/katsa/platform/sdl2/init.lua:513
 
     function Platform:getTicks()
 
@@ -427,7 +427,7 @@ NO COMMENT
 
 ## `getTitle`
 
-Source: source/katsa/platform/sdl2/init.lua:522
+Source: source/katsa/platform/sdl2/init.lua:527
 
     function Platform:getTitle()
 
@@ -435,7 +435,7 @@ The title of the window the calls are aimed at, as the system has it.
 
 ## `getUIScale`
 
-Source: source/katsa/platform/sdl2/init.lua:380
+Source: source/katsa/platform/sdl2/init.lua:385
 
     function Platform:getUIScale(shortSide)
 
@@ -459,7 +459,7 @@ The system's id of the window the calls are aimed at.
 
 ## `getWindowKey`
 
-Source: source/katsa/platform/sdl2/init.lua:428
+Source: source/katsa/platform/sdl2/init.lua:433
 
     function Platform:getWindowKey()
 
@@ -711,7 +711,7 @@ mode: false (windowed), true or 'desktop' (borderless at desktop size), 'exclusi
 
 ## `setIcon`
 
-Source: source/katsa/platform/sdl2/init.lua:528
+Source: source/katsa/platform/sdl2/init.lua:533
 
     function Platform:setIcon(pixels, width, height)
 
@@ -728,7 +728,7 @@ NO COMMENT
 
 ## `setMode`
 
-Source: source/katsa/platform/sdl2/init.lua:261
+Source: source/katsa/platform/sdl2/init.lua:262
 
     function Platform:setMode(width, height, flags)
 
@@ -834,7 +834,7 @@ NO COMMENT
 
 ## `setTitle`
 
-Source: source/katsa/platform/sdl2/init.lua:512
+Source: source/katsa/platform/sdl2/init.lua:517
 
     function Platform:setTitle(title)
 
@@ -852,7 +852,7 @@ the desktop (DWM), the way GLFW does it. Returns whether the call could be made.
 
 ## `setVSync`
 
-Source: source/katsa/platform/sdl2/init.lua:364
+Source: source/katsa/platform/sdl2/init.lua:369
 
     function Platform:setVSync(interval)
 
@@ -878,7 +878,7 @@ are done frees memory under them and crashes the process, sometimes only at exit
 
 ## `showMessageBox`
 
-Source: source/katsa/platform/sdl2/init.lua:469
+Source: source/katsa/platform/sdl2/init.lua:474
 
     function Platform:showMessageBox(title, message, kind, buttons, attach, enter, escape)
 
@@ -898,7 +898,7 @@ at: the platform itself for the main window, the window's record for any other.
 
 ## `swap`
 
-Source: source/katsa/platform/sdl2/init.lua:460
+Source: source/katsa/platform/sdl2/init.lua:465
 
     function Platform:swap()
 
