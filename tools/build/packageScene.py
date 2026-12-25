@@ -2,7 +2,9 @@
 
 from pathlib import Path
 import argparse
+import shutil
 import subprocess
+import sys
 import tarfile
 import zipfile
 
@@ -31,10 +33,15 @@ def package(source: Path, target: Path):
                 for path in directories + files:
                     archive.add(path, path.relative_to(source).as_posix(), recursive=False)
         elif name.endswith('.7z'):
-            # bsdtar is included with current Windows; other hosts can install it.
+            # 7z needs libarchive's bsdtar: `tar` is bsdtar on Windows and macOS, while Linux `tar`
+            # is GNU tar (no 7z) and bsdtar comes with the libarchive-tools package.
+            native = sys.platform in ('win32', 'darwin')
+            bsdtar = shutil.which('bsdtar') or (native and shutil.which('tar'))
+            if not bsdtar:
+                raise ValueError('Writing .7z needs bsdtar (install libarchive-tools)')
             subprocess.run(
                 [
-                    'tar',
+                    bsdtar,
                     '--format=7zip',
                     '-cf',
                     str(temporary),

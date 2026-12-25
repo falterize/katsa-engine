@@ -54,6 +54,9 @@ local function show(value)
             return '{' .. table.concat(parts, ', ') .. '}'
         end
         return text
+    elseif kind == 'function' then
+        -- A method shadowing a property: its address changes every run.
+        return 'function'
     end
     return tostring(value)
 end
@@ -117,7 +120,15 @@ function Inventory.run(self)
     for _, name in ipairs(sorted(classes)) do
         local class = classes[name]
         local created, node
-        for _, parent in ipairs({ false, ui.content, ui, mesh, body, sound or false, body2D or false }) do
+        for _, parent in ipairs({
+            false,
+            ui.content,
+            ui,
+            mesh,
+            body,
+            sound or false,
+            body2D or false,
+        }) do
             created, node = pcall(world.create, world, name, { name = 'Probe' }, parent or nil)
             if created then
                 break

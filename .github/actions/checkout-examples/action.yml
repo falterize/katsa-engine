@@ -1,5 +1,7 @@
 name: Check out the examples project
-description: Clones katsa-engine-examples into ./examples on the branch with the engine's name, else main.
+description: >-
+  Clones katsa-engine-examples into ./examples on the branch with the engine's name; for a version
+  branch without a matching examples branch (v109.4), the newest earlier version branch; else main.
 runs:
   using: composite
   steps:
@@ -7,4 +9,15 @@ runs:
       run: |
         branch="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
         repo=https://github.com/falterize/katsa-engine-examples.git
-        git clone --depth 1 --branch "$branch" "$repo" examples || git clone --depth 1 "$repo" examples
+        pick="$branch"
+        if ! git ls-remote --exit-code --heads "$repo" "$branch" > /dev/null; then
+          pick=main
+          if [[ "$branch" =~ ^v[0-9]+(\.[0-9]+)*$ ]]; then
+            # Version branches sort with -V; keep the newest one that is not newer than ours.
+            earlier=$(git ls-remote --heads "$repo" | sed -n 's|.*refs/heads/\(v[0-9.]*\)$|\1|p' \
+              | { cat; echo "$branch"; } | sort -V | sed -n "/^$branch\$/q;p" | tail -1)
+            [ -n "$earlier" ] && pick="$earlier"
+          fi
+        fi
+        echo "Examples branch: $pick"
+        git clone --depth 1 --branch "$pick" "$repo" examples

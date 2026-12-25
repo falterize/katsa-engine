@@ -5,19 +5,36 @@ local Node = require('source.engine.nodes')
 local Tests = {}
 Tests.__index = Tests
 
+-- The base of every focused suite since v107. A failed check is reported and the suite goes on,
+-- so one regression does not hide the checks after it; `finish` (called by the engine when the
+-- run quits) then ends the process with status 1. An error thrown by a test still ends the run at
+-- once (its state is unknown).
 function Tests.new(manager)
     io.stdout:setvbuf('no')
     katsa.errorhandler = function(message)
-        print('FAILED Physics2D ' .. tostring(message))
+        print('FAILED ' .. tostring(message))
         os.exit(1)
     end
-    return setmetatable({ manager = manager, count = 0 }, Tests)
+    return setmetatable({ manager = manager, count = 0, failed = 0 }, Tests)
+end
+
+function Tests:finish()
+    print(('Checks: %d passed, %d failed'):format(self.count, self.failed))
+    if self.failed > 0 then
+        os.exit(1)
+    end
 end
 
 function Tests:check(value, label)
-    assert(value, label)
+    if not value then
+        local caller = debug.getinfo(2, 'Sl')
+        self.failed = self.failed + 1
+        print(('FAIL %s (%s:%d)'):format(label, caller.short_src, caller.currentline))
+        return false
+    end
     self.count = self.count + 1
-    print('PASS Physics2D', label)
+    print('PASS', label)
+    return true
 end
 
 local function near(a, b, tolerance)
@@ -48,7 +65,8 @@ end
 
 function Tests:motion()
     local meter = katsa.physics.getMeter()
-    local world, ui, physics, body, release = self:environment({ gravity = { 0, 640 }, unitsPerMeter = 64 })
+    local world, ui, physics, body, release =
+        self:environment({ gravity = { 0, 640 }, unitsPerMeter = 64 })
     local floor = body(200, 300, 'Static', { shape = 'Box', size = { 500, 20 } })
     local ball = body(200, 0, 'Dynamic', { shape = 'Circle', radius = 10 })
     local enters = 0

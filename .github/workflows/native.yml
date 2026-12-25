@@ -91,9 +91,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # The runner image sets ANDROID_NDK_HOME itself; restating it from the (empty) workflow env
+      # would blank it.
       - name: Native libraries for every ABI
-        env:
-          ANDROID_NDK_HOME: ${{ env.ANDROID_NDK_HOME }}
         run: python3 tools/native/build.py android
       - uses: actions/upload-artifact@v4
         with:

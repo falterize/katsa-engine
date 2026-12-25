@@ -9,5 +9,6 @@ project="${KATSA_PROJECT:-../katsa-engine-examples}"
 [ -d "$project" ] || project=.
 timeout "$limit" xvfb-run -a luajit tools/dev/katsa.lua "$project" "$flag" > "$log" 2>&1
 status=$?
-printf 'passed: %s  failed: %s  exit: %s  log: %s\n' "$(grep -c '^PASS' "$log")" "$(grep -c '^FAIL' "$log")" "$status" "$log"
+# A check prints 'PASS label'; the closing 'PASSED <count> ...' line is not a check.
+printf 'passed: %s  failed: %s  exit: %s  log: %s\n' "$(grep -c '^PASS[[:space:]]' "$log")" "$(grep -c '^FAIL' "$log")" "$status" "$log"
 grep -m5 -E '^FAIL|Error|error:' "$log" | cut -c1-240

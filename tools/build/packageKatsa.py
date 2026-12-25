@@ -35,25 +35,36 @@ BOOT_SOURCE = ROOT / 'source' / 'katsa' / 'host' / 'entry.lua'
 RUNTIME_DIR = ROOT / 'source' / 'katsa'
 
 # Top-level names that are never part of a game archive.
-SKIPPED_TOP = {'.git', '.github', 'android', 'build', 'dist', 'native', 'tools', 'docs', '__pycache__', 'lib'}
-# Third-party C/C++ sources are only needed to build the native libraries.
-SKIPPED_VENDOR = {'box2d', 'enet', 'stb'}
+SKIPPED_TOP = {'android', 'build', 'dist', 'native', 'tools', 'docs', '__pycache__', 'lib'}
+# Third-party C/C++ sources are only needed to build the native libraries; their licences, Lua
+# code, prebuilt libraries and `.ffi.h` declarations (read by ffi.cdef at run time) are kept.
+SOURCE_SUFFIXES = {'.c', '.cc', '.cpp', '.cxx', '.h', '.hpp', '.inl', '.S', '.asm'}
 SKIPPED_NAMES = {'__pycache__', '.DS_Store', 'Thumbs.db'}
 SKIPPED_SUFFIXES = {'.pyc'}
 FIXED_TIME = (2020, 1, 1, 0, 0, 0)
+
+
+def _native_source(relative: Path) -> bool:
+    name = relative.name
+    if name == 'CMakeLists.txt':
+        return True
+    return relative.suffix in SOURCE_SUFFIXES and not name.endswith('.ffi.h')
 
 
 def _skipped(relative: Path, with_validation: bool, is_project: bool) -> bool:
     parts = relative.parts
     if any(part in SKIPPED_NAMES for part in parts) or relative.suffix in SKIPPED_SUFFIXES:
         return True
+    # Hidden files and folders (.git, .env, .vscode) never ship, from any folder.
+    if any(part.startswith('.') for part in parts):
+        return True
     if not is_project:
         return False
-    if parts[0] in SKIPPED_TOP or parts[0].startswith('.'):
+    if parts[0] in SKIPPED_TOP:
         return True
     if parts[0] == 'validation' and not with_validation:
         return True
-    return len(parts) > 1 and parts[0] == 'vendor' and parts[1] in SKIPPED_VENDOR
+    return parts[0] == 'vendor' and _native_source(relative)
 
 
 def _info(name: str, directory: bool, stored: bool) -> zipfile.ZipInfo:

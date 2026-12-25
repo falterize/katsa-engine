@@ -15,7 +15,7 @@ def game_root(paths):
     roots = [
         name[: -len('main.lua')]
         for name in names
-        if name.endswith('main.lua')
+        if name == 'main.lua' or name.endswith('/main.lua')  # not 'scripts/domain.lua'
     ]
     if '' in roots:
         return ''

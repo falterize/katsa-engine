@@ -117,8 +117,9 @@ function Bootstrap.install(options)
         end
         local interrupted = false
         if not testing and not smoke then
-            interrupted =
-                require('source.engine.debug.log.session').start(Runtime.headless and 'server' or nil)
+            interrupted = require('source.engine.debug.log.session').start(
+                Runtime.headless and 'server' or nil
+            )
         end
         katsa.graphics.setDefaultFilter('linear', 'linear')
         manager = Manager.new(options.managerOptions)
@@ -219,7 +220,10 @@ function Bootstrap.install(options)
             local scene, message = manager:switch(createScene, source)
             if not scene then
                 -- The red crash screen with the full report, like any other error.
-                error('Could not start scene "' .. tostring(source) .. '": ' .. tostring(message), 0)
+                error(
+                    'Could not start scene "' .. tostring(source) .. '": ' .. tostring(message),
+                    0
+                )
             end
         end
         if options.registry then
@@ -352,6 +356,10 @@ function Bootstrap.install(options)
     function katsa.quit()
         if manager and manager:dispatch('quit') == true then
             return true
+        end
+        -- A test run reports its result (and fails the process when a check failed).
+        if testRunner and testRunner.finish then
+            testRunner:finish()
         end
         require('source.engine.debug.log.session').mark(nil, false)
         WindowHost.closeAll()
