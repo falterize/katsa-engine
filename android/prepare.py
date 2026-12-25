@@ -30,11 +30,14 @@ DEPS = HERE / 'deps'
 JNI = HERE / 'app' / 'src' / 'main' / 'jniLibs'
 ASSETS = HERE / 'app' / 'src' / 'main' / 'assets'
 
+# Tags, or a full commit for LuaJIT (its v2.1 branch moves; a pinned commit keeps every APK built
+# from the same JIT). A clone or a LuaJIT build from another revision is replaced (REVISION_FILE).
 SOURCES = {
     'SDL2': ('https://github.com/libsdl-org/SDL.git', 'release-2.30.9'),
     'openal-soft': ('https://github.com/kcat/openal-soft.git', '1.23.1'),
-    'LuaJIT': ('https://github.com/LuaJIT/LuaJIT.git', 'v2.1'),
+    'LuaJIT': ('https://github.com/LuaJIT/LuaJIT.git', 'b82d612fe6d4d9901e63cb9fb9d7ddd201b03180'),
 }
+REVISION_FILE = '.katsa-revision'
 # Android ABI -> (clang target triple, 32-bit host needed, folder of vendor/joltPhysics/native or None)
 ABIS = {
     'arm64-v8a': ('aarch64-linux-android24', False, 'android-arm64'),
@@ -60,19 +63,35 @@ def ndk_toolchain():
     return bin_dir
 
 
+def revision_of(folder):
+    stamp = folder / REVISION_FILE
+    return stamp.read_text(encoding='utf-8').strip() if stamp.is_file() else None
+
+
 def fetch_sources():
     DEPS.mkdir(exist_ok=True)
-    for name, (url, tag) in SOURCES.items():
+    for name, (url, revision) in SOURCES.items():
         target = DEPS / name
         if target.exists():
-            continue
-        run(['git', 'clone', '--depth', '1', '--branch', tag, url, target])
+            # A clone made before the stamp existed is kept for a tag (tags do not move).
+            stamp = revision_of(target)
+            if stamp == revision or (stamp is None and len(revision) != 40):
+                continue
+            shutil.rmtree(target)
+        if len(revision) == 40:
+            run(['git', 'init', '-q', target])
+            run(['git', '-C', target, 'fetch', '-q', '--depth', '1', url, revision])
+            run(['git', '-C', target, 'checkout', '-q', 'FETCH_HEAD'])
+        else:
+            run(['git', 'clone', '--depth', '1', '--branch', revision, url, target])
+        (target / REVISION_FILE).write_text(revision, encoding='utf-8')
 
 
 def build_luajit(abi, bin_dir):
     triple, needs32, _ = ABIS[abi]
     prefix = DEPS / 'luajit' / abi
-    if (prefix / 'lib' / 'libluajit-5.1.a').is_file():
+    revision = SOURCES['LuaJIT'][1]
+    if (prefix / 'lib' / 'libluajit-5.1.a').is_file() and revision_of(prefix) == revision:
         return
     if sys.platform == 'win32' or not shutil.which('make'):
         sys.exit(
@@ -101,6 +120,7 @@ def build_luajit(abi, bin_dir):
     shutil.copy2(source / 'src' / 'libluajit.a', prefix / 'lib' / 'libluajit-5.1.a')
     for header in LUAJIT_HEADERS:
         shutil.copy2(source / 'src' / header, include / header)
+    (prefix / REVISION_FILE).write_text(revision, encoding='utf-8')
     shutil.rmtree(source, ignore_errors=True)
 
 

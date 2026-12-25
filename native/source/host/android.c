@@ -37,22 +37,28 @@ void host_report(const char* message, const char* detail) {
 /* stdout / stderr -> logcat                                                                      */
 /* ---------------------------------------------------------------------------------------------- */
 
-/* Thread body: reads the pipe and writes every complete line (or every 1023 bytes of a longer
- * one) to logcat. Runs for the lifetime of the process. */
+/* Thread body: reads the pipe in blocks and writes every complete line (or every 1023 bytes of a
+ * longer one) to logcat. Runs for the lifetime of the process. Reading a byte per call cost a
+ * system call per character, and a reader that falls behind fills the pipe and blocks the game's
+ * writes. */
 static void* forward_log(void* argument) {
     int pipe_read = (int)(intptr_t)argument;
     char line[1024];
+    char block[4096];
     size_t used = 0;
-    char c;
-    while (read(pipe_read, &c, 1) == 1) {
-        if (c != '\n') {
-            line[used++] = c;
-        }
-        /* A full buffer is written out and the byte that filled it is kept, not dropped. */
-        if (c == '\n' || used == sizeof line - 1) {
-            line[used] = '\0';
-            __android_log_write(ANDROID_LOG_INFO, LOG_TAG, line);
-            used = 0;
+    ssize_t got;
+    while ((got = read(pipe_read, block, sizeof block)) > 0) {
+        for (ssize_t i = 0; i < got; i++) {
+            char c = block[i];
+            if (c != '\n') {
+                line[used++] = c;
+            }
+            /* A full buffer is written out and the byte that filled it is kept, not dropped. */
+            if (c == '\n' || used == sizeof line - 1) {
+                line[used] = '\0';
+                __android_log_write(ANDROID_LOG_INFO, LOG_TAG, line);
+                used = 0;
+            }
         }
     }
     return NULL;

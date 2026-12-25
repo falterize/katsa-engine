@@ -6,6 +6,9 @@ local JitGuard = require('./jitGuard')
 local FrameLoop = {}
 
 local SLOW_EVENTS_MS = 30
+-- A slow event phase is reported at most once per this many seconds: at 2 fps a line per frame
+-- (a file append and a logcat write each) would add to the slowness it reports.
+local SLOW_EVENTS_EVERY = 1
 
 function FrameLoop.run()
     if katsa.load then
@@ -19,6 +22,7 @@ function FrameLoop.run()
     local perf = katsa.log and PerfLog.enabled() and PerfLog.new() or nil
     local previousStarted
     local slowName, slowTime = 'pump', 0
+    local slowReported = -math.huge
     return function()
         local started = katsa.timer.getTime()
         -- Measure at the same boundary each frame. Measuring after event pumping
@@ -44,7 +48,12 @@ function FrameLoop.run()
         JitGuard.update(updated)
         local events = (updated - started) * 1000
         -- A long event phase is either the OS (the pump) or one handler; say which.
-        if events > SLOW_EVENTS_MS and katsa.log then
+        if
+            events > SLOW_EVENTS_MS
+            and katsa.log
+            and updated - slowReported >= SLOW_EVENTS_EVERY
+        then
+            slowReported = updated
             katsa.log.warn(
                 ('Slow event phase: %.0f ms, longest part "%s" %.0f ms'):format(
                     events,

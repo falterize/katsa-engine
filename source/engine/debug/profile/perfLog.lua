@@ -1,6 +1,9 @@
 -- Frame-time summary written to the log every few seconds (Android by default, KATSA_PERFLOG=1
 -- elsewhere), so a phone without a cable still reports where a slow frame goes: the phone console
 -- and the crash report show the log. All values are milliseconds per frame averaged over the window.
+-- KATSA_PERFLOG=profile also logs LuaJIT sampling profiles. They are opt-in: stopping a profile
+-- flushes every compiled trace (lj_profile.c), and a phone then spends seconds compiling the same
+-- code again, which looked like the lag the profile was meant to explain.
 local PerfLog = {}
 PerfLog.__index = PerfLog
 
@@ -24,13 +27,19 @@ local STATES = {
 function PerfLog.enabled()
     local flag = os.getenv('KATSA_PERFLOG')
     if flag then
-        return flag == '1'
+        return flag == '1' or flag == 'profile'
     end
     return katsa.system.getOS() == 'Android'
 end
 
 function PerfLog.new()
-    return setmetatable({ frames = 0, started = nil, sum = {}, worst = 0 }, PerfLog)
+    return setmetatable({
+        frames = 0,
+        started = nil,
+        sum = {},
+        worst = 0,
+        profiles = os.getenv('KATSA_PERFLOG') == 'profile',
+    }, PerfLog)
 end
 
 -- One line per window: how many traces the compiler started, finished, abandoned and flushed, and
@@ -126,6 +135,9 @@ function PerfLog:trackScene(now, averageFrame)
         end
         return
     end
+    if not self.profiles then
+        return
+    end
     local age = now - self.sceneStarted
     -- A slow window is profiled where it happens (moving, a panel open), whatever the scene age.
     if
@@ -140,6 +152,12 @@ function PerfLog:trackScene(now, averageFrame)
         self.profiled = true
         self:startProfile(PROFILE_LENGTH)
     end
+end
+
+-- Keeps the draw statistics of the frame just drawn (before present resets them) for the next
+-- perf line.
+function PerfLog:capture()
+    self.stats = katsa.graphics.getStats(self.stats)
 end
 
 -- `timings` is Runtime.timings after the frame; `frameMs` the whole frame including the wait.
