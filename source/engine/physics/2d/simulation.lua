@@ -3,7 +3,9 @@ local Contacts = require('./contacts')
 local Simulation = {}
 
 local function capture(body, previous)
-    local x, y = body:getPosition()
+    local f = body.space.factor
+    local x, y = body.raw:getPosition()
+    x, y = x / f, y / f
     if previous then
         body.previousX, body.previousY, body.previousAngle = x, y, body.raw:getAngle()
     else

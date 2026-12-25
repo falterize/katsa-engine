@@ -109,14 +109,19 @@ function Camera2D:worldToScreen(x, y, width, height)
     return width / 2 + (dx * c - dy * s) * scale, height / 2 - (dx * s + dy * c) * scale
 end
 
--- Converts a world point { x, y } to a screen point { x, y } of the plane this camera belongs to.
+-- Converts a world point { x, y } to a pixel of the window: returns x, y, like Camera3D:project.
+-- The layout scale and offset of the camera's 2D world are applied (`layoutMode = 'Fit'`).
 function Camera2D:project(point)
-    return self:worldToScreen(point[1], point[2], self._plane.width, self._plane.height)
+    local plane = self._plane
+    local x, y = self:worldToScreen(point[1], point[2], plane.width, plane.height)
+    return x * plane.scale + plane.offsetX, y * plane.scale + plane.offsetY
 end
 
--- Converts a screen point to a world point { x, y } of the plane this camera belongs to.
+-- Converts a pixel of the window (a pointer position) to a world point { x, y }.
 function Camera2D:unproject(x, y)
-    local wx, wy = self:screenToWorld(x, y, self._plane.width, self._plane.height)
+    local plane = self._plane
+    x, y = plane:screenToLayout(x, y)
+    local wx, wy = self:screenToWorld(x, y, plane.width, plane.height)
     return { wx, wy }
 end
 

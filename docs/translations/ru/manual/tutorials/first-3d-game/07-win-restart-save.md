@@ -1,193 +1,275 @@
 # Победа, перезапуск и сохранение
 
-Игре нужен конец. Когда взята последняя монета, вы останавливаете таймер, показываете результат и сохраняете лучшее время на следующий запуск.
+Забег заканчивается, когда подобрана последняя монета. Игра останавливает часы, хранит лучшее время в файле и начинает заново по клавише или щелчку.
 
 **Вы узнаете**
 
 - как добавить действие ввода,
-- как сохранить и загрузить значение,
-- как перезапустить забег, не перезагружая сцену.
+- как добавить собственную систему,
+- как сохранить и прочитать значение,
+- как надпись становится кнопкой.
 
 ## Действие перезапуска
 
-Добавьте `restart` в действия сцены. Замените `conf.lua` сцены (`game/scenes/start/conf.lua`):
+Добавьте `restart` в `conf.lua` сцены: R на клавиатуре, Y на геймпаде.
 
-```lua title="game/scenes/start/conf.lua"
--- Scene settings: the input actions this scene reads (see docs/manual/input/01-actions.md).
+```lua title="scenes/start/conf.lua"
+-- The scene's settings. `input` lists the actions the scene reads and what triggers each one: keys,
+-- mouse buttons, the wheel and gamepads (docs/manual/input/01-actions.md). The touch controls press
+-- the same actions, so the player code reads one thing for every device.
 return {
     input = {
         moveLeft = { 'key:a', 'key:left', 'axis:leftx.left' },
         moveRight = { 'key:d', 'key:right', 'axis:leftx.right' },
         moveForward = { 'key:w', 'key:up', 'axis:lefty.up' },
         moveBack = { 'key:s', 'key:down', 'axis:lefty.down' },
+        lookLeft = { 'axis:rightx.left' },
+        lookRight = { 'axis:rightx.right' },
+        lookUp = { 'axis:righty.up' },
+        lookDown = { 'axis:righty.down' },
         jump = { 'key:space', 'pad:a' },
+        sprint = { 'key:lshift', 'key:rshift', 'pad:leftstick' },
+        zoomIn = { 'wheel:up', 'pad:dpup' },
+        zoomOut = { 'wheel:down', 'pad:dpdown' },
+        freeCursor = { 'key:escape' },
         restart = { 'key:r', 'pad:y' },
     },
 }
 ```
 
-`'pad:y'` — кнопка Y геймпада. Теперь работает `map:justPressed('restart')`.
+## Часы — это система
 
-## Монеты, которые возвращаются
+Каждый файл в `systems/` — система: сцена находит его сама. Создайте `systems/run.lua`; она считает время, пока идёт забег, показывает его и начинает заново, когда нажат `restart`:
 
-Перезапуск должен вернуть монеты. У `Coins` появляется `reset()`: он убирает оставшееся и строит все монеты заново; `create` вызывает его один раз.
+```lua title="scenes/start/systems/run.lua"
+-- The run: counts the time until every coin is picked up and starts again on R (or Y on a gamepad).
+-- Every file in systems/ is a system; this one runs after the simulation (main.lua orders them).
+local Run = {}
+Run.__index = Run
 
-```lua title="game/scenes/start/scripts/coins.lua"
--- The coins: small gold discs that count when the player touches them.
-local Coins = {}
-Coins.__index = Coins
-
-local SPIN_SPEED = 90 -- degrees per second
-
--- `onCollect(count)` is called every time the player picks one up.
-function Coins.create(world, positions, onCollect)
-    local self = setmetatable({ world = world, positions = positions, onCollect = onCollect }, Coins)
-    self.total = #positions
-    self:reset()
-    return self
+function Run.create(state)
+    return setmetatable({ state = state }, Run)
 end
 
--- Puts every coin back and sets the count to zero.
-function Coins:reset()
-    for _, item in ipairs(self.items or {}) do
-        item.body:destroy()
+function Run:update3D(dt)
+    local state = self.state
+    if state.scene.input.map:justPressed('restart') then
+        state:restart()
     end
-    self.items, self.count = {}, 0
-    for index, position in ipairs(self.positions) do
-        local coin = self.world:create('Body3D', {
-            name = 'Coin' .. index,
-            bodyType = 'Static',
-            position = position,
-        })
-        -- A trigger collider reports overlaps but never blocks the player.
-        coin:addCollider({ name = 'Pickup', shape = 'Sphere', size = { 1.4, 1.4, 1.4 }, isTrigger = true })
-        local mesh = self.world:create('Mesh3D', {
-            name = 'CoinMesh',
-            shape = 'Sphere',
-            size = { 0.6, 0.6, 0.15 },
-            color = { 1, 0.82, 0.15 },
-            castShadow = true,
-        }, coin)
-        coin.triggerEnter:connect(function(other)
-            if other.name == 'Player' and not coin.collected then
-                coin.collected = true
-                self.count = self.count + 1
-                self.onCollect(self.count)
-            end
-        end)
-        self.items[#self.items + 1] = { body = coin, mesh = mesh }
+    if not state.won then
+        state.time = state.time + dt
+        state.interface:setTime(state.time)
     end
 end
 
-function Coins:update(dt)
-    for index = #self.items, 1, -1 do
-        local item = self.items[index]
-        if item.body.collected then
-            -- Removed here, not inside the contact callback that reported the pickup.
-            item.body:destroy()
-            table.remove(self.items, index)
-        else
-            local rotation = item.mesh.rotation
-            item.mesh.rotation = { rotation[1], rotation[2] + SPIN_SPEED * dt, rotation[3] }
-        end
-    end
-end
-
-return Coins
+return Run
 ```
 
-## Решает игра
+`create(state)` системы получает состояние сцены, которое вернул `content.lua`. Задайте ей порядок в `main.lua` — после симуляции, чтобы она считала время кадра, подборы которого уже известны:
 
-`Game` считает время, решает, что забег выигран, и общается с HUD, игроком и монетами. Лучшее время хранится через `scene.data`:
+```lua title="scenes/start/main.lua"
+-- The scene's lifecycle. `scripts/content.lua` builds the scene; the systems in `systems/` run it
+-- every frame, in the order of SYSTEMS (systems not listed run after them, by name).
+local Scene = {}
 
-- `scene.data:scope('coinrun')` — именованная папка в каталоге сохранений игры (папка с именем `identity`).
-- `save:write('best.txt', text)` пишет туда файл, а `save:read('best.txt')` возвращает его текст или ничего, если файла ещё нет.
-
-```lua title="game/scenes/start/scripts/game.lua"
--- The game: puts the level, the player and the coins into the world, counts the time and
--- decides when a run is won.
-local Game = {}
-Game.__index = Game
-
-local COINS = {
-    { 6, 3, 4 },
-    { 13, 5, 4 },
-    { 19, 7, 9 },
-    { 12, 8.5, 18 },
-    { -6, 1, 6 },
+local SYSTEMS = {
+    simulation = { order = 10 },
+    run = { order = 20 },
 }
 
-function Game.create(scene, context)
-    local world = scene.root:find('World3D')
-    scene:createPhysics3D({ unitsPerMeter = 1, interpolate = true })
-    world.physics = scene.physics3D
+function Scene.create(scene, context)
+    local state = require('scene.scripts.content').create(scene)
+    scene.systems:discover(context, state, SYSTEMS)
+    return state
+end
 
-    local self = setmetatable({ scene = scene, world = world, time = 0, won = false }, Game)
-    -- A scope is a named folder in the save directory of the game.
-    self.save = scene.data:scope('coinrun')
-    require('scene.scripts.level').build(world)
-    self.player = require('scene.scripts.player').create(scene, world)
-    self.hud = require('scene.scripts.hud').create(scene)
-    self.coins = require('scene.scripts.coins').create(world, COINS, function(count)
-        self:onCollect(count)
+function Scene.update(state, dt)
+    local scene = state.scene
+    scene.systems:update(dt)
+    -- The worlds stand still while the window has no focus.
+    if scene.focused then
+        scene.systems:update3D(scene.time:scaled(state.world))
+        scene.systems:update2D(scene.time:scaled(state.world2D))
+    end
+end
+
+function Scene.destroy(state)
+    state.scene.systems:release()
+end
+
+return Scene
+```
+
+Система без записи в `SYSTEMS` тоже работает — после перечисленных, по алфавиту.
+
+## Время и сообщение на экране
+
+Замените `interface.lua` ещё раз. Он добавляет время в правом верхнем углу и сообщение о конце забега. Сообщение заодно кнопка: у каждого виджета есть сигнал `press`, поэтому щелчок или касание начинает следующий забег — так перезапускают игру на телефоне без клавиатуры.
+
+```lua title="scenes/start/scripts/ui/interface.lua"
+-- The screen: the coin counter and the time, the message at the end of a run, a line that lists the
+-- controls, and on a phone or tablet the touch controls.
+local Interface = { className = 'Interface' }
+Interface.__index = Interface
+
+local CONTROLS = 'WASD / left stick: move    Mouse / right stick: look    Space / A: jump    '
+    .. 'Shift / L3: run    Wheel / d-pad: zoom    Esc: free the mouse'
+
+-- A line of text with no background. `position` and `size` are UDim2: { scaleX, offsetX, scaleY,
+-- offsetY } of the screen, offsets in layout units.
+local function label(ui, properties)
+    properties.backgroundTransparency = 1
+    properties.textColor = properties.textColor or { 1, 1, 1 }
+    return ui:create('Label', properties, ui.content)
+end
+
+function Interface.new(state)
+    local ui = state.world2D
+    local self = setmetatable({ state = state }, Interface)
+    if state.controls.touch then
+        self.touch = TouchControls.new(state.scene, state.camera)
+    else
+        self.help = label(ui, {
+            name = 'Controls',
+            position = { 0, 16, 1, -40 },
+            size = { 1, -32, 0, 28 },
+            text = CONTROLS,
+            fontSize = 16,
+        })
+    end
+    self.coins = label(ui, {
+        name = 'Coins',
+        position = { 0, 24, 0, 16 },
+        size = { 0, 260, 0, 44 },
+        align = 'Left',
+        fontSize = 30,
+        textColor = { 1, 0.9, 0.3 },
+    })
+    self.time = label(ui, {
+        name = 'Time',
+        position = { 1, -224, 0, 16 },
+        size = { 0, 200, 0, 44 },
+        align = 'Right',
+        fontSize = 30,
+    })
+    -- The message is a button too: a click or a tap on it starts the next run.
+    self.message = label(ui, {
+        name = 'Message',
+        position = { 0.5, -320, 0.2, 0 },
+        size = { 0, 640, 0, 120 },
+        fontSize = 36,
+        visible = false,
+    })
+    self.message.press:connect(function()
+        state:restart()
     end)
-    self.hud:setCoins(0, #COINS)
     return self
 end
 
-function Game:onCollect(count)
-    self.hud:setCoins(count, #COINS)
-    if count == #COINS then
+function Interface:setCoins(count, total)
+    self.coins.text = ('Coins: %d / %d'):format(count, total)
+end
+
+function Interface:setTime(seconds)
+    self.time.text = ('%.1f s'):format(seconds)
+end
+
+function Interface:showMessage(text)
+    self.message.text = text .. '\nPress R or click here to play again'
+    self.message.visible = true
+end
+
+function Interface:hideMessage()
+    self.message.visible = false
+end
+
+return Interface
+```
+
+## Победа и перезапуск
+
+Содержимое решает, когда забег выигран и что возвращает перезапуск. Новое здесь — `save`, `time`, `won` и функции `win` и `restart`:
+
+```lua title="scenes/start/scripts/content.lua"
+-- What the scene is made of: physics, the level, the player, its camera and controls, the coins and
+-- the screen. `create` returns the scene state that main.lua hands to the systems; it also decides
+-- when a run is won and starts the next one.
+local Content = {}
+Content.__index = Content
+
+function Content.create(scene)
+    local world = scene.root:find('World3D')
+    local self = setmetatable({
+        scene = scene,
+        world = world,
+        world2D = world:find('World2D'),
+        -- One unit is one meter. `interpolate` draws moving bodies between the fixed physics
+        -- steps, so motion is smooth at any frame rate.
+        physics = scene:createPhysics3D({ unitsPerMeter = 1, interpolate = true }),
+        -- A scope is a named folder in the game's save directory.
+        save = scene.data:scope('coinRun'),
+        time = 0,
+        won = false,
+    }, Content)
+    Level.build(world)
+    self.player = Player.new(world, self.physics)
+    self.camera = PlayerCamera.new(world, self.physics, self.player.body)
+    self.controls = PlayerControls.new(scene, self.camera)
+    self.interface = Interface.new(self)
+    self.coins = Coins.new(world, self.player, function(count)
+        self:collected(count)
+    end)
+    self.interface:setCoins(0, self.coins.total)
+    return self
+end
+
+function Content:collected(count)
+    self.interface:setCoins(count, self.coins.total)
+    if count == self.coins.total then
         self:win()
     end
 end
 
-function Game:win()
+-- Every coin is picked up: stop the clock, keep the best time and say so.
+function Content:win()
     self.won = true
-    -- `read` returns the content, or nothing when the file does not exist yet.
+    -- `read` returns nil (and the reason) while the file does not exist yet.
     local text = self.save:read('best.txt')
     local best = tonumber(text)
     if not best or self.time < best then
         best = self.time
         self.save:write('best.txt', tostring(best))
     end
-    self.hud:showMessage(('You win!  %.1f s  (best %.1f s)\nPress R to play again'):format(self.time, best))
+    self.controls:captureCursor(false)
+    self.interface:showMessage(('You win!  %.1f s  (best %.1f s)'):format(self.time, best))
 end
 
-function Game:restart()
+-- Back to the start: the player, every coin and the clock.
+function Content:restart()
     self.time, self.won = 0, false
     self.player:respawn()
     self.coins:reset()
-    self.hud:setCoins(0, #COINS)
-    self.hud:hideMessage()
+    self.interface:setCoins(0, self.coins.total)
+    self.interface:hideMessage()
 end
 
-function Game:update(dt)
-    local scene = self.scene
-    local dt3D = scene.time:scaled(self.world)
-    if scene.input.map:justPressed('restart') then
-        self:restart()
-    end
-    if not self.won then
-        self.time = self.time + dt3D
-    end
-    self.player:update(dt3D)
-    scene.physics3D:update(dt3D)
-    self.world:updateNodes(dt3D)
-    self.coins:update(dt3D)
-    self.player:follow(dt3D)
+-- Pointer events reach the scene state before the screen widgets (see "Pointers and picking" in
+-- the manual): the controls take the mouse from here.
+function Content:pointerpressed(id, x, y)
+    self.controls:pointerpressed(id, x, y)
 end
 
-function Game:destroy()
-    self.player:destroy()
+function Content:pointermoved(id, x, y, dx, dy)
+    self.controls:pointermoved(id, dx, dy)
 end
 
-return Game
+return Content
 ```
 
-Запустите игру и соберите все пять монет. В сообщении — ваше время и лучшее. Нажмите **R**: игрок вернётся на старт, монеты появятся снова, таймер начнётся заново. Закройте игру, запустите снова и выиграйте ещё раз: лучшее время — наименьшее из всех забегов, потому что оно читается из файла.
+- `scene.data:scope('coinRun')` — папка в каталоге сохранений игры (под `identity` проекта). `read` возвращает текст файла или nil, пока файла нет; `write` создаёт или заменяет его.
+- `win` освобождает курсор мыши, чтобы по сообщению можно было щёлкнуть.
+- `restart` использует `Player:respawn` (назад на старт, без скорости) и `Coins:reset` со страницы 5.
 
-!!! note "Где файл сохранения?"
-    `katsa.filesystem.getSaveDirectory()` печатает папку. В Linux это `~/.local/share/Katsa/katsa-coin-run`, в Windows `%APPDATA%/Katsa/katsa-coin-run`. Удалите там `saves/coinrun/best.txt`, чтобы сбросить лучшее время. Сохранения описаны в [Данные сохранения](../../core-concepts/11-saving-data.md).
+Запустите игру и соберите все пять монет. Сообщение покажет ваше время и лучшее; закройте игру, запустите снова — лучшее время сохранилось.
 
 **Дальше:** [Шлифовка](08-polish.md).

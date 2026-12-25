@@ -118,28 +118,6 @@ function Module.run(self)
             and scene.time.delta == 0.2,
         'Host and Game share one frame start: frame times and the focus gate'
     )
-    local order = {}
-    local system = require('source.engine.scenes.runtime.stateSystem').create({
-        world = {
-            updateNodes = function(_, dt)
-                order[#order + 1] = '3D' .. dt
-            end,
-        },
-        world2D = {
-            updateNodes = function(_, dt)
-                order[#order + 1] = '2D' .. dt
-            end,
-        },
-        update = function(_, dt)
-            order[#order + 1] = 'state' .. dt
-        end,
-    })
-    system:update3D(1)
-    system:update2D(2)
-    self:check(
-        table.concat(order, ',') == '3D1,state2,2D2',
-        'The shared state system steps both worlds and the state with their own deltas'
-    )
     local Runtime = require('source.engine.scenes.package.packed.runtime')
     local seen = {}
     Runtime.update({

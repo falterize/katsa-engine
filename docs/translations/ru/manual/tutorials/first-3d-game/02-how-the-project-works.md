@@ -5,24 +5,26 @@
 **Вы узнаете**
 
 - что делает `conf.lua`,
-- что такое сцена и какие у неё три функции жизненного цикла,
+- что такое сцена: её жизненный цикл, содержимое и системы,
 - как связаны скрипты стартового проекта.
 
 ## Папки
 
 ```text
 coin-run/
-  conf.lua                  название, идентификатор сохранений, первая сцена
-  assets/                   файлы всех сцен: модели, текстуры, звук, шрифты
-  game/scenes/start/        пока единственная сцена
-    conf.lua                настройки сцены: действия ввода, которые она читает
-    main.lua                жизненный цикл: create, update, destroy
-    menu-settings.lua       как меню показывает сцену (название, теги)
-    scripts/                game.lua, level.lua, player.lua
-    assets/ nodes/ systems/ файлы только этой сцены
+  conf.lua                      название, идентификатор сохранений, первая сцена
+  assets/                       файлы всех сцен (shared://...)
+  scenes/start/                 пока единственная сцена
+    conf.lua                    настройки сцены: действия ввода, которые она читает
+    main.lua                    жизненный цикл: create, update, destroy
+    scripts/content.lua         из чего состоит сцена
+    scripts/level.lua           платформы, солнце и небо
+    scripts/player/             игрок, его камера и управление
+    scripts/ui/                 экран и сенсорное управление
+    systems/simulation.lua      что выполняется каждый кадр и в каком порядке
 ```
 
-Самого движка в проекте нет. Проект открывает копия движка, а при выпуске упаковщик кладёт движок и проект в один файл.
+Самого движка в проекте нет. Его открывает копия движка, а при выпуске упаковщик кладёт движок и проект в один файл.
 
 ## conf.lua проекта
 
@@ -30,90 +32,97 @@ coin-run/
 return {
     title = 'Coin Run',
     identity = 'katsa-coin-run',
-    startScene = 'game/scenes/start',
-    scenes = 'game/scenes',
+    startScene = 'scenes/start',
 }
 ```
 
-`title` — заголовок окна. `identity` — имя папки сохранений; **не меняйте его после выпуска игры**, иначе сохранения не найдутся. `startScene` — сцена, которая запускается первой. В настоящем файле есть ещё таблица `app`: название компании, версия и значок программы, которую вы выпускаете.
+`title` — заголовок окна. `identity` называет папку сохранений; **не меняйте его после того, как поделились игрой**, иначе сохранения не найдутся. `startScene` — сцена, которая запускается первой. В настоящем файле есть ещё таблица `app` с названием компании, версией и значком программы, которую вы выпускаете.
 
 ## Сцена — это папка
 
-В `main.lua` сцены только жизненный цикл. Движок вызывает три функции:
+В `main.lua` сцены только жизненный цикл. Движок вызывает у него три функции:
 
 ```lua
 local Scene = {}
 
+local SYSTEMS = {
+    simulation = { order = 10 },
+}
+
 function Scene.create(scene, context)
-    return require('scene.scripts.game').create(scene, context)
+    local state = require('scene.scripts.content').create(scene)
+    scene.systems:discover(context, state, SYSTEMS)
+    return state
 end
 
-function Scene.update(game, dt)
-    game:update(dt)
+function Scene.update(state, dt)
+    local scene = state.scene
+    scene.systems:update(dt)
+    if scene.focused then
+        scene.systems:update3D(scene.time:scaled(state.world))
+        scene.systems:update2D(scene.time:scaled(state.world2D))
+    end
 end
 
-function Scene.destroy(game)
-    game:destroy()
+function Scene.destroy(state)
+    state.scene.systems:release()
 end
 
 return Scene
 ```
 
-- `create(scene, context)` вызывается один раз. `scene` — запущенная сцена (узлы, ввод, время, сохранение); `context` загружает файлы самой сцены: `require('scene.scripts.game')` — это файл `scripts/game.lua`. Что вернёт `create`, то получат `update` и `destroy`.
-- `update(game, dt)` вызывается каждый кадр; `dt` — время с прошлого кадра в секундах.
-- `destroy(game)` вызывается при закрытии сцены.
+- `create(scene, context)` выполняется один раз. `scene` — работающая сцена: её дерево узлов (`scene.root`), ввод, время и сервисы. Функция возвращает **состояние** — таблицу со всем, что есть в этой сцене.
+- `update(state, dt)` выполняется каждый кадр со временем в секундах с прошлого кадра.
+- `destroy(state)` выполняется при закрытии сцены.
 
-Вот весь контракт. Весь код игры в уроке лежит в `scripts/`, поэтому `main.lua` не меняется.
+`require('scene.scripts.content')` загружает `scripts/content.lua` *этой* сцены: префикс `scene.` всегда означает папку работающей сцены.
 
-## Всё — узлы
+## Содержимое
 
-`scene.root` хранит мир как дерево **узлов**. В дереве есть `World3D` (3D-мир), а в нём `World2D` (экран). Узел создаётся так: `world:create(className, properties, parent)`:
-
-```lua
--- example
-local box = world:create('Mesh3D', { shape = 'Box', size = { 1, 1, 1 }, position = { 0, 0.5, 0 } })
-print(box.name, box.position[2])
-```
-
-а свойства читаются и меняются как поля. Свойства пишутся в camelCase, названия вариантов — строки в PascalCase (`'Box'`, `'Static'`).
-
-## Скрипты стартового проекта
-
-`scripts/game.lua` строит мир и двигает его каждый кадр:
+`scripts/content.lua` собирает сцену и возвращает её состояние: миры, физику и по объекту на каждую часть.
 
 ```lua
-local Game = {}
-Game.__index = Game
-
-function Game.create(scene, context)
-    local world = scene.root:find('World3D')
-    scene:createPhysics3D({ unitsPerMeter = 1, interpolate = true })
-    world.physics = scene.physics3D
-
-    local self = setmetatable({ scene = scene, world = world }, Game)
-    require('scene.scripts.level').build(world)
-    self.player = require('scene.scripts.player').create(scene, world)
-    return self
-end
-
-function Game:update(dt)
-    local scene = self.scene
-    local dt3D = scene.time:scaled(self.world)
-    self.player:update(dt3D)
-    scene.physics3D:update(dt3D)
-    self.world:updateNodes(dt3D)
-    self.player:follow(dt3D)
-end
-
-function Game:destroy()
-    self.player:destroy()
-end
-
-return Game
+-- fragment
+Level.build(world)
+self.player = Player.new(world, self.physics)
+self.camera = PlayerCamera.new(world, self.physics, self.player.body)
+self.controls = PlayerControls.new(scene, self.camera)
+self.interface = Interface.new(self)
 ```
 
-`create` находит 3D-мир, включает для него физику, затем просит `level.lua` построить уровень, а `player.lua` создать игрока. `update` делает один кадр в строгом порядке: читает ввод игрока, шагает физика, обновляются узлы, двигается камера. `scene.time:scaled(world)` — время кадра этого мира: если мир замедлить, его `dt` уменьшится.
+`Level`, `Player` и остальные нигде не подключаются через `require`: каждый скрипт сцены объявляет в первых строках имя класса (`local Player = { className = 'Player' }`), и скрипты сцены обращаются к нему по этому имени. Класс загружается при первом обращении.
 
-Следующие страницы заменяют `level.lua` и `player.lua` и добавляют `coins.lua`, `hud.lua` и правки в `game.lua`. `main.lua` вы больше не открываете.
+## Системы
+
+Каждый файл в `systems/` — **система**: таблица с `update3D` (и при желании `update2D`, `update`, `release`), которую сцена вызывает каждый кадр. `scene.systems:discover` находит их; `SYSTEMS` в `main.lua` задаёт порядок. В стартовом проекте система одна:
+
+```lua
+-- fragment
+function Simulation:update3D(dt)
+    local state = self.state
+    state.controls:update(dt)                                  -- read the devices
+    state.player:update(dt, state.controls, state.camera.yaw)  -- what the player wants
+    state.physics:update(dt)                                   -- fixed physics steps
+    state.world:updateNodes(dt)                                -- scripts, animations, particles
+    state.camera:update(dt)                                    -- follow the player
+end
+```
+
+Этот порядок и есть кадр: прочитать ввод, сделать шаги физики, затем поставить камеру туда, где оказался игрок. `update3D` получает время 3D-мира и выполняется только пока у окна есть фокус; `TimeScale` мира может замедлить его или поставить на паузу.
+
+## conf.lua сцены
+
+В `conf.lua` сцены перечислены **действия ввода**: имена, которые читает код, и клавиши, кнопки и стики, которые их нажимают.
+
+```lua
+-- fragment
+input = {
+    moveForward = { 'key:w', 'key:up', 'axis:lefty.up' },
+    jump = { 'key:space', 'pad:a' },
+    sprint = { 'key:lshift', 'key:rshift', 'pad:leftstick' },
+}
+```
+
+Код никогда не спрашивает про Пробел, только про `jump`. Чтобы добавить клавишу, допишите её в список. Сенсорное управление нажимает те же действия. Все источники — в [Действиях ввода](../../input/01-actions.md).
 
 **Дальше:** [Строим уровень](03-build-the-level.md).

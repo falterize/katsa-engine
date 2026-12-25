@@ -142,7 +142,8 @@ end
 local function deliver(request, image)
     local options = request.options
     if options.file then
-        image:encode('png', recorder().savePath(options.file))
+        -- A save-directory path: the file system creates its folders.
+        image:encode('png', options.file)
     end
     if options.done then
         options.done(image)

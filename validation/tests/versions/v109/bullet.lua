@@ -13,9 +13,9 @@ local function deepest(self, bullet)
     })
     local floor =
         world:create('Body3D', { name = 'Floor', bodyType = 'Static', position = { 0, -50, 0 } })
-    floor:addCollider({ shape = 'Box', size = { 200, 2, 20 } })
+    world:create('Collider3D', { shape = 'Box', size = { 200, 2, 20 } }, floor)
     local ball = world:create('Body3D', { name = 'Ball', position = { 0, 10, 0 }, bullet = bullet })
-    ball:addCollider({ shape = 'Sphere', size = { 10, 10, 10 } })
+    world:create('Collider3D', { shape = 'Sphere', size = { 10, 10, 10 } }, ball)
     local lowest = math.huge
     for _ = 1, 120 do
         world.physics:update(1 / 60)

@@ -119,7 +119,7 @@ manager:pop()                      -- back to the scene below
 
     ---
 
-    [Создаём проект](manual/tutorials/first-3d-game/01-create-the-project.md)  
+    [Создание проекта](manual/tutorials/first-3d-game/01-create-the-project.md)  
     [Как устроен проект](manual/tutorials/first-3d-game/02-how-the-project-works.md)  
     [Строим уровень](manual/tutorials/first-3d-game/03-build-the-level.md)  
 

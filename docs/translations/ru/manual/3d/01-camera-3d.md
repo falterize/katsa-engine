@@ -48,17 +48,17 @@ world:setCurrentCamera(camera)       -- у узла World3D вашей сцен�
 local camera = world:create('Camera3D', { followTarget = 'Player', followMode = 'ThirdPerson', followDistance = 8 })
 ```
 
-Для полного контроля ставьте камеру сами. Проще всего присваивание в вашем `update`, как в первом уроке:
+Для полного контроля ставьте камеру сами. Проще всего присваивание после обновления узлов; берите **отрисовываемую** позицию цели, чтобы камера не дрожала относительно интерполируемого тела (см. [Преобразования](../core-concepts/05-transforms.md)):
 
 ```lua
 -- fragment
-function Scene.update(state, dt)
-    local target = player.position
-    camera.position = { target[1], target[2] + 4, target[3] - 8 }
-end
+local target = player:getRenderWorldPosition()
+camera.position = { target[1], target[2] + 4, target[3] - 8 }
 ```
 
-Направление взгляда не нужно считать вручную: `camera:look(dx, dy, sensitivity)` поворачивает камеру по сдвигам мыши (с ограничением, если задан `pitchLimit`), `camera:move(x, z, y, dt, speed)` летит вдоль её направления, а `camera:getLookRotation()` возвращает тангаж и рыскание в градусах.
+Стартовый проект (`createProject.py`) делает именно это в `scripts/player/playerCamera.lua`: орбитальная камера со своими рысканием и тангажем, луч, который держит её перед стенами, и взгляд мышью, стиком и касанием. Загляните туда, когда будете делать свою.
+
+Направление взгляда не нужно считать вручную: `camera:look(dx, dy, sensitivity)` поворачивает камеру по сдвигам мыши (с ограничением, если задан `pitchLimit`; с ригом следования поворачивает риг вокруг цели), `camera:move(x, z, y, dt, speed)` летит вдоль её направления, а `camera:getLookRotation()` возвращает тангаж и рыскание в градусах.
 
 ## Ортографический объектив
 

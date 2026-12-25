@@ -153,7 +153,7 @@ function Tests:physics()
         'Body3D',
         { bodyType = 'Static', position = { 120, 50, 0 }, size = { 30, 30, 30 } }
     )
-    sensor:addCollider({ shape = 'Box', size = { 30, 30, 30 }, isTrigger = true })
+    world:create('Collider3D', { shape = 'Box', size = { 30, 30, 30 }, isTrigger = true }, sensor)
     local entered, exited = 0, 0
     sensor.triggerEnter:connect(function()
         entered = entered + 1

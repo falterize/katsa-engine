@@ -31,10 +31,11 @@ world:create('Mesh3D', { shape = 'Box' }, pivot)
 ## Собственные методы
 
 - `decomposeMatrix` — source/engine/nodes/spatial/transformApi.lua:63
-- `getCFrame` — source/engine/nodes/spatial/node3D.lua:310
+- `getCFrame` — source/engine/nodes/spatial/node3D.lua:317
 - `getEffectiveOpacity` — source/engine/nodes/spatial/node3D.lua:44
 - `getLocalMatrix` — source/engine/nodes/spatial/transformApi.lua:44
 - `getLocalTransform` — source/engine/nodes/spatial/transformApi.lua:51
+- `getRenderWorldCFrame` — source/engine/nodes/spatial/node3D.lua:313
 - `getRenderWorldMatrix` — source/engine/nodes/spatial/node3D.lua:222
 - `getRenderWorldPosition` — source/engine/nodes/spatial/node3D.lua:286
 - `getVisibilityState` — source/engine/nodes/spatial/node3D.lua:60
@@ -46,7 +47,7 @@ world:create('Mesh3D', { shape = 'Box' }, pivot)
 - `isVisible` — source/engine/nodes/spatial/node3D.lua:78
 - `pointToLocalSpace` — source/engine/nodes/spatial/transformApi.lua:142
 - `pointToWorldSpace` — source/engine/nodes/spatial/transformApi.lua:135
-- `setCFrame` — source/engine/nodes/spatial/node3D.lua:315
+- `setCFrame` — source/engine/nodes/spatial/node3D.lua:322
 - `setLocalMatrix` — source/engine/nodes/spatial/transformApi.lua:95
 - `setLocalTransform` — source/engine/nodes/spatial/transformApi.lua:69
 - `setParent` — source/engine/nodes/spatial/transformApi.lua:172

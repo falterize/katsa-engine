@@ -34,7 +34,7 @@ function Tests.run(tester)
                 or 'shared://models/examples/' .. filename
             local count = #world._node:getDescendants()
             collider.shape, collider.geometrySource = 'Geometry', path
-            local points, indices = collider:getPointsFromModel()
+            local points, indices = collider:getPointsFromMesh()
             tester:check(
                 #points >= 3 and #indices >= 3 and #world._node:getDescendants() == count,
                 backend .. ': ' .. filename .. ' extracts without render nodes'
@@ -86,7 +86,7 @@ function Tests.run(tester)
             end
             tester:check(same, backend .. ': node geometry does not bake the collider offset twice')
             root:destroy()
-            collider:setPointsFromModel(path)
+            collider:setPointsFromMesh(path)
             points[1][1] = points[1][1] + 100
             tester:check(
                 collider.shape == 'Points' and collider.points[1][1] ~= points[1][1],

@@ -70,7 +70,7 @@ NO COMMENT
 
 ## `drawCaptures`
 
-Source: source/engine/scenes/runtime/capture.lua:275
+Source: source/engine/scenes/runtime/capture.lua:276
 
     function Host:drawCaptures()
 
@@ -118,7 +118,7 @@ NO COMMENT
 
 ## `getRecording`
 
-Source: source/engine/scenes/runtime/capture.lua:270
+Source: source/engine/scenes/runtime/capture.lua:271
 
     function Host:getRecording()
 
@@ -244,7 +244,7 @@ itself. Only the first call counts.
 
 ## `record`
 
-Source: source/engine/scenes/runtime/capture.lua:155
+Source: source/engine/scenes/runtime/capture.lua:156
 
     local function record(host, options)
 
@@ -262,7 +262,7 @@ NO COMMENT
 
 ## `releaseCaptures`
 
-Source: source/engine/scenes/runtime/capture.lua:289
+Source: source/engine/scenes/runtime/capture.lua:290
 
     function Host:releaseCaptures()
 

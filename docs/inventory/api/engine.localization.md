@@ -52,7 +52,7 @@ NO COMMENT
 
 ## `getMissing`
 
-Source: source/engine/localization/init.lua:231
+Source: source/engine/localization/init.lua:230
 
     function Localization:getMissing()
 
@@ -141,7 +141,7 @@ Replaces the shared service; tests and tools use it to start clean.
 
 ## `resolve`
 
-Source: source/engine/localization/init.lua:242
+Source: source/engine/localization/init.lua:241
 
     function Localization:resolve(node)
 
@@ -155,15 +155,6 @@ Source: source/engine/localization/init.lua:163
     function Localization:setLocale(code)
 
 Switches the language; returns false (and keeps the old one) when it is not loaded.
-
-## `t`
-
-Source: source/engine/localization/init.lua:212
-
-    function Localization:translate(key, params)
-
-Text for a key in the current locale. `params` fills {name} marks; `params.count` picks the
-plural form.
 
 ## `translate`
 

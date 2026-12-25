@@ -68,6 +68,8 @@ local body = player.physics                  -- физический объек�
 body:setVelocity({ speed, vy })          -- сохранить вертикальную часть, задать горизонтальную
 body:applyImpulse({ 0, 400 })
 body:teleport({ 0, 100 }, 0)                 -- прыжок в место: позиция и угол
+local v = body:getVelocity()                 -- { x, y }, как у 3D-тела
+local carry = platform.physics:getPointVelocity(player.position)   -- что платформа передаёт седоку
 ```
 
 `node.physics` — физический объект узла-тела (у узлов-миров свой `.physics`, сервис, поэтому общий код использует `source.engine.physics.bodyOf(node)`). `node.velocity` и `node.angularVelocity` — живые свойства.

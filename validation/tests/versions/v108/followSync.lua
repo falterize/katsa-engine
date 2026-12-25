@@ -12,7 +12,7 @@ function Tests.cameraFollowsRenderedPose(tester, frameDelta, label)
     local camera = ui.currentCamera
     local physics = state.player.physics.space
     local worst, checked = 0, 0
-    state.player.physics:setLinearVelocity(160, 0)
+    state.player.physics:setVelocity({ 160, 0 })
     for _ = 1, 90 do
         scene:update(frameDelta, frameDelta)
         local rx, ry = Plane.pose(state.player)

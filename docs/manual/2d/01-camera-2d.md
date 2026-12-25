@@ -45,7 +45,7 @@ To find where a click lands in the world, use the camera:
 -- fragment
 local sx, sy = katsa.mouse.getPosition()
 local point = camera:unproject(sx, sy)            -- { x, y } in the world
-local screen = camera:project(point)              -- back to { x, y } screen pixels
+local x, y = camera:project(point)                -- back to window pixels
 local width, height = camera:getVisibleSize(1280, 720)   -- what the camera sees, in world units
 ```
 

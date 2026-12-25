@@ -117,9 +117,11 @@ print(#seen, seen[1] and seen[1][3])
 local camera = ui:create('Camera2D', { position = { 100, 50 }, zoom = 1 })
 ui:setCurrentCamera(camera)
 local point = camera:unproject(0, 0)         -- точка экрана в { x, y } 2D-мира
-local back = camera:project(point)           -- и обратно в пиксели экрана
-print(point ~= nil, back ~= nil)
+local x, y = camera:project(point)           -- и обратно в пиксели окна: x, y
+print(point[1], point[2], x, y)
 ```
+
+`project` и `unproject` работают в пикселях окна, поэтому совпадают с указателями, даже когда 2D-мир вписан с полосами (`layoutMode = 'Fit'`). Чтобы поставить виджет под указатель, переведите пиксель в единицы раскладки экранных виджетов через `ui:screenToLayout(x, y)`.
 
 В 3D точка экрана — это **луч**, а не точка; спросите, во что он попадает:
 

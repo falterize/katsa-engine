@@ -20,18 +20,18 @@ function Module.run(self)
         position = { 0, 0, 0 },
         size = { 1, 1, 1 },
     })
-    terrain:addCollider({
+    world:create('Collider3D', {
         shape = 'Points',
         points = vertices,
         indices = { 1, 3, 2, 1, 4, 3 },
         collisionLevel = 'Trimesh',
-    })
+    }, terrain)
     local ball = world:create('Body3D', {
         name = 'Ball',
         position = { 0, 12, 0 },
         size = { 1, 1, 1 },
     })
-    ball:addCollider({ shape = 'Sphere', size = { 1, 1, 1 } })
+    world:create('Collider3D', { shape = 'Sphere', size = { 1, 1, 1 } }, ball)
     for _ = 1, 240 do
         world:updateNodes(1 / 60)
         world.physics:update(1 / 60)

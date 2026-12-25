@@ -9,7 +9,7 @@ Engine module `source.engine.cameras.controller`.
 
 ## `constrain`
 
-Source: source/engine/cameras/controller.lua:145
+Source: source/engine/cameras/controller.lua:147
 
     function Controller:constrain(position, origin)
 
@@ -17,11 +17,12 @@ NO COMMENT
 
 ## `look`
 
-Source: source/engine/cameras/controller.lua:73
+Source: source/engine/cameras/controller.lua:75
 
-    function Controller:look(dx, dy)
+    function Controller:look(dx, dy, sensitivity)
 
-NO COMMENT
+Turns the wanted view: dx changes yaw, dy pitch, by `sensitivity` degrees per unit (default the
+camera's followSensitivity). The camera reaches it over the next frames (rotationSmooth).
 
 ## `new`
 
@@ -33,7 +34,7 @@ NO COMMENT
 
 ## `transitionTo`
 
-Source: source/engine/cameras/controller.lua:187
+Source: source/engine/cameras/controller.lua:189
 
     function Controller:transitionTo(position, rotation, seconds)
 
@@ -41,7 +42,7 @@ NO COMMENT
 
 ## `update`
 
-Source: source/engine/cameras/controller.lua:87
+Source: source/engine/cameras/controller.lua:89
 
     function Controller:update(dt, snap)
 
@@ -49,7 +50,7 @@ NO COMMENT
 
 ## `updateTransition`
 
-Source: source/engine/cameras/controller.lua:200
+Source: source/engine/cameras/controller.lua:202
 
     function Controller:updateTransition(dt)
 

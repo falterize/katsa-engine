@@ -14,6 +14,8 @@ MANIFEST = ROOT / 'tools/project/emptyDirectories.txt'
 
 def restore(root: Path = ROOT, manifest: Path = MANIFEST) -> int:
     created = 0
+    if not manifest.is_file():
+        return created  # a project without intentionally empty folders has no list
     for line in manifest.read_text(encoding='utf-8').splitlines():
         line = line.strip()
         if not line:

@@ -1,123 +1,121 @@
 # The screen text
 
-The coin counter is text on the screen. The screen is itself a world: a `World2D` that sits inside the 3D world.
+The count belongs on the screen. Text is a `Label` node in the 2D world that lies over the 3D view.
 
 **You will learn**
 
-- how screen widgets are laid out with pixels and fractions,
-- how to create and change a `Label`,
-- how to hide and show a node.
+- where the screen widgets live,
+- how `position` and `size` place a widget,
+- how to change a label from the game.
 
-## The screen is a World2D
+## The screen is a world too
 
-`scene.root:find('World3D/World2D')` is the screen. Widgets go into its `content` layer. Their layout uses four numbers per axis pair: `position = { xScale, xOffset, yScale, yOffset }`. *Scale* is a fraction of the parent (0.5 is the middle), *offset* is pixels. So `{ 0, 20, 0, 16 }` is 20 pixels from the left and 16 from the top, and `{ 0.5, -300, 0.4, 0 }` with a width of 600 pixels is centered horizontally and 40% down the screen.
+Every 3D world has a `World2D` child: the screen. Its `content` node is where your widgets go, and they are drawn over the 3D view. The starter's `interface.lua` already uses it for the line that lists the controls (and, on a phone, for the touch controls).
 
-## A small HUD module
+`position` and `size` are **UDim2** values, four numbers `{ scaleX, offsetX, scaleY, offsetY }`: a fraction of the screen plus an offset in layout units. `{ 0, 24, 0, 16 }` is 24 units from the left and 16 from the top; `{ 1, -224, 0, 16 }` would be 224 units left of the right edge. The layout scales with the window, so the same numbers work on every screen.
 
-`hud.lua` creates two labels, a counter that is always shown and a message that starts hidden, and offers three functions. Nothing else in the game touches the labels.
+## The counter
 
-```lua title="game/scenes/start/scripts/hud.lua"
--- The screen text: the coin counter and the message at the end of a run.
-local Hud = {}
-Hud.__index = Hud
+Replace `interface.lua`. A small `label` function makes a line of text with no background; the interface keeps the counter and sets its text in `setCoins`.
 
-function Hud.create(scene)
-    -- The 2D world inside the 3D world is the screen; `content` is the layer for your widgets.
-    local ui = scene.root:find('World3D/World2D')
-    local self = setmetatable({}, Hud)
-    self.counter = ui:create('Label', {
-        name = 'Counter',
-        position = { 0, 20, 0, 16 },
+```lua title="scenes/start/scripts/ui/interface.lua"
+-- The screen: the coin counter, a line that lists the controls, and on a phone or tablet the touch
+-- controls.
+local Interface = { className = 'Interface' }
+Interface.__index = Interface
+
+local CONTROLS = 'WASD / left stick: move    Mouse / right stick: look    Space / A: jump    '
+    .. 'Shift / L3: run    Wheel / d-pad: zoom    Esc: free the mouse'
+
+-- A line of text with no background. `position` and `size` are UDim2: { scaleX, offsetX, scaleY,
+-- offsetY } of the screen, offsets in layout units.
+local function label(ui, properties)
+    properties.backgroundTransparency = 1
+    properties.textColor = properties.textColor or { 1, 1, 1 }
+    return ui:create('Label', properties, ui.content)
+end
+
+function Interface.new(state)
+    local ui = state.world2D
+    local self = setmetatable({ state = state }, Interface)
+    if state.controls.touch then
+        self.touch = TouchControls.new(state.scene, state.camera)
+    else
+        self.help = label(ui, {
+            name = 'Controls',
+            position = { 0, 16, 1, -40 },
+            size = { 1, -32, 0, 28 },
+            text = CONTROLS,
+            fontSize = 16,
+        })
+    end
+    self.coins = label(ui, {
+        name = 'Coins',
+        position = { 0, 24, 0, 16 },
         size = { 0, 260, 0, 44 },
-        text = '',
+        align = 'Left',
         fontSize = 30,
         textColor = { 1, 0.9, 0.3 },
-        backgroundTransparency = 1,
-    }, ui.content)
-    self.message = ui:create('Label', {
-        name = 'Message',
-        position = { 0.5, -300, 0.4, 0 },
-        size = { 0, 600, 0, 120 },
-        text = '',
-        fontSize = 36,
-        textColor = { 1, 1, 1 },
-        backgroundTransparency = 1,
-        visible = false,
-    }, ui.content)
+    })
     return self
 end
 
-function Hud:setCoins(count, total)
-    self.counter.text = ('Coins: %d / %d'):format(count, total)
+function Interface:setCoins(count, total)
+    self.coins.text = ('Coins: %d / %d'):format(count, total)
 end
 
-function Hud:showMessage(text)
-    self.message.text = text
-    self.message.visible = true
-end
-
-function Hud:hideMessage()
-    self.message.visible = false
-end
-
-return Hud
+return Interface
 ```
 
-`Label` has `text`, `fontSize` and `textColor`, and a transparent background when `backgroundTransparency = 1`. Changing `text` redraws it.
+## Show the count
 
-## Use it in the game
+In the content, show `0 / 5` at the start and the new count on every pickup:
 
-Replace `game.lua`. The coin callback now updates the counter instead of printing.
+```lua title="scenes/start/scripts/content.lua"
+-- What the scene is made of: physics, the level, the player, its camera and controls, the coins and
+-- the screen. `create` returns the scene state that main.lua hands to the systems.
+local Content = {}
+Content.__index = Content
 
-```lua title="game/scenes/start/scripts/game.lua"
--- The game: puts the level, the player and the coins into the world and steps them each frame.
-local Game = {}
-Game.__index = Game
-
-local COINS = {
-    { 6, 3, 4 },
-    { 13, 5, 4 },
-    { 19, 7, 9 },
-    { 12, 8.5, 18 },
-    { -6, 1, 6 },
-}
-
-function Game.create(scene, context)
+function Content.create(scene)
     local world = scene.root:find('World3D')
-    scene:createPhysics3D({ unitsPerMeter = 1, interpolate = true })
-    world.physics = scene.physics3D
-
-    local self = setmetatable({ scene = scene, world = world }, Game)
-    require('scene.scripts.level').build(world)
-    self.player = require('scene.scripts.player').create(scene, world)
-    self.hud = require('scene.scripts.hud').create(scene)
-    self.coins = require('scene.scripts.coins').create(world, COINS, function(total)
-        self.hud:setCoins(total, #COINS)
+    local self = setmetatable({
+        scene = scene,
+        world = world,
+        world2D = world:find('World2D'),
+        -- One unit is one meter. `interpolate` draws moving bodies between the fixed physics
+        -- steps, so motion is smooth at any frame rate.
+        physics = scene:createPhysics3D({ unitsPerMeter = 1, interpolate = true }),
+    }, Content)
+    Level.build(world)
+    self.player = Player.new(world, self.physics)
+    self.camera = PlayerCamera.new(world, self.physics, self.player.body)
+    self.controls = PlayerControls.new(scene, self.camera)
+    self.interface = Interface.new(self)
+    self.coins = Coins.new(world, self.player, function(count)
+        self:collected(count)
     end)
-    self.hud:setCoins(0, #COINS)
+    self.interface:setCoins(0, self.coins.total)
     return self
 end
 
-function Game:update(dt)
-    local scene = self.scene
-    local dt3D = scene.time:scaled(self.world)
-    self.player:update(dt3D)
-    scene.physics3D:update(dt3D)
-    self.world:updateNodes(dt3D)
-    self.coins:update(dt3D)
-    self.player:follow(dt3D)
+function Content:collected(count)
+    self.interface:setCoins(count, self.coins.total)
 end
 
-function Game:destroy()
-    self.player:destroy()
+-- Pointer events reach the scene state before the screen widgets (see "Pointers and picking" in
+-- the manual): the controls take the mouse from here.
+function Content:pointerpressed(id, x, y)
+    self.controls:pointerpressed(id, x, y)
 end
 
-return Game
+function Content:pointermoved(id, x, y, dx, dy)
+    self.controls:pointermoved(id, dx, dy)
+end
+
+return Content
 ```
 
-Run the game: `Coins: 0 / 5` in the top left corner, counting up as you collect. The hidden message is used on the next page.
+Run the game. **Coins: 0 / 5** is in the top left corner, in gold, and counts up as you collect. [Label](../../classes/nodes/Label.md) lists the text settings: `fontSize`, `align`, `textColor`, and more.
 
-!!! tip
-    Press **F2** to open the editor panel. It shows the running node tree and the properties of the selected node: find `Counter` under the `World2D` to see the values you set.
-
-**Next:** [Winning, restarting and saving](07-win-restart-save.md).
+**Next:** [Win, restart, save](07-win-restart-save.md).

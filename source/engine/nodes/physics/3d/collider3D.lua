@@ -97,6 +97,8 @@ function Class.mount(world, properties, parent)
         end
     end)
     parent._collidersDirty = true
+    -- The body takes the shape now, so the collider works before the next node update.
+    parent:refreshColliders()
     return node
 end
 
@@ -246,9 +248,5 @@ function Class:setPointsFromMesh(source, options)
     local points, indices = self:getPointsFromMesh(source, options)
     return self:setPoints(points, indices)
 end
-
--- Explicit file names complement the existing mesh API; both accept either source type.
-Class.getPointsFromModel = Class.getPointsFromMesh
-Class.setPointsFromModel = Class.setPointsFromMesh
 
 return Class

@@ -47,7 +47,7 @@ Every type has `influence` (0 keeps the animation, 1 is the full solve; blend it
 ```lua
 -- fragment
 -- every frame: find the ground under the foot with a ray, move the target there
-local hit = world:raycast({ foot.x, foot.y + 0.5, foot.z }, { foot.x, foot.y - 0.5, foot.z })
+local hit = world.physics:raycast({ foot.x, foot.y + 0.5, foot.z }, { foot.x, foot.y - 0.5, foot.z })
 if hit then
     footTarget.position = hit.position
 end

@@ -76,16 +76,12 @@ Never multiply parent and child clocks.
 
 `systems/<name>.lua` exports `create(state, scene, context, settings)` returning a table with any
 of `start(scene)`, `update(dt)`, `update3D(dt)`, `update2D(dt)`, `release()`. Discovered with
-`Systems.discover(scene, context, state, settings)` (settings = `{ name = { order = n, enabled = b } }`,
+`scene.systems:discover(context, state, settings)` (settings = `{ name = { order = n, enabled = b } }`,
 default order 100, alphabetical on ties). Methods: `add(name, system, enabled)`,
 `setEnabled(name, bool)`, `isEnabled(name)`, `update(dt)` / `update3D` / `update2D` (all systems, or
 `update('name', dt)` for one), `release()` (reverse order). Registration inside an update callback is
-an error. The scene's `main.lua` decides which phases run when unfocused.
-`scenes/runtime/stateSystem.lua` is a ready simulation system for scenes without physics: world3D
-nodes in `update3D`, `state:update(dt)` and world2D nodes in `update2D`.
-
-Note: `physicsMixed/main.lua` copies the discovery loop by hand instead of calling
-`Systems.discover` (duplicate code): finding F-4.
+an error. The scene's `main.lua` decides which phases run when unfocused. The engine ships no ready
+systems: a scene's `systems/simulation.lua` steps its own worlds (see the starter project).
 
 ## Prefab scenes
 

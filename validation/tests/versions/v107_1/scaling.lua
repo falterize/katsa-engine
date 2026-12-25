@@ -40,7 +40,7 @@ function Tests.run(tester)
         '2D and 3D transform scales retain dimension-correct managed vectors'
     )
     ui.physics:update(0)
-    local x, y = item.physics:getPosition()
+    local x, y = item:getWorldPose()
     tester:check(
         near(x, 128 + 40 * math.cos(math.rad(25))) and near(y, 128 + 40 * math.sin(math.rad(25))),
         'Group scale and rotation transform native body positions'
@@ -110,7 +110,7 @@ function Tests.run(tester)
         ball.physics.fixtures[1] == current,
         'Rigid movement does not rebuild scaled fixtures'
     )
-    x, y = ball.physics:getPosition()
+    x, y = ball:getWorldPose()
     tester:check(
         near(x, 605) and near(y, 600),
         'Scaled dynamic bodies still use world-unit velocity'

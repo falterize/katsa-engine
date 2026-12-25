@@ -34,7 +34,18 @@ local local_point = box:pointToLocalSpace(world_point)
 print(local_point[1], local_point[2], local_point[3]) -- 0  0  5
 ```
 
-`pointToWorldSpace` includes the translation; `vectorToWorldSpace` is for directions and leaves it out.
+`pointToWorldSpace` includes the translation; `vectorToWorldSpace` is for directions and leaves it out. A `Node2D` has the same four calls with `{ x, y }` tables.
+
+## Exact and drawn poses
+
+Physics moves bodies in fixed steps, and with `interpolate = true` the picture is drawn between the last two steps. A body therefore has two poses in a frame:
+
+| Exact (the last physics step) | Drawn (this frame) |
+| --- | --- |
+| `getWorldPosition()`, `getWorldCFrame()`, `getWorldMatrix()` | `getRenderWorldPosition()`, `getRenderWorldCFrame()`, `getRenderWorldMatrix()` |
+| 2D: `getWorldPose()` (x, y, angle) | 2D: `getRenderWorldPose()` |
+
+Use the exact pose for game logic: rays, distances, spawning. Use the drawn one for what must stay glued to the picture, such as a camera that follows a body or a marker over it; following the exact pose makes them shake against the body. A node that physics does not move has one pose, and both calls return it.
 
 ## Moving a node to another parent
 

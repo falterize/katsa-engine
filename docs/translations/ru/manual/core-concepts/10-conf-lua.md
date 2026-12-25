@@ -15,8 +15,8 @@
 return {
     identity = 'katsa-coin-run',     -- имя папки сохранений; после выпуска не меняйте
     title = 'Coin Run',              -- заголовок окна
-    startScene = 'game/scenes/start',
-    scenes = 'game/scenes',          -- где лежат сцены
+    startScene = 'scenes/start',
+    scenes = 'scenes',               -- где лежат сцены
     frameRateLimit = 0,              -- 0: без ограничения
     window = { width = 1280, height = 720, resizable = true, vsync = true },
     app = {                          -- о программе: свойства файла, пакет, название в Android

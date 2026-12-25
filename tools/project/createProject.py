@@ -1,82 +1,91 @@
-"""Create a game project: conf.lua, one starter scene and the asset folders.
+"""Create a game project: a 3D scene with a player you walk, run and jump with (keyboard and mouse,
+gamepad, touch) and a camera that follows it.
+
+    python tools/project/createProject.py ../my-game --name my-game
 
 The engine is not copied: open the project with the engine checkout
-(`luajit tools/dev/katsa.lua ../MyGame`). `--bundle-engine` also copies the engine, its
-dependencies and the build tools into the project, for a self-contained folder.
+(`luajit tools/dev/katsa.lua ../my-game`). `--bundle-engine` also copies the engine and its build
+tools into the project, for a folder that runs and packs on its own.
 """
 
 from pathlib import Path
 import argparse
 import re
 import shutil
-import sys
 import tempfile
 
-import sceneTemplate
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'build'))
-import restoreEmptyDirs  # noqa: E402
+import template
+import writeLuarc
+
+ENGINE = Path(__file__).resolve().parents[2]
+# What a bundled project carries of the engine checkout: the runtime, its dependencies and the
+# tools that pack it.
+BUNDLE_FOLDERS = (
+    'source/engine', 'source/katsa', 'source/plugins', 'vendor', 'assets/shaders',
+    'assets/textures/engine', 'assets/fonts/engine', 'tools/run', 'tools/build',
+)
+BUNDLE_FILES = ('LICENSE', 'stylua.toml', '.styluaignore', '.editorconfig', 'docs/AGENTS.md')
+NAME = re.compile(r'[a-z][a-z0-9-]{0,59}')
+IDENTITY = re.compile(r'[A-Za-z0-9_-]{1,80}')
 
 
-def create(source: Path, target: Path, name: str, identity: str | None = None,
-           bundle_engine: bool = False):
-    if not re.fullmatch(r'[a-z][a-z0-9-]{0,59}', name):
-        raise ValueError('Use a lowercase game name containing letters, digits and hyphens')
-    identity = identity or 'katsa-' + name
-    if not re.fullmatch(r'[A-Za-z0-9_-]{1,80}', identity):
-        raise ValueError('Use a stable save identity with letters, digits, underscores or hyphens')
-    source, target = source.resolve(), target.resolve()
-    starter = source / 'tools/project/templates/scene'
+def check(target: Path, name: str, identity: str):
+    if not NAME.fullmatch(name):
+        raise ValueError('Use a lowercase game name of letters, digits and hyphens (my-game)')
+    if not IDENTITY.fullmatch(identity):
+        raise ValueError('Use a save identity of letters, digits, underscores or hyphens')
     if target.exists():
-        raise FileExistsError(f'Destination already exists: {target}')
-    if target.is_relative_to(source):
-        raise ValueError('Create the game outside the engine source folder')
+        raise FileExistsError(f'The folder already exists: {target}')
+    if target.is_relative_to(ENGINE):
+        raise ValueError('Create the game outside the engine folder')
+
+
+def bundle(stage: Path):
+    """Copies the engine into the project: `main.lua` then starts it without the checkout."""
+    template.copy('bundle', stage)
+    ignore = shutil.ignore_patterns('__pycache__', '*.pyc')
+    for folder in BUNDLE_FOLDERS:
+        shutil.copytree(ENGINE / folder, stage / folder, ignore=ignore)
+    for name in BUNDLE_FILES:
+        (stage / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ENGINE / name, stage / name)
+
+
+def create(target: Path, name: str, identity: str | None = None, bundle_engine: bool = False) -> Path:
+    target = target.resolve()
+    identity = identity or 'katsa-' + name
+    check(target, name, identity)
     target.parent.mkdir(parents=True, exist_ok=True)
+    # Built in a temporary folder next to the target: a failure leaves nothing half made.
     with tempfile.TemporaryDirectory(prefix='katsa-create-', dir=target.parent) as temporary:
         stage = Path(temporary) / 'game'
-        shutil.copytree(source / 'tools/project/templates/game', stage)
-        sceneTemplate.install(starter, stage / 'game/scenes', 'start')
+        title = name.replace('-', ' ').title()
+        # How the README says to start the game: with the engine checkout, or from its own folder.
+        how, run = 'Open it with the engine checkout:', 'luajit tools/dev/katsa.lua ../' + target.name
         if bundle_engine:
-            for directory in (
-                'source/engine', 'source/katsa', 'vendor', 'assets/shaders',
-                'assets/textures/engine', 'assets/fonts/engine', 'tools/run',
-                'tools/build',
-            ):
-                shutil.copytree(source / directory, stage / directory,
-                                ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
-            for name_on_disk in ('LICENSE', 'stylua.toml', '.styluaignore', '.editorconfig'):
-                shutil.copy2(source / name_on_disk, stage / name_on_disk)
-            (stage / 'docs').mkdir(exist_ok=True)
-            shutil.copy2(source / 'docs/AGENTS.md', stage / 'docs/AGENTS.md')
-            # The packager recreates the project's intentionally empty folders from this list.
-            (stage / 'tools/project').mkdir(parents=True, exist_ok=True)
-            for category in ('models', 'textures', 'audio', 'shaders', 'fonts'):
-                (stage / 'assets' / category).mkdir(parents=True, exist_ok=True)
-            restoreEmptyDirs.update(stage, stage / 'tools/project/emptyDirectories.txt')
-        else:
-            # A project the engine checkout opens; main.lua belongs to the bundled form only.
-            (stage / 'main.lua').unlink()
-        for category in ('models', 'textures', 'audio', 'shaders', 'fonts'):
-            (stage / 'assets' / category).mkdir(parents=True, exist_ok=True)
-        shutil.copy2(source / 'assets/branding/icon.png', stage / 'assets' / 'icon.png')
-        project = stage / 'conf.lua'
-        settings = project.read_text(encoding='utf-8')
-        settings = settings.replace("'My Game'", repr(name.replace('-', ' ').title()))
-        settings = settings.replace("'katsa-my-game'", repr(identity))
-        project.write_text(settings, encoding='utf-8', newline='\n')
+            how = 'It carries the engine: pack it into one `.katsa` file from this folder:'
+            run = 'python tools/build/packageProject.py --output dist'
+        values = {'title': title, 'identity': identity, 'name': name, 'how': how, 'run': run}
+        template.copy('project', stage, values)
+        template.copy('scene', stage / 'scenes/start')
+        (stage / 'assets').mkdir()
+        shutil.copy2(ENGINE / 'assets/branding/icon.png', stage / 'assets/icon.png')
+        if bundle_engine:
+            bundle(stage)
+        writeLuarc.write(stage)
         stage.rename(target)
     return target
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('destination', type=Path)
-    parser.add_argument('--name', required=True)
-    parser.add_argument('--identity', help='Stable application save identity, reused across game updates')
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('destination', type=Path, help='the new project folder (outside the engine)')
+    parser.add_argument('--name', required=True, help='lowercase letters, digits and hyphens')
+    parser.add_argument('--identity', help='save folder name, kept across game updates (default katsa-<name>)')
     parser.add_argument('--bundle-engine', action='store_true',
-                        help='Also copy the engine, dependencies and build tools into the project')
+                        help='also copy the engine and its build tools into the project')
     args = parser.parse_args()
-    print(create(Path(__file__).resolve().parents[2], args.destination, args.name, args.identity,
-                 args.bundle_engine))
+    print(create(args.destination, args.name, args.identity, args.bundle_engine))
 
 
 if __name__ == '__main__':

@@ -125,13 +125,13 @@ function Tests:motion()
     self:check(gx == 0 and gy == 0, 'Gravity access uses authored world units')
     ball.physics:set({ type = 'Kinematic' })
     local y = ball.position[2]
-    ball.physics:setLinearVelocity(0, 60)
+    ball.physics:setVelocity({ 0, 60 })
     physics:update(1 / 60)
     self:check(near(ball.position[2], y + 1), 'Kinematic bodies move at their authored velocity')
     ball.position[1] = 400
     physics:update(0)
     self:check(
-        near(ball.physics:getPosition(), 400),
+        near(ball:getWorldPose(), 400),
         'In-place authored position changes teleport the solver body'
     )
     physics:update(2)
@@ -271,12 +271,12 @@ function Tests:triggersAndLifetime()
         enters == 1 and near(item.position[1], 0),
         'Sensors emit enter without a collision response'
     )
-    item.physics:teleport(200, 0)
+    item.physics:teleport({ 200, 0 })
     physics:update(1 / 60)
     self:check(exits == 1, 'Leaving a trigger emits exit')
     physics:setGroupsCollidable('Sensor', 'Actor', false)
     sensor.collisionGroup, item.collisionGroup = 'Sensor', 'Actor'
-    item.physics:teleport(0, 0)
+    item.physics:teleport({ 0, 0 })
     physics:update(1 / 60)
     self:check(enters == 1, 'Collision groups filter trigger contacts')
     physics:setGroupsCollidable('Sensor', 'Actor', true)
@@ -348,7 +348,7 @@ function Tests:constraints()
             kind .. 'Constraint2D builds a live Box2D joint'
         )
         local native = joint.joint
-        b.physics:setLinearVelocity(30, 10)
+        b.physics:setVelocity({ 30, 10 })
         for _ = 1, 10 do
             physics:update(1 / 60)
         end
@@ -438,9 +438,9 @@ function Tests:cameraAndMixed()
     )
     local parent = ui:create('Node2D', { position = { 100, 100 }, rotation = 90 })
     local nested = ui:create('Body2D', { position = { 20, 0 }, bodyType = 'Kinematic' }, parent)
-    local px, py = nested.physics:getPosition()
+    local px, py = nested:getWorldPose()
     self:check(near(px, 100) and near(py, 120), 'Body2D inherits rigid parent transforms')
-    nested.physics:teleport(200, 200, 45)
+    nested.physics:teleport({ 200, 200 }, 45)
     px, py = nested:getWorldPose()
     self:check(
         near(px, 200) and near(py, 200),

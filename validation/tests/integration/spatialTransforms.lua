@@ -122,7 +122,7 @@ return function(test)
         scale = { 2, 2, 2 },
     })
     viewCamera:update(1280, 720)
-    local basis = Affine.withoutScale(viewCamera:getWorldMatrix())
+    local basis = Affine.rotation(viewCamera:getWorldMatrix())
     check(
         close(viewCamera.forward, { basis[3], basis[7], basis[11] })
             and close(viewCamera.up, { basis[2], basis[6], basis[10] }),

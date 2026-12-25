@@ -1,80 +1,98 @@
 # Stars
 
-Stars are the same idea as the coins of the 3D game: static bodies whose collider is a *trigger*. Only the 2D details change.
+Stars are the same idea as the coins of the 3D game: static bodies that are *triggers*. Only the 2D details change.
 
 **You will learn**
 
 - the 2D trigger: `isTrigger = true` on the body,
 - a round collider with `shape = 'Circle'`,
-- a rounded `Frame` with `UICorner`.
+- a round `Frame` with `UICorner`.
 
 ## Triggers in 2D
 
 A `Body2D` with `isTrigger = true` reports overlaps and never blocks. It has the same signal as in 3D: `body.triggerEnter:connect(function(other) ... end)`. The `other` is the body that came in.
 
 !!! warning
-    As in 3D, never destroy a body inside the callback of a contact. The callback only marks the star (`body.collected = true`) and `Stars:update`, which runs after the physics step, removes it.
+    As in 3D, never destroy a body inside the callback of a contact. The callback only marks the star and `Stars:update`, which runs after the physics step, removes it.
 
-## The stars module
+## The stars script
 
-A `Collider2D` with `shape = 'Circle'` is round; the `Frame` inside it is a square, and a `UICorner` child with `radius = { 0.5, 0 }` rounds its corners to half of its size: a disc. The module has the same shape as `coins.lua` of the 3D game: `create`, `reset`, `update`, and a callback for a pickup.
+A `Collider2D` with `shape = 'Circle'` is round; the `Frame` inside it is a square, and a `UICorner` child with `radiusScale = 0.5` rounds its corners to half of its size: a disc. The script has the same shape as `coins.lua` of the 3D game: `new`, `reset`, `update`, and a callback for a pickup that also gets the star's position (page 5 uses it).
 
-```lua title="game/scenes/start/scripts/stars.lua"
+```lua title="scenes/start/scripts/stars.lua"
 -- The stars: round gold triggers that count when the player touches them.
-local Stars = {}
+local Stars = { className = 'Stars' }
 Stars.__index = Stars
 
--- `onCollect(count, position)` is called every time the player picks one up.
-function Stars.create(world, positions, onCollect)
-    local self = setmetatable({ world = world, positions = positions, onCollect = onCollect }, Stars)
-    self.total = #positions
+-- Where the stars float (world units; the ground's top edge is at y = 0).
+local POSITIONS = {
+    { 260, 60 },
+    { 420, 125 },
+    { 640, 205 },
+    { 880, 285 },
+    { 1120, 205 },
+}
+
+-- `onCollect(count, position)` is called every time the player picks a star up.
+function Stars.new(world, player, onCollect)
+    local self = setmetatable({
+        world = world,
+        player = player,
+        onCollect = onCollect,
+        total = #POSITIONS,
+        items = {},
+        count = 0,
+    }, Stars)
     self:reset()
     return self
 end
 
+-- One star: a Body2D that is a trigger (it reports a touch but never blocks), round and gold.
+function Stars:add(index, position)
+    local body = self.world:create('Body2D', {
+        name = 'Star' .. index,
+        position = position,
+        bodyType = 'Static',
+        isTrigger = true,
+    })
+    local collider = self.world:create('Collider2D', {
+        name = 'StarCollider',
+        shape = 'Circle',
+        size = { 26, 26 },
+    }, body)
+    local visual = self.world:create('Frame', {
+        name = 'StarVisual',
+        size = { 1, 0, 1, 0 },
+        backgroundColor = { 1, 0.85, 0.2 },
+    }, collider)
+    self.world:create('UICorner', { radiusScale = 0.5 }, visual)
+    local item = { body = body }
+    body.triggerEnter:connect(function(other)
+        if other == self.player.body and not item.collected then
+            item.collected = true
+            self.count = self.count + 1
+            self.onCollect(self.count, position)
+        end
+    end)
+    self.items[#self.items + 1] = item
+end
+
 -- Puts every star back and sets the count to zero.
 function Stars:reset()
-    for _, item in ipairs(self.items or {}) do
+    for _, item in ipairs(self.items) do
         item.body:destroy()
     end
     self.items, self.count = {}, 0
-    for index, position in ipairs(self.positions) do
-        local body = self.world:create('Body2D', {
-            name = 'Star' .. index,
-            position = position,
-            bodyType = 'Static',
-            -- A trigger reports overlaps but never blocks the player.
-            isTrigger = true,
-        })
-        local collider = self.world:create('Collider2D', {
-            name = 'StarCollider',
-            shape = 'Circle',
-            size = { 26, 26 },
-        }, body)
-        local visual = self.world:create('Frame', {
-            name = 'StarVisual',
-            size = { 1, 0, 1, 0 },
-            backgroundColor = { 1, 0.85, 0.2 },
-        }, collider)
-        self.world:create('UICorner', { radius = { 0.5, 0 } }, visual)
-        body.triggerEnter:connect(function(other)
-            if other.name == 'Player' and not body.collected then
-                body.collected = true
-                self.count = self.count + 1
-                self.onCollect(self.count, position)
-            end
-        end)
-        self.items[#self.items + 1] = { body = body }
+    for index, position in ipairs(POSITIONS) do
+        self:add(index, position)
     end
 end
 
--- Removes the stars that were picked up since the last frame.
+-- Removes the stars that were picked up, after the physics step (not inside the touch callback).
 function Stars:update()
     for index = #self.items, 1, -1 do
-        local item = self.items[index]
-        if item.body.collected then
-            -- Removed here, not inside the contact callback that reported the pickup.
-            item.body:destroy()
+        if self.items[index].collected then
+            self.items[index].body:destroy()
             table.remove(self.items, index)
         end
     end
@@ -83,59 +101,72 @@ end
 return Stars
 ```
 
-## Put the stars into the game
+## Put the stars into the scene
 
-The positions are listed in `game.lua`; every star floats above a platform. For now a pickup prints the count.
+For now a pickup prints the count:
 
-```lua title="game/scenes/start/scripts/game.lua"
--- The game: a 2D world with physics, a camera, a level, the player and the stars.
-local Game = {}
-Game.__index = Game
+```lua title="scenes/start/scripts/content.lua"
+-- What the scene is made of: a 2D world with physics, the level, the player and the
+-- stars. `create` returns the scene state that main.lua hands to the systems.
+local Content = {}
+Content.__index = Content
 
--- Where the stars float (world units; the ground's top edge is at y = 0).
-local STARS = {
-    { 260, 60 },
-    { 420, 125 },
-    { 640, 205 },
-    { 880, 285 },
-    { 1120, 205 },
-}
-
-function Game.create(scene, context)
+function Content.create(scene)
+    local world = scene.root:find('World3D')
     -- The 2D world of the scene. `Fit` scales the whole picture to the window.
-    local world = scene.root:find('World3D/World2D')
-    world.layoutMode = 'Fit'
-    -- Gravity is in 2D units per second squared; `{ 0, -1 }` points down (Y is up).
-    scene:createPhysics2D({
-        unitsPerMeter = 64,
-        gravity = 700,
-        gravityDirection = { 0, -1 },
-        fixedDelta = 1 / 60,
-        interpolate = true,
-    })
-
-    local self = setmetatable({ scene = scene, world = world }, Game)
-    require('scene.scripts.level').build(world)
-    self.player = require('scene.scripts.player').create(scene, world)
-    self.stars = require('scene.scripts.stars').create(world, STARS, function(count)
-        print('stars collected: ' .. count)
+    local world2D = world:find('World2D')
+    world2D.layoutMode = 'Fit'
+    local self = setmetatable({
+        scene = scene,
+        world = world,
+        world2D = world2D,
+        -- Gravity is in 2D units per second squared; `{ 0, -1 }` points down (Y is up).
+        physics = scene:createPhysics2D({
+            unitsPerMeter = 64,
+            gravity = 700,
+            gravityDirection = { 0, -1 },
+            interpolate = true,
+        }),
+    }, Content)
+    Level.build(world2D)
+    self.player = Player.new(scene, world2D, self.physics)
+    self.stars = Stars.new(world2D, self.player, function(count)
+        self:collected(count)
     end)
     return self
 end
 
-function Game:update(dt)
-    local dt2D = self.scene.time:scaled(self.world)
-    self.player:update()
-    self.world.physics:update(dt2D)
-    self.world:updateNodes(dt2D)
-    self.stars:update()
+function Content:collected(count)
+    print(('stars: %d / %d'):format(count, self.stars.total))
 end
 
-function Game:destroy() end
-
-return Game
+return Content
 ```
 
-Run the game and collect the stars. Each pickup prints `stars collected: N` in the terminal, and the star disappears.
+The simulation removes the picked-up stars after the physics step:
+
+```lua title="scenes/start/systems/simulation.lua"
+-- Runs the 2D world every focused frame, in a fixed order: the player reads the input and sets its
+-- speed, the physics steps, the nodes update (the camera follows the player, particles move) and
+-- the picked-up stars are removed. `dt` is the 2D world's time (see main.lua).
+local Simulation = {}
+Simulation.__index = Simulation
+
+function Simulation.create(state)
+    return setmetatable({ state = state }, Simulation)
+end
+
+function Simulation:update2D(dt)
+    local state = self.state
+    state.player:update()
+    state.physics:update(dt)
+    state.world2D:updateNodes(dt)
+    state.stars:update()
+end
+
+return Simulation
+```
+
+Run the game and collect the stars: every star floats above a platform. Each pickup prints `stars: N / 5` in the terminal, and the star disappears.
 
 **Next:** [Counter, win and save](04-counter-win-save.md).

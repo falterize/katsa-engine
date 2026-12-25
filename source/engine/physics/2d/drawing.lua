@@ -40,7 +40,8 @@ function Drawing.debug(self)
     for _, body in ipairs(self.bodies) do
         g.push()
         -- Debug geometry follows the exact solver pose, independent of visual interpolation.
-        local x, y = body:getPosition()
+        local x, y = body.raw:getPosition()
+        x, y = x / f, y / f
         g.translate(x, y)
         g.rotate(body.raw:getAngle())
         if body.node.isTrigger then
@@ -63,8 +64,8 @@ function Drawing.debug(self)
         end
         g.pop()
         if self.debug.velocities then
-            local vx, vy = body:getLinearVelocity()
-            g.line(x, y, x + vx * 0.15, y + vy * 0.15)
+            local vx, vy = body.raw:getLinearVelocity()
+            g.line(x, y, x + vx / f * 0.15, y + vy / f * 0.15)
         end
     end
     if self.debug.joints then

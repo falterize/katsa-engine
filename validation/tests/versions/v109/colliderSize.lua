@@ -14,7 +14,7 @@ end
 local function build(world, properties)
     local body =
         world:create('Body3D', { name = 'Probe', gravityScale = 0, position = { 0, 50, 0 } })
-    local collider = body:addCollider(properties)
+    local collider = world:create('Collider3D', properties, body)
     world.physics:update(1 / 60)
     return body.physics.shapes[1].collider, collider, body
 end

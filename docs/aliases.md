@@ -58,6 +58,19 @@ value-type API used by scenes and both backends) and the field names of `math/ve
 | `persistence/data.lua` `save/load/remove` | `write/read/delete` |
 | `persistence/data.lua` `readFile/writeFile/fileExists/removeFile` | `read/write/delete` with `{ format = 'binary' }`, and `exists` |
 
+## Removed in v109.4
+
+| Removed | Now |
+| --- | --- |
+| `Affine.withoutScale` | `Affine.rotation` |
+| Collider3D `getPointsFromModel`, `setPointsFromModel` | `getPointsFromMesh`, `setPointsFromMesh` |
+| `Localization.t` | `Localization.translate` |
+| `Systems.discover(scene, ...)` (a function beside the method) | `scene.systems:discover(context, state, settings)` |
+| 2D body `getLinearVelocity`, `setLinearVelocity(x, y)`, `getPosition` | `getVelocity(out)`, `setVelocity({ x, y })`, the node's `getWorldPose()` |
+| 2D body number forms `teleport(x, y, angle)`, `applyForce(x, y, px, py)`, `applyImpulse(x, y, px, py)` | the 3D forms: `teleport({ x, y }, angle)`, `applyForce({ x, y })`, `applyForceAt(force, position)`, `applyImpulse`, `applyImpulseAt` |
+| `World3D:raycast`, `World2D:raycast` (the world node passing the call on) | `world.physics:raycast(...)` |
+| Ready-made assemblies: Body3D node `addCollider`, `physics/3d/character.lua` (Character controller), `scenes/runtime/stateSystem.lua` | built in the project from nodes: `world:create('Collider3D', props, body)`; the starter project's `player.lua` and `systems/simulation.lua` |
+
 ## Still present, kept on purpose
 
 These are not aliases: removing them would remove a feature or a real data format. Say so if one

@@ -40,7 +40,7 @@ opened:emit('Di')             -- ничего: `once` сработал один 
 ```lua
 -- example
 local body = world:create('Body3D', { name = 'Zone', bodyType = 'Static' })
-body:addCollider({ shape = 'Box', size = { 4, 4, 4 }, isTrigger = true })
+world:create('Collider3D', { shape = 'Box', size = { 4, 4, 4 }, isTrigger = true }, body)
 body.triggerEnter:connect(function(other)
     print(other.name .. ' entered')
 end)

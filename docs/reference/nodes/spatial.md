@@ -44,11 +44,11 @@ Methods:
 - `Camera2D:apply(width, height)` — Applies the camera transform (centre, zoom, rotation) to the graphics state for a view of width x height pixels.
 - `Camera2D:getFocalLength()` — Returns the focal length in pixels that matches fov for the reference height.
 - `Camera2D:getVisibleSize(width, height)` — Returns the width and height of the world area the camera shows in a view of width x height pixels, in world units.
-- `Camera2D:project(point)` — Converts a world point { x, y } to a screen point { x, y } of the plane this camera belongs to.
+- `Camera2D:project(point)` — Converts a world point { x, y } to a pixel of the window: returns x, y, like Camera3D:project. The layout scale and offset of the camera's 2D world are applied (`layoutMode = 'Fit'`).
 - `Camera2D:projectionScale(height)` — Returns the pixels per world unit for a view of that height, from zoom and fov. Both must be finite and positive.
 - `Camera2D:screenToWorld(x, y, width, height)` — Converts a screen point to a world point for a view of width x height pixels: returns x, y.
 - `Camera2D:setFocalLength(value)` — Sets fov so the camera has this focal length in pixels at the reference height.
-- `Camera2D:unproject(x, y)` — Converts a screen point to a world point { x, y } of the plane this camera belongs to.
+- `Camera2D:unproject(x, y)` — Converts a pixel of the window (a pointer position) to a world point { x, y }.
 - `Camera2D:updateFollow()` — Moves the camera to its follow target (plus offset), using the target's interpolated pose. The world calls it every frame after physics.
 - `Camera2D:worldToScreen(x, y, width, height)` — Converts a world point to a screen point for a view of width x height pixels: returns x, y.
 
@@ -82,7 +82,7 @@ Methods:
 - `Camera3D:checkFov(fov)` — Raises an error unless fov is a number between 0 and 180 degrees (exclusive).
 - `Camera3D:getLookRotation()` — Returns the pitch, yaw and roll {x, y, 0} in degrees of the direction the camera looks.
 - `Camera3D:isOrthographic()` — Returns true when projectionMode is 'Orthographic'.
-- `Camera3D:look(dx, dy, sensitivity)` — Turns the camera by mouse deltas: dx changes yaw, dy pitch (clamped to pitchLimit when set), both scaled by sensitivity degrees per unit.
+- `Camera3D:look(dx, dy, sensitivity)` — Turns the camera by mouse deltas: dx changes yaw, dy pitch, both scaled by sensitivity degrees per unit (default `followSensitivity`). A camera with a follow rig (`followMode`) turns the rig, which smooths the turn and clamps the pitch to pitchMin..pitchMax; otherwise the camera turns at once (pitch clamped to pitchLimit when set).
 - `Camera3D:move(x, z, y, dt, speed, verticalSpeed)` — Flies the camera for dt seconds: x strafes, z moves along the heading and y rises, relative to the current yaw; speed is units per second (verticalSpeed defaults to speed).
 - `Camera3D:pixelsPerUnitAt(depth)` — Screen pixels covered by one world unit at view depth z.
 - `Camera3D:project(p)` — Projects a world point {x, y, z} to screen x, y and the view depth z; returns nothing when the point is behind the near plane or beyond the far plane. Needs a prior `update`.

@@ -71,11 +71,11 @@ local function createBody(owner, segment, settings)
         angularDamping = settings.damping,
         autoSleep = false,
     }) -- world space: the owner sits under a (possibly scaled) model
-    segment.body:addCollider({
+    owner._sceneWorld:create('Collider3D', {
         name = 'Capsule',
         shape = 'Capsule',
         size = { radius * 2, length, radius * 2 },
-    })
+    }, segment.body)
     if settings.velocity then
         segment.body.velocity = settings.velocity
     end

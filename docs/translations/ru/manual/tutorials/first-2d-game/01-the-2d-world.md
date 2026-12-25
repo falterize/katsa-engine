@@ -1,38 +1,37 @@
 # 2D-мир
 
-В этом уроке вы сделаете **Star Hop** — небольшой 2D-платформер: вы бегаете и прыгаете по платформам, собираете пять звёзд, видите счётчик, итоговое время и искры, а игра хранит лучшее время. Шаги те же, что в [Вашей первой 3D-игре](../first-3d-game/01-create-the-project.md), поэтому лучше пройти сначала её; здесь объясняется только то, что отличается в 2D.
+В этом уроке вы соберёте **Star Hop** — небольшой 2D-платформер: вы бегаете и прыгаете по платформам, собираете пять звёзд на время, видите искры, а игра хранит ваш лучший результат. Шаги те же, что в [Первой 3D-игре](../first-3d-game/01-create-the-project.md), и устройство проекта то же, поэтому по возможности сначала пройдите её; здесь объясняется только то, что отличается в 2D.
 
 **Вы узнаете**
 
-- как настраивается 2D-сцена: `World2D`, её физика и камера,
-- как 2D-уровень строится из `Body2D`, `Collider2D` и `Frame`,
+- как устроена 2D-сцена: `World2D`, его физика и камера,
+- как 2D-уровень собирается из `Body2D`, `Collider2D` и `Frame`,
 - как работают 2D-координаты.
 
 ## Создайте проект
 
-Начните с того же стартового проекта. Это 3D-сцена, и в уроке вы замените три её скрипта на 2D-версии, поэтому от 3D ничего не останется:
+Начните с того же стартового проекта:
 
 ```text
 python tools/project/createProject.py ../star-hop --name star-hop
-luajit tools/dev/katsa.lua ../star-hop
 ```
 
-Вы увидите 3D-капсулу. Закройте окно; дальше на каждой странице вы получаете целые файлы, которые вставляете в `game/scenes/start/`.
+Стартовый проект — 3D-сцена. 2D-игра сохраняет его устройство (`main.lua`, `scripts/content.lua`, `systems/simulation.lua`) и заменяет содержимое. Удалите 3D-скрипты, которые не понадобятся: `scripts/player/playerCamera.lua`, `scripts/player/playerControls.lua` и `scripts/ui/touchControls.lua`. Остальные файлы заменяются страница за страницей.
 
 ## 2D-координаты
 
 ![Уровень Star Hop: пять платформ над зелёной землёй на голубом небе](../../../images/manual/first-2d-game/level.png)
 
-- 2D-мир — **Y вверх**, как и 3D: чем больше `y`, тем выше. Гравитация направлена вниз: `gravityDirection = { 0, -1 }`.
-- Позиция 2D-объекта — его **центр**. Платформа на `y = -20` высотой 40 имеет верхний край на `y = 0`.
-- *Экранные* виджеты (лейблы, кнопки) раскладываются наоборот: `position = { 0, 20, 0, 16 }` — это 20 пикселей от левого края и 16 от верхнего, а Y растёт **вниз**. На странице про HUD это разобрано.
+- В 2D-мире ось **Y направлена вверх**, как в 3D: чем больше `y`, тем выше. Гравитация направлена вниз: `gravityDirection = { 0, -1 }`.
+- Позиция 2D-объекта — его **центр**. У платформы на `y = -20` высотой 40 единиц верхний край на `y = 0`.
+- *Экранные* виджеты (надписи, кнопки) размещаются наоборот: `position = { 0, 24, 0, 16 }` — 24 единицы от левого края и 16 от верхнего, а Y растёт **вниз**. Это объясняет страница 4.
 
 ## Настройки сцены
 
-Замените `conf.lua` сцены (`game/scenes/start/conf.lua`) действиями, которые читает игра. `moveLeft` и `moveRight` работают и со стиком геймпада; у `jump` три клавиши, поэтому можно W или стрелка вверх.
+Замените `conf.lua` сцены действиями, которые читает игра. `moveLeft` и `moveRight` работают и со стиком геймпада; у `jump` три клавиши, поэтому можно прыгать на W или стрелку вверх.
 
-```lua title="game/scenes/start/conf.lua"
--- Scene settings: the input actions this scene reads.
+```lua title="scenes/start/conf.lua"
+-- The scene's settings: the input actions it reads (docs/manual/input/01-actions.md).
 return {
     input = {
         moveLeft = { 'key:a', 'key:left', 'axis:leftx.left' },
@@ -45,53 +44,70 @@ return {
 
 ## Мир и уровень
 
-`game.lua` находит 2D-мир, включает для него физику и вызывает построитель уровня. `Game:update` каждый кадр двигает физику и узлы. У 2D-мира своя физика — `world.physics`.
+`content.lua` находит 2D-мир, создаёт его физику и строит уровень. 2D-мир лежит внутри 3D-мира сцены, как и экран; здесь он и есть вся игра.
 
-```lua title="game/scenes/start/scripts/game.lua"
--- The game: a 2D world with physics, a camera and a level. Everything below `create` runs
--- every frame.
-local Game = {}
-Game.__index = Game
+```lua title="scenes/start/scripts/content.lua"
+-- What the scene is made of: a 2D world with physics and the level. `create` returns the scene
+-- state that main.lua hands to the systems.
+local Content = {}
+Content.__index = Content
 
-function Game.create(scene, context)
+function Content.create(scene)
+    local world = scene.root:find('World3D')
     -- The 2D world of the scene. `Fit` scales the whole picture to the window.
-    local world = scene.root:find('World3D/World2D')
-    world.layoutMode = 'Fit'
-    -- Gravity is in 2D units per second squared; `{ 0, -1 }` points down (Y is up).
-    scene:createPhysics2D({
-        unitsPerMeter = 64,
-        gravity = 700,
-        gravityDirection = { 0, -1 },
-        fixedDelta = 1 / 60,
-        interpolate = true,
-    })
-
-    local self = setmetatable({ scene = scene, world = world }, Game)
-    require('scene.scripts.level').build(world)
-    world:create('Camera2D', { name = 'Camera', position = { 640, 300 } })
+    local world2D = world:find('World2D')
+    world2D.layoutMode = 'Fit'
+    local self = setmetatable({
+        scene = scene,
+        world = world,
+        world2D = world2D,
+        -- Gravity is in 2D units per second squared; `{ 0, -1 }` points down (Y is up).
+        physics = scene:createPhysics2D({
+            unitsPerMeter = 64,
+            gravity = 700,
+            gravityDirection = { 0, -1 },
+            interpolate = true,
+        }),
+    }, Content)
+    Level.build(world2D)
+    -- A camera that stands still over the start; the next page lets it follow the player.
+    world2D:create('Camera2D', { name = 'Camera', position = { 640, 300 } })
     return self
 end
 
-function Game:update(dt)
-    local dt2D = self.scene.time:scaled(self.world)
-    self.world.physics:update(dt2D)
-    self.world:updateNodes(dt2D)
-end
-
-function Game:destroy() end
-
-return Game
+return Content
 ```
 
-- `layoutMode = 'Fit'` вписывает всю 2D-картинку в окно, поэтому игра выглядит одинаково при любом размере окна.
-- `unitsPerMeter = 64` задаёт, сколько 2D-единиц в физическом метре: от этого зависят гравитация и скорости. Пока учитесь, не трогайте.
+- `layoutMode = 'Fit'` масштабирует всю 2D-картинку под окно, поэтому игра выглядит одинаково при любом размере окна.
+- `unitsPerMeter = 64` говорит, сколько 2D-единиц в физическом метре: от этого зависит ощущение гравитации и скоростей. Пока учитесь, не меняйте.
 - `interpolate = true` рисует движущиеся тела между шагами физики, поэтому движение плавное, хотя физика идёт фиксированными шагами.
 
-`level.lua` строит платформы из таблицы. Каждая платформа — `Body2D` (статичное: не двигается), дочерний `Collider2D` (форма) и `Frame` — потомок коллайдера (цветной прямоугольник). Небо — один огромный `Frame` на `Node2D`, который лежит в мире позади всего.
+Симуляция шагает 2D-мир. Это `update2D`: сцена вызывает его со временем 2D-мира.
 
-```lua title="game/scenes/start/scripts/level.lua"
+```lua title="scenes/start/systems/simulation.lua"
+-- Runs the 2D world every focused frame: the physics steps, then the nodes update (scripts,
+-- animations, particles). `dt` is the 2D world's time (see main.lua).
+local Simulation = {}
+Simulation.__index = Simulation
+
+function Simulation.create(state)
+    return setmetatable({ state = state }, Simulation)
+end
+
+function Simulation:update2D(dt)
+    local state = self.state
+    state.physics:update(dt)
+    state.world2D:updateNodes(dt)
+end
+
+return Simulation
+```
+
+`level.lua` строит платформы по таблице. Каждая платформа — `Body2D` (статичное: никогда не двигается), дочерний `Collider2D` (форма) и дочерний для коллайдера `Frame` (цветной прямоугольник). Небо — один огромный `Frame` на `Node2D`, который стоит в мире позади всего.
+
+```lua title="scenes/start/scripts/level.lua"
 -- The level: a sky-blue backdrop and platforms.
-local Level = {}
+local Level = { className = 'Level' }
 
 -- Every platform is { name, x, y, width, height, color }. The position is the CENTER of the
 -- platform; Y grows upward and the ground's top edge is at y = 0.
@@ -143,9 +159,9 @@ end
 return Level
 ```
 
-Запустите игру. Вы увидите неподвижную картинку: зелёная земля, четыре платформы и голубое небо. Камера закреплена в `{ 640, 300 }`: это центр вида 1280 на 720, сдвинутый вверх, чтобы земля была у нижнего края.
+Запустите игру (`luajit tools/dev/katsa.lua ../star-hop`). Вы увидите неподвижную картинку: зелёную землю, четыре платформы и голубое небо. `Camera2D` стоит в `{ 640, 300 }`, поэтому земля оказывается у нижнего края вида 1280 на 720.
 
 !!! note
-    `Frame`, дочерний для `Collider2D`, принимает размер коллайдера при `size = { 1, 0, 1, 0 }` (100% родителя). Так визуал повторяет форму своего тела.
+    `Frame`, дочерний для `Collider2D`, принимает размер коллайдера через `size = { 1, 0, 1, 0 }` (100% родителя). Так картинка повторяет форму своего тела.
 
 **Дальше:** [Игрок](02-the-player.md).

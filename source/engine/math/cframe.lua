@@ -51,7 +51,7 @@ end
 
 -- The rigid part (position and rotation, no scale) of an affine matrix.
 function CFrame.fromAffine(matrix)
-    local m = Affine.withoutScale(matrix)
+    local m = Affine.rotation(matrix)
     return CFrame.fromMatrix({ m[4], m[8], m[12] }, { m[1], m[5], m[9] }, { m[2], m[6], m[10] })
 end
 

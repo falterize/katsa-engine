@@ -63,7 +63,7 @@ function Runtime.start(packed, world, node, host, ui)
         setmetatable({ scene = scene, lifecycle = lifecycle, resources = resources }, Runtime)
     self.scope = scope
     self.state = lifecycle.create(scene, package) or {}
-    Systems.discover(scene, package, self.state, lifecycle.systems)
+    scene.systems:discover(package, self.state, lifecycle.systems)
     node:onDestroy(function()
         self:release()
     end)

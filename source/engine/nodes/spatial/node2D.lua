@@ -77,6 +77,14 @@ function Node2D:getWorldPose()
     return x, y, angle
 end
 
+-- Returns the world pose the renderer uses this frame: x, y and the angle in degrees. With physics
+-- interpolation it is a blend of the last two physics steps (smooth to follow with a camera);
+-- otherwise the same as getWorldPose.
+function Node2D:getRenderWorldPose()
+    local x, y, angle = require('source.engine.ui.spatial.plane').pose(self)
+    return x, y, math.deg(angle)
+end
+
 -- Moves and turns the node so its world pose is x, y and angle in degrees; the local position is
 -- derived through the parents.
 function Node2D:setWorldPose(x, y, angle)
@@ -91,6 +99,43 @@ function Node2D:setWorldPose(x, y, angle)
             (d * dx - c * dy) / determinant, (-b * dx + a * dy) / determinant, angle - rotation
     end
     self.position[1], self.position[2], self.rotation = x, y, angle
+end
+
+-- Converts a point { x, y } of this node's space (position, rotation and scale) to the world;
+-- returns `out`, or a new table.
+function Node2D:pointToWorldSpace(point, out)
+    out = out or {}
+    local a, b, c, d, x, y = self:getWorldTransform()
+    out[1], out[2] = x + a * point[1] + c * point[2], y + b * point[1] + d * point[2]
+    return out
+end
+
+-- Converts a world point { x, y } to this node's space.
+function Node2D:pointToLocalSpace(point, out)
+    out = out or {}
+    local a, b, c, d, x, y = self:getWorldTransform()
+    local determinant, dx, dy = a * d - b * c, point[1] - x, point[2] - y
+    out[1], out[2] = (d * dx - c * dy) / determinant, (-b * dx + a * dy) / determinant
+    return out
+end
+
+-- Converts a direction { x, y } of this node's space to the world: turned and scaled, not moved.
+function Node2D:vectorToWorldSpace(vector, out)
+    out = out or {}
+    local a, b, c, d = self:getWorldTransform()
+    out[1], out[2] = a * vector[1] + c * vector[2], b * vector[1] + d * vector[2]
+    return out
+end
+
+-- Converts a world direction { x, y } to this node's space.
+function Node2D:vectorToLocalSpace(vector, out)
+    out = out or {}
+    local a, b, c, d = self:getWorldTransform()
+    local determinant = a * d - b * c
+    out[1], out[2] =
+        (d * vector[1] - c * vector[2]) / determinant,
+        (-b * vector[1] + a * vector[2]) / determinant
+    return out
 end
 
 -- Returns true when the node and all its ancestors are visible.

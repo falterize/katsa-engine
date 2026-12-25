@@ -14,7 +14,13 @@ import sys
 DECLARATION = re.compile(
     r'''^(?:    |local\s+\w+\s*=\s*\{\s*|return\s*\{\s*)className\s*=\s*['"]([A-Z][A-Za-z0-9]*)['"]''', re.MULTILINE
 )
-ENGINE = ('katsa', 'CFrame', 'Color', 'Signal', 'UDim2', 'Vector2', 'Vector3')
+GLOBALS = Path(__file__).resolve().parents[2] / 'source/engine/core/globals.lua'
+ENTRY = re.compile(r"^    (\w+) = 'source\.", re.MULTILINE)
+
+
+def engineGlobals():
+    """`katsa` and the names of the registry in source/engine/core/globals.lua."""
+    return {'katsa', *ENTRY.findall(GLOBALS.read_text(encoding='utf-8'))}
 
 
 def classNames(project: Path):
@@ -31,7 +37,7 @@ def write(project: Path):
     config = {
         '$schema': 'https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json',
         'runtime.version': 'LuaJIT',
-        'diagnostics.globals': sorted(set(ENGINE) | set(classNames(project))),
+        'diagnostics.globals': sorted(engineGlobals() | set(classNames(project))),
     }
     target = project / '.luarc.json'
     target.write_text(json.dumps(config, indent=4) + '\n', encoding='utf-8')

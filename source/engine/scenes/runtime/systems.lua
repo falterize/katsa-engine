@@ -21,8 +21,9 @@ end
 
 -- Registers every module in `<scene root>/systems` once, at creation: `settings` maps a system name to
 -- { order, enabled } (default order 100, enabled), the rest is alphabetical. A system module exports
--- create(state, scene, context, settings) returning the system.
-function Systems.discover(scene, context, state, settings)
+-- create(state, scene, context, settings) returning the system. `context` is the scene's package
+-- (the second argument of `create`): it gives the folder and loads the modules.
+function Systems:discover(context, state, settings)
     settings = settings or {}
     local entries = {}
     local folder = context.root .. '/systems'
@@ -49,9 +50,9 @@ function Systems.discover(scene, context, state, settings)
             type(Module.create) == 'function',
             'System must export create(state, scene, context)'
         )
-        scene.systems:add(
+        self:add(
             entry.name,
-            Module.create(state, scene, context, entry.settings),
+            Module.create(state, self.scene, context, entry.settings),
             entry.settings.enabled
         )
     end

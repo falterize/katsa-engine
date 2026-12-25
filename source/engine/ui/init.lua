@@ -246,10 +246,16 @@ function UI:setCurrentCamera(camera)
     return camera
 end
 
+-- Converts a screen point (the pixels pointer events give) to layout units, the units of widget
+-- `position` and `size` offsets (Y down): they differ when the layout scales to the window.
+function UI:screenToLayout(x, y)
+    return (x - self.offsetX) / self.scale, (y - self.offsetY) / self.scale
+end
+
 -- Converts a screen point to a world point of this 2D world (Y up), through the current camera when
 -- there is one.
 function UI:screenToWorld2D(x, y)
-    x, y = (x - self.offsetX) / self.scale, (y - self.offsetY) / self.scale
+    x, y = self:screenToLayout(x, y)
     if self.currentCamera then
         return self.currentCamera:screenToWorld(x, y, self.width, self.height)
     end
@@ -265,13 +271,6 @@ function UI:worldToScreen2D(x, y)
         y = self.height - y
     end
     return x * self.scale + self.offsetX, y * self.scale + self.offsetY
-end
-
--- Nearest hit of a segment against this world's bodies: `hit.node`, `hit.collider`,
--- `hit.position`, `hit.normal`, `hit.fraction`; nil when nothing was hit.
-function UI:raycast(from, to, filter, out)
-    assert(self.physics, 'World2D has no physics; call createPhysics first')
-    return self.physics:raycast(from, to, filter, out)
 end
 
 -- Gives this World2D a Box2D physics world (options: gravity, meter and solver settings). A screen

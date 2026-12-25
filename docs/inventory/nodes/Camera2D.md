@@ -28,10 +28,10 @@ Base chain: Node2D → Node
 - `getVisibleSize` — source/engine/nodes/spatial/camera2D.lua:78
 - `initialize` — source/engine/nodes/spatial/camera2D.lua:15
 - `mount` — source/engine/nodes/spatial/camera2D.lua:24
-- `project` — source/engine/nodes/spatial/camera2D.lua:113
+- `project` — source/engine/nodes/spatial/camera2D.lua:114
 - `projectionScale` — source/engine/nodes/spatial/camera2D.lua:54
 - `screenToWorld` — source/engine/nodes/spatial/camera2D.lua:96
 - `setFocalLength` — source/engine/nodes/spatial/camera2D.lua:71
-- `unproject` — source/engine/nodes/spatial/camera2D.lua:118
+- `unproject` — source/engine/nodes/spatial/camera2D.lua:121
 - `updateFollow` — source/engine/nodes/spatial/camera2D.lua:39
 - `worldToScreen` — source/engine/nodes/spatial/camera2D.lua:105

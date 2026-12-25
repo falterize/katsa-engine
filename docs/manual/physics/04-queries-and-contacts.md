@@ -5,18 +5,19 @@ Asking the physics world questions, and hearing what touched what.
 **You will learn**
 
 - ray casts,
+- what is inside a box, a sphere or at a point,
 - contact and trigger signals,
 - finding the node from a hit.
 
 ## Ray cast
 
-`world:raycast(from, to, filter, out)` returns the nearest hit or `nil`:
+`world.physics:raycast(from, to, filter, out)` returns the nearest hit or `nil`:
 
 ```lua
 -- example
 local floor = world:create('Body3D', { name = 'Floor', bodyType = 'Static', position = { 0, -0.5, 0 } })
 world:create('Collider3D', { shape = 'Box', size = { 40, 1, 40 } }, floor)
-local hit = world:raycast({ 0, 10, 0 }, { 0, -10, 0 })
+local hit = world.physics:raycast({ 0, 10, 0 }, { 0, -10, 0 })
 if hit then
     print(hit.node.name, hit.position[2], hit.fraction)    -- Floor 0 0.5
 end
@@ -28,7 +29,23 @@ end
 | `hit.position`, `hit.normal` | the point and the surface direction in the world |
 | `hit.fraction` | distance along the segment, 0 to 1 |
 
-`filter(physics, collider)` receives the physics object (its `.node` is the node) and returns `false` to skip it: ignore the shooter's own body. Pass an `out` table to reuse it each frame. The same call exists on the space (`node.physics.space:raycast(...)`).
+`filter(physics, collider)` receives the physics object (its `.node` is the node) and returns `false` to skip it: ignore the shooter's own body. Pass an `out` table to reuse it each frame. `world.physics` and `node.physics.space` are the same physics world.
+
+## Everything on a ray, in a shape, at a point
+
+```lua
+-- example
+local floor = world:create('Body3D', { name = 'Floor', bodyType = 'Static', position = { 0, -0.5, 0 } })
+world:create('Collider3D', { shape = 'Box', size = { 40, 1, 40 } }, floor)
+world:updateNodes(1 / 60)                                   -- the scene does this every frame
+local hits = world.physics:raycastAll({ 0, 10, 0 }, { 0, -10, 0 })   -- every body crossed, nearest first
+local near = world.physics:overlapSphere({ 0, 0.5, 0 }, 1)    -- nodes touching a sphere
+local inside = world.physics:overlapBox({ 0, 0, 0 }, { 2, 2, 2 })   -- nodes touching a box along the axes
+local under = world.physics:overlapPoint({ 0, -0.2, 0 })     -- nodes whose colliders hold the point
+print(#hits, #near, #inside, under[1] and under[1].name)       -- 1 1 1 Floor
+```
+
+They are the same calls as on a 2D world (`overlapCircle` there, `overlapSphere` here), with the same `filter` and an `out` list to reuse. Shapes are tested exactly, not by their bounding boxes, and each body is listed once.
 
 ## Contacts
 
@@ -55,7 +72,7 @@ Turn a click into a ray with the camera and cast it:
 ```lua
 -- fragment
 local origin, direction = camera:screenRay(x, y)
-local hit = world:raycast(origin, { origin[1] + direction[1] * 100, origin[2] + direction[2] * 100, origin[3] + direction[3] * 100 })
+local hit = world.physics:raycast(origin, { origin[1] + direction[1] * 100, origin[2] + direction[2] * 100, origin[3] + direction[3] * 100 })
 ```
 
 For clicks on objects you can also use `Button3D` ([Pointers and picking](../input/03-pointers-and-picking.md)), which does this for you.

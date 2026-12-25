@@ -47,11 +47,11 @@ function Tests.run(tester)
     local service = Localization.new()
     local resources = manager.resources:scope()
     service:loadFile(resources, 'hotreload/en.lua', 'en')
-    tester:check(service:t('hi') == 'Hi', 'locale loaded from a file')
+    tester:check(service:translate('hi') == 'Hi', 'locale loaded from a file')
     write('hotreload/en.lua', "return { strings = { hi = 'Hello there' } }")
     tester:check(
         service:reloadPath(resources:canonical('hotreload/en.lua'))
-            and service:t('hi') == 'Hello there',
+            and service:translate('hi') == 'Hello there',
         'a changed locale file is read again'
     )
 

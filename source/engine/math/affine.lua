@@ -123,7 +123,6 @@ function Affine.euler(matrix, out)
     out[1], out[2], out[3] = math.deg(x), math.deg(y), math.deg(z)
     return out
 end
-Affine.withoutScale = Affine.rotation
 
 function Affine.parentMatrix(node, parent, out)
     while parent and not parent.getWorldMatrix do
@@ -134,7 +133,7 @@ function Affine.parentMatrix(node, parent, out)
     end
     local matrix = parent:getWorldMatrix()
     if node.inheritScale == false then
-        matrix = Affine.withoutScale(matrix, out)
+        matrix = Affine.rotation(matrix, out)
     end
     return matrix, parent
 end

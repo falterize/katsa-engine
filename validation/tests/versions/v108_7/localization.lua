@@ -22,24 +22,26 @@ function Tests.run(tester)
         },
     })
     tester:check(
-        service:t('menu.play') == 'Play' and service:t('hello', { name = 'Ann' }) == 'Hello, Ann!',
+        service:translate('menu.play') == 'Play'
+            and service:translate('hello', { name = 'Ann' }) == 'Hello, Ann!',
         'nested keys and parameters'
     )
     tester:check(
-        service:setLocale('ru') and service:t('menu.play') == 'Играть',
+        service:setLocale('ru') and service:translate('menu.play') == 'Играть',
         'switching the locale changes the text'
     )
     tester:check(
-        service:t('onlyEnglish') == 'English only',
+        service:translate('onlyEnglish') == 'English only',
         'a missing key falls back to the fallback locale'
     )
     tester:check(
-        service:t('nothing.here') == 'nothing.here' and service:getMissing()[1] == 'nothing.here',
+        service:translate('nothing.here') == 'nothing.here'
+            and service:getMissing()[1] == 'nothing.here',
         'unknown keys return the key and are recorded'
     )
     local forms = {}
     for _, n in ipairs({ 1, 2, 5, 11, 21, 22, 25 }) do
-        forms[#forms + 1] = service:t('items', { count = n })
+        forms[#forms + 1] = service:translate('items', { count = n })
     end
     tester:check(
         forms[1] == '1 предмет'
@@ -105,7 +107,7 @@ function Tests.run(tester)
     tester:check(
         #codes >= 3
             and real:setLocale('de')
-            and real:t('lab.items', { count = 3 }) == '3 Gegenstände im Beutel',
+            and real:translate('lab.items', { count = 3 }) == '3 Gegenstände im Beutel',
         'locale files load from a folder'
     )
 end

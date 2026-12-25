@@ -103,7 +103,7 @@ local function overlap(self, x1, y1, x2, y2, filter, test, out)
             local data = fixture:getUserData()
             if accepts(fixture, filter) and not seen[data.body] and test(fixture) then
                 seen[data.body] = true
-                result[#result + 1] = data.body
+                result[#result + 1] = data.body.node
             end
             return true
         end

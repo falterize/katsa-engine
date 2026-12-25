@@ -18,7 +18,7 @@ A file in `scripts/` returns a table. Another file loads it with `require('scene
 local Coins = {}
 Coins.__index = Coins
 
-function Coins.create(world, positions) ... end
+function Coins.new(world, positions) ... end
 function Coins:update(dt) ... end
 
 return Coins
@@ -26,8 +26,8 @@ return Coins
 
 ```lua
 -- fragment
--- scripts/game.lua
-local coins = require('scene.scripts.coins').create(world, COINS)
+-- scripts/content.lua
+local coins = require('scene.scripts.coins').new(world, POSITIONS)
 ```
 
 Group scripts by responsibility (`builders`, `behaviors`, `ui`, `data`), one file for one idea. The scene's `main.lua` stays a list of three hooks.

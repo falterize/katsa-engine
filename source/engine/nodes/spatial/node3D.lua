@@ -165,7 +165,7 @@ function Node3D:getWorldMatrix()
         parentRevision = spatialParent._transformRevision
         if self.inheritScale == false then
             self._parentFrame = self._parentFrame or Math.identity()
-            Affine.withoutScale(parentMatrix, self._parentFrame)
+            Affine.rotation(parentMatrix, self._parentFrame)
             parentMatrix = self._parentFrame
         end
     end
@@ -258,7 +258,7 @@ function Node3D:getRenderWorldMatrix()
         if parent then
             local pm = parent:getRenderWorldMatrix()
             if self.inheritScale == false then
-                pm = Affine.withoutScale(pm, self._renderParentFrame)
+                pm = Affine.rotation(pm, self._renderParentFrame)
                 self._renderParentFrame = pm
             end
             self._renderTransform = self._renderTransform or Math.identity()
@@ -305,6 +305,13 @@ end
 -- Returns the world transform as a CFrame.
 function Node3D:getWorldCFrame()
     return frameOf(self:getWorldMatrix())
+end
+
+-- Returns the world transform the renderer uses this frame as a CFrame: with physics
+-- interpolation, a blend of the last two physics steps (smooth to follow with a camera); otherwise
+-- the same as getWorldCFrame.
+function Node3D:getRenderWorldCFrame()
+    return frameOf(self:getRenderWorldMatrix())
 end
 
 function Node3D:getCFrame()

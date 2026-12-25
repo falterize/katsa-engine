@@ -1,6 +1,6 @@
 # The 2D world
 
-In this tutorial you build **Star Hop**, a small 2D platformer: you run and jump over platforms, collect five stars, see a counter, a timer result and sparks, and the game keeps your best time. It follows the same steps as [Your first 3D game](../first-3d-game/01-create-the-project.md), so do that one first if you can; this one explains only what is different in 2D.
+In this tutorial you build **Star Hop**, a small 2D platformer: you run and jump over platforms, collect five stars against the clock, see sparks, and the game keeps your best time. It follows the same steps as [Your first 3D game](../first-3d-game/01-create-the-project.md) and uses the same project layout, so do that one first if you can; this one explains only what is different in 2D.
 
 **You will learn**
 
@@ -10,14 +10,13 @@ In this tutorial you build **Star Hop**, a small 2D platformer: you run and jump
 
 ## Create the project
 
-Start from the same starter project. It is a 3D scene, and in this tutorial you replace its three scripts with 2D ones, so the project has no 3D leftovers:
+Start from the same starter project:
 
 ```text
 python tools/project/createProject.py ../star-hop --name star-hop
-luajit tools/dev/katsa.lua ../star-hop
 ```
 
-You see the 3D capsule. Close it; from now on every page gives you whole files to paste over `game/scenes/start/`.
+The starter is a 3D scene. The 2D game keeps its layout (`main.lua`, `scripts/content.lua`, `systems/simulation.lua`) and replaces what it holds. Delete the 3D scripts you will not use: `scripts/player/playerCamera.lua`, `scripts/player/playerControls.lua` and `scripts/ui/touchControls.lua`. The other files are replaced page by page.
 
 ## 2D coordinates
 
@@ -25,14 +24,14 @@ You see the 3D capsule. Close it; from now on every page gives you whole files t
 
 - The 2D world is **Y up**, like the 3D one: the larger `y`, the higher. Gravity points down with `gravityDirection = { 0, -1 }`.
 - The position of a 2D object is its **center**. A platform at `y = -20` that is 40 units tall has its top edge at `y = 0`.
-- *Screen* widgets (labels, buttons) are laid out the other way round: `position = { 0, 20, 0, 16 }` is 20 pixels from the left and 16 from the top, and Y grows **down**. The HUD page explains it.
+- *Screen* widgets (labels, buttons) are laid out the other way round: `position = { 0, 24, 0, 16 }` is 24 units from the left and 16 from the top, and Y grows **down**. Page 4 explains it.
 
 ## The scene settings
 
-Replace `conf.lua` of the scene (`game/scenes/start/conf.lua`) with the actions the game reads. `moveLeft` and `moveRight` also work on a gamepad stick; `jump` has three keys so you can use W or the Up arrow.
+Replace the scene's `conf.lua` with the actions the game reads. `moveLeft` and `moveRight` also work on a gamepad stick; `jump` has three keys so you can use W or the Up arrow.
 
-```lua title="game/scenes/start/conf.lua"
--- Scene settings: the input actions this scene reads.
+```lua title="scenes/start/conf.lua"
+-- The scene's settings: the input actions it reads (docs/manual/input/01-actions.md).
 return {
     input = {
         moveLeft = { 'key:a', 'key:left', 'axis:leftx.left' },
@@ -45,53 +44,70 @@ return {
 
 ## The world and the level
 
-`game.lua` finds the 2D world, switches physics on for it, and calls the level builder. `Game:update` steps the physics and the nodes each frame. A 2D world keeps its own physics, `world.physics`.
+`content.lua` finds the 2D world, creates its physics and builds the level. A 2D world lies inside the 3D world of the scene, as the screen does; here it is the whole game.
 
-```lua title="game/scenes/start/scripts/game.lua"
--- The game: a 2D world with physics, a camera and a level. Everything below `create` runs
--- every frame.
-local Game = {}
-Game.__index = Game
+```lua title="scenes/start/scripts/content.lua"
+-- What the scene is made of: a 2D world with physics and the level. `create` returns the scene
+-- state that main.lua hands to the systems.
+local Content = {}
+Content.__index = Content
 
-function Game.create(scene, context)
+function Content.create(scene)
+    local world = scene.root:find('World3D')
     -- The 2D world of the scene. `Fit` scales the whole picture to the window.
-    local world = scene.root:find('World3D/World2D')
-    world.layoutMode = 'Fit'
-    -- Gravity is in 2D units per second squared; `{ 0, -1 }` points down (Y is up).
-    scene:createPhysics2D({
-        unitsPerMeter = 64,
-        gravity = 700,
-        gravityDirection = { 0, -1 },
-        fixedDelta = 1 / 60,
-        interpolate = true,
-    })
-
-    local self = setmetatable({ scene = scene, world = world }, Game)
-    require('scene.scripts.level').build(world)
-    world:create('Camera2D', { name = 'Camera', position = { 640, 300 } })
+    local world2D = world:find('World2D')
+    world2D.layoutMode = 'Fit'
+    local self = setmetatable({
+        scene = scene,
+        world = world,
+        world2D = world2D,
+        -- Gravity is in 2D units per second squared; `{ 0, -1 }` points down (Y is up).
+        physics = scene:createPhysics2D({
+            unitsPerMeter = 64,
+            gravity = 700,
+            gravityDirection = { 0, -1 },
+            interpolate = true,
+        }),
+    }, Content)
+    Level.build(world2D)
+    -- A camera that stands still over the start; the next page lets it follow the player.
+    world2D:create('Camera2D', { name = 'Camera', position = { 640, 300 } })
     return self
 end
 
-function Game:update(dt)
-    local dt2D = self.scene.time:scaled(self.world)
-    self.world.physics:update(dt2D)
-    self.world:updateNodes(dt2D)
-end
-
-function Game:destroy() end
-
-return Game
+return Content
 ```
 
 - `layoutMode = 'Fit'` scales the whole 2D picture to the window, so the game looks the same on every window size.
 - `unitsPerMeter = 64` says how many 2D units make a physical meter: it sets the feel of gravity and speeds. Leave it while you learn.
 - `interpolate = true` draws moving bodies between physics steps, so the motion is smooth even though the physics runs in fixed steps.
 
+The simulation steps the 2D world. It is an `update2D`: the scene calls it with the time of the 2D world.
+
+```lua title="scenes/start/systems/simulation.lua"
+-- Runs the 2D world every focused frame: the physics steps, then the nodes update (scripts,
+-- animations, particles). `dt` is the 2D world's time (see main.lua).
+local Simulation = {}
+Simulation.__index = Simulation
+
+function Simulation.create(state)
+    return setmetatable({ state = state }, Simulation)
+end
+
+function Simulation:update2D(dt)
+    local state = self.state
+    state.physics:update(dt)
+    state.world2D:updateNodes(dt)
+end
+
+return Simulation
+```
+
 `level.lua` makes the platforms from a table. Every platform is a `Body2D` (static: it never moves), a `Collider2D` child (the shape), and a `Frame` child of the collider (the colored rectangle). The sky is one huge `Frame` on a `Node2D`, which sits in the world behind everything.
 
-```lua title="game/scenes/start/scripts/level.lua"
+```lua title="scenes/start/scripts/level.lua"
 -- The level: a sky-blue backdrop and platforms.
-local Level = {}
+local Level = { className = 'Level' }
 
 -- Every platform is { name, x, y, width, height, color }. The position is the CENTER of the
 -- platform; Y grows upward and the ground's top edge is at y = 0.
@@ -143,7 +159,7 @@ end
 return Level
 ```
 
-Run the game. You see a static picture: green ground, four platforms and a blue sky. The camera is fixed at `{ 640, 300 }`, which is the center of a 1280 by 720 view shifted up so the ground is near the bottom.
+Run the game (`luajit tools/dev/katsa.lua ../star-hop`). You see a still picture: green ground, four platforms and a blue sky. The `Camera2D` stands at `{ 640, 300 }`, which puts the ground near the bottom of a 1280 by 720 view.
 
 !!! note
     A `Frame` that is a child of a `Collider2D` takes the collider's size with `size = { 1, 0, 1, 0 }` (100% of the parent). This is how a visual follows the shape of its body.

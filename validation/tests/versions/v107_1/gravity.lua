@@ -16,7 +16,7 @@ function Tests.run(tester)
     ui.gravity, ui.gravityDirection = 120, { 2, 0 }
     ui.physics:update(1 / 60)
     local x, y = physics:getGravity()
-    local vx = item.physics:getLinearVelocity()
+    local vx = unpack(item.physics:getVelocity())
     tester:check(
         near(x, 120) and near(y, 0) and near(vx, 2),
         'World2D magnitude and normalized direction wake and accelerate sleeping bodies'

@@ -4,8 +4,8 @@
 --   local L = Localization.get()                       -- the shared service
 --   L:loadDirectory(resources, 'shared://locales')     -- en.lua, ru.lua ...
 --   L:setLocale('ru')
---   L:t('menu.play')                                   -- 'Играть'
---   L:t('items', { count = 5 })                        -- plural form + {count} filled in
+--   L:translate('menu.play')                                   -- 'Играть'
+--   L:translate('items', { count = 5 })                        -- plural form + {count} filled in
 --
 -- A locale file returns { name = 'Русский', strings = { menu = { play = 'Играть' } } }. Strings
 -- are nested tables (read as dotted keys: 'menu.play') or flat. A table holding `other` is a
@@ -225,7 +225,6 @@ function Localization:translate(key, params)
     end
     return params and fill(value, params) or value
 end
-Localization.t = Localization.translate
 
 -- Keys that were asked for and found nowhere (sorted).
 function Localization:getMissing()

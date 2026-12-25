@@ -14,7 +14,7 @@ function Module.run(self)
         position = { 0, 30, 0 },
         size = { 1, 1, 1 },
     })
-    ball:addCollider({ shape = 'Sphere', size = { 1, 1, 1 } })
+    world:create('Collider3D', { shape = 'Sphere', size = { 1, 1, 1 } }, ball)
     for _ = 1, 10 do
         world:updateNodes(1 / 60)
         world.physics:update(1 / 60)

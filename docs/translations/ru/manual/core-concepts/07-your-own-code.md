@@ -18,7 +18,7 @@
 local Coins = {}
 Coins.__index = Coins
 
-function Coins.create(world, positions) ... end
+function Coins.new(world, positions) ... end
 function Coins:update(dt) ... end
 
 return Coins
@@ -26,8 +26,8 @@ return Coins
 
 ```lua
 -- fragment
--- scripts/game.lua
-local coins = require('scene.scripts.coins').create(world, COINS)
+-- scripts/content.lua
+local coins = require('scene.scripts.coins').new(world, POSITIONS)
 ```
 
 Группируйте скрипты по ответственности (`builders`, `behaviors`, `ui`, `data`), один файл — одна идея. `main.lua` сцены остаётся списком из трёх функций.

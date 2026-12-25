@@ -111,19 +111,19 @@ function Tests.scenes(tester)
             )
         end
         local object = scene.state.ball or scene.state.player
-        object.physics:teleport(100, 300)
+        object.physics:teleport({ 100, 300 })
         object.physics:setVelocity({ 30, 0 })
         scene.systems:setEnabled('simulation', false)
-        local x, y = object.physics:getPosition()
+        local x, y = object:getWorldPose()
         advance(scene, 5)
-        local px, py = object.physics:getPosition()
+        local px, py = object:getWorldPose()
         tester:check(
             x == px and y == py,
             name .. ': disabling simulation freezes native 2D physics'
         )
         scene.systems:setEnabled('simulation', true)
         advance(scene, 5)
-        _, py = object.physics:getPosition()
+        _, py = object:getWorldPose()
         tester:check(py < y, name .. ': negative Y gravity falls downward after resuming')
         scene.world.debug.orientation2D, scene.world.debug.orientation3D = true, true
         scene:draw()
@@ -424,7 +424,7 @@ function Tests.scenes(tester)
     tester:check(controller.grounded, 'Runner rests on a Box2D platform with Y-up coordinates')
     controller:request('jump')
     advance(scene, 1)
-    local _, vy = state.player.physics:getLinearVelocity()
+    local _, vy = unpack(state.player.physics:getVelocity())
     tester:check(vy > 250 and controller.jumps == 1, 'Runner jumps upward through native physics')
     controller:request('jump')
     advance(scene, 1)
@@ -434,7 +434,7 @@ function Tests.scenes(tester)
     tester:check(controller.jumps == 2, 'Runner rejects a third airborne jump')
     controller:request('dash')
     advance(scene, 1)
-    local vx = state.player.physics:getLinearVelocity()
+    local vx = unpack(state.player.physics:getVelocity())
     tester:check(
         vx > 400 and controller.motion == 'Dash',
         'Runner dash uses its own animation state'
@@ -443,7 +443,7 @@ function Tests.scenes(tester)
         state.trail.rate == 100 and state.trail:isA('ParticleEmitter2D'),
         'Runner dash emits the adapted 3D trail at the original rate'
     )
-    state.player.physics:teleport(590, 125)
+    state.player.physics:teleport({ 590, 125 })
     state.player.physics:setVelocity({ 0, 0 })
     advance(scene, 2)
     tester:check(state.checkpoint == 1, 'Entering a checkpoint trigger saves the new spawn point')
@@ -459,14 +459,14 @@ function Tests.scenes(tester)
     scene.audio.play = play
 
     local deaths = state.deaths
-    state.player.physics:teleport(400, -100)
+    state.player.physics:teleport({ 400, -100 })
     advance(scene, 3)
-    local x, y = state.player.physics:getPosition()
+    local x, y = state.player:getWorldPose()
     tester:check(
         state.deaths == deaths + 1 and near(x, 590, 10) and y > 100,
         'Kill-zone trigger respawns the player at the saved checkpoint'
     )
-    state.player.physics:teleport(100, 17)
+    state.player.physics:teleport({ 100, 17 })
     state.player.physics:setVelocity({ 0, 0 })
     advance(scene, 5)
     controller:request('slide')
@@ -507,7 +507,7 @@ function Tests.scenes(tester)
     host:keypressed('space')
     tester.manager.inputMap:update() -- the scene manager does this once per frame
     advance(host, 2)
-    local _, velocity = host.state.player.physics:getLinearVelocity()
+    local _, velocity = unpack(host.state.player.physics:getVelocity())
     tester:check(
         velocity > 200,
         'The portable runner responds to keyboard actions in the minimal game host'

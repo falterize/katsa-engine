@@ -15,8 +15,8 @@ Every project and every scene has a `conf.lua`: a Lua file that returns a table.
 return {
     identity = 'katsa-coin-run',     -- the save folder name; never change it after release
     title = 'Coin Run',              -- window title
-    startScene = 'game/scenes/start',
-    scenes = 'game/scenes',          -- where the scenes are
+    startScene = 'scenes/start',
+    scenes = 'scenes',               -- where the scenes are
     frameRateLimit = 0,              -- 0: no limit
     window = { width = 1280, height = 720, resizable = true, vsync = true },
     app = {                          -- about the program: file properties, bundle, Android label

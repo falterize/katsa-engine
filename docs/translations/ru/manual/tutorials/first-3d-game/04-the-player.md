@@ -1,150 +1,76 @@
-# Игрок
+# Игрок и камера
 
-В стартовом проекте уже есть ходящая капсула. На этой странице вы прочитаете, как она работает, настроите её и добавите возврат на старт.
+Игрок стартового проекта — обычный код проекта: тело, коллайдер и два меша, которые двигают несколько строк Lua. На этой странице мы его прочитаем, чтобы вы знали, что менять, когда игра должна ощущаться иначе.
 
 **Вы узнаете**
 
-- как *действия* ввода заменяют проверки клавиш,
-- как персонаж движется через физику,
-- как камера следует за узлом.
+- как настроено тело игрока,
+- как оно двигается раз за шаг физики и находит землю лучами,
+- как камера следует за ним и не заходит в стены,
+- как управление сводит любое устройство к одним и тем же значениям.
 
-## Действия ввода
+## Три скрипта
 
-Игра никогда не спрашивает «нажата ли W?». Она спрашивает про *действие*. Действия перечислены в `conf.lua` сцены, у каждого — клавиши, кнопки и направления стика, которые его вызывают:
+| Скрипт | Задача |
+| --- | --- |
+| `scripts/player/playerControls.lua` | читает устройства: `move` (x вправо, y вперёд), `jump`, `sprint`; поворачивает камеру мышью и правым стиком |
+| `scripts/player/player.lua` | тело: ходит, бегает и прыгает туда, куда указывает управление |
+| `scripts/player/playerCamera.lua` | облетает игрока и следует за ним |
 
-```lua
-return {
-    input = {
-        moveLeft = { 'key:a', 'key:left', 'axis:leftx.left' },
-        moveRight = { 'key:d', 'key:right', 'axis:leftx.right' },
-        moveForward = { 'key:w', 'key:up', 'axis:lefty.up' },
-        moveBack = { 'key:s', 'key:down', 'axis:lefty.down' },
-        jump = { 'key:space', 'pad:a' },
-    },
-}
-```
+Каждый кадр симуляция вызывает их в этом порядке (страница 2): управление, игрок, физика, камера.
 
-Поэтому одна и та же игра работает и с клавиатурой, и с геймпадом. Чтобы игрок мог пользоваться другой клавишей, добавьте имя в список. Код читает действия из `scene.input.map`:
+## Тело
 
 ```lua
 -- fragment
-local map = self.scene.input.map
-local move = map:getWorldVector('moveLeft', 'moveRight', 'moveForward', 'moveBack')
-if map:justPressed('jump') then
-    self.character:jump()
+local body = world:create('Body3D', {
+    name = 'Player',
+    position = SPAWN,
+    rotationFactor = { 0, 0, 0 },   -- never tips over
+    friction = 0,                   -- slides along walls instead of sticking
+    autoSleep = false,              -- keeps reading input while standing still
+})
+world:create('Collider3D', { name = 'PlayerCollider', shape = 'Capsule', size = size }, body)
+local look = world:create('Mesh3D', { name = 'PlayerLook', shape = 'Capsule', size = size }, body)
+```
+
+Само тело никогда не поворачивается. Видимая капсула (`PlayerLook`, с тёмным визором спереди) — дочерний меш, который поворачивается в сторону ходьбы.
+
+## Движение по шагам физики
+
+Физика работает фиксированными шагами (60 в секунду), как бы быстро ни рисовался экран. Игрок двигается внутри каждого шага, поэтому прыгает одинаково высоко и при 30, и при 144 кадрах в секунду:
+
+```lua
+-- fragment
+physics.beforeStep = function(_, stepTime)
+    self:step(stepTime)
 end
 ```
 
-`getWorldVector` объединяет четыре действия в пару чисел от -1 до 1. `justPressed` истинно в единственный кадр, когда действие началось.
+Шаг делает три вещи:
 
-## Персонаж
+1. **Находит землю.** Пять коротких лучей идут вниз от ног (из центра и из четырёх точек вокруг, поэтому стоять на краю тоже считается). Попадание считается землёй, если поверхность не круче `MAX_SLOPE`.
+2. **Меняет скорость.** Горизонтальная скорость приближается к нужной не больше чем на `ACCELERATION` в секунду, в воздухе медленнее (`AIR_ACCELERATION`).
+3. **Прыгает.** Нажатие прыжка помнится `JUMP_BUFFER` секунд, а прыжок ещё срабатывает в течение `COYOTE_TIME` секунд после того, как игрок сбежал с края.
 
-`player.lua` создаёт `Body3D` с именем `Player`, капсульный коллайдер и капсульный меш, а затем оборачивает тело в *контроллер персонажа*. Двигает он: разгоняется, останавливается на склонах, знает, стоит ли игрок на земле, и прыгает. Ваш код лишь говорит, куда идти:
-
-- `character:setMove(x, z)` задаёт желаемое направление,
-- `character:jump()` прыгает, если игрок стоит на земле.
-
-Контроллер толкает тело раз за **шаг физики**, а не раз за кадр. Шаг физики имеет постоянную длину, поэтому игра идёт одинаково на быстром и медленном компьютере. Строка `scene.physics3D.beforeStep = ...` подключает его.
+`Player:update`, который выполняется каждый кадр, поворачивает направление от управления на рыскание (yaw) камеры, поэтому «вперёд» всегда значит «от камеры». Каждая часть подробно разобрана в [Персонажах](../../physics/05-characters.md).
 
 ## Камера
 
-`Camera3D` — глаз мира; мир рисует через свою `currentCamera`. `Player:follow()` каждый кадр ставит камеру на постоянное смещение от игрока. У камеры нет контроллера, поэтому слежение — обычное присваивание: просто, а движение точное.
+`PlayerCamera` хранит `yaw` (поворот вокруг игрока), `pitch` (наклон вниз) и `distance`. Каждый кадр она плавно движется к **отрисовываемой позиции** игрока (`body:getRenderWorldPosition()` — поза, которую видно между шагами физики, поэтому камера не дрожит) и пускает луч от игрока назад: если на пути стена, камера встаёт перед ней.
 
-## Замените player.lua
+## Сделайте по-своему
 
-Эта версия чуть повышает скорость и прыжок, помнит стартовую позицию в `SPAWN` и добавляет `respawn()`, который нужен следующим страницам после победы.
+Числа в начале каждого скрипта — это ощущение игры. Поменяйте одно и запустите снова:
 
-```lua title="game/scenes/start/scripts/player.lua"
--- The player: a capsule body that walks with WASD or a stick and jumps with Space, and a camera
--- that follows it from behind.
-local Character = require('source.engine.physics.3d.character')
+| Скрипт | Значение | Попробуйте |
+| --- | --- | --- |
+| `player.lua` | `JUMP_SPEED = 8` | `11` для высокого прыжка |
+| `player.lua` | `WALK_SPEED, RUN_SPEED = 6, 10` | `4, 14` для медленного шага и быстрого бега |
+| `player.lua` | `AIR_ACCELERATION = 20` | `60` для полного управления в воздухе |
+| `playerCamera.lua` | `distance = 7` | `12` для широкого обзора |
+| `playerControls.lua` | `MOUSE_TURN = 0.15` | скорость вашей мыши |
 
-local Player = {}
-Player.__index = Player
-
-local HEIGHT, RADIUS = 1.8, 0.4
-local SPAWN = { 0, 2, 0 } -- where the player starts and returns to after a fall
-local CAMERA_OFFSET = { 0, 5, -9 } -- behind and above the player (the player faces +Z)
-
-function Player.create(scene, world)
-    local body = world:create('Body3D', {
-        name = 'Player',
-        position = SPAWN,
-        friction = 0.2,
-    })
-    body:addCollider({
-        name = 'PlayerCollider',
-        shape = 'Capsule',
-        size = { RADIUS * 2, HEIGHT, RADIUS * 2 },
-    })
-    world:create('Mesh3D', {
-        name = 'PlayerMesh',
-        shape = 'Capsule',
-        size = { RADIUS * 2, HEIGHT, RADIUS * 2 },
-        color = { 0.95, 0.35, 0.3 },
-        castShadow = true,
-    }, body)
-
-    local camera = world:create('Camera3D', { name = 'Camera' })
-    world.currentCamera = camera
-
-    local self = setmetatable({ scene = scene, body = body, camera = camera }, Player)
-    body:update(0)
-    self.character = Character.new(body.physics, nil, {
-        radius = RADIUS,
-        height = HEIGHT,
-        speed = 7,
-        jumpSpeed = 9,
-        acceleration = 200,
-        airAcceleration = 80,
-        groundTolerance = 0.3,
-    })
-    -- The character pushes the body once per fixed physics step, not once per frame.
-    scene.physics3D.beforeStep = function()
-        self.character:step()
-    end
-    self:follow(0)
-    return self
-end
-
--- Reads the input actions and hands the move to the character before the physics step.
-function Player:update()
-    local map = self.scene.input.map
-    local move = map:getWorldVector('moveLeft', 'moveRight', 'moveForward', 'moveBack')
-    self.character:setMove(move[1], move[2])
-    if map:justPressed('jump') then
-        self.character:jump()
-    end
-    if self.body.position[2] < -20 then
-        self.body.physics:teleport(SPAWN)
-        self.body.physics:setVelocity({ 0, 0, 0 })
-    end
-end
-
-function Player:follow()
-    local p = self.body.position
-    self.camera.position = {
-        p[1] + CAMERA_OFFSET[1],
-        p[2] + CAMERA_OFFSET[2],
-        p[3] + CAMERA_OFFSET[3],
-    }
-    self.camera.rotation = { -25, 0, 0 }
-end
-
--- Puts the player back at the start, standing still.
-function Player:respawn()
-    self.body.physics:teleport(SPAWN)
-    self.body.physics:setVelocity({ 0, 0, 0 })
-end
-
-function Player:destroy() end
-
-return Player
-```
-
-Запустите игру. Капсула стала быстрее и прыгает выше. Сойдите с земли — после падения ниже -20 метров вы снова окажетесь на старте.
-
-!!! note
-    Имя `Player` важно: монеты на следующей странице ищут именно его. Имя узла не обязано быть уникальным, но код, который ищет узел по имени, хочет одно.
+Ничто дальше в уроке не зависит от этих значений, но оставьте прыжок достаточно высоким для уровня.
 
 **Дальше:** [Монеты](05-coins.md).

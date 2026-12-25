@@ -5,18 +5,19 @@
 **Вы узнаете**
 
 - про лучи,
+- что лежит в коробке, сфере или в точке,
 - про сигналы контактов и триггеров,
 - как найти узел по попаданию.
 
 ## Луч
 
-`world:raycast(from, to, filter, out)` возвращает ближайшее попадание или `nil`:
+`world.physics:raycast(from, to, filter, out)` возвращает ближайшее попадание или `nil`:
 
 ```lua
 -- example
 local floor = world:create('Body3D', { name = 'Floor', bodyType = 'Static', position = { 0, -0.5, 0 } })
 world:create('Collider3D', { shape = 'Box', size = { 40, 1, 40 } }, floor)
-local hit = world:raycast({ 0, 10, 0 }, { 0, -10, 0 })
+local hit = world.physics:raycast({ 0, 10, 0 }, { 0, -10, 0 })
 if hit then
     print(hit.node.name, hit.position[2], hit.fraction)    -- Floor 0 0.5
 end
@@ -28,7 +29,23 @@ end
 | `hit.position`, `hit.normal` | точка и направление поверхности в мире |
 | `hit.fraction` | расстояние вдоль отрезка, от 0 до 1 |
 
-`filter(physics, collider)` получает физический объект (его `.node` — узел) и возвращает `false`, чтобы пропустить его: игнорируйте собственное тело стрелка. Передайте таблицу `out`, чтобы переиспользовать её каждый кадр. Тот же вызов есть у пространства (`node.physics.space:raycast(...)`).
+`filter(physics, collider)` получает физический объект (его `.node` — узел) и возвращает `false`, чтобы пропустить его: игнорируйте собственное тело стрелка. Передайте таблицу `out`, чтобы переиспользовать её каждый кадр. `world.physics` и `node.physics.space` — один и тот же физический мир.
+
+## Всё на луче, в фигуре, в точке
+
+```lua
+-- example
+local floor = world:create('Body3D', { name = 'Floor', bodyType = 'Static', position = { 0, -0.5, 0 } })
+world:create('Collider3D', { shape = 'Box', size = { 40, 1, 40 } }, floor)
+world:updateNodes(1 / 60)                                   -- сцена делает это каждый кадр
+local hits = world.physics:raycastAll({ 0, 10, 0 }, { 0, -10, 0 })   -- все пересечённые тела, ближние первыми
+local near = world.physics:overlapSphere({ 0, 0.5, 0 }, 1)    -- узлы, задевающие сферу
+local inside = world.physics:overlapBox({ 0, 0, 0 }, { 2, 2, 2 })   -- узлы, задевающие коробку вдоль осей
+local under = world.physics:overlapPoint({ 0, -0.2, 0 })     -- узлы, чьи коллайдеры содержат точку
+print(#hits, #near, #inside, under[1] and under[1].name)       -- 1 1 1 Floor
+```
+
+Это те же вызовы, что у 2D-мира (там `overlapCircle`, здесь `overlapSphere`), с тем же `filter` и списком `out` для переиспользования. Фигуры проверяются точно, а не по ограничивающим коробкам, и каждое тело попадает в список один раз.
 
 ## Контакты
 
@@ -55,7 +72,7 @@ ball.contactEnd:connect(function(other) print('left', other.name) end)
 ```lua
 -- fragment
 local origin, direction = camera:screenRay(x, y)
-local hit = world:raycast(origin, { origin[1] + direction[1] * 100, origin[2] + direction[2] * 100, origin[3] + direction[3] * 100 })
+local hit = world.physics:raycast(origin, { origin[1] + direction[1] * 100, origin[2] + direction[2] * 100, origin[3] + direction[3] * 100 })
 ```
 
 Для кликов по объектам можно также использовать `Button3D` ([Указатели и выбор](../input/03-pointers-and-picking.md)), который делает это за вас.

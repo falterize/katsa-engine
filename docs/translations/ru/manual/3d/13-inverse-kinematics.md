@@ -47,7 +47,7 @@ local ik = world:create('InverseKinematics3D', {
 ```lua
 -- fragment
 -- каждый кадр: найти землю под ступнёй лучом, переместить цель туда
-local hit = world:raycast({ foot.x, foot.y + 0.5, foot.z }, { foot.x, foot.y - 0.5, foot.z })
+local hit = world.physics:raycast({ foot.x, foot.y + 0.5, foot.z }, { foot.x, foot.y - 0.5, foot.z })
 if hit then
     footTarget.position = hit.position
 end

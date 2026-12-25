@@ -117,9 +117,11 @@ The numbers above are screen pixels. To get a point in the world:
 local camera = ui:create('Camera2D', { position = { 100, 50 }, zoom = 1 })
 ui:setCurrentCamera(camera)
 local point = camera:unproject(0, 0)         -- a screen point to { x, y } in the 2D world
-local back = camera:project(point)           -- and back to screen pixels
-print(point ~= nil, back ~= nil)
+local x, y = camera:project(point)           -- and back to window pixels: x, y
+print(point[1], point[2], x, y)
 ```
+
+`project` and `unproject` work in window pixels, so they agree with pointers even when the 2D world is fitted with bars (`layoutMode = 'Fit'`). To place a widget at a pointer, convert the pixel into the layout units of the screen widgets with `ui:screenToLayout(x, y)`.
 
 In 3D a screen point is a **ray**, not a point; ask what it hits:
 

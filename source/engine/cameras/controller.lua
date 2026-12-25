@@ -70,12 +70,14 @@ function Controller.new(camera, options)
     return self
 end
 
-function Controller:look(dx, dy)
+-- Turns the wanted view: dx changes yaw, dy pitch, by `sensitivity` degrees per unit (default the
+-- camera's followSensitivity). The camera reaches it over the next frames (rotationSmooth).
+function Controller:look(dx, dy, sensitivity)
     self.sensitivity = self.camera.followSensitivity
+    sensitivity = sensitivity or self.sensitivity
     self.minPitch, self.maxPitch = self.camera.pitchMin, self.camera.pitchMax
-    self.pitch =
-        math.max(self.minPitch, math.min(self.maxPitch, self.pitch - dy * self.sensitivity))
-    self.yaw = self.yaw + dx * self.sensitivity
+    self.pitch = math.max(self.minPitch, math.min(self.maxPitch, self.pitch - dy * sensitivity))
+    self.yaw = self.yaw + dx * sensitivity
     if self.minYaw then
         self.yaw = math.max(self.minYaw, self.yaw)
     end

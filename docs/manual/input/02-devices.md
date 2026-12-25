@@ -22,7 +22,7 @@ System cursors: `arrow`, `ibeam`, `wait`, `crosshair`, `sizewe`, `sizens`, `size
 
 ## Touch
 
-A finger is a *pointer* with its own id. Touch always acts like a press on the widget under the finger, and a finger can scroll a `ScrollFrame` (the mouse does that only with `dragWithMouse`). Touch needs no actions: use buttons and the pointer signals ([Pointers and picking](03-pointers-and-picking.md)). For a game that needs a stick and buttons on screen, the example project's `touchControls` module shows one; it presses actions from code (below).
+A finger is a *pointer* with its own id. Touch always acts like a press on the widget under the finger, and a finger can scroll a `ScrollFrame` (the mouse does that only with `dragWithMouse`). Touch needs no actions: use buttons and the pointer signals ([Pointers and picking](03-pointers-and-picking.md)). For a game that needs a stick and buttons on screen, the starter project from `createProject.py` has one in `scripts/ui/touchControls.lua`: a stick on the left half, a look drag on the right half and a Jump button. It appears on the first touch and presses actions from code (below).
 
 ## Gamepads
 

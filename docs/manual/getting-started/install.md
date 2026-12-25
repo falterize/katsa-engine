@@ -37,7 +37,7 @@ python tools/project/createProject.py ../my-game --name my-game
 luajit tools/dev/katsa.lua ../my-game
 ```
 
-You see a capsule you can walk and jump with. This is what the first tutorial starts from.
+You see a capsule you can walk and jump with: WASD or the left stick moves, the mouse or the right stick looks, Space or A jumps, and on a phone a stick and a Jump button appear. This is what the first tutorial starts from.
 
 ## If something fails
 

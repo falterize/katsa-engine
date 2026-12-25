@@ -128,7 +128,7 @@ function Tests.run(tester)
     )
     tester:check(
         Properties.set({ world = world }, a, field, '175', 1)
-            and math.abs(a.physics:getPosition() - 175) < 0.01,
+            and math.abs(a:getWorldPose() - 175) < 0.01,
         'Editing a Body2D position synchronizes its native pose'
     )
     local camera = ui:create('Camera2D', {})
@@ -191,7 +191,7 @@ function Tests.run(tester)
         scene.root:find('World3D').timeScale = 0
         scene.root:find('World3D/World2D').timeScale = 1
         local ball = scene.state.ball
-        ball.physics:teleport(700, 400)
+        ball.physics:teleport({ 700, 400 })
         ball.physics:setVelocity({ 60, 0 })
         for _ = 1, 10 do
             scene:update(1 / 60, 1 / 60)
@@ -201,11 +201,11 @@ function Tests.run(tester)
             name .. ': the runtime does not apply the 3D clock to 2D physics'
         )
         scene.root:find('World3D/World2D').timeScale = 0
-        local x, y = ball.physics:getPosition()
+        local x, y = ball:getWorldPose()
         for _ = 1, 5 do
             scene:update(1 / 60, 1 / 60)
         end
-        local px, py = ball.physics:getPosition()
+        local px, py = ball:getWorldPose()
         tester:check(
             x == px and y == py,
             name .. ': the runtime respects the World2D pause independently'

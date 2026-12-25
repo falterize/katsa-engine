@@ -45,9 +45,9 @@ world.currentCamera = camera
 - `checkFov` — source/engine/cameras/camera.lua:63
 - `getLookRotation` — source/engine/cameras/camera.lua:242
 - `isOrthographic` — source/engine/cameras/camera.lua:78
-- `look` — source/engine/cameras/camera.lua:253
+- `look` — source/engine/cameras/camera.lua:255
 - `mount` — source/engine/nodes/spatial/camera3D.lua:5
-- `move` — source/engine/cameras/camera.lua:263
+- `move` — source/engine/cameras/camera.lua:270
 - `new` — source/engine/cameras/camera.lua:14
 - `pixelsPerUnitAt` — source/engine/cameras/camera.lua:202
 - `project` — source/engine/cameras/camera.lua:180

@@ -119,7 +119,7 @@ function Camera3D:update(width, height)
     -- Camera3D projection uses a rigid frame; scale affects inherited offsets,
     -- never focal length. Reject a sheared basis rather than skew the view.
     self._cameraFrame = self._cameraFrame or M.identity()
-    local m = Affine.withoutScale(matrix, self._cameraFrame)
+    local m = Affine.rotation(matrix, self._cameraFrame)
     local r, u, f = self.right, self.up, self.forward
     self._viewPosition = self._viewPosition or {}
     local p = self._viewPosition
@@ -248,9 +248,16 @@ function Camera3D:getLookRotation()
     }
 end
 
--- Turns the camera by mouse deltas: dx changes yaw, dy pitch (clamped to pitchLimit when set),
--- both scaled by sensitivity degrees per unit.
+-- Turns the camera by mouse deltas: dx changes yaw, dy pitch, both scaled by sensitivity degrees per
+-- unit (default `followSensitivity`). A camera with a follow rig (`followMode`) turns the rig, which
+-- smooths the turn and clamps the pitch to pitchMin..pitchMax; otherwise the camera turns at once
+-- (pitch clamped to pitchLimit when set).
 function Camera3D:look(dx, dy, sensitivity)
+    sensitivity = sensitivity or self.followSensitivity
+    if self._controller and self.followMode ~= 'Free' then
+        self._controller:look(dx, dy, sensitivity)
+        return
+    end
     self.rotation[2] = self.rotation[2] + dx * sensitivity
     self.rotation[1] = self.rotation[1] - dy * sensitivity
     if self.pitchLimit then

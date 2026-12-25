@@ -118,10 +118,10 @@ nav:
       - 'Create the project': manual/tutorials/first-3d-game/01-create-the-project.md
       - 'How the project works': manual/tutorials/first-3d-game/02-how-the-project-works.md
       - 'Build the level': manual/tutorials/first-3d-game/03-build-the-level.md
-      - 'The player': manual/tutorials/first-3d-game/04-the-player.md
+      - 'The player and the camera': manual/tutorials/first-3d-game/04-the-player.md
       - 'Coins': manual/tutorials/first-3d-game/05-coins.md
       - 'The screen text': manual/tutorials/first-3d-game/06-the-screen-text.md
-      - 'Winning, restarting and saving': manual/tutorials/first-3d-game/07-win-restart-save.md
+      - 'Win, restart, save': manual/tutorials/first-3d-game/07-win-restart-save.md
       - 'Polish': manual/tutorials/first-3d-game/08-polish.md
       - 'Share your game': manual/tutorials/first-3d-game/09-share-your-game.md
     - 'Your first 2D game':

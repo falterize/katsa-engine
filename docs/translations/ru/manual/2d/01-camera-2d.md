@@ -45,7 +45,7 @@ print(ui.currentCamera == camera)
 -- fragment
 local sx, sy = katsa.mouse.getPosition()
 local point = camera:unproject(sx, sy)            -- { x, y } в мире
-local screen = camera:project(point)              -- обратно в пиксели экрана
+local x, y = camera:project(point)                -- обратно в пиксели окна
 local width, height = camera:getVisibleSize(1280, 720)   -- что видит камера, в единицах мира
 ```
 

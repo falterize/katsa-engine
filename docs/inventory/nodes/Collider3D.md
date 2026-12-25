@@ -22,14 +22,12 @@ Base chain: Node
 
 ## Own methods
 
-- `decompositionKey` — source/engine/nodes/physics/3d/collider3D.lua:120
-- `descriptor` — source/engine/nodes/physics/3d/collider3D.lua:126
-- `getPointsFromMesh` — source/engine/nodes/physics/3d/collider3D.lua:219
-- `getPointsFromModel` — source/engine/nodes/physics/3d/collider3D.lua:219
+- `decompositionKey` — source/engine/nodes/physics/3d/collider3D.lua:122
+- `descriptor` — source/engine/nodes/physics/3d/collider3D.lua:128
+- `getPointsFromMesh` — source/engine/nodes/physics/3d/collider3D.lua:221
 - `initialize` — source/engine/nodes/physics/3d/collider3D.lua:65
 - `mount` — source/engine/nodes/physics/3d/collider3D.lua:86
-- `setPoints` — source/engine/nodes/physics/3d/collider3D.lua:230
-- `setPointsFromMesh` — source/engine/nodes/physics/3d/collider3D.lua:245
-- `setPointsFromModel` — source/engine/nodes/physics/3d/collider3D.lua:245
-- `update` — source/engine/nodes/physics/3d/collider3D.lua:117
-- `warnSize` — source/engine/nodes/physics/3d/collider3D.lua:105
+- `setPoints` — source/engine/nodes/physics/3d/collider3D.lua:232
+- `setPointsFromMesh` — source/engine/nodes/physics/3d/collider3D.lua:247
+- `update` — source/engine/nodes/physics/3d/collider3D.lua:119
+- `warnSize` — source/engine/nodes/physics/3d/collider3D.lua:107

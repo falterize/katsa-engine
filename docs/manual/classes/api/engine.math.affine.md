@@ -41,7 +41,7 @@ NO COMMENT
 
 ## `parentMatrix`
 
-Source: source/engine/math/affine.lua:128
+Source: source/engine/math/affine.lua:127
 
     function Affine.parentMatrix(node, parent, out)
 
@@ -60,14 +60,6 @@ NO COMMENT
 Source: source/engine/math/affine.lua:13
 
     function Affine.validate(matrix)
-
-NO COMMENT
-
-## `withoutScale`
-
-Source: source/engine/math/affine.lua:81
-
-    function Affine.rotation(m, out)
 
 NO COMMENT
 <!-- generated:end -->

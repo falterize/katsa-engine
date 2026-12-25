@@ -75,7 +75,7 @@ end
 function Support.frame(node, reference, renderPose)
     local matrix = renderPose and reference:getRenderWorldMatrix() or reference:getWorldMatrix()
     if node.inheritScale == false then
-        matrix = Affine.withoutScale(matrix, node._supportFrame)
+        matrix = Affine.rotation(matrix, node._supportFrame)
         node._supportFrame = matrix
     end
     return matrix

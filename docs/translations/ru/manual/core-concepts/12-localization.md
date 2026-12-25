@@ -35,8 +35,8 @@ local L = Localization.get()
 L:loadDirectory(scene.resources, 'scene://locales')
 L:setLocale(L:detect())            -- язык системы, иначе запасной (en)
 
-print(L:t('menu.play'))                       -- Играть
-print(L:t('coins', { count = 3 }))            -- 3 монеты
+print(L:translate('menu.play'))               -- Играть
+print(L:translate('coins', { count = 3 }))    -- 3 монеты
 L:onChange(function(locale) print(locale) end)
 ```
 

@@ -1,14 +1,14 @@
 # Create the project
 
-In this tutorial you build **Coin Run**, a small 3D platformer: you run and jump over platforms, collect five coins, see a coin counter and a timer result on the screen, and the game remembers your best time. It takes about an hour and uses only nodes and a few Lua files.
+In this tutorial you build **Coin Run**, a small 3D platformer: you run and jump over platforms, collect five coins against the clock, and the game remembers your best time. It takes about an hour and uses only nodes and a few Lua files.
 
 **You will learn**
 
 - how a Katsa project and a scene are laid out,
 - how to build a level from nodes (`Body3D`, `Collider3D`, `Mesh3D`, lights),
-- how the player moves and how input actions work,
-- how to react to a collision with a trigger,
-- how to draw text on the screen and how to save a value,
+- how the player, its camera and its controls are made,
+- how to react to a touch with a trigger and a signal,
+- how to add a system, draw text on the screen and save a value,
 - how to pack the game into one file.
 
 Every page ends with a game that runs. If you get lost, the page before it is a working state.
@@ -33,9 +33,17 @@ The script makes the folder `coin-run` next to the engine. It must not exist yet
 luajit tools/dev/katsa.lua ../coin-run
 ```
 
-A window opens with a red capsule on a green ground, a sun, a sky and shadows. Walk with **W A S D** (or the arrow keys, or a gamepad stick) and jump with **Space**. Press **F3** for the statistics panel. The camera follows the capsule from behind.
+A window opens with a red capsule on a green ground, two platforms, a sun, a sky and shadows. This is the *starter project*, and it already plays:
 
-This is the *starter project*. Everything in this tutorial changes or adds to it. Keep the window open while you work: close it, edit a file, run the command again. Katsa has no build step for Lua code.
+| Device | Move | Look | Jump | Run |
+| --- | --- | --- | --- | --- |
+| Keyboard and mouse | W A S D or the arrows | click the world, then move the mouse; Esc frees the cursor | Space | Shift |
+| Gamepad | left stick | right stick | A | press the left stick |
+| Touch screen | drag on the left half | drag on the right half | the round button | push the stick all the way |
+
+The mouse wheel (or the d-pad) moves the camera closer or farther. Press **F3** for the statistics panel and **F2** for the editor.
+
+Everything in this tutorial changes or adds to the starter. Keep the window open while you work: close it, edit a file, run the command again. Katsa has no build step for Lua code.
 
 !!! info "Real hardware"
     The window, input and audio depend on your computer. The tutorial was checked by starting every step of it and by running the scripted parts; how the game *feels* (speed, jump height) is for you to judge and change.

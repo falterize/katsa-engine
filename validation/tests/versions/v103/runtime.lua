@@ -36,7 +36,7 @@ local function body(w, name, position, kind, shape)
         size = { 20, 20, 20 },
         bodyType = kind or 'Dynamic',
     })
-    node:addCollider(shape or { shape = 'Box', size = { 20, 20, 20 } })
+    w:create('Collider3D', shape or { shape = 'Box', size = { 20, 20, 20 } }, node)
     return node
 end
 

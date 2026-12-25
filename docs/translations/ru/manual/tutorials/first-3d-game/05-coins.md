@@ -7,7 +7,7 @@
 - что такое триггер-коллайдер,
 - как подключиться к сигналу узла,
 - почему узел не уничтожают внутри колбэка столкновения,
-- как придать собственному коду вид класса.
+- как оформить собственный код классом и встроить его в кадр.
 
 ## Триггеры и сигналы
 
@@ -22,57 +22,92 @@ end)
 
 **Сигнал** — поле узла со списком колбэков. `connect(fn)` добавляет колбэк; движок вызывает его при событии с аргументами события. `other` — вошедшее тело. `connect` возвращает соединение с методом `:disconnect()`.
 
-## Модуль монет
+## Скрипт монет
 
-`coins.lua` создаёт по статичному телу на каждую позицию: триггер-коллайдер (игрок проходит сквозь него) и плоский золотой диск как меш. Каждый кадр `update` вращает диски и убирает подобранные.
+Создайте `scripts/coins.lua`. Он объявляет класс `Coins`, поэтому остальная сцена обращается к нему по имени. Каждая монета — статичное тело с триггер-коллайдером и плоским золотым диском; `update` вращает диски и убирает подобранные. `reset` возвращает все монеты на место: страница 7 использует его для нового забега.
 
-```lua title="game/scenes/start/scripts/coins.lua"
--- The coins: small gold spheres that count when the player touches them.
-local Coins = {}
+```lua title="scenes/start/scripts/coins.lua"
+-- The coins: gold discs that spin and count when the player touches them.
+local Coins = { className = 'Coins' }
 Coins.__index = Coins
 
-local SPIN_SPEED = 90 -- degrees per second
+-- Where the coins float: one over each platform and one on the ground behind the start.
+local POSITIONS = {
+    { 6, 2, 6 },
+    { 12, 3, 9 },
+    { 12, 4, 16 },
+    { -6, 6, 18 },
+    { -8, 1, -6 },
+}
+local SPIN_SPEED = 120 -- degrees per second
 
--- `onCollect(total)` is called every time the player picks one up.
-function Coins.create(world, positions, onCollect)
-    local self = setmetatable({ world = world, items = {}, onCollect = onCollect, count = 0 }, Coins)
-    for index, position in ipairs(positions) do
-        local coin = world:create('Body3D', {
-            name = 'Coin' .. index,
-            bodyType = 'Static',
-            position = position,
-        })
-        -- A trigger collider reports overlaps but never blocks the player.
-        coin:addCollider({ name = 'Pickup', shape = 'Sphere', size = { 1.4, 1.4, 1.4 }, isTrigger = true })
-        local mesh = world:create('Mesh3D', {
-            name = 'CoinMesh',
-            shape = 'Sphere',
-            size = { 0.6, 0.6, 0.15 },
-            color = { 1, 0.82, 0.15 },
-            castShadow = true,
-        }, coin)
-        coin.triggerEnter:connect(function(other)
-            if other.name == 'Player' and not coin.collected then
-                coin.collected = true
-                self.count = self.count + 1
-                self.onCollect(self.count)
-            end
-        end)
-        self.items[#self.items + 1] = { body = coin, mesh = mesh }
-    end
-    self.total = #self.items
+-- `onCollect(count)` is called every time the player picks a coin up.
+function Coins.new(world, player, onCollect)
+    local self = setmetatable({
+        world = world,
+        player = player,
+        onCollect = onCollect,
+        total = #POSITIONS,
+        items = {},
+        count = 0,
+    }, Coins)
+    self:reset()
     return self
+end
+
+-- One coin: a Body3D with a trigger collider (it reports a touch but never blocks) and a disc.
+function Coins:add(index, position)
+    local coin = self.world:create('Body3D', {
+        name = 'Coin' .. index,
+        bodyType = 'Static',
+        position = position,
+    })
+    self.world:create('Collider3D', {
+        name = 'Pickup',
+        shape = 'Sphere',
+        size = { 1.4, 1.4, 1.4 },
+        isTrigger = true,
+    }, coin)
+    -- The disc is a flattened sphere. A static body stays put, so the disc spins on its own.
+    local disc = self.world:create('Mesh3D', {
+        name = 'Disc',
+        shape = 'Sphere',
+        size = { 0.8, 0.8, 0.18 },
+        color = { 1, 0.82, 0.15 },
+        castShadow = true,
+    }, coin)
+    local item = { body = coin, disc = disc, spin = 0 }
+    coin.triggerEnter:connect(function(other)
+        if other == self.player.body and not item.collected then
+            item.collected = true
+            self.count = self.count + 1
+            self.onCollect(self.count)
+        end
+    end)
+    self.items[#self.items + 1] = item
+end
+
+-- Puts every coin back and sets the count to zero.
+function Coins:reset()
+    for _, item in ipairs(self.items) do
+        item.body:destroy()
+    end
+    self.items, self.count = {}, 0
+    for index, position in ipairs(POSITIONS) do
+        self:add(index, position)
+    end
 end
 
 function Coins:update(dt)
     for index = #self.items, 1, -1 do
         local item = self.items[index]
-        if item.body.collected then
+        if item.collected then
+            -- Removed here, after the physics step, not inside the touch callback.
             item.body:destroy()
             table.remove(self.items, index)
         else
-            local rotation = item.mesh.rotation
-            item.mesh.rotation = { rotation[1], rotation[2] + SPIN_SPEED * dt, rotation[3] }
+            item.spin = item.spin + SPIN_SPEED * dt
+            item.disc.rotation = { 0, item.spin, 0 }
         end
     end
 end
@@ -80,59 +115,92 @@ end
 return Coins
 ```
 
-Модуль — обычная таблица с `create` и `update`, как и `player.lua`. `Coins.create(world, positions, onCollect)` принимает колбэк, который надо вызвать, поэтому монетам не нужно знать, что игра делает с подбором.
+`Coins.new(world, player, onCollect)` принимает колбэк, который вызывается при подборе, поэтому монетам не нужно знать, что игра с ним делает. Колбэк сравнивает `other` с телом игрока: другие тела не считаются.
 
 !!! warning
-    Подбор случается внутри шага физики. Узел нельзя уничтожать, пока работает решатель, поэтому колбэк лишь ставит `coin.collected = true`, а `update`, идущий после шага, делает `destroy()`.
+    Подбор происходит внутри шага физики. Пока работает решатель, узел уничтожать нельзя, поэтому колбэк только помечает монету, а `destroy()` делает `update`, который выполняется после шага.
 
-## Подключите монеты к игре
+## Добавьте монеты в сцену
 
-Замените `game.lua`. `COINS` — список позиций (по одной над платформой, последняя на земле за стартом); пока колбэк печатает счёт.
+Добавьте монеты в содержимое. Пока колбэк печатает счёт; на следующей странице он появится на экране.
 
-```lua title="game/scenes/start/scripts/game.lua"
--- The game: puts the level, the player and the coins into the world and steps them each frame.
-local Game = {}
-Game.__index = Game
+```lua title="scenes/start/scripts/content.lua"
+-- What the scene is made of: physics, the level, the player, its camera and controls, the coins and
+-- the screen. `create` returns the scene state that main.lua hands to the systems.
+local Content = {}
+Content.__index = Content
 
-local COINS = {
-    { 6, 3, 4 },
-    { 13, 5, 4 },
-    { 19, 7, 9 },
-    { 12, 8.5, 18 },
-    { -6, 1, 6 },
-}
-
-function Game.create(scene, context)
+function Content.create(scene)
     local world = scene.root:find('World3D')
-    scene:createPhysics3D({ unitsPerMeter = 1, interpolate = true })
-    world.physics = scene.physics3D
-
-    local self = setmetatable({ scene = scene, world = world }, Game)
-    require('scene.scripts.level').build(world)
-    self.player = require('scene.scripts.player').create(scene, world)
-    self.coins = require('scene.scripts.coins').create(world, COINS, function(total)
-        print('coins collected: ' .. total)
+    local self = setmetatable({
+        scene = scene,
+        world = world,
+        world2D = world:find('World2D'),
+        -- One unit is one meter. `interpolate` draws moving bodies between the fixed physics
+        -- steps, so motion is smooth at any frame rate.
+        physics = scene:createPhysics3D({ unitsPerMeter = 1, interpolate = true }),
+    }, Content)
+    Level.build(world)
+    self.player = Player.new(world, self.physics)
+    self.camera = PlayerCamera.new(world, self.physics, self.player.body)
+    self.controls = PlayerControls.new(scene, self.camera)
+    self.interface = Interface.new(self)
+    self.coins = Coins.new(world, self.player, function(count)
+        self:collected(count)
     end)
     return self
 end
 
-function Game:update(dt)
-    local scene = self.scene
-    local dt3D = scene.time:scaled(self.world)
-    self.player:update(dt3D)
-    scene.physics3D:update(dt3D)
-    self.world:updateNodes(dt3D)
-    self.coins:update(dt3D)
-    self.player:follow(dt3D)
+function Content:collected(count)
+    print(('coins: %d / %d'):format(count, self.coins.total))
 end
 
-function Game:destroy()
-    self.player:destroy()
+-- Pointer events reach the scene state before the screen widgets (see "Pointers and picking" in
+-- the manual): the controls take the mouse from here.
+function Content:pointerpressed(id, x, y)
+    self.controls:pointerpressed(id, x, y)
 end
 
-return Game
+function Content:pointermoved(id, x, y, dx, dy)
+    self.controls:pointermoved(id, dx, dy)
+end
+
+return Content
 ```
 
-Запустите игру и соберите монеты. Каждый подбор печатает `coins collected: N` в терминале, и монета исчезает. На следующей странице число появится на экране.
+## Вращайте их каждый кадр
+
+Монетам нужен свой `update` каждый кадр, после шага физики (тогда подборы уже известны). Добавьте в симуляцию одну строку после `updateNodes`:
+
+```lua title="scenes/start/systems/simulation.lua"
+-- Runs the scene every focused frame, in a fixed order: the controls read the devices, the player
+-- takes what they read, the physics steps (the player moves inside each step), the nodes update
+-- (scripts, animations, particles), the coins spin and the camera follows the pose the player
+-- reached. `dt` is already scaled by each world's TimeScale (see main.lua).
+local Simulation = {}
+Simulation.__index = Simulation
+
+function Simulation.create(state)
+    return setmetatable({ state = state }, Simulation)
+end
+
+function Simulation:update3D(dt)
+    local state = self.state
+    state.controls:update(dt)
+    state.player:update(dt, state.controls, state.camera.yaw)
+    state.physics:update(dt)
+    state.world:updateNodes(dt)
+    state.coins:update(dt)
+    state.camera:update(dt)
+end
+
+function Simulation:update2D(dt)
+    self.state.world2D:updateNodes(dt)
+end
+
+return Simulation
+```
+
+Запустите игру и соберите монеты: над каждой платформой висит по одной, и ещё одна лежит на земле позади старта. Каждый подбор печатает в терминале `coins: N / 5`, а монета исчезает.
 
 **Дальше:** [Текст на экране](06-the-screen-text.md).

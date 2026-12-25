@@ -34,9 +34,9 @@ Base chain: Node3D → Node
 
 ## Own methods
 
-- `addCollider` — source/engine/nodes/physics/3d/body3D.lua:142
-- `applyCollision` — source/engine/nodes/physics/3d/body3D.lua:150
+- `applyCollision` — source/engine/nodes/physics/3d/body3D.lua:142
 - `getCollider` — source/engine/nodes/physics/3d/body3D.lua:132
 - `initialize` — source/engine/nodes/physics/3d/body3D.lua:55
 - `mount` — source/engine/nodes/physics/3d/body3D.lua:71
-- `update` — source/engine/nodes/physics/3d/body3D.lua:185
+- `refreshColliders` — source/engine/nodes/physics/3d/body3D.lua:219
+- `update` — source/engine/nodes/physics/3d/body3D.lua:177

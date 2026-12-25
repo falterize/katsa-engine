@@ -68,6 +68,8 @@ local body = player.physics                  -- the physics object of a Body2D n
 body:setVelocity({ speed, vy })          -- keep the vertical part, set the horizontal
 body:applyImpulse({ 0, 400 })
 body:teleport({ 0, 100 }, 0)                 -- a jump to a place: position and angle
+local v = body:getVelocity()                 -- { x, y }, as for a 3D body
+local carry = platform.physics:getPointVelocity(player.position)   -- what a platform gives its rider
 ```
 
 `node.physics` is the physics object of a body node (the world nodes have their own `.physics`, the service, so generic code uses `source.engine.physics.bodyOf(node)`). `node.velocity` and `node.angularVelocity` are live properties.

@@ -194,7 +194,7 @@ function Body:applyProperties(force)
     end
     local x, y, angle = pose(o)
     if force or x ~= self._authoredX or y ~= self._authoredY or angle ~= self._authoredAngle then
-        self:teleport(x, y, angle)
+        self:teleport({ x, y }, angle)
     end
 end
 
@@ -233,10 +233,9 @@ function Body:setCollider(descriptor)
     end)
 end
 
-function Body:teleport(x, y, rotation)
-    if type(x) ~= 'number' then
-        x, y, rotation = x[1], x[2], y
-    end
+-- Moves the body to `position` { x, y } (and `rotation` in degrees, when given) at once.
+function Body:teleport(position, rotation)
+    local x, y = position[1], position[2]
     self.space:defer(function()
         if self.destroyed then
             return
@@ -264,20 +263,29 @@ function Body:sync()
     self._authoredX, self._authoredY, self._authoredAngle = pose(o)
 end
 
-function Body:getPosition()
-    local x, y = self.raw:getPosition()
-    return x / self.space.factor, y / self.space.factor
-end
-
-function Body:getLinearVelocity()
+-- Velocity { x, y } in world units per second, written into `out` when given.
+function Body:getVelocity(out)
+    out = out or {}
     local x, y = self.raw:getLinearVelocity()
-    return x / self.space.factor, y / self.space.factor
+    out[1], out[2] = x / self.space.factor, y / self.space.factor
+    return out
 end
 
-function Body:setLinearVelocity(x, y)
+function Body:setVelocity(value)
     local f = self.space.factor
-    self.raw:setLinearVelocity(x * f, y * f)
+    self.raw:setLinearVelocity(value[1] * f, value[2] * f)
     self.raw:setAwake(true)
+end
+
+-- Velocity of the material point of this body at a world position { x, y } (linear plus the turn
+-- around the center), in world units per second. Something standing on a moving body is carried
+-- by this.
+function Body:getPointVelocity(position, out)
+    out = out or {}
+    local f = self.space.factor
+    local x, y = self.raw:getLinearVelocityFromWorldPoint(position[1] * f, position[2] * f)
+    out[1], out[2] = x / f, y / f
+    return out
 end
 
 function Body:getAngularVelocity()
@@ -304,28 +312,16 @@ function Body:sleep()
     self.raw:setAwake(false)
 end
 
-function Body:applyForce(x, y, px, py)
-    if type(x) ~= 'number' then
-        x, y = x[1], x[2]
-    end
+-- A force { x, y } at the center of mass.
+function Body:applyForce(value)
     local f = self.space.factor
-    if px then
-        self.raw:applyForce(x * f, y * f, px * f, py * f)
-    else
-        self.raw:applyForce(x * f, y * f)
-    end
+    self.raw:applyForce(value[1] * f, value[2] * f)
 end
 
-function Body:applyImpulse(x, y, px, py)
-    if type(x) ~= 'number' then
-        x, y = x[1], x[2]
-    end
+-- An impulse { x, y } at the center of mass: an instant change of momentum.
+function Body:applyImpulse(value)
     local f = self.space.factor
-    if px then
-        self.raw:applyLinearImpulse(x * f, y * f, px * f, py * f)
-    else
-        self.raw:applyLinearImpulse(x * f, y * f)
-    end
+    self.raw:applyLinearImpulse(value[1] * f, value[2] * f)
 end
 
 function Body:applyTorque(value)
@@ -366,22 +362,15 @@ function Body:destroy()
     end)
 end
 
-function Body:setVelocity(value)
-    self:setLinearVelocity(value[1], value[2])
-end
-
-function Body:getVelocity(out)
-    out = out or {}
-    out[1], out[2] = self:getLinearVelocity()
-    return out
-end
-
+-- A force { x, y } at a world position { x, y }: off the center it also turns the body.
 function Body:applyForceAt(value, position)
-    self:applyForce(value[1], value[2], position[1], position[2])
+    local f = self.space.factor
+    self.raw:applyForce(value[1] * f, value[2] * f, position[1] * f, position[2] * f)
 end
 
 function Body:applyImpulseAt(value, position)
-    self:applyImpulse(value[1], value[2], position[1], position[2])
+    local f = self.space.factor
+    self.raw:applyLinearImpulse(value[1] * f, value[2] * f, position[1] * f, position[2] * f)
 end
 
 function Body:setMass(value)
@@ -401,7 +390,8 @@ end
 function Body:teleportLocal(position, rotation)
     self.node.position = position
     self.node.rotation = rotation or self.node.rotation
-    self:teleport(self.node:getWorldPose())
+    local x, y, angle = self.node:getWorldPose()
+    self:teleport({ x, y }, angle)
 end
 
 return Body

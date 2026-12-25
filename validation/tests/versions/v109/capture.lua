@@ -137,11 +137,17 @@ function Module.capture(self)
     scene:capture({
         layers = { 'Default', 'Player' },
         size = { 64, 36 },
+        file = 'test-capture/shots/world.png',
         done = function(image)
             shots.world = image
         end,
     })
     scene:draw()
+    local saved = katsa.filesystem.getInfo('test-capture/shots/world.png')
+    self:check(
+        saved and saved.type == 'file' and saved.size > 0,
+        'A capture with a file name writes the PNG at that path of the save directory'
+    )
     local function pixel(image, fx, fy)
         local r, g, b =
             image:getPixel(math.floor(image:getWidth() * fx), math.floor(image:getHeight() * fy))

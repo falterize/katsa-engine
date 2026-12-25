@@ -137,14 +137,6 @@ function Class:getCollider()
     end
 end
 
--- Creates a Collider3D child with the given properties and returns it: body:addCollider({ shape =
--- 'Box', size = { 2, 1, 2 } }).
-function Class:addCollider(properties)
-    local collider = self._world:create('Collider3D', properties, self)
-    self:update(0)
-    return collider
-end
-
 -- A body collides, is queried or triggers when any enabled collider does; the first enabled
 -- collider names its collision group.
 function Class:applyCollision(canCollide, canQuery, isTrigger, group)
@@ -217,6 +209,16 @@ function Class:update(dt)
             end
         end
         self._settingsPending = false
+    end
+    self:refreshColliders()
+end
+
+-- Gives the solver body the shapes of the Collider3D children as they are now. A Collider3D calls
+-- it when it is created, so a collider collides at once, before the next node update; the update
+-- calls it again for later changes (size, shape, enabled).
+function Class:refreshColliders()
+    if not self.physics or self.physics.destroyed or self:isStored() then
+        return
     end
     -- Scratch belongs to this node; trim removed children to release descriptors.
     local descriptors, signature = self._colliderDescriptors or {}, self._colliderKeys or {}

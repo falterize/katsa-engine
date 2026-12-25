@@ -25,7 +25,7 @@ local function step(car, throttle, steer)
     for _, wheel in ipairs(wheels) do
         local from = car:localToWorld(wheel.offset)                 -- крепление в мире
         local to = { from[1], from[2] - rest - 0.4, from[3] }
-        local hit = world:raycast(from, to, function(physics) return physics.node ~= car end)
+        local hit = world.physics:raycast(from, to, function(physics) return physics.node ~= car end)
         if hit then
             local compression = rest - hit.fraction * (rest + 0.4)
             local up = compression * stiffness - car.velocity[2] * damper

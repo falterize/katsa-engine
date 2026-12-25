@@ -118,10 +118,10 @@ nav:
       - 'Файлы вашего проекта': manual/getting-started/project-layout.md
       - 'Инструменты в работе': manual/getting-started/tools.md
     - 'Ваша первая 3D-игра':
-      - 'Создаём проект': manual/tutorials/first-3d-game/01-create-the-project.md
+      - 'Создание проекта': manual/tutorials/first-3d-game/01-create-the-project.md
       - 'Как устроен проект': manual/tutorials/first-3d-game/02-how-the-project-works.md
       - 'Строим уровень': manual/tutorials/first-3d-game/03-build-the-level.md
-      - 'Игрок': manual/tutorials/first-3d-game/04-the-player.md
+      - 'Игрок и камера': manual/tutorials/first-3d-game/04-the-player.md
       - 'Монеты': manual/tutorials/first-3d-game/05-coins.md
       - 'Текст на экране': manual/tutorials/first-3d-game/06-the-screen-text.md
       - 'Победа, перезапуск и сохранение': manual/tutorials/first-3d-game/07-win-restart-save.md

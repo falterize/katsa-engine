@@ -48,17 +48,17 @@ The built-in follow rig is set with properties: `followTarget` (the name of the 
 local camera = world:create('Camera3D', { followTarget = 'Player', followMode = 'ThirdPerson', followDistance = 8 })
 ```
 
-For full control, place the camera yourself. The simplest follow is an assignment in your `update`, as in the first tutorial:
+For full control, place the camera yourself. The simplest follow is an assignment after the nodes update; read the target's **render** position so the camera does not shake against an interpolated body (see [Transforms](../core-concepts/05-transforms.md)):
 
 ```lua
 -- fragment
-function Scene.update(state, dt)
-    local target = player.position
-    camera.position = { target[1], target[2] + 4, target[3] - 8 }
-end
+local target = player:getRenderWorldPosition()
+camera.position = { target[1], target[2] + 4, target[3] - 8 }
 ```
 
-For a look direction you do not compute angles by hand: `camera:look(dx, dy, sensitivity)` turns the camera by mouse deltas (clamped when `pitchLimit` is set), `camera:move(x, z, y, dt, speed)` flies it along its heading, and `camera:getLookRotation()` returns pitch and yaw in degrees.
+The starter project (`createProject.py`) does exactly this in `scripts/player/playerCamera.lua`: an orbit camera with its own yaw and pitch, a ray that keeps it in front of walls, and mouse, stick and touch look. Read it when you build your own.
+
+For a look direction you do not compute angles by hand: `camera:look(dx, dy, sensitivity)` turns the camera by mouse deltas (clamped when `pitchLimit` is set; with a follow rig it turns the rig around the target), `camera:move(x, z, y, dt, speed)` flies it along its heading, and `camera:getLookRotation()` returns pitch and yaw in degrees.
 
 ## Orthographic
 
