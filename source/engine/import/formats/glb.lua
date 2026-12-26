@@ -8,28 +8,71 @@ local Timing = require('../timing')
 
 local GLB = {}
 
+-- An import error names the part of the file it is about (Models.decode adds the file).
+local function fail(where, message)
+    error(where .. ': ' .. message, 0)
+end
+
+local function meshName(mesh, index)
+    return ('mesh "%s" (#%d)'):format(tostring(mesh.name or '?'), index - 1)
+end
+
 function GLB.load(path, resources)
     local started = Timing.start()
-    local data = assert(katsa.filesystem.read(path), 'Missing GLB: ' .. path)
+    local data, readError = katsa.filesystem.read(path)
+    if not data then
+        error(('Cannot read %s: %s'):format(path, tostring(readError)))
+    end
     Timing.stop('glb: read file', started, path)
     started = Timing.start()
     if path:lower():match('%.gltf$') then
         local document = JSON.decode(data)
         local dir = path:match('^(.*[/])') or ''
-        local uri = assert(document.buffers[1].uri, 'glTF buffer URI is required')
+        local uri = document.buffers and document.buffers[1] and document.buffers[1].uri
+        if not uri then
+            fail('buffers[0]', 'a .gltf file needs a buffer uri (or export a .glb)')
+        end
         local binary = uri:match('^data:') and katsa.data.decode('base64', uri:match(',([%s%S]+)$'))
-            or assert(katsa.filesystem.read(Uri.path(dir, uri)), 'Missing glTF binary buffer')
-        assert(#document.buffers == 1, 'Combine glTF buffers before import')
+            or katsa.filesystem.read(Uri.path(dir, uri))
+        if not binary then
+            fail('buffers[0]', ('the binary buffer "%s" is missing'):format(Uri.path(dir, uri)))
+        end
+        if #document.buffers ~= 1 then
+            fail(
+                'buffers',
+                ('%d buffers; combine them into one before import (or export a .glb)'):format(
+                    #document.buffers
+                )
+            )
+        end
         return GLB.decode(document, binary, path, resources)
     end
-    assert(data:sub(1, 4) == 'glTF', 'Invalid GLB magic')
+    if data:sub(1, 4) ~= 'glTF' then
+        fail('header', ('not a GLB file (it starts with %q, not "glTF")'):format(data:sub(1, 4)))
+    end
     local version, length = katsa.data.unpack('<I4I4', data, 5)
-    assert(version == 2 and length == #data, 'GLB must be a complete glTF 2.0 container')
+    if version ~= 2 then
+        fail('header', ('glTF version %s; only glTF 2.0 is read'):format(tostring(version)))
+    end
+    if length ~= #data then
+        fail(
+            'header',
+            ('the header says %d bytes but the file has %d (truncated?)'):format(length, #data)
+        )
+    end
     local offset, document, binary = 13, nil, nil
     while offset <= #data do
         local size, kind = katsa.data.unpack('<I4I4', data, offset)
         offset = offset + 8
-        assert(offset + size - 1 <= #data, 'Truncated GLB chunk')
+        if offset + size - 1 > #data then
+            fail(
+                'chunks',
+                ('a chunk at byte %d needs %d bytes past the end of the file'):format(
+                    offset,
+                    offset + size - 1 - #data
+                )
+            )
+        end
         local chunk = data:sub(offset, offset + size - 1)
         if kind == 0x4E4F534A then
             document = JSON.decode(chunk)
@@ -38,7 +81,15 @@ function GLB.load(path, resources)
         end
         offset = offset + size
     end
-    assert(document and binary, 'GLB requires JSON and BIN chunks')
+    if not (document and binary) then
+        fail(
+            'chunks',
+            ('needs a JSON and a BIN chunk; JSON %s, BIN %s'):format(
+                document and 'found' or 'missing',
+                binary and 'found' or 'missing'
+            )
+        )
+    end
     Timing.stop('glb: container and JSON', started, path)
     return GLB.decode(document, binary, path, resources)
 end
@@ -54,22 +105,33 @@ function GLB.markers(extras)
         markers = JSON.decode(markers)
     end
     local fps, start = extras and extras.fps or 24, extras and extras.frameStart or 0
-    assert(type(fps) == 'number' and fps > 0, 'Animation extras.fps must be positive')
+    if not (type(fps) == 'number' and fps > 0) then
+        fail('animation extras', 'fps must be a positive number, got ' .. tostring(fps))
+    end
     local result = {}
     for i, marker in ipairs(markers or {}) do
         local frame = marker.keyframe
         local time = marker.time or frame and (frame - start) / fps
-        assert(type(time) == 'number', 'Animation marker needs time or keyframe')
+        if type(time) ~= 'number' then
+            fail(
+                'animation extras',
+                ('marker %d ("%s") needs a time or a keyframe'):format(i, tostring(marker.name))
+            )
+        end
         result[i] = { time = time, name = marker.name, value = marker.value }
     end
     return result
 end
 
 function GLB.decode(document, binary, path, resources)
-    assert(
-        not document.extensionsRequired or #document.extensionsRequired == 0,
-        'Required glTF extensions are unsupported; export core glTF 2.0'
-    )
+    if document.extensionsRequired and #document.extensionsRequired > 0 then
+        fail(
+            'extensionsRequired',
+            ('the file requires %s, which is not supported; export core glTF 2.0 (no Draco or meshopt compression)'):format(
+                table.concat(document.extensionsRequired, ', ')
+            )
+        )
+    end
     local accessor = require('source.engine.import.formats.gltf.accessors').create(document, binary)
     local texture = require('source.engine.import.formats.gltf.textures').create(
         document,
@@ -83,34 +145,83 @@ function GLB.decode(document, binary, path, resources)
         meshes[meshIndex] = parts
         local shared = MorphTargets.describe(mesh)
         parts.blendShapes = shared
-        for _, primitive in ipairs(mesh.primitives) do
-            assert(not primitive.mode or primitive.mode == 4, 'GLB supports TRIANGLES only')
-            assert(not primitive.extensions, 'GLB primitive extensions require conversion')
+        for primitiveIndex, primitive in ipairs(mesh.primitives) do
+            local where = ('%s, primitive %d'):format(meshName(mesh, meshIndex), primitiveIndex - 1)
+            if primitive.mode and primitive.mode ~= 4 then
+                fail(
+                    where,
+                    ('mode %d; only triangles (4) are read: triangulate on export'):format(
+                        primitive.mode
+                    )
+                )
+            end
+            if primitive.extensions then
+                local names = {}
+                for name in pairs(primitive.extensions) do
+                    names[#names + 1] = name
+                end
+                fail(
+                    where,
+                    'uses the extensions ' .. table.concat(names, ', ') .. ', which need conversion'
+                )
+            end
             local attrs = primitive.attributes
-            local positions = accessor(assert(attrs.POSITION, 'GLB POSITION is required'))
+            if not attrs.POSITION then
+                fail(where, 'has no POSITION attribute')
+            end
+            local positions = accessor(attrs.POSITION)
             local normals = attrs.NORMAL and accessor(attrs.NORMAL)
             local uv = attrs.TEXCOORD_0 and accessor(attrs.TEXCOORD_0)
             local joints = attrs.JOINTS_0 and accessor(attrs.JOINTS_0)
             local weights = attrs.WEIGHTS_0 and accessor(attrs.WEIGHTS_0)
             local extraJoints = attrs.JOINTS_1 and accessor(attrs.JOINTS_1)
             local extraWeights = attrs.WEIGHTS_1 and accessor(attrs.WEIGHTS_1)
-            assert((joints ~= nil) == (weights ~= nil), 'GLB requires both JOINTS_0 and WEIGHTS_0')
-            assert(
-                (extraJoints ~= nil) == (extraWeights ~= nil),
-                'GLB requires paired extra skin attributes'
-            )
-            assert(not extraJoints or joints, 'GLB extra weights require the first skin set')
-            assert(not attrs.JOINTS_2, 'Export at most eight weights per vertex')
-            assert(not attrs.COLOR_0, 'GLB vertex colors require baking into a texture')
+            if (joints ~= nil) ~= (weights ~= nil) then
+                fail(
+                    where,
+                    'has '
+                        .. (joints and 'JOINTS_0 without WEIGHTS_0' or 'WEIGHTS_0 without JOINTS_0')
+                )
+            end
+            if (extraJoints ~= nil) ~= (extraWeights ~= nil) then
+                fail(
+                    where,
+                    'has '
+                        .. (
+                            extraJoints and 'JOINTS_1 without WEIGHTS_1'
+                            or 'WEIGHTS_1 without JOINTS_1'
+                        )
+                )
+            end
+            if extraJoints and not joints then
+                fail(where, 'has JOINTS_1/WEIGHTS_1 without JOINTS_0/WEIGHTS_0')
+            end
+            if attrs.JOINTS_2 then
+                fail(
+                    where,
+                    'has more than eight bone weights per vertex (JOINTS_2); export at most eight'
+                )
+            end
+            if attrs.COLOR_0 then
+                fail(where, 'has vertex colours (COLOR_0); bake them into a texture on export')
+            end
             local indices = primitive.indices and accessor(primitive.indices)
             local count = indices and #indices or #positions
-            assert(count % 3 == 0, 'GLB triangle index count must be divisible by three')
+            if count % 3 ~= 0 then
+                fail(where, ('has %d indices, not a multiple of three'):format(count))
+            end
             local vertexStart = Timing.start()
             local vertices, corners = {}, {}
             for i = 1, count do
                 local index = indices and indices[i][1] + 1 or i
                 corners[i] = index
-                local p = assert(positions[index], 'GLB index exceeds position array')
+                local p = positions[index]
+                if not p then
+                    fail(
+                        where,
+                        ('index %d points past the %d positions'):format(index - 1, #positions)
+                    )
+                end
                 local n = normals and normals[index]
                 local t = uv and uv[index]
                 vertices[i] = {
@@ -134,12 +245,30 @@ function GLB.decode(document, binary, path, resources)
                             total = total + extraWeights[index][j]
                         end
                     end
-                    assert(total > 1e-8, 'Skin vertex has no positive weight')
+                    if total <= 1e-8 then
+                        fail(where, ('vertex %d has no positive bone weight'):format(index - 1))
+                    end
                     for j = 1, 4 do
-                        assert(weights[index][j] >= 0, 'Skin weights must be nonnegative')
+                        if weights[index][j] < 0 then
+                            fail(
+                                where,
+                                ('vertex %d has a negative bone weight %g'):format(
+                                    index - 1,
+                                    weights[index][j]
+                                )
+                            )
+                        end
                         v[8 + j], v[12 + j] = joints[index][j], weights[index][j] / total
                         if extraWeights then
-                            assert(extraWeights[index][j] >= 0, 'Skin weights must be nonnegative')
+                            if extraWeights[index][j] < 0 then
+                                fail(
+                                    where,
+                                    ('vertex %d has a negative bone weight %g'):format(
+                                        index - 1,
+                                        extraWeights[index][j]
+                                    )
+                                )
+                            end
                             v[16 + j], v[20 + j] =
                                 extraJoints[index][j], extraWeights[index][j] / total
                         end
@@ -150,14 +279,20 @@ function GLB.decode(document, binary, path, resources)
             local material = primitive.material and document.materials[primitive.material + 1] or {}
             local pbr = material.pbrMetallicRoughness or {}
             local base = pbr.baseColorTexture
-            assert(
-                not base or (not base.texCoord or base.texCoord == 0),
-                'GLB uses only TEXCOORD_0'
-            )
-            assert(
-                not base or not base.extensions,
-                'GLB texture transform extensions require baking'
-            )
+            if base and base.texCoord and base.texCoord ~= 0 then
+                fail(
+                    where,
+                    ('the base colour texture uses TEXCOORD_%d; only TEXCOORD_0 is read'):format(
+                        base.texCoord
+                    )
+                )
+            end
+            if base and base.extensions then
+                fail(
+                    where,
+                    'the base colour texture uses an extension (KHR_texture_transform?); bake it on export'
+                )
+            end
             local morph = primitive.targets
                 and MorphTargets.read(accessor, primitive, corners, shared)
             local geometryStart = Timing.start()
@@ -217,8 +352,16 @@ function GLB.decode(document, binary, path, resources)
             world = M.identity(),
         }
     end
-    local scene =
-        assert((document.scenes or {})[(document.scene or 0) + 1], 'GLB scene is required')
+    local scene = (document.scenes or {})[(document.scene or 0) + 1]
+    if not scene then
+        fail(
+            'scenes',
+            ('scene %d does not exist (the file has %d scenes)'):format(
+                document.scene or 0,
+                #(document.scenes or {})
+            )
+        )
+    end
     local model = {
         nodes = nodes,
         roots = scene.nodes or {},
@@ -230,13 +373,27 @@ function GLB.decode(document, binary, path, resources)
     local visiting, visited = {}, {}
 
     local function visit(index, parent)
-        assert(not visiting[index] and not visited[index], 'GLB node cycle or multiple parents')
+        local n = nodes[index + 1]
+        local where = n and ('node "%s" (#%d)'):format(tostring(n.name), index)
+            or ('node #%d'):format(index)
+        if visiting[index] then
+            fail(where, 'is its own ancestor (a cycle in the node tree)')
+        end
+        if visited[index] then
+            fail(where, 'has two parents; a glTF node can appear once in the tree')
+        end
         visiting[index] = true
         visited[index] = true
-        local n = assert(nodes[index + 1], 'Invalid GLB node reference')
+        if not n then
+            fail(where, ('does not exist (the file has %d nodes)'):format(#nodes))
+        end
         n.parent = parent
         if n.mesh then
-            for _, part in ipairs(assert(meshes[n.mesh + 1], 'Invalid GLB mesh')) do
+            local parts = meshes[n.mesh + 1]
+            if not parts then
+                fail(where, ('refers to mesh #%d, which does not exist'):format(n.mesh))
+            end
+            for _, part in ipairs(parts) do
                 model.parts[#model.parts + 1] = {
                     name = n.name,
                     geometry = part.geometry,
@@ -264,29 +421,65 @@ function GLB.decode(document, binary, path, resources)
             duration = 0,
             markers = GLB.markers(animation.extras),
         }
-        for _, channel in ipairs(animation.channels) do
+        for channelIndex, channel in ipairs(animation.channels) do
+            local where = ('animation "%s", channel %d'):format(clip.name, channelIndex - 1)
             local sampler = animation.samplers[channel.sampler + 1]
+            if not sampler then
+                fail(where, ('refers to sampler %d, which does not exist'):format(channel.sampler))
+            end
             local method = sampler.interpolation or 'LINEAR'
-            assert(
-                method == 'LINEAR' or method == 'STEP' or method == 'CUBICSPLINE',
-                'Unsupported glTF interpolation'
-            )
+            if not (method == 'LINEAR' or method == 'STEP' or method == 'CUBICSPLINE') then
+                fail(
+                    where,
+                    ('interpolation "%s"; LINEAR, STEP and CUBICSPLINE are read'):format(
+                        tostring(method)
+                    )
+                )
+            end
             local target = channel.target.path
-            assert(
-                target == 'translation'
+            if
+                not (
+                    target == 'translation'
                     or target == 'rotation'
                     or target == 'scale'
-                    or target == 'weights',
-                'Unsupported glTF animation target: ' .. tostring(target)
-            )
-            local n = assert(nodes[channel.target.node + 1], 'Invalid animated node')
-            assert(target == 'weights' or not n.matrix, 'Animated GLB node must use TRS')
+                    or target == 'weights'
+                )
+            then
+                fail(
+                    where,
+                    ('animates "%s"; translation, rotation, scale and weights are read'):format(
+                        tostring(target)
+                    )
+                )
+            end
+            local n = nodes[(channel.target.node or -1) + 1]
+            if not n then
+                fail(
+                    where,
+                    ('targets node %s, which does not exist'):format(tostring(channel.target.node))
+                )
+            end
+            if target ~= 'weights' and n.matrix then
+                fail(
+                    where,
+                    ('animates node "%s", which is placed with a matrix; export it with translation/rotation/scale'):format(
+                        tostring(n.name)
+                    )
+                )
+            end
             local times, values = accessor(sampler.input), accessor(sampler.output)
             if target == 'weights' then
                 -- Morph weights come as one flat scalar stream; group it per key (per tangent
                 -- and value for CUBICSPLINE).
                 local shape = n.mesh and meshes[n.mesh + 1].blendShapes
-                assert(shape, 'GLB weights animation targets a node without morph targets')
+                if not shape then
+                    fail(
+                        where,
+                        ('animates the morph weights of node "%s", which has no morph targets'):format(
+                            tostring(n.name)
+                        )
+                    )
+                end
                 local grouped = {}
                 for k = 1, #values / shape.count do
                     local vector = {}
@@ -297,16 +490,30 @@ function GLB.decode(document, binary, path, resources)
                 end
                 values = grouped
             end
-            assert(
-                #values == #times * (method == 'CUBICSPLINE' and 3 or 1),
-                'GLB animation sample count mismatch'
-            )
-            local previous = -1
-            for _, key in ipairs(times) do
-                assert(
-                    key[1] >= 0 and key[1] > previous and key[1] < math.huge,
-                    'Animation key times must be finite and strictly increasing'
+            local expected = #times * (method == 'CUBICSPLINE' and 3 or 1)
+            if #values ~= expected then
+                fail(
+                    where,
+                    ('has %d values for %d key times (%s needs %d)'):format(
+                        #values,
+                        #times,
+                        method,
+                        expected
+                    )
                 )
+            end
+            local previous = -1
+            for k, key in ipairs(times) do
+                if not (key[1] >= 0 and key[1] > previous and key[1] < math.huge) then
+                    fail(
+                        where,
+                        ('key %d is at %g s after %g s; times must be finite, from 0 and increasing'):format(
+                            k - 1,
+                            key[1],
+                            previous
+                        )
+                    )
+                end
                 previous = key[1]
             end
             clip.duration = math.max(clip.duration, times[#times][1])
@@ -330,12 +537,19 @@ function GLB.decode(document, binary, path, resources)
         local matrices = skin.inverseBindMatrices and accessor(skin.inverseBindMatrices)
         local definition =
             { name = skin.name or 'Skeleton', joints = skin.joints, inverseBindMatrices = {} }
-        assert(
-            not matrices or #matrices == #skin.joints,
-            'Skin bind matrix count does not match joints'
-        )
+        if matrices and #matrices ~= #skin.joints then
+            fail(
+                ('skin "%s"'):format(definition.name),
+                ('has %d bind matrices for %d joints'):format(#matrices, #skin.joints)
+            )
+        end
         for i, joint in ipairs(skin.joints) do
-            assert(nodes[joint + 1], 'Skin references a missing joint')
+            if not nodes[joint + 1] then
+                fail(
+                    ('skin "%s"'):format(definition.name),
+                    ('joint %d is node #%d, which does not exist'):format(i - 1, joint)
+                )
+            end
             definition.inverseBindMatrices[i] = matrices and row(matrices[i]) or M.identity()
             nodes[joint + 1].isBone = true
         end

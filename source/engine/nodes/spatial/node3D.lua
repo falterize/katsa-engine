@@ -4,6 +4,7 @@ local Math = require('../../math.math3d')
 local Affine = require('../../math.affine')
 local Validate = require('../../core.util.validate')
 local bodyOf = require('../../physics.bodyOf')
+local Describe = require('../../core.util.describe')
 
 local Node3D = Node.define('Node3D', 'Node')
 
@@ -98,7 +99,9 @@ function Node3D:getWorldMatrix()
         readValue(self.rotation or ZERO),
         readValue(self.scale or self._spatialScale or UNIT)
     if self._spatialScale then
-        assert(self.scale == nil, 'World3D UI uses Size rather than scale')
+        if not (self.scale == nil) then
+            error(Describe.node(self) .. ': ' .. 'World3D UI uses Size rather than scale')
+        end
     end
     local validated = self._validatedTransform
     if
@@ -123,7 +126,14 @@ function Node3D:getWorldMatrix()
         validated[7], validated[8], validated[9] = s[1], s[2], s[3]
     end
     for i = 1, 3 do
-        assert(s[i] > 1e-6, 'Node3D.scale must be positive and nonzero')
+        if not (s[i] > 1e-6) then
+            error(
+                ('%s: scale must be positive and nonzero, got %s'):format(
+                    Describe.node(self),
+                    Describe.value(s)
+                )
+            )
+        end
         if body then
             assert(
                 math.abs(s[i] - body.initialScale) < 1e-6,

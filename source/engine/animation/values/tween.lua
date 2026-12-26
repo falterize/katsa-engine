@@ -4,13 +4,20 @@ local pairs = require('../../math.array').pairs
 local Sequence = require('../clips.sequence')
 local Bindings = require('../clips.bindings')
 local Signal = require('../../core.signal')
+local Describe = require('../../core.util.describe')
 
 local Tween = {}
 Tween.__index = Tween
 
 function Tween.new(target, options, goals)
     options = options or {}
-    assert(target and not target.destroyed, 'Tween needs a live target')
+    if not (target and not target.destroyed) then
+        error(
+            'A Tween needs a live target, got '
+                .. Describe.value(target)
+                .. (target and ' (destroyed)' or '')
+        )
+    end
     local self = setmetatable({
         target = target,
         options = options,
@@ -28,7 +35,13 @@ function Tween.new(target, options, goals)
     end
     local world = target._world or target._sceneWorld or target.ui and target.ui._sceneWorld
     self.scheduler = options.scheduler or world and world.animations
-    assert(self.scheduler, 'Tween target requires a world or explicit scheduler')
+    if not self.scheduler then
+        error(
+            ('Tween target %s is not in a world; put it in one or pass options.scheduler'):format(
+                Describe.value(target)
+            )
+        )
+    end
     return self
 end
 
@@ -56,7 +69,9 @@ function Tween:play()
     )
     self.sequences = {}
     for key, value in pairs(self.goals) do
-        assert(self.target[key] ~= nil, 'Unknown Tween property: ' .. key)
+        if not (self.target[key] ~= nil) then
+            error('Unknown Tween property: ' .. key)
+        end
         self.sequences[key] = Sequence.validate(
             Sequence.linear(Bindings.copy(self.target[key]), Bindings.copy(value))
         )

@@ -1,18 +1,27 @@
+local Describe = require('../../core.util.describe')
 local Paths = {}
 
 function Paths.normalize(path)
-    assert(type(path) == 'string' and path ~= '', 'Asset path must be a non-empty string')
-    assert(not path:match('^[/\\]') and not path:match('^%a:'), 'Asset path must be relative')
+    if not (type(path) == 'string' and path ~= '') then
+        error('An asset path must be a nonempty string, got ' .. Describe.value(path))
+    end
+    if not (not path:match('^[/\\]') and not path:match('^%a:')) then
+        error(('The asset path "%s" must be relative to the project'):format(path))
+    end
     local parts = {}
     for part in path:gsub('\\', '/'):gmatch('[^/]+') do
         if part == '..' then
-            assert(#parts > 0, 'Asset path escapes its root')
+            if not (#parts > 0) then
+                error(('The asset path "%s" goes above the project folder'):format(path))
+            end
             parts[#parts] = nil
         elseif part ~= '.' then
             parts[#parts + 1] = part
         end
     end
-    assert(#parts > 0, 'Asset path must name a file or directory')
+    if not (#parts > 0) then
+        error(('The asset path "%s" names no file or folder'):format(path))
+    end
     return table.concat(parts, '/')
 end
 
@@ -63,7 +72,9 @@ function Paths.name(roots, scheme, root, strict)
     local existing = roots.named[scheme]
     problem = problem or existing and existing ~= root and 'is already used by another scene'
     if problem then
-        assert(not strict, 'Scene name "' .. tostring(scheme) .. '" ' .. problem)
+        if not not strict then
+            error('Scene name "' .. tostring(scheme) .. '" ' .. problem)
+        end
         return false
     end
     roots.named[scheme] = root
@@ -102,7 +113,9 @@ function Paths.resolve(path, roots)
         return sharedPath(roots and roots.shared, Paths.normalize(relative))
     end
     local root = scheme == 'scene' and roots and roots.scene or named(roots, scheme)
-    assert(root, 'Unknown or unavailable asset namespace: ' .. scheme)
+    if not root then
+        error('Unknown or unavailable asset namespace: ' .. scheme)
+    end
     return Paths.normalize(root) .. '/' .. Paths.normalize(relative)
 end
 

@@ -5,6 +5,7 @@ local Geometry = require('../graphics.geometry.primitives')
 local Validate = require('../core.util.validate')
 local Node = require('../nodes')
 local NodeTree = require('../nodes.core.nodeTree')
+local Describe = require('../core.util.describe')
 
 local World3D = {}
 World3D.__index = function(world, key)
@@ -93,7 +94,10 @@ function World3D.new(resources, lighting, options)
 end
 
 function World3D:createPhysics(settings)
-    assert(not self.physics, 'World physics is already configured')
+    assert(
+        not self.physics,
+        'This World3D already has physics: createPhysics is called once per world'
+    )
     local Timing = require('source.engine.import.timing')
     local started = Timing.start()
     local Physics = require('source.engine.physics.3d')
@@ -157,7 +161,14 @@ function World3D:create(className, properties, parent)
             owner = owner.parent
         end
         context = owner or self.uis[1]
-        assert(context, '2D spatial nodes require World2D')
+        if not context then
+            error(
+                ('Cannot create %s: 2D nodes go inside a World2D, and %s is not in one (and the world has no screen World2D)'):format(
+                    className,
+                    Describe.node(parent)
+                )
+            )
+        end
         parent = parent or context
     end
     while c do
@@ -168,7 +179,14 @@ function World3D:create(className, properties, parent)
             end
             context = parent and (parent.ui or parent._plane or parent:isA('World2D') and parent)
                 or self.uis[1]
-            assert(context, 'UI nodes require World2D')
+            if not context then
+                error(
+                    ('Cannot create %s: interface nodes go inside a World2D or a UI, and %s is not in one'):format(
+                        className,
+                        Describe.node(parent)
+                    )
+                )
+            end
             parent = parent or context.content
             break
         end

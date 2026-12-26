@@ -1,3 +1,4 @@
+local Describe = require('../../core.util.describe')
 -- Scene-owned factories (`register`/`spawn`) and scenes used as prefabs (`load`/`instantiate`, see
 -- scenes/packed). Gameplay behavior stays outside the engine.
 local Paths = require('../package.paths')
@@ -12,7 +13,17 @@ function Prefabs.new(world)
 end
 
 function Prefabs:register(name, factory)
-    assert(type(factory) == 'function' and not self.factories[name], 'Invalid or duplicate prefab')
+    if not not self.factories[name] then
+        error(('The prefab "%s" is already registered'):format(tostring(name)))
+    end
+    if not (type(factory) == 'function') then
+        error(
+            ('The prefab "%s" needs a factory function, got %s'):format(
+                tostring(name),
+                Describe.value(factory)
+            )
+        )
+    end
     self.factories[name] = factory
     return self
 end

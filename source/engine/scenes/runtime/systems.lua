@@ -1,3 +1,4 @@
+local Describe = require('../../core.util.describe')
 local Systems = {}
 Systems.__index = Systems
 
@@ -6,9 +7,25 @@ function Systems.new(scene)
 end
 
 function Systems:add(name, system, enabled)
-    assert(not self.released and not self.updating, 'Register systems outside update callbacks')
-    assert(type(name) == 'string' and not self.named[name], 'Duplicate system: ' .. tostring(name))
-    assert(type(system) == 'table', 'A system must be a module instance')
+    if not (not self.released and not self.updating) then
+        error(
+            ('Cannot add the system "%s" %s'):format(
+                tostring(name),
+                self.released and 'after the scene was released' or 'from inside an update callback'
+            )
+        )
+    end
+    if not (type(name) == 'string' and not self.named[name]) then
+        error('Duplicate system: ' .. tostring(name))
+    end
+    if not (type(system) == 'table') then
+        error(
+            ('The system "%s" must be a table (a module instance), got %s'):format(
+                tostring(name),
+                Describe.value(system)
+            )
+        )
+    end
     local entry = { name = name, system = system, enabled = enabled ~= false }
     self.named[name] = entry
     self.ordered[#self.ordered + 1] = entry
@@ -32,8 +49,15 @@ function Systems:discover(context, state, settings)
             filename:match('%.lua$')
             and katsa.filesystem.getInfo(folder .. '/' .. filename, 'file')
         then
-            local name =
-                assert(filename:match('^([%w_]+)%.lua$'), 'Invalid system module: ' .. filename)
+            local name = filename:match('^([%w_]+)%.lua$')
+            if not name then
+                error(
+                    ('%s/%s: a system module name may hold only letters, digits and _'):format(
+                        folder,
+                        filename
+                    )
+                )
+            end
             local own = settings[name] or { order = 100, enabled = true }
             entries[#entries + 1] = { name = name, settings = own, order = own.order or 100 }
         end
@@ -60,7 +84,14 @@ end
 
 function Systems:setEnabled(name, enabled)
     local entry = assert(self.named[name], 'Unknown system: ' .. tostring(name))
-    assert(type(enabled) == 'boolean', 'System enabled must be a boolean')
+    if not (type(enabled) == 'boolean') then
+        error(
+            ('setEnabled("%s", enabled): enabled must be a boolean, got %s'):format(
+                tostring(name),
+                Describe.value(enabled)
+            )
+        )
+    end
     entry.enabled = enabled
     if enabled and not entry.started and entry.system.start then
         entry.system:start(self.scene)

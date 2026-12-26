@@ -48,11 +48,12 @@ function Packed.write(model, source, destination)
     end
     local payload, offset = {}, 0
     for i, part in ipairs(model.parts) do
-        assert(
-            not part.material.image,
-            'Packed sidecar builder currently requires external/baked material maps without '
-                .. 'embedded image handles'
-        )
+        if not not part.material.image then
+            error(
+                'Packed sidecar builder currently requires external/baked material maps without '
+                    .. 'embedded image handles'
+            )
+        end
         local vertices = part.geometry.vertices
         local vertexFloats = part.geometry.eightWeights and 24 or (part.palette and 16 or 8)
         local format = '< ' .. string.rep('f', vertexFloats)
@@ -102,12 +103,28 @@ function Packed.try(path, resources)
     if not katsa.filesystem.getInfo(cachePath) then
         return
     end
-    local raw = assert(katsa.filesystem.read(cachePath))
-    assert(raw:sub(1, 4) == 'KMC1', 'Invalid model sidecar magic')
+    local raw, readError = katsa.filesystem.read(cachePath)
+    if not raw then
+        error(('Cannot read the model sidecar %s: %s'):format(cachePath, tostring(readError)))
+    end
+    if raw:sub(1, 4) ~= 'KMC1' then
+        error(
+            ('%s is not a model sidecar (it starts with %q, not "KMC1"); remove it to import %s'):format(
+                cachePath,
+                raw:sub(1, 4),
+                path
+            )
+        )
+    end
     local length = katsa.data.unpack('<I4', raw, 5)
     local header = JSON.decode(raw:sub(9, 8 + length))
     -- The fingerprint of the source keeps a stale sidecar from loading.
-    local source = assert(katsa.filesystem.read(path))
+    local source, sourceError = katsa.filesystem.read(path)
+    if not source then
+        error(
+            ('Cannot read %s (the source of %s): %s'):format(path, cachePath, tostring(sourceError))
+        )
+    end
     if
         require('source.engine.core.resources.fingerprint').of(source) ~= header.sourceFingerprint
     then
@@ -144,15 +161,28 @@ function Packed.try(path, resources)
     end
     for i, part in ipairs(header.parts) do
         local vertexFloats = part.vertexFloats or (part.palette and 16 or 8)
-        assert(
-            vertexFloats == (part.palette and 16 or 8) or part.palette and vertexFloats == 24,
-            'Invalid packed vertex format'
-        )
+        if
+            not (vertexFloats == (part.palette and 16 or 8) or part.palette and vertexFloats == 24)
+        then
+            error(
+                ('%s, part %d: %d floats per vertex is not a packed vertex format; rebuild the sidecar'):format(
+                    cachePath,
+                    i,
+                    vertexFloats
+                )
+            )
+        end
         local bytes = raw:sub(9 + length + part.offset, 8 + length + part.offset + part.length)
-        assert(
-            #bytes == part.length and part.length == part.count * vertexFloats * 4,
-            'Truncated packed mesh data'
-        )
+        if not (#bytes == part.length and part.length == part.count * vertexFloats * 4) then
+            error(
+                ('%s, part %d: %d bytes of mesh data, expected %d; the sidecar is truncated, rebuild it'):format(
+                    cachePath,
+                    i,
+                    #bytes,
+                    part.count * vertexFloats * 4
+                )
+            )
+        end
         local mesh = resources:own(
             katsa.graphics.newMesh(
                 vertexFloats == 24 and Geometry.skinEightFormat

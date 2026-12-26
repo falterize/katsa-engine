@@ -25,7 +25,15 @@ function Skin.build(vertices, resources, requestedLimit, usage)
             limit = math.max(limit, count)
         end
     end
-    assert(limit <= Skin.maxPalette, 'Triangle exceeds the GPU bone palette capacity')
+    if limit > Skin.maxPalette then
+        error(
+            ('a triangle uses %d bones; the GPU palette holds %d. Reduce the bones per triangle on export'):format(
+                limit,
+                Skin.maxPalette
+            ),
+            0
+        )
+    end
     local batches = {}
     local current, origin, palette, lookup
 

@@ -1,6 +1,7 @@
 local Node = require('../core.baseNode')
 local ParticleSettings = require('../../particles.settings')
 local Debug2DSettings = require('../../physics.2d.debugSettings')
+local Describe = require('../../core.util.describe')
 
 local C = Node.define('Environment', 'Node')
 C.propertySchema = { systemLayers = { kind = 'bindings' } }
@@ -77,7 +78,9 @@ end
 -- Applies 'Low' | 'Medium' | 'High' (see graphics/quality/profiles.lua). Only numeric
 -- render and shadow settings change; no feature is disabled.
 function C:applyQualityProfile(name)
-    assert(self._dimension ~= 2, 'Quality profiles belong to the 3D Environment')
+    if not (self._dimension ~= 2) then
+        error(Describe.node(self) .. ': ' .. 'Quality profiles belong to the 3D Environment')
+    end
     return require('source.engine.graphics.quality.profiles').apply(self, name)
 end
 

@@ -2,6 +2,7 @@ local Node = require('../core.baseNode')
 local Source = require('./particleEmitter3D')
 local Array = require('../../math.array')
 local Settings = require('../../particles.settings')
+local Describe = require('../../core.util.describe')
 local Class = Node.define('ParticleEmitter2D', 'Node2D')
 Class.defaults, Class.propertySchema = {}, {}
 local excluded = {
@@ -87,7 +88,9 @@ function Class:emissionMatrix(render)
     local transform = render and require('source.engine.ui.spatial.plane').transform
         or Node.getClass('Node2D').getWorldTransform
     if support and not self._adorneeLost then
-        assert(support._plane == self._plane, 'Particle support must belong to the same World2D')
+        if not (support._plane == self._plane) then
+            error(Describe.node(self) .. ': ' .. 'Particle support must belong to the same World2D')
+        end
         local pa, pb, pc, pd, px, py = transform(support)
         local angle, scale = math.rad(self.rotation), self.scale
         local co, si = math.cos(angle), math.sin(angle)
@@ -120,7 +123,9 @@ end
 Class.clear, Class.setSeed = Source.clear, Source.setSeed
 -- Emits count particles at once: emitter:emit(20).
 function Class:emit(count)
-    assert(not self.destroyed, 'Cannot emit from a destroyed ParticleEmitter2D')
+    if not not self.destroyed then
+        error(Describe.node(self) .. ': ' .. 'Cannot emit from a destroyed ParticleEmitter2D')
+    end
     self:getWorldMatrix()
     return self._particleSystem:emit(self, count)
 end

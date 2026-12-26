@@ -1,6 +1,7 @@
 local ipairs = require('../../math.array').ipairs
 local Node = require('../core.baseNode')
 local Signals = require('../core.signals')
+local Describe = require('../../core.util.describe')
 
 local Track = Node.define('AnimationTrack', 'Node')
 Signals.declare(Track, { 'started', 'stopped', 'completed', 'marker' })
@@ -40,7 +41,14 @@ end
 -- The signal of one clip marker: `track:getMarkerSignal('hit'):connect(function(value, track) end)`
 -- runs when the track passes a marker with that name.
 function Track:getMarkerSignal(name)
-    assert(type(name) == 'string' and name ~= '', 'Marker name must be a nonempty string')
+    if not (type(name) == 'string' and name ~= '') then
+        error(
+            ('%s: a marker name must be a nonempty string, got %s'):format(
+                Describe.node(self),
+                Describe.value(name)
+            )
+        )
+    end
     return Signals.get(self, 'marker:' .. name)
 end
 
@@ -55,7 +63,15 @@ end
 
 -- Fades the track weight to a value 0..1 over a duration in seconds.
 function Track:fade(weight, duration)
-    assert(weight >= 0 and weight <= 1 and (duration or 0) >= 0, 'Invalid animation fade')
+    if not (weight >= 0 and weight <= 1 and (duration or 0) >= 0) then
+        error(
+            ('%s: fade(weight, duration) needs a weight in 0..1 and a duration from 0, got %s and %s'):format(
+                Describe.node(self),
+                tostring(weight),
+                tostring(duration)
+            )
+        )
+    end
     self._fadeFrom, self._fadeTarget, self._fadeDuration, self._fadeTime =
         self._blendWeight, weight, duration or 0, 0
     if self._fadeDuration == 0 then
@@ -81,7 +97,9 @@ function Track:play(fade, speed, weight)
         self.weight = weight
     end
     fade = fade == nil and self.fadeIn or fade
-    assert(not self.destroyed, 'AnimationTrack was destroyed')
+    if not not self.destroyed then
+        error(Describe.node(self) .. ': ' .. 'AnimationTrack was destroyed')
+    end
     local from, to = self:range()
     self.timePosition, self._loops, self.state = self.speed < 0 and to or from, 0, 'Playing'
     rawset(self, '_playing', true)

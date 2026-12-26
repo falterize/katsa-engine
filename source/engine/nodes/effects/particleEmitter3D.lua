@@ -3,6 +3,7 @@ local unpack = require('../../math.array').unpack
 local ipairs = require('../../math.array').ipairs
 local pairs = require('../../math.array').pairs
 local Node = require('../core.baseNode')
+local Describe = require('../../core.util.describe')
 
 local C = Node.define('ParticleEmitter3D', 'Node3D')
 local Definition = require('../../particles.emitterDefinition')
@@ -138,7 +139,9 @@ end
 
 -- Emits count particles at once: emitter:emit(20).
 function C:emit(count)
-    assert(not self.destroyed, 'Cannot emit from a destroyed ParticleEmitter3D')
+    if not not self.destroyed then
+        error(Describe.node(self) .. ': ' .. 'Cannot emit from a destroyed ParticleEmitter3D')
+    end
     return self._world.particles:emit(self, count)
 end
 

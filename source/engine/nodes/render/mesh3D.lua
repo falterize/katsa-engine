@@ -1,4 +1,5 @@
 local Node = require('../core.baseNode')
+local Describe = require('../../core.util.describe')
 
 local Class = Node.define('Mesh3D', 'Node3D')
 
@@ -80,7 +81,9 @@ end
 
 -- Sets the weight of a blend shape given by name or index (0 off, 1 full).
 function Class:setBlendShapeValue(shape, value)
-    assert(self.blendShapes, 'Mesh3D has no blend shapes')
+    if not self.blendShapes then
+        error(Describe.node(self) .. ': ' .. 'Mesh3D has no blend shapes')
+    end
     self.blendShapes:set(shape, value)
 end
 

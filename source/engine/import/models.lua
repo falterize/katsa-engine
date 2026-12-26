@@ -1,6 +1,7 @@
 local Array = require('../math.array')
 local ipairs = require('../math.array').ipairs
 local pairs = require('../math.array').pairs
+local Traceback = require('../core.util.traceback')
 
 local BlendShapes = require('../graphics.geometry.blendShapes')
 local Timing = require('./timing')
@@ -35,13 +36,19 @@ function Models.decode(path, resources)
     end
     local importer = format(path)
     if importer then
-        return require(importer).load(path, resources)
+        -- Every import error names the file; the importers add the part of the file it is about.
+        local ok, model = xpcall(require(importer).load, Traceback.handler, path, resources)
+        if not ok then
+            error(Traceback.prefix(('Cannot import model "%s": '):format(path), model), 0)
+        end
+        return model
     end
     local extension = path:match('%.([^%.]+)$')
     error(
-        'Unsupported runtime format: '
-            .. tostring(extension)
-            .. '. Convert FBX to GLB on desktop; see docs/manual/3d/03-models.md'
+        ('Cannot import model "%s": unsupported format .%s (supported: .glb, .gltf, .obj, .blend). Convert FBX to GLB on desktop; see docs/manual/3d/03-models.md'):format(
+            path,
+            tostring(extension)
+        )
     )
 end
 -- Model instances own mutable node poses and animation state, while GPU assets are shared. An

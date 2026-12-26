@@ -1,3 +1,4 @@
+local Describe = require('../../core.util.describe')
 -- AnimationTree node: blend graphs and state machines for the Animator of a model.
 --
 --   world:create('AnimationTree', {
@@ -154,7 +155,9 @@ end
 -- Moves a state machine to a state with a cross-fade: tree:travel(state, machine, fade). The tree
 -- must be connected to an Animator.
 function Class:travel(state, machine, fade)
-    assert(self:connect(), 'AnimationTree has no Animator yet')
+    if not (self:connect()) then
+        error(Describe.node(self) .. ': ' .. 'AnimationTree has no Animator yet')
+    end
     self.tree:travel(state, machine, fade)
 end
 

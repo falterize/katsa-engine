@@ -7,6 +7,7 @@ local Hierarchy = require('./hierarchy')
 local Signals = require('./signals')
 local Lifecycle = require('./lifecycle')
 local Attributes = require('./attributes')
+local Describe = require('../../core.util.describe')
 
 local Node = {
     classes = {},
@@ -82,7 +83,13 @@ end
 -- only while it is on). Needs the node to be part of a world. Returns the node.
 function Node:setProcess(enabled)
     local tree = self._tree or self._processTree
-    assert(tree, 'setProcess requires a node registered with a World3D NodeTree')
+    if not tree then
+        error(
+            Describe.node(self)
+                .. ': '
+                .. 'setProcess requires a node registered with a World3D NodeTree'
+        )
+    end
     tree:setProcess(self, enabled)
     return self
 end
@@ -154,7 +161,9 @@ end
 -- Moves the node under another node (nil detaches it). Returns the node. The parent must be alive
 -- and allowed for this class.
 function Node:setParent(parent)
-    assert(not self.destroyed, 'Cannot reparent a destroyed node')
+    if not not self.destroyed then
+        error(Describe.node(self) .. ': ' .. 'Cannot reparent a destroyed node')
+    end
     assert(
         parent == nil or (Array.is(parent) and parent._node and not parent.destroyed),
         'Parent must be a live Node instance'
@@ -169,7 +178,9 @@ function Node:setParent(parent)
     PropertyChanges.touch(self)
     self._parentRevision = nil
     if parent then
-        assert(parent.children and not parent.destroyed, 'Parent must be a live node or UI root')
+        if not (parent.children and not parent.destroyed) then
+            error(Describe.node(self) .. ': ' .. 'Parent must be a live node or UI root')
+        end
         parent.children[#parent.children + 1] = self
     end
     Hierarchy.bind(
@@ -218,7 +229,9 @@ Node.isAttributeReference, Node.attributeView = Attributes.isReference, Attribut
 -- The signal of one property: `node:getPropertySignal('size'):connect(function(value, component) end)`
 -- runs when the editor writes that property, like `propertyChanged` for that one property.
 function Node:getPropertySignal(key)
-    assert(type(key) == 'string' and key ~= '', 'Property name must be a nonempty string')
+    if not (type(key) == 'string' and key ~= '') then
+        error(Describe.node(self) .. ': ' .. 'Property name must be a nonempty string')
+    end
     return Signals.get(self, 'propertyChanged:' .. key)
 end
 

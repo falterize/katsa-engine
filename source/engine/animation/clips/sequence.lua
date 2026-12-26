@@ -1,5 +1,6 @@
 local Array = require('../../math.array')
 local ipairs = require('../../math.array').ipairs
+local Describe = require('../../core.util.describe')
 -- Serializable piecewise numeric/vector sequences; no callbacks in authored data.
 local Sequence = {}
 
@@ -14,7 +15,9 @@ function Sequence.handleTimes(a, b)
 end
 
 function Sequence.validate(points)
-    assert(Array.is(points) and #points >= 2, 'Ramp needs at least two points')
+    if not (Array.is(points) and #points >= 2) then
+        error('A Ramp needs at least two points, got ' .. Describe.value(points))
+    end
     assert(
         points.interpolation == nil
             or points.interpolation == 'Linear'
@@ -22,27 +25,71 @@ function Sequence.validate(points)
         'Sequence interpolation must be Linear or Curve'
     )
     local previous = -1
-    for _, point in ipairs(points) do
-        assert(
-            finite(point.time) and point.time >= 0 and point.time <= 1 and point.time > previous,
-            'Ramp point times must increase within 0..1'
-        )
+    for index, point in ipairs(points) do
+        if
+            not (
+                finite(point.time)
+                and point.time >= 0
+                and point.time <= 1
+                and point.time > previous
+            )
+        then
+            error(
+                ('Ramp point %d has time %s after %s; times must increase within 0..1'):format(
+                    index,
+                    tostring(point.time),
+                    tostring(previous)
+                )
+            )
+        end
         previous = point.time
         local value = point.value
         if Array.is(value) then
             assert(#value > 0, 'Ramp vector must not be empty')
             for _, component in ipairs(value) do
-                assert(finite(component), 'Invalid Ramp vector')
+                if not (finite(component)) then
+                    error(
+                        ('Ramp point %d: the value %s has a component that is not a finite number'):format(
+                            index,
+                            Describe.value(value)
+                        )
+                    )
+                end
             end
         else
-            assert(finite(value), 'Ramp values must be numbers or numeric vectors')
+            if not (finite(value)) then
+                error(
+                    ('Ramp point %d: the value must be a number or a numeric vector, got %s'):format(
+                        index,
+                        Describe.value(value)
+                    )
+                )
+            end
         end
-        assert(
-            (Array.is(value) and Array.is(points[1].value)) or type(value) == type(points[1].value),
-            'Ramp value types must match'
-        )
+        if
+            not (
+                (Array.is(value) and Array.is(points[1].value))
+                or type(value) == type(points[1].value)
+            )
+        then
+            error(
+                ('Ramp point %d: the value %s is not the same kind as point 1 (%s)'):format(
+                    index,
+                    Describe.value(value),
+                    Describe.value(points[1].value)
+                )
+            )
+        end
         if Array.is(value) then
-            assert(#value == #points[1].value, 'Ramp vector dimensions must match')
+            if not (#value == #points[1].value) then
+                error(
+                    ('Ramp point %d has %d components, point 1 has %d'):format(
+                        index,
+                        #value,
+                        #points[1].value
+                    )
+                )
+            end
         end
         for _, name in ipairs({ 'incoming', 'outgoing' }) do
             local handle = point[name]

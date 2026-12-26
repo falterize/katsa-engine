@@ -1,5 +1,6 @@
 local ipairs = require('../../math.array').ipairs
 local pairs = require('../../math.array').pairs
+local Describe = require('../../core.util.describe')
 -- Scene-local symmetric interaction matrix; bit masks are compiled implementation data.
 local bit = require('bit')
 
@@ -35,7 +36,13 @@ function Groups:add(name)
     if self.bits[name] then
         return self.bits[name]
     end
-    assert(#self.names < 30, 'This backend supports 30 named groups')
+    if not (#self.names < 30) then
+        error(
+            ('Cannot add the collision group %s: there are already 30, the most a world holds'):format(
+                Describe.value(name)
+            )
+        )
+    end
     local used = {}
     for _, v in pairs(self.bits) do
         used[v] = true
@@ -55,15 +62,33 @@ function Groups:add(name)
     return value
 end
 
+local function known(self, name)
+    if not self.bits[name] then
+        local names = {}
+        for _, v in ipairs(self.names) do
+            names[#names + 1] = v
+        end
+        error(
+            ('Unknown collision group %s (the groups are %s)'):format(
+                Describe.value(name),
+                table.concat(names, ', ')
+            ),
+            3
+        )
+    end
+end
+
 function Groups:interacts(a, b)
     a, b = self:canonical(a), self:canonical(b)
-    assert(self.bits[a] and self.bits[b], 'Unknown group')
+    known(self, a)
+    known(self, b)
     return bit.band(self.masks[a], self.bits[b]) ~= 0
 end
 
 function Groups:set(a, b, enabled)
     a, b = self:canonical(a), self:canonical(b)
-    assert(self.bits[a] and self.bits[b], 'Unknown group')
+    known(self, a)
+    known(self, b)
 
     local function assign(x, y)
         self.masks[x] = enabled and bit.bor(self.masks[x], self.bits[y])
@@ -76,15 +101,18 @@ end
 
 function Groups:rename(old, name)
     old = self:canonical(old)
-    assert(old ~= 'Default', 'Default group cannot be renamed')
-    assert(
-        self.bits[old]
-            and type(name) == 'string'
-            and name:match('%S')
-            and not self.bits[name]
-            and not name:find('[\r\n]'),
-        'Invalid or duplicate group name'
-    )
+    assert(old ~= 'Default', 'The Default collision group cannot be renamed')
+    known(self, old)
+    if not (type(name) == 'string' and name:match('%S') and not name:find('[\r\n]')) then
+        error(
+            ('A collision group name must be a nonblank one-line string, got %s'):format(
+                Describe.value(name)
+            )
+        )
+    end
+    if not not self.bits[name] then
+        error(('Cannot rename %s to %s: that group exists'):format(old, name))
+    end
     self.bits[name], self.masks[name] = self.bits[old], self.masks[old]
     self.bits[old], self.masks[old] = nil, nil
     for i, v in ipairs(self.names) do
@@ -99,7 +127,8 @@ end
 
 function Groups:remove(name)
     name = self:canonical(name)
-    assert(name ~= 'Default' and self.bits[name], 'Default cannot be removed / unknown group')
+    assert(name ~= 'Default', 'The Default collision group cannot be removed')
+    known(self, name)
     self.bits[name], self.masks[name] = nil, nil
     for i, v in ipairs(self.names) do
         if v == name then

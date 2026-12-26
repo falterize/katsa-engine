@@ -1,6 +1,7 @@
 local ipairs = require('../../math.array').ipairs
 local pairs = require('../../math.array').pairs
 local Geometry = require('../../graphics.geometry.primitives')
+local Traceback = require('../../core.util.traceback')
 
 local OBJ = {}
 
@@ -12,28 +13,61 @@ local function words(s)
     return t
 end
 
+-- Errors name the line they are about (Models.decode adds the file).
+local lineNumber, lineText
+
+local function fail(message)
+    error(('line %d ("%s"): %s'):format(lineNumber, lineText, message), 0)
+end
+
 local function numberList(s)
     local t = {}
     for w in s:gmatch('%S+') do
-        t[#t + 1] = assert(tonumber(w), 'Invalid OBJ number')
+        t[#t + 1] = tonumber(w) or fail(('"%s" is not a number'):format(w))
     end
     return t
 end
 
-local function resolve(i, list)
-    i = assert(tonumber(i), 'Invalid OBJ index')
-    if i < 0 then
-        i = #list + i + 1
+local function resolve(i, list, kind)
+    local index = tonumber(i) or fail(('"%s" is not a %s index'):format(tostring(i), kind))
+    if index < 0 then
+        index = #list + index + 1
     end
-    return assert(list[i], 'OBJ index out of range')
+    return list[index]
+        or fail(
+            ('%s index %s is out of range (there are %d so far)'):format(kind, tostring(i), #list)
+        )
+end
+
+local function lines(text, path, each)
+    local number = 0
+    for line in (text .. '\n'):gmatch('([^\n]*)\n') do
+        number = number + 1
+        line = line:gsub('\r$', '')
+        lineNumber, lineText = number, line
+        local key, value = line:match('^%s*(%S+)%s+(.-)%s*$')
+        if key then
+            local ok, failure = pcall(each, key, value)
+            if not ok then
+                error(path == nil and failure or Traceback.prefix(path .. ' ', failure), 0)
+            end
+        end
+    end
+end
+
+local function read(path, kind)
+    local text, failure = katsa.filesystem.read(path)
+    if not text then
+        error(('Cannot read the %s file %s: %s'):format(kind, path, tostring(failure)), 0)
+    end
+    return text
 end
 
 local function materials(path, resources)
-    local text = assert(katsa.filesystem.read(path), 'Missing MTL: ' .. path)
+    local text = read(path, 'material (.mtl)')
     local dir = path:match('^(.*[/])') or ''
     local result, current = {}, nil
-    for line in text:gmatch('[^\r\n]+') do
-        local key, value = line:match('^%s*(%S+)%s+(.-)%s*$')
+    lines(text, path, function(key, value)
         if key == 'newmtl' then
             current = { color = { 1, 1, 1 }, transparency = 0 }
             result[value] = current
@@ -41,19 +75,21 @@ local function materials(path, resources)
             local c = numberList(value)
             current.color[1], current.color[2], current.color[3] = c[1], c[2], c[3]
         elseif current and key == 'd' then
-            current.transparency = 1 - assert(tonumber(value))
+            current.transparency = 1 - numberList(value)[1]
         elseif current and key == 'Tr' then
-            current.transparency = assert(tonumber(value))
+            current.transparency = numberList(value)[1]
         elseif current and key == 'map_Kd' then
-            assert(value:sub(1, 1) ~= '-', 'MTL texture options require conversion')
+            if value:sub(1, 1) == '-' then
+                fail('texture options (-o, -s, ...) are not read; bake them into the image')
+            end
             current.image = resources:image(dir .. value)
         end
-    end
+    end)
     return result
 end
 
 function OBJ.load(path, resources)
-    local text = assert(katsa.filesystem.read(path), 'Missing OBJ: ' .. path)
+    local text = read(path, 'model')
     local dir = path:match('^(.*[/])') or ''
     local positions, uvs, normals = {}, {}, {}
     local groups, group, mtl = {}, nil, {}
@@ -65,8 +101,7 @@ function OBJ.load(path, resources)
         groups[#groups + 1] = group
     end
     newGroup('default')
-    for line in text:gmatch('[^\r\n]+') do
-        local key, value = line:match('^%s*(%S+)%s+(.-)%s*$')
+    lines(text, nil, function(key, value)
         if key == 'v' then
             positions[#positions + 1] = numberList(value)
         elseif key == 'vt' then
@@ -83,16 +118,19 @@ function OBJ.load(path, resources)
             if #group.vertices > 0 then
                 newGroup(group.name)
             end
-            group.material = assert(mtl[value], 'Missing OBJ material: ' .. value)
+            group.material = mtl[value]
+                or fail(('material "%s" is not in the mtllib files read so far'):format(value))
         elseif key == 'f' then
             local face = words(value)
-            assert(#face >= 3, 'OBJ face requires at least 3 vertices')
+            if #face < 3 then
+                fail(('a face needs at least 3 vertices, this one has %d'):format(#face))
+            end
 
             local function vertex(token)
                 local p, t, n = token:match('^([^/]+)/?([^/]*)/?([^/]*)$')
-                local position = resolve(p, positions)
-                local uv = t ~= '' and resolve(t, uvs) or { 0, 0 }
-                local normal = n ~= '' and resolve(n, normals)
+                local position = resolve(p, positions, 'position')
+                local uv = t ~= '' and resolve(t, uvs, 'texture coordinate') or { 0, 0 }
+                local normal = n ~= '' and resolve(n, normals, 'normal')
                 return {
                     position[1],
                     position[2],
@@ -110,9 +148,9 @@ function OBJ.load(path, resources)
                 group.vertices[#group.vertices + 1] = vertex(face[i + 1])
             end
         elseif key == 'curv' or key == 'surf' then
-            error('OBJ curves/surfaces must be triangulated before import')
+            fail('curves and surfaces are not read; triangulate on export')
         end
-    end
+    end)
     local parts = {}
     for _, part in ipairs(groups) do
         if #part.vertices > 0 then
@@ -121,7 +159,9 @@ function OBJ.load(path, resources)
             parts[#parts + 1] = part
         end
     end
-    assert(#parts > 0, 'OBJ has no triangle geometry: ' .. path)
+    if #parts == 0 then
+        error('the file has no faces (f lines)', 0)
+    end
     return { parts = parts }
 end
 

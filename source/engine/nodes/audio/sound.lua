@@ -1,6 +1,7 @@
 local ipairs = require('../../math.array').ipairs
 local Node = require('../core.baseNode')
 local Routing = require('../../audio.effects.routing')
+local Describe = require('../../core.util.describe')
 
 local Sound = Node.define('Sound', 'Node3D')
 Sound.propertySchema = {
@@ -249,8 +250,12 @@ end
 -- Creates (or resumes) the voice: what play() does for a Sound that is not linked.
 function Sound:start()
     rawset(self, '_playing', true)
-    assert(not self.destroyed and not self._destroying, 'Sound requires a live node')
-    assert(self._audio, 'Sound must be created through World3D:create')
+    if not (not self.destroyed and not self._destroying) then
+        error(Describe.node(self) .. ': ' .. 'Sound requires a live node')
+    end
+    if not self._audio then
+        error(Describe.node(self) .. ': ' .. 'Sound must be created through World3D:create')
+    end
     if self.spatial then
         self:getWorldPosition()
     end
@@ -293,7 +298,9 @@ end
 -- audio track). The voice still goes through the node's volume, groups, effects, pitch and spatial
 -- settings. `channels` is 1 (positional when `spatial`) or 2; the queue lives until the node does.
 function Sound:openQueue(sampleRate, channels)
-    assert(self._audio, 'Sound must be created through World3D:create')
+    if not self._audio then
+        error(Describe.node(self) .. ': ' .. 'Sound must be created through World3D:create')
+    end
     self:closeQueue()
     self._live = { queue = katsa.audio.newQueueSource(sampleRate, channels) }
     return self._live.queue
@@ -311,7 +318,10 @@ end
 
 -- Appends `count` int16 frames (interleaved for stereo) to the live queue.
 function Sound:queue(pcm, count)
-    local live = assert(self._live, 'Sound has no live queue (call openQueue first)')
+    local live = assert(
+        self._live,
+        Describe.node(self) .. ': ' .. 'Sound has no live queue (call openQueue first)'
+    )
     live.queue:queue(pcm, count)
 end
 
@@ -407,7 +417,9 @@ function Sound:seek(seconds)
         link.time = seconds
         return self
     end
-    assert(self._voice and not self._voice.released, 'Sound must be loaded before seeking')
+    if not (self._voice and not self._voice.released) then
+        error(Describe.node(self) .. ': ' .. 'Sound must be loaded before seeking')
+    end
     assert(
         type(seconds) == 'number' and seconds >= 0 and seconds < math.huge,
         'Invalid playback time'

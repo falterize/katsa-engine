@@ -74,6 +74,24 @@ function Module.run(self)
         has(message, 'saves/../secret.json', '".."'),
         'A data path check quotes the path and the rule: ' .. message:match('^[^\n]*')
     )
+    local Models = require('source.engine.import.models')
+    local path = 'validation/tests/fixtures/models/broken/badIndex.obj'
+    message = failure(Models.decode, path, world.resources)
+    self:check(
+        has(
+            message,
+            'Cannot import model "' .. path .. '"',
+            'line 4 ("f 1 2 7")',
+            'position index 7'
+        ),
+        'A model that cannot be imported names the file, the line and the cause: '
+            .. message:match('^[^\n]*')
+    )
+    message = failure(Models.decode, 'assets/models/missing.fbx', world.resources)
+    self:check(
+        has(message, 'missing.fbx', 'unsupported format .fbx'),
+        'An unsupported model format names the file and the formats that are read'
+    )
     folder:destroy()
     message = failure(function()
         folder:addTag('x')

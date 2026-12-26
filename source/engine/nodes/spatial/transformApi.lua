@@ -7,6 +7,7 @@ local Validate = require('../../core.util.validate')
 local bodyOf = require('../../physics.bodyOf')
 local Parenting = require('../core.parenting')
 local Base = require('../core.baseNode')
+local Describe = require('../../core.util.describe')
 
 local function pose(node, matrix)
     local p, r, s = Affine.decompose(matrix)
@@ -64,7 +65,9 @@ function TransformApi.install(Node3D)
     -- Sets the local transform from a table with any of position, rotation (Euler degrees) and
     -- scale; missing fields keep their value.
     function Node3D:setLocalTransform(transform)
-        assert(not self.destroyed and not self._destroying, 'Transform requires a live node')
+        if not (not self.destroyed and not self._destroying) then
+            error(Describe.node(self) .. ': ' .. 'Transform requires a live node')
+        end
         local target = {
             position = transform.position or self.spatialPosition or self.position,
             rotation = transform.rotation or self.rotation,

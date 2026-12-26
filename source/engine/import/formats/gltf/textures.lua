@@ -8,16 +8,33 @@ function Textures.create(document, binary, path, resources)
     local directory = path:match('^(.*[/])') or ''
 
     local function texture(index)
-        local definition = assert(document.textures[index + 1], 'Missing GLB texture')
+        local definition = document.textures and document.textures[index + 1]
+        if not definition then
+            error(('texture %d does not exist'):format(index), 0)
+        end
         local source = definition.source
         local image = images[index]
         if not image then
-            local sourceImage = assert(document.images[source + 1], 'Missing GLB image')
+            local sourceImage = source and document.images and document.images[source + 1]
+            if not sourceImage then
+                error(('texture %d: image %s does not exist'):format(index, tostring(source)), 0)
+            end
             if sourceImage.bufferView then
-                assert(
-                    sourceImage.mimeType == 'image/png' or sourceImage.mimeType == 'image/jpeg',
-                    'GLB texture must be PNG or JPEG'
-                )
+                if
+                    not (
+                        sourceImage.mimeType == 'image/png'
+                        or sourceImage.mimeType == 'image/jpeg'
+                    )
+                then
+                    error(
+                        ('image %d ("%s") is %s; embedded images must be PNG or JPEG'):format(
+                            source,
+                            tostring(sourceImage.name),
+                            tostring(sourceImage.mimeType)
+                        ),
+                        0
+                    )
+                end
                 local view = document.bufferViews[sourceImage.bufferView + 1]
                 local bytes =
                     binary:sub((view.byteOffset or 0) + 1, (view.byteOffset or 0) + view.byteLength)
@@ -34,10 +51,15 @@ function Textures.create(document, binary, path, resources)
                 )
                 file:release()
             else
-                assert(
-                    sourceImage.uri and not sourceImage.uri:match('^data:'),
-                    'Embedded data URI images require conversion to GLB bufferViews'
-                )
+                if not sourceImage.uri or sourceImage.uri:match('^data:') then
+                    error(
+                        ('image %d ("%s") is a data URI; export a .glb (images in bufferViews) or separate image files'):format(
+                            source,
+                            tostring(sourceImage.name)
+                        ),
+                        0
+                    )
+                end
                 image = resources:image(Uri.path(directory, sourceImage.uri))
             end
             local sampler = definition.sampler and document.samplers[definition.sampler + 1] or {}

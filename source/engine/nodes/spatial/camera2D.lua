@@ -1,5 +1,6 @@
 local Node = require('../core.baseNode')
 local Spatial = require('./node2D')
+local Describe = require('../../core.util.describe')
 
 local Camera2D = Node.define('Camera2D', 'Node2D')
 Camera2D.propertySchema = {
@@ -41,7 +42,14 @@ function Camera2D:updateFollow()
     if not target or target.destroyed then
         return
     end
-    assert(target._plane == self._plane, 'Camera2D target must belong to the same World2D')
+    if not (target._plane == self._plane) then
+        error(
+            ('%s: the target %s is in another World2D'):format(
+                Describe.node(self),
+                Describe.node(target)
+            )
+        )
+    end
     -- Follow the pose that is drawn: interpolated bodies show a blend of the last two solver
     -- steps, and a camera locked to the raw step pose would drift against them each frame.
     local x, y = require('source.engine.ui.spatial.plane').pose(target)
@@ -52,9 +60,30 @@ end
 -- Returns the pixels per world unit for a view of that height, from zoom and fov. Both must be
 -- finite and positive.
 function Camera2D:projectionScale(height)
-    assert(self.zoom > 0 and self.zoom < math.huge, 'Camera2D zoom must be finite and positive')
-    assert(self.fov > 0 and self.fov < 180, 'Camera2D fov must be between zero and 180 degrees')
-    assert(self.referenceHeight > 0, 'Camera2D referenceHeight must be positive')
+    if not (self.zoom > 0 and self.zoom < math.huge) then
+        error(
+            ('%s: zoom must be finite and positive, got %s'):format(
+                Describe.node(self),
+                tostring(self.zoom)
+            )
+        )
+    end
+    if not (self.fov > 0 and self.fov < 180) then
+        error(
+            ('%s: fov must be between 0 and 180 degrees, got %s'):format(
+                Describe.node(self),
+                tostring(self.fov)
+            )
+        )
+    end
+    if not (self.referenceHeight > 0) then
+        error(
+            ('%s: referenceHeight must be positive, got %s'):format(
+                Describe.node(self),
+                tostring(self.referenceHeight)
+            )
+        )
+    end
     return self.zoom
         * height
         / self.referenceHeight
@@ -69,7 +98,14 @@ end
 
 -- Sets fov so the camera has this focal length in pixels at the reference height.
 function Camera2D:setFocalLength(value)
-    assert(value > 0 and value < math.huge, 'Camera2D focal length must be finite and positive')
+    if not (value > 0 and value < math.huge) then
+        error(
+            ('%s: the focal length must be finite and positive, got %s'):format(
+                Describe.node(self),
+                Describe.value(value)
+            )
+        )
+    end
     self.fov = math.deg(2 * math.atan(self.referenceHeight / (2 * value)))
 end
 

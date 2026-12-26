@@ -5,6 +5,7 @@ local pairs = require('../../math.array').pairs
 local Node = require('../core.baseNode')
 local bodyOf = require('../../physics.bodyOf')
 local Pose = require('../../animation.skeleton.pose')
+local Describe = require('../../core.util.describe')
 
 local Animator = Node.define('Animator', 'Node')
 Animator.propertySchema =
@@ -60,7 +61,9 @@ function Animator:fitClip(clip, settings)
     local model = self.model
     local foreign = false
     for _, channel in ipairs(clip.channels) do
-        assert(channel.node, 'Animation channel has no target node')
+        if not channel.node then
+            error(Describe.node(self) .. ': ' .. 'Animation channel has no target node')
+        end
         if model.nodes[channel.node.index] ~= channel.node then
             foreign = true
             break
@@ -70,7 +73,9 @@ function Animator:fitClip(clip, settings)
         return clip
     end
     local options = settings and settings.retarget or {}
-    assert(options ~= false, 'Animation ' .. tostring(clip.name) .. ' targets another skeleton')
+    if not (options ~= false) then
+        error('Animation ' .. tostring(clip.name) .. ' targets another skeleton')
+    end
     self._retargeted = self._retargeted or setmetatable({}, { __mode = 'k' })
     local byClip = self._retargeted[clip] or {}
     self._retargeted[clip] = byClip
@@ -79,7 +84,9 @@ function Animator:fitClip(clip, settings)
     if not cached then
         local result, message =
             require('source.engine.animation.clips.retarget').clip(clip, model, options)
-        assert(result, 'Animation ' .. tostring(clip.name) .. ': ' .. tostring(message))
+        if not result then
+            error('Animation ' .. tostring(clip.name) .. ': ' .. tostring(message))
+        end
         cached = result
         byClip[key] = cached
     end
@@ -102,11 +109,15 @@ function Animator:load(identifier, settings)
     elseif Array.is(identifier) then
         clip = identifier
     end
-    assert(clip, 'Unknown animation: ' .. tostring(identifier))
+    if not clip then
+        error('Unknown animation: ' .. tostring(identifier))
+    end
     clip = self:fitClip(clip, settings)
     clip._lookup = clip._lookup or {}
     for _, channel in ipairs(clip.channels) do
-        assert(channel.node, 'Animation channel has no target node')
+        if not channel.node then
+            error(Describe.node(self) .. ': ' .. 'Animation channel has no target node')
+        end
         clip._lookup[channel.node] = clip._lookup[channel.node] or {}
         clip._lookup[channel.node][channel.target] = channel
     end
@@ -173,7 +184,14 @@ end
 -- Skeleton modifiers (see the `ik` plugin) run after animation sampling and before the pose
 -- matrices are rebuilt, ordered by `priority` (lower first), and edit the freshly sampled pose.
 function Animator:addModifier(modifier)
-    assert(type(modifier.process) == 'function', 'A modifier needs a process(animator, dt) method')
+    if not (type(modifier.process) == 'function') then
+        error(
+            ('%s: a modifier needs a process(animator, dt) method, got %s'):format(
+                Describe.node(self),
+                Describe.value(modifier)
+            )
+        )
+    end
     if modifier.animator and modifier.animator ~= self then
         modifier.animator:removeModifier(modifier)
     end
@@ -205,7 +223,14 @@ end
 -- Controllers (see animation/tree) run before the tracks advance, so the weights and speeds they
 -- set apply to the same pose evaluation. A controller needs update(dt).
 function Animator:addController(controller)
-    assert(type(controller.update) == 'function', 'A controller needs an update(dt) method')
+    if not (type(controller.update) == 'function') then
+        error(
+            ('%s: a controller needs an update(dt) method, got %s'):format(
+                Describe.node(self),
+                Describe.value(controller)
+            )
+        )
+    end
     for _, existing in ipairs(self.controllers) do
         if existing == controller then
             return controller
@@ -286,7 +311,14 @@ function Animator:update(dt)
     for _, track in ipairs(self.tracks) do
         track:advance(dt)
     end
-    assert(self.poseRate > 0 and self.poseRate <= 240, 'Animator.poseRate must be within 1..240')
+    if not (self.poseRate > 0 and self.poseRate <= 240) then
+        error(
+            ('%s: poseRate must be within 1..240, got %s'):format(
+                Describe.node(self),
+                tostring(self.poseRate)
+            )
+        )
+    end
     local interval = 1 / self.poseRate
     -- poseRate budgets pose evaluations per second of wall-clock time. Gating on scaled
     -- simulation time would pose only every 1/(poseRate * timeScale) frames, so a slowed
@@ -493,7 +525,13 @@ function Animator:applyRootMotion(track)
             local root = self.model.root
             local parent = root
             while parent do
-                assert(not bodyOf(parent), 'Root motion with physics requires rootMotionHandler')
+                if not (not bodyOf(parent)) then
+                    error(
+                        Describe.node(self)
+                            .. ': '
+                            .. 'Root motion with physics requires rootMotionHandler'
+                    )
+                end
                 parent = parent.parent
             end
             local matrix =

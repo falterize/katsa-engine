@@ -1,6 +1,7 @@
 local Node = require('../core.baseNode')
 local M = require('../../math.math3d')
 local Signals = require('../core.signals')
+local Describe = require('../../core.util.describe')
 
 local Class = Node.define('Button3D', 'Node')
 Signals.declare(Class, { 'press', 'release', 'click', 'cancel' })
@@ -37,7 +38,9 @@ end
 
 -- Sets the adornee: the Node3D the button is attached to instead of its parent; nil clears it.
 function Class:setAdornee(node)
-    assert(node == nil or node:isA('Node3D'), 'Button3D Adornee must be a Node3D')
+    if not (node == nil or node:isA('Node3D')) then
+        error(Describe.node(self) .. ': ' .. 'Button3D Adornee must be a Node3D')
+    end
     return require('source.engine.world.rendering.surfaces.support').set(self, node)
 end
 

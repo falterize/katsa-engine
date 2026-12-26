@@ -37,10 +37,15 @@ end
 -- Per-corner deltas of one primitive. `corners[i]` is the accessor index of the i-th triangle
 -- corner, so the arrays line up with the non-indexed vertex list.
 function MorphTargets.read(accessor, primitive, corners, shared)
-    assert(
-        #primitive.targets == shared.count,
-        'Every primitive of a GLB mesh needs the same number of morph targets'
-    )
+    if #primitive.targets ~= shared.count then
+        error(
+            ('a primitive has %d morph targets but the mesh has %d; every primitive needs the same number'):format(
+                #primitive.targets,
+                shared.count
+            ),
+            0
+        )
+    end
     local data = { positions = {}, normals = {}, corners = #corners }
     for t, target in ipairs(primitive.targets) do
         data.positions[t] = expand(target.POSITION and accessor(target.POSITION), corners)

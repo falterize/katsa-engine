@@ -5,6 +5,7 @@ local Node = require('../core.baseNode')
 local Sequence = require('../../animation.clips.sequence')
 local Tint = require('../../components.rendering.tint')
 local Signals = require('../core.signals')
+local Describe = require('../../core.util.describe')
 
 local Ramp = Node.define('Ramp', 'Node')
 Signals.declare(Ramp, { 'started', 'completed', 'stopped', 'resumed' })
@@ -191,9 +192,13 @@ function Ramp:apply(time)
         return
     end
     time = self:evaluate(time)
-    assert(type(time) == 'number', 'Properties Ramp.points must describe scalar progress')
+    if not (type(time) == 'number') then
+        error(Describe.node(self) .. ': ' .. 'Properties Ramp.points must describe scalar progress')
+    end
     local target = self.adornee or self.parent
-    assert(target and not target.destroyed, 'Ramp requires a live Parent or Adornee')
+    if not (target and not target.destroyed) then
+        error(Describe.node(self) .. ': ' .. 'Ramp requires a live Parent or Adornee')
+    end
     for key, goal in pairs(self.goals) do
         if not self.bindings[key] then
             self._staticStarts = self._staticStarts or {}
@@ -247,8 +252,20 @@ end
 -- Starts playing an Animated ramp from its first point; Static and lifetime ramps are not played.
 -- Returns the ramp.
 function Ramp:play()
-    assert(self.mode == 'Animated', 'Only Animated Ramp has playback; Static uses apply/evaluate')
-    assert(not self:isLifetime(), 'Lifetime Ramp is sampled by particle age; use Static mode')
+    if not (self.mode == 'Animated') then
+        error(
+            Describe.node(self)
+                .. ': '
+                .. 'Only Animated Ramp has playback; Static uses apply/evaluate'
+        )
+    end
+    if not (not self:isLifetime()) then
+        error(
+            Describe.node(self)
+                .. ': '
+                .. 'Lifetime Ramp is sampled by particle age; use Static mode'
+        )
+    end
     local target = self.adornee or self.parent
     if not self:isSpatialGradient() then
         require('source.engine.animation.ramp.rampGoals').ensureTarget(self)
