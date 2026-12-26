@@ -1,3 +1,4 @@
+local Describe = require('../../core.util.describe')
 local Flipbook = {}
 Flipbook.__index = Flipbook
 
@@ -23,7 +24,9 @@ function Flipbook:pause()
 end
 
 function Flipbook:update(dt)
-    assert(dt >= 0 and dt < math.huge, 'Invalid flipbook delta')
+    if not (dt >= 0 and dt < math.huge) then
+        error('Invalid flipbook delta, got ' .. Describe.value(dt))
+    end
     if not self.playing or not self.name or self.target.destroyed then
         return
     end

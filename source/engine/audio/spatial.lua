@@ -1,4 +1,5 @@
 local ipairs = require('../math.array').ipairs
+local Describe = require('../core.util.describe')
 -- Install one cohesive responsibility on the public class.
 local Validation = require('./validation')
 local modes, unit = Validation.modes, Validation.unit
@@ -10,7 +11,9 @@ function Spatial.install(Audio)
             return
         end
         unit(v.volume, 'Voice volume')
-        assert(type(v.pitch) == 'number' and v.pitch > 0 and v.pitch <= 8, 'Invalid voice pitch')
+        if not (type(v.pitch) == 'number' and v.pitch > 0 and v.pitch <= 8) then
+            error('Invalid voice pitch, got ' .. Describe.value(v.pitch))
+        end
         assert(
             modes[v.rolloff]
                 and v.minDistance >= 0

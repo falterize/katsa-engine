@@ -1,3 +1,4 @@
+local Describe = require('../../../core.util.describe')
 -- Blend2D: clips laid out on a plane (for example strafe and walk directions over `x`, `y`).
 -- Interpolated (default): the points are triangulated (Delaunay) and the three clips of the
 -- triangle around the sample share the weight by barycentric coordinates; outside the hull the
@@ -13,7 +14,9 @@ Blend2D.__index = Blend2D
 
 -- definition: { x = 'dirX', y = 'dirY', points = { { 0, 1, node }, { 1, 0, node } }, sync = true }
 function Blend2D.new(definition, build)
-    assert(type(definition.points) == 'table' and #definition.points >= 1, 'Blend2D needs points')
+    if not (type(definition.points) == 'table' and #definition.points >= 1) then
+        error('Blend2D needs points, got ' .. Describe.value(definition.points))
+    end
     local points = {}
     for i, point in ipairs(definition.points) do
         points[i] = { x = point[1], y = point[2], node = build(point[3]) }

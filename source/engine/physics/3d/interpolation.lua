@@ -1,11 +1,14 @@
 local ipairs = require('../../math.array').ipairs
+local Describe = require('../../core.util.describe')
 -- Render-only snapshots; authoritative node transforms and solver queries stay exact.
 local Math = require('../../math.math3d')
 local Interpolation = {}
 
 function Interpolation.install(Body3D, O, Physics)
     function Physics:setInterpolation(enabled)
-        assert(type(enabled) == 'boolean', 'Interpolation must be boolean')
+        if not (type(enabled) == 'boolean') then
+            error('Interpolation must be boolean, got ' .. Describe.value(enabled))
+        end
         self.interpolate = enabled
         self._interpolationMode = enabled
         for _, body in ipairs(self.bodies) do

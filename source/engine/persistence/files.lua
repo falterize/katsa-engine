@@ -144,7 +144,9 @@ end
 function Files:open(relative, mode)
     local ok, file = pcall(function()
         mode = mode or 'r'
-        assert(mode == 'r' or mode == 'w' or mode == 'a', 'Use r, w or a file mode')
+        if not (mode == 'r' or mode == 'w' or mode == 'a') then
+            error('Use r, w or a file mode, got ' .. Describe.value(mode))
+        end
         local path = self:path(relative)
         if mode == 'r' then
             path = assert(self:readPath(relative), 'Data file does not exist')

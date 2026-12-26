@@ -2,6 +2,7 @@ local Array = require('../../math.array')
 local SkinGeometry = require('../../import.formats.gltf.skinGeometry')
 local Skinning = require('./skinning')
 local Policy = require('../../nodes.core.propertyPolicy')
+local Describe = require('../../core.util.describe')
 
 local Limits = {}
 local drawKeys = { 'layerGroup', 'shadowGroup', 'layers', 'shadowLayers', 'zIndex' }
@@ -50,7 +51,9 @@ local function vertices(state, count)
         for j = 1, math.min(count, influences) do
             total = total + weights[j].weight
         end
-        assert(total > 0, 'Skinned vertex must have a positive bone weight')
+        if not (total > 0) then
+            error('Skinned vertex must have a positive bone weight, got ' .. Describe.value(total))
+        end
         for j = 1, influences do
             local offset = j > 4 and 4 or 0
             vertex[8 + j + offset] = weights[j].joint or 0

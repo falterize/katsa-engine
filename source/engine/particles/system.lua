@@ -4,6 +4,7 @@ local pairs = require('../math.array').pairs
 local Sim = require('./simulation')
 local V = require('../core.util.validate')
 local Brightness = require('../components.rendering.brightness')
+local Describe = require('../core.util.describe')
 
 local Settings = require('./settings')
 
@@ -117,7 +118,9 @@ function S:validate(e)
     V.number(e.spread, 'ParticleEmitter3D.spread', 0, 180)
     for _, key in ipairs({ 'lifetime', 'speed', 'startSize', 'startRotation', 'angularSpeed' }) do
         V.vector(e[key], 'ParticleEmitter3D.' .. key, 2)
-        assert(e[key][2] >= e[key][1], key .. ' range must be ordered')
+        if not (e[key][2] >= e[key][1]) then
+            error(key .. ' range must be ordered')
+        end
     end
     assert(
         e.lifetime[1] > 0 and e.startSize[1] >= 0 and e.speed[1] >= 0,
@@ -162,7 +165,9 @@ function S:validate(e)
                 valid = true
             end
         end
-        assert(valid, 'Invalid particle ' .. key)
+        if not valid then
+            error('Invalid particle ' .. key)
+        end
     end
     snapshot = snapshot or {}
     e._configSnapshot = snapshot
@@ -187,7 +192,9 @@ function S:emit(e, count)
         return 0
     end
     V.number(count, 'emit(count)', 0, 1000000)
-    assert(count % 1 == 0, 'emit(count) requires an integer')
+    if not (count % 1 == 0) then
+        error('emit(count) requires an integer, got ' .. Describe.value(count))
+    end
     self:validate(e)
     local total = 0
     for _, item in ipairs(self.emitters) do

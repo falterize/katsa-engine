@@ -3,6 +3,7 @@ local Array = require('../../math.array')
 local Paths = require('../../scenes.package.paths')
 local ipairs = require('../../math.array').ipairs
 local pairs = require('../../math.array').pairs
+local Describe = require('../../core.util.describe')
 -- Reference-counted immutable assets shared by explicit scene scopes.
 local missingImage = 'assets/textures/engine/fallback/missing.png'
 -- The plain-fill texture every object without an image is tinted through; it has no file, the
@@ -208,7 +209,9 @@ end
 -- Names an image of this scene: `resources:define('stone', { path = 'shared://x.png', filter =
 -- 'nearest' })` (or just the path). Later `colorMap = 'stone'` and `resources:image('stone')` find it.
 function Resources:define(name, entry)
-    assert(type(name) == 'string' and name ~= '', 'Resource name must be a non-empty string')
+    if not (type(name) == 'string' and name ~= '') then
+        error('Resource name must be a non-empty string, got ' .. Describe.value(name))
+    end
     self.manifest[name] = type(entry) == 'string' and { path = entry } or entry
     return self
 end
@@ -313,7 +316,9 @@ end
 function Resources:preload(items)
     local result = {}
     for i, item in ipairs(items) do
-        assert(Array.is(item), 'Preload requires typed entries')
+        if not (Array.is(item)) then
+            error('Preload requires typed entries, got ' .. Describe.value(item))
+        end
         if item.kind == 'image' then
             result[i] = self:imageVariant(item.path, item.pixel)
         elseif item.kind == 'model' or item.kind == 'animation' then
@@ -321,7 +326,9 @@ function Resources:preload(items)
         elseif item.kind == 'sound' then
             local path = self:canonical(item.path)
             result[i] = self:cached('sound', path .. '|flat', function(owner)
-                assert(katsa.filesystem.getInfo(path), 'Missing sound: ' .. path)
+                if not (katsa.filesystem.getInfo(path)) then
+                    error('Missing sound: ' .. path)
+                end
                 return { owner:own(katsa.audio.newSource(path, 'static')) }
             end)
         else

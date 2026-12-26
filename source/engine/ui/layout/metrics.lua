@@ -1,3 +1,4 @@
+local Describe = require('../../core.util.describe')
 -- UI layout walks mixed node classes: traced code never pays off here (see changelog).
 jit.off(true, true)
 
@@ -8,9 +9,13 @@ local Layout = {}
 
 function Layout.resolve(value, w, h, mode)
     value = readValue(value)
-    assert(#value == 4, 'UDim2 requires {scaleX, offsetX, scaleY, offsetY}')
+    if not (#value == 4) then
+        error('UDim2 requires {scaleX, offsetX, scaleY, offsetY}, got ' .. #value .. ' items')
+    end
     mode = mode or 'XY'
-    assert(mode == 'XY' or mode == 'XX' or mode == 'YY', 'relativeTo must be XY, XX or YY')
+    if not (mode == 'XY' or mode == 'XX' or mode == 'YY') then
+        error('relativeTo must be XY, XX or YY, got ' .. Describe.value(mode))
+    end
     local sx, sy = mode == 'YY' and h or w, mode == 'XX' and w or h
     for i = 1, 4 do
         local component = value[i]

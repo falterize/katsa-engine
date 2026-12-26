@@ -6,12 +6,15 @@ local Validate = require('../../core.util.validate')
 local Brightness = require('../../components.rendering.brightness')
 local Tint = require('../../components.rendering.tint')
 local RenderRange = require('../../components.rendering.renderRange')
+local Describe = require('../../core.util.describe')
 
 local BillboardUI = Node.getClass('BillboardUI')
 BillboardUI.__index = BillboardUI
 
 function BillboardUI.new(world, settings)
-    assert(settings.name, 'BillboardUI needs a name')
+    if not settings.name then
+        error('BillboardUI needs a name, got ' .. Describe.value(settings.name))
+    end
     local class = settings._registeredClass
     local surface = settings.className == 'SurfaceUI'
     while class do
@@ -53,7 +56,9 @@ function BillboardUI.new(world, settings)
             { _world = world },
             adornee
         )
-        assert(ok, reason)
+        if not ok then
+            error(reason)
+        end
     end
     rawset(settings, 'adornee', nil)
     if settings.scale then

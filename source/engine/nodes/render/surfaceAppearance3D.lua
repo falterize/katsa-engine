@@ -1,6 +1,7 @@
 local ipairs = require('../../math.array').ipairs
 local Node = require('../core.baseNode')
 local Tint = require('../../components.rendering.tint')
+local Describe = require('../../core.util.describe')
 
 local C = Node.define('SurfaceAppearance3D', 'Node')
 C.propertySchema = {
@@ -55,7 +56,9 @@ function C.initialize(self)
 end
 
 function C.mount(world, properties, parent)
-    assert(parent and parent:isA('Mesh3D'), 'SurfaceAppearance3D belongs directly to Mesh3D')
+    if not (parent and parent:isA('Mesh3D')) then
+        error('SurfaceAppearance3D belongs directly to Mesh3D, got ' .. Describe.value(parent))
+    end
     local node = Node.new('SurfaceAppearance3D', properties, parent)
     node._world = world
     return node

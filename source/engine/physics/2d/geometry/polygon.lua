@@ -1,7 +1,10 @@
+local Describe = require('../../../core.util.describe')
 local Polygon = {}
 
 function Polygon.flatten(values)
-    assert(type(values) == 'table', 'Expected a table of 2D points')
+    if not (type(values) == 'table') then
+        error('Expected a table of 2D points, got ' .. Describe.value(values))
+    end
     local result = {}
     if type(values[1]) == 'table' or type(values[1]) == 'userdata' then
         for _, point in ipairs(values) do
@@ -12,7 +15,9 @@ function Polygon.flatten(values)
             result[i] = values[i]
         end
     end
-    assert(#result >= 6 and #result % 2 == 0, 'A polygon requires at least three 2D points')
+    if not (#result >= 6 and #result % 2 == 0) then
+        error('A polygon requires at least three 2D points, got ' .. #result .. ' items')
+    end
     for _, value in ipairs(result) do
         assert(
             type(value) == 'number' and value == value and math.abs(value) < math.huge,
@@ -37,7 +42,9 @@ function Polygon.parts(values)
             sign = current
         end
     end
-    assert(sign ~= 0, 'Polygon points are collinear')
+    if not (sign ~= 0) then
+        error('Polygon points are collinear, got ' .. Describe.value(sign))
+    end
     if convex and #flat <= 16 then
         return { flat }
     end

@@ -1,6 +1,7 @@
 local ipairs = require('../../math.array').ipairs
 local Batches = require('../pipeline.batches')
 local Types = require('./sourceTypes')
+local Describe = require('../../core.util.describe')
 local kind, faces, pointDirections = Types.kind, Types.faces, Types.pointDirections
 local ShadowDepthPass = {}
 
@@ -56,7 +57,12 @@ function ShadowDepthPass.install(Shadows)
         local shader = object._resolvedMaterial and object._resolvedMaterial.shadowShader
             or opaque and self.opaqueShader
             or self.shader
-        assert(shader, 'A world material must provide a shadow vertex shader')
+        if not shader then
+            error(
+                'A world material must provide a shadow vertex shader, got '
+                    .. Describe.value(shader)
+            )
+        end
         katsa.graphics.setShader(shader)
         require('source.engine.animation.skeleton.skinning').bind(shader, object)
         shader:send('viewProjection', 'row', self.currentMatrix)
@@ -90,7 +96,11 @@ function ShadowDepthPass.install(Shadows)
         local shader = self:bind(object)
         local mesh
         if object.geometry.eightWeights then
-            assert(count == 1, 'Extended skins require individual shadow draws')
+            if not (count == 1) then
+                error(
+                    'Extended skins require individual shadow draws, got ' .. Describe.value(count)
+                )
+            end
             shader:send('instanced', false)
             shader:send('model', 'row', object.combined or object.matrix)
             mesh = object.geometry.mesh

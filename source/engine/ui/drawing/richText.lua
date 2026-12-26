@@ -1,4 +1,5 @@
 local pairs = require('../../math.array').pairs
+local Describe = require('../../core.util.describe')
 -- Deliberately bounded markup subset; never evaluates code or external fonts.
 local Rich = {}
 
@@ -16,7 +17,9 @@ function Rich.parse(text, enabled)
     if not enabled then
         return { { text = text } }
     end
-    assert(#text <= 65536, 'RichText exceeds the 64 KiB label limit')
+    if not (#text <= 65536) then
+        error('RichText exceeds the 64 KiB label limit, got ' .. #text .. ' items')
+    end
     local result, stack = {}, { {} }
 
     local function append(value)
@@ -42,13 +45,14 @@ function Rich.parse(text, enabled)
             append('\n')
         elseif name == 'b' or name == 'i' or name == 'u' or name == 's' or name == 'font' then
             if tag:sub(1, 1) == '/' then
-                assert(
-                    #stack > 1 and stack[#stack].tag == name,
-                    'RichText closing tag mismatch: ' .. tag
-                )
+                if not (#stack > 1 and stack[#stack].tag == name) then
+                    error('RichText closing tag mismatch: ' .. tag)
+                end
                 table.remove(stack)
             else
-                assert(#stack < 33, 'RichText nesting exceeds 32 levels')
+                if not (#stack < 33) then
+                    error('RichText nesting exceeds 32 levels, got ' .. #stack .. ' items')
+                end
                 local state = {}
                 for k, v in pairs(stack[#stack]) do
                     state[k] = v
@@ -57,7 +61,9 @@ function Rich.parse(text, enabled)
                 if name == 'font' then
                     local hex = tag:match('color%s*=%s*["\']#(%x+)["\']')
                     if hex then
-                        assert(#hex == 6, 'RichText color must use #RRGGBB')
+                        if not (#hex == 6) then
+                            error('RichText color must use #RRGGBB, got ' .. #hex .. ' items')
+                        end
                         state.color = {
                             tonumber(hex:sub(1, 2), 16) / 255,
                             tonumber(hex:sub(3, 4), 16) / 255,
@@ -67,7 +73,9 @@ function Rich.parse(text, enabled)
                     local size = tag:match('size%s*=%s*["\'](%d+)["\']')
                     if size then
                         size = tonumber(size)
-                        assert(size >= 1 and size <= 200, 'RichText font size must be 1..200')
+                        if not (size >= 1 and size <= 200) then
+                            error('RichText font size must be 1..200, got ' .. Describe.value(size))
+                        end
                         state.size = size
                     end
                 else
@@ -80,7 +88,9 @@ function Rich.parse(text, enabled)
         end
         position = last + 1
     end
-    assert(#stack == 1, 'RichText contains unclosed tags')
+    if not (#stack == 1) then
+        error('RichText contains unclosed tags, got ' .. #stack .. ' items')
+    end
     return result
 end
 

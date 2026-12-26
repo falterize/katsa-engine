@@ -1,3 +1,4 @@
+local Describe = require('../core.util.describe')
 -- Fixed-size numeric values. Weak keys/owners avoid retaining detached values or nodes.
 local Managed = {}
 -- Counts every component write of every managed value; cheap change evidence for caches
@@ -67,7 +68,9 @@ function Managed.create(class, components, aliases, count, owned)
             if not (index and index % 1 == 0 and index >= 1 and index <= record.count) then
                 error('Invalid managed value component: ' .. tostring(key), 2)
             end
-            assert(finite(component), 'Components must be finite numbers')
+            if not (finite(component)) then
+                error('Components must be finite numbers, got ' .. Describe.value(component))
+            end
             if record.values[index] ~= component then
                 record.values[index] = component
                 record.revision = record.revision + 1

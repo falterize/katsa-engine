@@ -2,14 +2,19 @@ local Array = require('../../math.array')
 local M = require('../../math.math3d')
 local Geometry = require('./modelCollider')
 local Level = require('./collisionLevel')
+local Describe = require('../../core.util.describe')
 
 local PointCollider = {}
 
 function PointCollider.copy(points)
-    assert(Array.is(points), 'Expected a table of 3D points')
+    if not (Array.is(points)) then
+        error('Expected a table of 3D points, got ' .. Describe.value(points))
+    end
     local result = {}
     if type(points[1]) == 'number' then
-        assert(#points % 3 == 0, 'Flat 3D points require XYZ triples')
+        if not (#points % 3 == 0) then
+            error('Flat 3D points require XYZ triples, got ' .. #points .. ' items')
+        end
         for i = 1, #points, 3 do
             result[#result + 1] = { points[i], points[i + 1], points[i + 2] }
         end
@@ -18,7 +23,9 @@ function PointCollider.copy(points)
             result[#result + 1] = { point[1], point[2], point[3] }
         end
     end
-    assert(#result >= 3, 'A collider requires at least three 3D points')
+    if not (#result >= 3) then
+        error('A collider requires at least three 3D points, got ' .. #result .. ' items')
+    end
     for _, point in ipairs(result) do
         for i = 1, 3 do
             local value = point[i]
@@ -33,12 +40,16 @@ end
 
 function PointCollider.extract(source, body, options)
     options = options or {}
-    assert(body and body:isA('Body3D'), 'Mesh extraction requires a Body3D coordinate frame')
+    if not (body and body:isA('Body3D')) then
+        error('Mesh extraction requires a Body3D coordinate frame, got ' .. Describe.value(body))
+    end
     local collector = { geometrySource = source, size = options.scale or { 1, 1, 1 } }
     local parts = Geometry.collect(collector, body)
     local points, indices, seen = {}, {}, {}
     local epsilon = options.weldEpsilon or 0.000001
-    assert(epsilon > 0 and epsilon < math.huge, 'weldEpsilon must be finite and positive')
+    if not (epsilon > 0 and epsilon < math.huge) then
+        error('weldEpsilon must be finite and positive, got ' .. Describe.value(epsilon))
+    end
     local limit = options.maxTriangles or 4096
     for _, part in ipairs(parts) do
         for _, vertex in Array.ipairs(part.geometry.vertices) do
@@ -96,7 +107,9 @@ function PointCollider.build(node, body)
     -- An indexed Trimesh is already a mesh: hand its points and indices to the body as they are.
     -- (Unrolling it into a triangle soup and welding it again costs minutes on a height field.)
     if kind == 'trimesh' and node.indices then
-        assert(#node.indices % 3 == 0, 'Triangle indices require triples')
+        if not (#node.indices % 3 == 0) then
+            error('Triangle indices require triples, got ' .. #node.indices .. ' items')
+        end
         assert(
             #node.indices / 3 <= node.maxTriangles,
             'Collider geometry exceeds MaxTriangles; select a simpler source or raise the explicit limit'
@@ -121,7 +134,9 @@ function PointCollider.build(node, body)
     -- The other levels only need the hull of the points.
     local surface = kind == 'trimesh' or kind == 'multiple'
     if surface and node.indices then
-        assert(#node.indices % 3 == 0, 'Triangle indices require triples')
+        if not (#node.indices % 3 == 0) then
+            error('Triangle indices require triples, got ' .. #node.indices .. ' items')
+        end
         triangles = {}
         for i, index in Array.ipairs(node.indices) do
             assert(
@@ -132,10 +147,11 @@ function PointCollider.build(node, body)
         end
     end
     if surface then
-        assert(
-            #triangles >= 3 and #triangles % 3 == 0,
-            node.collisionLevel .. ' points require indexed triangles or a triangle-soup list'
-        )
+        if not (#triangles >= 3 and #triangles % 3 == 0) then
+            error(
+                node.collisionLevel .. ' points require indexed triangles or a triangle-soup list'
+            )
+        end
     else
         -- Geometry.build consumes a render-style triangle list; hull points may have
         -- any count. Padding with duplicates preserves the hull and bounding box.

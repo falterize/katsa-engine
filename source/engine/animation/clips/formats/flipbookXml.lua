@@ -1,4 +1,5 @@
 local Flipbook = require('../flipbook')
+local Describe = require('../../../core.util.describe')
 local FlipbookXml = {}
 local entities = { amp = '&', lt = '<', gt = '>', quot = '"', apos = "'" }
 local rootKeys = {
@@ -20,7 +21,9 @@ local function attributes(text, allowed)
         local key, quote, value, finish = text:sub(position)
             :match([[^%s*([%a_][%w_:%-]*)%s*=%s*(['"])(.-)%2()]])
         assert(key and allowed[key], 'Flipbook XML: unknown or malformed attribute')
-        assert(values[key] == nil, 'Flipbook XML: duplicate attribute ' .. key)
+        if not (values[key] == nil) then
+            error('Flipbook XML: duplicate attribute ' .. key)
+        end
         value = value:gsub('&([^;]+);', function(entity)
             return assert(entities[entity], 'Flipbook XML: unsupported entity ' .. entity)
         end)
@@ -31,10 +34,9 @@ end
 
 local function integer(value, name, minimum)
     local number = tonumber(value)
-    assert(
-        number and number >= minimum and number < math.huge and number % 1 == 0,
-        'Flipbook XML: invalid ' .. name
-    )
+    if not (number and number >= minimum and number < math.huge and number % 1 == 0) then
+        error('Flipbook XML: invalid ' .. name)
+    end
     return number
 end
 
@@ -42,24 +44,34 @@ local function boolean(value, default)
     if value == nil then
         return default
     end
-    assert(value == 'true' or value == 'false', 'Flipbook XML: expected true or false')
+    if not (value == 'true' or value == 'false') then
+        error('Flipbook XML: expected true or false, got ' .. Describe.value(value))
+    end
     return value == 'true'
 end
 
 -- A strict animation-manifest reader, not a general XML document evaluator.
 -- The narrow schema rejects unknown tags/attributes instead of ignoring typos.
 function FlipbookXml.parse(text)
-    assert(type(text) == 'string', 'Flipbook XML requires text')
+    if not (type(text) == 'string') then
+        error('Flipbook XML requires text, got ' .. Describe.value(text))
+    end
     text = text:gsub('^\239\187\191', ''):gsub('<!%-%-.-%-%->', ''):gsub('^%s*<%?xml.-%?>', '')
     assert(
         not text:find('<!', 1, true) and not text:find('<?', 1, true),
         'Flipbook XML: declarations other than the XML header are unsupported'
     )
     local header, body = text:match('^%s*<flipbook(%s.-)>(.*)</flipbook>%s*$')
-    assert(header, 'Flipbook XML: expected a flipbook root element')
+    if not header then
+        error('Flipbook XML: expected a flipbook root element, got ' .. Describe.value(header))
+    end
     local settings = attributes(header, rootKeys)
-    assert(settings.version == '1', 'Flipbook XML: expected version="1"')
-    assert(settings.image and settings.image:match('%S'), 'Flipbook XML: missing image path')
+    if not (settings.version == '1') then
+        error('Flipbook XML: expected version="1", got ' .. Describe.value(settings.version))
+    end
+    if not (settings.image and settings.image:match('%S')) then
+        error('Flipbook XML: missing image path, got ' .. Describe.value(settings.image))
+    end
     local columns, rows = integer(settings.columns, 'columns', 1), integer(settings.rows, 'rows', 1)
     local definition = {
         image = settings.image,
@@ -82,9 +94,13 @@ function FlipbookXml.parse(text)
             clip.name and clip.name:match('^[%a_][%w_%-]*$'),
             'Flipbook XML: invalid animation name'
         )
-        assert(not definition.clips[clip.name], 'Flipbook XML: duplicate animation ' .. clip.name)
+        if not not definition.clips[clip.name] then
+            error('Flipbook XML: duplicate animation ' .. clip.name)
+        end
         local fps = tonumber(clip.fps)
-        assert(fps and fps > 0 and fps < math.huge, 'Flipbook XML: fps must be finite and positive')
+        if not (fps and fps > 0 and fps < math.huge) then
+            error('Flipbook XML: fps must be finite and positive, got ' .. Describe.value(fps))
+        end
         local frames, cursor = {}, 1
         while frameText:sub(cursor):find('%S') do
             local a, b, frame = frameText:find('%s*<frame(%s.-)/>', cursor)
@@ -111,13 +127,17 @@ function FlipbookXml.read(resources, path)
     local text =
         assert(katsa.filesystem.read(canonical), 'Missing flipbook XML: ' .. tostring(path))
     local ok, definition = pcall(FlipbookXml.parse, text)
-    assert(ok, 'Invalid flipbook XML ' .. tostring(path) .. ': ' .. tostring(definition))
+    if not ok then
+        error('Invalid flipbook XML ' .. tostring(path) .. ': ' .. tostring(definition))
+    end
     return definition
 end
 
 function FlipbookXml.bind(resources, target, source)
     local path = target.xml
-    assert(type(path) == 'string' and path ~= '', 'XML image mode requires an xml path')
+    if not (type(path) == 'string' and path ~= '') then
+        error('XML image mode requires an xml path, got ' .. Describe.value(path))
+    end
     local binding = target._xmlBinding
     local changed = not binding or binding.resources ~= resources or binding.path ~= path
     local definition = changed and FlipbookXml.read(resources, path) or binding.definition

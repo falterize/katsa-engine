@@ -1,14 +1,19 @@
+local Describe = require('../../../core.util.describe')
 local FrameTimes = {}
 FrameTimes.__index = FrameTimes
 
 function FrameTimes.new(capacity)
     capacity = capacity or 12000
-    assert(capacity >= 1 and capacity % 1 == 0, 'Invalid frame sample capacity')
+    if not (capacity >= 1 and capacity % 1 == 0) then
+        error('Invalid frame sample capacity, got ' .. Describe.value(capacity))
+    end
     return setmetatable({ capacity = capacity, values = {}, head = 0, count = 0 }, FrameTimes)
 end
 
 function FrameTimes:add(seconds)
-    assert(type(seconds) == 'number' and seconds > 0 and seconds < math.huge, 'Invalid frame time')
+    if not (type(seconds) == 'number' and seconds > 0 and seconds < math.huge) then
+        error('Invalid frame time, got ' .. Describe.value(seconds))
+    end
     self.head = self.head % self.capacity + 1
     self.values[self.head] = seconds * 1000
     self.count = math.min(self.count + 1, self.capacity)

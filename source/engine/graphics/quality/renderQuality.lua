@@ -1,3 +1,4 @@
+local Describe = require('../../core.util.describe')
 -- Resolve physical resolution/MSAA before allocation, with explicit memory caps.
 local Quality = {}
 
@@ -20,7 +21,9 @@ function Quality.defaultPixels()
 end
 
 function Quality.resolve(width, height, density, samples, limits, maxPixels, maxBytes)
-    assert(density >= 0.5 and density <= 3, 'Renderer.renderDensity must be within 0.5..3')
+    if not (density >= 0.5 and density <= 3) then
+        error('Renderer.renderDensity must be within 0.5..3, got ' .. Describe.value(density))
+    end
     assert(
         samples >= 0 and samples <= 8 and samples == math.floor(samples),
         'Renderer.msaa must be an integer within 0..8'

@@ -1,4 +1,5 @@
 local Managed = require('./managedValue')
+local Describe = require('../core.util.describe')
 -- Two Scale/Offset pairs, compatible with existing four-number layout arrays.
 local U = {}
 local names = {
@@ -17,7 +18,9 @@ function U.new(sx, ox, sy, oy)
 end
 
 function U.fromArray(v)
-    assert(#v == 4, 'UDim2 requires four components')
+    if not (#v == 4) then
+        error('UDim2 requires four components, got ' .. #v .. ' items')
+    end
     return U.new(v[1], v[2], v[3], v[4])
 end
 
@@ -46,12 +49,16 @@ function U.__mul(a, b)
     if type(a) == 'number' then
         a, b = b, a
     end
-    assert(type(b) == 'number', 'UDim2 requires scalar multiplication')
+    if not (type(b) == 'number') then
+        error('UDim2 requires scalar multiplication, got ' .. Describe.value(b))
+    end
     return U.new(a[1] * b, a[2] * b, a[3] * b, a[4] * b)
 end
 
 function U.__div(a, b)
-    assert(type(b) == 'number' and b ~= 0, 'Invalid divisor')
+    if not (type(b) == 'number' and b ~= 0) then
+        error('Invalid divisor, got ' .. Describe.value(b))
+    end
     return a * (1 / b)
 end
 

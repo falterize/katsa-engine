@@ -1,3 +1,4 @@
+local Describe = require('../../core.util.describe')
 -- Builds a graph definition (the table `AnimationTree.new` takes) from AnimationGraphNode and
 -- AnimationTransition nodes, so a graph can be authored and edited as nodes in the Workspace.
 -- Inputs are the child nodes in order (their roles depend on the parent's `type`):
@@ -68,7 +69,12 @@ local function stateMachine(node)
     local states, transitions = {}, {}
     for _, child in ipairs(node.children) do
         if isGraphNode(child) then
-            assert(child.name ~= '', 'A state of a StateMachine node needs a name')
+            if not (child.name ~= '') then
+                error(
+                    'A state of a StateMachine node needs a name, got '
+                        .. Describe.value(child.name)
+                )
+            end
             states[child.name] = build(child)
         elseif child.isA and child:isA('AnimationTransition') then
             local transition = {
@@ -100,7 +106,9 @@ end
 function build(node)
     local kind = node.type
     if kind == 'Animation' then
-        assert(node.clip ~= '', 'Animation node ' .. node.name .. ' needs a clip')
+        if not (node.clip ~= '') then
+            error('Animation node ' .. node.name .. ' needs a clip')
+        end
         return common(node, {
             clip = node.clip,
             speed = node.speed,
@@ -118,15 +126,16 @@ function build(node)
     local definition = common(node, { type = kind })
     local roles = ROLES[kind]
     if roles then
-        assert(
-            #children >= #roles,
-            ('%s node %s needs %d input nodes'):format(kind, node.name, #roles)
-        )
+        if not (#children >= #roles) then
+            error(('%s node %s needs %d input nodes'):format(kind, node.name, #roles))
+        end
         for i, role in ipairs(roles) do
             definition[role] = build(children[i])
         end
     elseif kind == 'Transition' or kind == 'Blend1D' or kind == 'Blend2D' then
-        assert(#children >= 1, kind .. ' node ' .. node.name .. ' needs input nodes')
+        if not (#children >= 1) then
+            error(kind .. ' node ' .. node.name .. ' needs input nodes')
+        end
     end
     if
         kind == 'Blend'
@@ -175,7 +184,9 @@ end
 
 -- The definition of the graph below `node` (an AnimationGraphNode).
 function FromNodes.build(node)
-    assert(isGraphNode(node), 'FromNodes.build needs an AnimationGraphNode')
+    if not (isGraphNode(node)) then
+        error('FromNodes.build needs an AnimationGraphNode, got ' .. Describe.value(node))
+    end
     return build(node)
 end
 

@@ -59,7 +59,9 @@ function Shapes.create(descriptor, factor)
         )
     elseif kind == 'Polygon' then
         local vertices = points(descriptor.vertices, factor, x, y, angle, matrix)
-        assert(#vertices >= 6 and #vertices <= 16, 'Box2D polygons require 3 to 8 convex vertices')
+        if not (#vertices >= 6 and #vertices <= 16) then
+            error('Box2D polygons require 3 to 8 convex vertices, got ' .. #vertices .. ' items')
+        end
         local shape = katsa.physics.newPolygonShape(unpack(vertices))
         assert(shape:validate(), 'Polygon2D must be convex and nondegenerate')
         return shape

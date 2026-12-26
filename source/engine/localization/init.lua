@@ -1,3 +1,4 @@
+local Describe = require('../core.util.describe')
 -- Localization: string tables per language, a current locale, fallback, plurals and `{name}`
 -- parameters.
 --
@@ -61,7 +62,9 @@ end
 
 -- Adds (or replaces) the strings of a locale. `meta` is free data such as { name = ..., font = ... }.
 function Localization:addStrings(locale, strings, meta)
-    assert(type(locale) == 'string' and locale ~= '', 'A locale needs a code such as en or ru')
+    if not (type(locale) == 'string' and locale ~= '') then
+        error('A locale needs a code such as en or ru, got ' .. Describe.value(locale))
+    end
     self.tables[locale] = flatten(strings, nil, {})
     self.meta[locale] = meta or self.meta[locale] or {}
     self.revision = self.revision + 1

@@ -134,7 +134,9 @@ function Tween:apply(time)
 end
 
 function Tween:update(dt)
-    assert(dt >= 0 and dt < math.huge, 'Invalid Tween delta')
+    if not (dt >= 0 and dt < math.huge) then
+        error('Invalid Tween delta, got ' .. Describe.value(dt))
+    end
     local duration = self.options.playbackTime or 1
     local cycleLength = duration * (self.options.reverses and 2 or 1)
         + (self.options.reverses and (self.options.reverseDelay or 0) or 0)

@@ -1,3 +1,4 @@
+local Describe = require('../../core.util.describe')
 -- Bone3D: a skeleton bone of an instantiated model, as a node.
 --
 --   bone.transform = CFrame.angles(0, math.rad(30), 0)   -- turn the bone 30 degrees (Roblox style)
@@ -42,7 +43,9 @@ local function getTransform(bone)
 end
 
 local function setTransform(bone, frame)
-    assert(getmetatable(frame) == CFrame, 'Bone3D.transform must be a CFrame')
+    if not (getmetatable(frame) == CFrame) then
+        error('Bone3D.transform must be a CFrame, got ' .. Describe.value(frame))
+    end
     assign(bone, frame:toMatrix())
 end
 

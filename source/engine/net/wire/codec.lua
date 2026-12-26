@@ -1,3 +1,4 @@
+local Describe = require('../../core.util.describe')
 -- Binary codec for network messages. A Writer appends typed values; a Reader reads them back in
 -- the same order. Integers are little-endian. Generic values (`value`) carry a one-byte tag so
 -- RPC arguments can be any mix of nil, booleans, numbers, strings and nested tables.
@@ -90,7 +91,9 @@ function Writer:bool(value)
 end
 
 function Writer:string(value)
-    assert(#value <= 65535, 'A network string is at most 65535 bytes')
+    if not (#value <= 65535) then
+        error('A network string is at most 65535 bytes, got ' .. #value .. ' items')
+    end
     self:u16(#value)
     push(self, value)
 end
@@ -135,7 +138,9 @@ function Writer:value(value)
             self:u8(TAGS.map)
             local keys = {}
             for key in pairs(value) do
-                assert(type(key) == 'string', 'Network tables may only use string keys')
+                if not (type(key) == 'string') then
+                    error('Network tables may only use string keys, got ' .. Describe.value(key))
+                end
                 keys[#keys + 1] = key
             end
             table.sort(keys)
@@ -152,7 +157,9 @@ end
 
 -- A list of values with an explicit count (preserves nils).
 function Writer:values(list, count)
-    assert(count <= 255, 'At most 255 values cross the network in one call')
+    if not (count <= 255) then
+        error('At most 255 values cross the network in one call, got ' .. Describe.value(count))
+    end
     self:u8(count)
     for index = 1, count do
         self:value(list[index])

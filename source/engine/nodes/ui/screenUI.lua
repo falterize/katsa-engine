@@ -1,5 +1,6 @@
 local ipairs = require('../../math.array').ipairs
 local Node = require('../core.baseNode')
+local Describe = require('../../core.util.describe')
 
 local C = Node.define('World2D', 'Node')
 C.propertySchema = {
@@ -32,7 +33,9 @@ function C.mount(world, properties, parent)
         )
         owner = owner.parent
     end
-    assert(owner, 'World2D must be inside the World3D it belongs to')
+    if not owner then
+        error('World2D must be inside the World3D it belongs to, got ' .. Describe.value(owner))
+    end
     local ui = require('source.engine.ui')
         .new(properties.width or 640, properties.height or 360, world.resources)
         :bindWorld(world)

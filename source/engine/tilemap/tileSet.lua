@@ -1,3 +1,4 @@
+local Describe = require('../core.util.describe')
 -- TileSet: how the cells of a TileMap look and behave. A tileset is a Lua table (usually the
 -- return value of a file such as assets/tilesets/platformer.lua):
 --
@@ -26,7 +27,9 @@ function TileSet.invalidate()
 end
 
 function TileSet.new(definition)
-    assert(type(definition) == 'table', 'A tileset must be a table')
+    if not (type(definition) == 'table') then
+        error('A tileset must be a table, got ' .. Describe.value(definition))
+    end
     assert(
         type(definition.image) == 'string' and definition.image ~= '',
         'A tileset needs an image'
@@ -45,10 +48,9 @@ function TileSet.new(definition)
     for name, terrain in pairs(definition.terrains or {}) do
         for mask = 0, MASKS - 1 do
             local id = terrain.tiles[mask]
-            assert(
-                id and id >= 0 and id < self.count,
-                ('Terrain %s needs a tile id for mask %d'):format(name, mask)
-            )
+            if not (id and id >= 0 and id < self.count) then
+                error(('Terrain %s needs a tile id for mask %d'):format(name, mask))
+            end
             self.terrainOf[id] = name
         end
         self.terrains[name] = terrain

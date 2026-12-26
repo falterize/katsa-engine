@@ -1,5 +1,6 @@
 local Node = require('../core.baseNode')
 local Signals = require('../core.signals')
+local Describe = require('../../core.util.describe')
 
 -- The 2D twin of Button3D. Put it under any node of a World2D (a UI node, a Node2D, a Body2D,
 -- a plain Node) and that node becomes clickable without a look of its own: with `includeDescendants`
@@ -18,7 +19,12 @@ function Class.initialize(self)
 end
 
 function Class.mount(context, properties, parent)
-    assert(parent, 'Button2D requires a parent: the node it makes clickable')
+    if not parent then
+        error(
+            'Button2D requires a parent: the node it makes clickable, got '
+                .. Describe.value(parent)
+        )
+    end
     local node = Node.new('Button2D', properties, parent)
     -- The target finds its button through this field when a pointer lands on it or below it.
     rawset(parent, '_button2D', node)

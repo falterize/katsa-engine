@@ -2,6 +2,7 @@ local Paths = require('source.engine.scenes.package.paths')
 local Archive = require('source.engine.scenes.package.archive')
 local Layout = require('source.engine.scenes.package.layout')
 local ClassNames = require('source.engine.core.classNames')
+local Describe = require('../../core.util.describe')
 
 local Relative = require('source.katsa.core.native.relativeRequire')
 
@@ -43,11 +44,12 @@ local function mountArchive(source)
         local extension = data:getFilename():match('%.([%w]+)$') or 'zip'
         local archiveName = 'katsa-scene-' .. hash .. '.' .. extension
         local ok, message = katsa.filesystem.mount(data, archiveName, mount, true)
-        assert(
-            ok,
-            'Cannot mount scene archive; use ZIP/.katsa or a format supported by this katsa build: '
-                .. tostring(message)
-        )
+        if not ok then
+            error(
+                'Cannot mount scene archive; use ZIP/.katsa or a format supported by this katsa build: '
+                    .. tostring(message)
+            )
+        end
         local valid, root = pcall(sceneRoot, mount)
         if not valid then
             katsa.filesystem.unmount(data)
@@ -71,7 +73,9 @@ local function mountFolder(source)
     local kind = require('source.katsa.core.native.nativeLib').stat(source)
     if kind ~= 'directory' then
         local _, virtualFile = pcall(katsa.filesystem.getInfo, source, 'file')
-        assert(kind or virtualFile, 'Cannot find the scene: ' .. source)
+        if not (kind or virtualFile) then
+            error('Cannot find the scene: ' .. source)
+        end
         return source
     end
     -- The mount name is the path with other characters as `_`; two folders that differ only in
@@ -99,12 +103,16 @@ function Package.open(source)
         Package
     )
     local ok, message = pcall(function()
-        assert(rootAt(root), 'Scene requires main.lua: ' .. root)
+        if not (rootAt(root)) then
+            error('Scene requires main.lua: ' .. root)
+        end
         -- conf.lua is optional: a scene (or prefab) without settings has none.
         self.settings = katsa.filesystem.getInfo(root .. '/conf.lua', 'file')
                 and self:require('conf')
             or {}
-        assert(type(self.settings) == 'table', 'Scene conf.lua must return a table')
+        if not (type(self.settings) == 'table') then
+            error('Scene conf.lua must return a table, got ' .. Describe.value(self.settings))
+        end
         -- menu-settings.lua holds what only launchers and menus read (id, title, tags ...).
         self.menu = self:loadMenu()
         self.id = self.menu.id or Paths.basename(root)
@@ -135,10 +143,14 @@ function Package:loadMenu()
         return {}
     end
     local chunk, message = katsa.filesystem.load(path)
-    assert(chunk, message)
+    if not chunk then
+        error(message)
+    end
     setfenv(chunk, {})
     local value = chunk()
-    assert(type(value) == 'table', 'menu-settings.lua must return a table')
+    if not (type(value) == 'table') then
+        error('menu-settings.lua must return a table, got ' .. Describe.value(value))
+    end
     return value
 end
 
@@ -151,7 +163,9 @@ function Package:require(name)
         'Use a dotted scene module name'
     )
     local cached = self.modules[name]
-    assert(cached ~= false, 'Circular scene module dependency: ' .. name)
+    if not (cached ~= false) then
+        error('Circular scene module dependency: ' .. name)
+    end
     if cached ~= nil then
         return cached
     end
@@ -165,7 +179,9 @@ function Package:require(name)
         end
     end
     local chunk, message = katsa.filesystem.load(path)
-    assert(chunk, message)
+    if not chunk then
+        error(message)
+    end
     self.modules[name] = false
     if not self.environment then
         local import = require
@@ -178,7 +194,9 @@ function Package:require(name)
                 if Relative.isRelative(module) then
                     local path = Relative.callerPath(2)
                     local prefix = self.root .. '/'
-                    assert(path:sub(1, #prefix) == prefix, 'Relative require outside the scene')
+                    if not (path:sub(1, #prefix) == prefix) then
+                        error('Relative require outside the scene, got ' .. Describe.value(prefix))
+                    end
                     return self:require(Relative.resolve(module, path:sub(#prefix + 1)))
                 end
                 if module:sub(1, 6) == 'scene.' then

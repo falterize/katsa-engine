@@ -1,4 +1,5 @@
 local Contacts = require('./contacts')
+local Describe = require('../../core.util.describe')
 
 local Simulation = {}
 
@@ -18,7 +19,9 @@ function Simulation.update(self, dt)
         return
     end
     assert(not self._updating, 'Physics2D:update is not reentrant')
-    assert(type(dt) == 'number' and dt >= 0 and dt < math.huge, 'Invalid Physics2D delta')
+    if not (type(dt) == 'number' and dt >= 0 and dt < math.huge) then
+        error('Invalid Physics2D delta, got ' .. Describe.value(dt))
+    end
     require('source.engine.world.simulation.gravity').apply(self)
     self.stats.steps, self.stats.solverMilliseconds = 0, 0
     if self.paused then

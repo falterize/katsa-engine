@@ -1,3 +1,4 @@
+local Describe = require('../../../core.util.describe')
 -- Manual CSV snapshots. Serialization is independent of the UI and never runs while idle.
 local Version = require('source.engine.core.version')
 local Csv = require('../../log.csv')
@@ -30,8 +31,12 @@ local function row(output, values)
 end
 
 function Export.build(definitions, histories, options)
-    assert(options.seconds == 5 or options.seconds == 30, 'Export window must be 5 or 30 seconds')
-    assert(options.scope == 'selected' or options.scope == 'all', 'Unknown export scope')
+    if not (options.seconds == 5 or options.seconds == 30) then
+        error('Export window must be 5 or 30 seconds, got ' .. Describe.value(options.seconds))
+    end
+    if not (options.scope == 'selected' or options.scope == 'all') then
+        error('Unknown export scope, got ' .. Describe.value(options.scope))
+    end
     assert(
         type(options.time) == 'number' and options.time >= 0 and options.time < math.huge,
         'Export time must be finite and nonnegative'

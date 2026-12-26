@@ -1,5 +1,6 @@
 local O = require('../valueTypes')
 local QueryPolicy = require('./queryPolicy')
+local Describe = require('../../../core.util.describe')
 
 local Queries = {}
 
@@ -158,7 +159,9 @@ function Queries.install(Physics, Body3D)
 
     -- The nodes of the bodies whose colliders touch a sphere.
     function Physics:overlapSphere(center, radius, filter, out)
-        assert(type(radius) == 'number' and radius > 0, 'overlapSphere needs a positive radius')
+        if not (type(radius) == 'number' and radius > 0) then
+            error('overlapSphere needs a positive radius, got ' .. Describe.value(radius))
+        end
         return overlap(self, O.SphereGeometry.new(radius / self.units), center, filter, out)
     end
 

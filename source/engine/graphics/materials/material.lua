@@ -3,6 +3,7 @@ local pairs = require('../../math.array').pairs
 local ipairs = require('../../math.array').ipairs
 local Programs = require('../shaders.programs')
 local Samplers = require('../shaders.samplers')
+local Describe = require('../../core.util.describe')
 
 -- A material is a template program with user shaders spliced in (see graphics/shaders/composer).
 --   kind = 'world': options.template (default the spatial world program) plus options.shaders,
@@ -43,16 +44,22 @@ end
 function Material.new(resources, options)
     options = options or {}
     local kind = options.kind or 'world'
-    assert(kind == 'world' or kind == 'ui', 'Material.kind must be world or ui')
+    if not (kind == 'world' or kind == 'ui') then
+        error('Material.kind must be world or ui, got ' .. Describe.value(kind))
+    end
     local shader, program, shadowShader
     if kind == 'world' then
         shader, program, shadowShader = newWorld(resources, options)
     else
         local code = options.code or (options.path and assert(katsa.filesystem.read(options.path)))
-        assert(code, 'UI material requires code or path')
+        if not code then
+            error('UI material requires code or path, got ' .. Describe.value(code))
+        end
         local success
         success, shader = pcall(katsa.graphics.newShader, code)
-        assert(success, 'Material shader failed: ' .. tostring(shader))
+        if not success then
+            error('Material shader failed: ' .. tostring(shader))
+        end
         resources:own(shader)
     end
     local uniforms = options.uniforms or {}
@@ -158,10 +165,9 @@ function Material:bindShadow()
 end
 
 function Material:set(name, value)
-    assert(
-        self.uniforms[name] ~= nil or self.shader:hasUniform(name),
-        'Unknown or unused material uniform: ' .. name
-    )
+    if not (self.uniforms[name] ~= nil or self.shader:hasUniform(name)) then
+        error('Unknown or unused material uniform: ' .. name)
+    end
     self.uniforms[name] = value
     return self
 end

@@ -3,6 +3,7 @@ local Contacts = require('./contacts')
 local Simulation = require('./simulation')
 local Queries = require('./queries')
 local Drawing = require('./drawing')
+local Describe = require('../../core.util.describe')
 
 local Physics2D = {}
 Physics2D.__index = Physics2D
@@ -10,7 +11,9 @@ Physics2D.__index = Physics2D
 function Physics2D.new(options)
     options = options or {}
     local units = options.unitsPerMeter or 1
-    assert(type(units) == 'number' and units > 0 and units < math.huge, 'Invalid 2D units')
+    if not (type(units) == 'number' and units > 0 and units < math.huge) then
+        error('Invalid 2D units, got ' .. Describe.value(units))
+    end
     local gravity =
         require('source.engine.world.simulation.gravity').options(options, 2, { 0, -9.81 * units })
     -- Do not change katsa.physics.setMeter: that global also affects other worlds.
@@ -37,8 +40,12 @@ function Physics2D.new(options)
         stats = { steps = 0, droppedTime = 0, updateMilliseconds = 0, solverMilliseconds = 0 },
         world = katsa.physics.newWorld(gravity[1] * factor, gravity[2] * factor, true),
     }, Physics2D)
-    assert(self.fixedDelta > 0 and self.fixedDelta < math.huge, 'Invalid 2D fixedDelta')
-    assert(self.maxSteps >= 1 and self.maxSteps % 1 == 0, 'Invalid 2D maxSteps')
+    if not (self.fixedDelta > 0 and self.fixedDelta < math.huge) then
+        error('Invalid 2D fixedDelta, got ' .. Describe.value(self.fixedDelta))
+    end
+    if not (self.maxSteps >= 1 and self.maxSteps % 1 == 0) then
+        error('Invalid 2D maxSteps, got ' .. Describe.value(self.maxSteps))
+    end
     self.collisionGroups = require('source.engine.world.simulation.groups').new(function(registry)
         for _, body in ipairs(self.bodies) do
             if registry.renamed and body.node.collisionGroup == registry.renamed[1] then
@@ -74,7 +81,9 @@ function Physics2D:nodeOf(raw)
 end
 
 function Physics2D:defer(callback)
-    assert(type(callback) == 'function', 'Expected a deferred function')
+    if not (type(callback) == 'function') then
+        error('Expected a deferred function, got ' .. Describe.value(callback))
+    end
     if self.world:isLocked() or self._dispatching or self._querying then
         self.commands[#self.commands + 1] = callback
     else

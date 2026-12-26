@@ -1,5 +1,6 @@
 local Node = require('../../core.baseNode')
 local Spatial = require('../../spatial.node2D')
+local Describe = require('../../../core.util.describe')
 
 local Collider2D = Node.define('Collider2D', 'Node2D')
 Collider2D.propertySchema = {
@@ -29,7 +30,9 @@ function Collider2D.initialize(self)
 end
 
 function Collider2D.mount(context, properties, parent)
-    assert(parent and parent:isA('Body2D'), 'Collider2D requires a Body2D parent')
+    if not (parent and parent:isA('Body2D')) then
+        error('Collider2D requires a Body2D parent, got ' .. Describe.value(parent))
+    end
     return Spatial.mount(context, properties, parent)
 end
 

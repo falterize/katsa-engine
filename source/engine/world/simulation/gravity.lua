@@ -1,3 +1,4 @@
+local Describe = require('../../core.util.describe')
 local Gravity = {}
 
 local function finite(value)
@@ -5,7 +6,9 @@ local function finite(value)
 end
 
 function Gravity.vector(magnitude, direction, dimensions)
-    assert(finite(magnitude) and magnitude >= 0, 'Gravity must be finite and nonnegative')
+    if not (finite(magnitude) and magnitude >= 0) then
+        error('Gravity must be finite and nonnegative, got ' .. Describe.value(magnitude))
+    end
     assert(direction and #direction == dimensions, 'GravityDirection has invalid dimensions')
     local length = 0
     for i = 1, dimensions do

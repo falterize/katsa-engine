@@ -1,4 +1,5 @@
 local Array = require('./array')
+local Describe = require('../core.util.describe')
 -- Rigid transforms: row-major matrices, column vectors, positive Z forward.
 -- Scale belongs to Node3D.scale, never to a CFrame. Angles in this API are radians.
 local Math = require('./math3d')
@@ -27,7 +28,9 @@ function CFrame.fromMatrix(position, right, up, forward)
     assert(right:magnitude() > 0 and up:magnitude() > 0, 'CFrame basis must be non-degenerate')
     local f = right:cross(up)
     if forward then
-        assert(f:dot(V.fromArray(forward):unit()) > 0.999, 'CFrame basis must be right-handed')
+        if not (f:dot(V.fromArray(forward):unit()) > 0.999) then
+            error('CFrame basis must be right-handed, got ' .. Describe.value(forward))
+        end
     end
     return wrap({
         right[1],

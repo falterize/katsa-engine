@@ -1,3 +1,4 @@
+local Describe = require('../../core.util.describe')
 -- Defining and editing actions and their bindings.
 local ipairs = require('source.engine.math.array').ipairs
 local pairs = require('source.engine.math.array').pairs
@@ -74,8 +75,12 @@ end
 -- Defines an action; `options` is described at `configure`. Defining a name twice is an error:
 -- use `setEvents` to rebind.
 function InputMap:addAction(name, events, options)
-    assert(type(name) == 'string' and name ~= '', 'Input action name must be a non-empty string')
-    assert(not self.actions[name], 'Input action "' .. name .. '" already exists')
+    if not (type(name) == 'string' and name ~= '') then
+        error('Input action name must be a non-empty string, got ' .. Describe.value(name))
+    end
+    if not not self.actions[name] then
+        error('Input action "' .. name .. '" already exists')
+    end
     local action = {
         name = name,
         bindings = {},
@@ -171,7 +176,9 @@ end
 -- (`ctrl+s` beats `s`). Actions that do not consume are never blocked by their own settings, so by
 -- default nothing changes; priority only matters against a consuming action.
 function InputMap:setPriority(name, priority)
-    assert(type(priority) == 'number', 'priority must be a number')
+    if not (type(priority) == 'number') then
+        error('priority must be a number, got ' .. Describe.value(priority))
+    end
     get(self, name).priority = priority
     return self:rearbitrate()
 end

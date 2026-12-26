@@ -1,4 +1,5 @@
 local ipairs = require('../../math.array').ipairs
+local Describe = require('../../core.util.describe')
 -- Install one cohesive responsibility on the public class.
 local M = require('../../math.math3d')
 local Validate = require('../../core.util.validate')
@@ -7,7 +8,9 @@ local BillboardProjection = {}
 function BillboardProjection.install(BillboardUI)
     -- Validates the panel and projects it to the screen for the given camera.
     function BillboardUI:update(world, camera)
-        assert(self.scale == nil, 'World3D UI uses Size rather than scale')
+        if not (self.scale == nil) then
+            error('World3D UI uses Size rather than scale, got ' .. Describe.value(self.scale))
+        end
         for _, key in ipairs({
             'position',
             'offset',

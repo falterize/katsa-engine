@@ -1,5 +1,6 @@
 local ipairs = require('../../math.array').ipairs
 local pairs = require('../../math.array').pairs
+local Describe = require('../../core.util.describe')
 -- Optional early visibility for costly fully opaque built-in material batches.
 local Opacity = require('../materials.opacity')
 local Triangles = require('../debug.triangles')
@@ -51,7 +52,12 @@ local function drawGroups(renderer, shader, depth, stats, onlyEligible)
             local object = group.example
             local mesh
             if object.geometry.eightWeights then
-                assert(group.count == 1, 'Extended skins require individual depth draws')
+                if not (group.count == 1) then
+                    error(
+                        'Extended skins require individual depth draws, got '
+                            .. Describe.value(group.count)
+                    )
+                end
                 shader:send('instanced', false)
                 shader:send('model', 'row', object.combined or object.matrix)
                 mesh = object.geometry.mesh

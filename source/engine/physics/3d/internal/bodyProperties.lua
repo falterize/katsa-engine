@@ -1,6 +1,7 @@
 local ipairs = require('source.engine.math.array').ipairs
 local pairs = require('source.engine.math.array').pairs
 local Policy = require('./bodyPolicy')
+local Describe = require('../../../core.util.describe')
 local vec, valid, types, observedProperties =
     Policy.vec, Policy.valid, Policy.types, Policy.observedProperties
 local BodyProperties = {}
@@ -111,10 +112,17 @@ function BodyProperties.install(Physics, Body3D)
         if self.space._stepping or self.space._flushing or self.space._querying then
             return self:set({ mass = value })
         end
-        assert(self.type == 'Dynamic', 'Custom mass requires a dynamic body')
+        if not (self.type == 'Dynamic') then
+            error('Custom mass requires a dynamic body, got ' .. Describe.value(self.type))
+        end
         self.settings.mass = value
         local data = self.raw:getMassData()
-        assert(data.mass > 0, 'Body3D collider must have positive volume before setting mass')
+        if not (data.mass > 0) then
+            error(
+                'Body3D collider must have positive volume before setting mass, got '
+                    .. Describe.value(data.mass)
+            )
+        end
         data.localInertia:scaleEq(value / data.mass)
         data.mass = value
         self.raw:setMassData(data)

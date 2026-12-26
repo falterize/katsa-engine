@@ -1,4 +1,5 @@
 local unpack = require('../../math.array').unpack
+local Describe = require('../../core.util.describe')
 
 -- Runtime blend shapes (Blender "Shape Keys", Godot "Blend Shapes") for imported meshes.
 --
@@ -121,7 +122,9 @@ end
 
 function BlendShapes:set(shape, value)
     local index = assert(self:resolve(shape), 'Unknown blend shape: ' .. tostring(shape))
-    assert(type(value) == 'number' and value == value, 'Blend shape value must be a number')
+    if not (type(value) == 'number' and value == value) then
+        error('Blend shape value must be a number, got ' .. Describe.value(value))
+    end
     if self.values[index] ~= value then
         self.values[index] = value
         self.dirty = true

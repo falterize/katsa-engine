@@ -3,6 +3,7 @@ local pairs = require('../math.array').pairs
 local unpack = require('../math.array').unpack
 local Node = require('../nodes')
 local Clock = require('../world.simulation.clock')
+local Describe = require('../core.util.describe')
 require('./nodes')
 
 local UI = Node.getClass('World2D')
@@ -85,7 +86,12 @@ function UI:validateParent(node, parent)
         spatial = spatial.parent
     end
     if spatial and spatial:isA('Node2D') then
-        assert(spatial._plane == self, 'Spatial widgets must retain their World2D owner')
+        if not (spatial._plane == self) then
+            error(
+                'Spatial widgets must retain their World2D owner, got '
+                    .. Describe.value(spatial._plane)
+            )
+        end
         return
     end
     if node.className == 'CanvasGroup' then

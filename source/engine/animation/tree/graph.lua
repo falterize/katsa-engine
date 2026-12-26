@@ -1,3 +1,4 @@
+local Describe = require('../../core.util.describe')
 -- Builds graph nodes from plain definition tables. A table with `clip` is an Animation leaf;
 -- anything else names its `type`. Already built nodes pass through unchanged.
 local Graph = {}
@@ -38,7 +39,12 @@ function Graph.build(definition)
     if type(definition) == 'string' or type(definition) == 'number' then
         definition = { clip = definition }
     end
-    assert(type(definition) == 'table', 'An animation graph node must be a table or a clip name')
+    if not (type(definition) == 'table') then
+        error(
+            'An animation graph node must be a table or a clip name, got '
+                .. Describe.value(definition)
+        )
+    end
     if definition.kind and definition.evaluate then
         return definition
     end

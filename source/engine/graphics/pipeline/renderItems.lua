@@ -1,5 +1,6 @@
 local Lighting = require('../../components.illumination.lighting')
 local Brightness = require('../../components.rendering.brightness')
+local Describe = require('../../core.util.describe')
 local white = { 1, 1, 1, 1 }
 local RenderItems = {}
 
@@ -177,7 +178,9 @@ function RenderItems.install(Renderer)
     function Renderer:drawBatch(group, count)
         local o, g = group.example, katsa.graphics
         if o.geometry.eightWeights then
-            assert(count == 1, 'Extended skins require individual draws')
+            if not (count == 1) then
+                error('Extended skins require individual draws, got ' .. Describe.value(count))
+            end
             return self:drawItem(group.members[1])
         end
         local s = self:bindMaterial(o)

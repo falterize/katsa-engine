@@ -1,3 +1,4 @@
+local Describe = require('../../../core.util.describe')
 -- OneShot: plays `shot` once over `input` when its request is triggered (a gunshot, a hit reaction,
 -- a wave). The shot fades in and out and may be limited to some bones.
 --
@@ -13,7 +14,9 @@ local OneShot = {}
 OneShot.__index = OneShot
 
 function OneShot.new(definition, build)
-    assert(type(definition.request) == 'string', 'OneShot needs a request parameter name')
+    if not (type(definition.request) == 'string') then
+        error('OneShot needs a request parameter name, got ' .. Describe.value(definition.request))
+    end
     local input, shot = build(definition.input), build(definition.shot)
     local leaves = {}
     shot:collect(leaves)

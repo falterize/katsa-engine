@@ -1,6 +1,7 @@
 local ipairs = require('../../math.array').ipairs
 local pairs = require('../../math.array').pairs
 local Types = require('./sourceTypes')
+local Describe = require('../../core.util.describe')
 local kind, faces, pointDirections = Types.kind, Types.faces, Types.pointDirections
 local Residency = {}
 
@@ -90,7 +91,9 @@ function Residency.prepare(self, world, lights, time, settings)
                         end
                     end
                 end
-                assert(vacant, 'Shadow residency capacity exceeded')
+                if not vacant then
+                    error('Shadow residency capacity exceeded, got ' .. Describe.value(vacant))
+                end
                 record = {
                     light = light,
                     kind = kind(light),

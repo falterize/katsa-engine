@@ -25,7 +25,9 @@ function Color.new(r, g, b, a)
 end
 
 function Color.fromArray(value)
-    assert(#value == 3 or #value == 4, 'Color requires three or four components')
+    if not (#value == 3 or #value == 4) then
+        error('Color requires three or four components, got ' .. #value .. ' items')
+    end
     return Color.new(value[1], value[2], value[3], value[4])
 end
 Color.toArray, Color.clone = Managed.toArray, Managed.clone

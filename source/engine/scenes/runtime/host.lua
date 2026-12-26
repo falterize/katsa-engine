@@ -10,6 +10,7 @@ local Input = require('../../input.input')
 local TextFocus = require('../../ui.widgets.textFocus')
 local ToolKey = require('../../debug.toolKey')
 local Modules = require('./modules')
+local Describe = require('../../core.util.describe')
 
 -- The scene host: it owns the engine resources of a scene (world, renderer, UI, input, audio, clock)
 -- and routes frames and events to the scene's lifecycle and to the installed modules. Scene scripts
@@ -130,8 +131,10 @@ function Host:load()
         -- A prefab scene with scripts keeps `create` for every copy and builds its content in `build`.
         self.state = self.lifecycle.build(self, self.package) or {}
     else
-        self.state =
-            assert(self.lifecycle.create(self, self.package), 'Scene create must return state')
+        self.state = assert(
+            self.lifecycle.create(self, self.package),
+            'Scene create must return state, got ' .. Describe.value(self.package)
+        )
     end
     mark('Scene create script')
     self:emit('created')

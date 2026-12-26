@@ -1,3 +1,4 @@
+local Describe = require('../../core.util.describe')
 -- Device input: events, axes and gamepads feed the actions; code-driven presses; rebinding capture.
 local ipairs = require('source.engine.math.array').ipairs
 local pairs = require('source.engine.math.array').pairs
@@ -166,7 +167,9 @@ end
 -- A gamepad axis value -1..1 becomes the events of its two directions (a trigger has one).
 function InputMap:setAxisValue(axis, value, pad)
     local directions = AXES[axis]
-    assert(directions ~= nil, 'Unknown gamepad axis "' .. tostring(axis) .. '"')
+    if not (directions ~= nil) then
+        error('Unknown gamepad axis "' .. tostring(axis) .. '"')
+    end
     if directions then
         self:setEventStrength(
             'axis:' .. axis .. '.' .. directions[1],
@@ -231,7 +234,9 @@ end
 -- Calls `callback(event)` once with the next pressed event, for "press a key to rebind". The event
 -- is consumed: no action sees it. Returns false while another listen is waiting.
 function InputMap:listenForEvent(callback)
-    assert(type(callback) == 'function', 'listenForEvent needs a callback')
+    if not (type(callback) == 'function') then
+        error('listenForEvent needs a callback, got ' .. Describe.value(callback))
+    end
     if self.capture then
         return false
     end

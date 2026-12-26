@@ -3,6 +3,7 @@ local ipairs = require('../../math.array').ipairs
 local pairs = require('../../math.array').pairs
 local Sequence = require('../clips.sequence')
 local Copy = require('../clips.bindings').copy
+local Describe = require('../../core.util.describe')
 
 local Goals = {}
 
@@ -63,7 +64,9 @@ end
 function Goals.add(ramp, key, value)
     local current = Goals.value(ramp, key)
     value = Copy(value or current)
-    assert(numeric(value), 'Ramp goal must be a finite number or vector')
+    if not (numeric(value)) then
+        error('Ramp goal must be a finite number or vector, got ' .. Describe.value(value))
+    end
     assert(
         (type(value) == 'number' and type(current) == 'number')
             or (Array.is(value) and Array.is(current) and #value == #current),

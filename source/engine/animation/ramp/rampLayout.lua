@@ -2,6 +2,7 @@ local Array = require('../../math.array')
 local ipairs = require('../../math.array').ipairs
 local pairs = require('../../math.array').pairs
 local Sequence = require('../clips.sequence')
+local Describe = require('../../core.util.describe')
 local RampLayout = {}
 
 function RampLayout.install(Ramp)
@@ -149,12 +150,16 @@ function RampLayout.install(Ramp)
         local alphaMode = alphaPoints and (alphaPoints.interpolation or self.interpolation)
         local curved = colorMode == 'Curve' or alphaMode == 'Curve'
         local count = curved and 16 or #times
-        assert(count <= 16, 'GPU gradient supports at most 16 linear points')
+        if not (count <= 16) then
+            error('GPU gradient supports at most 16 linear points, got ' .. Describe.value(count))
+        end
         for i = 1, count do
             local time = curved and (i - 1) / (count - 1) or times[i]
             local value =
                 Sequence.evaluate(points, time, self.interpolation, stops[i] and stops[i].color)
-            assert(Array.is(value) and #value >= 3, 'Gradient Ramp requires RGB/RGBA values')
+            if not (Array.is(value) and #value >= 3) then
+                error('Gradient Ramp requires RGB/RGBA values, got ' .. Describe.value(value))
+            end
             local stop = stops[i] or {}
             stops[i] = stop
             stop.time, stop.color = time, value

@@ -1,3 +1,4 @@
+local Describe = require('../../core.util.describe')
 -- Event text: the kinds, buttons and axes a binding can name, the `InputMap.event` constructors and
 -- the parser that turns `key:ctrl+key:s` or `pad:a@2` into a canonical binding.
 local ipairs = require('source.engine.math.array').ipairs
@@ -101,39 +102,52 @@ end
 
 -- One event: returns its canonical atom (`axis:leftx.left`) and the pad number or nil.
 local function parseAtom(text)
-    assert(type(text) == 'string' and text ~= '', 'Input event must be a non-empty string')
+    if not (type(text) == 'string' and text ~= '') then
+        error('Input event must be a non-empty string, got ' .. Describe.value(text))
+    end
     local body, pad = text, nil
     local base, number = text:match('^(.-)@(%d+)$')
     if base then
         body, pad = base, tonumber(number)
-        assert(pad >= 1, 'Gamepad numbers start at 1: ' .. text)
+        if not (pad >= 1) then
+            error('Gamepad numbers start at 1: ' .. text)
+        end
     end
     local kind, value = body:match('^(%a+):(.+)$')
     if not kind then
         kind, value = 'key', body
     end
     kind, value = kind:lower(), value:lower()
-    assert(KINDS[kind], 'Unknown input event kind in "' .. text .. '"')
-    assert(
-        pad == nil or kind == 'pad' or kind == 'axis',
-        'Only gamepad events take @<number>: ' .. text
-    )
+    if not KINDS[kind] then
+        error('Unknown input event kind in "' .. text .. '"')
+    end
+    if not (pad == nil or kind == 'pad' or kind == 'axis') then
+        error('Only gamepad events take @<number>: ' .. text)
+    end
     if kind == 'key' then
-        assert(
-            #value == 1 or not value:find('+', 1, true) or value:match('^kp%+$'),
-            'A chord needs a prefix on every part (key:ctrl+key:s): ' .. text
-        )
-        assert(
-            EITHER_SIDE[value] or katsa.keyboard.isKeyName(value),
-            'Unknown key name in "' .. text .. '" (key names are lower case: space, lctrl, a, f1)'
-        )
+        if not (#value == 1 or not value:find('+', 1, true) or value:match('^kp%+$')) then
+            error('A chord needs a prefix on every part (key:ctrl+key:s): ' .. text)
+        end
+        if not (EITHER_SIDE[value] or katsa.keyboard.isKeyName(value)) then
+            error(
+                'Unknown key name in "'
+                    .. text
+                    .. '" (key names are lower case: space, lctrl, a, f1)'
+            )
+        end
     elseif kind == 'mouse' then
-        assert(tonumber(value), 'mouse event needs a button number: ' .. text)
+        if not (tonumber(value)) then
+            error('mouse event needs a button number: ' .. text)
+        end
         value = tostring(tonumber(value))
     elseif kind == 'wheel' then
-        assert(value == 'up' or value == 'down', 'wheel event is wheel:up or wheel:down')
+        if not (value == 'up' or value == 'down') then
+            error('wheel event is wheel:up or wheel:down, got ' .. Describe.value(value))
+        end
     elseif kind == 'pad' then
-        assert(BUTTONS[value], 'Unknown gamepad button in "' .. text .. '"')
+        if not BUTTONS[value] then
+            error('Unknown gamepad button in "' .. text .. '"')
+        end
     else
         local signed = value:match('^(%a+)[%+%-]$')
         if signed then
@@ -147,30 +161,34 @@ local function parseAtom(text)
         end
         local axis, direction = value:match('^(%a+)%.?(%a*)$')
         local directions = axis and AXES[axis]
-        assert(
-            AXES[axis] ~= nil,
-            'Unknown gamepad axis in "'
-                .. text
-                .. '" (leftx, lefty, rightx, righty, triggerleft, triggerright)'
-        )
-        if directions then
-            assert(
-                direction == directions[1] or direction == directions[2],
-                'Write the direction of '
-                    .. axis
-                    .. ': axis:'
-                    .. axis
-                    .. '.'
-                    .. directions[1]
-                    .. ' or .'
-                    .. directions[2]
-                    .. ' (got "'
+        if not (AXES[axis] ~= nil) then
+            error(
+                'Unknown gamepad axis in "'
                     .. text
-                    .. '")'
+                    .. '" (leftx, lefty, rightx, righty, triggerleft, triggerright)'
             )
+        end
+        if directions then
+            if not (direction == directions[1] or direction == directions[2]) then
+                error(
+                    'Write the direction of '
+                        .. axis
+                        .. ': axis:'
+                        .. axis
+                        .. '.'
+                        .. directions[1]
+                        .. ' or .'
+                        .. directions[2]
+                        .. ' (got "'
+                        .. text
+                        .. '")'
+                )
+            end
             value = axis .. '.' .. direction
         else
-            assert(direction == '', 'A trigger has no direction: axis:' .. axis)
+            if not (direction == '') then
+                error('A trigger has no direction: axis:' .. axis)
+            end
             value = axis
         end
     end
@@ -188,7 +206,9 @@ local function parseBinding(entry)
     if type(entry) == 'table' then
         text, deadzone = entry[1], entry.deadzone
     end
-    assert(type(text) == 'string' and text ~= '', 'Input binding must be a non-empty string')
+    if not (type(text) == 'string' and text ~= '') then
+        error('Input binding must be a non-empty string, got ' .. Describe.value(text))
+    end
     assert(
         deadzone == nil or type(deadzone) == 'number' and deadzone >= 0 and deadzone < 1,
         'deadzone must be in 0..1'

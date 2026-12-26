@@ -1,3 +1,4 @@
+local Describe = require('../../core.util.describe')
 -- The scenes of one window: a scene manager plus everything that turns what the window receives
 -- into scene calls. The main window and every other window use the same code, so a scene behaves
 -- the same wherever it runs: pointer, touch, wheel, keyboard, text, controllers, focus, visibility,
@@ -69,7 +70,9 @@ end
 function WindowHost.open(window, source, options)
     options = options or {}
     assert(window:isOpen(), 'The window is closed')
-    assert(Runtime.createScene, 'Scene windows need the scene bootstrap')
+    if not Runtime.createScene then
+        error('Scene windows need the scene bootstrap, got ' .. Describe.value(Runtime.createScene))
+    end
     if window:isMain() then
         assert(mainHost, 'The main window has no scene manager yet')
         assert(mainHost.manager:switch(Runtime.createScene, source))

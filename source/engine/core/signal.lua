@@ -1,4 +1,5 @@
 local Traceback = require('./util.traceback')
+local Describe = require('../core.util.describe')
 
 -- A list of callbacks that are called together. `Signal` is a global in projects:
 --   local died = Signal.new()
@@ -64,7 +65,9 @@ end
 
 -- Calls `callback(...)` on every emission. Returns the connection.
 function Signal:connect(callback)
-    assert(type(callback) == 'function', 'Signal:connect needs a function')
+    if not (type(callback) == 'function') then
+        error('Signal:connect needs a function, got ' .. Describe.value(callback))
+    end
     local connection =
         setmetatable({ connected = true, callback = callback, signal = self }, Connection)
     self[#self + 1] = connection
@@ -73,7 +76,9 @@ end
 
 -- Like connect, but the callback runs once and disconnects itself before it is called.
 function Signal:once(callback)
-    assert(type(callback) == 'function', 'Signal:once needs a function')
+    if not (type(callback) == 'function') then
+        error('Signal:once needs a function, got ' .. Describe.value(callback))
+    end
     local connection
     connection = self:connect(function(...)
         connection:disconnect()
@@ -85,7 +90,12 @@ end
 
 -- Disconnects every connection of `callback`; returns how many there were.
 function Signal:disconnect(callback)
-    assert(type(callback) == 'function', 'Signal:disconnect needs the function that was connected')
+    if not (type(callback) == 'function') then
+        error(
+            'Signal:disconnect needs the function that was connected, got '
+                .. Describe.value(callback)
+        )
+    end
     return release(self, callback)
 end
 

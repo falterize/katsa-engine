@@ -1,3 +1,4 @@
+local Describe = require('../../../core.util.describe')
 -- Leaf: plays one clip. The tree owns the AnimationTrack; the leaf only receives a weight.
 local Animation = {}
 Animation.__index = Animation
@@ -13,9 +14,13 @@ local LOOP_MODES = { None = true, Linear = true, PingPong = true }
 function Animation.new(definition)
     assert(definition.clip ~= nil, 'An Animation node needs a clip')
     local loopMode = definition.loopMode
-    assert(loopMode == nil or LOOP_MODES[loopMode], 'loopMode must be None, Linear or PingPong')
+    if not (loopMode == nil or LOOP_MODES[loopMode]) then
+        error('loopMode must be None, Linear or PingPong, got ' .. Describe.value(loopMode))
+    end
     local playMode = definition.playMode or 'Forward'
-    assert(playMode == 'Forward' or playMode == 'Backward', 'playMode must be Forward or Backward')
+    if not (playMode == 'Forward' or playMode == 'Backward') then
+        error('playMode must be Forward or Backward, got ' .. Describe.value(playMode))
+    end
     local loop = definition.loop ~= false
     if loopMode then
         loop = loopMode ~= 'None'

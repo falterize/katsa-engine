@@ -5,6 +5,7 @@ local Affine = require('source.engine.math.affine')
 local bodyOf = require('source.engine.physics.bodyOf')
 local Policy = require('./bodyPolicy')
 local QueryPolicy = require('./queryPolicy')
+local Describe = require('../../../core.util.describe')
 local vec, valid = Policy.vec, Policy.valid
 local Creation = {}
 
@@ -49,9 +50,15 @@ function Creation.install(Physics, Body3D)
         }, Physics)
         valid(self.fixedDelta, 'physics.fixedDelta', 1 / 1000)
         valid(self.maxSteps, 'physics.maxSteps', 1)
-        assert(self.maxSteps % 1 == 0, 'maxSteps must be an integer')
+        if not (self.maxSteps % 1 == 0) then
+            error('maxSteps must be an integer, got ' .. Describe.value(self.maxSteps))
+        end
         valid(self.maxTriggerPairs, 'physics.maxTriggerPairs', 1)
-        assert(self.maxTriggerPairs % 1 == 0, 'maxTriggerPairs must be an integer')
+        if not (self.maxTriggerPairs % 1 == 0) then
+            error(
+                'maxTriggerPairs must be an integer, got ' .. Describe.value(self.maxTriggerPairs)
+            )
+        end
         assert(
             settings.workerThreads == nil
                 or type(settings.workerThreads) == 'number'
@@ -160,13 +167,18 @@ function Creation.install(Physics, Body3D)
             'Rigid bodies require World3D space; organizational Folders are allowed'
         )
         local scale = object.scale[1]
-        assert(
-            scale > 1e-6
+        if
+            not (
+                scale > 1e-6
                 and math.abs(object.scale[2] - scale) < 1e-6
-                and math.abs(object.scale[3] - scale) < 1e-6,
-            'Rigid bodies support positive uniform scale at creation; nonuniform scale is '
-                .. 'unsupported'
-        )
+                and math.abs(object.scale[3] - scale) < 1e-6
+            )
+        then
+            error(
+                'Rigid bodies support positive uniform scale at creation; nonuniform scale is '
+                    .. 'unsupported'
+            )
+        end
         if owner and not object._independentBody then
             local matrix = owner:getWorldMatrix()
             for i = 1, 16 do

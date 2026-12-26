@@ -1,5 +1,6 @@
 local ipairs = require('../../math.array').ipairs
 local Node = require('../core.baseNode')
+local Describe = require('../../core.util.describe')
 
 local Group = Node.define('SoundGroup', 'Node')
 
@@ -9,7 +10,12 @@ function Group.initialize(self)
 end
 
 function Group.mount(world, properties, parent)
-    assert(world.audio, 'World3D.audio must be assigned before creating sound nodes')
+    if not world.audio then
+        error(
+            'World3D.audio must be assigned before creating sound nodes, got '
+                .. Describe.value(world.audio)
+        )
+    end
     properties._audio = world.audio
     local node = Node.new(properties.className or 'SoundGroup', properties, parent)
     node:onDestroy(function()

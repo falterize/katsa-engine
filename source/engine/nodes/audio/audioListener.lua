@@ -1,3 +1,4 @@
+local Describe = require('../../core.util.describe')
 -- AudioListener: places the "ears" of a scene. While at least one enabled AudioListener exists,
 -- the first one in creation order replaces the camera as the listener position and orientation.
 local ipairs = require('../../math.array').ipairs
@@ -12,7 +13,12 @@ function Listener.initialize(self)
 end
 
 function Listener.mount(world, properties, parent)
-    assert(world.audio, 'World3D.audio must be assigned before creating sound nodes')
+    if not world.audio then
+        error(
+            'World3D.audio must be assigned before creating sound nodes, got '
+                .. Describe.value(world.audio)
+        )
+    end
     properties._audio = world.audio
     local node = Node.new('AudioListener', properties, parent)
     local listeners = world.audio.listeners

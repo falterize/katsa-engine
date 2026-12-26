@@ -1,3 +1,4 @@
+local Describe = require('../../core.util.describe')
 -- Per-frame edges, listeners and what gameplay asks: strengths, axes and vectors.
 local ipairs = require('source.engine.math.array').ipairs
 local pairs = require('source.engine.math.array').pairs
@@ -38,7 +39,9 @@ end
 -- run, and an error in one does not stop the others.
 local function connect(self, name, callback, phase)
     get(self, name)
-    assert(type(callback) == 'function', 'listener needs a callback')
+    if not (type(callback) == 'function') then
+        error('listener needs a callback, got ' .. Describe.value(callback))
+    end
     local signals = self.listeners[name]
     if not signals then
         signals = { pressed = Signal.new(), released = Signal.new() }

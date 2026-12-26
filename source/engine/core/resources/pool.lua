@@ -1,3 +1,4 @@
+local Describe = require('../../core.util.describe')
 -- ActorPool: several workers running the same script, with least-loaded request routing.
 --
 --   local pool = ActorPool.new({ script = source, size = 4, name = 'path' })
@@ -43,7 +44,9 @@ end
 -- options: script, size, name, args, modules, scriptName (see katsa.thread.spawn).
 function Pool.new(options)
     local size = options.size or Pool.defaultSize()
-    assert(size >= 1 and size == math.floor(size), 'Pool size must be a positive integer')
+    if not (size >= 1 and size == math.floor(size)) then
+        error('Pool size must be a positive integer, got ' .. Describe.value(size))
+    end
     local self =
         setmetatable({ workers = {}, outstanding = {}, handlers = {}, nextWorker = 1 }, Pool)
     -- Without worker threads the same contract runs on the calling thread (InlineWorker), so a

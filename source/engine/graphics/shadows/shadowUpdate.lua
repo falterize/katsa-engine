@@ -6,6 +6,7 @@ local ShadowCache = require('./shadowCache')
 local Schedule = require('./shadowSchedule')
 local Receivers = require('./shadowReceivers')
 local Types = require('./sourceTypes')
+local Describe = require('../../core.util.describe')
 local kind, faces, pointDirections = Types.kind, Types.faces, Types.pointDirections
 local Directional = require('./directionalShadows')
 local Residency = require('./shadowResidency')
@@ -205,7 +206,9 @@ function ShadowUpdate.install(Shadows)
         end)
         local budget = settings.maxUpdateFaces or 12
         Validate.number(budget, 'Shadows.maxUpdateFaces', 1, 195)
-        assert(budget == math.floor(budget), 'Shadows.maxUpdateFaces must be an integer')
+        if not (budget == math.floor(budget)) then
+            error('Shadows.maxUpdateFaces must be an integer, got ' .. Describe.value(budget))
+        end
         local ordinary = 0
         for _, task in ipairs(tasks) do
             -- Layout/configuration rebuilds are published together instead of

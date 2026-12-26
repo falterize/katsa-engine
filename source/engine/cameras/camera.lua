@@ -4,6 +4,7 @@ local pairs = require('../math.array').pairs
 local M = require('../math.math3d')
 local Node = require('../nodes')
 local Affine = require('../math.affine')
+local Describe = require('../core.util.describe')
 
 local Camera3D = Node.getClass('Camera3D')
 Camera3D.__index = Camera3D
@@ -69,7 +70,12 @@ end
 
 -- Multiplies zoom by 1.1 per step (positive steps zoom in), clamped to a usable range.
 function Camera3D:zoomBy(steps)
-    assert(self.projectionMode == 'Orthographic', 'Camera3D:zoomBy requires Orthographic mode')
+    if not (self.projectionMode == 'Orthographic') then
+        error(
+            'Camera3D:zoomBy requires Orthographic mode, got '
+                .. Describe.value(self.projectionMode)
+        )
+    end
     self.zoom = math.max(0.01, math.min(1000, self.zoom * 1.1 ^ steps))
     return self.zoom
 end
@@ -107,7 +113,9 @@ function Camera3D:update(width, height)
     end
     self.width, self.height = width, height
     self.orthographic = self.projectionMode == 'Orthographic'
-    assert(self.orthoSize > 0, 'Camera3D orthoSize must be positive')
+    if not (self.orthoSize > 0) then
+        error('Camera3D orthoSize must be positive, got ' .. Describe.value(self.orthoSize))
+    end
     assert(
         type(self.zoom) == 'number' and self.zoom > 0 and self.zoom < math.huge,
         'Camera3D zoom must be finite and positive'

@@ -1,6 +1,7 @@
 local ipairs = require('../../math.array').ipairs
 local Sequence = require('../../animation.clips.sequence')
 local Copy = require('../../animation.clips.bindings').copy
+local Describe = require('../../core.util.describe')
 
 local Model = {}
 
@@ -9,7 +10,9 @@ local function finite(value)
 end
 
 function Model.insert(points, time, interpolation)
-    assert(finite(time) and time > 0 and time < 1, 'New point time must be between 0 and 1')
+    if not (finite(time) and time > 0 and time < 1) then
+        error('New point time must be between 0 and 1, got ' .. Describe.value(time))
+    end
     for _, point in ipairs(points) do
         assert(math.abs(point.time - time) >= 0.0001, 'A point already exists at this time')
     end
@@ -42,7 +45,9 @@ function Model.append(points)
 end
 
 function Model.time(points, index, time)
-    assert(finite(time) and time >= 0 and time <= 1, 'Time must be a finite number within 0..1')
+    if not (finite(time) and time >= 0 and time <= 1) then
+        error('Time must be a finite number within 0..1, got ' .. Describe.value(time))
+    end
     local previous, nextPoint = points[index - 1], points[index + 1]
     assert(not previous or time > previous.time, 'Time must be after the previous point')
     assert(not nextPoint or time < nextPoint.time, 'Time must be before the next point')
@@ -57,7 +62,9 @@ function Model.time(points, index, time)
 end
 
 function Model.remove(points, index)
-    assert(#points > 2, 'A sequence needs at least two points')
+    if not (#points > 2) then
+        error('A sequence needs at least two points, got ' .. #points .. ' items')
+    end
     assert(index > 1 and index < #points, 'Keep the two endpoint points')
     table.remove(points, index)
     if points[index - 1] then

@@ -1,5 +1,6 @@
 local ipairs = require('../math.array').ipairs
 local Voice = require('./voice')
+local Describe = require('../core.util.describe')
 
 local Audio = {}
 Audio.__index = Audio
@@ -38,13 +39,14 @@ function Audio:scope(resources)
 end
 
 function Audio:addGroup(name, options)
-    assert(
-        type(name) == 'string' and not self.groups[name],
-        'Sound group already exists: ' .. tostring(name)
-    )
+    if not (type(name) == 'string' and not self.groups[name]) then
+        error('Sound group already exists: ' .. tostring(name))
+    end
     options = options or {}
     local parent = options.parent or 'master'
-    assert(self.groups[parent], 'Unknown parent sound group: ' .. parent)
+    if not self.groups[parent] then
+        error('Unknown parent sound group: ' .. parent)
+    end
     unit(options.volume or 1, 'Group volume')
     self.groups[name] =
         { volume = options.volume or 1, parent = parent, muted = options.muted or false }
@@ -71,7 +73,12 @@ function Audio:groupGain(name)
         unit(group.volume, 'Group volume')
         gain = gain * (group.muted and 0 or group.volume)
         name, depth = group.parent, depth + 1
-        assert(depth <= 32, 'Sound group parent cycle or hierarchy deeper than 32')
+        if not (depth <= 32) then
+            error(
+                'Sound group parent cycle or hierarchy deeper than 32, got '
+                    .. Describe.value(depth)
+            )
+        end
     end
     return gain
 end

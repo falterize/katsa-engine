@@ -1,4 +1,5 @@
 local Managed = require('./managedValue')
+local Describe = require('../core.util.describe')
 -- Array-compatible value; Scale/Offset aliases are useful for scalar UI lengths.
 local V = {}
 local fields = { X = 1, Y = 2, x = 1, y = 2, Scale = 1, Offset = 2, scale = 1, offset = 2 }
@@ -45,12 +46,16 @@ function V.__mul(a, b)
     if type(a) == 'number' then
         a, b = b, a
     end
-    assert(type(b) == 'number', 'Vector2 requires scalar multiplication')
+    if not (type(b) == 'number') then
+        error('Vector2 requires scalar multiplication, got ' .. Describe.value(b))
+    end
     return V.new(a[1] * b, a[2] * b)
 end
 
 function V.__div(a, b)
-    assert(type(b) == 'number' and b ~= 0, 'Invalid divisor')
+    if not (type(b) == 'number' and b ~= 0) then
+        error('Invalid divisor, got ' .. Describe.value(b))
+    end
     return a * (1 / b)
 end
 

@@ -1,3 +1,4 @@
+local Describe = require('../../../core.util.describe')
 local ImageCollider = {}
 
 local function hull(points)
@@ -36,7 +37,9 @@ local function build(data, options)
         resolution >= 1 and resolution <= 2048 and resolution % 1 == 0,
         'imageResolution must be an integer from 1 to 2048'
     )
-    assert(threshold >= 0 and threshold <= 1, 'alphaThreshold must be between zero and one')
+    if not (threshold >= 0 and threshold <= 1) then
+        error('alphaThreshold must be between zero and one, got ' .. Describe.value(threshold))
+    end
     assert(
         budget >= 1 and budget <= 16384 and budget % 1 == 0,
         'maxFixtures must be an integer from 1 to 16384'
@@ -165,7 +168,9 @@ end
 
 function ImageCollider.collect(descriptor, resources)
     local image = descriptor.image or descriptor.imagePath
-    assert(type(image) == 'string' and image ~= '', 'Image Collider2D requires an image path')
+    if not (type(image) == 'string' and image ~= '') then
+        error('Image Collider2D requires an image path, got ' .. Describe.value(image))
+    end
     local canonical = resources and resources:canonical(image) or image
     local key = table.concat({
         canonical,

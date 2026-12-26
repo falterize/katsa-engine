@@ -1,13 +1,13 @@
+local Describe = require('../../core.util.describe')
 -- UI layout walks mixed node classes: traced code never pays off here (see changelog).
 jit.off(true, true)
 
 local Canvas = {}
 
 local function finite(value, label)
-    assert(
-        type(value) == 'number' and value == value and math.abs(value) < math.huge,
-        'ScrollFrame.' .. label .. ' must be finite'
-    )
+    if not (type(value) == 'number' and value == value and math.abs(value) < math.huge) then
+        error('ScrollFrame.' .. label .. ' must be finite')
+    end
     return value
 end
 
@@ -56,7 +56,11 @@ function Canvas.window(node)
     local x, y = Canvas.axes(node)
     local size = node.absoluteCanvasSize
     local thickness = finite(node.scrollBarThickness, 'scrollBarThickness')
-    assert(thickness >= 0, 'ScrollFrame.scrollBarThickness must be nonnegative')
+    if not (thickness >= 0) then
+        error(
+            'ScrollFrame.scrollBarThickness must be nonnegative, got ' .. Describe.value(thickness)
+        )
+    end
     local width, height = node._width, node._height
     -- One scrollbar can make the other axis overflow; resolve the coupled insets.
     for _ = 1, 3 do

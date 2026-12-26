@@ -1,4 +1,5 @@
 local Managed = require('./managedValue')
+local Describe = require('../core.util.describe')
 
 local Vector3 = {}
 local components = { X = 1, Y = 2, Z = 3, x = 1, y = 2, z = 3 }
@@ -53,12 +54,18 @@ function Vector3.__mul(a, b)
     if type(a) == 'number' then
         a, b = b, a
     end
-    assert(type(b) == 'number', 'Vector3 multiplication requires a scalar; use dot or cross')
+    if not (type(b) == 'number') then
+        error(
+            'Vector3 multiplication requires a scalar; use dot or cross, got ' .. Describe.value(b)
+        )
+    end
     return Vector3.new(a[1] * b, a[2] * b, a[3] * b)
 end
 
 function Vector3.__div(a, b)
-    assert(type(b) == 'number' and b ~= 0, 'Invalid vector divisor')
+    if not (type(b) == 'number' and b ~= 0) then
+        error('Invalid vector divisor, got ' .. Describe.value(b))
+    end
     return a * (1 / b)
 end
 

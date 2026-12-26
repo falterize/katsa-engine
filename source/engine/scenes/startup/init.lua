@@ -1,4 +1,5 @@
 local Runtime = require('../../core.loop.runtime')
+local Describe = require('../../core.util.describe')
 
 -- What the engine's own main.lua hands to Bootstrap: the test registry (present only when
 -- validation/ is packaged), the engine command-line switches and hot reload. A project adds to
@@ -11,7 +12,9 @@ local Startup = {}
 -- the package path of a scene opened from a folder).
 local function restartScene(manager, scene)
     local source = scene.options and scene.options.package or scene.zone
-    assert(source, 'This scene cannot be re-created')
+    if not source then
+        error('This scene cannot be re-created, got ' .. Describe.value(source))
+    end
     manager:switch(Runtime.createScene, source)
 end
 

@@ -1,6 +1,7 @@
 local unpack = require('../../math.array').unpack
 local ipairs = require('../../math.array').ipairs
 local pairs = require('../../math.array').pairs
+local Describe = require('../../core.util.describe')
 -- Bake immutable render geometry into the local frame of a physical body.
 local M = require('../../math.math3d')
 local A = require('../../math.affine')
@@ -108,9 +109,13 @@ local function thickened(vertices)
     if kind == 'solid' then
         return vertices
     end
-    assert(kind ~= 'point', 'Convex collider requires distinct points')
+    if not (kind ~= 'point') then
+        error('Convex collider requires distinct points, got ' .. Describe.value(kind))
+    end
     local solid = Hull.thicken(vertices, 0.03)
-    assert(solid, 'Convex collider points are collinear')
+    if not solid then
+        error('Convex collider points are collinear, got ' .. Describe.value(solid))
+    end
     return solid
 end
 
@@ -123,11 +128,12 @@ local function bake(node, parts)
             vertices[i] = { M.transform(part.frame, v[1], v[2], v[3]) }
         end
         triangles = triangles + #vertices / 3
-        assert(
-            triangles <= node.maxTriangles,
-            'Collider geometry exceeds MaxTriangles; select a simpler source or raise the '
-                .. 'explicit limit'
-        )
+        if not (triangles <= node.maxTriangles) then
+            error(
+                'Collider geometry exceeds MaxTriangles; select a simpler source or raise the '
+                    .. 'explicit limit'
+            )
+        end
         baked[#baked + 1] = vertices
     end
     return baked
@@ -165,7 +171,9 @@ function Builder.build(node, body, parts)
         descriptor = { shape = 'Compound', children = children }
     elseif kind == 'simplified' then
         local hull = Decomposition.simplify(soup, node.hullPoints)
-        assert(hull, 'Convex collider requires distinct points')
+        if not hull then
+            error('Convex collider requires distinct points, got ' .. Describe.value(hull))
+        end
         descriptor = { shape = 'Convex', vertices = hull }
     else
         if kind == 'convex' then

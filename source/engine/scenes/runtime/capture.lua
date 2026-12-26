@@ -1,3 +1,4 @@
+local Describe = require('../../core.util.describe')
 -- Screenshots and video recordings of a scene, optionally of some layer groups only.
 --
 --   scene:capture({ file = 'shots/now.png' })                    -- what the scene draws
@@ -36,7 +37,9 @@ local function viewOf(host, options)
     local world = host.world
     local mask = options.layers and LayerPass.mask(world, options.layers, 'capture layers')
     if options.layers then
-        assert(mask, 'A capture needs at least one layer group')
+        if not mask then
+            error('A capture needs at least one layer group, got ' .. Describe.value(mask))
+        end
     end
     if options.size then
         local w, h = options.size[1], options.size[2]
@@ -130,7 +133,9 @@ end
 -- Screenshot of the next drawn frame. options: file (a PNG in the save directory) or
 -- done(imageData), plus layers, camera, size (see the top of this file).
 local function capture(host, options)
-    assert(type(options) == 'table', 'scene:capture takes a table of options')
+    if not (type(options) == 'table') then
+        error('scene:capture takes a table of options, got ' .. Describe.value(options))
+    end
     assert(
         type(options.file) == 'string' or type(options.done) == 'function',
         'scene:capture needs a file name or a done function'
@@ -157,7 +162,9 @@ local function record(host, options)
     assert(type(options) == 'table' and type(options.file) == 'string', 'scene:record needs a file')
     assert(not host._recording, 'This scene is already recording')
     local fps = options.fps or 30
-    assert(type(fps) == 'number' and fps > 0 and fps <= 240, 'Recording fps must be 1 to 240')
+    if not (type(fps) == 'number' and fps > 0 and fps <= 240) then
+        error('Recording fps must be 1 to 240, got ' .. Describe.value(fps))
+    end
     local view = viewOf(host, options)
     local w, h = katsa.graphics.getPixelDimensions()
     if view.size then

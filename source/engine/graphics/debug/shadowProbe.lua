@@ -1,10 +1,13 @@
+local Describe = require('../../core.util.describe')
 -- Opt-in whole-frame A/B probe with GPU completion through readback.
 -- Deltas estimate incremental costs, not isolated GPU timer-query durations.
 local Probe = {}
 
 function Probe.measure(renderer, world, camera, time, repeats)
     repeats = repeats or 3
-    assert(repeats >= 1 and repeats <= 20, 'Probe repeat limit is 1..20')
+    if not (repeats >= 1 and repeats <= 20) then
+        error('Probe repeat limit is 1..20, got ' .. Describe.value(repeats))
+    end
     renderer:draw(world, camera, time)
     local freeze, disabled = renderer.freezeShadowUpdates, renderer.shadows.samplingDisabled
     local frameCache = world.environment.render.frameCache

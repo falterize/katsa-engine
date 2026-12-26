@@ -1,3 +1,4 @@
+local Describe = require('../../../../core.util.describe')
 -- Lua geometry is also the compatibility representation for Jolt debug/sensors.
 local O = require('./types')
 local Math = require('source.engine.math.math3d')
@@ -66,7 +67,9 @@ function Colliders.add(body, collider)
             collider.indices and #collider.indices >= 3 and #collider.indices % 3 == 0,
             'Mesh collider requires triangle indices (1-based, three per triangle)'
         )
-        assert(self.type == 'Static', 'Mesh colliders are static-only')
+        if not (self.type == 'Static') then
+            error('Mesh colliders are static-only, got ' .. Describe.value(self.type))
+        end
         local min, max = { math.huge, math.huge, math.huge }, { -math.huge, -math.huge, -math.huge }
         for _, v in ipairs(collider.vertices) do
             for axis = 1, 3 do

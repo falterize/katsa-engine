@@ -125,7 +125,9 @@ function Decompose.run(soup, options)
     for key, value in pairs(options or {}) do
         settings[key] = value
     end
-    assert(#soup >= 3 and #soup % 3 == 0, 'Decomposition needs a triangle list')
+    if not (#soup >= 3 and #soup % 3 == 0) then
+        error('Decomposition needs a triangle list, got ' .. #soup .. ' items')
+    end
     if settings.maxHulls <= 1 then
         local single = Decompose.simplify(soup, settings.hullPoints)
         return { single }, { hulls = 1, voxels = 0 }

@@ -1,4 +1,5 @@
 local Array = require('./array')
+local Describe = require('../core.util.describe')
 -- Row-major affine matrices with column vectors; positive scales only.
 local Affine = {}
 
@@ -11,7 +12,9 @@ function Affine.copy(matrix, out)
 end
 
 function Affine.validate(matrix)
-    assert(Array.is(matrix), 'Transform must be an affine matrix')
+    if not (Array.is(matrix)) then
+        error('Transform must be an affine matrix, got ' .. Describe.value(matrix))
+    end
     for i = 1, 16 do
         local v = matrix[i]
         assert(

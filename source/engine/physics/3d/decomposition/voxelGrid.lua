@@ -1,3 +1,4 @@
+local Describe = require('../../../core.util.describe')
 -- Voxelisation of a triangle soup: marks the cells the surface passes through, then flood-fills the
 -- outside so that a closed model also fills its inside. An open (not watertight) model simply keeps
 -- its surface cells.
@@ -25,7 +26,9 @@ function Grid.build(soup, resolution)
         minZ, maxZ = math.min(minZ, p[3]), math.max(maxZ, p[3])
     end
     local longest = math.max(maxX - minX, maxY - minY, maxZ - minZ)
-    assert(longest > 0, 'Cannot voxelise an empty or single-point model')
+    if not (longest > 0) then
+        error('Cannot voxelise an empty or single-point model, got ' .. Describe.value(longest))
+    end
     local size = longest / resolution
     local self = setmetatable({
         size = size,

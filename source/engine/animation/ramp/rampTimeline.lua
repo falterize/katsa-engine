@@ -1,3 +1,4 @@
+local Describe = require('../../core.util.describe')
 -- Time units of a Ramp's keyframe tracks. Tracks are stored normalized (point time 0..1, the
 -- format every consumer samples), but an Animated Ramp is authored in seconds: a point can sit at
 -- any time and the animation lasts until its last point, like an F-curve. A Ramp that is sampled
@@ -46,7 +47,9 @@ end
 -- normalized times are rescaled by old / new.
 function Timeline.setDuration(ramp, seconds)
     assert(Timeline.usesSeconds(ramp), 'Only an Animated Ramp has a time axis in seconds')
-    assert(type(seconds) == 'number' and seconds >= MIN_DURATION, 'Duration must be positive')
+    if not (type(seconds) == 'number' and seconds >= MIN_DURATION) then
+        error('Duration must be positive, got ' .. Describe.value(seconds))
+    end
     assert(seconds <= Timeline.MAX_DURATION, 'An animation can last at most 3600 seconds')
     local factor = ramp.playbackTime / seconds
     if factor ~= 1 then

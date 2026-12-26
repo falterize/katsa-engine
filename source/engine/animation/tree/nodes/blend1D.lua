@@ -1,3 +1,4 @@
+local Describe = require('../../../core.util.describe')
 -- Blend1D: clips laid out along one parameter (for example idle / walk / run over `speed`);
 -- the two neighbours of the current value share the weight. `mode`: 'Interpolated' (default),
 -- 'Discrete' (the nearest clip only) or 'Carry' (discrete, the phase moves on to the next clip).
@@ -9,7 +10,9 @@ Blend1D.__index = Blend1D
 
 -- definition: { param = 'speed', points = { { 0, node }, { 2, node }, { 6, node } }, sync = true }
 function Blend1D.new(definition, build)
-    assert(type(definition.points) == 'table' and #definition.points >= 1, 'Blend1D needs points')
+    if not (type(definition.points) == 'table' and #definition.points >= 1) then
+        error('Blend1D needs points, got ' .. Describe.value(definition.points))
+    end
     local points = {}
     for i, point in ipairs(definition.points) do
         points[i] = { at = point[1], node = build(point[2]) }

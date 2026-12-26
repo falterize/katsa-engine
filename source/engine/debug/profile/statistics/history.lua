@@ -1,12 +1,19 @@
+local Describe = require('../../../core.util.describe')
 -- Bounded time buckets preserve spikes as well as means. No per-sample allocation.
 local History = {}
 History.__index = History
 
 function History.new(capacity, interval, aggregation)
     capacity, interval = capacity or 120, interval or 0.25
-    assert(capacity >= 1 and capacity % 1 == 0, 'History capacity must be a positive integer')
-    assert(interval > 0 and interval < math.huge, 'History interval must be finite and positive')
-    assert(aggregation == nil or aggregation == 'rate', 'Unknown history aggregation')
+    if not (capacity >= 1 and capacity % 1 == 0) then
+        error('History capacity must be a positive integer, got ' .. Describe.value(capacity))
+    end
+    if not (interval > 0 and interval < math.huge) then
+        error('History interval must be finite and positive, got ' .. Describe.value(interval))
+    end
+    if not (aggregation == nil or aggregation == 'rate') then
+        error('Unknown history aggregation, got ' .. Describe.value(aggregation))
+    end
     return setmetatable({
         aggregation = aggregation,
         capacity = capacity,

@@ -1,4 +1,5 @@
 local Node = require('../core.baseNode')
+local Describe = require('../../core.util.describe')
 
 local Effect = Node.define('SoundEffect', 'Node')
 local serial = 0
@@ -12,7 +13,12 @@ function Effect.initialize(self)
 end
 
 function Effect.mount(world, properties, parent)
-    assert(world.audio, 'World3D.audio must be assigned before creating sound effects')
+    if not world.audio then
+        error(
+            'World3D.audio must be assigned before creating sound effects, got '
+                .. Describe.value(world.audio)
+        )
+    end
     properties._audio = world.audio
     local node = Node.new(properties.className, properties, parent)
     local effects = world.audio.effects

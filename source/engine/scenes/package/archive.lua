@@ -1,5 +1,6 @@
 local Paths = require('./paths')
 local bit = require('bit')
+local Describe = require('../../core.util.describe')
 
 local Archive = {}
 local crcTable = {}
@@ -52,12 +53,16 @@ local function tarToZip(data)
         if prefix ~= '' then
             name = prefix .. '/' .. name
         end
-        local size =
-            assert(tonumber(field(header, 125, 12):match('^%s*(%d+)'), 8), 'Invalid TAR entry size')
+        local size = assert(
+            tonumber(field(header, 125, 12):match('^%s*(%d+)'), 8),
+            'Invalid TAR entry size, got ' .. Describe.value(header)
+        )
         local kind = header:sub(157, 157)
         assert(cursor + 511 + size <= #data, 'Truncated TAR entry')
         if kind == '5' and (name == '.' or name == './') then
-            assert(size == 0, 'TAR directories must have no payload')
+            if not (size == 0) then
+                error('TAR directories must have no payload, got ' .. Describe.value(size))
+            end
         elseif kind == '0' or kind == '\0' or kind == '5' then
             local isDirectory = kind == '5'
             assert(not isDirectory or size == 0, 'TAR directories must have no payload')
@@ -108,7 +113,9 @@ function Archive.read(source)
         data = source
     elseif source:match('^%a:') or source:match('^[/\\]') then
         local file, message = io.open(source, 'rb')
-        assert(file, message)
+        if not file then
+            error(message)
+        end
         local bytes = file:read('*a')
         file:close()
         data = katsa.filesystem.newFileData(bytes, source:match('[^/\\]+$'))

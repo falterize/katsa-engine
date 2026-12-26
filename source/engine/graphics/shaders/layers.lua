@@ -1,5 +1,6 @@
 local ipairs = require('../../math.array').ipairs
 local pairs = require('../../math.array').pairs
+local Describe = require('../../core.util.describe')
 -- Shader layers behave like layer groups: a symmetric interaction matrix. Layers start as
 -- Default2D (Shader2D) and Default3D (Shader3D and the 3D render). Priority orders effects.
 --   * A Shader2D processes the 3D render only if its layer interacts with Default3D.
@@ -35,7 +36,9 @@ function Layers:add(name, priority)
         'Shader layer name must be nonempty single-line text'
     )
     assert(not self.priorities[name], 'Duplicate shader layer')
-    assert(#self.names < MAX, 'At most ' .. MAX .. ' shader layers')
+    if not (#self.names < MAX) then
+        error('At most ' .. MAX .. ' shader layers')
+    end
     assert(not priority or priority > 0, 'Custom shader layers must be above the defaults')
     self.priorities[name] = priority or #self.names * 10
     self.links[name] = {}
@@ -48,7 +51,9 @@ local function isDefault(name)
 end
 
 function Layers:remove(name)
-    assert(self.priorities[name], 'Unknown shader layer: ' .. tostring(name))
+    if not self.priorities[name] then
+        error('Unknown shader layer: ' .. tostring(name))
+    end
     assert(not isDefault(name), 'Default shader layers cannot be removed')
     for index, existing in ipairs(self.names) do
         if existing == name then
@@ -64,9 +69,13 @@ function Layers:remove(name)
 end
 
 function Layers:rename(old, name)
-    assert(self.priorities[old], 'Unknown shader layer: ' .. tostring(old))
+    if not self.priorities[old] then
+        error('Unknown shader layer: ' .. tostring(old))
+    end
     assert(not isDefault(old), 'Default shader layers cannot be renamed')
-    assert(type(name) == 'string' and name:match('%S'), 'Shader layer name must not be empty')
+    if not (type(name) == 'string' and name:match('%S')) then
+        error('Shader layer name must not be empty, got ' .. Describe.value(name))
+    end
     assert(not self.priorities[name], 'Duplicate shader layer')
     for index, existing in ipairs(self.names) do
         if existing == old then

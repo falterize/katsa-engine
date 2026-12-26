@@ -3,6 +3,7 @@ local readValue = require('../../math.managedValue').read
 local Array = require('../../math.array')
 local unpack = require('../../math.array').unpack
 local ipairs = require('../../math.array').ipairs
+local Describe = require('../../core.util.describe')
 -- Shared by World2D and BillboardUI canvases; no separate surface UI renderer.
 local Modifiers = {}
 
@@ -26,7 +27,9 @@ function Modifiers.bindGradient(ui, node, target, override)
         or ui.resources:own((Programs.compile('assets/shaders/engine/uiGradient.glsl')))
     local shader = ui.gradientShader
     local stops = gradient:gradientStops()
-    assert(Array.is(stops) and #stops >= 2 and #stops <= 16, 'Ramp requires 2..16 colorStops')
+    if not (Array.is(stops) and #stops >= 2 and #stops <= 16) then
+        error('Ramp requires 2..16 colorStops, got ' .. Describe.value(stops))
+    end
     local colors, times = gradient._colors or {}, gradient._times or {}
     gradient._colors, gradient._times = colors, times
     local previous = -1
@@ -35,7 +38,9 @@ function Modifiers.bindGradient(ui, node, target, override)
             stop.time >= 0 and stop.time <= 1 and stop.time > previous,
             'Gradient times must increase within 0..1'
         )
-        assert(Array.is(stop.color) and #stop.color >= 3, 'Gradient stop requires an RGB color')
+        if not (Array.is(stop.color) and #stop.color >= 3) then
+            error('Gradient stop requires an RGB color, got ' .. Describe.value(stop.color))
+        end
         local c = colors[i] or {}
         colors[i] = c
         for component = 1, 4 do

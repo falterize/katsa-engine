@@ -1,5 +1,6 @@
 local Models = require('../../import.models')
 local M = require('../../math.math3d')
+local Describe = require('../../core.util.describe')
 
 local Source = {}
 local unitScale = { 1, 1, 1 }
@@ -8,8 +9,12 @@ local origin = { 0, 0, 0 }
 function Source.path(source, resources)
     assert(type(source) == 'string' and source ~= '', 'Enter a model path')
     local path = resources:canonical(source)
-    assert(Models.supports(path), 'Collider models support OBJ, GLB, glTF and .blend')
-    assert(katsa.filesystem.getInfo(path, 'file'), 'Missing collider model: ' .. source)
+    if not (Models.supports(path)) then
+        error('Collider models support OBJ, GLB, glTF and .blend, got ' .. Describe.value(path))
+    end
+    if not (katsa.filesystem.getInfo(path, 'file')) then
+        error('Missing collider model: ' .. source)
+    end
     return path
 end
 
@@ -24,7 +29,9 @@ function Source.collect(holder, source, body)
         end)
         holder._model, holder._modelError = ok and result or nil, not ok and tostring(result) or nil
     end
-    assert(not holder._modelError, holder._modelError)
+    if not not holder._modelError then
+        error(holder._modelError)
+    end
     local model = holder._model
     local scale = holder.size or unitScale
     holder._modelScaleSnapshot = holder._modelScaleSnapshot or {}

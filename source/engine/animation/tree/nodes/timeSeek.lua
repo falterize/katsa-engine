@@ -1,3 +1,4 @@
+local Describe = require('../../../core.util.describe')
 -- TimeSeek: moves the clips of `child` to a time in seconds when its parameter is set, then clears
 -- the parameter (a one-shot request):
 --
@@ -7,7 +8,9 @@ local TimeSeek = {}
 TimeSeek.__index = TimeSeek
 
 function TimeSeek.new(definition, build)
-    assert(type(definition.seek) == 'string', 'TimeSeek needs a seek parameter name')
+    if not (type(definition.seek) == 'string') then
+        error('TimeSeek needs a seek parameter name, got ' .. Describe.value(definition.seek))
+    end
     local child = build(definition.child)
     return setmetatable({
         kind = 'TimeSeek',
