@@ -14,7 +14,8 @@ local KEYBOARD = {
     { 'SPACE', 'JUMP' },
     { 'T', 'RESET TARGETS' },
     { 'F5', 'PSX / MODERN LOOK' },
-    { 'ESC', 'FREE THE MOUSE' },
+    { 'TAB', 'SCOREBOARD (HOLD)' },
+    { 'ESC / M', 'MENU (ROOMS, SETTINGS)' },
 }
 local GAMEPAD = {
     { 'LEFT STICK', 'MOVE' },
@@ -25,12 +26,15 @@ local GAMEPAD = {
     { 'X', 'RELOAD' },
     { 'A', 'JUMP' },
     { 'L3', 'SPRINT' },
+    { 'BACK', 'SCOREBOARD' },
+    { 'START', 'MENU' },
 }
 local TOUCH = {
     { 'LEFT THUMB', 'MOVE (PUSH FAR TO SPRINT)' },
     { 'RIGHT THUMB', 'LOOK' },
     { 'FIRE / AIM / JUMP', 'BUTTONS ON THE RIGHT' },
     { 'R / LIGHT', 'RELOAD / FLASHLIGHT' },
+    { 'MENU / TAB', 'BUTTONS AT THE BOTTOM RIGHT' },
 }
 
 function Tutorial.new(state)

@@ -136,7 +136,7 @@ function Hud.new(state)
         anchorPoint = { 1, 0 },
         position = { 1, -20, 0, 20 },
         size = { 0, 200, 0, 22 },
-        text = self.touch and '' or 'H  HELP',
+        text = self.touch and '' or 'H  HELP     ESC  MENU',
         fontSize = 15,
         textColor = UiStyle.colors.dim,
         align = 'Right',
@@ -239,9 +239,12 @@ function Hud:update(dt)
             local x, y, depth = camera:project(popup.world)
             if x and depth and depth > 0 then
                 popup.label.position = { 0, x, 0, y - popup.age * 60 }
-                popup.label.textTransparency = Mathx.clamp(popup.age * popup.age, 0, 1)
+                local fade = Mathx.clamp(popup.age * popup.age, 0, 1)
+                popup.label.textTransparency = fade
+                popup.label.stroke.transparency = fade -- the outline fades with the letters, or it is left alone
             else
                 popup.label.textTransparency = 1
+                popup.label.stroke.transparency = 1
             end
         end
     end

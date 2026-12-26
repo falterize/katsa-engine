@@ -244,7 +244,7 @@ def white(size):
 
 
 def grime(array, strength=1.0):
-    """Makes a clean texture dirty and run down: faded colour, damp stains, rust drips and specks."""
+    """Makes a clean texture dirty and run down: faded colour, damp stains and rust drips (no random dots: they read as noise)."""
     size = array.shape[0]
     gray = array.mean(axis=-1, keepdims=True)
     out = gray + (array - gray) * 0.5  # most of the colour is gone
@@ -262,8 +262,7 @@ def grime(array, strength=1.0):
     drips = np.asarray(Image.fromarray((drips * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(0.8))) / 255.0
     rust = np.array([0.55, 0.28, 0.12])
     out = out * (1 - 0.6 * drips[..., None] * strength) + 255 * rust * 0.25 * drips[..., None] * strength
-    specks = (RNG.random((size, size)) > 0.985)[..., None] * 40.0
-    return out - specks
+    return out
 
 
 def main(folder):

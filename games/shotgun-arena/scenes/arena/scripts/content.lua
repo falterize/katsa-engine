@@ -18,9 +18,12 @@ function Content.create(scene)
         physics = scene:createPhysics3D({ unitsPerMeter = 1, interpolate = true }),
     }, Content)
 
+    Settings.load(scene)
     self.environment = Atmosphere.apply(world)
+    Settings.apply(self)
     ArenaBuilder.build(world)
     self.targets = TargetField.new(world, events)
+    self.lamps = Lamps.new(world)
 
     self.look = PlayerLook.new(Config.player.spawnYaw, 0)
     self.player = PlayerBody.new(world, self.physics, events)
@@ -76,8 +79,8 @@ function Content:startRoom(options)
         local ok, rules = pcall(function()
             return NetRules.new({
                 port = port,
-                name = options.name .. "'s room",
-                maxPlayers = 8,
+                name = options.roomName or (options.name .. "'s room"),
+                maxPlayers = options.maxPlayers or 8,
                 spawns = Config.player.spawns,
                 health = Config.player.maxHealth,
             }):start()

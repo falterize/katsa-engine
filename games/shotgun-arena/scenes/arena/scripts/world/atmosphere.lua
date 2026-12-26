@@ -18,7 +18,7 @@ function Atmosphere.apply(world)
         castShadow = false,
     })
     local e = world:find('Environment')
-    e.ambient = { 52, 58, 54 }
+    e.ambient = { 70, 76, 72 }
     e.exposure = 0.9
     e.sky.enabled = true
     e.sky.color = { 120, 132, 112 } -- a dead, grey-green overcast
@@ -68,7 +68,7 @@ local STYLES = {
 
 function Atmosphere.setStyle(e, name)
     local style = STYLES[name]
-    e.render.renderDensity = style.density
+    e.render.renderDensity = (Settings and Settings.values.density) or style.density
     e.render.msaa = style.msaa
     e.render.screenSpaceAA = style.fxaa
     e.ssao.enabled = style.ssao

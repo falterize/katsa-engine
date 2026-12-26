@@ -29,6 +29,15 @@ function PlayerControls:update(dt)
     if not playing or map:justPressed('freeCursor') then
         self:captureCursor(false)
     end
+    -- Alt-tabbing away drops the captured cursor without telling us: believe the real state.
+    if self.captured and not self.touch and not self.scripted and not katsa.mouse.getRelativeMode() then
+        self.captured = false
+    end
+    if playing and not self.blocked and not self.touch and not self.captured
+        and (map:justPressed('fire') or map:justPressed('aim')) then
+        self:captureCursor(true) -- the click that comes back to the window captures the mouse
+        self.justCaptured = true
+    end
     command:clearButtons()
     if self.scripted then
         self.scripted(command, dt, self.look)
@@ -44,8 +53,10 @@ function PlayerControls:update(dt)
     command.jump = map:justPressed('jump')
     command.sprint = map:isDown('sprint')
     -- The cursor must be captured for the mouse to fire: the first click only captures it.
-    command.fire = self.captured and map:isDown('fire')
-    command.firePressed = self.captured and map:justPressed('fire')
+    local ready = self.captured and not self.justCaptured
+    command.fire = ready and map:isDown('fire')
+    command.firePressed = ready and map:justPressed('fire')
+    self.justCaptured = false
     command.reload = map:justPressed('reload')
     command.aim = map:isDown('aim')
     command.flashlight = map:justPressed('flashlight')
@@ -58,6 +69,7 @@ end
 
 -- A click on the world captures the cursor on a computer.
 function PlayerControls:pointerpressed(id, x, y)
+    -- Any mouse button captures (the first click after coming back to the window included).
     if id == 'mouse' and not self.touch and self:playing() and not self.blocked then
         self:captureCursor(true)
     end

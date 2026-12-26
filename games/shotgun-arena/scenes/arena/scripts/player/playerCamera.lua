@@ -100,7 +100,7 @@ function PlayerCamera:update(dt, body, command, look)
     self.fovKick:update(dt)
 
     -- Head bob: strength follows the speed, phase follows the distance walked.
-    local moving = body.grounded and body.horizontalSpeed or 0
+    local moving = body.onGround and body.horizontalSpeed or 0
     self.bobAmount = self.bobAmount + (Mathx.clamp(moving / Config.player.walkSpeed, 0, 1.4) - self.bobAmount)
         * Mathx.damp(10, dt)
     -- The phase runs on frame time. Reading the distance the physics has walked made the bob (and

@@ -10,7 +10,6 @@ local Net = require('source.engine.net')
 local MainMenu = { className = 'MainMenu' }
 MainMenu.__index = MainMenu
 
-local PORT = 7777
 local INTRO = 2.2 -- seconds until the logo starts to move to its place
 local SETTLE = 1.1 -- and how long that takes
 local GHOSTS = 10
@@ -33,7 +32,6 @@ function MainMenu.new(state)
         servers = {},
         lastLogo = { 0.5, 0.42 },
         orbit = 0,
-        name = 'PLAYER' .. math.random(10, 99),
         message = '',
     }, MainMenu)
     self.root = ui:create('Frame', {
@@ -104,13 +102,33 @@ function MainMenu.new(state)
         }, self.panel)
         ui:create('UIStroke', { target = 'Text', color = { 0, 0, 0 }, thickness = { 0, 2 } }, row)
         row.press:connect(function()
-            if self.items[i] and self.open then
+            if self.items[i] and self.open and not self.editing then
                 self.selected = i
                 self:activate()
             end
         end)
         self.rows[i] = row
     end
+    -- One text box serves every text row: it is moved over the row being edited.
+    self.editor = ui:create('TextBox', {
+        name = 'Editor',
+        size = { 1, -32, 0, 40 },
+        fontSize = 24,
+        text = '',
+        textColor = style.colors.accent,
+        backgroundColor = { 0.02, 0.02, 0.02 },
+        backgroundTransparency = 0.1,
+        align = 'Left',
+        visible = false,
+        zIndex = 5,
+    }, self.panel)
+    ui:create('UIStroke', { target = 'Border', color = style.colors.accent, thickness = { 0, 2 } }, self.editor)
+    self.editor.submitted:connect(function(_, text)
+        self:commitEdit(text)
+    end)
+    self.editor.focusLost:connect(function()
+        self:commitEdit(self.editor.text)
+    end)
     self.footer = style.text(ui, {
         anchorPoint = { 0.5, 1 },
         position = { 0.74, 0, 1, -22 },
@@ -122,10 +140,24 @@ function MainMenu.new(state)
     return self
 end
 
--- Items of the current screen: { text, action }.
+-- Items of the current screen. Kinds: plain actions, `field` (text typed into the editor, value in
+-- Settings), `step` (a number changed with left/right or by clicking).
+local STEPS = {
+    maxPlayers = { 2, 16, 1, '%d' },
+    density = { 0.5, 2, 0.25, '%.2f' },
+    sensitivity = { 0.03, 0.4, 0.01, '%.2f' },
+    fov = { 60, 110, 5, '%d' },
+}
+
 function MainMenu:buildItems()
-    local state = self.state
+    local state, v = self.state, Settings.values
     local items = {}
+    local function field(label, key, max)
+        items[#items + 1] = { label = label, field = key, max = max }
+    end
+    local function step(label, key)
+        items[#items + 1] = { label = label, step = key }
+    end
     if self.screen == 'join' then
         self.title.text = 'LAN ROOMS'
         for _, server in ipairs(self.servers) do
@@ -134,11 +166,22 @@ function MainMenu:buildItems()
                 server = server,
             }
         end
-        if #items == 0 then
-            self.message = 'SEARCHING THE NETWORK ...'
-        else
-            self.message = ''
+        if #items == 0 and self.message == '' then
+            self.hint = 'SEARCHING THE NETWORK ...'
         end
+        items[#items + 1] = { text = 'BACK', back = true }
+    elseif self.screen == 'host' then
+        self.title.text = 'HOST A ROOM'
+        field('ROOM', 'roomName', 18)
+        field('PORT', 'port', 5)
+        step('PLAYERS', 'maxPlayers')
+        items[#items + 1] = { text = 'START ROOM', start = true }
+        items[#items + 1] = { text = 'BACK', back = true }
+    elseif self.screen == 'settings' then
+        self.title.text = 'SETTINGS'
+        step('RENDER DENSITY', 'density')
+        step('MOUSE SENS', 'sensitivity')
+        step('FOV', 'fov')
         items[#items + 1] = { text = 'BACK', back = true }
     else
         self.title.text = state.net and 'PAUSED' or 'MAIN MENU'
@@ -152,12 +195,66 @@ function MainMenu:buildItems()
             items[#items + 1] = { text = 'HOST ROOM', host = true }
             items[#items + 1] = { text = 'JOIN ROOM', join = true }
         end
+        field('NICK', 'name', 14)
+        items[#items + 1] = { text = 'SETTINGS', settings = true }
         if not state.controls.touch then
             items[#items + 1] = { text = 'QUIT', quit = true }
         end
     end
+    for _, item in ipairs(items) do
+        if item.field then
+            item.text = item.label .. '  ' .. tostring(v[item.field])
+        elseif item.step then
+            local def = STEPS[item.step]
+            item.text = item.label .. '  < ' .. string.format(def[4], v[item.step]) .. ' >'
+        end
+    end
     self.items = items
     self.selected = math.max(1, math.min(self.selected, #items))
+end
+
+-- Left/right (or a click) on a step item.
+function MainMenu:change(item, direction)
+    local def = STEPS[item.step]
+    local value = Settings.values[item.step] + direction * def[3]
+    if value > def[2] + 1e-6 then
+        value = def[1]
+    elseif value < def[1] - 1e-6 then
+        value = def[2]
+    end
+    Settings.values[item.step] = math.floor(value / def[3] + 0.5) * def[3]
+    Settings.apply(self.state)
+    Settings.save()
+end
+
+function MainMenu:startEdit(item, row)
+    self.editing = item
+    self.editor.position = { 0, 16, 0, row.position[4] }
+    self.editor.maxLength = item.max
+    self.editor.text = tostring(Settings.values[item.field])
+    self.editor.visible = true
+    self.editor:focus(true)
+end
+
+-- Takes the typed text: names are letters, digits, - and _; the port is a number.
+function MainMenu:commitEdit(text)
+    local item = self.editing
+    if not item then
+        return
+    end
+    self.editing, self.editCooldown = nil, 0.25
+    self.editor.visible = false
+    local v = Settings.values
+    if item.field == 'port' then
+        local port = math.floor(tonumber(text) or v.port)
+        v.port = math.max(1024, math.min(65535, port))
+    else
+        local clean = tostring(text):gsub('[^%w_%-]', ''):sub(1, item.max)
+        if clean ~= '' then
+            v[item.field] = clean
+        end
+    end
+    Settings.save()
 end
 
 function MainMenu:show(open)
@@ -202,6 +299,7 @@ function MainMenu:activate()
     if not item then
         return
     end
+    self.message = ''
     local state = self.state
     if item.offline then
         state:leaveRoom()
@@ -212,15 +310,23 @@ function MainMenu:activate()
     elseif item.resume then
         self:show(false)
     elseif item.host then
-        state:startRoom({ host = true, port = PORT, name = self.name })
-        state.started = true
-        self:show(false)
-        state.tutorial:show(true)
+        self.screen, self.selected = 'host', 1
+    elseif item.start then
+        local v = Settings.values
+        if state:startRoom({ host = true, port = v.port, name = v.name, roomName = v.roomName, maxPlayers = v.maxPlayers }) then
+            state.started = true
+            self:show(false)
+            state.tutorial:show(true)
+        else
+            self.message = 'COULD NOT HOST: PORT ' .. v.port .. ' IS BUSY?'
+        end
+    elseif item.settings then
+        self.screen, self.selected = 'settings', 1
     elseif item.join then
         self.screen, self.selected = 'join', 1
         self:startBrowser(true)
     elseif item.server then
-        state:startRoom({ address = item.server.address, port = item.server.port, name = self.name })
+        state:startRoom({ address = item.server.address, port = item.server.port, name = Settings.values.name })
         state.started = true
         self:show(false)
         state.tutorial:show(true)
@@ -230,6 +336,10 @@ function MainMenu:activate()
     elseif item.back then
         self.screen, self.selected = 'main', 1
         self:stopBrowser()
+    elseif item.field then
+        self:startEdit(item, self.rows[self.selected])
+    elseif item.step then
+        self:change(item, 1)
     elseif item.quit then
         katsa.quit()
     end
@@ -255,8 +365,9 @@ function MainMenu:update(dt)
     local y = 0.42 + (0.5 - 0.42) * move
     local scale = 1.25 - 0.3 * move
     local idle = ease((t - INTRO - SETTLE) / 0.6)
-    x = x + math.sin(t * 0.8) * 0.006 * idle
-    y = y + math.sin(t * 0.6 + 1) * 0.012 * idle
+    -- A slow figure-eight drift, wide enough to see (about 45 px sideways, 30 px up and down).
+    x = x + math.sin(t * 1.1) * 0.032 * idle
+    y = y + math.sin(t * 2.2 + 1) * 0.03 * idle
     -- Coming in, the logo also falls a little from above.
     y = y - (1 - ease(t / 1.6)) * 0.08
     local vx, vy = (x - self.lastLogo[1]) / math.max(dt, 1e-3), (y - self.lastLogo[2]) / math.max(dt, 1e-3)
@@ -265,8 +376,8 @@ function MainMenu:update(dt)
     self.logoBox.size = { 0, 560 * scale, 0, 210 * scale }
     -- Trail length in logo widths: long while it arrives, shorter while it flies, a shiver at rest.
     local arrive = (1 - ease(t / 1.8)) * 0.55
-    local tx = Mathx.clamp(-vx * 0.9 + arrive, -0.7, 0.7)
-    local ty = Mathx.clamp(-vy * 1.2, -0.3, 0.3)
+    local tx = Mathx.clamp(-vx * 1.6 + arrive, -0.8, 0.8)
+    local ty = Mathx.clamp(-vy * 1.6, -0.35, 0.35)
     self.logo.imageTransparency = 1 - fade
     for i, ghost in ipairs(self.ghosts) do
         local k = i / GHOSTS
@@ -290,15 +401,27 @@ function MainMenu:update(dt)
     self:buildItems()
 
     -- Keyboard and gamepad.
-    if self.panel.visible then
-        if map:justPressed('menuDown') then
+    self.editCooldown = math.max(0, (self.editCooldown or 0) - dt)
+    if self.panel.visible and not self.editing and self.editCooldown <= 0 then
+        local item = self.items[self.selected]
+        if item and item.step and map:justPressed('menuLeft') then
+            self:change(item, -1)
+        elseif item and item.step and map:justPressed('menuRight') then
+            self:change(item, 1)
+        elseif map:justPressed('menuDown') then
             self.selected = self.selected % #self.items + 1
         elseif map:justPressed('menuUp') then
             self.selected = (self.selected - 2) % #self.items + 1
         elseif map:justPressed('confirm') or map:justPressed('jump') then
             self:activate()
-        elseif map:justPressed('menu') and self.state.started then
-            self:show(false)
+        elseif map:justPressed('menu') then
+            -- Back one screen; from the first screen back into the game (once there is one).
+            if self.screen ~= 'main' then
+                self.screen, self.selected, self.message = 'main', 1, ''
+                self:stopBrowser()
+            elseif self.state.started then
+                self:show(false)
+            end
         end
     end
     self.panel.size = { 0, 380, 0, 70 + #self.items * 46 }
@@ -308,12 +431,20 @@ function MainMenu:update(dt)
         row.visible = item ~= nil
         if item then
             local picked = i == self.selected
-            row.text = (picked and '> ' or '  ') .. item.text
+            row.text = (picked and '> ' or '  ') .. ((self.editing == item) and '' or item.text)
             row.textColor = picked and colors.accent or colors.text
             row.backgroundTransparency = picked and 0.7 or 1
         end
     end
-    self.footer.text = self.message ~= '' and self.message or (self.screen == 'main' and ('NAME  ' .. self.name) or '')
+    local hint = 'UP/DOWN  ENTER SELECT  ESC BACK'
+    local item = self.items[self.selected]
+    if item and item.step then
+        hint = 'LEFT/RIGHT CHANGE  ESC BACK'
+    elseif item and item.field then
+        hint = 'ENTER TO TYPE, ENTER AGAIN TO SAVE'
+    end
+    self.footer.text = self.message ~= '' and self.message or (self.hint or hint)
+    self.hint = nil
 end
 
 -- The arena turns slowly behind the menu: called after the player camera has been placed.

@@ -55,6 +55,7 @@ function Simulation:update2D(dt)
     local s = self.state
     s.world2D:updateNodes(dt)
     s.tutorial:update(dt)
+    s.lamps:update(dt)
     s.menu:update(dt)
     if s.netHud then
         s.netHud:update(dt)

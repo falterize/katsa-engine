@@ -29,6 +29,7 @@ function PlayerBody.new(world, physics, events, name)
         wishZ = 0,
         sprinting = false,
         grounded = false,
+        onGround = false, -- `grounded` with a 0.12 s grace, for animation (a probe can miss for one step)
         wasGrounded = false,
         sinceGrounded = math.huge,
         jumpBuffer = 0,
@@ -102,6 +103,7 @@ function PlayerBody:step(dt)
         self.fallSpeed = 0
     end
     self.sinceGrounded = self.grounded and 0 or self.sinceGrounded + dt
+    self.onGround = self.sinceGrounded < 0.12
 
     local length = math.max(1, math.sqrt(self.wishX ^ 2 + self.wishZ ^ 2))
     local top = self.sprinting and cfg.sprintSpeed or cfg.walkSpeed

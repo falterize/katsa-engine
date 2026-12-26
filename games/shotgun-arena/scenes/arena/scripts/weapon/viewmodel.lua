@@ -12,7 +12,9 @@ local HIP_TURN = { 2, -4, 0 } -- resting rotation: pitch, yaw, roll degrees
 local SPRINT_POSE = { -0.04, -0.12, -0.12, 38, -22, 12 } -- position offset then rotation offset
 local RELOAD_POSE = { -0.1, -0.06, -0.06, -18, -26, 30 }
 -- 1: the gun lags behind a turn (swings against it); -1: it leads (swings with it).
-local SWAY_SIGN = -1
+-- Turning the view does not swing the gun at all by default: it is fixed to the camera, which looked
+-- wrong and inverted when it lagged. Set to 1 to let it trail a turn, -1 to let it lead (small).
+local SWAY_SIGN = 0
 local PUMP_TRAVEL = 0.075 -- how far the pump slides back, meters (model's local Z)
 
 -- The importer may prefix part names with the model's name.
@@ -132,13 +134,13 @@ function Viewmodel:update(dt, weapon, body, command, look)
     end
 
     -- Blend factors toward their targets.
-    local sprintTarget = (body.sprinting and body.grounded and body.horizontalSpeed > 6 and weapon.state == 'ready') and 1 or 0
+    local sprintTarget = (body.sprinting and body.onGround and body.horizontalSpeed > 6 and weapon.state == 'ready') and 1 or 0
     self.sprint = self.sprint + (sprintTarget - self.sprint) * Mathx.damp(9, dt)
     local reloading = weapon.state == 'reloadStart' or weapon.state == 'loading'
     self.reload = self.reload + ((reloading and 1 or 0) - self.reload) * Mathx.damp(10, dt)
 
     -- Walk bob: the same phase as the camera, so the hands and the head move together.
-    local walk = Mathx.clamp((body.grounded and body.horizontalSpeed or 0) / Config.player.walkSpeed, 0, 1.4)
+    local walk = Mathx.clamp((body.onGround and body.horizontalSpeed or 0) / Config.player.walkSpeed, 0, 1.4)
     local phase = self.camera.bobPhase
     local bobTarget = walk
     self.bobY = self.bobY + (bobTarget - self.bobY) * Mathx.damp(8, dt)

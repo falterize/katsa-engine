@@ -9,9 +9,9 @@ function Flashlight.new(state)
         name = 'Flashlight',
         position = { 0.14, -0.12, 0.15 },
         color = { 255, 240, 210 },
-        brightness = 12,
-        range = 48,
-        radius = 14,
+        brightness = 22,
+        range = 60,
+        radius = 26, -- a wide cone, with the soft falloff of the engine's spot light
         castShadow = false,
         fogClearing = 0.8,
         enabled = true,
@@ -38,7 +38,7 @@ function Flashlight:update(dt, command)
     elseif math.random() < dt * 0.05 then
         self.flicker = 0.12
     end
-    local beam = 12 * (0.96 + math.sin(self.time * 37) * 0.025)
+    local beam = 22 * (0.96 + math.sin(self.time * 37) * 0.025)
     if self.flicker > 0 then
         beam = beam * (math.random() < 0.5 and 0.15 or 0.7)
     end

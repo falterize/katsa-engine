@@ -27,7 +27,7 @@ function UiStyle.text(ui, props, parent)
     props.backgroundTransparency = props.backgroundTransparency or 1
     props.interactable = props.interactable == nil and false or props.interactable
     local node = ui:create('Label', props, parent)
-    ui:create('UIStroke', { target = 'Text', color = { 0, 0, 0 }, thickness = { 0, 2 } }, node)
+    node.stroke = ui:create('UIStroke', { target = 'Text', color = { 0, 0, 0 }, thickness = { 0, 2 } }, node)
     return node
 end
 
