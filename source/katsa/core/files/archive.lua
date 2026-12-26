@@ -28,7 +28,9 @@ Archive.normalize = normalize
 function Archive.new(reader, size, label)
     local tailSize = math.min(size, 65557)
     local tail = reader(size - tailSize, tailSize)
-    assert(tail and #tail == tailSize, 'Cannot read archive: ' .. tostring(label))
+    if not (tail and #tail == tailSize) then
+        error('Cannot read archive: ' .. tostring(label))
+    end
     local eocd
     for i = #tail - 21, 1, -1 do
         if sub(tail, i, i + 3) == 'PK\5\6' then
@@ -36,17 +38,31 @@ function Archive.new(reader, size, label)
             break
         end
     end
-    assert(eocd, 'Not a ZIP archive: ' .. tostring(label))
+    if not eocd then
+        error('Not a ZIP archive: ' .. tostring(label))
+    end
     local count = u16(tail, eocd + 10)
     local directorySize = u32(tail, eocd + 12)
     local directoryOffset = u32(tail, eocd + 16)
-    assert(count ~= 0xFFFF and directoryOffset ~= 0xFFFFFFFF, 'ZIP64 archives are not supported')
+    if not (count ~= 0xFFFF and directoryOffset ~= 0xFFFFFFFF) then
+        error('ZIP64 archives are not supported: ' .. tostring(label))
+    end
     local eocdPosition = size - tailSize + eocd - 1
     -- Prefix (for example an executable) before the archive data.
     local base = eocdPosition - directorySize - directoryOffset
-    assert(base >= 0, 'Corrupt ZIP directory: ' .. tostring(label))
+    if not (base >= 0) then
+        error('Corrupt ZIP directory: ' .. tostring(label))
+    end
     local directory = reader(base + directoryOffset, directorySize)
-    assert(directory and #directory == directorySize, 'Cannot read ZIP directory')
+    if not (directory and #directory == directorySize) then
+        error(
+            ('Cannot read the ZIP directory of %s (%d bytes at %d)'):format(
+                tostring(label),
+                directorySize,
+                base + directoryOffset
+            )
+        )
+    end
 
     local self = setmetatable({
         reader = reader,
@@ -56,8 +72,12 @@ function Archive.new(reader, size, label)
         directories = { [''] = {} },
     }, Archive)
     local p = 1
-    for _ = 1, count do
-        assert(sub(directory, p, p + 3) == 'PK\1\2', 'Corrupt ZIP directory entry')
+    for index = 1, count do
+        if not (sub(directory, p, p + 3) == 'PK\1\2') then
+            error(
+                ('Corrupt ZIP directory entry %d of %d in %s'):format(index, count, tostring(label))
+            )
+        end
         local method = u16(directory, p + 10)
         local compressed = u32(directory, p + 20)
         local uncompressed = u32(directory, p + 24)
@@ -107,7 +127,9 @@ local SEVEN_ZIP_SIGNATURE = '7z\188\175\39\28'
 
 function Archive.fromFile(path, nativeLib)
     local kind, size = nativeLib.stat(path)
-    assert(kind == 'file', 'Archive not found: ' .. path)
+    if not (kind == 'file') then
+        error('Archive not found: ' .. path)
+    end
     if nativeLib.readRange(path, 0, 6) == SEVEN_ZIP_SIGNATURE then
         return require('source.katsa.core.compression.sevenZip').new(
             nativeLib.readRange(path, 0, size),
@@ -146,16 +168,36 @@ function Archive:read(path)
         return nil
     end
     local header = self.reader(self.base + file.offset, 30)
-    assert(header and sub(header, 1, 4) == 'PK\3\4', 'Corrupt ZIP local header')
+    if not (header and sub(header, 1, 4) == 'PK\3\4') then
+        error(('Corrupt ZIP local header of %s in %s'):format(path, tostring(self.label)))
+    end
     local nameLength, extraLength = u16(header, 27), u16(header, 29)
     local raw =
         self.reader(self.base + file.offset + 30 + nameLength + extraLength, file.compressed)
-    assert(raw and #raw == file.compressed, 'Truncated ZIP entry')
+    if not (raw and #raw == file.compressed) then
+        error(
+            ('Truncated ZIP entry %s in %s: %d of %d bytes'):format(
+                path,
+                tostring(self.label),
+                raw and #raw or 0,
+                file.compressed
+            )
+        )
+    end
     if file.method == 0 then
         return raw
     elseif file.method == 8 then
         local data = Inflate.raw(raw, 1)
-        assert(#data == file.size, 'ZIP entry size mismatch')
+        if not (#data == file.size) then
+            error(
+                ('ZIP entry %s in %s unpacked to %d bytes, expected %d'):format(
+                    path,
+                    tostring(self.label),
+                    #data,
+                    file.size
+                )
+            )
+        end
         return data
     end
     error('Unsupported ZIP compression method: ' .. file.method)

@@ -58,7 +58,14 @@ function ClientReplication:create(op)
     local ok, node = pcall(self.world.create, self.world, op.class, properties, parent)
     if not ok then
         katsa.log.warn(
-            'Replication could not create ' .. tostring(op.class) .. ': ' .. tostring(node)
+            ('Replication could not create %s "%s" under %s: %s'):format(
+                tostring(op.class),
+                tostring(properties.name),
+                require('source.engine.core.util.describe').node(parent),
+                tostring(node)
+            ),
+            'Net',
+            false
         )
         return
     end

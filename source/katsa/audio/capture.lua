@@ -26,8 +26,12 @@ function Audio.startCapture(options)
     options = options or {}
     assert(not active, 'An audio capture is already running')
     local rate, channels = options.rate or 48000, options.channels or 2
-    assert(channels == 1 or channels == 2, 'A capture has 1 or 2 channels')
-    assert(rate % 1 == 0 and rate >= 8000 and rate <= 192000, 'A capture rate is 8000 to 192000 Hz')
+    if not (channels == 1 or channels == 2) then
+        error('A capture has 1 or 2 channels, got ' .. tostring(channels))
+    end
+    if not (rate % 1 == 0 and rate >= 8000 and rate <= 192000) then
+        error('A capture rate is a whole number from 8000 to 192000 Hz, got ' .. tostring(rate))
+    end
     State.ensureDriver()
     local ok, reason = State.driver.openCapture(rate, channels, options.volume or 1)
     if not ok then

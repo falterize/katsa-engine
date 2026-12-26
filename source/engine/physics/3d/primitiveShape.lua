@@ -68,7 +68,7 @@ end
 
 -- Returns the collider itself, or (for a primitive) a view of it with the `radius` and `height`
 -- the backends build. Sizes that are not round are fixed here and reported once per value.
-function PrimitiveShape.resolve(collider, fallback)
+function PrimitiveShape.resolve(collider, fallback, owner)
     if not round[collider.shape] then
         return collider
     end
@@ -76,7 +76,13 @@ function PrimitiveShape.resolve(collider, fallback)
     local message, fixed = PrimitiveShape.describe(collider.shape, size)
     if message and not warned[message] then
         warned[message] = true
-        katsa.log.warn('Collider3D ' .. message, 'Physics')
+        katsa.log.warn(
+            (
+                owner and require('source.engine.core.util.describe').node(owner) .. ': '
+                or 'Collider3D '
+            ) .. message,
+            'Physics'
+        )
     end
     local shape, radius, height = collider.shape, fixed[1] * 0.5, fixed[2]
     if shape == 'Capsule' then

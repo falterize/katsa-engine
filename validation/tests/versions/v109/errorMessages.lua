@@ -92,6 +92,20 @@ function Module.run(self)
         has(message, 'missing.fbx', 'unsupported format .fbx'),
         'An unsupported model format names the file and the formats that are read'
     )
+    local Journal = require('source.engine.debug.log.journal')
+    local journal, logged = Journal.new(4), nil
+    local log = katsa.log.error
+    katsa.log.error = function(text)
+        logged = text
+    end
+    local crate = world:create('Folder', { name = 'Crate' }, folder)
+    journal:record('Shaders', 'wave.glsl:5: undeclared name', crate, 'wave.glsl')
+    katsa.log.error = log
+    self:check(
+        has(logged or '', 'Props/Crate (Folder)', 'wave.glsl:5: undeclared name')
+            and not (logged or ''):find('wave.glsl: wave.glsl', 1, true),
+        'A journal record prints the node path and class with the message: ' .. tostring(logged)
+    )
     folder:destroy()
     message = failure(function()
         folder:addTag('x')

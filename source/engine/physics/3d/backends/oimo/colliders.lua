@@ -21,7 +21,7 @@ function Colliders.add(body, collider)
         return
     end
     -- Sphere, Capsule, Cylinder and Cone are sized by `size`; see primitiveShape.lua.
-    collider = PrimitiveShape.resolve(collider, self.node.size)
+    collider = PrimitiveShape.resolve(collider, self.node.size, self.node)
     local sc = O.ShapeConfig.new()
     sc.density = collider.density or self.settings.density or 1
     sc.friction = collider.friction or self.settings.friction or 0.5

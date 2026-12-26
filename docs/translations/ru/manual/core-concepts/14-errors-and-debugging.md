@@ -20,6 +20,17 @@
 | `attempt to index a nil value` на `find` | Узла нет (опечатка в имени или другой родитель). Напечатайте `node:getChildren()`. |
 | `bad argument ... to 'tonumber'` после `read` | `read` возвращает два значения; берите первое. |
 
+### Как читать сообщение
+
+Каждая ошибка движка говорит, к чему она относится, так что гадать не приходится:
+
+- **Узел** — путь от мира и класс: `Cannot place World3D/Crate/Hitbox (Collider3D) under World3D/Props (Folder): Collider3D requires a Body3D parent`. Узел, который не удалось создать, назван классом и именем: `Cannot create Mesh3D "Rock": ...`. Ошибка из метода узла начинается с узла: `World2D/Camera (Camera2D): zoom must be finite and positive, got 0`.
+- **Полученное значение** — после `got`: `Body3D.mass must be a finite number, got string "fast"`, `table {1, 2}`, `nil`.
+- **Файл и место в нём**: `Cannot import model "assets/models/rock.obj": line 4 ("f 1 2 7"): position index 7 is out of range`; для glTF — меш, примитив, канал анимации или accessor; для сохранений — файл, размеры и предел; для шейдеров — файл и строка.
+- **Стек** до вашей строки: экран ошибки и `last-error.txt` показывают его целиком.
+
+Ошибки, которые не останавливают игру (сломанный шейдер, нет картинки или модели), попадают в журнал ошибок: строка в консоли тоже называет узел и файл, а объект рисуется без сломанной части.
+
 Неверные иерархии и пути дают **предупреждение** с подсказкой, что делать (`Body3D` под `Mesh3D`, `require` со слешами), а не тихий сбой.
 
 ## Инструменты

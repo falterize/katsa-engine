@@ -199,7 +199,9 @@ function Texture.newImage(source, settings)
     settings = settings or {}
     local data = dataFrom(source)
     local formatName = data:getFormat()
-    assert(lookup(formatName), 'Unsupported image format: ' .. formatName)
+    if not (lookup(formatName)) then
+        error('Unsupported image format: ' .. formatName)
+    end
     local self = newTextureObject(
         'image',
         data:getWidth(),
@@ -242,7 +244,14 @@ end
 
 function Methods:replacePixels(data, slice, mip, x, y)
     assert(self._kind == 'image', 'replacePixels is only valid for Images')
-    assert(data:getFormat() == self._formatName, 'ImageData format must match the Image format')
+    if not (data:getFormat() == self._formatName) then
+        error(
+            ('ImageData format %s does not match the Image format %s'):format(
+                tostring(data:getFormat()),
+                tostring(self._formatName)
+            )
+        )
+    end
     self:replaceRaw(data:getPointer(), data:getWidth(), data:getHeight(), x, y)
 end
 
@@ -256,11 +265,12 @@ function Texture.newCanvas(width, height, settings)
         error('Canvas array and volume types are not supported')
     end
     local limit = Core.limits.texturesize
-    assert(pw >= 1 and ph >= 1, 'Canvas size must be positive')
-    assert(
-        pw <= limit and ph <= limit,
-        ('Cannot create canvas: size exceeds the maximum texture size (%d)'):format(limit)
-    )
+    if not (pw >= 1 and ph >= 1) then
+        error(('Canvas size must be positive, got %s x %s'):format(tostring(pw), tostring(ph)))
+    end
+    if not (pw <= limit and ph <= limit) then
+        error(('Cannot create canvas: size exceeds the maximum texture size (%d)'):format(limit))
+    end
     local formatName = settings.format or 'normal'
     local msaa = math.min(settings.msaa or 0, Core.limits.canvasmsaa)
     if msaa < 2 then
@@ -516,7 +526,9 @@ function Methods:getFilter()
 end
 
 function Methods:setFilter(min, mag, anisotropy)
-    assert(min == 'linear' or min == 'nearest', 'Invalid filter mode: ' .. tostring(min))
+    if not (min == 'linear' or min == 'nearest') then
+        error('Invalid filter mode: ' .. tostring(min))
+    end
     self._filter.min, self._filter.mag = min, mag or min
     self._filter.anisotropy = anisotropy or 1
     self:_applySampler()

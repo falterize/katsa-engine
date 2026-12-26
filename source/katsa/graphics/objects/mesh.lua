@@ -68,8 +68,12 @@ function Mesh.new(...)
         format = table.remove(args, 1)
     end
     local vertices, mode, usage = args[1], args[2] or 'fan', args[3] or 'dynamic'
-    assert(drawModes[mode], 'Invalid mesh draw mode: ' .. tostring(mode))
-    assert(usages[usage], 'Invalid mesh usage: ' .. tostring(usage))
+    if not drawModes[mode] then
+        error('Invalid mesh draw mode: ' .. tostring(mode))
+    end
+    if not usages[usage] then
+        error('Invalid mesh usage: ' .. tostring(usage))
+    end
     local layout, stride = describe(format)
     local count
     if type(vertices) == 'number' then
@@ -143,7 +147,9 @@ function Methods:setVertex(index, ...)
     if type(row) ~= 'table' then
         row = { ... }
     end
-    assert(index >= 1 and index <= self._count, 'Invalid vertex index: ' .. tostring(index))
+    if not (index >= 1 and index <= self._count) then
+        error('Invalid vertex index: ' .. tostring(index))
+    end
     local base, cursor = (index - 1) * self._stride, 1
     for _, attribute in ipairs(self._layout) do
         for c = 1, attribute.count do
@@ -164,7 +170,15 @@ function Methods:setVertices(vertices, startvertex, count)
     if pointer then
         local vertexCount = math.floor(size / self._stride)
         count = math.min(count or vertexCount, vertexCount)
-        assert(startvertex - 1 + count <= self._count, 'Too many vertices for the mesh')
+        if not (startvertex - 1 + count <= self._count) then
+            error(
+                ('Writing %d vertices from %d overruns the mesh of %d vertices'):format(
+                    count,
+                    startvertex,
+                    self._count
+                )
+            )
+        end
         ffi.copy(self._data + (startvertex - 1) * self._stride, pointer, count * self._stride)
         self:_upload(startvertex - 1, count)
         return
@@ -202,7 +216,9 @@ function Methods:setVertices(vertices, startvertex, count)
 end
 
 function Methods:getVertex(index)
-    assert(index >= 1 and index <= self._count, 'Invalid vertex index: ' .. tostring(index))
+    if not (index >= 1 and index <= self._count) then
+        error('Invalid vertex index: ' .. tostring(index))
+    end
     local out, base = {}, (index - 1) * self._stride
     for _, attribute in ipairs(self._layout) do
         for c = 1, attribute.count do
@@ -232,7 +248,9 @@ function Methods:getDrawMode()
 end
 
 function Methods:setDrawMode(mode)
-    assert(drawModes[mode], 'Invalid mesh draw mode: ' .. tostring(mode))
+    if not drawModes[mode] then
+        error('Invalid mesh draw mode: ' .. tostring(mode))
+    end
     self._mode = mode
 end
 
@@ -252,7 +270,9 @@ function Methods:setDrawRange(start, count)
         self._rangeStart, self._rangeCount = nil, nil
         return
     end
-    assert(start >= 1 and count and count >= 1, 'Invalid draw range')
+    if not (start >= 1 and count and count >= 1) then
+        error(('Invalid draw range: start %s, count %s'):format(tostring(start), tostring(count)))
+    end
     self._rangeStart, self._rangeCount = start, count
 end
 
@@ -310,19 +330,17 @@ function Methods:getVertexMap()
 end
 
 function Methods:setAttributeEnabled(name, enabled)
-    assert(
-        self._layout[name] or self._attached[name],
-        'Mesh does not have an attribute named ' .. tostring(name)
-    )
+    if not (self._layout[name] or self._attached[name]) then
+        error('Mesh does not have an attribute named ' .. tostring(name))
+    end
     self._disabled[name] = not enabled or nil
     self._vaoKey = nil
 end
 
 function Methods:isAttributeEnabled(name)
-    assert(
-        self._layout[name] or self._attached[name],
-        'Mesh does not have an attribute named ' .. tostring(name)
-    )
+    if not (self._layout[name] or self._attached[name]) then
+        error('Mesh does not have an attribute named ' .. tostring(name))
+    end
     return not self._disabled[name]
 end
 
