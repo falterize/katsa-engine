@@ -44,8 +44,8 @@ ImpactProfiles.list = {
         ricochet = 0.55,
     },
     flesh = {
-        dust = { count = 3, color = { 0.55, 0.04, 0.05 }, size = 0.9 }, -- a red mist
-        chips = { count = 12, color = { 0.62, 0.02, 0.04 }, speed = 1.0, blood = true },
+        dust = { count = 2, color = { 0.4, 0.02, 0.03 }, size = 0.45 }, -- a thin red mist
+        chips = { count = 34, color = { 0.55, 0.01, 0.03 }, speed = 1.25, blood = true }, -- spray of drops
         sparks = { count = 0 },
         hole = 'blood',
         ricochet = 0,

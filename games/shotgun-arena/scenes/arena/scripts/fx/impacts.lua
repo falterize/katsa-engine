@@ -34,9 +34,9 @@ local function chipEmitter(world, profile, name)
         texture = blood and 'shared://textures/droplet.png' or 'shared://textures/white.png',
         lifetime = blood and { 0.5, 1.1 } or { 0.5, 1.0 },
         speed = { 2 * profile.chips.speed, 7 * profile.chips.speed },
-        startSize = blood and { 0.05, 0.11 } or { 0.035, 0.075 },
-        spread = blood and 38 or 60,
-        gravityScale = blood and 1.3 or 1,
+        startSize = blood and { 0.025, 0.07 } or { 0.035, 0.075 },
+        spread = blood and 48 or 60,
+        gravityScale = blood and 2.4 or 1, -- heavy drops: they arc and fall
         orientation = blood and 'Velocity' or 'Camera',
         maxParticles = 300,
         lightInfluence = 0,
