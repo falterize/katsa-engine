@@ -6,7 +6,6 @@ shader_type canvas_item;
 //   flash       a short warm wash (muzzle flash)
 //   vignette    darkening of the corners
 //   retro       0..1 blend of a PS1 look: reduced colour depth with ordered dithering
-uniform sampler2D screen_tex : hint_screen_texture;
 uniform float speed : hint_range(0.0, 1.0) = 0.0;
 uniform float aberration : hint_range(0.0, 1.0) = 0.0;
 uniform float flash : hint_range(0.0, 1.0) = 0.0;
@@ -23,7 +22,7 @@ float bayer(vec2 p) {
 }
 
 void fragment() {
-    vec2 uv = SCREEN_UV;
+    vec2 uv = UV;
     vec2 center = uv - vec2(0.5);
     float dist = length(center);
 
@@ -36,9 +35,9 @@ void fragment() {
         float t = float(i) / float(TAPS - 1);
         vec2 p = uv - center * blur * t;
         vec2 shift = center * split;
-        color.r += texture(screen_tex, p + shift).r;
-        color.g += texture(screen_tex, p).g;
-        color.b += texture(screen_tex, p - shift).b;
+        color.r += Texel(TEXTURE, p + shift).r;
+        color.g += Texel(TEXTURE, p).g;
+        color.b += Texel(TEXTURE, p - shift).b;
     }
     color /= float(TAPS);
 
@@ -55,5 +54,5 @@ void fragment() {
 
     float v = smoothstep(0.35, 0.95, dist * 1.25);
     color *= 1.0 - v * vignette;
-    COLOR = vec4(color, 1.0);
+    COLOR = vec4(color, 1.0) * VERTEX_COLOR;
 }

@@ -44,7 +44,7 @@ end
 -- screen shader). 'modern': full resolution, FXAA and soft occlusion. F5 switches between them.
 local STYLES = {
     psx = {
-        density = 0.42, -- of the window: about 540 x 300 on a 1280 x 720 window
+        density = 0.5, -- of the window (the engine minimum): 640 x 360 on a 1280 x 720 window
         msaa = 0,
         fxaa = 'Disabled',
         ssao = false,

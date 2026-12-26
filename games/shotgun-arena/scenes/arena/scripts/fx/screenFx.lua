@@ -23,6 +23,9 @@ function ScreenFx.new(state)
         position = { 0, 0, 0, 0 },
         size = { 1, 0, 1, 0 },
         zIndex = -10,
+        backgroundTransparency = 1,
+        shaderTransparency = 1,
+        shaderLayer = 'Screen',
         uniforms = self.values,
     }, ui.content)
     state.events:on('shot', function()
