@@ -65,13 +65,6 @@ yet: check each one first, then fix the engine or the docs (no workarounds in pr
   project uses `visible = false`. Not reproduced in v109.4 (`v109/meshTransparency.lua` covers a
   pooled mesh, equal batched meshes and a blended surface); check the shooter's decal pool on the
   owner's GPU before closing.
-- **glb part names carry a `Shotgun.` prefix**: the model's parts are named `Shotgun.<part>`;
-  check whether the importer adds the prefix or the file has it, and document the naming.
-- **No way to unsubscribe from the game's event bus**: the project's `GameEvents` had no
-  unsubscribe; it uses `connection:disconnect()`. Check whether the engine `Signal` docs and the
-  starter make the disconnect path clear.
-- **Windows build**: the workflow does not patch the exe icon and version; the SDL2 and OpenAL
-  download links for Windows were not checked.
 
 ## Engine work
 

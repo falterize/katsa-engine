@@ -24,10 +24,11 @@ Useful flags of the development host: `--scene <id>` selects a scene of a collec
 
 ```text
 python tools/build/packageProject.py --output dist --platform windows
+python tools/build/packageProject.py --project ../my-game --host katsa.exe --platform windows --output dist
 python tools/build/packageKatsa.py --source <game> --output dist/mygame --host <host binary>
 ```
 
-`packageProject.py` packs the project and omits `validation/` unless `--with-validation` is given; `--platform` is `windows`, `linux` or `macos`. `packageKatsa.py` makes the archive from any folder: `--runtime-only` ships only the runtime, `--convert-blend` converts `.blend` models first. Empty directories are recreated from `tools/project/emptyDirectories.txt` (git cannot keep them), and `restoreEmptyDirs.py` does this after cloning.
+`packageProject.py` packs the project and omits `validation/` unless `--with-validation` is given; `--platform` is `windows`, `linux` or `macos`. `--project <folder>` lays a game project over the engine (its files replace same-named ones) and takes the program name, the icon and the version from that project's `conf.lua`: with `--platform windows` they are written into the `.exe`. `packageKatsa.py` makes the archive from any folder: `--runtime-only` ships only the runtime, `--convert-blend` converts `.blend` models first. Empty directories are recreated from `tools/project/emptyDirectories.txt` (git cannot keep them), and `restoreEmptyDirs.py` does this after cloning.
 
 The native libraries are looked up for the platform and architecture in `KATSA_LIB_DIR`, then the executable's folder, then `lib/`. To build them: `python tools/native/build.py <target> [lib]`.
 

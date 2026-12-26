@@ -24,10 +24,11 @@ Katsa — это LuaJIT плюс небольшая программа-хост 
 
 ```text
 python tools/build/packageProject.py --output dist --platform windows
+python tools/build/packageProject.py --project ../my-game --host katsa.exe --platform windows --output dist
 python tools/build/packageKatsa.py --source <game> --output dist/mygame --host <host binary>
 ```
 
-`packageProject.py` упаковывает проект и пропускает `validation/`, если не задан `--with-validation`; `--platform` — `windows`, `linux` или `macos`. `packageKatsa.py` делает архив из любой папки: `--runtime-only` кладёт только среду выполнения, `--convert-blend` сначала конвертирует модели `.blend`. Пустые каталоги восстанавливаются из `tools/project/emptyDirectories.txt` (git их не хранит), а `restoreEmptyDirs.py` делает это после клонирования.
+`packageProject.py` упаковывает проект и пропускает `validation/`, если не задан `--with-validation`; `--platform` — `windows`, `linux` или `macos`. `--project <папка>` накладывает проект игры поверх движка (его файлы заменяют одноимённые) и берёт имя программы, иконку и версию из `conf.lua` этого проекта: с `--platform windows` они записываются в `.exe`. `packageKatsa.py` делает архив из любой папки: `--runtime-only` кладёт только среду выполнения, `--convert-blend` сначала конвертирует модели `.blend`. Пустые каталоги восстанавливаются из `tools/project/emptyDirectories.txt` (git их не хранит), а `restoreEmptyDirs.py` делает это после клонирования.
 
 Нативные библиотеки ищутся для платформы и архитектуры в `KATSA_LIB_DIR`, затем в папке исполняемого файла, затем в `lib/`. Собрать их: `python tools/native/build.py <target> [lib]`.
 
