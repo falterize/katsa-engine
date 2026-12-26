@@ -34,10 +34,31 @@ void katsa_audio_close(KatsaAudio* audio);
 
 local Lib = {}
 
+-- The katsa_version() this binding needs (native/source/native/core.c). An older library lacks
+-- functions declared above and would fail later, at the first call, with an unclear message.
+Lib.VERSION = 3
+
+-- Returns nil when `library` (loaded from `path`) is new enough, or the reason it is not.
+function Lib.outdated(library, path)
+    local version = library.katsa_version()
+    if version >= Lib.VERSION then
+        return nil
+    end
+    return (
+        'The native library %s is version %d, older than this engine needs (%d). Rebuild it '
+        .. 'with `python tools/native/build.py <target>`, or take the katsa-native-<target> '
+        .. 'artifact of the native workflow for this commit.'
+    ):format(tostring(path), version, Lib.VERSION)
+end
+
 local library, failure
 function Lib.get()
     if library == nil then
         library, failure = Native.load('Katsa')
+        local outdated = library and Lib.outdated(library, Native.paths.Katsa)
+        if outdated then
+            library, failure = nil, outdated
+        end
         library = library or false
     end
     return library or nil, failure

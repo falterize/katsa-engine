@@ -37,6 +37,7 @@ local suites = {
     'openal',
     'audio',
     'sevenZip',
+    'nativeVersion',
     'net',
     'pathfinding',
     'netGame',

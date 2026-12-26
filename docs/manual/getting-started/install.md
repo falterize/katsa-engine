@@ -43,6 +43,7 @@ You see a capsule you can walk and jump with: WASD or the left stick moves, the 
 
 - **"luajit not found"**: install LuaJIT 2.1 and open a new terminal.
 - **A native library is missing**: run the build step again and check that the files are in `lib/` (or `native/build/<platform>/` when you run from the engine folder).
+- **"The native library ... is older than this engine needs"** (or "cannot resolve symbol" in an older engine): the engine code was updated but the native libraries were not. Build them again after every update that changes `native/`, or take the `katsa-native-<platform>` artifact of the `native` workflow run of the same commit.
 - **A black window and nothing else**: correct for `.`; give it a project or scene folder.
 
 !!! info "Real hardware"

@@ -12,9 +12,10 @@
 
 #include "common/export.h"
 
-/* Bumped when an exported function is added, so Lua can tell an older library apart. */
+/* Bumped when an exported function is added, so Lua can tell an older library apart
+   (source/katsa/core/native/nativeLib.lua checks it). 3: the katsa_audio_* pull decoder. */
 KATSA_EXPORT int katsa_version(void) {
-    return 2;
+    return 3;
 }
 
 /* Releases every buffer this library hands to Lua (file data, pixels, samples, glyph bitmaps). */
