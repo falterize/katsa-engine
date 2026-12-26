@@ -14,20 +14,8 @@ uniform float shaderAmount;
 // is the interface alone, and the result may cover no more than the interface did, so the 3D
 // render around and behind the interface stays as it is.
 uniform bool sceneUnder;
-// Camera terms of the 3D render under the effect (projection[11], projection[12]) for linear_depth.
-uniform highp vec2 depthRange;
-uniform bool orthographic;
-
-#ifdef STAGE_PIXEL
-// View distance along the camera axis for a raw hint_depth_texture value (0..1).
-highp float linear_depth(highp float raw) {
-    highp float ndc = raw * 2.0 - 1.0;
-    if (orthographic) {
-        return (ndc - depthRange.y) / depthRange.x;
-    }
-    return depthRange.y / (ndc - depthRange.x);
-}
-#endif
+// linear_depth() for the 3D render under the effect.
+#include "../chunks/linearDepth.glsl"
 
 #user_code
 

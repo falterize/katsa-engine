@@ -198,6 +198,8 @@ function Parser.parse(source, label)
             -- One top-level item: runs to ';' at depth 0, or through the closing '}' of a function.
             local start, depth, parens = i, 0, 0
             local finish, isFunction, braceOpen
+            -- Brackets not closed yet, so an unterminated item names the bracket that is open.
+            local open = {}
             local isStruct = list[i].text == 'struct'
             local j = i
             while j <= count do
@@ -206,13 +208,17 @@ function Parser.parse(source, label)
                     local text = current.text
                     if text == '(' then
                         parens = parens + 1
+                        open[#open + 1] = current
                     elseif text == ')' then
                         parens = parens - 1
+                        open[#open] = nil
                     elseif text == '{' and parens == 0 then
                         braceOpen = braceOpen or j
                         depth = depth + 1
+                        open[#open + 1] = current
                     elseif text == '}' and parens == 0 then
                         depth = depth - 1
+                        open[#open] = nil
                         if depth == 0 and not isStruct then
                             isFunction = true
                             finish = j
@@ -226,7 +232,17 @@ function Parser.parse(source, label)
                 j = j + 1
             end
             if not finish then
-                fail('unterminated declaration', token)
+                local bracket = open[#open]
+                if bracket then
+                    fail(
+                        ("'%s' is never closed (a missing '%s')"):format(
+                            bracket.text,
+                            bracket.text == '(' and ')' or '}'
+                        ),
+                        bracket
+                    )
+                end
+                fail("declaration is not terminated (a missing ';')", token)
             end
             local first = nextSignificant(start)
             local firstWord = list[first].text

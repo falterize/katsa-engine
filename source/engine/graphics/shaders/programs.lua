@@ -8,6 +8,7 @@
 -- returns the native shader and the composed program (uniform metadata, modes, flags).
 -- Compile errors are reported against the authored files, not the composed text.
 local Composer = require('./composer')
+local unpack = require('../../math.array').unpack
 
 local Programs = {}
 
@@ -28,6 +29,25 @@ function Programs.compile(template, options)
         error(template .. ': ' .. Composer.explain(program, shader), 0)
     end
     return shader, program
+end
+
+-- Runs `build(...)` (parsing or compiling a user shader). A broken user shader must not stop the
+-- game: on an error the message, which names the authored file and line, goes to the error journal
+-- of `resources` blamed on `node`, and the result is false, so the caller draws without that
+-- shader. Callers cache the false, which reports a broken file once; a changed shader file restarts
+-- the scene (hot reload), which starts the caches afresh.
+function Programs.attempt(resources, node, build, ...)
+    local result = { pcall(build, ...) }
+    if result[1] then
+        return unpack(result, 2)
+    end
+    local journal = resources and resources.store and resources.store.journal
+    if journal then
+        journal:record('Shaders', result[2], node, node and node.shaderPath)
+    else
+        katsa.log.error(tostring(result[2]), 'Shaders', true)
+    end
+    return false
 end
 
 return Programs

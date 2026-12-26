@@ -109,14 +109,28 @@ function Module.run(self)
     node.uniforms.unknown = 1
     scene.world._shaderMaterials = nil
     target._shaderStackSignature = nil
-    self:check(
-        not pcall(
-            require('source.engine.graphics.shaders.materialResolver').resolve,
-            scene.world,
-            target
-        ),
-        'A Shader3D uniform the file does not declare is rejected'
+    -- Rejected without stopping the game: the object is drawn without the stack and the journal
+    -- names the node, the uniform and the file.
+    local journal = scene.world.resources.store.journal
+    local before = #journal.entries
+    local ok, material = pcall(
+        require('source.engine.graphics.shaders.materialResolver').resolve,
+        scene.world,
+        target
     )
+    local entry = journal.entries[before + 1]
+    self:check(
+        ok
+            and material == nil
+            and entry
+            and entry.system == 'Shaders'
+            and entry.message:find('"unknown"', 1, true)
+            and entry.message:find('displace.glsl', 1, true),
+        'A Shader3D uniform the file does not declare is rejected and journaled'
+    )
+    while #journal.entries > before do
+        table.remove(journal.entries)
+    end
     scene:release()
 end
 

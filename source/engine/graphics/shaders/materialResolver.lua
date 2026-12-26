@@ -8,6 +8,7 @@ local Tags = require('./tags')
 local Resolver = {}
 
 -- Parsed user shaders are cached per world: a scene restart (hot reload included) starts empty.
+-- A file that does not parse is cached as false (see Programs.attempt): its nodes are left out.
 local function shaderFor(world, node)
     local path = world.resources:canonical(node.shaderPath)
     local cache = world._parsedShaders
@@ -16,11 +17,44 @@ local function shaderFor(world, node)
         world._parsedShaders = cache
     end
     local info = cache[path]
-    if not info then
-        info = Programs.parse(path, 'spatial')
+    if info == nil then
+        info = Programs.attempt(world.resources, node, Programs.parse, path, 'spatial')
         cache[path] = info
     end
     return info
+end
+
+-- Compiles the material of a stack of active Shader3D nodes (one program, see Material.new).
+local function build(world, active, particle)
+    local options = {
+        kind = 'world',
+        shaders = {},
+        template = particle and 'assets/shaders/engine/particles/sprite.glsl' or nil,
+    }
+    for index, node in ipairs(active) do
+        options.shaders[index] = shaderFor(world, node)
+        options.animated = options.animated or node.animated
+    end
+    local material = Material.new(world.resources, options)
+    -- Compiled uniform name -> the Shader3D node and key that feed it.
+    local mappings = {}
+    for compiled, meta in pairs(material.program.uniforms) do
+        mappings[compiled] = { node = active[meta.shader], key = meta.name }
+    end
+    material.uniformMappings = mappings
+    for index, node in ipairs(active) do
+        for name in pairs(node.uniforms) do
+            assert(
+                material.program.uniforms['s' .. index .. '_' .. name],
+                ('Shader3D %s sets uniform "%s" that %s does not declare'):format(
+                    tostring(node.name),
+                    name,
+                    node.shaderPath
+                )
+            )
+        end
+    end
+    return material
 end
 
 function Resolver.resolve(world, object)
@@ -46,6 +80,7 @@ function Resolver.resolve(world, object)
             shader.enabled ~= false
             and shader.shaderPath ~= ''
             and EnvironmentShaders.kind(world, shader) == 'spatial'
+            and shaderFor(world, shader)
         then
             local ancestor = object
             if Tags.has(shader) then
@@ -110,36 +145,16 @@ function Resolver.resolve(world, object)
     local key = object._shaderStackSignature
     world._shaderMaterials = world._shaderMaterials or {}
     local material = world._shaderMaterials[key]
-    if not material then
-        local options = {
-            kind = 'world',
-            shaders = {},
-            template = particle and 'assets/shaders/engine/particles/sprite.glsl' or nil,
-        }
-        for index, node in ipairs(active) do
-            options.shaders[index] = shaderFor(world, node)
-            options.animated = options.animated or node.animated
-        end
-        material = Material.new(world.resources, options)
-        -- Compiled uniform name -> the Shader3D node and key that feed it.
-        local mappings = {}
-        for compiled, meta in pairs(material.program.uniforms) do
-            mappings[compiled] = { node = active[meta.shader], key = meta.name }
-        end
-        material.uniformMappings = mappings
-        for index, node in ipairs(active) do
-            for name in pairs(node.uniforms) do
-                assert(
-                    material.program.uniforms['s' .. index .. '_' .. name],
-                    ('Shader3D %s sets uniform "%s" that %s does not declare'):format(
-                        tostring(node.name),
-                        name,
-                        node.shaderPath
-                    )
-                )
-            end
-        end
+    if material == nil then
+        -- A stack that does not compile is cached as false and the object is drawn without it.
+        material = Programs.attempt(world.resources, active[1], build, world, active, particle)
         world._shaderMaterials[key] = material
+    end
+    if not material then
+        object._resolvedMaterial = nil
+        object._shaderBoundsPadding = 0
+        object._shaderBoundsUnknown = false
+        return nil
     end
     material.animated = false
     material.vertexAnimated = false

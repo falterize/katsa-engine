@@ -8,6 +8,7 @@
 local Settings = require('./settings')
 local Targets = require('./targets')
 local SceneDepth = require('./sceneDepth')
+local CameraUniforms = require('../shaders.cameraUniforms')
 
 local Post = {}
 Post.__index = Post
@@ -87,8 +88,7 @@ end
 function context:sendCamera(shader)
     local camera = self.camera
     local send = require('source.engine.graphics.post.fullscreen').send
-    send(shader, 'depthRange', { camera.projection[11], camera.projection[12] })
-    send(shader, 'orthographic', camera.orthographic == true)
+    CameraUniforms.sendDepth(shader, camera)
     send(shader, 'viewSize', { camera.width, camera.height })
     send(shader, 'focal', camera.focal or 1)
     send(shader, 'pixelsPerUnit', camera.pixelsPerUnit or 1)

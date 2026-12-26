@@ -45,6 +45,7 @@ function EnvironmentShaders.find(world, kind)
             node.enabled ~= false
             and node.shaderPath ~= ''
             and EnvironmentShaders.kind(world, node) == kind
+            and EnvironmentShaders.program(world, node, kind)
         then
             return node
         end
@@ -52,7 +53,8 @@ function EnvironmentShaders.find(world, kind)
 end
 
 -- Compiles (once per file) the template of `kind` with the node's shader. Returns the shader and
--- the program whose uniform table maps compiled names to the node's own uniforms.
+-- the program whose uniform table maps compiled names to the node's own uniforms, or nothing when
+-- the file does not compile: the error is journaled once and the world keeps its own sky or fog.
 function EnvironmentShaders.program(world, node, kind)
     local cache = world._environmentPrograms
     if not cache then
@@ -61,17 +63,20 @@ function EnvironmentShaders.program(world, node, kind)
     end
     local key = kind .. ':' .. world.resources:canonical(node.shaderPath)
     local entry = cache[key]
-    if not entry then
-        local shader, program = Programs.compile(EnvironmentShaders.templates[kind], {
-            kind = kind,
-            shaders = { node._environmentParsed },
-            entries = { fragment = true },
-        })
-        world.resources:own(shader)
-        entry = { shader = shader, program = program }
+    if entry == nil then
+        local shader, program = Programs.attempt(
+            world.resources,
+            node,
+            Programs.compile,
+            EnvironmentShaders.templates[kind],
+            { kind = kind, shaders = { node._environmentParsed }, entries = { fragment = true } }
+        )
+        entry = shader and { shader = world.resources:own(shader), program = program } or false
         cache[key] = entry
     end
-    return entry.shader, entry.program
+    if entry then
+        return entry.shader, entry.program
+    end
 end
 
 -- Sends the node's uniform values (or the file's defaults) to the compiled shader.

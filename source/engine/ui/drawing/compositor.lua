@@ -4,6 +4,7 @@ local pairs = require('../../math.array').pairs
 local Programs = require('../../graphics.shaders.programs')
 local Tags = require('../../graphics.shaders.tags')
 local Samplers = require('../../graphics.shaders.samplers')
+local CameraUniforms = require('../../graphics.shaders.cameraUniforms')
 local SceneTextures = require('../../graphics.pipeline.sceneTextures')
 local Velocity = require('../../graphics.pipeline.velocity')
 local LayerPass = require('../../graphics.pipeline.layerPass')
@@ -182,24 +183,36 @@ local function release(ui, node)
     end
 end
 
+-- Parses and compiles a Shader2D's file into the canvas_item program.
+local function build(ui, node)
+    local parsed = Programs.parse(ui.resources:canonical(node.shaderPath), 'canvas_item')
+    local compiled, program = Programs.compile(itemTemplate, { shaders = { parsed } })
+    ui.resources:own(compiled)
+    for name in pairs(node.uniforms) do
+        assert(
+            program.uniforms['s1_' .. name],
+            ('Shader2D %s sets uniform "%s" that %s does not declare'):format(
+                tostring(node.name),
+                name,
+                node.shaderPath
+            )
+        )
+    end
+    return compiled, program
+end
+
 -- Compiles the node's canvas_item shader when its path changes and uploads its uniforms:
 -- the engine's frame values, then the node's `uniforms` over the defaults the file declares.
+-- Returns nothing while the file does not compile (journaled once, see Programs.attempt).
 local function shader(ui, node)
     if node._shaderPath ~= node.shaderPath then
         release(ui, node)
-        local parsed = Programs.parse(ui.resources:canonical(node.shaderPath), 'canvas_item')
-        local compiled, program = Programs.compile(itemTemplate, { shaders = { parsed } })
-        for name in pairs(node.uniforms) do
-            assert(
-                program.uniforms['s1_' .. name],
-                ('Shader2D %s sets uniform "%s" that %s does not declare'):format(
-                    tostring(node.name),
-                    name,
-                    node.shaderPath
-                )
-            )
+        node._shaderPath = node.shaderPath
+        local compiled, program = Programs.attempt(ui.resources, node, build, ui, node)
+        if not compiled then
+            return nil
         end
-        node._postShader = ui.resources:own(compiled)
+        node._postShader = compiled
         node._postProgram = program
         node._postScreenUniform, node._postDepthUniform = nil, nil
         node._postVelocityUniform, node._postHistoryUniform = nil, nil
@@ -219,12 +232,14 @@ local function shader(ui, node)
                 node._postLayerDepthUniform = name
             end
         end
-        node._shaderPath = node.shaderPath
         node:onDestroy(function()
             release(ui, node)
         end)
     end
     local s = node._postShader
+    if not s then
+        return nil
+    end
     if s:hasUniform('shaderAmount') then
         s:send('shaderAmount', 1 - node.shaderTransparency)
     end
@@ -275,6 +290,10 @@ function Compositor.apply(ui, node, region)
     if not ui._sceneColor or not active(node) then
         return
     end
+    local effect = shader(ui, node)
+    if not effect then
+        return
+    end
     region = region or node
     local g = katsa.graphics
     local scene = ui._sceneColor
@@ -306,7 +325,6 @@ function Compositor.apply(ui, node, region)
     node._effectQuad = node._effectQuad or node:own(g.newQuad(x, y, x2 - x, y2 - y, w, h))
     require('source.engine.graphics.state').restoreUIStencil(ui)
     node._effectQuad:setViewport(x, y, x2 - x, y2 - y, w, h)
-    local effect = shader(ui, node)
     -- `hint_screen_texture` in a canvas_item shader: the snapshot being processed (the interface
     -- plus, when the shader layer allows it, the 3D render); address it with UV like TEXTURE.
     local screenUniform = node._postScreenUniform
@@ -321,12 +339,7 @@ function Compositor.apply(ui, node, region)
         local camera = renderer and renderer.camera
         if camera then
             effect:send(depthUniform, SceneTextures.depth(renderer))
-            if effect:hasUniform('depthRange') then
-                effect:send('depthRange', { camera.projection[11], camera.projection[12] })
-            end
-            if effect:hasUniform('orthographic') then
-                effect:send('orthographic', camera.orthographic == true)
-            end
+            CameraUniforms.sendDepth(effect, camera)
         else
             effect:send(depthUniform, ui.resources:image('white'))
         end

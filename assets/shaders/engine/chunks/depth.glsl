@@ -1,10 +1,8 @@
 // Scene depth helpers for post passes. Pixel stage only.
 //
-// depthTexture holds the main pass depth (0..1). `depthRange` is (projection[11], projection[12])
-// of the camera, which is all that is needed to turn a stored depth back into view-space z.
+// depthTexture holds the main pass depth (0..1); linearDepth.glsl turns it into view distance.
+#include "./linearDepth.glsl"
 uniform highp Image depthTexture;
-uniform highp vec2 depthRange;
-uniform bool orthographic;
 uniform highp vec2 depthSize; // depth texture size in pixels
 
 // The centre of the depth texel `uv` falls in. Post targets can be smaller than the depth
@@ -16,11 +14,7 @@ highp vec2 snapToDepthTexel(highp vec2 uv) {
 
 // Depth of the surface at `uv`, in view units along the camera axis.
 highp float viewDepth(highp vec2 uv) {
-    highp float d = Texel(depthTexture, uv).r * 2.0 - 1.0;
-    if (orthographic) {
-        return (d - depthRange.y) / depthRange.x;
-    }
-    return depthRange.y / (d - depthRange.x);
+    return linear_depth(Texel(depthTexture, uv).r);
 }
 
 // Pixels the depth buffer cleared to its far value show the sky or nothing at all.
