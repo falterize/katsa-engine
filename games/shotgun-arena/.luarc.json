@@ -1,0 +1,21 @@
+{
+    "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
+    "runtime.version": "LuaJIT",
+    "diagnostics.globals": [
+        "CFrame",
+        "Cleanup",
+        "Color",
+        "Geometry",
+        "Interface",
+        "Level",
+        "Player",
+        "PlayerCamera",
+        "PlayerControls",
+        "Signal",
+        "TouchControls",
+        "UDim2",
+        "Vector2",
+        "Vector3",
+        "katsa"
+    ]
+}
