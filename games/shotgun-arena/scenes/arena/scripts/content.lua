@@ -39,9 +39,19 @@ function Content.create(scene)
     self.sound = Sfx.new(self)
     self.interface = Hud.new(self)
     self.tutorial = Tutorial.new(self)
+    self.menu = MainMenu.new(self)
+    -- The menu opens first; scripted runs (SHOTGUN_SCRIPT) start straight in the arena.
+    self.started = os.getenv('SHOTGUN_SCRIPT') ~= nil
+    if not self.started then
+        self.menu:show(true)
+    end
     if self.controls.touch then
         self.touchControls = TouchControls.new(scene, self.look)
     end
+    -- A lost or refused connection brings the menu back with the reason.
+    events:on('netDisconnected', function(reason)
+        self.dropped = reason or 'no answer'
+    end)
     self.autopilot = Autopilot.create(self)
     return self
 end
@@ -58,7 +68,58 @@ function Content:pointermoved(id, x, y, dx, dy)
     self.controls:pointermoved(id, dx, dy)
 end
 
+-- Starts a room. options: host (true to run the server here), address and port to join, name.
+function Content:startRoom(options)
+    self:leaveRoom()
+    local address, port = options.address, options.port
+    if options.host then
+        local ok, rules = pcall(function()
+            return NetRules.new({
+                port = port,
+                name = options.name .. "'s room",
+                maxPlayers = 8,
+                spawns = Config.player.spawns,
+                health = Config.player.maxHealth,
+            }):start()
+        end)
+        if not ok then
+            katsa.log.write('warn', 'Could not host a room: ' .. tostring(rules))
+            return false
+        end
+        self.server = rules
+        address = '127.0.0.1'
+    end
+    self:resetPlayer()
+    self.net = NetClient.new(self, { address = address, port = port, name = options.name })
+    self.netHud = NetHud.new(self, self.net)
+    return true
+end
+
+function Content:leaveRoom()
+    if self.netHud then
+        self.netHud:release()
+        self.netHud = nil
+    end
+    if self.net then
+        self.net:release()
+        self.net = nil
+    end
+    if self.server then
+        self.server:stop()
+        self.server = nil
+    end
+end
+
+-- Puts the player back at the start with a full magazine.
+function Content:resetPlayer()
+    self.look.yaw, self.look.pitch = Config.player.spawnYaw, 0
+    self.player:respawn()
+    self.weapon.ammo, self.weapon.state = Config.shotgun.capacity, 'ready'
+    self.events:emit('ammoChanged', self.weapon.ammo)
+end
+
 function Content:release()
+    self:leaveRoom()
     self.flashlight:release()
     self.targets:release()
     self.effects:release()

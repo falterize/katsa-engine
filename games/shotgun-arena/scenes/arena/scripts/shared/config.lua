@@ -5,6 +5,7 @@ local Config = { className = 'Config' }
 
 Config.player = {
     height = 1.8, -- meters, the capsule
+    maxHealth = 100,
     radius = 0.38,
     eyeHeight = 1.62, -- from the feet
     walkSpeed = 7.5, -- meters per second
@@ -19,6 +20,8 @@ Config.player = {
     fallLimit = -30, -- below this height the player respawns
     spawn = { 0, 2, -22 },
     spawnYaw = 0,
+    -- Where players (re)appear in a room: x, y, z and the yaw that faces the middle of the arena.
+    spawns = { { 0, 2, -22, 0 }, { -20, 2, -6, 73 }, { 20, 2, -6, 287 }, { -20, 2, 24, 140 }, { 20, 2, 24, 220 }, { 0, 2, 28, 180 } },
 }
 
 Config.look = {

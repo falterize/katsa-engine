@@ -38,6 +38,8 @@ function PlayerCamera.new(world, events)
         fovSprint = 0,
         bob = 0,
         bobAmount = 0,
+        bobSpeed = 0, -- the walking speed, smoothed
+        bobPhase = 0, -- advances every frame (not every physics step), so the bob never steps
         trauma = 0,
         time = 0,
         yaw = 0,
@@ -101,7 +103,11 @@ function PlayerCamera:update(dt, body, command, look)
     local moving = body.grounded and body.horizontalSpeed or 0
     self.bobAmount = self.bobAmount + (Mathx.clamp(moving / Config.player.walkSpeed, 0, 1.4) - self.bobAmount)
         * Mathx.damp(10, dt)
-    self.bob = body.distance * cfg.bobFrequency * math.pi * 2
+    -- The phase runs on frame time. Reading the distance the physics has walked made the bob (and
+    -- the gun that follows it) change in 60 Hz steps, which shows as a stutter above 60 fps.
+    self.bobSpeed = self.bobSpeed + (moving - self.bobSpeed) * Mathx.damp(10, dt)
+    self.bobPhase = self.bobPhase + self.bobSpeed * dt * cfg.bobFrequency * math.pi * 2
+    self.bob = self.bobPhase
     local bobScale = 1 - self.ads * 0.7
     local bobY = math.abs(math.sin(self.bob)) * cfg.bobAmplitude * self.bobAmount * bobScale
     local bobX = math.cos(self.bob) * cfg.bobAmplitude * 0.5 * self.bobAmount

@@ -115,7 +115,7 @@ function Tutorial.new(state)
     }, panel)
     self.clock = 0
     self.autoClose = os.getenv('SHOTGUN_TUTORIAL') == '1' and os.getenv('SHOTGUN_SCRIPT') ~= nil -- dev screenshots
-    self:show(os.getenv('SHOTGUN_SCRIPT') == nil or self.autoClose)
+    self:show(self.autoClose)
     return self
 end
 

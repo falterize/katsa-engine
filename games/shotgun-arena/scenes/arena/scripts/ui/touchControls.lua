@@ -77,6 +77,8 @@ function TouchControls.new(scene, look)
     button(self, ui, 'R', 'reload', 76, 60, 270, { 0.5, 0.4, 0.1 })
     button(self, ui, 'Aim', 'aim', 76, 200, 170, { 0.3, 0.3, 0.3 })
     button(self, ui, 'Light', 'flashlight', 76, 60, 360, { 0.35, 0.32, 0.12 })
+    button(self, ui, 'Menu', 'menu', 56, 20, 470, { 0.25, 0.25, 0.28 })
+    button(self, ui, 'Tab', 'scoreboard', 56, 90, 470, { 0.25, 0.25, 0.28 })
 
     moveArea.press:connect(function(_, x, y)
         self:startStick(x, y)

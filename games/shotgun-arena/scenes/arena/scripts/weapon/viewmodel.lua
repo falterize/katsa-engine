@@ -11,6 +11,8 @@ local ADS = { 0.0, -0.145, 0.42 } -- the same, aimed
 local HIP_TURN = { 2, -4, 0 } -- resting rotation: pitch, yaw, roll degrees
 local SPRINT_POSE = { -0.04, -0.12, -0.12, 38, -22, 12 } -- position offset then rotation offset
 local RELOAD_POSE = { -0.1, -0.06, -0.06, -18, -26, 30 }
+-- 1: the gun lags behind a turn (swings against it); -1: it leads (swings with it).
+local SWAY_SIGN = -1
 local PUMP_TRAVEL = 0.075 -- how far the pump slides back, meters (model's local Z)
 
 -- The importer may prefix part names with the model's name.
@@ -119,10 +121,10 @@ function Viewmodel:update(dt, weapon, body, command, look)
     if self.lastYaw then
         local dyaw = Mathx.angleDelta(self.lastYaw, look.yaw)
         local dpitch = look.pitch - self.lastPitch
-        self.swayYaw:impulse(-dyaw * 5.5)
-        self.swayPitch:impulse(dpitch * 5.5)
-        self.swayX:impulse(-dyaw * 0.09)
-        self.swayY:impulse(dpitch * 0.09)
+        self.swayYaw:impulse(-dyaw * 5.5 * SWAY_SIGN)
+        self.swayPitch:impulse(dpitch * 5.5 * SWAY_SIGN)
+        self.swayX:impulse(-dyaw * 0.09 * SWAY_SIGN)
+        self.swayY:impulse(dpitch * 0.09 * SWAY_SIGN)
     end
     self.lastYaw, self.lastPitch = look.yaw, look.pitch
     for _, spring in ipairs({ self.recoil, self.recoilPitch, self.swayX, self.swayY, self.swayYaw, self.swayPitch, self.dip }) do
@@ -137,7 +139,7 @@ function Viewmodel:update(dt, weapon, body, command, look)
 
     -- Walk bob: the same phase as the camera, so the hands and the head move together.
     local walk = Mathx.clamp((body.grounded and body.horizontalSpeed or 0) / Config.player.walkSpeed, 0, 1.4)
-    local phase = body.distance * Config.camera.bobFrequency * math.pi * 2
+    local phase = self.camera.bobPhase
     local bobTarget = walk
     self.bobY = self.bobY + (bobTarget - self.bobY) * Mathx.damp(8, dt)
     local breathe = math.sin(self.time * 1.7) * 0.0025
@@ -156,7 +158,7 @@ function Viewmodel:update(dt, weapon, body, command, look)
     -- steady tremble while sprinting.
     self.shake = math.max(0, self.shake - dt * 5.5)
     self.shakeTime = self.shakeTime + dt
-    local amount = self.shake * self.shake + self.sprint * 0.12
+    local amount = self.shake * self.shake + self.sprint * 0.06
     local t = self.shakeTime * 38
     px = px + math.sin(t * 1.1) * 0.006 * amount
     py = py + math.sin(t * 1.7 + 2) * 0.006 * amount

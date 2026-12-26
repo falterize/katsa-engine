@@ -11,6 +11,19 @@ end
 
 function Simulation:update3D(dt)
     local s = self.state
+    if s.dropped then
+        local reason = s.dropped
+        s.dropped = nil
+        s:leaveRoom()
+        s.menu:show(true)
+        s.menu.message = 'DISCONNECTED: ' .. string.upper(tostring(reason))
+    end
+    if s.server then
+        s.server:update(dt)
+    end
+    if s.net then
+        s.net:update(dt)
+    end
     local command = s.controls:update(dt)
     s.player:applyCommand(command)
     -- The eye must be fresh before the weapon asks for the shot origin.
@@ -25,6 +38,10 @@ function Simulation:update3D(dt)
         s.targets:respawnAll()
     end
     s.camera:update(dt, s.player, command, s.look)
+    if s.net then
+        s.net:lateUpdate(dt)
+    end
+    s.menu:lateUpdate(dt)
     s.viewmodel:update(dt, s.weapon, s.player, command, s.look)
     s.flashlight:update(dt, command)
     s.effects:update(dt, command)
@@ -38,6 +55,10 @@ function Simulation:update2D(dt)
     local s = self.state
     s.world2D:updateNodes(dt)
     s.tutorial:update(dt)
+    s.menu:update(dt)
+    if s.netHud then
+        s.netHud:update(dt)
+    end
     s.interface:update(dt)
 end
 

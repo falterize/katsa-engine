@@ -169,6 +169,9 @@ function Hud.new(state)
             self.marker, self.markerKill = 1, self.markerKill and self.marker > 0
         end
     end)
+    events:on('playerHit', function()
+        self.marker, self.markerKill = 1, false
+    end)
     events:on('targetDestroyed', function(target, center)
         self.marker, self.markerKill = 1, true
         self:popup(center, '+' .. target.kind.score)
