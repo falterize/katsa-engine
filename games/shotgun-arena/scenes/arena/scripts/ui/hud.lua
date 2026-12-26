@@ -174,14 +174,15 @@ function Hud.new(state)
     end)
     events:on('targetDestroyed', function(target, center)
         self.marker, self.markerKill = 1, true
-        self:popup(center, '+' .. target.kind.score)
+        self:popup(center, '+' .. target.kind.score * math.max(1, state.targets.combo))
     end)
     events:on('ammoChanged', function()
         self.ammoPunch:impulse(-120)
     end)
-    events:on('scoreChanged', function(score, destroyed)
+    events:on('scoreChanged', function(score, destroyed, combo)
         self.score, self.destroyed = score, destroyed
-        self.scoreLabel.text = string.format('DESTROYED %d   SCORE %d', destroyed, score)
+        local streak = (combo or 0) > 1 and string.format('   COMBO x%d', combo) or ''
+        self.scoreLabel.text = string.format('DESTROYED %d   SCORE %d%s', destroyed, score, streak)
     end)
     return self
 end

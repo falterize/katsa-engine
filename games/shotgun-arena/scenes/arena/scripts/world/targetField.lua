@@ -4,6 +4,8 @@
 local TargetField = { className = 'TargetField' }
 TargetField.__index = TargetField
 
+local COMBO_TIME = 4 -- seconds
+
 function TargetField.new(world, events)
     local self = setmetatable({
         world = world,
@@ -11,6 +13,9 @@ function TargetField.new(world, events)
         targets = {},
                 score = 0,
         destroyed = 0,
+        combo = 0, -- kills in a row, each within COMBO_TIME of the last
+        comboTimer = 0,
+        best = 0,
     }, TargetField)
     for index, entry in ipairs(ArenaLayout.targets) do
         self.targets[#self.targets + 1] = Target.new(world, events, entry, index)
@@ -19,9 +24,13 @@ function TargetField.new(world, events)
         self:onHit(hit)
     end)
     events:on('targetDestroyed', function(target)
-        self.score = self.score + target.kind.score
+        -- A streak multiplies the score: x1 .. x5, kept alive by the next kill within a few seconds.
+        self.combo = self.comboTimer > 0 and math.min(self.combo + 1, 5) or 1
+        self.comboTimer = COMBO_TIME
+        self.score = self.score + target.kind.score * self.combo
         self.destroyed = self.destroyed + 1
-        events:emit('scoreChanged', self.score, self.destroyed)
+        self.best = math.max(self.best, self.score)
+        events:emit('scoreChanged', self.score, self.destroyed, self.combo)
     end)
     return self
 end
@@ -47,6 +56,13 @@ function TargetField:onHit(hit)
 end
 
 function TargetField:update(dt)
+    if self.comboTimer > 0 then
+        self.comboTimer = self.comboTimer - dt
+        if self.comboTimer <= 0 then
+            self.combo = 0
+            self.events:emit('scoreChanged', self.score, self.destroyed, 0)
+        end
+    end
     for _, target in ipairs(self.targets) do
         target:update(dt)
     end
