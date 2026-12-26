@@ -53,6 +53,30 @@ Cross-cutting work that unlocks several rows:
 - Document the supported platform list and how to build for each in `docs/manual/platforms/01-running-and-packaging.md`
   once a row turns Done.
 
+## Reported while making a game (shooter, v109.4, not checked yet)
+
+Found by another AI session while building a simple shooter on v109.4. Not reproduced or verified
+yet: check each one first, then fix the engine or the docs (no workarounds in projects).
+
+- **renderDensity 0.5 in the sandbox**: with `renderDensity = 0.5` the sandbox (software GL) draws
+  only a part of the 3D frame, with the UI on top; at 1.0 it is fine, and a real GPU has no such
+  problem. The project uses 1.0 and makes the pixel look with a shader.
+- **Children of a Camera3D are not drawn**: a weapon and a flashlight parented to the camera did
+  not show; the project hangs them on a separate `CameraRig` node instead.
+- **Mesh3D `transparency = 1` does not hide pooled meshes**: meshes from pools stay visible; the
+  project uses `visible = false`.
+- **Canvas shaders**: no `SCREEN_UV`; `hint_screen_texture` gave a black frame, so the project
+  used `UV` and `Texel(TEXTURE, ...)`; a separate sampler uniform also drew broken.
+- **Light gizmos are drawn in the game by default**: thin yellow lines on screen until
+  `environment.debug.gizmos.enabled = false`. Debug drawing should be off unless asked for.
+- **glb part names carry a `Shotgun.` prefix**: the model's parts are named `Shotgun.<part>`;
+  check whether the importer adds the prefix or the file has it, and document the naming.
+- **No way to unsubscribe from the game's event bus**: the project's `GameEvents` had no
+  unsubscribe; it uses `connection:disconnect()`. Check whether the engine `Signal` docs and the
+  starter make the disconnect path clear.
+- **Windows build**: the workflow does not patch the exe icon and version; the SDL2 and OpenAL
+  download links for Windows were not checked.
+
 ## Engine work
 
 - **PascalCase enum sweep (owner rule)**: done for window content scaling, animation `curve`/`reference`, audio `waveform`/`filterType`, `clipMode` and text `align`/`verticalAlign`. The documentation inventory must look for any enum-like string left lowercase (options that are not in `propertySchema`, XML attributes, config tables) and rename it in one batch per enum, no aliases. Low-level `katsa.*` names (GL texture filter, `katsa.audio` effect names) stay lower case; the engine maps at the boundary.
