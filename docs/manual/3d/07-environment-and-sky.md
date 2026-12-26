@@ -37,7 +37,7 @@ The sky is drawn behind everything at infinite distance, so moving the camera ne
 | `color`, `brightness` | a tint and a multiplier |
 | `pixelate` | nearest sampling for this sky |
 
-A sky you compute instead of paint is a `sky` [shader](08-shaders.md).
+A sky you compute instead of paint is a `sky` [shader](../shaders/06-examples.md#gradient-sky).
 
 ## Fog
 

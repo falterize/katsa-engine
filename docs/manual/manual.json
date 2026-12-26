@@ -124,6 +124,18 @@
             ]
         },
         {
+            "title": "Shaders",
+            "pages": [
+                "docs/manual/shaders/01-overview.md",
+                "docs/manual/shaders/02-language.md",
+                "docs/manual/shaders/03-built-ins.md",
+                "docs/manual/shaders/04-engine-textures.md",
+                "docs/manual/shaders/05-layers-and-tags.md",
+                "docs/manual/shaders/06-examples.md",
+                "docs/manual/shaders/07-from-other-engines.md"
+            ]
+        },
+        {
             "title": "Physics",
             "pages": [
                 "docs/manual/physics/01-bodies-and-colliders.md",

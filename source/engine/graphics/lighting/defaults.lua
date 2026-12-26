@@ -1,7 +1,12 @@
 local Defaults = {}
 
+-- Debug drawing of lights and other helpers: off in a game, the editor turns it on.
+function Defaults.gizmos()
+    return { enabled = false, updateHz = 8, activeOnly = true, maxDistance = 0 }
+end
+
 function Defaults.create()
-    local gizmos = { enabled = false, updateHz = 8, activeOnly = true, maxDistance = 0 }
+    local gizmos = Defaults.gizmos()
     return {
         ambient = { 65, 70, 80 },
         toneMapping = true,

@@ -35,7 +35,7 @@ function C.initialize(self)
     self.debug.bones = self.debug.bones == true
     self.debug.wireframe = self.debug.wireframe == true
     self.debug.gizmos = self.debug.gizmos
-        or { enabled = true, updateHz = 8, activeOnly = true, maxDistance = 0 }
+        or require('source.engine.graphics.lighting.defaults').gizmos()
     self.systemLayers = self.systemLayers
         or {
             lighting = 'Default3D',

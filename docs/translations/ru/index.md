@@ -177,6 +177,14 @@ manager:pop()                      -- back to the scene below
     [Меши и фигуры](manual/3d/02-meshes-and-shapes.md)  
     [Модели](manual/3d/03-models.md)  
 
+-   :material-shimmer: **Шейдеры**
+
+    ---
+
+    [Обзор шейдеров](manual/shaders/01-overview.md)  
+    [Язык шейдеров](manual/shaders/02-language.md)  
+    [Встроенные переменные](manual/shaders/03-built-ins.md)  
+
 -   :material-atom: **Физика**
 
     ---

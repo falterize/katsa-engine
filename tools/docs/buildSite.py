@@ -38,7 +38,7 @@ PROJECT_PAGES = [('Changelog', 'docs/changelog.md'), ('Compatibility aliases', '
 TABS = [
     ('Getting started', ['Introduction', 'Getting started', 'Your first 3D game', 'Your first 2D game',
                          'Core concepts']),
-    ('Guides', ['Input', 'User interface', '2D', '3D', 'Physics', 'Audio', 'Effects', 'Networking',
+    ('Guides', ['Input', 'User interface', '2D', '3D', 'Shaders', 'Physics', 'Audio', 'Effects', 'Networking',
                 'Plugins and tools', 'Platforms and export', 'Engine internals']),
 ]
 # Folders of docs/stylesheets by responsibility (the later file wins a tie).
@@ -55,7 +55,7 @@ ICONS = {
     'Introduction': 'information-outline', 'Getting started': 'rocket-launch',
     'Your first 3D game': 'cube-outline', 'Your first 2D game': 'gamepad-square',
     'Core concepts': 'family-tree', 'Input': 'gamepad-variant', 'User interface': 'view-dashboard',
-    '2D': 'vector-square', '3D': 'cube-scan', 'Physics': 'atom', 'Audio': 'volume-high',
+    '2D': 'vector-square', '3D': 'cube-scan', 'Shaders': 'shimmer', 'Physics': 'atom', 'Audio': 'volume-high',
     'Effects': 'creation', 'Networking': 'lan-connect', 'Plugins and tools': 'tools',
     'Platforms and export': 'package-variant', 'Engine internals': 'engine',
 }

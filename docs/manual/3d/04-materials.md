@@ -55,7 +55,7 @@ The blend is composed on the GPU once and again only when an input changes, so a
 
 ## Limits
 
-This is a diffuse-plus-specular renderer, not a complete glTF PBR one: roughness and metalness shape the highlight of direct lights, and there is no image-based lighting, parallax or displacement. Imported glTF maps beyond the base colour are not applied for you: assign them on a `SurfaceAppearance3D`. For something the material cannot do, write a [shader](08-shaders.md).
+This is a diffuse-plus-specular renderer, not a complete glTF PBR one: roughness and metalness shape the highlight of direct lights, and there is no image-based lighting, parallax or displacement. Imported glTF maps beyond the base colour are not applied for you: assign them on a `SurfaceAppearance3D`. For something the material cannot do, write a [shader](../shaders/01-overview.md).
 
 !!! tip
     Opacity belongs to the mesh (`transparency`), the look to the appearance. A faded mesh still blends its appearances.

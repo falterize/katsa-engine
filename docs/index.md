@@ -177,6 +177,14 @@ manager:pop()                      -- back to the scene below
     [Meshes and shapes](manual/3d/02-meshes-and-shapes.md)  
     [Models](manual/3d/03-models.md)  
 
+-   :material-shimmer: **Shaders**
+
+    ---
+
+    [Shaders overview](manual/shaders/01-overview.md)  
+    [The shader language](manual/shaders/02-language.md)  
+    [Built-in variables](manual/shaders/03-built-ins.md)  
+
 -   :material-atom: **Physics**
 
     ---

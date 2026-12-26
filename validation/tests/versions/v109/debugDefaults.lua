@@ -18,6 +18,13 @@ function Module.run(self)
     end
     table.sort(on)
     self:check(#on == 0, 'No debug drawing is on by default: ' .. table.concat(on, ', '))
+    -- An Environment node whose saved settings carry no gizmos block starts with them off too.
+    local environment = { debug = {} }
+    require('source.engine.nodes.lighting.environment').initialize(environment)
+    self:check(
+        environment.debug.gizmos.enabled == false,
+        'An Environment node without saved gizmo settings starts with gizmos off'
+    )
 end
 
 return Module

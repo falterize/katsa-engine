@@ -193,6 +193,14 @@ nav:
       - 'Скелеты и формы смешивания': manual/3d/14-skeletons-and-blend-shapes.md
       - 'Качество рендера': manual/3d/15-render-quality.md
       - 'Лимиты скина': manual/3d/16-skin-limits.md
+    - 'Шейдеры':
+      - 'Обзор шейдеров': manual/shaders/01-overview.md
+      - 'Язык шейдеров': manual/shaders/02-language.md
+      - 'Встроенные переменные': manual/shaders/03-built-ins.md
+      - 'Экран, глубина и другие текстуры движка': manual/shaders/04-engine-textures.md
+      - 'Слои, теги и порядок': manual/shaders/05-layers-and-tags.md
+      - 'Примеры': manual/shaders/06-examples.md
+      - 'Переход с других движков': manual/shaders/07-from-other-engines.md
     - 'Физика':
       - 'Тела и коллайдеры': manual/physics/01-bodies-and-colliders.md
       - 'Формы столкновения': manual/physics/02-collision-shapes.md

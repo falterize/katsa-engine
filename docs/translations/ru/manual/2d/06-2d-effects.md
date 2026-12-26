@@ -57,7 +57,7 @@ ui:create('Shader2D', {
 }, ui.content)
 ```
 
-Шейдеры пишутся на языке движка в стиле Godot (`shader_type canvas_item`). `hint_screen_texture` читает то, что нарисовано ниже. Язык объясняется в главе о шейдерах раздела 3D.
+Шейдеры пишутся на языке движка в стиле Godot (`shader_type canvas_item`): `COLOR` приходит с пикселем под эффектом, `UV` идёт от 0 до 1 внутри узла, а `SCREEN_UV` — по всему экрану. Раздел [Шейдеры](../shaders/01-overview.md) объясняет язык, перечисляет все [встроенные переменные](../shaders/03-built-ins.md#canvas_item) и содержит [экранные эффекты для копирования](../shaders/06-examples.md#screen-and-interface-canvas_item-shader2d).
 
 ## Движение
 

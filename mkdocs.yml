@@ -190,6 +190,14 @@ nav:
       - 'Skeletons and blend shapes': manual/3d/14-skeletons-and-blend-shapes.md
       - 'Render quality': manual/3d/15-render-quality.md
       - 'Skin limits': manual/3d/16-skin-limits.md
+    - 'Shaders':
+      - 'Shaders overview': manual/shaders/01-overview.md
+      - 'The shader language': manual/shaders/02-language.md
+      - 'Built-in variables': manual/shaders/03-built-ins.md
+      - 'Screen, depth and other engine textures': manual/shaders/04-engine-textures.md
+      - 'Layers, tags and order': manual/shaders/05-layers-and-tags.md
+      - 'Examples': manual/shaders/06-examples.md
+      - 'Coming from other engines': manual/shaders/07-from-other-engines.md
     - 'Physics':
       - 'Bodies and colliders': manual/physics/01-bodies-and-colliders.md
       - 'Collision shapes': manual/physics/02-collision-shapes.md

@@ -57,7 +57,7 @@ ui:create('Shader2D', {
 }, ui.content)
 ```
 
-The shaders use the engine's Godot-style language (`shader_type canvas_item`). `hint_screen_texture` reads what is drawn below. The Shaders chapter of the 3D section explains the language.
+The shaders use the engine's Godot-style language (`shader_type canvas_item`): `COLOR` arrives holding the pixel under the effect, `UV` runs 0..1 inside the node and `SCREEN_UV` over the screen. The [Shaders](../shaders/01-overview.md) section explains the language, lists every [built-in](../shaders/03-built-ins.md#canvas_item) and has [screen effects to copy](../shaders/06-examples.md#screen-and-interface-canvas_item-shader2d).
 
 ## Motion
 
