@@ -192,19 +192,23 @@ function Module.play(self, scene)
     scene.input:release(3, sx, sy)
     self:check(jumping and not map:isDown('jump'), 'The Jump button holds the jump action')
 
-    -- The overlay layer (pause menus, tool windows) covers the screen at any window size: it had
-    -- a fixed 1280 x 720 size, so a fullscreen window left the pause menu in the old corner.
-    local overlays = require('source.engine.scenes.runtime.overlays').layer(scene)
+    -- A screen-wide layer a project adds (the examples' pause menu layer) covers the screen at
+    -- any window size; the engine itself ships no such layer.
+    local layer = ui:create('CanvasGroup', { size = { 1, 0, 1, 0 }, zIndex = 50 })
     frames(scene, 1)
     scene:draw()
     self:check(
-        math.abs(overlays._width - ui.width) < 1 and math.abs(overlays._height - ui.height) < 1,
-        ('The overlay layer covers the whole screen (%d x %d of %d x %d)'):format(
-            overlays._width,
-            overlays._height,
+        math.abs(layer._width - ui.width) < 1 and math.abs(layer._height - ui.height) < 1,
+        ('A screen-wide layer covers the whole screen (%d x %d of %d x %d)'):format(
+            layer._width,
+            layer._height,
             ui.width,
             ui.height
         )
+    )
+    self:check(
+        not pcall(require, 'source.engine.scenes.runtime.overlays'),
+        'The engine ships no overlay layer: projects build their own'
     )
 end
 

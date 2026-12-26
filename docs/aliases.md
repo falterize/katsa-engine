@@ -69,7 +69,7 @@ value-type API used by scenes and both backends) and the field names of `math/ve
 | 2D body `getLinearVelocity`, `setLinearVelocity(x, y)`, `getPosition` | `getVelocity(out)`, `setVelocity({ x, y })`, the node's `getWorldPose()` |
 | 2D body number forms `teleport(x, y, angle)`, `applyForce(x, y, px, py)`, `applyImpulse(x, y, px, py)` | the 3D forms: `teleport({ x, y }, angle)`, `applyForce({ x, y })`, `applyForceAt(force, position)`, `applyImpulse`, `applyImpulseAt` |
 | `World3D:raycast`, `World2D:raycast` (the world node passing the call on) | `world.physics:raycast(...)` |
-| Ready-made assemblies: Body3D node `addCollider`, `physics/3d/character.lua` (Character controller), `scenes/runtime/stateSystem.lua` | built in the project from nodes: `world:create('Collider3D', props, body)`; the starter project's `player.lua` and `systems/simulation.lua` |
+| Ready-made assemblies: Body3D node `addCollider`, `physics/3d/character.lua` (Character controller), `scenes/runtime/stateSystem.lua`, `scenes/runtime/overlays.lua` (the overlay CanvasGroup), the scene manager's error label inside the scene | built in the project from nodes: `world:create('Collider3D', props, body)`; the starter project's `player.lua` and `systems/simulation.lua`; the examples' `game/runtime/overlays.lua`; scene errors in the console |
 
 ## Still present, kept on purpose
 

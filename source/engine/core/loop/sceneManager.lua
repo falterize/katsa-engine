@@ -452,6 +452,8 @@ function Manager:focus(focused)
     end
 end
 
+-- A scene error goes to the journal, which logs it to the console (F1 / F6); the engine puts no
+-- node of its own into the scene to show it.
 function Manager:reportError(message)
     self.journal:record('Scene', message, nil, 'sceneManager')
     self.lastSceneError = tostring(message)
@@ -459,27 +461,6 @@ function Manager:reportError(message)
     self.errors[#self.errors + 1] = { system = 'Scene', message = self.lastSceneError }
     if #self.errors > 20 then
         table.remove(self.errors, 1)
-    end
-    local scene = self.stack[#self.stack]
-    if
-        scene
-        and scene.root
-        and scene.root:find('World3D/World2D')
-        and not scene.root:find('World3D/World2D').released
-        and scene.root:find('World3D/World2D').overlays
-        and not scene.root:find('World3D/World2D').overlays.destroyed
-    then
-        scene.sceneErrorLabel = scene.sceneErrorLabel
-            or scene.root:find('World3D/World2D'):create('Label', {
-                position = { 0, 12, 0, 58 },
-                size = { 1, -24, 0, 42 },
-                textScaled = true,
-                maxTextSize = 13,
-                backgroundColor = { 0.3, 0.04, 0.04 },
-                textColor = { 1, 0.8, 0.7 },
-                zIndex = 500,
-            }, scene.root:find('World3D/World2D').overlays)
-        scene.sceneErrorLabel.text = self.lastSceneError
     end
 end
 

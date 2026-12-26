@@ -1,21 +1,27 @@
 local ipairs = require('source.engine.math.array').ipairs
-local Overlays = require('source.engine.scenes.runtime.overlays')
 local PhysicsFields = require('source.engine.debug.physicsFields')
 
 local Debug = {}
 
 function Debug.new(scene)
     local ui = scene.root:find('World3D/World2D')
+    -- The tool's own screen layer, above the scene's screen UI (the HUD and any layer a project
+    -- adds); widgets need a CanvasGroup ancestor.
+    local layer = ui:create('CanvasGroup', {
+        position = { 0, 0, 0, 0 },
+        size = { 1, 0, 1, 0 },
+        name = 'DebugMenuLayer',
+        zIndex = 900,
+    })
     local overlay = ui:create('Frame', {
         position = { 0, 0, 0, 0 },
         size = { 1, 0, 1, 0 },
         name = 'DebugMenu',
-
         capture = true,
         visible = false,
         backgroundColor = { 0, 0, 0 },
         backgroundTransparency = 0.3,
-    }, Overlays.layer(scene))
+    }, layer)
     local panel = ui:create('ScrollFrame', {
         position = { 0.5, 0, 0.5, 45 },
         anchorPoint = { 0.5, 0.5 },
