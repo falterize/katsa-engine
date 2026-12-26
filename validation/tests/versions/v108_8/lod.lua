@@ -167,7 +167,7 @@ function Module.run(self)
         { name = 'Flat', lod = false }
     )
     self:check(
-        flat:find('RockLOD') == nil and flat:find('Flat.Rock') ~= nil,
+        flat:find('RockLOD') == nil and flat:find('Rock') ~= nil,
         'lod = false skips the grouping'
     )
 

@@ -27,8 +27,8 @@ function Module.run(self)
         self:check(#bodies == 3, backend .. ': three collision nodes create three bodies')
         world:updateNodes(1 / 60)
 
-        local crate, colonly = byName['Level.crate'], byName['Level.crate-colonly']
-        local wall, zone = byName['Level.wall-col'], byName['Level.zone-colonly']
+        local crate, colonly = byName['crate'], byName['crate-colonly']
+        local wall, zone = byName['wall-col'], byName['zone-colonly']
         self:check(crate and crate.visible ~= false, backend .. ': the visual twin keeps rendering')
         self:check(colonly and colonly.visible == false, backend .. ': -colonly meshes are hidden')
         self:check(wall and wall.visible ~= false, backend .. ': -col meshes keep rendering')

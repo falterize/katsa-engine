@@ -26,7 +26,7 @@ local root, model, meshes = world:loadModel('scene://models/crate.glb', {
 
 ## What you get
 
-A source node with one mesh becomes a `Mesh3D`; one with several materials stays a `Node3D` group with `Mesh3D` children; bones become `Bone3D`. Names are kept, with the instance name added so the world index stays unique. To reach the original name:
+A source node with one mesh becomes a `Mesh3D`; one with several materials stays a `Node3D` group with `Mesh3D` children; bones become `Bone3D`. Every node keeps the name of its glTF node, so the same part has the same name in every instance (a node with several materials names its meshes `<name>_Part1`, `<name>_Part2`...). To reach a part:
 
 ```lua
 -- fragment

@@ -157,7 +157,7 @@ function Models.instantiate(world, model, settings)
     local function mesh(part, index, parent, name, pose)
         local material = part.material or {}
         local object = world:create('Mesh3D', {
-            name = root.name .. '.' .. name,
+            name = name,
             poseMatrix = pose,
             geometry = part.geometry,
             maxBoneInfluences = settings.maxBoneInfluences,
