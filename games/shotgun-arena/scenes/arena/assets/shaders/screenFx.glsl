@@ -22,7 +22,9 @@ float bayer(vec2 p) {
 }
 
 void fragment() {
-    vec2 uv = UV;
+    // Retro: snap the picture to a coarse pixel grid (about 426 x 240), like a PS1 frame buffer.
+    vec2 grid = vec2(426.0, 240.0);
+    vec2 uv = mix(UV, (floor(UV * grid) + 0.5) / grid, retro);
     vec2 center = uv - vec2(0.5);
     float dist = length(center);
 
@@ -42,7 +44,7 @@ void fragment() {
     color /= float(TAPS);
 
     // Muzzle flash wash and a punch of contrast on every shot.
-    color += vec3(1.0, 0.72, 0.38) * flash * 0.22 * (1.0 - dist);
+    color += vec3(1.0, 0.72, 0.38) * flash * 0.4 * (1.0 - dist);
     color = (color - 0.5) * (1.0 + pulse * 0.25) + 0.5;
 
     // Retro: quantise and dither.

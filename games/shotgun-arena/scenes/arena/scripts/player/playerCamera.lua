@@ -20,8 +20,13 @@ function PlayerCamera.new(world, events)
         drawDistance = cfg.far,
     })
     world.currentCamera = camera
+    -- Children of a Camera3D are not drawn, so everything that rides on the view (the gun, the torch,
+    -- the muzzle light) hangs under this plain node, which copies the camera every frame.
+    local rig = world:create('Node3D', { name = 'CameraRig' })
     local self = setmetatable({
         node = camera,
+        rig = rig,
+        ads = 0, -- 0..1, how far the sights are up
         world = world,
         events = events,
         eye = {},
@@ -97,7 +102,8 @@ function PlayerCamera:update(dt, body, command, look)
     self.bobAmount = self.bobAmount + (Mathx.clamp(moving / Config.player.walkSpeed, 0, 1.4) - self.bobAmount)
         * Mathx.damp(10, dt)
     self.bob = body.distance * cfg.bobFrequency * math.pi * 2
-    local bobY = math.abs(math.sin(self.bob)) * cfg.bobAmplitude * self.bobAmount
+    local bobScale = 1 - self.ads * 0.7
+    local bobY = math.abs(math.sin(self.bob)) * cfg.bobAmplitude * self.bobAmount * bobScale
     local bobX = math.cos(self.bob) * cfg.bobAmplitude * 0.5 * self.bobAmount
 
     -- Strafe lean: the roll spring is pulled toward the sideways speed.
@@ -116,7 +122,9 @@ function PlayerCamera:update(dt, body, command, look)
     -- Field of view: wider when sprinting, plus the springy kick of shots and landings.
     local target = (body.sprinting and body.horizontalSpeed > 6) and cfg.sprintFov or 0
     self.fovSprint = self.fovSprint + (target - self.fovSprint) * Mathx.damp(7, dt)
-    self.fov = cfg.baseFov + self.fovSprint + self.fovKick.value
+    local aiming = command.aim and 1 or 0
+    self.ads = self.ads + (aiming - self.ads) * Mathx.damp(12, dt)
+    self.fov = (cfg.baseFov + self.fovSprint) + (cfg.adsFov - cfg.baseFov - self.fovSprint) * self.ads + self.fovKick.value
 
     local eye = body:eyePosition(self.eye)
     local yaw = math.rad(self:aimYaw())
@@ -132,6 +140,8 @@ function PlayerCamera:update(dt, body, command, look)
         self.lean.value + self.shakeRoll,
     }
     node.fov = self.fov
+    self.rig.position = node.position
+    self.rig.rotation = node.rotation
 end
 
 return PlayerCamera

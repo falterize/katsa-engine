@@ -44,7 +44,7 @@ function Shotgun:fire(origin, yaw, pitch, source)
         yaw = yaw,
         pitch = pitch,
         seed = self.seed,
-        directions = Ballistics.pellets(yaw, pitch, cfg.spread, cfg.pellets, self.seed),
+        directions = Ballistics.pellets(yaw, pitch, cfg.spread * (self.spreadScale or 1), cfg.pellets, self.seed),
     }
     self.state, self.timer = 'pumping', cfg.pumpTime
     self.events:emit('ammoChanged', self.ammo)

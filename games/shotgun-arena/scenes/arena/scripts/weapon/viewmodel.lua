@@ -7,24 +7,32 @@ local Viewmodel = { className = 'Viewmodel' }
 Viewmodel.__index = Viewmodel
 
 local HIP = { 0.2, -0.23, 0.52 } -- resting place in camera space (meters)
+local ADS = { 0.0, -0.145, 0.42 } -- the same, aimed
 local HIP_TURN = { 2, -4, 0 } -- resting rotation: pitch, yaw, roll degrees
 local SPRINT_POSE = { -0.04, -0.12, -0.12, 38, -22, 12 } -- position offset then rotation offset
 local RELOAD_POSE = { -0.1, -0.06, -0.06, -18, -26, 30 }
 local PUMP_TRAVEL = 0.075 -- how far the pump slides back, meters (model's local Z)
 
+-- The importer may prefix part names with the model's name.
+local function part(root, name)
+    return root:find(name, true) or root:find('Shotgun.' .. name, true)
+end
+
 function Viewmodel.new(world, camera, events)
     local root, model = world:loadModel('shared://models/shotgun.glb', { name = 'Shotgun' })
-    local pivot = world:create('Node3D', { name = 'ViewmodelPivot', position = HIP }, camera.node)
+    local rig = camera.rig
+    local pivot = world:create('Node3D', { name = 'ViewmodelPivot', position = HIP }, rig)
     root.parent = pivot
     local self = setmetatable({
         world = world,
         camera = camera,
         events = events,
         pivot = pivot,
+        rig = rig,
         root = root,
-        receiver = root:find('Receiver', true),
-        pump = root:find('Pump', true),
-        trigger = root:find('Trigger', true),
+        receiver = part(root, 'Receiver'),
+        pump = part(root, 'Pump'),
+        trigger = part(root, 'Trigger'),
         pumpHome = nil,
         triggerHome = nil,
         recoil = Spring.new(220, 16), -- the kick back along the barrel
@@ -48,7 +56,7 @@ function Viewmodel.new(world, camera, events)
         shakeTime = 0,
         muzzleLocal = { 0.003, 0.028, 0.52 },
     }, Viewmodel)
-    self.shell = root:find('Shell', true)
+    self.shell = part(root, 'Shell')
     if self.shell then
         self.shell.visible = false
     end
@@ -62,6 +70,10 @@ function Viewmodel.new(world, camera, events)
     self.pump = self.pump or root:find('Shotgun.Pump', true)
     self.pumpHome = self.pump and self.pump.position and { self.pump.position[1], self.pump.position[2], self.pump.position[3] }
     self.triggerHome = self.trigger and { self.trigger.position[1], self.trigger.position[2], self.trigger.position[3] }
+    if os.getenv('SHOTGUN_DBGBOX') then
+        world:create('Mesh3D', { shape = 'Box', size = { 0.15, 0.15, 0.4 }, color = { 1, 0, 0 }, lightInfluence = 0 }, pivot)
+        world:create('Mesh3D', { shape = 'Box', size = { 0.5, 0.5, 0.5 }, color = { 0, 1, 0 }, lightInfluence = 0, position = { 0, 1.6, -13 } })
+    end
     self.muzzle = world:create('Attachment3D', { name = 'Muzzle', position = self.muzzleLocal }, root)
     self.eject = world:create('Attachment3D', { name = 'EjectionPort', position = { 0.045, 0.035, 0.0 } }, root)
 
@@ -130,11 +142,14 @@ function Viewmodel:update(dt, weapon, body, command, look)
     self.bobY = self.bobY + (bobTarget - self.bobY) * Mathx.damp(8, dt)
     local breathe = math.sin(self.time * 1.7) * 0.0025
 
-    local px = HIP[1] + self.swayX.value + math.cos(phase) * 0.011 * self.bobY
-    local py = HIP[2] + self.swayY.value + breathe - math.abs(math.sin(phase)) * 0.016 * self.bobY + self.dip.value * 0.012
-    local pz = HIP[3] + self.recoil.value * 0.05
-    local pitch = HIP_TURN[1] - self.recoilPitch.value * 0.1 + self.swayPitch.value * 0.1
-    local yaw = HIP_TURN[2] + self.swayYaw.value * 0.1
+    -- Aiming down the sights: the gun slides to the middle of the screen, almost without sway.
+    local ads = self.camera.ads
+    local calm = 1 - ads * 0.65
+    local px = HIP[1] + (ADS[1] - HIP[1]) * ads + self.swayX.value * calm + math.cos(phase) * 0.011 * self.bobY
+    local py = HIP[2] + (ADS[2] - HIP[2]) * ads + self.swayY.value * calm + breathe - math.abs(math.sin(phase)) * 0.016 * self.bobY + self.dip.value * 0.012
+    local pz = HIP[3] + (ADS[3] - HIP[3]) * ads + self.recoil.value * 0.05
+    local pitch = HIP_TURN[1] * (1 - ads) - self.recoilPitch.value * 0.1 + self.swayPitch.value * 0.1
+    local yaw = HIP_TURN[2] * (1 - ads) + self.swayYaw.value * 0.1
     local roll = HIP_TURN[3] + command.moveX * -2.5 + math.sin(phase) * 0.8 * self.bobY
 
     -- Shake: fast noise on position and rotation, strongest right after a shot or a landing, and a

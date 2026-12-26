@@ -7,7 +7,11 @@ Effects.__index = Effects
 function Effects.new(state)
     local self = setmetatable({ list = {} }, Effects)
     for _, class in ipairs({ MuzzleFlash, Impacts, Tracers, Shells, Destruction, ScreenFx }) do
-        self.list[#self.list + 1] = class.new(state)
+        -- SHOTGUN_SKIP=Tracers,Shells leaves the named effects out (to find which one draws what).
+        local skip = os.getenv('SHOTGUN_SKIP')
+        if not (skip and (',' .. skip .. ','):find(',' .. class.className .. ',', 1, true)) then
+            self.list[#self.list + 1] = class.new(state)
+        end
     end
     return self
 end

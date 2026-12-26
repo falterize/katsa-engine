@@ -12,17 +12,17 @@ function MuzzleFlash.new(state)
         position = { 0.15, -0.05, 1.3 },
         color = { 255, 170, 80 },
         brightness = 0,
-        range = 22,
-        radius = 2,
+        range = 34,
+        radius = 3,
         castShadow = false,
-    }, state.camera.node)
+    }, state.camera.rig)
     self.flash = Burst.new(world, {
         name = 'FlashSprite',
         texture = 'shared://textures/flash.png',
         blendMode = 'Add',
-        lifetime = { 0.05, 0.08 },
+        lifetime = { 0.09, 0.14 },
         speed = { 0, 0.5 },
-        startSize = { 0.8, 1.3 },
+        startSize = { 1.1, 1.8 },
         startRotation = { 0, 360 },
         angularSpeed = { 0, 0 },
         spread = 0,
@@ -78,7 +78,7 @@ function MuzzleFlash:fire()
     local viewmodel = self.state.viewmodel
     local position = viewmodel:muzzlePosition()
     local forward = self.state.camera.node:vectorToWorldSpace({ 0, 0, 1 })
-    self.flash:burst(position, forward, 2)
+    self.flash:burst(position, forward, 3)
     self.sparks:burst(position, forward, 26)
     self.smoke:burst(position, forward, 7)
     self.light = 1
@@ -86,8 +86,8 @@ end
 
 function MuzzleFlash:update(dt)
     -- The light decays very fast: a flash, not a lamp.
-    self.light = math.max(0, self.light - dt * 14)
-    self.lamp.brightness = self.light * self.light * 14
+    self.light = math.max(0, self.light - dt * 9)
+    self.lamp.brightness = self.light * self.light * 45
 end
 
 function MuzzleFlash:release()

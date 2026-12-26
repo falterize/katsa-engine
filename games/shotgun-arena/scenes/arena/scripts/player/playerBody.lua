@@ -59,7 +59,8 @@ function PlayerBody:applyCommand(command)
     -- Forward is where the player looks, right is 90 degrees clockwise from it.
     self.wishX = z * sin + x * cos
     self.wishZ = z * cos - x * sin
-    self.sprinting = command.sprint and z > 0.1
+    self.aiming = command.aim
+    self.sprinting = command.sprint and z > 0.1 and not command.aim
     if command.jump then
         self.jumpBuffer = Config.player.jumpBuffer
     end
@@ -104,6 +105,9 @@ function PlayerBody:step(dt)
 
     local length = math.max(1, math.sqrt(self.wishX ^ 2 + self.wishZ ^ 2))
     local top = self.sprinting and cfg.sprintSpeed or cfg.walkSpeed
+    if self.aiming then
+        top = top * 0.6
+    end
     local change = (self.grounded and cfg.groundAcceleration or cfg.airAcceleration) * dt
     v[1] = Mathx.approach(v[1], self.wishX / length * top, change)
     v[3] = Mathx.approach(v[3], self.wishZ / length * top, change)

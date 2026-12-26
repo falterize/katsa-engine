@@ -36,7 +36,7 @@ function PlayerControls:update(dt)
         return command
     end
     command.yaw, command.pitch = self.look.yaw, self.look.pitch
-    if not playing then
+    if not playing or self.blocked then
         return command
     end
     local move = map:getWorldVector('moveLeft', 'moveRight', 'moveForward', 'moveBack')
@@ -47,6 +47,8 @@ function PlayerControls:update(dt)
     command.fire = self.captured and map:isDown('fire')
     command.firePressed = self.captured and map:justPressed('fire')
     command.reload = map:justPressed('reload')
+    command.aim = map:isDown('aim')
+    command.flashlight = map:justPressed('flashlight')
     local stick = map:getVector('lookLeft', 'lookRight', 'lookUp', 'lookDown')
     local speed = Config.look.stickSpeed * dt
     self.look:turn(stick[1] * speed, stick[2] * speed)
@@ -56,7 +58,7 @@ end
 
 -- A click on the world captures the cursor on a computer.
 function PlayerControls:pointerpressed(id, x, y)
-    if id == 'mouse' and not self.touch and self:playing() then
+    if id == 'mouse' and not self.touch and self:playing() and not self.blocked then
         self:captureCursor(true)
     end
 end

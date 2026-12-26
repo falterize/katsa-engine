@@ -12,7 +12,7 @@ function DecalPool.new(world, texture, count, life, size)
             size = { size, size, 1 },
             castShadow = false,
             receiveShadow = false,
-            transparency = 1,
+            visible = false,
             lightInfluence = 0.6,
         })
         world:create('SurfaceAppearance3D', {
@@ -42,6 +42,7 @@ function DecalPool:place(position, normal, scale)
     }
     mesh.rotation = { pitch, yaw, math.random() * 360 }
     mesh.transparency = 0
+    mesh.visible = true
     item.age = 0
 end
 
@@ -51,7 +52,7 @@ function DecalPool:update(dt)
         if item.age < life then
             item.age = item.age + dt
             if item.age >= life then
-                item.mesh.transparency = 1
+                item.mesh.visible = false
             elseif item.age > life - 3 then
                 item.mesh.transparency = (item.age - (life - 3)) / 3
             end

@@ -16,12 +16,15 @@ function PlayerCommand.new()
         fire = false, -- held
         firePressed = false, -- true for the frame in which fire went down
         reload = false, -- true for the frame in which reload was pressed
+        aim = false, -- held: aim down the sights
+        flashlight = false, -- true for the frame in which the torch was toggled
     }, PlayerCommand)
 end
 
 function PlayerCommand:clearButtons()
     self.moveX, self.moveZ = 0, 0
     self.jump, self.sprint, self.fire, self.firePressed, self.reload = false, false, false, false, false
+    self.aim, self.flashlight = false, false
 end
 
 return PlayerCommand

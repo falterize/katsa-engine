@@ -28,6 +28,7 @@ function ScreenFx.new(state)
         shaderLayer = 'Screen',
         uniforms = self.values,
     }, ui.content)
+    self.node.visible = os.getenv('SHOTGUN_NOFX') == nil
     state.events:on('shot', function()
         self.aberration = 1
         self.flash = 1

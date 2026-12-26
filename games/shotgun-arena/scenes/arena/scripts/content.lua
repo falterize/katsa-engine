@@ -29,6 +29,7 @@ function Content.create(scene)
 
     self.weapon = Shotgun.new(events)
     self.viewmodel = Viewmodel.new(world, self.camera, events)
+    self.flashlight = Flashlight.new(self)
     self.combat = Combat.new(self.physics, events, self.player.node.physics)
     self.aim = function()
         return self.camera.eye, self.camera:aimYaw(), self.camera:aimPitch()
@@ -37,6 +38,7 @@ function Content.create(scene)
     self.effects = Effects.new(self)
     self.sound = Sfx.new(self)
     self.interface = Hud.new(self)
+    self.tutorial = Tutorial.new(self)
     if self.controls.touch then
         self.touchControls = TouchControls.new(scene, self.look)
     end
@@ -46,6 +48,9 @@ end
 
 -- Pointer events reach the scene state before the screen widgets: the controls take the mouse here.
 function Content:pointerpressed(id, x, y)
+    if self.tutorial and self.tutorial:pointerpressed() then
+        return
+    end
     self.controls:pointerpressed(id, x, y)
 end
 
@@ -54,6 +59,7 @@ function Content:pointermoved(id, x, y, dx, dy)
 end
 
 function Content:release()
+    self.flashlight:release()
     self.targets:release()
     self.effects:release()
     self.events:release()

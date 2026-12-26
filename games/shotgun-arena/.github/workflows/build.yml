@@ -1,0 +1,86 @@
+# Builds the game for Windows (a fused .exe with its DLLs) and Android (an installable debug APK).
+# Run it by hand (Actions -> build -> Run workflow) or push a tag such as v0.1.0. The files appear
+# under "Artifacts" on the run page. The engine is public and is checked out next to the game, so
+# this repository holds only the game project.
+name: build
+on:
+  workflow_dispatch:
+    inputs:
+      engine_ref:
+        description: Branch, tag or commit of falterize/katsa-engine to build with
+        default: main
+  push:
+    tags: ['v*']
+env:
+  PYTHONUNBUFFERED: '1'
+  ENGINE_REF: ${{ inputs.engine_ref || 'main' }}
+jobs:
+  windows:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: game }
+      - uses: actions/checkout@v4
+        with: { repository: falterize/katsa-engine, ref: '${{ env.ENGINE_REF }}', path: engine }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -r engine/tools/build/requirements.txt
+      - run: sudo apt-get update && sudo apt-get install -y mingw-w64 gcc-multilib unzip
+      - name: LuaJIT for Windows (static, cross compiled)
+        run: |
+          git clone --depth 1 --branch v2.1 https://github.com/LuaJIT/LuaJIT.git luajit
+          make -C luajit -j4 HOST_CC="gcc -m64" CROSS=x86_64-w64-mingw32- TARGET_SYS=Windows BUILDMODE=static
+          echo "LUAJIT_WIN_LIB=$PWD/luajit/src/libluajit.a" >> "$GITHUB_ENV"
+          echo "LUAJIT_WIN_INCLUDE=$PWD/luajit/src" >> "$GITHUB_ENV"
+      - name: Host program and native libraries
+        working-directory: engine
+        run: python3 tools/native/build.py windows
+      - name: Fuse the game and the runtime into one .exe
+        working-directory: engine
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          python3 tools/build/packageKatsa.py --source . --host native/build/windows/katsa.exe \
+            --project "$GITHUB_WORKSPACE/game" --output "$GITHUB_WORKSPACE/out/ShotgunArena.exe"
+          cp native/build/windows/*.dll "$GITHUB_WORKSPACE/out/"
+      - name: SDL2 and OpenAL Soft (loaded at run time)
+        run: |
+          curl -fsSL -o sdl.zip https://github.com/libsdl-org/SDL/releases/download/release-2.30.9/SDL2-2.30.9-win32-x64.zip
+          unzip -o sdl.zip SDL2.dll -d out
+          curl -fsSL -o openal.zip https://openal-soft.org/openal-binaries/openal-soft-1.23.1-bin.zip
+          unzip -o -j openal.zip 'openal-soft-1.23.1-bin/bin/Win64/soft_oal.dll' -d out
+          mv out/soft_oal.dll out/OpenAL32.dll
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ShotgunArena-windows
+          path: out
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: game }
+      - uses: actions/checkout@v4
+        with: { repository: falterize/katsa-engine, ref: '${{ env.ENGINE_REF }}', path: engine }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - name: SDK and NDK (preinstalled on the runner; installs what is missing)
+        run: |
+          SDKM=$(ls "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | head -1)
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platforms;android-34" "build-tools;34.0.0" "cmake;3.22.1" "ndk;26.3.11579264"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/26.3.11579264" >> "$GITHUB_ENV"
+      - run: sudo apt-get update && sudo apt-get install -y gcc-multilib
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -r engine/tools/build/requirements.txt
+      - name: LuaJIT, SDL2, OpenAL Soft, native libraries and the game archive
+        working-directory: engine
+        run: python3 android/prepare.py --abis arm64-v8a,x86_64 --project "$GITHUB_WORKSPACE/game"
+      - name: Build the APK
+        working-directory: engine/android
+        run: ./gradlew assembleDebug --no-daemon -PkatsaAppId=org.katsa.shotgunarena '-PkatsaAppName=Shotgun Arena'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ShotgunArena-android-apk
+          path: engine/android/app/build/outputs/apk/debug/*.apk

@@ -15,6 +15,7 @@ function Simulation:update3D(dt)
     s.player:applyCommand(command)
     -- The eye must be fresh before the weapon asks for the shot origin.
     s.player:eyePosition(s.camera.eye)
+    s.weapon.spreadScale = 1 - (1 - Config.shotgun.adsSpread) * s.camera.ads
     s.weapon:update(dt, command, s.aim)
     s.combat:update(dt)
     s.physics:update(dt)
@@ -25,6 +26,7 @@ function Simulation:update3D(dt)
     end
     s.camera:update(dt, s.player, command, s.look)
     s.viewmodel:update(dt, s.weapon, s.player, command, s.look)
+    s.flashlight:update(dt, command)
     s.effects:update(dt, command)
     s.sound:update(dt)
     if s.autopilot then
@@ -35,6 +37,7 @@ end
 function Simulation:update2D(dt)
     local s = self.state
     s.world2D:updateNodes(dt)
+    s.tutorial:update(dt)
     s.interface:update(dt)
 end
 

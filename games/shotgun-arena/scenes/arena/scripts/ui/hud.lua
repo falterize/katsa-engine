@@ -5,7 +5,7 @@ local Hud = { className = 'Hud' }
 Hud.__index = Hud
 
 local TICK_LENGTH, TICK_WIDTH = 11, 3
-local WHITE = { 1, 1, 1 }
+local WHITE = { 0.86, 0.82, 0.7 }
 
 local function frame(ui, props, parent)
     props.backgroundTransparency = props.backgroundTransparency or 0
@@ -67,89 +67,90 @@ function Hud.new(state)
         interactable = false,
     }, self.root)
 
-    -- Ammo: a row of shells in the lower right corner.
-    self.ammoLabel = ui:create('Label', {
-        name = 'Ammo',
+    -- Ammo: a panel in the lower right corner with the count and a row of shells.
+    local ammoPanel = UiStyle.panel(ui, {
+        name = 'AmmoPanel',
         anchorPoint = { 1, 1 },
-        position = { 1, -36, 1, -74 },
-        size = { 0, 200, 0, 60 },
-        text = '6',
-        fontSize = 54,
-        textColor = WHITE,
-        align = 'Right',
-        backgroundTransparency = 1,
+        position = { 1, -24, 1, -24 },
+        size = { 0, 250, 0, 78 },
         interactable = false,
     }, self.root)
-    for i = 1, Config.shotgun.capacity do
-        local x = -36 - (Config.shotgun.capacity - i) * 22
+    self.ammoLabel = UiStyle.text(ui, {
+        name = 'Ammo',
+        position = { 0, 10, 0, 6 },
+        size = { 0, 70, 0, 66 },
+        text = '6',
+        fontSize = 56,
+        align = 'Center',
+    }, ammoPanel)
+    local capacity = Config.shotgun.capacity
+    for i = 1, capacity do
+        local x = 94 + (i - 1) * 24
         self.shells[i] = {
             body = frame(ui, {
-                anchorPoint = { 1, 1 },
-                position = { 1, x, 1, -36 },
-                size = { 0, 14, 0, 30 },
-                backgroundColor = { 0.9, 0.15, 0.12 },
+                position = { 0, x, 0, 16 },
+                size = { 0, 16, 0, 34 },
+                backgroundColor = { 0.62, 0.1, 0.08 },
                 interactable = false,
-            }, self.root),
+            }, ammoPanel),
             brass = frame(ui, {
-                anchorPoint = { 1, 1 },
-                position = { 1, x, 1, -26 },
-                size = { 0, 14, 0, 10 },
-                backgroundColor = { 0.95, 0.75, 0.3 },
+                position = { 0, x, 0, 50 },
+                size = { 0, 16, 0, 12 },
+                backgroundColor = { 0.68, 0.52, 0.22 },
                 interactable = false,
-            }, self.root),
+            }, ammoPanel),
         }
     end
 
-    self.scoreLabel = ui:create('Label', {
-        name = 'Score',
+    local scorePanel = UiStyle.panel(ui, {
+        name = 'ScorePanel',
         anchorPoint = { 0.5, 0 },
-        position = { 0.5, 0, 0, 22 },
-        size = { 0, 420, 0, 40 },
+        position = { 0.5, 0, 0, 18 },
+        size = { 0, 380, 0, 44 },
+        interactable = false,
+    }, self.root)
+    self.scoreLabel = UiStyle.text(ui, {
+        name = 'Score',
+        size = { 1, 0, 1, 0 },
         text = 'DESTROYED 0   SCORE 0',
-        fontSize = 26,
-        textColor = WHITE,
-        backgroundTransparency = 1,
-        interactable = false,
-    }, self.root)
-    self.speedLabel = ui:create('Label', {
-        name = 'Speed',
+        fontSize = 24,
+    }, scorePanel)
+    local speedPanel = UiStyle.panel(ui, {
+        name = 'SpeedPanel',
         anchorPoint = { 0, 1 },
-        position = { 0, 28, 1, -36 },
-        size = { 0, 260, 0, 32 },
-        text = '',
-        fontSize = 22,
-        textColor = { 0.8, 0.9, 1 },
-        align = 'Left',
-        backgroundTransparency = 1,
+        position = { 0, 24, 1, -24 },
+        size = { 0, 150, 0, 34 },
         interactable = false,
     }, self.root)
-    self.touch = state.controls.touch
-    self.help = ui:create('Label', {
-        name = 'Help',
-        position = { 0, 24, 0, 20 },
-        size = { 0, 560, 0, 150 },
-        text = 'WASD move   Mouse look   LMB fire   R reload   Shift sprint   Space jump\n'
-            .. 'T respawn targets   F5 retro look   H hide help   Esc free the mouse\n'
-            .. 'Click the window first to capture the mouse',
+    self.speedLabel = UiStyle.text(ui, {
+        name = 'Speed',
+        size = { 1, 0, 1, 0 },
+        text = '',
         fontSize = 18,
-        textColor = { 1, 1, 1 },
-        textTransparency = 0.15,
-        visible = not state.controls.touch,
-        align = 'Left',
-        verticalAlign = 'Top',
-        backgroundTransparency = 1,
-        interactable = false,
+        textColor = UiStyle.colors.dim,
+    }, speedPanel)
+    self.touch = state.controls.touch
+    -- A small reminder; the full list is the help window (H).
+    self.help = UiStyle.text(ui, {
+        name = 'Help',
+        anchorPoint = { 1, 0 },
+        position = { 1, -20, 0, 20 },
+        size = { 0, 200, 0, 22 },
+        text = self.touch and '' or 'H  HELP',
+        fontSize = 15,
+        textColor = UiStyle.colors.dim,
+        align = 'Right',
     }, self.root)
 
     for i = 1, 10 do
         self.popups[i] = {
-            label = ui:create('Label', {
+            label = UiStyle.text(ui, {
                 name = 'Popup',
                 anchorPoint = { 0.5, 0.5 },
                 size = { 0, 140, 0, 36 },
                 text = '',
                 fontSize = 28,
-                textColor = { 1, 0.9, 0.3 },
+                textColor = { 0.85, 0.65, 0.25 },
                 textTransparency = 1,
                 backgroundTransparency = 1,
                 interactable = false,
@@ -192,16 +193,13 @@ end
 
 function Hud:update(dt)
     local state = self.state
-    if state.scene.input.map:justPressed('toggleHelp') then
-        self.helpVisible = not self.helpVisible
-        self.help.visible = self.helpVisible
-    end
     self.spread:update(dt)
     self.ammoPunch:update(dt)
 
     -- The crosshair opens with the shot spring and with movement.
     local movement = Mathx.clamp(state.player.horizontalSpeed / 12, 0, 1) * 8
-    local gap = 6 + movement + math.max(0, self.spread.value) * 0.03 + (state.player.grounded and 0 or 8)
+    local ads = state.camera.ads
+    local gap = (6 + movement + math.max(0, self.spread.value) * 0.03 + (state.player.grounded and 0 or 8)) * (1 - ads * 0.45)
     local cx = { { 0, -gap - TICK_LENGTH / 2, 0, 0 }, { 0, gap + TICK_LENGTH / 2, 0, 0 } }
     for i, tick in ipairs(self.ticks) do
         local horizontal = i <= 2
@@ -209,7 +207,7 @@ function Hud:update(dt)
         local offset = side * (gap + TICK_LENGTH / 2)
         tick.position = horizontal and { 0.5, offset, 0.5, 0 } or { 0.5, 0, 0.5, offset }
         tick.size = horizontal and { 0, TICK_LENGTH, 0, TICK_WIDTH } or { 0, TICK_WIDTH, 0, TICK_LENGTH }
-        tick.backgroundColor = self.marker > 0.01 and (self.markerKill and { 1, 0.3, 0.25 } or { 1, 0.9, 0.4 }) or WHITE
+        tick.backgroundColor = self.marker > 0.01 and (self.markerKill and { 0.85, 0.12, 0.08 } or { 0.9, 0.7, 0.3 }) or WHITE
     end
 
     self.marker = math.max(0, self.marker - dt * 4)
@@ -225,10 +223,10 @@ function Hud:update(dt)
         shell.brass.backgroundTransparency = filled and 0 or 0.78
     end
     self.ammoLabel.text = tostring(ammo)
-    self.ammoLabel.textColor = ammo == 0 and { 1, 0.3, 0.25 } or WHITE
-    self.ammoLabel.fontSize = 54 + self.ammoPunch.value * 0.1
+    self.ammoLabel.textColor = ammo == 0 and UiStyle.colors.danger or UiStyle.colors.text
+    self.ammoLabel.fontSize = 56 + self.ammoPunch.value * 0.1
 
-    self.speedLabel.text = string.format('%.1f m/s', state.player.horizontalSpeed)
+    self.speedLabel.text = string.format('%.1f M/S', state.player.horizontalSpeed)
 
     -- Popups drift up over the target and fade.
     local camera = state.camera.node

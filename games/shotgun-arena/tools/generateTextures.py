@@ -243,18 +243,41 @@ def white(size):
     return np.full((size, size, 4), 255.0)
 
 
+def grime(array, strength=1.0):
+    """Makes a clean texture dirty and run down: faded colour, damp stains, rust drips and specks."""
+    size = array.shape[0]
+    gray = array.mean(axis=-1, keepdims=True)
+    out = gray + (array - gray) * 0.5  # most of the colour is gone
+    out *= 0.62
+    stains = noise(size, 24, 4)[..., None]
+    out *= 1.0 - strength * 0.55 * np.clip((stains - 0.35) * 2.0, 0, 1)
+    # Long vertical drips, darker and rust coloured, from a few seeded columns.
+    drips = np.zeros((size, size))
+    for _ in range(max(2, size // 20)):
+        x = int(RNG.integers(0, size))
+        top = int(RNG.integers(0, size))
+        length = int(RNG.integers(size // 4, size))
+        for y in range(length):
+            drips[(top + y) % size, x] = max(drips[(top + y) % size, x], 1.0 - y / length)
+    drips = np.asarray(Image.fromarray((drips * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(0.8))) / 255.0
+    rust = np.array([0.55, 0.28, 0.12])
+    out = out * (1 - 0.6 * drips[..., None] * strength) + 255 * rust * 0.25 * drips[..., None] * strength
+    specks = (RNG.random((size, size)) > 0.985)[..., None] * 40.0
+    return out - specks
+
+
 def main(folder):
     out = Path(folder)
     out.mkdir(parents=True, exist_ok=True)
-    save(grid_texture(128, (0.78, 0.8, 0.84), (0.35, 0.37, 0.42), 32), out / 'gridGrey.png')
-    save(grid_texture(128, (0.95, 0.55, 0.25), (0.55, 0.28, 0.1), 32), out / 'gridOrange.png')
-    save(grid_texture(128, (0.35, 0.6, 0.85), (0.15, 0.3, 0.5), 32), out / 'gridBlue.png')
-    save(concrete(128), out / 'concrete.png')
-    save(floor_tiles(128), out / 'floor.png')
-    save(crate(128), out / 'crateWood.png')
-    save(crate(128, wood=False), out / 'crateMetal.png')
+    save(grime(grid_texture(128, (0.78, 0.8, 0.84), (0.35, 0.37, 0.42), 32)), out / 'gridGrey.png')
+    save(grime(grid_texture(128, (0.95, 0.55, 0.25), (0.55, 0.28, 0.1), 32)), out / 'gridOrange.png')
+    save(grime(grid_texture(128, (0.35, 0.6, 0.85), (0.15, 0.3, 0.5), 32)), out / 'gridBlue.png')
+    save(grime(concrete(128)), out / 'concrete.png')
+    save(grime(floor_tiles(128)), out / 'floor.png')
+    save(grime(crate(128)), out / 'crateWood.png')
+    save(grime(crate(128, wood=False)), out / 'crateMetal.png')
     save(target(128), out / 'target.png')
-    save(hazard(128), out / 'hazard.png')
+    save(grime(hazard(128)), out / 'hazard.png')
     save(radial(64, 2.0, (255, 255, 255)), out / 'glow.png')
     save(radial(64, 1.0, (255, 255, 255), ring=True), out / 'ring.png')
     save(smoke(64), out / 'smoke.png')
