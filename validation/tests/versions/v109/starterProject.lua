@@ -191,6 +191,21 @@ function Module.play(self, scene)
     local jumping = map:isDown('jump')
     scene.input:release(3, sx, sy)
     self:check(jumping and not map:isDown('jump'), 'The Jump button holds the jump action')
+
+    -- The overlay layer (pause menus, tool windows) covers the screen at any window size: it had
+    -- a fixed 1280 x 720 size, so a fullscreen window left the pause menu in the old corner.
+    local overlays = require('source.engine.scenes.runtime.overlays').layer(scene)
+    frames(scene, 1)
+    scene:draw()
+    self:check(
+        math.abs(overlays._width - ui.width) < 1 and math.abs(overlays._height - ui.height) < 1,
+        ('The overlay layer covers the whole screen (%d x %d of %d x %d)'):format(
+            overlays._width,
+            overlays._height,
+            ui.width,
+            ui.height
+        )
+    )
 end
 
 return Module

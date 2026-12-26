@@ -7,9 +7,11 @@ local Overlays = {}
 function Overlays.layer(scene)
     local ui = scene._ui
     if not ui.overlays then
+        -- The whole screen at any window size: a fixed size left menus in the old corner after
+        -- the window grew (fullscreen).
         ui.overlays = ui:create('CanvasGroup', {
             position = { 0, 0, 0, 0 },
-            size = { 0, 1280, 0, 720 },
+            size = { 1, 0, 1, 0 },
             name = 'Overlays',
             zIndex = 50,
         })
