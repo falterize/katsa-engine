@@ -12,6 +12,7 @@ local Node = {
     classes = {},
 }
 local ClassPolicy = require('./classPolicy')
+local Traceback = require('../../core.util.traceback')
 local inheritInitializers = ClassPolicy.initialize
 require('./classDefinition').install(Node)
 
@@ -43,12 +44,21 @@ function Node.instantiate(className, properties, parent, context)
     properties.className = className
     if class.mount then
         local wasNode = properties._node
-        local ok, result = pcall(class.mount, context, properties, parent)
+        local ok, result = xpcall(class.mount, Traceback.handler, context, properties, parent)
         if not ok then
             if not wasNode and properties._node then
                 pcall(properties.destroy, properties)
             end
-            error(result, 0)
+            error(
+                Traceback.prefix(
+                    ('Cannot create %s "%s": '):format(
+                        className,
+                        tostring(properties.name or className)
+                    ),
+                    result
+                ),
+                0
+            )
         end
         return result
     end
@@ -106,14 +116,23 @@ function Node.adopt(node, className)
     node._class = class
     node.className = class.name
     setmetatable(node, class.instanceMetatable)
-    local ok, message = pcall(function()
+    local ok, message = xpcall(function()
         inheritInitializers(class, node)
         require('source.engine.math.valueTypes').initialize(node)
         PropertyChanges.initialize(node)
-    end)
+    end, Traceback.handler)
     if not ok then
         pcall(node.destroy, node)
-        error(message, 0)
+        error(
+            Traceback.prefix(
+                ('Cannot create %s "%s": '):format(
+                    class.name,
+                    tostring(rawget(node, 'name') or class.name)
+                ),
+                message
+            ),
+            0
+        )
     end
     if parent then
         node:setParent(parent)
@@ -124,7 +143,7 @@ end
 function Node.new(className, properties, parent)
     local node = Node.adopt(properties or {}, className)
     node.name = node.name or className
-    local ok, message = pcall(node.setParent, node, parent)
+    local ok, message = xpcall(node.setParent, Traceback.handler, node, parent)
     if not ok then
         pcall(node.destroy, node)
         error(message, 0)
@@ -217,7 +236,9 @@ function Node:create(className, properties)
     while owner and not (owner:isA('World3D') or owner:isA('World2D')) do
         owner = owner.parent
     end
-    assert(owner, 'Node:create needs a node inside a World3D or World2D: ' .. self:getFullName())
+    if not owner then
+        error('Node:create needs a node inside a World3D or World2D: ' .. self:getFullName())
+    end
     -- A prefab copy (packed/scope.lua) rewrites its resource names and picks parents for UI nodes.
     local node = self
     while node and not scope do

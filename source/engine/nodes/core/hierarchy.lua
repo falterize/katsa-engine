@@ -2,6 +2,7 @@ local Array = require('../../math.array')
 local ipairs = require('../../math.array').ipairs
 local pairs = require('../../math.array').pairs
 local Signals = require('./signals')
+local Describe = require('../../core.util.describe')
 -- Queries return snapshots: callers can safely modify the live tree afterward.
 local Hierarchy = {}
 
@@ -38,7 +39,12 @@ end
 -- Returns every child matching a filter table { name = ..., className = ..., tag = ... } (all given
 -- keys must match). With recursive true it searches all descendants.
 function Hierarchy.findAll(self, filter, recursive)
-    assert(Array.is(filter), 'findAll expects a name/className/tag filter')
+    if not (Array.is(filter)) then
+        error(
+            'findAll expects a filter table { name = , className = , tag = }, got '
+                .. Describe.value(filter)
+        )
+    end
     local result = {}
 
     local function visit(node)
@@ -173,10 +179,14 @@ function Hierarchy.getFullName(self, relativeTo)
         names[#names + 1] = tostring(node.name or node.className or '?')
         node = node.parent
     end
-    assert(
-        relativeTo == nil or node == relativeTo,
-        'getFullName: relativeTo must be an ancestor of the node'
-    )
+    if not (relativeTo == nil or node == relativeTo) then
+        error(
+            ('getFullName: %s is not an ancestor of %s'):format(
+                Describe.node(relativeTo),
+                table.concat(names, '/')
+            )
+        )
+    end
     local reversed = {}
     for i = #names, 1, -1 do
         reversed[#reversed + 1] = names[i]
@@ -188,7 +198,15 @@ end
 -- as soon as a descendant is added that completes the path. Returns a handle: `handle.done`,
 -- `handle:cancel()`. The wait ends with this node.
 function Hierarchy.waitFor(self, path, callback)
-    assert(type(callback) == 'function', 'waitFor expects a path and a callback')
+    if not (type(callback) == 'function') then
+        error(
+            ('waitFor(%s, callback) on %s: the callback is %s'):format(
+                Describe.value(path),
+                Describe.node(self),
+                Describe.value(callback)
+            )
+        )
+    end
     local handle = { done = false }
     local connection
     function handle.cancel()
@@ -229,8 +247,17 @@ end
 -- Gives the node a tag (a non-empty string). Tags select nodes in find and findAll, and shader tags
 -- (#shader-...) and the uiStyler read them. Returns the node.
 function Hierarchy.addTag(self, tag)
-    assert(not self.destroyed and not self._destroying, 'Tags require a live node')
-    assert(type(tag) == 'string' and tag ~= '', 'Tag must be a nonempty string')
+    if not (not self.destroyed and not self._destroying) then
+        error(('Tags require a live node; %s is destroyed'):format(Describe.node(self)))
+    end
+    if not (type(tag) == 'string' and tag ~= '') then
+        error(
+            ('Tag on %s must be a nonempty string, got %s'):format(
+                Describe.node(self),
+                Describe.value(tag)
+            )
+        )
+    end
     self._tags = self._tags or {}
     local added = not self._tags[tag]
     self._tags[tag] = true

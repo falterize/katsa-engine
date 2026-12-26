@@ -1,25 +1,35 @@
 local ipairs = require('../../math.array').ipairs
 local Hierarchy = require('./hierarchy')
 local Signals = require('./signals')
+local Describe = require('../../core.util.describe')
 
 local Lifecycle = {}
 
 -- Registers a callback that runs once when the node is destroyed.
 function Lifecycle.onDestroy(self, callback)
-    assert(
-        not self.destroyed and not self._destroying and type(callback) == 'function',
-        'onDestroy requires a live node and callback'
-    )
+    if not (not self.destroyed and not self._destroying and type(callback) == 'function') then
+        error(
+            ('onDestroy on %s: needs a live node and a function, got %s%s'):format(
+                Describe.node(self),
+                Describe.value(callback),
+                (self.destroyed or self._destroying) and ' (the node is destroyed)' or ''
+            )
+        )
+    end
     self._cleanup[#self._cleanup + 1] = callback
     return callback
 end
 
 -- Disconnects a connection when the node is destroyed. Returns the connection.
 function Lifecycle.trackConnection(self, connection)
-    assert(
-        connection and type(connection.disconnect) == 'function',
-        'Expected a disconnectable connection'
-    )
+    if not (connection and type(connection.disconnect) == 'function') then
+        error(
+            ('%s: expected a connection with :disconnect(), got %s'):format(
+                Describe.node(self),
+                Describe.value(connection)
+            )
+        )
+    end
     self:onDestroy(function()
         connection:disconnect()
     end)
@@ -29,10 +39,14 @@ end
 -- Hands a resource with a release method (a canvas, a sound, a buffer) to the node: it is released
 -- when the node is destroyed.
 function Lifecycle.own(self, resource)
-    assert(
-        resource and type(resource.release) == 'function',
-        'Expected an exclusively owned releasable resource'
-    )
+    if not (resource and type(resource.release) == 'function') then
+        error(
+            ('%s: own() expects an object with :release(), got %s'):format(
+                Describe.node(self),
+                Describe.value(resource)
+            )
+        )
+    end
     self:onDestroy(function()
         resource:release()
     end)

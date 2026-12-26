@@ -78,7 +78,7 @@ local function spatial(self)
     local s = scene()
     s.world:create(
         'Shader3D',
-        { name = 'Broken', shaderPath = fixtures .. 'brokenSpatial.glsl' },
+        { name = 'Broken', shaderPath = fixtures .. 'broken/spatial.glsl' },
         s.wall
     )
     local ok, image, entries = drawTwice(s)
@@ -92,7 +92,7 @@ local function spatial(self)
         ('...the mesh is drawn without it (%.2f, %.2f, %.2f)'):format(r, g, b)
     )
     self:check(
-        names(entries, 'brokenSpatial.glsl') == 1 and #entries == 1,
+        names(entries, 'broken/spatial.glsl') == 1 and #entries == 1,
         ('...and the error is journaled once, naming the file and line (%d entries)'):format(#entries)
     )
     s.world:release()
@@ -107,7 +107,7 @@ local function canvasItem(self)
     )
     s.ui:create('Shader2D', {
         name = 'Broken',
-        shaderPath = fixtures .. 'brokenCanvas.glsl',
+        shaderPath = fixtures .. 'broken/canvas.glsl',
         position = { 0, 0, 0, 0 },
         size = { 1, 0, 1, 0 },
     }, s.ui.content)
@@ -122,7 +122,7 @@ local function canvasItem(self)
         ('...the interface is drawn without it (%.2f, %.2f, %.2f)'):format(r, g, b)
     )
     self:check(
-        names(entries, 'brokenCanvas.glsl') == 1 and #entries == 1,
+        names(entries, 'broken/canvas.glsl') == 1 and #entries == 1,
         ('...and the error is journaled once, naming the file and line (%d entries)'):format(#entries)
     )
     s.world:release()
@@ -131,11 +131,11 @@ end
 local function sky(self)
     local s = scene()
     s.wall:destroy()
-    s.world:create('Shader3D', { name = 'BrokenSky', shaderPath = fixtures .. 'brokenSky.glsl' })
+    s.world:create('Shader3D', { name = 'BrokenSky', shaderPath = fixtures .. 'broken/sky.glsl' })
     local ok, _, entries = drawTwice(s)
     self:check(ok, 'A sky shader that does not compile does not stop the frame')
     self:check(
-        names(entries, 'brokenSky.glsl') == 1 and #entries == 1,
+        names(entries, 'broken/sky.glsl') == 1 and #entries == 1,
         ('...and the error is journaled once, naming the file and line (%d entries)'):format(#entries)
     )
     s.world:release()

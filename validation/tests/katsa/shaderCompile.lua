@@ -111,7 +111,8 @@ return function(T)
         'game/runtime',
         'validation/tests/fixtures/shaders',
     }) do
-        for _, path in ipairs(find(directory)) do
+        -- fixtures/shaders/broken/ holds shaders that must fail (see v109/shaderErrors.lua).
+        for _, path in ipairs(find(directory, '/broken/')) do
             -- Include-only files have no shader_type; they are compiled through their users.
             if (read(path) or ''):find('shader_type', 1, true) then
                 users[#users + 1] = path

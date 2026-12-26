@@ -38,10 +38,13 @@ local function operate(self, operation, filename, value, options)
         local format, exact = Formats.resolve(filename, options)
         local backend = format == 'json' and storeFor(self, options) or self.files
         if operation == 'write' then
-            assert(
-                format == 'json' or Objects.isObject(value) or type(value) ~= 'table',
-                'Use a .json filename for tables, or specify format = json on write and read'
-            )
+            if not (format == 'json' or Objects.isObject(value) or type(value) ~= 'table') then
+                error(
+                    ('Writing a table to %s: use a .json filename for tables, or pass format = json on write and read'):format(
+                        tostring(filename)
+                    )
+                )
+            end
             return backend:write(filename, value, exact)
         end
         return backend[operation](backend, filename, exact)
@@ -97,7 +100,10 @@ end
 
 function Data:settings(file, options)
     if type(file) == 'table' or file == nil then
-        assert(options == nil, 'Use settings(options) or settings(filename, options)')
+        assert(
+            options == nil,
+            'Use settings(options) or settings(filename, options): the first argument was a table, so there is no second'
+        )
         options = file
         file = nil
     end

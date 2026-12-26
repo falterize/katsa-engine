@@ -1,6 +1,7 @@
 local Objects = require('../core.util.objects')
 local Paths = require('./paths')
 local FileIO = require('./fileIO')
+local Describe = require('../core.util.describe')
 
 local Files = {}
 Files.__index = Files
@@ -33,11 +34,25 @@ end
 function Files:read(relative)
     local ok, bytes, metadata = pcall(function()
         local path, recovered = self:readPath(relative)
-        assert(path, 'Data file does not exist')
+        if not path then
+            error(('Data file %s/%s does not exist'):format(self.root, tostring(relative)))
+        end
         local fs = self.fs
-        local info = assert(fs.getInfo(path, 'file'))
-        assert(self.maxBytes == 0 or info.size <= self.maxBytes, 'Data file exceeds the read limit')
-        return assert(fs.read(path)), { path = path, recovered = recovered, bytes = info.size }
+        local info = assert(fs.getInfo(path, 'file'), 'Data file vanished while reading: ' .. path)
+        if not (self.maxBytes == 0 or info.size <= self.maxBytes) then
+            error(
+                ('Data file %s has %d bytes, over the read limit of %d (maxFileBytes)'):format(
+                    path,
+                    info.size,
+                    self.maxBytes
+                )
+            )
+        end
+        local text, readError = fs.read(path)
+        if not text then
+            error(('Cannot read %s: %s'):format(path, tostring(readError)))
+        end
+        return text, { path = path, recovered = recovered, bytes = info.size }
     end)
     if not ok then
         return nil, tostring(bytes)
@@ -49,13 +64,25 @@ function Files:write(relative, bytes)
     local ok, result = pcall(function()
         local path = self:path(relative)
         if type(bytes) ~= 'string' then
-            assert(
-                Objects.isObject(bytes) and bytes:typeOf('Data'),
-                'Data file content must be a string or Data object'
-            )
+            if not (Objects.isObject(bytes) and bytes:typeOf('Data')) then
+                error(
+                    ('Data file %s: content must be a string or a Data object, got %s'):format(
+                        path,
+                        Describe.value(bytes)
+                    )
+                )
+            end
             bytes = bytes:getString()
         end
-        assert(self.maxBytes == 0 or #bytes <= self.maxBytes, 'Data file exceeds the write limit')
+        if not (self.maxBytes == 0 or #bytes <= self.maxBytes) then
+            error(
+                ('Data file %s: %d bytes is over the write limit of %d (maxFileBytes)'):format(
+                    path,
+                    #bytes,
+                    self.maxBytes
+                )
+            )
+        end
         FileIO.publish(self.fs, path, bytes)
         return { path = path, bytes = #bytes }
     end)
@@ -72,7 +99,9 @@ function Files:remove(relative)
         local path = self.root .. '/' .. relative
         for _, name in ipairs({ path, path .. '.bak', path .. '.tmp' }) do
             if self.fs.getInfo(name) then
-                assert(self.fs.remove(name), 'Cannot remove data file')
+                if not (self.fs.remove(name)) then
+                    error('Cannot remove data file ' .. name)
+                end
             end
         end
     end)

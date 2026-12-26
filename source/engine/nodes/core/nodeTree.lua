@@ -1,6 +1,7 @@
 local ipairs = require('../../math.array').ipairs
 local Hierarchy = require('./hierarchy')
 local Signals = require('./signals')
+local Describe = require('../../core.util.describe')
 
 local function process(record, dt, tree)
     local node = record.node
@@ -40,14 +41,25 @@ function NodeTree:setProcess(node, enabled)
         end
         return
     end
-    assert(
-        not node.destroyed
+    if
+        not (
+            not node.destroyed
             and not node._destroying
-            and type(node._class.scriptUpdate or node.update) == 'function',
-        'Processing requires a live node with update(dt)'
-    )
-    assert(node._tree == self, 'A processed node must belong to this NodeTree')
-    assert(not node._startFailed, 'Start failed; fix and recreate the script node')
+            and type(node._class.scriptUpdate or node.update) == 'function'
+        )
+    then
+        error(('Processing %s requires a live node with update(dt)'):format(Describe.node(node)))
+    end
+    if not (node._tree == self) then
+        error(("%s belongs to another world's NodeTree"):format(Describe.node(node)))
+    end
+    if not not node._startFailed then
+        error(
+            ('The start() of %s failed earlier; fix the script and create the node again'):format(
+                Describe.node(node)
+            )
+        )
+    end
     if not record then
         record = { node = node }
         self.records[#self.records + 1], self.byNode[node] = record, record

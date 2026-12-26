@@ -1,23 +1,27 @@
 local Array = require('../../math.array')
+local Describe = require('./describe')
 
 local Validate = {}
 
 function Validate.number(value, name, minimum, maximum)
     if type(value) ~= 'number' or value ~= value or math.abs(value) == math.huge then
-        error(name .. ' must be a finite number', 2)
+        error(name .. ' must be a finite number, got ' .. Describe.value(value), 2)
     end
     if minimum and value < minimum then
-        error(name .. ' must be at least ' .. tostring(minimum), 2)
+        error(name .. ' must be at least ' .. tostring(minimum) .. ', got ' .. tostring(value), 2)
     end
     if maximum and value > maximum then
-        error(name .. ' must be at most ' .. tostring(maximum), 2)
+        error(name .. ' must be at most ' .. tostring(maximum) .. ', got ' .. tostring(value), 2)
     end
     return value
 end
 
 function Validate.vector(value, name, count)
     if not Array.is(value) then
-        error(name .. ' must be a numeric table', 2)
+        error(
+            ('%s must be a table of %d numbers, got %s'):format(name, count, Describe.value(value)),
+            2
+        )
     end
     for i = 1, count do
         local component = value[i]

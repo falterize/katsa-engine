@@ -2,6 +2,7 @@ local ipairs = require('../../math.array').ipairs
 local pairs = require('../../math.array').pairs
 local Array = require('../../math.array')
 local Managed = require('../../math.managedValue')
+local Describe = require('../../core.util.describe')
 
 -- Node:clone(properties, parent): a deep copy of the node and its descendants, like Roblox's
 -- Instance:Clone(). The copy is built from the same public property list the Workspace
@@ -99,7 +100,9 @@ local function build(node, overrides, parent)
 end
 
 function Clone.node(node, overrides, parent)
-    assert(not node.destroyed, 'Cannot clone a destroyed node')
+    if not not node.destroyed then
+        error(('Cannot clone %s: the node is destroyed'):format(Describe.node(node)))
+    end
     overrides = overrides or {}
     if parent == nil then
         parent = overrides.parent or overrides.Parent

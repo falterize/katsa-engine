@@ -2,6 +2,7 @@ local Tables = require('../../core.util.tables')
 local Array = require('../../math.array')
 local ipairs = require('../../math.array').ipairs
 local pairs = require('../../math.array').pairs
+local Describe = require('../../core.util.describe')
 -- Definitions are reusable game modules; registrations belong to one World3D.
 local Node = require('./baseNode')
 local Signals = require('./signals')
@@ -9,25 +10,48 @@ local Signals = require('./signals')
 local Registry = {}
 
 function Registry.register(world, name, definition)
-    assert(
-        type(name) == 'string' and name ~= '' and Array.is(definition),
-        'Registration requires a nonempty name and definition'
-    )
-    assert(not world._node.destroyed, 'Cannot register types in a released World3D')
-    assert(not Node.classes[name], 'Custom types cannot replace global classes: ' .. name)
-    local properties = definition.properties or {}
-    assert(Array.is(properties), 'Type properties must be descriptors')
-    for key, descriptor in pairs(properties) do
-        assert(
-            type(key) == 'string' and key:sub(1, 1) ~= '_' and Array.is(descriptor),
-            'Custom properties require public names and descriptor tables'
+    if not (type(name) == 'string' and name ~= '' and Array.is(definition)) then
+        error(
+            ('registerType needs a nonempty name and a definition table, got %s and %s'):format(
+                Describe.value(name),
+                Describe.value(definition)
+            )
         )
     end
-    for _, hook in ipairs({ 'initialize', 'start', 'update' }) do
-        assert(
-            definition[hook] == nil or type(definition[hook]) == 'function',
-            'Custom ' .. hook .. ' hook must be a function'
+    assert(not world._node.destroyed, 'Cannot register types in a released World3D')
+    if not not Node.classes[name] then
+        error('Custom types cannot replace global classes: ' .. name)
+    end
+    local properties = definition.properties or {}
+    if not (Array.is(properties)) then
+        error(
+            ('Type %s: properties must be a table of descriptors, got %s'):format(
+                name,
+                Describe.value(properties)
+            )
         )
+    end
+    for key, descriptor in pairs(properties) do
+        if not (type(key) == 'string' and key:sub(1, 1) ~= '_' and Array.is(descriptor)) then
+            error(
+                ('Type %s: property %s needs a public name (not starting with _) and a descriptor table, got %s'):format(
+                    name,
+                    Describe.value(key),
+                    Describe.value(descriptor)
+                )
+            )
+        end
+    end
+    for _, hook in ipairs({ 'initialize', 'start', 'update' }) do
+        if not (definition[hook] == nil or type(definition[hook]) == 'function') then
+            error(
+                ('Type %s: the %s hook must be a function, got %s'):format(
+                    name,
+                    hook,
+                    Describe.value(definition[hook])
+                )
+            )
+        end
     end
     local base = definition.base or 'Node3D'
     if type(base) == 'string' then

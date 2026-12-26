@@ -79,7 +79,10 @@ function C.initialize(self)
 end
 
 function C.mount(world, properties, parent)
-    assert(world.physics, 'Constraints require a Physics world')
+    assert(
+        world.physics,
+        'This World3D has no physics: call world:createPhysics(settings) before creating constraints'
+    )
     local self = Node.new(properties.className or 'Constraint3D', properties, parent)
     self._world = world
     world.physics.constraints = world.physics.constraints or {}

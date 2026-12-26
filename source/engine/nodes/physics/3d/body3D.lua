@@ -69,10 +69,13 @@ end
 local collisionKeys = { 'canCollide', 'canQuery', 'isTrigger', 'collisionGroup' }
 
 function Class.mount(world, properties, parent)
-    assert(world.physics, 'Assign World3D.physics before creating Body3D nodes')
+    assert(
+        world.physics,
+        'This World3D has no physics: call world:createPhysics(settings) before creating Body3D nodes'
+    )
     assert(
         properties.collider == nil,
-        'Body3D has no collider property: add Collider3D children (body:addCollider{...})'
+        "Body3D has no collider property: add Collider3D children (world:create('Collider3D', { shape = 'Box' }, body))"
     )
     for _, key in ipairs(collisionKeys) do
         assert(

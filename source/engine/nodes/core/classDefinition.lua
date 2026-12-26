@@ -1,5 +1,6 @@
 local ValueTypes = require('../../math.valueTypes')
 local PropertyChanges = require('./propertyChanges')
+local Describe = require('../../core.util.describe')
 
 local spatialKeys =
     { position = true, rotation = true, scale = true, size = true, spatialPosition = true }
@@ -27,10 +28,9 @@ end
 function ClassDefinition.install(Node)
     function Node.define(name, base, registry)
         local classes = registry or Node.classes
-        assert(
-            type(name) == 'string' and not classes[name],
-            'Duplicate or invalid node class: ' .. tostring(name)
-        )
+        if not (type(name) == 'string' and not classes[name]) then
+            error('Duplicate or invalid node class: ' .. tostring(name))
+        end
         base = type(base) == 'string'
                 and assert(classes[base] or Node.classes[base], 'Unknown base class: ' .. base)
             or base
@@ -125,7 +125,15 @@ function ClassDefinition.install(Node)
                 end
                 local entry = computedEntry(class, key)
                 if entry then
-                    assert(entry.set, 'Property is read-only: ' .. tostring(key))
+                    if not entry.set then
+                        error(
+                            ('%s.%s is read-only (on %s)'):format(
+                                class.name,
+                                tostring(key),
+                                Describe.node(instance)
+                            )
+                        )
+                    end
                     entry.set(instance, value)
                     return
                 end
@@ -157,7 +165,9 @@ function ClassDefinition.install(Node)
                         'BillboardUI.' .. key,
                         3
                     )
-                    assert(#value == 3, 'BillboardUI.' .. key .. ' requires three components')
+                    if not (#value == 3) then
+                        error('BillboardUI.' .. key .. ' requires three components')
+                    end
                     local Managed = require('source.engine.math.managedValue')
                     Managed.unbind(vectors[key], instance)
                     vectors[key] = Managed.bind(

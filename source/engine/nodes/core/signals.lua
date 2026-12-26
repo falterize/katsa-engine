@@ -1,5 +1,6 @@
 local Signal = require('../../core.signal')
 local pairs = require('../../math.array').pairs
+local Describe = require('../../core.util.describe')
 
 -- Node signals. A class declares its signals once; each one is then a field of its nodes:
 --
@@ -22,11 +23,17 @@ function Signals.declare(class, names)
     end
     for key, value in pairs(names) do
         local name = type(key) == 'string' and key or value
-        assert(type(name) == 'string' and name ~= '', 'A signal name must be a nonempty string')
-        assert(
-            type(rawget(class, name)) ~= 'function',
-            ('%s already has a method named %s'):format(tostring(class.name), name)
-        )
+        if not (type(name) == 'string' and name ~= '') then
+            error(
+                ('A signal name of %s must be a nonempty string, got %s'):format(
+                    tostring(class.name),
+                    Describe.value(name)
+                )
+            )
+        end
+        if not (type(rawget(class, name)) ~= 'function') then
+            error(('%s already has a method named %s'):format(tostring(class.name), name))
+        end
         set[name] = {
             get = function(node)
                 return Signals.get(node, name)
@@ -39,7 +46,9 @@ end
 -- The signal of the node with that name, created on first use. Names that carry a key
 -- ('attributeChanged:health') come from the node's get...Signal methods.
 function Signals.get(node, name)
-    assert(not node.destroyed and not node._destroying, 'Cannot connect to a closing node')
+    if not (not node.destroyed and not node._destroying) then
+        error(('Cannot connect to %s: the node is destroyed'):format(Describe.node(node)))
+    end
     local signals = rawget(node, '_signals')
     if not signals then
         signals = {}

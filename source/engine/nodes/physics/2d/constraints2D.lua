@@ -54,7 +54,10 @@ function Constraint2D.mount(context, properties, parent)
     while owner and not owner:isA('World2D') do
         owner = owner.parent
     end
-    assert(owner and owner.physics, 'Constraint2D requires a physical World2D')
+    assert(
+        owner and owner.physics,
+        'Constraint2D needs a World2D with physics: call world2D:createPhysics(settings) first'
+    )
     local node = Node.new(properties.className or 'Constraint2D', properties, parent)
     node._plane = owner
     node.physics = owner.physics

@@ -22,7 +22,12 @@ function Settings:get(key)
 end
 
 function Settings:set(key, value)
-    assert(type(key) == 'string', 'Setting names must be strings')
+    if not (type(key) == 'string') then
+        error(
+            'Setting names must be strings, got '
+                .. require('source.engine.core.util.describe').value(key)
+        )
+    end
     if self.values[key] ~= value then
         self.values[key] = value
         self.dirty = true

@@ -17,6 +17,18 @@ function Traceback.handler(message)
     return debug.traceback(message, 2)
 end
 
+-- `message` with `context` in front, for a caller that adds where the error happened ("Cannot
+-- create Mesh3D "Crate": ...") before passing it on. The stack, if any, stays as it was.
+function Traceback.prefix(context, message)
+    if type(message) ~= 'string' then
+        return message
+    end
+    if message:sub(1, #context) == context then
+        return message
+    end
+    return context .. message
+end
+
 -- The report shown on the error screen: the original message and stack. Handlers further up add
 -- the stack of the place that rethrew it; that second block only repeats the first, so it is cut.
 function Traceback.report(message)

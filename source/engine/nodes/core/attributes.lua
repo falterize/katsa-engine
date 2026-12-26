@@ -1,5 +1,6 @@
 local pairs = require('../../math.array').pairs
 local Signals = require('./signals')
+local Describe = require('../../core.util.describe')
 
 -- Attributes: named values any node can carry, like Roblox's Instance:SetAttribute. A value can be
 -- a boolean, number, string, vector (a list of numbers), any table, a function or a reference to
@@ -17,8 +18,17 @@ local Signals = require('./signals')
 local Attributes = {}
 
 local function check(self, name)
-    assert(not self.destroyed and not self._destroying, 'Attributes require a live node')
-    assert(type(name) == 'string' and name ~= '', 'Attribute name must be a nonempty string')
+    if not (not self.destroyed and not self._destroying) then
+        error(('Attributes require a live node; %s is destroyed'):format(Describe.node(self)))
+    end
+    if not (type(name) == 'string' and name ~= '') then
+        error(
+            ('Attribute name on %s must be a nonempty string, got %s'):format(
+                Describe.node(self),
+                Describe.value(name)
+            )
+        )
+    end
 end
 
 local function isNode(value)
@@ -70,7 +80,9 @@ end
 -- destroyed node reads back as nil.
 function Attributes.setReference(self, name, node)
     check(self, name)
-    assert(node == nil or isNode(node), 'Attribute reference must be a node or nil')
+    if not (node == nil or isNode(node)) then
+        error('Attribute reference must be a node or nil, got ' .. Describe.value(node))
+    end
     if node then
         return Attributes.set(self, name, node)
     end
@@ -133,7 +145,9 @@ end
 -- The signal of one attribute: `node:getAttributeSignal('health'):connect(function(value) end)` runs
 -- when the attribute changes and receives the new value.
 function Attributes.signal(self, name)
-    assert(type(name) == 'string' and name ~= '', 'Attribute name must be a nonempty string')
+    if not (type(name) == 'string' and name ~= '') then
+        error('Attribute name must be a nonempty string, got ' .. Describe.value(name))
+    end
     return Signals.get(self, 'attributeChanged:' .. name)
 end
 

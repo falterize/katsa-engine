@@ -15,10 +15,14 @@ function Formats.resolve(filename, options)
             format = 'binary'
         end
     end
-    assert(
-        format == 'json' or format == 'text' or format == 'binary',
-        'Data format must be json, text or binary'
-    )
+    if not (format == 'json' or format == 'text' or format == 'binary') then
+        error(
+            ('Data format must be json, text or binary, got %s (file %s)'):format(
+                require('source.engine.core.util.describe').value(format),
+                tostring(filename)
+            )
+        )
+    end
     return format, extension ~= nil or options ~= nil and options.format ~= nil
 end
 
