@@ -91,8 +91,6 @@ function Class:apply()
     if not self.enabled or not usable(self, source, target) then
         return false
     end
-    -- The source pose is read in the target's rotation convention, so a Camera3D target (whose
-    -- rotation is its look direction) ends up with the source's orientation.
     if self.useGlobal then
         local pose = target:getWorldTransform()
         if merge(self, target:decomposeMatrix(source:getWorldMatrix()), pose) then

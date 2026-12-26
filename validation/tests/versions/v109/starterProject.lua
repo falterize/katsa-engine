@@ -76,7 +76,7 @@ function Module.play(self, scene)
     dx, dz = hold(scene, 'moveForward', 30)
     local look = camera.camera:getLookRotation()
     self:check(
-        math.abs(look[2] + 90) < 5 and look[1] < -5,
+        math.abs(look[2] - 90) < 5 and look[1] > 5,
         ('The camera looks where its yaw says, and down at the player (%.0f, %.0f)'):format(
             look[2],
             look[1]

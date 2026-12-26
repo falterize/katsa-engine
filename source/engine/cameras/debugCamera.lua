@@ -16,7 +16,6 @@ function Debug.toggle(scene)
         return false -- a scene without a camera has nothing to fly
     end
     local p, r = require('source.engine.math.affine').decompose(previous:getWorldMatrix())
-    r[1], r[2] = -r[1], -r[2]
     local camera = scene.world:addCamera({
         name = 'FreeDebugCamera',
         position = p,

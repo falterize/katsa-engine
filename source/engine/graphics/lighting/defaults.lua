@@ -1,7 +1,7 @@
 local Defaults = {}
 
 function Defaults.create()
-    local gizmos = { enabled = true, updateHz = 8, activeOnly = true, maxDistance = 0 }
+    local gizmos = { enabled = false, updateHz = 8, activeOnly = true, maxDistance = 0 }
     return {
         ambient = { 65, 70, 80 },
         toneMapping = true,

@@ -72,7 +72,7 @@ local function checkBillboard(self)
             and r + g2 > 0.1,
         'The billboard level is a quad with the image, shown upright and not mirrored'
     )
-    local side = look(12, 0, -90)
+    local side = look(12, 0, 90)
     local sr, sg = side:getPixel(75, 45)
     local tr, tg = side:getPixel(85, 45)
     self:check(

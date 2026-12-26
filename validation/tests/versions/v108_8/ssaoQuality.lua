@@ -59,10 +59,10 @@ end
 
 function Module.run(self)
     local world, camera, renderer = build(true)
-    for _, pitch in ipairs({ 0, 5, 12 }) do
+    for _, pitch in ipairs({ 0, -5, -12 }) do
         camera.rotation = { pitch, 0, 0 }
         render(world, camera, renderer)
-        render(world, camera, renderer, 'ssao' .. pitch)
+        render(world, camera, renderer, 'ssao' .. -pitch)
     end
     local apply = assert(katsa.filesystem.read('assets/shaders/engine/post/ssaoApply.glsl'))
     self:check(
@@ -70,7 +70,7 @@ function Module.run(self)
             and apply:find('smoothstep(0.0, tolerance, gap)', 1, true) ~= nil,
         'The apply pass upsamples the half-resolution occlusion with depth-similarity weights'
     )
-    camera.rotation = { 12, 0, 0 }
+    camera.rotation = { -12, 0, 0 }
     local lit = render(world, camera, renderer)
 
     -- The strength curve never clips: raising intensity darkens, but a lightly occluded pixel does

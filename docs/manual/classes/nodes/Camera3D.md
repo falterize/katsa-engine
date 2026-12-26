@@ -43,11 +43,11 @@ Base chain: Node3D → Node
 
 - `canSee` — source/engine/cameras/camera.lua:235
 - `checkFov` — source/engine/cameras/camera.lua:63
-- `getLookRotation` — source/engine/cameras/camera.lua:242
+- `getLookRotation` — source/engine/cameras/camera.lua:244
 - `isOrthographic` — source/engine/cameras/camera.lua:78
-- `look` — source/engine/cameras/camera.lua:255
+- `look` — source/engine/cameras/camera.lua:257
 - `mount` — source/engine/nodes/spatial/camera3D.lua:5
-- `move` — source/engine/cameras/camera.lua:270
+- `move` — source/engine/cameras/camera.lua:272
 - `new` — source/engine/cameras/camera.lua:14
 - `pixelsPerUnitAt` — source/engine/cameras/camera.lua:202
 - `project` — source/engine/cameras/camera.lua:180

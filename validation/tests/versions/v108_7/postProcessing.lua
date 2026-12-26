@@ -28,7 +28,7 @@ local function build()
     )
     local camera = world:addCamera({
         position = { 0, 60, -60 },
-        rotation = { -22, 0, 0 },
+        rotation = { 22, 0, 0 },
         drawDistance = 2000,
     })
     world:setCamera(camera)

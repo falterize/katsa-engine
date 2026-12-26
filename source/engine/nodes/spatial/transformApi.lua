@@ -10,9 +10,6 @@ local Base = require('../core.baseNode')
 
 local function pose(node, matrix)
     local p, r, s = Affine.decompose(matrix)
-    if node:isA('Camera3D') then
-        r[1], r[2] = -r[1], -r[2]
-    end
     return { position = p, rotation = r, scale = s }
 end
 
@@ -58,8 +55,8 @@ function TransformApi.install(Node3D)
         return pose(self, self:getWorldMatrix())
     end
 
-    -- Returns a 4x4 matrix as a table { position, rotation, scale } in this node's rotation
-    -- convention (a Camera3D rotation is its look direction), ready for its setters.
+    -- Returns a 4x4 matrix as a table { position, rotation, scale } (Euler degrees), ready for the
+    -- transform setters.
     function Node3D:decomposeMatrix(matrix)
         return pose(self, matrix)
     end
@@ -112,15 +109,12 @@ function TransformApi.install(Node3D)
     function Node3D:setWorldTransform(transform)
         local parentMatrix, parentOwner = Affine.parentMatrix(self, self.parent)
         if self:isA('Camera3D') and (not parentMatrix or parentOwner:isA('World3D')) then
-            -- Preserve unrestricted yaw without Euler decomposition.
+            -- At the top of the world the local pose is the world pose: keep the numbers as given
+            -- (an Euler round trip would wrap the unrestricted yaw of a turning camera).
             return self:setLocalTransform(transform)
         end
-        local r = { unpack(transform.rotation) }
-        if self:isA('Camera3D') then
-            r[1], r[2] = -r[1], -r[2]
-        end
         return self:setWorldMatrix(
-            Math.compose(transform.position, r, transform.scale or { 1, 1, 1 })
+            Math.compose(transform.position, transform.rotation, transform.scale or { 1, 1, 1 })
         )
     end
 

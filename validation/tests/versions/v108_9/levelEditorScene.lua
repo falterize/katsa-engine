@@ -305,7 +305,7 @@ function Module.run(self)
             state.camera.position = { 1, 2, 3 }
             state:resetCamera()
             self:check(
-                state.camera.position[1] == 9 and state.camera.rotation[2] == -135,
+                state.camera.position[1] == 9 and state.camera.rotation[2] == 135,
                 'Reset view restores the start camera'
             )
         end

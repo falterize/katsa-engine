@@ -59,6 +59,6 @@ The scene is lit in a wide range of brightness and then compressed to what a scr
 
 ## Debug drawing
 
-`environment.debug` holds `bones`, `wireframe`, `gizmos` and the `physics` group (shapes, boxes, contacts, joints). Each world keeps its own. F4 opens the same switches while the game runs.
+`environment.debug` holds `bones`, `wireframe`, `gizmos` and the `physics` group (shapes, boxes, contacts, joints). Each world keeps its own, and all of them start off: nothing debug is drawn in a game unless you turn it on (`environment.debug.gizmos.enabled = true` draws lights as yellow wireframes). F4 opens the same switches while the game runs.
 
 **Next:** [Shaders](08-shaders.md).

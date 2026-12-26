@@ -28,7 +28,7 @@ print(camera.fov)
 world:setCurrentCamera(camera)       -- on the World3D node of your scene
 ```
 
-The world draws through its current camera. A camera looks along its local **+Z axis** (the gameplay forward of the engine). Rotation `{ 25, 0, 0 }` tips it down by 25 degrees. `world:setCurrentCamera(camera, seconds)` blends to another camera over some seconds: a cut with a fade.
+The world draws through its current camera. A camera looks along its local **+Z axis** (the gameplay forward of the engine). A camera reads `rotation` like every Node3D: `{ 25, 0, 0 }` tips it down by 25 degrees, a positive yaw turns it left, and a node parented to the camera (a weapon, a flashlight) points where the camera looks; a camera parented to a node turns with it. `world:setCurrentCamera(camera, seconds)` blends to another camera over some seconds: a cut with a fade.
 
 | Property | Meaning |
 | --- | --- |
@@ -58,7 +58,7 @@ camera.position = { target[1], target[2] + 4, target[3] - 8 }
 
 The starter project (`createProject.py`) does exactly this in `scripts/player/playerCamera.lua`: an orbit camera with its own yaw and pitch, a ray that keeps it in front of walls, and mouse, stick and touch look. Read it when you build your own.
 
-For a look direction you do not compute angles by hand: `camera:look(dx, dy, sensitivity)` turns the camera by mouse deltas (clamped when `pitchLimit` is set; with a follow rig it turns the rig around the target), `camera:move(x, z, y, dt, speed)` flies it along its heading, and `camera:getLookRotation()` returns pitch and yaw in degrees.
+For a look direction you do not compute angles by hand: `camera:look(dx, dy, sensitivity)` turns the camera by mouse deltas (clamped when `pitchLimit` is set; with a follow rig it turns the rig around the target), `camera:move(x, z, y, dt, speed)` flies it along its heading, and `camera:getLookRotation()` returns pitch and yaw in degrees, numbers you can write back to `rotation`. `look` takes screen directions: a positive `dx` turns right, a positive `dy` looks down.
 
 ## Orthographic
 

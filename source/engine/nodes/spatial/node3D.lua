@@ -135,11 +135,6 @@ function Node3D:getWorldMatrix()
             )
         end
     end
-    if self:isA('Camera3D') then
-        self._nodeRotation = self._nodeRotation or {}
-        self._nodeRotation[1], self._nodeRotation[2], self._nodeRotation[3] = -r[1], -r[2], r[3]
-        r = self._nodeRotation
-    end
     self._transform = self._transform or Math.identity()
     self._localTransform = self._localTransform or Math.identity()
     self._transformValues = self._transformValues or {}
@@ -321,9 +316,6 @@ end
 -- Sets the local transform from a CFrame.
 function Node3D:setCFrame(frame)
     local p, r = Affine.decompose(frame.matrix)
-    if self:isA('Camera3D') then
-        r[1], r[2] = -r[1], -r[2]
-    end
     return self:setLocalTransform({ position = p, rotation = r })
 end
 require('./transformApi').install(Node3D)

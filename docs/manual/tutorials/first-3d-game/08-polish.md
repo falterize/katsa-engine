@@ -51,8 +51,6 @@ function Level.build(world)
     -- Haze from 10 meters on makes the far platforms fade into the sky.
     environment.fog.offset = 10
     environment.fog.density = 0.03
-    -- The editor view draws lights as yellow wireframes; the game does not need them.
-    environment.debug.gizmos.enabled = false
     -- A warm light over the island with the last coin.
     world:create('PointLight3D', {
         name = 'IslandLight',
@@ -70,7 +68,6 @@ return Level
 ```
 
 - The fog is on by default and very thin. `fog.offset` is where it starts, in meters from the camera, and `fog.density` how fast it thickens: the far platforms now fade into the sky.
-- `environment.debug.gizmos.enabled = false` hides the yellow wireframe that is drawn for a light while you develop. Turn it back on to see where a light is and how far it reaches.
 - `PointLight3D` lights its surroundings out to `range`. Its `color` is on a 0 to 255 scale (unlike the 0 to 1 of mesh colors); `brightness` is its strength.
 
 Run the game and walk to the island.

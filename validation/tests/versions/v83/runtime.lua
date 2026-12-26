@@ -35,7 +35,7 @@ function T:draw()
     world.environment.render.frameCache = false
     local camera = world:addCamera({
         position = { 0, 65, -120 },
-        rotation = { -20, 0, 0 },
+        rotation = { 20, 0, 0 },
         drawDistance = 1000,
         layers = -1,
     })

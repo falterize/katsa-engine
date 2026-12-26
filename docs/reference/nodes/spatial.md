@@ -80,9 +80,9 @@ Methods:
 
 - `Camera3D:canSee(position, radius)` — Returns true when a sphere (world position and radius) may be inside the view frustum.
 - `Camera3D:checkFov(fov)` — Raises an error unless fov is a number between 0 and 180 degrees (exclusive).
-- `Camera3D:getLookRotation()` — Returns the pitch, yaw and roll {x, y, 0} in degrees of the direction the camera looks.
+- `Camera3D:getLookRotation()` — Returns the pitch, yaw and roll {x, y, 0} in degrees of the direction the camera looks, in the rotation convention of every Node3D (positive pitch looks down, positive yaw turns left), so it can be written back to `rotation`.
 - `Camera3D:isOrthographic()` — Returns true when projectionMode is 'Orthographic'.
-- `Camera3D:look(dx, dy, sensitivity)` — Turns the camera by mouse deltas: dx changes yaw, dy pitch, both scaled by sensitivity degrees per unit (default `followSensitivity`). A camera with a follow rig (`followMode`) turns the rig, which smooths the turn and clamps the pitch to pitchMin..pitchMax; otherwise the camera turns at once (pitch clamped to pitchLimit when set).
+- `Camera3D:look(dx, dy, sensitivity)` — Turns the camera by mouse deltas: a positive dx turns right, a positive dy looks down (screen axes), both scaled by sensitivity degrees per unit (default `followSensitivity`). A camera with a follow rig (`followMode`) turns the rig, which smooths the turn and clamps the pitch to pitchMin..pitchMax; otherwise the camera turns at once (pitch clamped to pitchLimit when set).
 - `Camera3D:move(x, z, y, dt, speed, verticalSpeed)` — Flies the camera for dt seconds: x strafes, z moves along the heading and y rises, relative to the current yaw; speed is units per second (verticalSpeed defaults to speed).
 - `Camera3D:pixelsPerUnitAt(depth)` — Screen pixels covered by one world unit at view depth z.
 - `Camera3D:project(p)` — Projects a world point {x, y, z} to screen x, y and the view depth z; returns nothing when the point is behind the near plane or beyond the far plane. Needs a prior `update`.

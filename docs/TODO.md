@@ -61,14 +61,12 @@ yet: check each one first, then fix the engine or the docs (no workarounds in pr
 - **renderDensity 0.5 in the sandbox**: with `renderDensity = 0.5` the sandbox (software GL) draws
   only a part of the 3D frame, with the UI on top; at 1.0 it is fine, and a real GPU has no such
   problem. The project uses 1.0 and makes the pixel look with a shader.
-- **Children of a Camera3D are not drawn**: a weapon and a flashlight parented to the camera did
-  not show; the project hangs them on a separate `CameraRig` node instead.
 - **Mesh3D `transparency = 1` does not hide pooled meshes**: meshes from pools stay visible; the
-  project uses `visible = false`.
+  project uses `visible = false`. Not reproduced in v109.4 (`v109/meshTransparency.lua` covers a
+  pooled mesh, equal batched meshes and a blended surface); check the shooter's decal pool on the
+  owner's GPU before closing.
 - **Canvas shaders**: no `SCREEN_UV`; `hint_screen_texture` gave a black frame, so the project
   used `UV` and `Texel(TEXTURE, ...)`; a separate sampler uniform also drew broken.
-- **Light gizmos are drawn in the game by default**: thin yellow lines on screen until
-  `environment.debug.gizmos.enabled = false`. Debug drawing should be off unless asked for.
 - **glb part names carry a `Shotgun.` prefix**: the model's parts are named `Shotgun.<part>`;
   check whether the importer adds the prefix or the file has it, and document the naming.
 - **No way to unsubscribe from the game's event bus**: the project's `GameEvents` had no

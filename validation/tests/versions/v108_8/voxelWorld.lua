@@ -85,7 +85,7 @@ function Module.run(self)
     })
     walker:teleport(0.5, 9, 0.5)
     for _ = 1, 90 do
-        walker.forward, walker.yaw = 1, 90 -- yaw 90 walks along +X into the wall
+        walker.forward, walker.yaw = 1, -90 -- yaw -90 (turned right) walks along +X into the wall
         walker:update(1 / 60)
     end
     self:check(

@@ -76,8 +76,9 @@ function Controller:look(dx, dy, sensitivity)
     self.sensitivity = self.camera.followSensitivity
     sensitivity = sensitivity or self.sensitivity
     self.minPitch, self.maxPitch = self.camera.pitchMin, self.camera.pitchMax
-    self.pitch = math.max(self.minPitch, math.min(self.maxPitch, self.pitch - dy * sensitivity))
-    self.yaw = self.yaw + dx * sensitivity
+    -- Screen axes: a positive dx turns right (yaw down), a positive dy looks down (pitch up).
+    self.pitch = math.max(self.minPitch, math.min(self.maxPitch, self.pitch + dy * sensitivity))
+    self.yaw = self.yaw - dx * sensitivity
     if self.minYaw then
         self.yaw = math.max(self.minYaw, self.yaw)
     end

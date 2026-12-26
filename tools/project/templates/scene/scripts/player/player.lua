@@ -83,11 +83,12 @@ function Player.new(world, physics)
 end
 
 -- Takes what the controls read this frame. Their `move` is relative to the camera (x to the right,
--- y forward); `yaw` is where the camera looks, in degrees.
+-- y forward); `yaw` is the camera's yaw in degrees (positive turns left, like any Node3D).
 function Player:update(dt, controls, yaw)
     local x, z = controls.move[1], controls.move[2]
     local cos, sin = math.cos(math.rad(yaw)), math.sin(math.rad(yaw))
-    self.moveX, self.moveZ = x * cos + z * sin, z * cos - x * sin
+    -- The camera's right is (cos, sin) and its forward (-sin, cos) in X and Z.
+    self.moveX, self.moveZ = x * cos - z * sin, x * sin + z * cos
     self.speed = controls.sprint and RUN_SPEED or WALK_SPEED
     if controls.jump then
         self.jumpTime = JUMP_BUFFER
@@ -139,7 +140,8 @@ function Player:face(dt)
     if (v[1] or 0) ^ 2 + (v[3] or 0) ^ 2 < 0.25 then
         return
     end
-    local target = math.deg(math.atan2(v[1], v[3]))
+    -- The yaw whose forward (-sin, cos) points along the velocity.
+    local target = math.deg(math.atan2(-v[1], v[3]))
     local turn = (target - self.yaw + 180) % 360 - 180
     self.yaw = self.yaw + turn * math.min(1, TURN_SPEED * dt)
     self.look.rotation = { 0, self.yaw, 0 }

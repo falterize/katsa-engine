@@ -101,7 +101,7 @@ function T:draw()
     scene.state.wall.visible = false
     local most = 0
     for i = 1, 3 do
-        camera.position, camera.rotation = { -6 + (i - 1) * 12, 5, -10 }, { 0, (i - 1) * 8, 0 }
+        camera.position, camera.rotation = { -6 + (i - 1) * 12, 5, -10 }, { 0, -(i - 1) * 8, 0 }
         local off = capture(false, false)
         local on = capture(true, false)
         self:check(off == on, 'Inherited cube rows exact image at pose ' .. i)

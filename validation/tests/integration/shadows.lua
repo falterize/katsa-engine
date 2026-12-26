@@ -23,7 +23,7 @@ return function(test)
     })
     local camera = world:addCamera({
         position = { 0, 85, -120 },
-        rotation = { -28, 0, 0 },
+        rotation = { 28, 0, 0 },
         drawDistance = 1000,
     })
     world:setCamera(camera)

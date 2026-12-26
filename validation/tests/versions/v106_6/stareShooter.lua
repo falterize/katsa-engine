@@ -218,8 +218,9 @@ function Tests.run(tester)
         input:keypressed('s')
         frames(manager, 30)
         tester:check(
-            math.abs(state.orbit.yaw - 90) < 1e-6
-                and state.orbit.pitch == -12
+            -- A drag right turns right (yaw -90, as 270), a drag down looks down (pitch +12).
+            math.abs(state.orbit.yaw - 270) < 1e-6
+                and state.orbit.pitch == 12
                 and player.walkScale < 0,
             'Mouse sensitivity, held Q and backward animation direction match the source'
         )

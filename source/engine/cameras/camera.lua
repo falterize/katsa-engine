@@ -238,18 +238,20 @@ function Camera3D:canSee(position, radius)
     return Frustum.visible(self._visibilityState, position, radius)
 end
 
--- Returns the pitch, yaw and roll {x, y, 0} in degrees of the direction the camera looks.
+-- Returns the pitch, yaw and roll {x, y, 0} in degrees of the direction the camera looks, in the
+-- rotation convention of every Node3D (positive pitch looks down, positive yaw turns left), so it
+-- can be written back to `rotation`.
 function Camera3D:getLookRotation()
     self:update(self.width or 640, self.height or 360)
     return {
-        math.deg(math.asin(math.max(-1, math.min(1, self.forward[2])))),
-        math.deg(math.atan2(self.forward[1], self.forward[3])),
+        math.deg(math.asin(math.max(-1, math.min(1, -self.forward[2])))),
+        math.deg(math.atan2(-self.forward[1], self.forward[3])),
         0,
     }
 end
 
--- Turns the camera by mouse deltas: dx changes yaw, dy pitch, both scaled by sensitivity degrees per
--- unit (default `followSensitivity`). A camera with a follow rig (`followMode`) turns the rig, which
+-- Turns the camera by mouse deltas: a positive dx turns right, a positive dy looks down (screen
+-- axes), both scaled by sensitivity degrees per unit (default `followSensitivity`). A camera with a follow rig (`followMode`) turns the rig, which
 -- smooths the turn and clamps the pitch to pitchMin..pitchMax; otherwise the camera turns at once
 -- (pitch clamped to pitchLimit when set).
 function Camera3D:look(dx, dy, sensitivity)
@@ -258,8 +260,8 @@ function Camera3D:look(dx, dy, sensitivity)
         self._controller:look(dx, dy, sensitivity)
         return
     end
-    self.rotation[2] = self.rotation[2] + dx * sensitivity
-    self.rotation[1] = self.rotation[1] - dy * sensitivity
+    self.rotation[2] = self.rotation[2] - dx * sensitivity
+    self.rotation[1] = self.rotation[1] + dy * sensitivity
     if self.pitchLimit then
         self.rotation[1] = math.max(-self.pitchLimit, math.min(self.pitchLimit, self.rotation[1]))
     end
@@ -271,8 +273,9 @@ function Camera3D:move(x, z, y, dt, speed, verticalSpeed)
     local yaw = math.rad(self.rotation[2])
     local n = math.max(1, math.sqrt(x * x + z * z))
     x, z = x / n, z / n
-    self.position[1] = self.position[1] + (x * math.cos(yaw) + z * math.sin(yaw)) * dt * speed
-    self.position[3] = self.position[3] + (z * math.cos(yaw) - x * math.sin(yaw)) * dt * speed
+    -- The heading of a Node3D with this yaw: forward (-sin, cos), right (cos, sin) in X and Z.
+    self.position[1] = self.position[1] + (x * math.cos(yaw) - z * math.sin(yaw)) * dt * speed
+    self.position[3] = self.position[3] + (z * math.cos(yaw) + x * math.sin(yaw)) * dt * speed
     self.position[2] = self.position[2] + y * dt * (verticalSpeed or speed)
 end
 Frustum.defaultCanSee = Camera3D.canSee

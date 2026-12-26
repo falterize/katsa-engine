@@ -32,7 +32,7 @@ function Benchmark.new(manager)
     local world = require('source.engine.world.world').new(resources, settings)
     local camera = world:addCamera({
         position = { 0, 100, -240 },
-        rotation = { -12, 0, 0 },
+        rotation = { 12, 0, 0 },
         drawDistance = 1000,
     })
     world:setCamera(camera)
