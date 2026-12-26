@@ -167,6 +167,12 @@ local function depth2D(self)
     ui.parent = world._node
     ui.layoutMode = 'Fit'
     world.shaderLayers:setInteracts('Default2D', 'Default3D', true)
+    -- Interface under the effect: an effect whose layer does not reach 3D works on it alone.
+    ui:create(
+        'Frame',
+        { position = { 0, 0, 0, 0 }, size = { 1, 0, 1, 0 }, backgroundColor = { 0, 0, 0 } },
+        ui.content
+    )
     local effect = ui:create('Shader2D', {
         name = 'Depth',
         shaderPath = fixtures .. 'depth2D.glsl',

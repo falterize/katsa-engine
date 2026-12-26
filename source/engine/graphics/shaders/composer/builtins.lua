@@ -87,25 +87,26 @@ Builtins.types = {
             p('inout', 'vec3', 'EMISSION'),
         },
     },
+    -- Shader2D: TEXTURE is the picture under the node, addressed with SCREEN_UV (0..1 over the
+    -- screen); UV is 0..1 inside the node's rectangle; REGION_ORIGIN and REGION_SIZE are that
+    -- rectangle in interface pixels, and SCREEN_PIXEL_SIZE is one such pixel in SCREEN_UV units.
     canvas_item = {
         vertex = {
             p('inout', 'highp vec2', 'VERTEX'),
-            p('inout', 'vec2', 'UV'),
+            p('inout', 'highp vec2', 'SCREEN_UV'),
             p('inout', 'vec4', 'COLOR'),
-            p('in', 'highp vec2', 'CANVAS_VERTEX'),
             p('in', 'highp float', 'TIME'),
         },
         fragment = {
             p('in', 'highp vec4', 'FRAGCOORD'),
             p('in', 'highp vec2', 'UV'),
-            p('in', 'highp vec2', 'SCREEN_PIXEL'),
+            p('in', 'highp vec2', 'SCREEN_UV'),
+            p('in', 'highp vec2', 'SCREEN_PIXEL_SIZE'),
+            p('in', 'highp vec2', 'REGION_ORIGIN'),
+            p('in', 'highp vec2', 'REGION_SIZE'),
             p('in', 'vec4', 'VERTEX_COLOR'),
             p('in', 'highp float', 'TIME'),
             p('in', 'highp sampler2D', 'TEXTURE'),
-            p('in', 'highp vec2', 'CANVAS_SIZE'),
-            p('in', 'highp vec2', 'REGION_ORIGIN'),
-            p('in', 'highp vec2', 'REGION_SIZE'),
-            p('in', 'highp vec2', 'REGION_UV'),
             p('inout', 'vec4', 'COLOR'),
         },
     },

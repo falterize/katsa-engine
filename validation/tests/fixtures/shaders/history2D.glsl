@@ -5,5 +5,5 @@ uniform sampler2D previous : hint_history_texture;
 
 // Half of the new picture, half of what this shader showed on the previous frame.
 void fragment() {
-    COLOR = mix(texture(previous, UV), texture(screen_tex, UV), 0.5);
+    COLOR = mix(texture(previous, SCREEN_UV), texture(screen_tex, SCREEN_UV), 0.5);
 }

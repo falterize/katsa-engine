@@ -365,6 +365,10 @@ function Compositor.apply(ui, node, region)
     if historyUniform and effect:hasUniform(historyUniform) then
         effect:send(historyUniform, EffectHistory.get(node, snapshot))
     end
+    -- Whether the snapshot holds the 3D render (see `sceneUnder` in canvas/item.glsl).
+    if effect:hasUniform('sceneUnder') then
+        effect:send('sceneUnder', background ~= nil and background ~= false)
+    end
     -- Built-in region uniforms describe this actual canvas/draw, including resize and nesting.
     if effect:hasUniform('canvasSize') then
         effect:send('canvasSize', { w, h })
