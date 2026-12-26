@@ -18,6 +18,11 @@ function S.update(pilot, dt, state)
     if f == 24 then pilot:shot('s1_turning') end
     if f == 44 then pilot:shot('s2_turned') end
     if f == 62 then pilot:shot('s3_up') end
+    if f % 4 == 0 and f >= 16 and f <= 64 then
+        local c, r, p = state.camera.node:getWorldTransform(), state.camera.rig:getWorldTransform(), state.viewmodel.pivot:getWorldTransform()
+        local function fmt(t) return string.format('%.1f,%.1f,%.1f', t[1], t[2], t[3]) end
+        print(string.format('POSE f=%d cam rot=%s pos=%s | rig rot=%s pos=%s | pivot rot=%s pos=%s', f, fmt(c.rotation), fmt(c.position), fmt(r.rotation), fmt(r.position), fmt(p.rotation), fmt(p.position)))
+    end
     if f == 72 then katsa.quit() end
 end
 return S

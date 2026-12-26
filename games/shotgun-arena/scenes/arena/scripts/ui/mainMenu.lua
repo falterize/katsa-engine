@@ -41,6 +41,7 @@ function MainMenu.new(state)
         backgroundTransparency = 0.38,
         zIndex = 90,
         visible = false,
+        interactable = true, -- the menu takes the clicks, the arena behind it gets none
     }, ui.content)
 
     -- The logo and the shader that blurs it, in a box that moves as one.
@@ -83,12 +84,11 @@ function MainMenu.new(state)
         size = { 0, 380, 0, 400 },
         backgroundTransparency = 1,
         visible = false,
-        interactable = false,
     }, self.root)
     self.title = style.text(ui, { position = { 0, 0, 0, 12 }, size = { 1, 0, 0, 30 }, text = '', fontSize = 22, textColor = style.colors.accent }, self.panel)
     self.rows = {}
     for i = 1, 7 do
-        local row = ui:create('Label', {
+        local row = ui:labelButton({
             name = 'Item' .. i,
             position = { 0, 16, 0, 54 + (i - 1) * 46 },
             size = { 1, -32, 0, 40 },
@@ -101,7 +101,12 @@ function MainMenu.new(state)
             visible = false,
         }, self.panel)
         ui:create('UIStroke', { target = 'Text', color = { 0, 0, 0 }, thickness = { 0, 2 } }, row)
-        row.press:connect(function()
+        row.enter:connect(function()
+            if self.items[i] and self.open and not self.editing then
+                self.selected = i -- hovering highlights
+            end
+        end)
+        row.click:connect(function()
             if self.items[i] and self.open and not self.editing then
                 self.selected = i
                 self:activate()
@@ -337,7 +342,8 @@ function MainMenu:activate()
         self.screen, self.selected = 'main', 1
         self:stopBrowser()
     elseif item.field then
-        self:startEdit(item, self.rows[self.selected])
+        -- Opened on the next frame: the Enter that selected the row must not also reach the box.
+        self.pendingEdit = { item = item, row = self.rows[self.selected] }
     elseif item.step then
         self:change(item, 1)
     elseif item.quit then
@@ -401,6 +407,11 @@ function MainMenu:update(dt)
     self:buildItems()
 
     -- Keyboard and gamepad.
+    if self.pendingEdit then
+        local pending = self.pendingEdit
+        self.pendingEdit = nil
+        self:startEdit(pending.item, pending.row)
+    end
     self.editCooldown = math.max(0, (self.editCooldown or 0) - dt)
     if self.panel.visible and not self.editing and self.editCooldown <= 0 then
         local item = self.items[self.selected]
@@ -459,7 +470,7 @@ function MainMenu:lateUpdate(dt)
     node.position = { math.sin(r) * 26, 6.5, math.cos(r) * 26 }
     node.rotation = { -9, self.orbit + 180, 0 }
     node.fov = 70
-    camera.rig.position, camera.rig.rotation = node.position, node.rotation
+    camera:syncRig(node.position, node.rotation)
     self.state.viewmodel.pivot.visible = false
 end
 

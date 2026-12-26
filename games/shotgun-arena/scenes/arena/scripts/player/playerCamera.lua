@@ -90,6 +90,15 @@ local function noise(t, seed)
         / 1.75
 end
 
+-- Camera3D and Node3D count angles the opposite way (measured in dev/scripts/xform.lua: under a parent
+-- turned by yaw +90 a child offset along +Z lands on -X, and +90 pitch points it down, while the
+-- camera turns right and up for the same numbers). The rig is a Node3D that must follow the view, so it
+-- gets the angles negated; everything that hangs on it (gun, lights) then sits where the eye looks.
+function PlayerCamera:syncRig(position, rotation)
+    self.rig.position = position
+    self.rig.rotation = { -rotation[1], -rotation[2], -rotation[3] }
+end
+
 function PlayerCamera:update(dt, body, command, look)
     local cfg = Config.camera
     self.time = self.time + dt
@@ -146,8 +155,7 @@ function PlayerCamera:update(dt, body, command, look)
         self.lean.value + self.shakeRoll,
     }
     node.fov = self.fov
-    self.rig.position = node.position
-    self.rig.rotation = node.rotation
+    self:syncRig(node.position, node.rotation)
 end
 
 return PlayerCamera

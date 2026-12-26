@@ -44,12 +44,12 @@ function Lamps.new(world)
             name = 'LampLight',
             position = { x, HEIGHT - 0.5, z },
             color = { 255, 196, 120 },
-            brightness = 14,
-            range = 24,
-            radius = 1.2,
+            brightness = 4,
+            range = 18,
+            radius = 0.6,
             castShadow = false,
         })
-        self.lamps[i] = { light = light, bulb = bulb, flicker = place[3], phase = i * 1.7, base = 14 }
+        self.lamps[i] = { light = light, bulb = bulb, flicker = place[3], phase = i * 1.7, base = 4 }
     end
     return self
 end

@@ -322,8 +322,7 @@ function NetClient:lateUpdate(dt)
         node.position = { eye[1] + math.sin(r) * KILLCAM_DISTANCE, eye[2] + 0.3, eye[3] + math.cos(r) * KILLCAM_DISTANCE }
         node.rotation = { -3, yaw + 180, 0 }
         node.fov = 70
-        self.state.camera.rig.position = node.position
-        self.state.camera.rig.rotation = node.rotation
+        self.state.camera:syncRig(node.position, node.rotation)
     end
     self.state.viewmodel.pivot.visible = self.alive
 end
