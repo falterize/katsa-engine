@@ -62,6 +62,24 @@ colour); the shader mixes it toward `tint`. Lighting and shadows are applied aft
 tinted mesh is still lit. The `uniforms` table overrides the defaults written in the file; a
 uniform you do not set keeps its default.
 
+`Shader2D` and `Shader3D` share these properties:
+
+| Property | Meaning |
+| --- | --- |
+| `shaderPath` | the shader file |
+| `transparency` | 0 is the full shader, 1 is as if it were not there (it does not run), 0.5 mixes them |
+| `enabled` | off: the shader is not applied |
+| `shaderLayer` | priority and interactions with other layers |
+| `zIndex` | order among the shaders on the same node |
+| `uniforms` | values for the shader's uniforms by name |
+
+A `Shader3D`'s `transparency` mixes every value its `vertex()`, `fragment()` or `light()` can
+change (`VERTEX`, `ALBEDO`, `ALPHA`, `DIFFUSE_LIGHT` ...) back towards the value it was given,
+so at 0.5 a shader that moves vertices moves them halfway and a colour is mixed halfway. Write-only
+values (`POSITION`) and `discard` are not mixed. In a stack, each shader's transparency mixes
+towards what the shaders before it left. A `sky` or `fog` shader mixes its `COLOR`, `ALBEDO`,
+`DENSITY` and `EMISSION` towards the world's own values the same way.
+
 ## A first interface shader
 
 ```glsl
@@ -89,15 +107,9 @@ the parent's pixel, with its rounded corners and transparency, and what you leav
 replaces it. The result stays inside the parent: an opaque colour does not cover the corners or
 what shows through a half transparent background.
 
-| Property | Meaning |
-| --- | --- |
-| `shaderPath` | the `canvas_item` file |
-| `transparency` | 0 is the full effect, 1 leaves the picture as it is, 0.5 mixes them |
-| `enabled` | off: the parent is drawn as if the effect were not there |
-| `shaderLayer` | priority and interactions with other layers |
-| `zIndex` | order among the effects on the same parent |
-| `uniforms` | values for the shader's uniforms by name |
-| `viewLayers` | the layer groups of the 3D scene `hint_layer_texture` shows |
+Besides the shared properties above (a `Shader2D`'s `transparency` mixes the processed picture
+with the unprocessed one), a `Shader2D` has `viewLayers`: the layer groups of the 3D scene
+`hint_layer_texture` shows.
 
 ## Where a shader acts
 

@@ -146,7 +146,7 @@ Base class and inherited properties: [UINode](ui.md#uinode) → [Node](core.md#n
 | --- | --- | --- | --- | --- |
 | `shaderLayer` | string | `Default2D` | `Default2D`, `Default3D` | Shader layer: priority and interactions (and whether the 3D render is processed too). |
 | `shaderPath` | string | `''` | — | Path of the shader file. |
-| `transparency` | number | `0` | 0…1 | How much of the original picture shows through the shader result (0 = only the shader, 1 = the original unchanged). |
+| `transparency` | number | `0` | 0…1 | How much of what the shader is given shows through its result (0 = only the shader, 1 = as if it were not there: it does not run). |
 | `uniforms` | table | `{}` | — | Values passed to the shader uniforms by name. |
 | `viewLayers` | string | `''` | — | Layer groups of the 3D scene this shader sees through hint_layer_texture and hint_layer_depth_texture, separated by commas (empty: it sees no layer pass). |
 

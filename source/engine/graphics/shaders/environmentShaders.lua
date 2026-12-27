@@ -4,6 +4,7 @@ local readValue = require('../../math.managedValue').read
 local Programs = require('./programs')
 local Composer = require('./composer')
 local Samplers = require('./samplers')
+local ShaderNode = require('../../nodes.core.shaderNode')
 
 -- Shader3D nodes whose file says `shader_type sky` or `shader_type fog` do not style meshes: they
 -- replace the world background and reshape the volumetric fog (the Godot 4 shader types of the
@@ -42,8 +43,7 @@ end
 function EnvironmentShaders.find(world, kind)
     for _, node in ipairs(world.shaderNodes or {}) do
         if
-            node.enabled ~= false
-            and node.shaderPath ~= ''
+            ShaderNode.runs(node)
             and EnvironmentShaders.kind(world, node) == kind
             and EnvironmentShaders.program(world, node, kind)
         then
@@ -69,7 +69,12 @@ function EnvironmentShaders.program(world, node, kind)
             node,
             Programs.compile,
             EnvironmentShaders.templates[kind],
-            { kind = kind, shaders = { node._environmentParsed }, entries = { fragment = true } }
+            {
+                kind = kind,
+                shaders = { node._environmentParsed },
+                entries = { fragment = true },
+                transparency = true,
+            }
         )
         entry = shader and { shader = world.resources:own(shader), program = program } or false
         cache[key] = entry
@@ -79,8 +84,13 @@ function EnvironmentShaders.program(world, node, kind)
     end
 end
 
--- Sends the node's uniform values (or the file's defaults) to the compiled shader.
+-- Sends the node's uniform values (or the file's defaults) and its transparency to the compiled
+-- shader.
 function EnvironmentShaders.send(shader, program, node)
+    local weight = program.transparency[1]
+    if shader:hasUniform(weight) then
+        shader:send(weight, node.transparency)
+    end
     for compiled, meta in pairs(program.uniforms) do
         local value = node.uniforms[meta.name]
         if value == nil then

@@ -23,7 +23,7 @@ end
 -- A filled circle of `size` layout units.
 local function circle(ui, properties, parent)
     local node = ui:create('Frame', properties, parent)
-    ui:create('UICorner', { radiusScale = 0.5 }, node)
+    ui:create('UICorner', { radius = { 0.5, 0 } }, node)
     return node
 end
 
@@ -57,7 +57,7 @@ function TouchControls.new(scene, camera)
         backgroundColor = { 0.1, 0.15, 0.2 },
         backgroundTransparency = 0.4,
     }, ui.content)
-    ui:create('UICorner', { radiusScale = 0.5 }, jump)
+    ui:create('UICorner', { radius = { 0.5, 0 } }, jump)
 
     moveArea.press:connect(function(_, x, y)
         self:startStick(x, y)

@@ -114,8 +114,10 @@ return {
         shaderLayer = 'Layer the shader is applied to.',
         shaderPath = 'Path of the shader file.',
         uniforms = 'Values passed to the shader uniforms by name.',
-        zIndex = 'Draw order among siblings; larger draws on top.',
+        zIndex = 'Order among the shaders on the same node; larger runs later.',
         enabled = 'Off: the shader is not applied.',
+        transparency = 'How much of what the shader is given shows through its result '
+            .. '(0 = only the shader, 1 = as if it were not there: it does not run).',
     },
     SurfaceUI = {
         face = 'Face of the target surface the decal is projected onto.',

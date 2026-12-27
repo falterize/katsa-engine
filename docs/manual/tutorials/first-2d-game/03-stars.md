@@ -17,7 +17,7 @@ A `Body2D` with `isTrigger = true` reports overlaps and never blocks. It has the
 
 ## The stars script
 
-A `Collider2D` with `shape = 'Circle'` is round; the `Frame` inside it is a square, and a `UICorner` child with `radiusScale = 0.5` rounds its corners to half of its size: a disc. The script has the same shape as `coins.lua` of the 3D game: `new`, `reset`, `update`, and a callback for a pickup that also gets the star's position (page 5 uses it).
+A `Collider2D` with `shape = 'Circle'` is round; the `Frame` inside it is a square, and a `UICorner` child with `radius = { 0.5, 0 }` (half of the shorter side, no extra pixels) rounds its corners to half of its size: a disc. The script has the same shape as `coins.lua` of the 3D game: `new`, `reset`, `update`, and a callback for a pickup that also gets the star's position (page 5 uses it).
 
 ```lua title="scenes/start/scripts/stars.lua"
 -- The stars: round gold triggers that count when the player touches them.
@@ -65,7 +65,7 @@ function Stars:add(index, position)
         size = { 1, 0, 1, 0 },
         backgroundColor = { 1, 0.85, 0.2 },
     }, collider)
-    self.world:create('UICorner', { radiusScale = 0.5 }, visual)
+    self.world:create('UICorner', { radius = { 0.5, 0 } }, visual)
     local item = { body = body }
     body.triggerEnter:connect(function(other)
         if other == self.player.body and not item.collected then

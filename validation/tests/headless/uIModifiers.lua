@@ -108,7 +108,7 @@ local button = ui:labelButton({
     text = 'Gradient',
     backgroundColor = { 1, 1, 1 },
 }, ui.content)
-local corner = ui:create('UICorner', { cornerRadius = 18 }, button)
+local corner = ui:create('UICorner', { radius = { 0, 18 } }, button)
 local background = ui:create('Ramp', { target = 'Background' }, button)
 local foreground = ui:create('Ramp', { target = 'Text' }, button)
 local border = ui:create('UIStroke', { target = 'Border', thickness = 2 }, button)

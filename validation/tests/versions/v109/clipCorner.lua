@@ -27,7 +27,7 @@ local function render(clip, class)
         image = 'white',
         imageColor = { 0, 1, 0 },
     }, holder)
-    ui:create('UICorner', { cornerRadius = 10 }, frame)
+    ui:create('UICorner', { radius = { 0, 10 } }, frame)
     local canvas = katsa.graphics.newCanvas(64, 64)
     katsa.graphics.push('all')
     katsa.graphics.setCanvas({ canvas, stencil = true })
@@ -80,7 +80,7 @@ local function renderPanel(class, clip)
         image = 'white',
         imageColor = { 0, 1, 0 },
     }, holder)
-    panel.ui:create('UICorner', { cornerRadius = 10 }, panel)
+    panel.ui:create('UICorner', { radius = { 0, 10 } }, panel)
     panel:update(world, camera)
     panel:refresh()
     local pixels = panel.canvas:newImageData()

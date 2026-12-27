@@ -55,7 +55,7 @@ local function roundedPixels(mode)
         backgroundColor = { 1, 0, 0 },
         clip = true,
     }, ui.content)
-    ui:create('UICorner', { cornerRadius = 10 }, frame)
+    ui:create('UICorner', { radius = { 0, 10 } }, frame)
     local holder = ui:create(
         'Frame',
         { size = { 0, 24, 0, 24 }, backgroundColor = { 0, 0, 0 }, backgroundTransparency = 1 },

@@ -11,6 +11,7 @@ local LayerPass = require('../../graphics.pipeline.layerPass')
 local Regions = require('../input.regions')
 local State = require('../../graphics.state')
 local EffectHistory = require('./effectHistory')
+local ShaderNode = require('../../nodes.core.shaderNode')
 
 -- Shader2D effects. An effect acts on its parent (the host): the host and its descendants are drawn
 -- into a picture of their own, the host's effects process that picture in order, and the result is
@@ -28,10 +29,7 @@ local function active(node)
     if world and world.debug and world.debug.wireframe then
         return false
     end
-    return node:isA('Shader2D')
-        and node.enabled ~= false
-        and node.shaderPath ~= ''
-        and node.transparency < 1
+    return node:isA('Shader2D') and ShaderNode.runs(node)
 end
 
 local function tagged(node)

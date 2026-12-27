@@ -110,7 +110,6 @@ function Node.adopt(node, className)
     if rawget(node, '_node') then
         return node
     end
-    node._zIndexAuthored = rawget(node, 'zIndex') ~= nil
     local parent = rawget(node, 'parent')
     node.parent = nil
     node._node, node.className =

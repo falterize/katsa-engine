@@ -26,8 +26,8 @@ return function(test)
         backgroundTransparency = 0.5,
         text = '',
     }, group)
-    ui:create('UICorner', { cornerRadius = 8 }, group)
-    ui:create('UICorner', { cornerRadius = 8 }, scroll)
+    ui:create('UICorner', { radius = { 0, 8 } }, group)
+    ui:create('UICorner', { radius = { 0, 8 } }, scroll)
     local g = katsa.graphics
     local target = g.newCanvas(200, 200, { dpiscale = 2 })
     for _, alpha in ipairs({ 0, 0.001, 0.1, 0.5, 0.999, 1 }) do

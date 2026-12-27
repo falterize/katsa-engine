@@ -150,8 +150,9 @@ Base class and inherited properties: [Folder](core.md#folder) → [Node](core.md
 | `shaderLayer` | string | `Default3D` | `Default2D`, `Default3D` | Layer the shader is applied to. |
 | `shaderPath` | string | `''` | — | Path of the shader file. |
 | `shadowBoundsPadding` | number | `0` | 0… | Extra space added around the shadow bounds. *Shown when `boundsMode` = `Padding`.* |
+| `transparency` | number | `0` | 0…1 | How much of what the shader is given shows through its result (0 = only the shader, 1 = as if it were not there: it does not run). |
 | `uniforms` | table | `{}` | — | Values passed to the shader uniforms by name. |
-| `zIndex` | number | `0` | — | Draw order among siblings; larger draws on top. |
+| `zIndex` | number | `0` | — | Order among the shaders on the same node; larger runs later. |
 
 ### SurfaceAppearance3D
 

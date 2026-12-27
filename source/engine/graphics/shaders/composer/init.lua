@@ -48,6 +48,12 @@ local function argumentList(params, overrides)
     return table.concat(parts, ', ')
 end
 
+-- The compiled name of the transparency weight of the shader at `index` (options.transparency).
+-- User names are all renamed `s<index>_name`, so this cannot collide with them.
+function Composer.transparencyName(index)
+    return 'katsa_s' .. index .. '_transparency'
+end
+
 -- Loads and parses one user shader. `kind` is the shader_type the caller can run.
 function Composer.user(path, options)
     options = options or {}
@@ -170,7 +176,7 @@ local function mentions(info, entry, names)
 end
 
 -- Lines for `#user_code`: every shader's declarations and functions, then the wrappers.
-local function emitUser(shaders, kind, want, result)
+local function emitUser(shaders, kind, want, result, blend)
     local out = {}
     local table_ = Builtins.types[kind]
     local defined, flags = {}, {}
@@ -187,6 +193,11 @@ local function emitUser(shaders, kind, want, result)
             rename[entry] = prefix .. entry
         end
         generated(out, ('// shader %d: %s'):format(index, info.label))
+        if blend then
+            local weight = Composer.transparencyName(index)
+            generated(out, 'uniform float ' .. weight .. ';')
+            result.transparency[index] = weight
+        end
         local pending = {}
         local list, origin = info.tokens, info.origin
         for _, block in ipairs(info.blocks) do
@@ -252,10 +263,42 @@ local function emitUser(shaders, kind, want, result)
                 if overrides then
                     generated(out, '    highp vec4 katsa_unusedPosition;')
                 end
-                generated(
-                    out,
-                    ('    s%d_%s(%s);'):format(index, entry, argumentList(params, overrides))
-                )
+                local call = ('s%d_%s(%s);'):format(index, entry, argumentList(params, overrides))
+                if blend then
+                    -- The shader's transparency mixes what it wrote back towards what it was
+                    -- given: 0 keeps the result, 1 the input (an `out` value has no input).
+                    local weight = Composer.transparencyName(index)
+                    generated(out, '    {')
+                    for _, param in ipairs(params) do
+                        if param.qualifier == 'inout' then
+                            generated(
+                                out,
+                                ('        %s katsa_in_%s = %s;'):format(
+                                    param.type,
+                                    param.name,
+                                    param.name
+                                )
+                            )
+                        end
+                    end
+                    generated(out, '        ' .. call)
+                    for _, param in ipairs(params) do
+                        if param.qualifier == 'inout' then
+                            generated(
+                                out,
+                                ('        %s = mix(%s, katsa_in_%s, %s);'):format(
+                                    param.name,
+                                    param.name,
+                                    param.name,
+                                    weight
+                                )
+                            )
+                        end
+                    end
+                    generated(out, '    }')
+                else
+                    generated(out, '    ' .. call)
+                end
                 if
                     entry == 'fragment'
                     and mentions(info, 'fragment', { ALPHA = true, discard = true })
@@ -293,14 +336,18 @@ end
 -- options.entries    set of entry points this program runs (default vertex, fragment, light)
 -- options.defines    { NAME = true | number | string } emitted as #define
 -- options.constants  { name = value } turns `#specialize` uniforms into constants
+-- options.transparency  each shader gets a float uniform (Composer.transparencyName) that mixes
+--                    its inout results back towards their inputs: the Shader3D `transparency`
 -- options.read, options.canonical  file access (see Source)
--- Returns { source, map, uniforms, defaults, modes, flags }.
+-- Returns { source, map, uniforms, defaults, modes, flags, transparency }: `transparency` lists
+-- the weight uniform of each shader by index (empty without options.transparency).
 function Composer.build(template, options)
     options = options or {}
     local shaders = options.shaders or {}
     local kind = options.kind or (shaders[1] and shaders[1].type) or 'spatial'
     local want = options.entries or { vertex = true, fragment = true, light = true }
-    local result = { uniforms = {}, defaults = {}, modes = {}, template = template }
+    local result =
+        { uniforms = {}, defaults = {}, modes = {}, transparency = {}, template = template }
     local lines = {}
     generated(lines, '#pragma language glsl3')
     local names = {}
@@ -314,7 +361,7 @@ function Composer.build(template, options)
             generated(lines, defineLine(name, value))
         end
     end
-    local userLines, flags = emitUser(shaders, kind, want, result)
+    local userLines, flags = emitUser(shaders, kind, want, result, options.transparency)
     local flagNames = {}
     for name in pairs(flags) do
         flagNames[#flagNames + 1] = name

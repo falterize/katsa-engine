@@ -12,9 +12,9 @@
 | ключ | тип | по умолчанию | мин | макс | варианты | виден когда | описание |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | name | string | 'Probe' | — | — |  |  | Имя узла. Используется поиском в стиле `FindFirstChild` и путями; необязательно уникально. |
-| enabled | boolean | true | — | — |  |  | Приостановить ввод и время материала в этой ветке интерфейса; модификаторы перестают применяться. BillboardUI сохраняет последний холст. Видимое содержимое остаётся на экране. |
+| enabled | boolean | true | — | — |  |  | Off: the effect is not applied. |
 
 ## Собственные методы
 
-- `initialize` — source/engine/ui/nodes/shader2D.lua:25
+- `initialize` — source/engine/ui/nodes/shader2D.lua:16
 <!-- generated:end -->

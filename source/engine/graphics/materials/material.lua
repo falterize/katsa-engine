@@ -8,6 +8,7 @@ local Describe = require('../../core.util.describe')
 -- A material is a template program with user shaders spliced in (see graphics/shaders/composer).
 --   kind = 'world': options.template (default the spatial world program) plus options.shaders,
 --                   a list of parsed shaders; builds the main program and its shadow program.
+--                   options.transparency gives each shader a transparency weight (Composer.build).
 --   kind = 'ui':    options.code or options.path, a complete shader in the katsa dialect.
 local Material = {}
 Material.__index = Material
@@ -29,6 +30,7 @@ local function newWorld(resources, options)
     local shader, program = Programs.compile(options.template or worldTemplate, {
         shaders = shaders,
         defines = options.defines,
+        transparency = options.transparency,
     })
     resources:own(shader)
     local shadowShader
@@ -36,6 +38,7 @@ local function newWorld(resources, options)
         shadowShader = resources:own((Programs.compile(shadowTemplate, {
             shaders = shaders,
             entries = { vertex = true },
+            transparency = options.transparency,
         })))
     end
     return shader, program, shadowShader
@@ -111,8 +114,9 @@ function Material.new(resources, options)
 end
 
 -- A material built from Shader3D nodes takes its values from them (`uniformMappings`: compiled
--- name -> { node, key }). They are read again before every bind, so a write to
--- `shader.uniforms.x` reaches meshes whose cached material was resolved earlier.
+-- name -> { node, key } for `node.uniforms[key]`, or { node, property } for a node property such
+-- as `transparency`). They are read again before every bind, so a write to `shader.uniforms.x`
+-- reaches meshes whose cached material was resolved earlier.
 function Material:syncUniforms()
     local mappings = self.uniformMappings
     if not mappings then
@@ -120,7 +124,12 @@ function Material:syncUniforms()
     end
     local defaults = self.program.defaults
     for name, mapping in pairs(mappings) do
-        local value = mapping.node.uniforms[mapping.key]
+        local value
+        if mapping.property then
+            value = mapping.node[mapping.property]
+        else
+            value = mapping.node.uniforms[mapping.key]
+        end
         if value == nil then
             value = defaults[name]
         end

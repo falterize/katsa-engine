@@ -63,6 +63,8 @@ value-type API used by scenes and both backends) and the field names of `math/ve
 | Removed | Now |
 | --- | --- |
 | `Affine.withoutScale` | `Affine.rotation` |
+| Shader3D `order` as `zIndex` | `zIndex` |
+| UICorner `radiusScale`, `cornerRadius` | `radius = { scale, offset }` |
 | Collider3D `getPointsFromModel`, `setPointsFromModel` | `getPointsFromMesh`, `setPointsFromMesh` |
 | `Localization.t` | `Localization.translate` |
 | `Systems.discover(scene, ...)` (a function beside the method) | `scene.systems:discover(context, state, settings)` |

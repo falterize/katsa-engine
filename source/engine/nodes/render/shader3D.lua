@@ -1,26 +1,16 @@
 local ipairs = require('../../math.array').ipairs
 local Node = require('../core.baseNode')
+local ShaderNode = require('../core.shaderNode')
 
 local Shader = Node.define('Shader3D', 'Folder')
-Shader.propertySchema = {
-    shaderPath = {},
-    shaderLayer = {},
-    zIndex = {},
-    uniforms = { kind = 'bindings' },
+Shader.propertySchema = ShaderNode.schema({
     animated = {},
     boundsMode = { options = { 'Conservative', 'Padding' } },
     shadowBoundsPadding = { min = 0, visibleWhen = { key = 'boundsMode', equals = 'Padding' } },
-}
+})
 
 function Shader.initialize(self)
-    self.enabled = self.enabled ~= false
-    self.shaderPath = self.shaderPath or ''
-    if self.shaderLayer == nil or self.shaderLayer == 'Default' then
-        self.shaderLayer = 'Default3D'
-    end
-    self.zIndex = self._zIndexAuthored and self.zIndex or self.order or self.zIndex or 0
-    self.order = nil
-    self.uniforms = self.uniforms or {}
+    ShaderNode.initialize(self, 'Default3D')
     self.animated = self.animated == true
     self.boundsMode = self.boundsMode or 'Conservative'
     self.shadowBoundsPadding = self.shadowBoundsPadding or 0

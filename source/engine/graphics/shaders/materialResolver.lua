@@ -4,6 +4,7 @@ local Material = require('../materials.material')
 local Programs = require('./programs')
 local EnvironmentShaders = require('./environmentShaders')
 local Tags = require('./tags')
+local ShaderNode = require('../../nodes.core.shaderNode')
 
 local Resolver = {}
 
@@ -29,6 +30,7 @@ local function build(world, active, particle)
     local options = {
         kind = 'world',
         shaders = {},
+        transparency = true,
         template = particle and 'assets/shaders/engine/particles/sprite.glsl' or nil,
     }
     for index, node in ipairs(active) do
@@ -40,6 +42,9 @@ local function build(world, active, particle)
     local mappings = {}
     for compiled, meta in pairs(material.program.uniforms) do
         mappings[compiled] = { node = active[meta.shader], key = meta.name }
+    end
+    for index, weight in pairs(material.program.transparency) do
+        mappings[weight] = { node = active[index], property = 'transparency' }
     end
     material.uniformMappings = mappings
     for index, node in ipairs(active) do
@@ -77,8 +82,7 @@ function Resolver.resolve(world, object)
     end
     for _, shader in ipairs(available or {}) do
         if
-            shader.enabled ~= false
-            and shader.shaderPath ~= ''
+            ShaderNode.runs(shader)
             and EnvironmentShaders.kind(world, shader) == 'spatial'
             and shaderFor(world, shader)
         then

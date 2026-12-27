@@ -17,7 +17,7 @@
 
 ## Скрипт звёзд
 
-`Collider2D` с `shape = 'Circle'` круглый; `Frame` внутри него — квадрат, а дочерний `UICorner` с `radiusScale = 0.5` скругляет углы на половину размера: получается круг. Скрипт устроен как `coins.lua` 3D-игры: `new`, `reset`, `update` и колбэк подбора, который получает ещё и позицию звезды (её использует страница 5).
+`Collider2D` с `shape = 'Circle'` круглый; `Frame` внутри него — квадрат, а дочерний `UICorner` с `radius = { 0.5, 0 }` (половина меньшей стороны, без лишних пикселей) скругляет углы на половину размера: получается круг. Скрипт устроен как `coins.lua` 3D-игры: `new`, `reset`, `update` и колбэк подбора, который получает ещё и позицию звезды (её использует страница 5).
 
 ```lua title="scenes/start/scripts/stars.lua"
 -- The stars: round gold triggers that count when the player touches them.
@@ -65,7 +65,7 @@ function Stars:add(index, position)
         size = { 1, 0, 1, 0 },
         backgroundColor = { 1, 0.85, 0.2 },
     }, collider)
-    self.world:create('UICorner', { radiusScale = 0.5 }, visual)
+    self.world:create('UICorner', { radius = { 0.5, 0 } }, visual)
     local item = { body = body }
     body.triggerEnter:connect(function(other)
         if other == self.player.body and not item.collected then

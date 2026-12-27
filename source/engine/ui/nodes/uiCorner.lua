@@ -5,8 +5,7 @@ local Class = Node.define('UICorner', 'UINode')
 Class.modifier = true
 
 function Class.initialize(self)
-    self.radius = self.radius or { self.radiusScale or 0, self.cornerRadius or 12 }
-    self.radiusScale, self.cornerRadius = nil, nil
+    self.radius = self.radius or { 0, 12 }
 end
 
 -- Rounds the corners of the parent: the radius is a share of its shorter side plus pixels.

@@ -43,7 +43,7 @@ return function(test)
         { position = { 0, 10, 0, 220 }, size = { 0, 100, 0, 40 }, text = 'Scroll' },
         panel
     )
-    ui:create('UICorner', { cornerRadius = 18 }, button)
+    ui:create('UICorner', { radius = { 0, 18 } }, button)
     ui:layout()
     test:check(
         panel._x == 1060 and panel._y == 310,
@@ -67,7 +67,7 @@ return function(test)
         { size = { 0, 48, 0, 48 }, image = 'white', imageColor = { 0, 1, 0 } },
         rounded
     )
-    cornerUI:create('UICorner', { cornerRadius = 18 }, rounded)
+    cornerUI:create('UICorner', { radius = { 0, 18 } }, rounded)
     local canvas = katsa.graphics.newCanvas(64, 64)
     katsa.graphics.push('all')
     katsa.graphics.setCanvas({ canvas, stencil = true })
