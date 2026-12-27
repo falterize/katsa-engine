@@ -27,13 +27,21 @@ function Runtime.initialize()
     if not ok then
         return false
     end
+    -- The whole machine-code budget is reserved as one area (sizemcode = maxmcode). With small
+    -- areas (64 KiB by default) every few traces need a new one, and on ARM64 it must land within
+    -- the branch range (+-128 MiB) of the others; on a phone the GPU driver's mappings fill that
+    -- window, the allocation fails (MCODEAL) and LuaJIT flushes every trace, dozens of times a
+    -- second, until JitGuard turns the JIT off. One area is placed once, at the first trace, and
+    -- the cache is flushed only when the budget is really used up. Only the pages code is written
+    -- to take memory.
     local applied, message = pcall(
         options.start,
         'maxtrace=' .. Runtime.traceBudget,
-        'maxmcode=' .. Runtime.machineCodeKiB
+        'maxmcode=' .. Runtime.machineCodeKiB,
+        'sizemcode=' .. Runtime.machineCodeKiB
     )
     Runtime.configured = applied
-    require('source.engine.core.loop.jitGuard').install()
+    require('source.engine.core.loop.jitGuard').install(Runtime.traceBudget)
     Runtime.error = not applied and tostring(message) or nil
     -- Changing cache limits never enables JIT or modifies arithmetic optimizations.
     return applied

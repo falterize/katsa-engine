@@ -27,7 +27,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 - The joystick relocates away from scene UI; keep runner touch actions reachable. Hide free-camera controls when there is no 3D camera.
 - Three fingers on the screen open the console.
 - `ffmpeg` video is not available; use Ogg Theora `.ogv`, which plays and records on the built-in codec.
-- A perf line is logged every few seconds (frame time, draw calls, `jit: ... cache flushes N`); read it with `adb logcat`. Many flushes mean the JIT keeps throwing compiled code away. `KATSA_PERFLOG=profile` adds sampling profiles of slow scenes; stopping a profile flushes every trace, so it is off by default.
+- A perf line is logged every few seconds (frame time, draw calls, `jit: ... cache flushes N`); read it with `adb logcat`. Many flushes mean the JIT keeps throwing compiled code away; the brackets say why: `machine code memory` (LuaJIT found no room for machine code), `trace limit`, or `intended` (scene changes, a stopped profile; these never count towards turning the JIT off). The engine reserves all machine code as one area at the first trace, so the GPU driver's mappings near the JIT on ARM64 cannot make it fail. `KATSA_PERFLOG=profile` adds sampling profiles of slow scenes; stopping a profile flushes every trace, so it is off by default.
 - `android/prepare.py` pins LuaJIT to a commit and rebuilds it when the pin changes.
 
 !!! info "Real hardware"

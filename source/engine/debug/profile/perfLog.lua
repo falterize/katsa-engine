@@ -50,12 +50,14 @@ function PerfLog:logJit()
     local top = Guard.topReasons(4)
     katsa.log.write(
         'log',
-        ('jit%s: traces started %d, finished %d, aborted %d, cache flushes %d%s'):format(
+        ('jit%s: traces started %d, finished %d, aborted %d, cache flushes %d%s%s'):format(
             Guard.disabled and ' (off)' or '',
             stats.started,
             stats.stopped,
             stats.aborted,
             stats.flushes,
+            stats.flushes > 0 and (' (after: ' .. table.concat(Guard.topCauses(3), '; ') .. ')')
+                or '',
             #top > 0 and (' | ' .. table.concat(top, '; ')) or ''
         ),
         'perf'
@@ -90,7 +92,8 @@ end
 function PerfLog:finishProfile()
     local run = self.profile
     self.profile = nil
-    run.stop()
+    -- Stopping a profile flushes every trace: an intended flush, not a compiling storm.
+    require('source.engine.core.loop.jitGuard').intended(run.stop)
     local total = math.max(run.total(), 1)
     local parts = {}
     for letter, name in pairs(STATES) do

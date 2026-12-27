@@ -3,7 +3,10 @@
 -- the same code again (seen on a phone: 0.3 fps while dragging a menu). The guard then turns the
 -- JIT off for the rest of the run, so the game stays playable in the interpreter.
 local JitGuard = {
-    stats = { started = 0, stopped = 0, aborted = 0, flushes = 0, reasons = {} },
+    -- `causes`: why each flush happened (see `cause` below).
+    stats = { started = 0, stopped = 0, aborted = 0, flushes = 0, reasons = {}, causes = {} },
+    -- LuaJIT's trace limit (maxtrace); Runtime.initialize passes the one it sets.
+    traceLimit = 1000,
     window = 2, -- seconds
     limit = 30, -- flushes within one window
     disabled = false,
@@ -12,31 +15,73 @@ local JitGuard = {
 local installed = false
 local recent, windowStart = 0, nil
 
--- Names of the abort codes, when LuaJIT's own table is shipped with the build.
+-- Names of the abort codes, when LuaJIT's own table is shipped with the build (flush causes are
+-- names already).
 local function reasonName(code)
+    if type(code) ~= 'number' then
+        return code
+    end
     local ok, vmdef = pcall(require, 'jit.vmdef')
     local name = ok and vmdef.traceerr and vmdef.traceerr[code]
     return name or ('code ' .. tostring(code))
 end
 
-function JitGuard.install()
+local explicit, finishedSinceFlush = false, 0
+
+-- Runs `fn` as an intended flush (jit.flush, stopping jit.profile): such flushes are counted
+-- apart from the ones LuaJIT makes by itself.
+function JitGuard.intended(fn, ...)
+    local was = explicit
+    explicit = true
+    local ok, message = pcall(fn, ...)
+    explicit = was
+    if not ok then
+        error(message, 2)
+    end
+end
+
+-- LuaJIT flushes the whole trace cache in three places only: jit.flush (and jit.profile.stop),
+-- running out of trace numbers (possible only once `traceLimit` traces were finished since the
+-- last flush), and a failed machine-code allocation (MCODEAL).
+local function cause()
+    if explicit then
+        return 'intended'
+    elseif finishedSinceFlush >= JitGuard.traceLimit - 1 then
+        return 'trace limit'
+    end
+    return 'machine code memory'
+end
+
+function JitGuard.install(traceLimit)
+    JitGuard.traceLimit = traceLimit or JitGuard.traceLimit
     if installed or not jit or not jit.attach then
         return false
     end
     installed = true
     local stats = JitGuard.stats
+    local flush = jit.flush
+    jit.flush = function(...)
+        JitGuard.intended(flush, ...)
+    end
     -- Runs inside the compiler: only counts, never calls back into the engine.
     jit.attach(function(what, _, _, _, code)
         if what == 'start' then
             stats.started = stats.started + 1
         elseif what == 'stop' then
             stats.stopped = stats.stopped + 1
+            finishedSinceFlush = finishedSinceFlush + 1
         elseif what == 'abort' then
             stats.aborted = stats.aborted + 1
             stats.reasons[code] = (stats.reasons[code] or 0) + 1
         elseif what == 'flush' then
             stats.flushes = stats.flushes + 1
-            recent = recent + 1
+            local why = cause()
+            stats.causes[why] = (stats.causes[why] or 0) + 1
+            -- Intended flushes (scene changes) are not a sign of a compiling storm.
+            if why ~= 'intended' then
+                recent = recent + 1
+            end
+            finishedSinceFlush = 0
         end
     end, 'trace')
     return true
@@ -59,9 +104,10 @@ function JitGuard.update(now)
         jit.flush()
         if katsa and katsa.log then
             katsa.log.warn(
-                ('LuaJIT flushed its trace cache %d times in %d s; the JIT is turned off'):format(
+                ('LuaJIT flushed its trace cache %d times in %d s (%s); the JIT is turned off'):format(
                     flushes,
-                    JitGuard.window
+                    JitGuard.window,
+                    table.concat(JitGuard.topCauses(3), '; ')
                 ),
                 'jit',
                 false
@@ -70,20 +116,31 @@ function JitGuard.update(now)
     end
 end
 
--- The commonest abort reasons as "name xN" strings, most frequent first.
-function JitGuard.topReasons(count)
+local function top(counts, count)
     local rows = {}
-    for code, total in pairs(JitGuard.stats.reasons) do
+    for code, total in pairs(counts) do
         rows[#rows + 1] = { code, total }
     end
     table.sort(rows, function(a, b)
         return a[2] > b[2]
     end)
-    local top = {}
+    local list = {}
     for i = 1, math.min(count, #rows) do
-        top[i] = ('%s x%d'):format(reasonName(rows[i][1]), rows[i][2])
+        local code = rows[i][1]
+        list[i] = ('%s x%d'):format(reasonName(code), rows[i][2])
     end
-    return top
+    return list
+end
+
+-- The commonest abort reasons as "name xN" strings, most frequent first.
+function JitGuard.topReasons(count)
+    return top(JitGuard.stats.reasons, count)
+end
+
+-- Why the trace cache was flushed, the same way: 'machine code memory', 'trace limit' or
+-- 'intended'.
+function JitGuard.topCauses(count)
+    return top(JitGuard.stats.causes, count)
 end
 
 return JitGuard
