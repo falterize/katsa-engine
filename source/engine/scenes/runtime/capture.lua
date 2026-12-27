@@ -51,14 +51,23 @@ local function viewOf(host, options)
     return { mask = mask, camera = options.camera, size = options.size }
 end
 
--- The canvas a capture draws into, kept by the scene between captures of the same size.
-local function canvasOf(host, key, w, h)
+-- The canvas a capture draws into, `w` x `h` pixels at `density` pixels per unit, kept by the scene
+-- between captures of the same size.
+local function canvasOf(host, key, w, h, density)
+    density = density or 1
     local canvas = host[key]
-    if not canvas or canvas:getPixelWidth() ~= w or canvas:getPixelHeight() ~= h then
+    if
+        not canvas
+        or canvas:getPixelWidth() ~= w
+        or canvas:getPixelHeight() ~= h
+        or canvas:getDPIScale() ~= density
+    then
         if canvas then
             host.resources:releaseOwned(canvas)
         end
-        canvas = host.resources:own(katsa.graphics.newCanvas(w, h, { dpiscale = 1 }))
+        canvas = host.resources:own(
+            katsa.graphics.newCanvas(w / density, h / density, { dpiscale = density })
+        )
         host[key] = canvas
     end
     return canvas
@@ -95,7 +104,10 @@ end
 local function drawView(host, view)
     local g = katsa.graphics
     local w, h = g.getPixelDimensions()
-    local canvas = canvasOf(host, '_captureCanvas', w, h)
+    -- At the window's density, as the screen: the UI (and its Shader2D effects) draws in window
+    -- units exactly as it does on screen.
+    local canvas = canvasOf(host, '_captureCanvas', w, h, g.getDPIScale())
+    local uw, uh = canvas:getDimensions()
     local picture = drawWorld(host, view, w, h)
     local ui = host._ui
     g.push('all')
@@ -107,10 +119,8 @@ local function drawView(host, view)
     if picture then
         -- Draw scales are in the picture's own units (pixels / its density): the 3D picture is
         -- rendered at renderDensity, so its pixel size is not the window's.
-        g.draw(picture, 0, 0, 0, w / picture:getWidth(), h / picture:getHeight())
+        g.draw(picture, 0, 0, 0, uw / picture:getWidth(), uh / picture:getHeight())
     end
-    -- The UI paints at the window's density, so its coordinates are scaled to the pixels here.
-    g.scale(w / g.getWidth(), h / g.getHeight())
     ui.captureMask = view.mask
     ui:invalidatePaint()
     ui:draw()
@@ -125,7 +135,7 @@ local function drawView(host, view)
         g.setCanvas(scaled)
         g.clear(0, 0, 0, 1)
         g.setColor(1, 1, 1, 1)
-        g.draw(canvas, 0, 0, 0, size[1] / w, size[2] / h)
+        g.draw(canvas, 0, 0, 0, size[1] / uw, size[2] / uh)
         g.pop()
         canvas = scaled
     end

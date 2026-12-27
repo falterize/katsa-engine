@@ -32,7 +32,7 @@ untouched.
 
 ## `draw`
 
-Source: source/katsa/graphics/draw/draw.lua:50
+Source: source/katsa/graphics/draw/draw.lua:52
 
     function G.draw(drawable, ...)
 
@@ -42,7 +42,7 @@ draw(image, quad, x, y, ...).
 
 ## `drawInstanced`
 
-Source: source/katsa/graphics/draw/draw.lua:71
+Source: source/katsa/graphics/draw/draw.lua:73
 
     function G.drawInstanced(mesh, count, ...)
 
@@ -399,7 +399,7 @@ Source: source/katsa/graphics/objects/quad.lua:11
     function G.newQuad(x, y, w, h, sw, sh)
 
 Creates a quad: the region x, y, w, h of a texture of size sw, sh (or of the texture passed in
-place of sw).
+place of sw). All in the texture's units, as getDimensions reports them (pixels / DPI scale).
 
 ## `newShader`
 

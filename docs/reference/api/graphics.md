@@ -60,7 +60,7 @@ end
 | `katsa.graphics.newFont(...)` | Creates a font from a file path or data and a size, or the default font at a size. |
 | `katsa.graphics.newImage(source, settings)` | Loads an image from a path, file data or image data. settings may set linear, mipmaps and dpiscale. |
 | `katsa.graphics.newMesh(...)` | Creates a mesh from vertices (and a vertex format, draw mode and usage). See Mesh. |
-| `katsa.graphics.newQuad(x, y, w, h, sw, sh)` | Creates a quad: the region x, y, w, h of a texture of size sw, sh (or of the texture passed in place of sw). |
+| `katsa.graphics.newQuad(x, y, w, h, sw, sh)` | Creates a quad: the region x, y, w, h of a texture of size sw, sh (or of the texture passed in place of sw). All in the texture's units, as getDimensions reports them (pixels / DPI scale). |
 | `katsa.graphics.newShader(...)` | Compiles a shader from GLSL source (pixel code, vertex code, or both) and returns it. Errors name the failing line. |
 | `katsa.graphics.newSpriteBatch(texture, size, usage)` | Creates a sprite batch for a texture: many quads drawn with one call. size is the expected quad count and usage a hint ('dynamic', 'static', 'stream'). |
 | `katsa.graphics.newText(font, text)` | Creates a text object that keeps the layout of a string for a font, so it can be drawn many times cheaply. |

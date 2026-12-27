@@ -14,9 +14,11 @@ function Sequence.handleTimes(a, b)
         b.incoming and b.incoming[1] or b.time - span / 3
 end
 
+-- A sequence has one point or more. One point (at any time) holds its value over the whole 0..1;
+-- before the first point and after the last the end values hold.
 function Sequence.validate(points)
-    if not (Array.is(points) and #points >= 2) then
-        error('A Ramp needs at least two points, got ' .. Describe.value(points))
+    if not (Array.is(points) and #points >= 1) then
+        error('A Ramp needs at least one point, got ' .. Describe.value(points))
     end
     assert(
         points.interpolation == nil

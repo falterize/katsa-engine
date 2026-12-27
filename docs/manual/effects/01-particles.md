@@ -48,7 +48,7 @@ An emitter has no per-particle node or physics body: particles are data drawn as
 
 ## Over their life
 
-`lifetimeBindings` are curves over the normalised age 0 to 1 for `size`, `transparency` and `color`. Particles fade, grow and change colour without any code.
+`lifetimeBindings` are curves over the normalised age 0 to 1 for `size`, `transparency` and `color`. Particles fade, grow and change colour without any code. A curve with a single point holds that value over the whole life, whatever its `time`: `color = { { time = 0, value = { 0.62, 0.62, 0.64 } } }` is a constant colour. An emitter has no separate `color` property; the colour is this curve.
 
 ## Forces
 

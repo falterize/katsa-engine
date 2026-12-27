@@ -15,7 +15,8 @@ local function near(a, b, tolerance)
 end
 
 -- A world with a red wall filling the view, and a screen UI over it.
-local function scene()
+-- `density` is the pixels per unit of the screen (a phone's UI scale); 1 by default.
+local function scene(density)
     local resources = Resources.new(require('validation.tests.fixtures.manifest'))
     local settings = require('source.engine.graphics.lighting.defaults').create()
     settings.shadows.enabled, settings.sky.enabled, settings.fog.enabled = false, false, false
@@ -33,7 +34,7 @@ local function scene()
     local ui = UI.new(WIDTH, HEIGHT, resources):bindWorld(world)
     ui.parent = world._node
     ui.layoutMode = 'Fit'
-    local canvas = katsa.graphics.newCanvas(WIDTH, HEIGHT)
+    local canvas = katsa.graphics.newCanvas(WIDTH, HEIGHT, { dpiscale = density or 1 })
     local frame = 0
     local function shot()
         frame = frame + 1
@@ -382,8 +383,74 @@ local function placement(self)
     s.world:release()
 end
 
+-- On a screen with more pixels than units (a phone's UI scale of 2) the effect still covers the
+-- whole screen: it used to be drawn at half size into the top-left corner.
+local function dpiScaled(self)
+    local s = scene(2)
+    s.world.shaderLayers:add('Screen', 10)
+    effect(s, 'screenOver3D2D.glsl', { shaderLayer = 'Screen' })
+    s.shot()
+    local image = s.shot()
+    local pw, ph = image:getDimensions()
+    local corner = { image:getPixel(math.floor(pw * 0.9), math.floor(ph * 0.9)) }
+    local center = { image:getPixel(math.floor(pw * 0.5), math.floor(ph * 0.5)) }
+    self:check(
+        pw == WIDTH * 2
+            and corner[3] > 0.4
+            and corner[1] < 0.1
+            and center[3] > 0.4
+            and center[1] < 0.1,
+        ('A Shader2D on the World2D covers the whole screen at UI scale 2 (%dx%d px, corner %.2f %.2f, center %.2f %.2f)'):format(
+            pw,
+            ph,
+            corner[1],
+            corner[3],
+            center[1],
+            center[3]
+        )
+    )
+    s.world:release()
+end
+
+-- A quad is in the texture's units (getDimensions), whatever the texture's density: the left half of
+-- a canvas with 2 pixels per unit, drawn through a quad, covers the left half of the target.
+local function quadUnits(self)
+    local g = katsa.graphics
+    local source = g.newCanvas(WIDTH, HEIGHT, { dpiscale = 2 })
+    g.setCanvas(source)
+    g.clear(0, 0, 1, 1)
+    g.setCanvas()
+    local target = g.newCanvas(WIDTH, HEIGHT, { dpiscale = 1 })
+    local quad = g.newQuad(0, 0, WIDTH / 2, HEIGHT, source)
+    g.setCanvas(target)
+    g.clear(1, 0, 0, 1)
+    g.draw(source, quad, 0, 0)
+    g.setCanvas()
+    local image = target:newImageData()
+    local inside = { image:getPixel(WIDTH * 0.45, HEIGHT * 0.9) }
+    local outside = { image:getPixel(WIDTH * 0.55, HEIGHT * 0.5) }
+    local qw, qh = select(3, quad:getViewport())
+    self:check(
+        qw == WIDTH / 2
+            and qh == HEIGHT
+            and select(1, quad:getTextureDimensions()) == WIDTH
+            and inside[3] > 0.9
+            and inside[1] < 0.1
+            and outside[1] > 0.9,
+        ('A quad of a 2x canvas is in its units and drawn at its own size (inside %.2f %.2f, outside %.2f)'):format(
+            inside[1],
+            inside[3],
+            outside[1]
+        )
+    )
+    source:release()
+    target:release()
+end
+
 function Module.run(self)
     screenUV(self)
+    quadUnits(self)
+    dpiScaled(self)
     screenTexture(self)
     ownTexture(self)
     parentScope(self)

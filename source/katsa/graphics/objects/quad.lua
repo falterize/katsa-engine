@@ -7,10 +7,10 @@ local M = {}
 local QuadMethods = {}
 QuadMethods.__index = QuadMethods
 -- Creates a quad: the region x, y, w, h of a texture of size sw, sh (or of the texture passed in
--- place of sw).
+-- place of sw). All in the texture's units, as getDimensions reports them (pixels / DPI scale).
 function G.newQuad(x, y, w, h, sw, sh)
     if type(sw) == 'table' then
-        sw, sh = sw:getPixelDimensions()
+        sw, sh = sw:getDimensions()
     end
     return setmetatable({ x = x, y = y, w = w, h = h, sw = sw, sh = sh }, QuadMethods)
 end

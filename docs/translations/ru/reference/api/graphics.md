@@ -60,7 +60,7 @@ end
 | `katsa.graphics.newFont(...)` | Создаёт шрифт из пути к файлу или данных и размера либо шрифт по умолчанию заданного размера. |
 | `katsa.graphics.newImage(source, settings)` | Загружает изображение из пути, данных файла или данных изображения. settings может задать linear, mipmaps и dpiscale. |
 | `katsa.graphics.newMesh(...)` | Создаёт меш из вершин (и формата вершин, режима рисования и использования). См. Mesh. |
-| `katsa.graphics.newQuad(x, y, w, h, sw, sh)` | Создаёт quad: область x, y, w, h текстуры размера sw, sh (или текстуры, переданной вместо sw). |
+| `katsa.graphics.newQuad(x, y, w, h, sw, sh)` | Создаёт quad: область x, y, w, h текстуры размером sw, sh (или текстуры, переданной вместо sw). Всё в единицах текстуры, как их возвращает getDimensions (пиксели / DPI-масштаб). |
 | `katsa.graphics.newShader(...)` | Компилирует шейдер из исходника GLSL (код пикселей, код вершин или оба) и возвращает его. Ошибки называют строку с проблемой. |
 | `katsa.graphics.newSpriteBatch(texture, size, usage)` | Создаёт пакет спрайтов для текстуры: много quad за один вызов. size — ожидаемое число quad, usage — подсказка ('dynamic', 'static', 'stream'). |
 | `katsa.graphics.newText(font, text)` | Создаёт текстовый объект, хранящий раскладку строки для шрифта, чтобы её можно было рисовать много раз дёшево. |

@@ -28,6 +28,42 @@ function Module.run(self)
     local world = World.new(self.manager.resources:scope())
     local ui = world:create('World2D', { width = 320, height = 240 })
 
+    -- One curve point holds its value over the whole life, at any time; a bad curve names the
+    -- emitter and the curve.
+    local Sequence = require('source.engine.animation.clips.sequence')
+    local single = { { time = 0.5, value = { 0.6, 0.5, 0.4 } } }
+    local held = world:create('ParticleEmitter3D', {
+        name = 'Chips',
+        rate = 0,
+        lifetimeBindings = { color = single },
+    })
+    local early, late = Sequence.evaluate(single, 0), Sequence.evaluate(single, 1)
+    self:check(
+        held.lifetimeRamp.bindings.color == single
+            and early[1] == 0.6
+            and early[3] == 0.4
+            and late[1] == 0.6
+            and Sequence.evaluate({ { time = 0.3, value = 2 } }, 0.9) == 2,
+        'A one-point curve (time 0.5) holds its value from 0 to 1'
+    )
+    held:destroy()
+    local curve = failure(function()
+        world:create('ParticleEmitter3D', {
+            name = 'Chips',
+            rate = 0,
+            lifetimeBindings = { color = {} },
+        })
+    end)
+    self:check(
+        curve
+            and curve:find(
+                'Cannot create ParticleEmitter3D "Chips": lifetimeBindings.color: A Ramp needs at least one point',
+                1,
+                true
+            ),
+        'An empty lifetime curve names the emitter and the curve: ' .. tostring(curve)
+    )
+
     -- Unknown names.
     local message = failure(function()
         ui:create('Frame', { backgroundColour = { 1, 0, 0 } })

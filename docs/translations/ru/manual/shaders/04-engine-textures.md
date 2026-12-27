@@ -124,6 +124,23 @@ ui:create('Shader2D', {
 
 или разрешите взаимодействие слоёв по умолчанию: `world.shaderLayers:setInteracts('Default2D', 'Default3D', true)`.
 
+Эффект на `World2D` обрабатывает и интерфейс: интерфейс — это собственная картинка `World2D`, а
+слой решает только, входит ли в неё 3D-рендер, а не какие пиксели родителя учитываются. Чтобы
+обработать только 3D (пикселизация, размытие в движении) и оставить HUD чётким, поставьте эффект
+на пустой полноэкранный фрейм под всеми виджетами и читайте картинку под ним:
+
+```lua
+-- fragment
+local layer = ui:create('Frame', {
+    size = { 1, 0, 1, 0 },
+    backgroundTransparency = 1,
+    interactable = false,
+    zIndex = -10,                          -- под всеми виджетами
+}, ui.content)
+ui:create('Shader2D', { shaderPath = 'scene://shaders/retro.glsl', shaderLayer = 'Screen' }, layer)
+-- retro.glsl читает `uniform sampler2D screen : hint_screen_texture;` — это 3D-рендер.
+```
+
 `hint_depth_texture` и `hint_velocity_texture` в `Shader2D` следуют тому же правилу: если слой не
 достаёт до 3D, они читаются как «бесконечно далеко» и «нет движения». Картинка под родителем
 строится только для шейдеров, которые объявляют `hint_screen_texture`.

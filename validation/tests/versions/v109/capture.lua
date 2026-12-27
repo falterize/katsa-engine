@@ -217,6 +217,47 @@ function Module.capture(self)
         pictures[1] and pictures[0.5] and pictures[2] and worst < 0.08,
         ('A capture shows the whole 3D view at any renderDensity (worst cell %.3f)'):format(worst)
     )
+    -- On a high-DPI window (a phone's UI scale of 2) the UI under a Shader2D on the World2D fills the
+    -- capture as it fills the screen: it was drawn at half size into the top-left corner.
+    local Platform = require('source.katsa.platform.sdl2')
+    local uiScale = Platform.getUIScale
+    Platform.getUIScale = function()
+        return 2
+    end
+    local effect = scene._ui:create('Shader2D', {
+        name = 'CaptureEffect',
+        shaderPath = 'validation/tests/fixtures/shaders/identity.glsl',
+    }, scene._ui)
+    local scaled
+    local ran, failure = pcall(function()
+        scene:resize(katsa.graphics.getDimensions())
+        scene:update(1 / 60, 1 / 60)
+        scene:capture({
+            layers = { 'CaptureHud' },
+            camera = false,
+            done = function(image)
+                scaled = image
+            end,
+        })
+        scene:draw()
+    end)
+    Platform.getUIScale = uiScale
+    effect:destroy()
+    scene:resize(katsa.graphics.getDimensions())
+    scene:update(1 / 60, 1 / 60)
+    self:check(
+        ran
+            and scaled
+            and near(pixel(scaled, 0.1, 0.9), 255, 0, 0)
+            and near(pixel(scaled, 0.45, 0.5), 255, 0, 0)
+            and not near(pixel(scaled, 0.75, 0.5), 255, 0, 0),
+        ('A capture at UI scale 2 shows the UI under a Shader2D at full size (%s; %s %s %s)'):format(
+            tostring(failure),
+            scaled and table.concat(pixel(scaled, 0.1, 0.9), ',') or '-',
+            scaled and table.concat(pixel(scaled, 0.45, 0.5), ',') or '-',
+            scaled and table.concat(pixel(scaled, 0.75, 0.5), ',') or '-'
+        )
+    )
     local ok, message = pcall(scene.capture, scene, { layers = { 'NoSuchGroup' }, done = print })
     self:check(
         not ok and tostring(message):find('NoSuchGroup'),

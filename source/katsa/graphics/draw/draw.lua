@@ -9,12 +9,14 @@ local S, stats = State.S, State.stats
 local G = State.G
 local M = {}
 
+-- A quad is in the texture's units (getDimensions: pixels / DPI scale), so it is drawn at its own
+-- size whatever the texture's density.
 local function drawTexture(texture, quad, matrix)
     local dpi = texture._dpi
     if quad then
         local u0, v0 = quad.x / quad.sw, quad.y / quad.sh
         local u1, v1 = (quad.x + quad.w) / quad.sw, (quad.y + quad.h) / quad.sh
-        local w, h = quad.w / dpi, quad.h / dpi
+        local w, h = quad.w, quad.h
         Batch.addQuad(texture, 0, 0, w, 0, 0, h, w, h, u0, v0, u1, v1, matrix)
     else
         local w, h = texture._pw / dpi, texture._ph / dpi
