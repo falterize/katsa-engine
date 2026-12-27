@@ -171,6 +171,52 @@ function Module.capture(self)
             'A capture of the world groups leaves the HUD out'
         )
     end
+    -- The 3D picture is rendered at renderDensity but always fills the capture: a coarse grid of
+    -- average colours is the same at density 0.5, 1 and 2 (it was zoomed in or shrunk).
+    local function grid(image)
+        local cells, columns, rows = {}, 8, 4
+        local cw, ch = image:getWidth() / columns, image:getHeight() / rows
+        for cy = 0, rows - 1 do
+            for cx = 0, columns - 1 do
+                local sum = 0
+                for sy = 0, 3 do
+                    for sx = 0, 3 do
+                        local r, g, b = image:getPixel(
+                            math.floor((cx + (sx + 0.5) / 4) * cw),
+                            math.floor((cy + (sy + 0.5) / 4) * ch)
+                        )
+                        sum = sum + r + g + b
+                    end
+                end
+                cells[#cells + 1] = sum / 48
+            end
+        end
+        return cells
+    end
+    local render = world.environment.render
+    local density = render.renderDensity
+    local pictures = {}
+    for _, value in ipairs({ 1, 0.5, 2 }) do
+        render.renderDensity = value
+        scene:capture({
+            layers = { 'Default', 'Player' },
+            done = function(image)
+                pictures[value] = grid(image)
+            end,
+        })
+        scene:draw()
+    end
+    render.renderDensity = density
+    local worst = 0
+    for _, value in ipairs({ 0.5, 2 }) do
+        for i, cell in ipairs(pictures[value] or {}) do
+            worst = math.max(worst, math.abs(cell - pictures[1][i]))
+        end
+    end
+    self:check(
+        pictures[1] and pictures[0.5] and pictures[2] and worst < 0.08,
+        ('A capture shows the whole 3D view at any renderDensity (worst cell %.3f)'):format(worst)
+    )
     local ok, message = pcall(scene.capture, scene, { layers = { 'NoSuchGroup' }, done = print })
     self:check(
         not ok and tostring(message):find('NoSuchGroup'),

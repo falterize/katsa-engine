@@ -105,7 +105,9 @@ local function drawView(host, view)
     g.clear(clear[1], clear[2], clear[3], 1)
     g.setColor(1, 1, 1, 1)
     if picture then
-        g.draw(picture, 0, 0, 0, w / picture:getPixelWidth(), h / picture:getPixelHeight())
+        -- Draw scales are in the picture's own units (pixels / its density): the 3D picture is
+        -- rendered at renderDensity, so its pixel size is not the window's.
+        g.draw(picture, 0, 0, 0, w / picture:getWidth(), h / picture:getHeight())
     end
     -- The UI paints at the window's density, so its coordinates are scaled to the pixels here.
     g.scale(w / g.getWidth(), h / g.getHeight())

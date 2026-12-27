@@ -58,9 +58,6 @@ Cross-cutting work that unlocks several rows:
 Found by another AI session while building a simple shooter on v109.4. Not reproduced or verified
 yet: check each one first, then fix the engine or the docs (no workarounds in projects).
 
-- **renderDensity 0.5 in the sandbox**: with `renderDensity = 0.5` the sandbox (software GL) draws
-  only a part of the 3D frame, with the UI on top; at 1.0 it is fine, and a real GPU has no such
-  problem. The project uses 1.0 and makes the pixel look with a shader.
 - **Mesh3D `transparency = 1` does not hide pooled meshes**: meshes from pools stay visible; the
   project uses `visible = false`. Not reproduced in v109.4 (`v109/meshTransparency.lua` covers a
   pooled mesh, equal batched meshes and a blended surface); check the shooter's decal pool on the
