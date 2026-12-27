@@ -306,23 +306,29 @@ function GL.load(platform)
         end
     end
     if os.getenv('KATSA_GLPROFILE') == '1' then
-        GL.profile(gl)
+        GL.startProfile(gl, true)
     end
     return gl
 end
 
--- Diagnostic (KATSA_GLPROFILE=1): wraps every GL entry point to total its CPU time per call, so a
--- frame with a low GPU time but a slow draw shows which driver calls block. GL.report is called
--- once per presented frame and logs the heaviest calls every 300 frames.
-local profile = { names = {}, frames = 0 }
+-- Diagnostic: wraps every GL entry point to total its CPU time per call, so a frame with a low GPU
+-- time but a slow draw shows which driver calls block. GL.startProfile installs the wrappers,
+-- GL.stopProfile takes them out and returns the per-frame summary; GL.report counts the presented
+-- frames. KATSA_GLPROFILE=1 keeps it on and logs a summary every 300 frames; the perf log
+-- (source/engine/debug/profile/perfLog.lua) runs it for one window per scene on its own.
+local profile = { names = {}, raw = {}, frames = 0, gl = nil, periodic = false }
 
-function GL.profile(gl)
-    local names = profile.names
-    for name, signature in pairs(GL.signatures) do
+-- `periodic`: log a summary every 300 frames until stopped (KATSA_GLPROFILE=1).
+function GL.startProfile(gl, periodic)
+    if profile.gl then
+        return
+    end
+    profile.gl, profile.frames, profile.periodic = gl, 0, periodic == true
+    for name in pairs(GL.signatures) do
         local raw = gl[name]
         if raw then
             local record = { calls = 0, seconds = 0 }
-            names[name] = record
+            profile.names[name], profile.raw[name] = record, raw
             gl[name] = function(...)
                 local started = katsa.timer.getTime()
                 local result = raw(...)
@@ -334,14 +340,10 @@ function GL.profile(gl)
     end
 end
 
-function GL.report()
-    if next(profile.names) == nil then
-        return
-    end
-    profile.frames = profile.frames + 1
-    if profile.frames < 300 then
-        return
-    end
+-- Per frame since the profile started (or since the last summary): total CPU time in GL calls,
+-- the number of calls, and the `rows` heaviest entry points.
+local function summary(rows)
+    local frames = math.max(profile.frames, 1)
     local list, total, calls = {}, 0, 0
     for name, record in pairs(profile.names) do
         if record.calls > 0 then
@@ -353,25 +355,48 @@ function GL.report()
     table.sort(list, function(a, b)
         return a.seconds > b.seconds
     end)
-    local frames = profile.frames
     profile.frames = 0
     local parts = {}
-    for i = 1, math.min(10, #list) do
+    for i = 1, math.min(rows, #list) do
         parts[#parts + 1] = ('%s %.2f ms (%.0f calls)'):format(
             list[i].name,
             list[i].seconds * 1000 / frames,
             list[i].calls / frames
         )
     end
-    katsa.log.write(
-        'log',
-        ('GL profile per frame: %.1f ms in %.0f calls | %s'):format(
-            total * 1000 / frames,
-            calls / frames,
-            table.concat(parts, ', ')
-        ),
-        'gl'
+    return ('GL calls per frame: %.1f ms in %.0f calls | %s'):format(
+        total * 1000 / frames,
+        calls / frames,
+        table.concat(parts, ', ')
     )
+end
+
+-- Takes the wrappers out; returns the summary of the frames profiled (nil when none ran).
+function GL.stopProfile(rows)
+    local gl = profile.gl
+    if not gl then
+        return nil
+    end
+    local text = profile.frames > 0 and summary(rows or 10) or nil
+    for name, raw in pairs(profile.raw) do
+        gl[name] = raw
+    end
+    profile.gl, profile.names, profile.raw, profile.periodic = nil, {}, {}, false
+    return text
+end
+
+function GL.profiling()
+    return profile.gl ~= nil
+end
+
+function GL.report()
+    if not profile.gl then
+        return
+    end
+    profile.frames = profile.frames + 1
+    if profile.periodic and profile.frames >= 300 then
+        katsa.log.write('log', summary(10), 'gl')
+    end
 end
 
 return GL

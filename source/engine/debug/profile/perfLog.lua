@@ -14,6 +14,7 @@ local SLOW_FRAME = 0.04 -- a window averaging more than 40 ms starts a profile o
 local SLOW_LENGTH = 4
 local SLOW_COOLDOWN = 20
 local PROFILE_ROWS = 14
+local GL_ROWS = 12
 
 -- vmstate letters of LuaJIT's sampling profiler.
 local STATES = {
@@ -122,6 +123,36 @@ function PerfLog:finishProfile()
     end
 end
 
+-- Once per scene, past its loading hitches, every GL call is timed for one window and the heaviest
+-- are logged ("GL calls per frame: ..."): when the draw phase is much longer than the GPU time, the
+-- time is in the driver, and this says in which calls. The wrappers cost a little CPU themselves,
+-- so they run for that window only. `restart`: a new scene drops a window in progress unlogged.
+function PerfLog:timeGL(now, restart)
+    local GL = require('source.katsa.graphics.gl.gl')
+    if restart then
+        if self.glEndsAt then
+            GL.stopProfile()
+        end
+        self.glTimed, self.glEndsAt = false, nil
+        return
+    end
+    if self.glEndsAt then
+        if now >= self.glEndsAt then
+            self.glEndsAt = nil
+            local text = GL.stopProfile(GL_ROWS)
+            if text then
+                katsa.log.write('log', text, 'perf')
+            end
+        end
+    elseif not self.glTimed and now - self.sceneStarted > PROFILE_DELAY and not GL.profiling() then
+        local gl = require('source.katsa.graphics.gl.core').gl
+        if gl then
+            self.glTimed, self.glEndsAt = true, now + WINDOW
+            GL.startProfile(gl)
+        end
+    end
+end
+
 function PerfLog:trackScene(now, averageFrame)
     local scene = require('source.engine.core.loop.runtime').activeScene
     scene = scene and scene()
@@ -130,7 +161,9 @@ function PerfLog:trackScene(now, averageFrame)
         if self.profile then
             self:finishProfile()
         end
+        self:timeGL(now, true)
     end
+    self:timeGL(now, false)
     if self.profile then
         if now >= self.profile.endsAt then
             self:finishProfile()

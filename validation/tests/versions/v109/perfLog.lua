@@ -1,6 +1,7 @@
 -- The Android frame log: it keeps the frame's draw statistics, and it starts no sampling profile
 -- unless asked (stopping one flushes every compiled trace). The perf line splits the draw phase
 -- into the 3D render and the interface, and gives the GPU time (n/a where no timer query exists).
+-- Once per scene it times every GL call for one window and logs the heaviest.
 local PerfLog = require('source.engine.debug.profile.perfLog')
 local Module = {}
 
@@ -46,6 +47,45 @@ function Module.run(self)
             and text:find('draw 9.0 (3d 6.0, ui 3.0)', 1, true) ~= nil
             and text:find('gpu 12.0 ms', 1, true) ~= nil,
         'The perf line splits the draw into 3D and interface and gives the GPU time: ' .. text
+    )
+
+    local GL = require('source.katsa.graphics.gl.gl')
+    local gl = require('source.katsa.graphics.gl.core').gl
+    GL.stopProfile() -- the frame loop's own perf log may be timing a window right now
+    local raw = gl.glGetError
+    GL.startProfile(gl)
+    local wrapped = gl.glGetError ~= raw
+    gl.glGetError()
+    GL.report()
+    local summary = GL.stopProfile(5) or ''
+    self:check(
+        wrapped
+            and gl.glGetError == raw
+            and not GL.profiling()
+            and summary:find('GL calls per frame', 1, true) ~= nil
+            and summary:find('glGetError', 1, true) ~= nil,
+        'GL call timing wraps the entry points, names the calls and takes the wrappers out: '
+            .. summary
+    )
+    local timed = PerfLog.new()
+    timed.sceneStarted = 0
+    timed:timeGL(100, false)
+    local started = GL.profiling()
+    gl.glGetError()
+    GL.report()
+    lines = {}
+    katsa.log.write = function(_, text, tag)
+        if tag == 'perf' then
+            lines[#lines + 1] = text
+        end
+    end
+    timed:timeGL(110, false)
+    katsa.log.write = write
+    timed:timeGL(200, false)
+    self:check(
+        started and not GL.profiling() and lines[1] ~= nil and lines[1]:find('GL calls', 1, true),
+        'The perf log times the GL calls for one window per scene and logs them: '
+            .. tostring(lines[1])
     )
 end
 
