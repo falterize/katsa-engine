@@ -11,6 +11,7 @@ local TextFocus = require('../../ui.widgets.textFocus')
 local ToolKey = require('../../debug.toolKey')
 local Modules = require('./modules')
 local Describe = require('../../core.util.describe')
+local Runtime = require('../../core.loop.runtime')
 
 -- The scene host: it owns the engine resources of a scene (world, renderer, UI, input, audio, clock)
 -- and routes frames and events to the scene's lifecycle and to the installed modules. Scene scripts
@@ -213,10 +214,21 @@ function Host:update(dt, realDt)
     profiler:finish('Scene update', updateStamp)
 end
 
+-- Adds the time since `stamp` to this frame's `key` in Runtime.timings (the perf log splits the
+-- draw phase into the 3D render and the interface with them).
+local function addTiming(key, stamp)
+    local timings = Runtime.timings
+    if timings then
+        timings[key] = (timings[key] or 0) + (katsa.timer.getTime() - stamp) * 1000
+    end
+end
+
 function Host:draw()
     local rendered = self.world.activeCamera ~= nil
     if rendered then
+        local renderStamp = katsa.timer.getTime()
         self.renderer:draw(self.world, self.camera, self.time.elapsed)
+        addTiming('render3D', renderStamp)
         self._ui.backgroundCanvas = self.renderer.canvas
         -- Shader2D scene hints (depth, velocity, layer passes) read the renderer that drew the 3D.
         self._ui.backgroundRenderer = self.renderer
@@ -237,7 +249,9 @@ function Host:draw()
     end
     local profiler = self.manager.profiler
     local uiStamp = profiler:begin() or (self.showStats and katsa.timer.getTime())
+    local interfaceStamp = katsa.timer.getTime()
     self._ui:draw()
+    addTiming('interface', interfaceStamp)
     self._paintRevision = self._ui.revision
     require('source.engine.graphics.debug.orientation').draw(self)
     self:emit('afterUI')

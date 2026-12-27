@@ -284,6 +284,9 @@ GL.optional = {
     glEndQuery = 'void (*)(GLenum)',
     glGetQueryObjectuiv = 'void (*)(GLuint, GLenum, GLuint*)',
     glGetQueryObjectui64v = 'void (*)(GLuint, GLenum, unsigned long long*)',
+    -- GLES 3 has queries but reads 64-bit results only through EXT_disjoint_timer_query (Mali,
+    -- Adreno): the frame's GPU time on a phone.
+    glGetQueryObjectui64vEXT = 'void (*)(GLuint, GLenum, unsigned long long*)',
 }
 
 -- Loads every entry point; returns the table or nil plus the first missing name.

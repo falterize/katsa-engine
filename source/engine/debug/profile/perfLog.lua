@@ -160,6 +160,10 @@ end
 -- perf line.
 function PerfLog:capture()
     self.stats = katsa.graphics.getStats(self.stats)
+    local gpu = self.stats.gpumilliseconds
+    if gpu then
+        self.sum.gpu, self.gpuFrames = (self.sum.gpu or 0) + gpu, (self.gpuFrames or 0) + 1
+    end
 end
 
 -- `timings` is Runtime.timings after the frame; `frameMs` the whole frame including the wait.
@@ -167,7 +171,7 @@ function PerfLog:sample(timings, frameMs)
     local now = katsa.timer.getTime()
     self.started = self.started or now
     self.frames = self.frames + 1
-    for _, key in ipairs({ 'events', 'update', 'draw', 'present', 'sleep' }) do
+    for _, key in ipairs({ 'events', 'update', 'draw', 'render3D', 'interface', 'present', 'sleep' }) do
         self.sum[key] = (self.sum[key] or 0) + timings[key]
     end
     self.worst = math.max(self.worst, frameMs)
@@ -178,11 +182,14 @@ function PerfLog:sample(timings, frameMs)
     local n = self.frames
     self:trackScene(now, (now - self.started) / n)
     local stats = self.stats or {}
+    -- GPU time (an average over the frames measured) comes from timer queries (desktop GL, and GLES with EXT_disjoint_timer_query): a
+    -- draw much longer than it means the CPU side (Lua or the driver) is the limit.
+    local gpu = self.gpuFrames and self.sum.gpu / self.gpuFrames
     katsa.log.write(
         'log',
         (
-            'perf: %.0f fps, frame %.1f ms (worst %.0f) | events %.1f update %.1f draw %.1f present %.1f '
-            .. 'sleep %.1f | drawcalls %s (batched %s) canvas switches %s shader switches %s'
+            'perf: %.0f fps, frame %.1f ms (worst %.0f) | events %.1f update %.1f draw %.1f (3d %.1f, ui %.1f) '
+            .. 'present %.1f sleep %.1f | gpu %s | drawcalls %s (batched %s) canvas switches %s shader switches %s'
         ):format(
             n / (now - self.started),
             (now - self.started) / n * 1000,
@@ -190,8 +197,11 @@ function PerfLog:sample(timings, frameMs)
             self.sum.events / n,
             self.sum.update / n,
             self.sum.draw / n,
+            self.sum.render3D / n,
+            self.sum.interface / n,
             self.sum.present / n,
             self.sum.sleep / n,
+            gpu and ('%.1f ms'):format(gpu) or 'n/a',
             tostring(stats.drawcalls),
             tostring(stats.drawcallsbatched),
             tostring(stats.canvasswitches),
@@ -200,7 +210,7 @@ function PerfLog:sample(timings, frameMs)
         'perf'
     )
     self:logJit()
-    self.frames, self.started, self.sum, self.worst = 0, now, {}, 0
+    self.frames, self.started, self.sum, self.worst, self.gpuFrames = 0, now, {}, 0, nil
 end
 
 return PerfLog

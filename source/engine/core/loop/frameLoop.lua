@@ -25,6 +25,8 @@ function FrameLoop.run()
     local slowReported = -math.huge
     return function()
         local started = katsa.timer.getTime()
+        -- Parts of the draw phase, added by the scene hosts that draw this frame.
+        timings.render3D, timings.interface = 0, 0
         -- Measure at the same boundary each frame. Measuring after event pumping
         -- makes a short event queue look like an FPS spike after a long one.
         Runtime.frameDelta = previousStarted and started - previousStarted or nil

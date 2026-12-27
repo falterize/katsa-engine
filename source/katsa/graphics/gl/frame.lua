@@ -297,18 +297,27 @@ local function readBackbuffer()
 end
 
 -- GPU time per frame with a ring of timer queries: one measures the frame being drawn, finished
--- ones are read a few frames later so reading never stalls the pipeline. Missing on GLES.
-local GPU_TIME_ELAPSED, GPU_AVAILABLE = 0x88BF, 0x8867
+-- ones are read a few frames later so reading never stalls the pipeline. Desktop GL has them in
+-- core; GLES only with EXT_disjoint_timer_query, whose results are dropped when the GPU reports a
+-- disjoint (a frequency change or a context loss made the measurement meaningless).
+local GPU_TIME_ELAPSED, GPU_AVAILABLE, GPU_RESULT, GPU_DISJOINT = 0x88BF, 0x8867, 0x8866, 0x8FBB
 local timer = { queries = nil, head = 1, active = false, pending = {} }
 local RING = 4
 
 local function timerReady()
     if timer.queries == nil then
         timer.queries = false
-        if gl.glGenQueries and gl.glBeginQuery and gl.glEndQuery and gl.glGetQueryObjectui64v then
+        local read = gl.glGetQueryObjectui64v
+        if Core.es then
+            read = Core.extensions
+                and Core.extensions.GL_EXT_disjoint_timer_query
+                and gl.glGetQueryObjectui64vEXT
+            timer.disjoint = ffi.new('GLint[1]')
+        end
+        if read and gl.glGenQueries and gl.glBeginQuery and gl.glEndQuery then
             local ids = ffi.new('GLuint[?]', RING)
             gl.glGenQueries(RING, ids)
-            timer.queries = ids
+            timer.queries, timer.read = ids, read
             timer.available = ffi.new('GLuint[1]')
             timer.nanoseconds = ffi.new('unsigned long long[1]')
         end
@@ -328,13 +337,21 @@ local function gpuTimerBegin()
     if not queries then
         return
     end
-    -- Read every finished query first (oldest results arrive a few frames late).
+    -- Read every finished query first (oldest results arrive a few frames late). A disjoint
+    -- (GLES) spoils every query in flight.
+    local spoiled = false
+    if timer.disjoint then
+        gl.glGetIntegerv(GPU_DISJOINT, timer.disjoint)
+        spoiled = timer.disjoint[0] ~= 0
+    end
     for slot = 0, RING - 1 do
         if timer.pending[slot] then
             gl.glGetQueryObjectuiv(queries[slot], GPU_AVAILABLE, timer.available)
             if timer.available[0] ~= 0 then
-                gl.glGetQueryObjectui64v(queries[slot], 0x8866, timer.nanoseconds)
-                stats.gpuMilliseconds = tonumber(timer.nanoseconds[0]) / 1e6
+                if not spoiled then
+                    timer.read(queries[slot], GPU_RESULT, timer.nanoseconds)
+                    stats.gpuMilliseconds = tonumber(timer.nanoseconds[0]) / 1e6
+                end
                 timer.pending[slot] = nil
             end
         end
