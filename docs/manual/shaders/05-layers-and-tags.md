@@ -73,6 +73,11 @@ world.shaderLayers:setInteracts('Toon', 'Default3D', false)
 world:create('Shader3D', { shaderPath = 'scene://shaders/toon.glsl', shaderLayer = 'Toon' }, hero)
 ```
 
+With the lighting system off, the engine's ambient light and light model are gone from those
+objects. If one of their shaders defines `light()`, it still receives every light and lights the
+surface alone: the toon ramp above, with no ambient under it. Without `light()` the objects are
+drawn flat, in their own colour.
+
 ### Shader2D and the 3D render
 
 A `Shader2D` processes the 3D render only when its layer interacts with `Default3D` or with the

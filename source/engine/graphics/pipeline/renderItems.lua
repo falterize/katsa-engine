@@ -15,6 +15,11 @@ function RenderItems.install(Renderer)
         if shader:hasUniform('lightDetach') then
             shader:send('lightDetach', 1 - influence)
         end
+        -- A shader layer switched the engine lighting off, and the shaders' light() replaces it:
+        -- no ambient term (light() already replaces the light model).
+        if shader:hasUniform('systemLightingOff') then
+            shader:send('systemLightingOff', Lighting.systemOff(o))
+        end
     end
 
     -- Cull mode of a draw: a material's render_mode wins over the object's doubleSided.

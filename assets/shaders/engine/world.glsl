@@ -115,6 +115,10 @@ uniform float lightDetach;
 uniform vec4 tint;
 uniform float alphaCutoff;
 uniform vec3 ambient;
+#ifdef KATSA_USER_LIGHT
+// True when a shader layer turned the engine lighting off: light() alone lights the surface.
+uniform bool systemLightingOff;
+#endif
 #include "./chunks/shadowSampling.glsl"
 #include "./chunks/surface.glsl"
 #include "./chunks/lighting.glsl"
@@ -220,6 +224,11 @@ vec4 effect(vec4 color, Image textureImage, vec2 uv, vec2 screenPosition) {
     float shadowWeight = 1.0
         - smoothstep(max(0.0, shadowDistance - fadeWidth), shadowDistance, cameraDistance);
     diffuseLight = unlit ? vec3(1.0) : ambient * maps.occlusion;
+#ifdef KATSA_USER_LIGHT
+    if (systemLightingOff && !unlit) {
+        diffuseLight = vec3(0.0);
+    }
+#endif
     specularLight = vec3(0.0);
     debugVisibility = 2.0;
     uint lightMask = 0u;
