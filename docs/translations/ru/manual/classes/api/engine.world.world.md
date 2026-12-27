@@ -163,7 +163,7 @@ NO COMMENT
 
 ## `resolveLayerGroup`
 
-Source: source/engine/world/rendering/layerGroups.lua:29
+Source: source/engine/world/rendering/layerGroups.lua:32
 
     function World3D:resolveLayerGroup(node)
 

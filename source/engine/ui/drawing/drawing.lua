@@ -265,6 +265,22 @@ function Drawing.install(UI)
         then
             return
         end
+        -- Shader2D layer groups (ui/drawing/compositor.lua): while a host's effects run, each
+        -- paint pass draws only the nodes of its stage; earlier stages are walked through without
+        -- painting (their clips and corners still apply) and later ones are left for their pass.
+        local filters, stages, quiet = self._paintFilters, nil, false
+        if filters then
+            for i = 1, #filters do
+                local filter = filters[i]
+                local stage = math.max(filter.inherited, filter.stageOf(n))
+                if stage > filter.pass then
+                    return
+                end
+                quiet = quiet or stage < filter.pass
+                stages = stages or {}
+                stages[i] = stage
+            end
+        end
         -- A clipped subtree with an empty intersection cannot contribute any pixels.
         -- Unclipped descendants may extend beyond their parent and stay drawable.
         -- A scrollable node's frame and children both sit inside its outer clip.
@@ -291,7 +307,8 @@ function Drawing.install(UI)
             return
         end
         if
-            n:isA('CanvasGroup')
+            not quiet
+            and n:isA('CanvasGroup')
             and not n._drawingGroup
             and ((n.transparency or 0) > 0 or n:isTinted())
         then
@@ -299,7 +316,7 @@ function Drawing.install(UI)
             return
         end
         -- A node some Shader2D effects act on is drawn into a picture of its own first.
-        local effects = self._hostEffects and self._hostEffects[n]
+        local effects = not quiet and self._hostEffects and self._hostEffects[n]
         if effects and not n._hosting then
             require('source.engine.ui.drawing.compositor').host(self, n, effects)
             return
@@ -343,15 +360,18 @@ function Drawing.install(UI)
         if n._rounded then
             enterCorner(self, n)
         end
-        if n.material then
+        local material = not quiet and n.material
+        if material then
             g.push('all')
             if UI.isWorking(n) or n._materialTime == nil then
                 n._materialTime = self.time
             end
-            n.material:bind(n._materialTime or self.time)
-            g.setShader(n.material.shader)
+            material:bind(n._materialTime or self.time)
+            g.setShader(material.shader)
         end
-        n:drawSelf(self)
+        if not quiet then
+            n:drawSelf(self)
+        end
         if clipped and n.scrollable then
             -- Children use the inset window; `enterClip` above used the outer frame clip.
             g.push('all')
@@ -366,8 +386,20 @@ function Drawing.install(UI)
         if unmasked then
             liftCorner(self, n)
         end
+        local inherited
+        if stages then
+            inherited = {}
+            for i, filter in ipairs(filters) do
+                inherited[i], filter.inherited = filter.inherited, stages[i]
+            end
+        end
         for _, child in ipairs(require('source.engine.ui.layout.order').get(n.children)) do
             self:drawNode(child, x, y)
+        end
+        if inherited then
+            for i, filter in ipairs(filters) do
+                filter.inherited = inherited[i]
+            end
         end
         if unmasked then
             restoreCorner(self, n)
@@ -375,11 +407,13 @@ function Drawing.install(UI)
         if clipped and n.scrollable then
             g.pop()
         end
-        if n.drawScrollBar then
-            n:drawScrollBar(self)
+        if not quiet then
+            if n.drawScrollBar then
+                n:drawScrollBar(self)
+            end
+            require('source.engine.ui.drawing.modifiers').drawBorders(n)
         end
-        require('source.engine.ui.drawing.modifiers').drawBorders(n)
-        if n.material then
+        if material then
             g.pop()
         end
         if n._rounded then

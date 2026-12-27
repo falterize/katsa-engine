@@ -8,6 +8,7 @@ local CameraUniforms = require('../../graphics.shaders.cameraUniforms')
 local SceneTextures = require('../../graphics.pipeline.sceneTextures')
 local Velocity = require('../../graphics.pipeline.velocity')
 local LayerPass = require('../../graphics.pipeline.layerPass')
+local Prepass = require('../../graphics.pipeline.depthPrepass')
 local Regions = require('../input.regions')
 local State = require('../../graphics.state')
 local EffectHistory = require('./effectHistory')
@@ -100,12 +101,20 @@ function Compositor.isTagRoot(effect, target)
         and not (target.parent and Tags.applies(effect, target.parent))
 end
 
-local function canvas(ui, key, w, h, density)
+local function canvas(ui, key, w, h, density, msaa)
     density = density or katsa.graphics.getDPIScale()
+    msaa = msaa or 0
     if not ui._compositorCleanup then
         ui._compositorCleanup = true
         ui:onDestroy(function()
-            for _, name in ipairs({ '_sceneCanvas', '_postSnapshot', '_postUnder', '_adjustShader' }) do
+            for _, name in ipairs({
+                '_sceneCanvas',
+                '_postSnapshot',
+                '_postUnder',
+                '_adjustShader',
+                '_skipCoverage',
+                '_restoreShader',
+            }) do
                 if ui[name] then
                     ui.resources:releaseOwned(ui[name])
                     ui[name] = nil
@@ -115,15 +124,26 @@ local function canvas(ui, key, w, h, density)
                 ui.resources:releaseOwned(pooled)
             end
             ui._hostCanvases = nil
+            for _, mask in pairs(ui._skipMasks or {}) do
+                ui.resources:releaseOwned(mask)
+            end
+            ui._skipMasks = nil
         end)
     end
-    local old = ui[key]
-    if not old or old:getWidth() ~= w or old:getHeight() ~= h or old:getDPIScale() ~= density then
+    local store = type(key) == 'number' and ui._skipMasks or ui
+    local old = store[key]
+    if
+        not old
+        or old:getWidth() ~= w
+        or old:getHeight() ~= h
+        or old:getDPIScale() ~= density
+        or math.max(old:getMSAA(), 1) ~= math.max(msaa, 1)
+    then
         if old then
             ui.resources:releaseOwned(old)
         end
-        old = ui.resources:own(katsa.graphics.newCanvas(w, h, { dpiscale = density }))
-        ui[key] = old
+        old = ui.resources:own(katsa.graphics.newCanvas(w, h, { dpiscale = density, msaa = msaa }))
+        store[key] = old
     end
     return old
 end
@@ -154,6 +174,13 @@ local function reset()
     g.setMeshCullMode('none')
     g.setColor(1, 1, 1, 1)
     g.setBlendMode('alpha', 'premultiplied')
+end
+
+-- The state the interface is painted in: as reset(), with straight-alpha blending (fonts and
+-- images are not premultiplied). Every paint pass of the World2D starts from it.
+local function interfaceState()
+    reset()
+    katsa.graphics.setBlendMode('alpha', 'alphamultiply')
 end
 
 -- The plane's Adjustments (World2D Environment), or nil while they are off.
@@ -267,6 +294,63 @@ local function layerWorld(ui)
     return ui._sceneWorld or ui.owner and ui.owner._world
 end
 
+-- Layer groups of Shader2D effects. An effect acts on the interface nodes whose layer group
+-- interacts with its own `layerGroup` (as a camera sees); a node it skips is left out of its
+-- picture and painted over its result. With several effects on one parent a node waits for the last
+-- effect that skips it (a group covers the node's descendants). The stage of a node is that
+-- effect's index, 0 when every effect takes it; each pass paints one stage (ui/drawing/drawing.lua).
+-- Returns nil when every effect takes every group, so the common case draws as before.
+local function stageFilter(ui, effects)
+    local world = layerWorld(ui)
+    local registry = world and world.layerGroups
+    if not registry then
+        return nil
+    end
+    local groups, skipping = {}, false
+    for i, effect in ipairs(effects) do
+        local own = registry:canonical(effect.layerGroup or 'Default')
+        groups[i] = own
+        for _, name in ipairs(registry.names) do
+            if not registry:interacts(own, name) then
+                skipping = true
+            end
+        end
+    end
+    if not skipping then
+        return nil
+    end
+    return {
+        pass = 0,
+        inherited = 0,
+        stageOf = function(node)
+            local group = node.layerGroup
+            if not group then
+                return 0
+            end
+            for i = #groups, 1, -1 do
+                if not registry:interacts(groups[i], group) then
+                    return i
+                end
+            end
+            return 0
+        end,
+    }
+end
+
+local function pushFilter(ui, filter)
+    local list = ui._paintFilters or {}
+    ui._paintFilters = list
+    list[#list + 1] = filter
+end
+
+local function popFilter(ui)
+    local list = ui._paintFilters
+    list[#list] = nil
+    if not list[1] then
+        ui._paintFilters = nil
+    end
+end
+
 -- Whether the effect's shader layer reaches the 3D render under the interface.
 local function reaches3D(ui, effect)
     local world = layerWorld(ui)
@@ -274,6 +358,107 @@ local function reaches3D(ui, effect)
         and world.shaderLayers ~= nil
         and world.shaderLayers:affects3D(effect.shaderLayer, world.shaderNodes)
         and ui._sceneBackground ~= nil
+end
+
+-- 3D objects that effects on the World2D skip. An effect whose shader layer reaches the 3D render
+-- processes that frame as one picture; the visible opaque objects whose layer group (or an
+-- ancestor's) its own does not reach are put back from the unprocessed frame after it. As with
+-- interface nodes, an object waits for the last effect that skips it: it is put back after every
+-- effect up to that one, and the effects after it process it. The pixels come from a mask of those
+-- objects drawn again against the frame's own depth (Prepass.drawVisible): no second render, and
+-- nothing at all while no effect skips a group or no skipped object is on screen.
+-- Returns { [i] = mask after effect i } or nil.
+local function skipped3D(ui, effects)
+    local renderer = ui.backgroundRenderer
+    local world = renderer and renderer.camera and renderer.world
+    local registry = world and world.layerGroups
+    if not (registry and renderer.depth and renderer.opaque and ui._sceneBackground) then
+        return nil
+    end
+    local skipping, touches, any = {}, {}, false
+    for i, effect in ipairs(effects) do
+        local reaches = reaches3D(ui, effect)
+        -- After an effect that reaches the 3D render the scene picture holds it, so every later
+        -- effect processes it too.
+        touches[i] = reaches or touches[i - 1] or false
+        if reaches then
+            local own = registry:canonical(effect.layerGroup or 'Default')
+            for _, name in ipairs(registry.names) do
+                if not registry:interacts(own, name) then
+                    skipping[i], any = true, true
+                    break
+                end
+            end
+        end
+    end
+    if not any then
+        return nil
+    end
+    local lists, last = {}, 0
+    for _, object in ipairs(renderer.opaque) do
+        for i = #effects, 1, -1 do
+            if skipping[i] and not ShaderNode.reaches(world, effects[i], object) then
+                local list = lists[i] or {}
+                lists[i] = list
+                list[#list + 1] = object
+                last = math.max(last, i)
+                break
+            end
+        end
+    end
+    if last == 0 then
+        return nil
+    end
+    -- After effect i: the objects of its own list and of every later one. The lists only grow
+    -- towards the first effect, so a mask is drawn again only where a list adds objects.
+    ui._skipMasks = ui._skipMasks or {}
+    local w, h = renderer.canvas:getDimensions()
+    local masks, objects, current, count = {}, {}, nil, 0
+    for i = last, 1, -1 do
+        for _, object in ipairs(lists[i] or {}) do
+            objects[#objects + 1] = object
+            current = nil
+        end
+        if touches[i] then
+            if not current then
+                count = count + 1
+                current = canvas(
+                    ui,
+                    count,
+                    w,
+                    h,
+                    renderer.canvas:getDPIScale(),
+                    renderer.canvas:getMSAA()
+                )
+                Prepass.drawVisible(renderer, current, objects)
+            end
+            masks[i] = current
+        end
+    end
+    return masks
+end
+
+-- Puts the skipped 3D objects back over the scene canvas after a root effect: `mask` says where
+-- they are visible, `coverage` holds the interface painted over the 3D frame so far.
+local function restore3D(ui, mask, coverage)
+    local g = katsa.graphics
+    if not ui._restoreShader then
+        ui._restoreShader =
+            ui.resources:own((Programs.compile('assets/shaders/engine/post/restore3D.glsl')))
+    end
+    local shader = ui._restoreShader
+    shader:send('background', ui._sceneBackground)
+    shader:send('mask', mask)
+    g.push('all')
+    g.origin()
+    g.setScissor()
+    g.setStencilTest()
+    g.setShader(shader)
+    g.setColor(1, 1, 1, 1)
+    g.setBlendMode('alpha', 'premultiplied')
+    g.draw(coverage)
+    g.flushBatch()
+    g.pop()
 end
 
 -- Draws `entry.canvas` (pixels mapped to the scene canvas by a, bx, by) into the current canvas,
@@ -558,6 +743,10 @@ function Compositor.host(ui, node, effects)
     ui._under[depth] = outer
     local current = { canvas = picture, a = outer.a, bx = outer.bx, by = outer.by }
     ui._current = current
+    local filter = stageFilter(ui, effects)
+    if filter then
+        pushFilter(ui, filter)
+    end
     node._hosting = true
     ui:drawNode(node)
     node._hosting = nil
@@ -576,6 +765,23 @@ function Compositor.host(ui, node, effects)
         if run(ui, frame, effect, node, picture, rect, false, i == #effects and target or nil) then
             laid = i == #effects and effect._postHistoryUniform == nil
         end
+        -- The nodes this effect is the last to skip go over its result, so the effects after it
+        -- process them. After the last effect they go over the target, below.
+        if filter and i < #effects then
+            filter.pass = i
+            g.push('all')
+            g.setCanvas({ picture, stencil = true })
+            g.setStencilTest()
+            ui._stencilLevel, ui._stencilStack = 0, {}
+            ui._current = current
+            node._hosting = true
+            ui:drawNode(node)
+            node._hosting = nil
+            ui._stencilLevel, ui._stencilStack = level, stack
+            g.flushBatch()
+            g.pop()
+            State.restoreUIStencil(ui)
+        end
     end
     ui._current = outer
     ui._under[depth] = nil
@@ -588,6 +794,13 @@ function Compositor.host(ui, node, effects)
         g.draw(picture)
         g.flushBatch()
         g.pop()
+    end
+    if filter then
+        filter.pass = #effects
+        node._hosting = true
+        ui:drawNode(node)
+        node._hosting = nil
+        popFilter(ui)
     end
 end
 
@@ -685,17 +898,22 @@ function Compositor.draw(ui, draw)
         canvas(ui, '_sceneCanvas', w, h, target and target:getDPIScale() or g.getDPIScale())
     g.push('all')
     g.setCanvas({ scene, stencil = true })
-    reset()
     g.clear(0, 0, 0, 0, 0)
     -- The scene canvas holds the interface (and the 2D world) only. The 3D render underneath (the
     -- target, or the UI background) joins the pictures of effects whose layer reaches Default3D.
-    g.setBlendMode('alpha', 'alphamultiply')
+    interfaceState()
     ui._compositing = true
     ui._sceneColor = scene
     ui._sceneBackground = target or ui.backgroundCanvas
     ui._current = { canvas = scene, a = 1, bx = 0, by = 0 }
     ui._under = {}
     ui._hostEffects = frame.hosts
+    -- Effects on the World2D skip the interface nodes of the groups they do not reach: those are
+    -- painted after them (stageFilter).
+    local rootFilter = frame.hosts[ui.owner or ui] and stageFilter(ui, frame.hosts[ui.owner or ui])
+    if rootFilter then
+        pushFilter(ui, rootFilter)
+    end
     draw(ui)
     -- Effects on the World2D itself process the whole screen.
     local rootEffects = frame.hosts[ui.owner or ui]
@@ -706,10 +924,55 @@ function Compositor.draw(ui, draw)
         g.translate(ui.offsetX, ui.offsetY)
         g.scale(ui.scale)
         local rect = { 0, 0, w, h }
-        for _, effect in ipairs(rootEffects) do
-            run(ui, frame, effect, ui.owner or ui, scene, rect, true, nil)
+        local masks = skipped3D(ui, rootEffects)
+        local coverage
+        if masks then
+            -- The interface over the 3D frame before the effects run: where it covers a skipped
+            -- object, its processed colour stays.
+            coverage = canvas(ui, '_skipCoverage', w, h, scene:getDPIScale())
+            g.push('all')
+            g.setCanvas(coverage)
+            g.origin()
+            g.setScissor()
+            g.setStencilTest()
+            g.setShader()
+            g.setColor(1, 1, 1, 1)
+            g.setBlendMode('replace', 'premultiplied')
+            g.draw(scene)
+            g.flushBatch()
+            g.pop()
+        end
+        for i, effect in ipairs(rootEffects) do
+            if
+                run(ui, frame, effect, ui.owner or ui, scene, rect, true, nil)
+                and masks
+                and masks[i]
+            then
+                restore3D(ui, masks[i], coverage)
+            end
+            -- The interface nodes this effect is the last to skip, over its result (and over the
+            -- 3D objects put back after a later effect).
+            if rootFilter then
+                rootFilter.pass = i
+                g.push('all')
+                interfaceState()
+                draw(ui)
+                g.flushBatch()
+                g.pop()
+                if coverage and i < #rootEffects then
+                    g.push('all')
+                    g.setCanvas({ coverage, stencil = true })
+                    interfaceState()
+                    draw(ui)
+                    g.flushBatch()
+                    g.pop()
+                end
+            end
         end
         g.pop()
+    end
+    if rootFilter then
+        popFilter(ui)
     end
     ui._compositing = false
     ui._sceneColor, ui._sceneBackground = nil, nil

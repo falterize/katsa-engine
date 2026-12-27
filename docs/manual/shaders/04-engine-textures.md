@@ -124,21 +124,8 @@ ui:create('Shader2D', {
 or let the default layers interact: `world.shaderLayers:setInteracts('Default2D', 'Default3D', true)`.
 
 An effect on the `World2D` processes the interface too: the interface is the `World2D`'s own
-picture, and a layer only decides whether the 3D render joins it, not which pixels of the parent
-count. For a pass over the 3D view alone (pixelation, motion blur) that leaves the HUD sharp, give
-the effect an empty full-screen frame under every widget and read the picture under it:
-
-```lua
--- fragment
-local layer = ui:create('Frame', {
-    size = { 1, 0, 1, 0 },
-    backgroundTransparency = 1,
-    interactable = false,
-    zIndex = -10,                          -- below every widget
-}, ui.content)
-ui:create('Shader2D', { shaderPath = 'scene://shaders/retro.glsl', shaderLayer = 'Screen' }, layer)
--- retro.glsl samples `uniform sampler2D screen : hint_screen_texture;`, which is the 3D render.
-```
+picture. To keep the HUD sharp, give the effect a layer group that does not reach the HUD's
+([Layer groups](05-layers-and-tags.md#layer-groups)).
 
 `hint_depth_texture` and `hint_velocity_texture` in a `Shader2D` follow the same rule: when the
 layer does not reach 3D they read as "infinitely far" and "no motion". The picture under the

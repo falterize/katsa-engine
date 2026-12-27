@@ -155,6 +155,7 @@ Base class and inherited properties: [UINode](ui.md#uinode) → [Node](core.md#n
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
+| `layerGroup` | string | `Default` | `Default`, `Player`, `SceneCamera` | Layer group of the effect: interface nodes and (for an effect on the World2D that reaches the 3D render) 3D objects whose group does not interact with it keep their unprocessed pixels. |
 | `shaderLayer` | string | `Default2D` | `Default2D`, `Default3D` | Shader layer: priority and interactions (and whether the 3D render is processed too). |
 | `shaderPath` | string | `''` | — | Path of the shader file. |
 | `transparency` | number | `0` | 0…1 | How much of what the shader is given shows through its result (0 = only the shader, 1 = as if it were not there: it does not run). |

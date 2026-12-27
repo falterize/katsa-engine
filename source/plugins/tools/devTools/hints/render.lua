@@ -115,7 +115,10 @@ return {
     Shader3D = {
         animated = 'Updates the shader every frame.',
         boundsMode = 'How the render bounds of the shader are computed.',
-        shaderLayer = 'Layer the shader is applied to.',
+        shaderLayer = 'Shader layer: priority and interactions with the other shaders and the '
+            .. 'engine systems (lighting, shadows, fog) on the same objects.',
+        layerGroup = 'Layer group of the shader: it acts on the objects (in its scope) whose '
+            .. "group, or an ancestor's, interacts with this one, as a camera sees.",
         shaderPath = 'Path of the shader file.',
         uniforms = 'Values passed to the shader uniforms by name.',
         zIndex = 'Order among the shaders on the same node; larger runs later.',

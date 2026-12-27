@@ -6,6 +6,7 @@ Which shader acts on what, in which order, and which one wins.
 
 - the scope of a `Shader3D` and a `Shader2D`,
 - shader layers: priority and the interaction matrix,
+- layer groups: which nodes a shader skips,
 - tags that bind a shader to nodes anywhere in the tree.
 
 ## Scope
@@ -86,6 +87,81 @@ drawn flat, in their own colour.
 A `Shader2D` processes the 3D render only when its layer interacts with `Default3D` or with the
 layer of an enabled `Shader3D`; otherwise it works on the interface alone and leaves the 3D render
 untouched. [Screen, depth and other engine textures](04-engine-textures.md) shows both cases.
+
+## Layer groups
+
+Inside its scope a shader acts only on the nodes whose **layer group** reaches it: like a camera, a
+shader has a `layerGroup` and acts on the nodes whose group interacts with it in
+`world.layerGroups` (the matrix cameras and shadows use). Every group interacts with every other at
+start, so a shader in the `Default` group acts on everything in its scope.
+
+A group covers the node's descendants: a model in a skipped group is skipped with all its parts.
+
+**3D: a PSX snap on the whole world that the monster keeps away from.** The shader is the material
+of each object it acts on, so a skipped object is simply drawn with its own material:
+
+```lua
+-- fragment
+local groups = world.layerGroups
+groups:add('Psx')
+groups:add('Monster')
+groups:set('Psx', 'Monster', false)            -- the shader does not reach the monsters
+
+monster.layerGroup = 'Monster'                 -- the model: every mesh inside it is skipped
+world:create('Shader3D', { shaderPath = 'scene://shaders/psx.glsl', layerGroup = 'Psx' })
+```
+
+**2D: a screen effect that leaves the HUD sharp.** Interface nodes the effect does not reach are left
+out of its picture and drawn over its result, with their clips and corners:
+
+```lua
+-- fragment
+local groups = world.layerGroups
+groups:add('HUD')
+groups:add('ScreenFx')
+groups:set('ScreenFx', 'HUD', false)
+
+hud.layerGroup = 'HUD'                         -- the HUD frame and everything in it
+world.shaderLayers:add('Screen', 10)           -- the shader layer reaches the 3D render
+ui:create('Shader2D', {
+    shaderPath = 'scene://shaders/retro.glsl',
+    shaderLayer = 'Screen',
+    layerGroup = 'ScreenFx',
+}, ui)
+```
+
+The camera still shows the HUD: its group interacts with `HUD`. With several effects on one parent,
+a node waits for the last effect that skips it, and the effects after that one process it.
+
+**A screen effect over the 3D render that leaves the monsters out.** An effect on the `World2D`
+whose shader layer reaches the 3D render skips the 3D objects of the groups it does not reach too:
+they keep their pixels of the unprocessed frame, and whatever stands in front of them, a wall or the
+interface, is processed with the rest.
+
+```lua
+-- fragment
+groups:add('Monster')
+groups:set('ScreenFx', 'Monster', false)
+monster.layerGroup = 'Monster'                 -- the model and every part of it
+```
+
+The engine draws the skipped objects that are on screen once more, depth-tested against the
+finished frame, into a mask of the frame's size and MSAA, so the edges are as smooth as the frame's.
+There is no second render of the scene, and no cost at all while no effect skips a group or no
+skipped object is on screen. The mask takes opaque objects; transparent ones and particles are
+processed with the scene. A `Shader2D` on another parent takes the 3D render through
+`hint_screen_texture` only and skips interface nodes.
+
+For a look that belongs to the objects (a PSX vertex snap, a toon ramp), a `Shader3D` with a layer
+group is still the right tool: it is their material.
+
+### Three kinds of groups
+
+| Matrix | Decides | Set on |
+| --- | --- | --- |
+| `world.layerGroups` | what a camera, a light's shadows and a shader reach | `layerGroup`, `shadowGroup` |
+| `physics.collisionGroups` | which bodies collide | `collisionGroup` |
+| `world.shaderLayers` | how shaders combine, and whether they replace engine systems | `shaderLayer` |
 
 ## Tags
 

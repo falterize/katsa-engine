@@ -7,11 +7,16 @@ local bit = require('bit')
 local Groups = {}
 Groups.__index = Groups
 
-function Groups.new(onChanged)
-    local self = setmetatable(
-        { names = {}, bits = {}, masks = {}, revision = 0, onChanged = onChanged },
-        Groups
-    )
+-- `kind` names the groups in error messages ('collision' by default, 'layer' for layer groups).
+function Groups.new(onChanged, kind)
+    local self = setmetatable({
+        names = {},
+        bits = {},
+        masks = {},
+        revision = 0,
+        onChanged = onChanged,
+        kind = kind or 'collision',
+    }, Groups)
     self:add('Default')
     return self
 end
@@ -38,7 +43,8 @@ function Groups:add(name)
     end
     if not (#self.names < 30) then
         error(
-            ('Cannot add the collision group %s: there are already 30, the most a world holds'):format(
+            ('Cannot add the %s group %s: there are already 30, the most a world holds'):format(
+                self.kind,
                 Describe.value(name)
             )
         )
@@ -69,7 +75,8 @@ local function known(self, name)
             names[#names + 1] = v
         end
         error(
-            ('Unknown collision group %s (the groups are %s)'):format(
+            ('Unknown %s group %s (the groups are %s)'):format(
+                self.kind,
                 Describe.value(name),
                 table.concat(names, ', ')
             ),
@@ -101,11 +108,12 @@ end
 
 function Groups:rename(old, name)
     old = self:canonical(old)
-    assert(old ~= 'Default', 'The Default collision group cannot be renamed')
+    assert(old ~= 'Default', 'The Default ' .. self.kind .. ' group cannot be renamed')
     known(self, old)
     if not (type(name) == 'string' and name:match('%S') and not name:find('[\r\n]')) then
         error(
-            ('A collision group name must be a nonblank one-line string, got %s'):format(
+            ('A %s group name must be a nonblank one-line string, got %s'):format(
+                self.kind,
                 Describe.value(name)
             )
         )
@@ -127,7 +135,7 @@ end
 
 function Groups:remove(name)
     name = self:canonical(name)
-    assert(name ~= 'Default', 'The Default collision group cannot be removed')
+    assert(name ~= 'Default', 'The Default ' .. self.kind .. ' group cannot be removed')
     known(self, name)
     self.bits[name], self.masks[name] = nil, nil
     for i, v in ipairs(self.names) do

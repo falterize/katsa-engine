@@ -150,7 +150,8 @@ Base class and inherited properties: [Folder](core.md#folder) → [Node](core.md
 | `enabled` | boolean | `true` | — | Off: the shader is not applied. |
 | `animated` | boolean | `false` | — | Updates the shader every frame. |
 | `boundsMode` | string | `Conservative` | `Conservative`, `Padding` | How the render bounds of the shader are computed. |
-| `shaderLayer` | string | `Default3D` | `Default2D`, `Default3D` | Layer the shader is applied to. |
+| `layerGroup` | string | `Default` | `Default`, `Player`, `SceneCamera` | Layer group of the shader: it acts on the objects (in its scope) whose group, or an ancestor's, interacts with this one, as a camera sees. |
+| `shaderLayer` | string | `Default3D` | `Default2D`, `Default3D` | Shader layer: priority and interactions with the other shaders and the engine systems (lighting, shadows, fog) on the same objects. |
 | `shaderPath` | string | `''` | — | Path of the shader file. |
 | `shadowBoundsPadding` | number | `0` | 0… | Extra space added around the shadow bounds. *Shown when `boundsMode` = `Padding`.* |
 | `transparency` | number | `0` | 0…1 | How much of what the shader is given shows through its result (0 = only the shader, 1 = as if it were not there: it does not run). |

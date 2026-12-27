@@ -90,7 +90,7 @@ function Resolver.resolve(world, object)
             if Tags.has(shader) then
                 -- A tagged shader acts on the nodes that carry its tag (and their descendants,
                 -- within the tag's depth), wherever they are.
-                if Tags.applies(shader, object) then
+                if Tags.applies(shader, object) and ShaderNode.reaches(world, shader, object) then
                     nodes[#nodes + 1] = shader
                 end
                 ancestor = nil
@@ -104,7 +104,10 @@ function Resolver.resolve(world, object)
                     break
                 end
                 if ancestor == shader.parent then
-                    nodes[#nodes + 1] = shader
+                    -- The layer groups of the object and its ancestors inside the shader's scope.
+                    if ShaderNode.reaches(world, shader, object, shader.parent) then
+                        nodes[#nodes + 1] = shader
+                    end
                     break
                 end
                 if ancestor:isA('World3D') then

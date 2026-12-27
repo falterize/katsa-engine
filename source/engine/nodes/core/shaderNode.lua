@@ -13,6 +13,7 @@ function ShaderNode.properties(own)
         { 'shaderPath', type = 'string' },
         { 'transparency', type = 'number', min = 0, max = 1 },
         { 'shaderLayer', type = 'string', options = GroupOptions.shader },
+        { 'layerGroup', type = 'string', options = GroupOptions.layer },
         { 'zIndex', type = 'number', min = -100000, max = 100000, integer = true },
         { 'uniforms', type = 'table', kind = 'bindings' },
     }
@@ -32,6 +33,27 @@ function ShaderNode.initialize(node, layer)
     end
     node.zIndex = node.zIndex or 0
     node.uniforms = node.uniforms or {}
+    node.layerGroup = node.layerGroup or 'Default'
+end
+
+-- Whether the shader acts on `node`, by layer groups: as a camera sees, the shader acts on the
+-- nodes whose group interacts with its own `layerGroup` (world.layerGroups). `node` and its
+-- ancestors are checked up to `stop` (excluded; nil checks every ancestor), so a group on a model
+-- covers all its parts. Every group interacts with every other at start: no node is skipped.
+function ShaderNode.reaches(world, shader, node, stop)
+    local registry = world and world.layerGroups
+    if not registry then
+        return true
+    end
+    local own = registry:canonical(shader.layerGroup or 'Default')
+    while node and node ~= stop do
+        local group = node.layerGroup
+        if group and not registry:interacts(own, registry:canonical(group)) then
+            return false
+        end
+        node = node.parent
+    end
+    return true
 end
 
 -- Whether the shader takes part in rendering: enabled, with a file, and not fully transparent.

@@ -14,13 +14,16 @@ function LayerGroups.install(World3D)
                         if registry.renamed and node[key] == registry.renamed[1] then
                             node[key] = registry.renamed[2]
                         end
-                        if node[key] and not registry.bits[node[key]] then
+                        -- Only the nodes of a removed group fall back to Default. A group the
+                        -- matrix does not know yet is kept: a scene may name it before adding
+                        -- it, and drawing reports it if it is never added.
+                        if registry.removed and node[key] == registry.removed then
                             node[key] = 'Default'
                         end
                     end
                 end
             end
-        end)
+        end, 'layer')
         self.layerGroups:add('Player')
         self.layerGroups:add('SceneCamera')
         self.layerGroups:set('SceneCamera', 'Player', false)
@@ -34,7 +37,17 @@ function LayerGroups.install(World3D)
                 or 'Default'
         end
         local group = registry:canonical(node.layerGroup)
-        assert(registry.bits[group], 'Unknown layer group: ' .. tostring(group))
+        if not registry.bits[group] then
+            error(
+                ('Unknown layer group "%s" on %s "%s": add it with world.layerGroups:add (the groups are %s)'):format(
+                    tostring(group),
+                    tostring(node.className),
+                    tostring(node.name),
+                    table.concat(registry.names, ', ')
+                ),
+                0
+            )
+        end
         if
             node._groupRevision ~= registry.revision
             or node._resolvedGroup ~= group

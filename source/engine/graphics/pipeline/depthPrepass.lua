@@ -191,6 +191,45 @@ function Prepass.renderSceneDepth(renderer)
     return depth
 end
 
+-- Paints `objects` (opaque objects this renderer drew in its last frame) white into `mask`, tested
+-- against that frame's own depth: white where one of them is the visible surface, so whatever stands
+-- in front of them hides them. `mask` matches the renderer's colour canvas (size, density, MSAA,
+-- so its edges are smoothed like the frame's). One draw per object: these are the few objects a
+-- screen effect leaves out (ui/drawing/compositor.lua).
+function Prepass.drawVisible(renderer, mask, objects)
+    local g = katsa.graphics
+    local shader = renderer.visibleMaskShader
+    if not shader then
+        shader = renderer.resources:own(
+            (
+                require('source.engine.graphics.shaders.programs').compile(
+                    'assets/shaders/engine/visibleMask.glsl'
+                )
+            )
+        )
+        renderer.visibleMaskShader = shader
+    end
+    g.push('all')
+    g.origin()
+    g.setScissor()
+    g.setStencilTest()
+    g.setCanvas({ mask, depthstencil = renderer.depth })
+    g.clear({ 0, 0, 0, 0 }, false, false)
+    g.setDepthMode('lequal', false)
+    g.setFrontFaceWinding('cw')
+    g.setBlendMode('replace')
+    g.setShader(shader)
+    shader:send('viewProjection', 'row', renderer.camera.viewProjection)
+    shader:send('instanced', false)
+    for _, object in ipairs(objects) do
+        Skinning.bind(shader, object)
+        shader:send('model', 'row', object.combined or object.matrix)
+        g.setMeshCullMode(object.doubleSided and 'none' or 'back')
+        g.draw(object.geometry.mesh)
+    end
+    g.pop()
+end
+
 function Prepass.release(renderer)
     if renderer.postDepth then
         renderer.postDepth:release()

@@ -208,8 +208,8 @@ local function parentScope(self)
     })
     local node = effect(s, 'invert.glsl', nil, panel)
     self:check(
-        node.position == nil and node.size == nil and node.layerGroup == nil,
-        'A Shader2D has no position, size or layer group of its own'
+        node.position == nil and node.size == nil and node.layerGroup == 'Default',
+        'A Shader2D has no position or size of its own; its layer group says which nodes it skips'
     )
     s.shot()
     local image = s.shot()
@@ -457,5 +457,10 @@ function Module.run(self)
     parentShape(self)
     placement(self)
 end
+
+-- The scene of these checks (a red wall under a screen UI), shared with shaderGroups.lua.
+Module.scene = scene
+Module.effect = effect
+Module.frame = frame
 
 return Module

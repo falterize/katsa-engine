@@ -112,6 +112,9 @@ return {
         shaderLayer = 'Shader layer: priority and interactions (and whether the 3D render is '
             .. 'processed too).',
         zIndex = 'Order among the effects on the same parent; larger runs later.',
+        layerGroup = 'Layer group of the effect: interface nodes and (for an effect on the World2D '
+            .. 'that reaches the 3D render) 3D objects whose group does not interact with it keep '
+            .. 'their unprocessed pixels.',
         shaderPath = 'Path of the shader file.',
         uniforms = 'Values passed to the shader uniforms by name.',
         enabled = 'Off: the effect is not applied.',

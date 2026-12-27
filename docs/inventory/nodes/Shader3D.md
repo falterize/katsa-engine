@@ -2,7 +2,7 @@
 
 Base chain: Folder → Node
 
-## Properties (11)
+## Properties (12)
 
 | key | type | default | min | max | options | visible when | hint |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -12,7 +12,8 @@ Base chain: Folder → Node
 | replicated | boolean | false | — | — |  |  | Whether the node is sent to clients by `katsa.net` replication. |
 | shaderPath | string | '' | — | — |  |  | Path of the shader file. |
 | transparency | number | 0 | 0 | 1 |  |  | How much of what the shader is given shows through its result (0 = only the shader, 1 = as if it were not there: it does not run). |
-| shaderLayer | string | 'Default3D' | — | — | Default2D, Default3D |  | Layer the shader is applied to. |
+| shaderLayer | string | 'Default3D' | — | — | Default2D, Default3D |  | Shader layer: priority and interactions with the other shaders and the engine systems (lighting, shadows, fog) on the same objects. |
+| layerGroup | string | 'Default' | — | — | Default, Player, SceneCamera |  | Layer group of the shader: it acts on the objects (in its scope) whose group, or an ancestor's, interacts with this one, as a camera sees. |
 | zIndex | number | 0 | -100000 | 100000 |  |  | Order among the shaders on the same node; larger runs later. |
 | uniforms | table | {…} | — | — |  |  | Values passed to the shader uniforms by name. |
 | animated | boolean | false | — | — |  |  | Updates the shader every frame. |

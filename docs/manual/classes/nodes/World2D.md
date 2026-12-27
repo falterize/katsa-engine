@@ -35,10 +35,10 @@ Base chain: Node
 - `contains` — source/engine/ui/input/interaction.lua:13
 - `create` — source/engine/ui/init.lua:245
 - `createPhysics` — source/engine/ui/init.lua:296
-- `draw` — source/engine/ui/drawing/drawing.lua:457
+- `draw` — source/engine/ui/drawing/drawing.lua:491
 - `drawCanvasGroup` — source/engine/ui/drawing/drawing.lua:143
 - `drawNode` — source/engine/ui/drawing/drawing.lua:259
-- `drawRaw` — source/engine/ui/drawing/drawing.lua:404
+- `drawRaw` — source/engine/ui/drawing/drawing.lua:438
 - `drawText` — source/engine/ui/drawing/drawing.lua:63
 - `fit` — source/engine/ui/layout/arrangement.lua:248
 - `fontData` — source/engine/ui/init.lua:314

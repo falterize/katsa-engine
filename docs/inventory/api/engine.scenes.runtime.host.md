@@ -24,7 +24,7 @@ The Stats overlay animates by itself, so it always repaints.
 
 ## `capture`
 
-Source: source/engine/scenes/runtime/capture.lua:137
+Source: source/engine/scenes/runtime/capture.lua:147
 
     local function capture(host, options)
 
@@ -65,7 +65,7 @@ NO COMMENT
 
 ## `drawCaptures`
 
-Source: source/engine/scenes/runtime/capture.lua:285
+Source: source/engine/scenes/runtime/capture.lua:295
 
     function Host:drawCaptures()
 
@@ -113,7 +113,7 @@ NO COMMENT
 
 ## `getRecording`
 
-Source: source/engine/scenes/runtime/capture.lua:280
+Source: source/engine/scenes/runtime/capture.lua:290
 
     function Host:getRecording()
 
@@ -239,7 +239,7 @@ itself. Only the first call counts.
 
 ## `record`
 
-Source: source/engine/scenes/runtime/capture.lua:163
+Source: source/engine/scenes/runtime/capture.lua:173
 
     local function record(host, options)
 
@@ -257,7 +257,7 @@ NO COMMENT
 
 ## `releaseCaptures`
 
-Source: source/engine/scenes/runtime/capture.lua:299
+Source: source/engine/scenes/runtime/capture.lua:309
 
     function Host:releaseCaptures()
 
