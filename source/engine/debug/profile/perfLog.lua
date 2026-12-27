@@ -56,8 +56,7 @@ function PerfLog:logJit()
             stats.stopped,
             stats.aborted,
             stats.flushes,
-            stats.flushes > 0 and (' (after: ' .. table.concat(Guard.topCauses(3), '; ') .. ')')
-                or '',
+            stats.flushes > 0 and (' (' .. table.concat(Guard.topCauses(3), '; ') .. ')') or '',
             #top > 0 and (' | ' .. table.concat(top, '; ')) or ''
         ),
         'perf'
