@@ -102,9 +102,11 @@ return {
         transparency = '0 is opaque, 1 is invisible.',
     },
     Shader2D = {
-        shaderTransparency = 'How much of the original picture shows through the shader result '
+        transparency = 'How much of the original picture shows through the shader result '
             .. '(0 = only the shader, 1 = the original unchanged).',
-        shaderLayer = 'Layer the shader is applied to.',
+        shaderLayer = 'Shader layer: priority and interactions (and whether the 3D render is '
+            .. 'processed too).',
+        zIndex = 'Order among the effects on the same parent; larger runs later.',
         shaderPath = 'Path of the shader file.',
         uniforms = 'Values passed to the shader uniforms by name.',
     },

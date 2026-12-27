@@ -9,7 +9,7 @@ Engine module `source.engine.localization`.
 
 ## `addStrings`
 
-Source: source/engine/localization/init.lua:63
+Source: source/engine/localization/init.lua:64
 
     function Localization:addStrings(locale, strings, meta)
 
@@ -17,7 +17,7 @@ Adds (or replaces) the strings of a locale. `meta` is free data such as { name =
 
 ## `detect`
 
-Source: source/engine/localization/init.lua:150
+Source: source/engine/localization/init.lua:153
 
     function Localization:detect()
 
@@ -25,7 +25,7 @@ Picks the locale the system asks for (LC_ALL / LANG), or the fallback when none 
 
 ## `exists`
 
-Source: source/engine/localization/init.lua:197
+Source: source/engine/localization/init.lua:200
 
     function Localization:exists(key, locale)
 
@@ -33,7 +33,7 @@ NO COMMENT
 
 ## `get`
 
-Source: source/engine/localization/init.lua:51
+Source: source/engine/localization/init.lua:52
 
     function Localization.get()
 
@@ -41,7 +41,7 @@ The service shared by the whole game (created on first use).
 
 ## `getLocale`
 
-Source: source/engine/localization/init.lua:175
+Source: source/engine/localization/init.lua:178
 
     function Localization:getLocale()
 
@@ -49,7 +49,7 @@ NO COMMENT
 
 ## `getMeta`
 
-Source: source/engine/localization/init.lua:132
+Source: source/engine/localization/init.lua:135
 
     function Localization:getMeta(locale)
 
@@ -57,7 +57,7 @@ NO COMMENT
 
 ## `getMissing`
 
-Source: source/engine/localization/init.lua:230
+Source: source/engine/localization/init.lua:233
 
     function Localization:getMissing()
 
@@ -65,7 +65,7 @@ Keys that were asked for and found nowhere (sorted).
 
 ## `hasLocale`
 
-Source: source/engine/localization/init.lua:128
+Source: source/engine/localization/init.lua:131
 
     function Localization:hasLocale(code)
 
@@ -73,7 +73,7 @@ NO COMMENT
 
 ## `loadDirectory`
 
-Source: source/engine/localization/init.lua:85
+Source: source/engine/localization/init.lua:88
 
     function Localization:loadDirectory(resources, directory)
 
@@ -81,7 +81,7 @@ Loads every <code>.lua of a folder. Returns the codes.
 
 ## `loadFile`
 
-Source: source/engine/localization/init.lua:72
+Source: source/engine/localization/init.lua:75
 
     function Localization:loadFile(resources, path, locale)
 
@@ -90,7 +90,7 @@ unless `locale` is given.
 
 ## `locales`
 
-Source: source/engine/localization/init.lua:119
+Source: source/engine/localization/init.lua:122
 
     function Localization:locales()
 
@@ -98,7 +98,7 @@ NO COMMENT
 
 ## `match`
 
-Source: source/engine/localization/init.lua:137
+Source: source/engine/localization/init.lua:140
 
     function Localization:match(code)
 
@@ -106,7 +106,7 @@ Best loaded match for a code: "ru_RU.UTF-8" finds ru_RU, then ru.
 
 ## `new`
 
-Source: source/engine/localization/init.lua:37
+Source: source/engine/localization/init.lua:38
 
     function Localization.new(options)
 
@@ -114,7 +114,7 @@ NO COMMENT
 
 ## `onChange`
 
-Source: source/engine/localization/init.lua:180
+Source: source/engine/localization/init.lua:183
 
     function Localization:onChange(fn)
 
@@ -122,7 +122,7 @@ Calls fn(locale) after every switch or reload. Returns a function that removes t
 
 ## `reload`
 
-Source: source/engine/localization/init.lua:99
+Source: source/engine/localization/init.lua:102
 
     function Localization:reload(locale)
 
@@ -130,7 +130,7 @@ Reads the file of a locale again (for hot-reload). Returns false when it was not
 
 ## `reloadPath`
 
-Source: source/engine/localization/init.lua:110
+Source: source/engine/localization/init.lua:113
 
     function Localization:reloadPath(path)
 
@@ -138,7 +138,7 @@ Reloads the locale that was read from this file path (canonical, as the watcher 
 
 ## `reset`
 
-Source: source/engine/localization/init.lua:57
+Source: source/engine/localization/init.lua:58
 
     function Localization.reset(service)
 
@@ -146,7 +146,7 @@ Replaces the shared service; tests and tools use it to start clean.
 
 ## `resolve`
 
-Source: source/engine/localization/init.lua:241
+Source: source/engine/localization/init.lua:244
 
     function Localization:resolve(node)
 
@@ -155,7 +155,7 @@ translated each time because the table may change in place).
 
 ## `setLocale`
 
-Source: source/engine/localization/init.lua:163
+Source: source/engine/localization/init.lua:166
 
     function Localization:setLocale(code)
 
@@ -163,7 +163,7 @@ Switches the language; returns false (and keeps the old one) when it is not load
 
 ## `translate`
 
-Source: source/engine/localization/init.lua:212
+Source: source/engine/localization/init.lua:215
 
     function Localization:translate(key, params)
 

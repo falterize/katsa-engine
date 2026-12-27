@@ -115,15 +115,13 @@ function T:update()
     crt:release()
     local ui = require('source.engine.ui').new(1920, 1080, scene.resources):bindWorld(scene.world)
     ui.parent = scene.root:find('World3D')
-    -- Shader2D draws no background of its own: it processes the interface pixels under it.
+    -- Shader2D draws nothing of its own: it processes the picture of its parent (here the HUD).
     ui:create('Frame', {
         position = { 0.1, 0, 0.1, 0 },
         size = { 0.8, 0, 0.8, 0 },
         backgroundColor = { 1, 1, 1 },
     }, ui.content)
     local effect = ui:create('Shader2D', {
-        position = { 0.1, 0, 0.1, 0 },
-        size = { 0.8, 0, 0.8, 0 },
         shaderPath = tvStatic,
         uniforms = {
             noiseStrength = 0.2,

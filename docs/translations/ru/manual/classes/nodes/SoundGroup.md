@@ -20,6 +20,6 @@
 
 ## Собственные методы
 
-- `initialize` — source/engine/nodes/audio/soundGroup.lua:6
-- `mount` — source/engine/nodes/audio/soundGroup.lua:11
+- `initialize` — source/engine/nodes/audio/soundGroup.lua:7
+- `mount` — source/engine/nodes/audio/soundGroup.lua:12
 <!-- generated:end -->

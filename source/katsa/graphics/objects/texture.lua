@@ -388,7 +388,16 @@ function Methods:_resolve()
     local depthMask = self._info.stencil and bit.bor(E.DEPTH_BUFFER_BIT, E.STENCIL_BUFFER_BIT)
         or E.DEPTH_BUFFER_BIT
     local mask = depth and depthMask or E.COLOR_BUFFER_BIT
+    -- A blit is clipped by the scissor test: the resolve often runs lazily, when the canvas is first
+    -- sampled inside a clipped UI, and must still cover the whole canvas.
+    local scissored = require('source.katsa.graphics.gl.state').S.scissor ~= nil
+    if scissored then
+        gl.glDisable(E.SCISSOR_TEST)
+    end
     gl.glBlitFramebuffer(0, 0, self._pw, self._ph, 0, 0, self._pw, self._ph, mask, E.NEAREST)
+    if scissored then
+        gl.glEnable(E.SCISSOR_TEST)
+    end
     self._dirty = false
     Core.framebufferChanged()
 end

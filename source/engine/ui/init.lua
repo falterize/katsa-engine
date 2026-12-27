@@ -76,10 +76,19 @@ function UI:validateParent(node, parent)
         or node._class
         or Node.getClass(node.className or 'Frame', self)
     if class.modifier then
-        assert(
-            (parent:isA('UINode') or parent == self.owner) and not parent.modifier,
-            'UI modifiers require a visual UI element parent'
-        )
+        -- A Shader2D may also sit right under the World2D: it then processes the whole screen.
+        if not ((parent:isA('UINode') or parent == self.owner) and not parent.modifier) then
+            if class.name == 'Shader2D' and parent == self then
+                return
+            end
+            error(
+                ('%s is a modifier: its parent must be a visual UI node%s, got %s'):format(
+                    class.name,
+                    class.name == 'Shader2D' and ' or the World2D' or '',
+                    Describe.node(parent)
+                )
+            )
+        end
     end
     local spatial = parent
     while spatial and not spatial:isA('Node2D') and not spatial:isA('World2D') do
@@ -127,12 +136,14 @@ function UI:add(node, parent)
     assert(node:isA('UINode'), 'UI:add requires a UINode instance')
     node.children = node.children or {}
     node.enabled = node.enabled ~= false
-    require('source.engine.ui.layout.metrics').resolve(
-        node.size,
-        0,
-        0,
-        node.sizeRelativeTo or node.relativeTo
-    )
+    if node.size then
+        require('source.engine.ui.layout.metrics').resolve(
+            node.size,
+            0,
+            0,
+            node.sizeRelativeTo or node.relativeTo
+        )
+    end
     node.ui = self
     node.parent = parent
     if node:isA('UICorner') or node:isA('UIStroke') then

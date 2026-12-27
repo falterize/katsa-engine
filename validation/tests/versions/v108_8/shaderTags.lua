@@ -106,8 +106,6 @@ local function twoD(self)
     local effect = ui:create('Shader2D', {
         name = 'Invert',
         shaderPath = fixtures .. 'invert.glsl',
-        position = { 0, 0, 0, 0 },
-        size = { 1, 0, 1, 0 },
     }, ui.content)
     local canvas = katsa.graphics.newCanvas(width, height)
     local function shot()
@@ -139,7 +137,6 @@ local function twoD(self)
         name = 'TopInvert',
         shaderPath = fixtures .. 'invert.glsl',
         shaderLayer = 'Top2D',
-        size = { 1, 0, 1, 0 },
     }, ui.content)
     top:addTag('#shader-fx')
     shot()

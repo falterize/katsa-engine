@@ -28,7 +28,7 @@
 ## Собственные методы
 
 - `getLink` — source/plugins/world/pathfinding/nodes/navLink3D.lua:108
-- `initialize` — source/engine/nodes/core/specialNode.lua:56
+- `initialize` — source/engine/nodes/core/specialNode.lua:80
 - `scriptUpdate` — source/plugins/world/pathfinding/nodes/navLink3D.lua:113
 - `update` — source/plugins/world/pathfinding/nodes/navLink3D.lua:113
 <!-- generated:end -->

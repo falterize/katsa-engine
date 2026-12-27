@@ -34,7 +34,7 @@ Base chain: Node
 ## Own methods
 
 - `drawDebug` — source/plugins/animation/ik/nodes/inverseKinematics3D.lua:263
-- `initialize` — source/engine/nodes/core/specialNode.lua:56
+- `initialize` — source/engine/nodes/core/specialNode.lua:80
 - `process` — source/plugins/animation/ik/nodes/inverseKinematics3D.lua:240
 - `scriptUpdate` — source/plugins/animation/ik/nodes/inverseKinematics3D.lua:234
 - `update` — source/plugins/animation/ik/nodes/inverseKinematics3D.lua:234

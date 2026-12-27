@@ -45,19 +45,18 @@ The world's `updateNodes(dt)` advances the particles; call it once per frame wit
 
 ## Shaders
 
-A `Shader2D` runs a shader over its rectangle: a blur behind a menu, a hit flash, a heat haze.
+A `Shader2D` runs a shader on its parent: a hit flash on a sprite, frosted glass on a panel, a heat haze over the whole screen. It has no position or size: it processes the parent and everything drawn inside it, and on the `World2D` the whole screen.
 
 ```lua
 -- fragment
-ui:create('Shader2D', {
+local flash = ui:create('Shader2D', {
     shaderPath = 'scene://shaders/flash.glsl',
-    position = { 0, 0, 0, 0 },
-    size = { 1, 0, 1, 0 },
-    shaderTransparency = 0,
-}, ui.content)
+    transparency = 1,               -- invisible until a hit
+}, playerSprite)
+flash.transparency = 0              -- full effect; animate it back to 1
 ```
 
-The shaders use the engine's Godot-style language (`shader_type canvas_item`): `COLOR` arrives holding the pixel under the effect, `UV` runs 0..1 inside the node and `SCREEN_UV` over the screen. The [Shaders](../shaders/01-overview.md) section explains the language, lists every [built-in](../shaders/03-built-ins.md#canvas_item) and has [screen effects to copy](../shaders/06-examples.md#screen-and-interface-canvas_item-shader2d).
+The shaders use the engine's Godot-style language (`shader_type canvas_item`): `COLOR` arrives holding the parent's pixel, `UV` runs 0..1 inside the parent and `SCREEN_UV` over the screen. The [Shaders](../shaders/01-overview.md) section explains the language, lists every [built-in](../shaders/03-built-ins.md#canvas_item) and has [screen effects to copy](../shaders/06-examples.md#screen-and-interface-canvas_item-shader2d).
 
 ## Motion
 

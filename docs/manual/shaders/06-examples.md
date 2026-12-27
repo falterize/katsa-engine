@@ -165,7 +165,8 @@ void fragment() {
 
 ## Screen and interface (canvas_item, Shader2D) { #screen-and-interface-canvas_item-shader2d }
 
-For a full-screen effect over the 3D render, give the node a layer that reaches 3D
+A `Shader2D` processes its parent. For a full-screen effect over the 3D render, put it on the
+`World2D` and give it a layer that reaches 3D
 ([Screen, depth and other engine textures](04-engine-textures.md#in-a-shader2d-what-is-under-the-effect)):
 
 ```lua
@@ -174,14 +175,15 @@ world.shaderLayers:add('Screen', 10)
 ui:create('Shader2D', {
     shaderPath = 'scene://shaders/vignette.glsl',
     shaderLayer = 'Screen',
-    position = { 0, 0, 0, 0 },
-    size = { 1, 0, 1, 0 },
-}, ui.content)
+}, ui)
 ```
+
+The same files work on any interface node: under a `Frame` the vignette darkens the corners of
+that frame.
 
 ### Vignette
 
-Darker corners. `UV` is 0..1 inside the node, so the effect fits any size.
+Darker corners. `UV` is 0..1 inside the parent, so the effect fits any size.
 
 ```glsl
 shader_type canvas_item;
@@ -196,7 +198,7 @@ void fragment() {
 
 ### Pixelate
 
-Snaps every pixel to a grid of `size` interface pixels inside the node.
+Snaps every pixel to a grid of `size` interface pixels inside the parent.
 
 ```glsl
 shader_type canvas_item;
@@ -241,25 +243,44 @@ void fragment() {
 }
 ```
 
-### Blurred panel
+### Frosted glass
 
-On `Default2D` the effect works on the interface: a soft blur over a menu panel's rectangle.
+On an empty, transparent panel: blurs what is behind the panel (`hint_screen_texture`, the
+picture under the parent), keeps the panel's rounded corners, and draws the panel's own children
+sharp on top (`COLOR`, the parent's picture).
 
 ```glsl
 shader_type canvas_item;
 
+uniform sampler2D behind : hint_screen_texture;
 uniform float radius = 2.0;
+uniform vec4 tint : source_color = vec4(1.0, 1.0, 1.0, 0.15);
 
 void fragment() {
     vec4 sum = vec4(0.0);
     for (int x = -2; x <= 2; x++) {
         for (int y = -2; y <= 2; y++) {
-            sum += texture(TEXTURE, SCREEN_UV + vec2(float(x), float(y)) * radius * SCREEN_PIXEL_SIZE);
+            sum += texture(behind, SCREEN_UV + vec2(float(x), float(y)) * radius * SCREEN_PIXEL_SIZE);
         }
     }
-    COLOR = sum / 25.0;
+    vec4 glass = mix(sum / 25.0, vec4(tint.rgb, 1.0), tint.a);
+    COLOR = COLOR + glass * (1.0 - COLOR.a);   // the panel's children over the frosted glass
 }
 ```
+
+```lua
+-- fragment
+local panel = ui:create('Frame', {
+    position = { 0.6, 0, 0.1, 0 },
+    size = { 0.35, 0, 0.8, 0 },
+    backgroundTransparency = 1,
+}, ui.content)
+ui:create('UICorner', { radius = { 0, 16 } }, panel)
+ui:create('Shader2D', { shaderPath = 'scene://shaders/frost.glsl' }, panel)
+```
+
+The glass stays inside the panel's corners: there the panel has no pixels and the result is cut
+to the panel's shape.
 
 ## Sky and fog (Shader3D in the world)
 

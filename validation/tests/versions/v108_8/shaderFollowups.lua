@@ -135,12 +135,13 @@ local function twoD(self)
         { position = { 0, 0, 0, 0 }, size = { 1, 0, 1, 0 }, backgroundColor = { 1, 0, 0 } },
         ui.content
     )
-    ui:create('Shader2D', {
-        name = 'Swap',
-        shaderPath = fixtures .. 'screen2D.glsl',
-        position = { 0, 0, 0, 0 },
-        size = { 1, 0, 1, 0 },
-    }, ui.content)
+    -- An empty panel over the right half: its effect reads what is under it.
+    local panel = ui:create(
+        'Frame',
+        { position = { 0.5, 0, 0, 0 }, size = { 0.5, 0, 1, 0 }, backgroundTransparency = 1 },
+        ui.content
+    )
+    ui:create('Shader2D', { name = 'Swap', shaderPath = fixtures .. 'screen2D.glsl' }, panel)
     local canvas = katsa.graphics.newCanvas(WIDTH, HEIGHT)
     local function shot()
         katsa.graphics.setCanvas(canvas)
@@ -150,10 +151,17 @@ local function twoD(self)
         return canvas:newImageData()
     end
     shot()
-    local r, _, b = shot():getPixel(WIDTH / 2, HEIGHT / 2)
+    local image = shot()
+    local r, _, b = image:getPixel(WIDTH * 0.75, HEIGHT / 2)
+    local lr, _, lb = image:getPixel(WIDTH * 0.25, HEIGHT / 2)
     self:check(
-        b > 0.8 and r < 0.2,
-        'hint_screen_texture in a canvas_item shader reads the snapshot being processed'
+        b > 0.8 and r < 0.2 and lr > 0.8 and lb < 0.2,
+        ('hint_screen_texture reads the picture under the parent, only inside the parent (%.2f %.2f, %.2f %.2f)'):format(
+            r,
+            b,
+            lr,
+            lb
+        )
     )
 end
 

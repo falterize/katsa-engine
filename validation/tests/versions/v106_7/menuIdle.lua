@@ -144,7 +144,6 @@ function Tests.run(tester)
     -- The layout observer determines animation from nodes, not a caller-owned flag.
     local effect = menu.root:find('World3D/World2D'):create('Shader2D', {
         name = 'IdleAnimationProbe',
-        size = { 1, 0, 1, 0 },
         shaderPath = 'game/runtime/shaders/uiPulse.glsl',
     }, menu.root:find('World3D/World2D').content)
     menu.root:find('World3D/World2D'):layout()

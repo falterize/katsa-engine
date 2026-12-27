@@ -21,7 +21,7 @@ Base chain: Node
 
 - `bind` — source/plugins/ui/uiStyler/nodes/uiStyler.lua:34
 - `getStyler` — source/plugins/ui/uiStyler/nodes/uiStyler.lua:56
-- `initialize` — source/engine/nodes/core/specialNode.lua:56
+- `initialize` — source/engine/nodes/core/specialNode.lua:80
 - `scriptUpdate` — source/plugins/ui/uiStyler/nodes/uiStyler.lua:88
 - `setTheme` — source/plugins/ui/uiStyler/nodes/uiStyler.lua:49
 - `update` — source/plugins/ui/uiStyler/nodes/uiStyler.lua:88

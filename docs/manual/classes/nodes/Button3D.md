@@ -23,14 +23,14 @@ Base chain: Node
 
 ## Own methods
 
-- `canActivate` — source/engine/nodes/interactions/button3D.lua:54
-- `contains` — source/engine/nodes/interactions/button3D.lua:88
-- `getTarget` — source/engine/nodes/interactions/button3D.lua:45
-- `initialize` — source/engine/nodes/interactions/button3D.lua:10
-- `mount` — source/engine/nodes/interactions/button3D.lua:20
+- `canActivate` — source/engine/nodes/interactions/button3D.lua:57
+- `contains` — source/engine/nodes/interactions/button3D.lua:91
+- `getTarget` — source/engine/nodes/interactions/button3D.lua:48
+- `initialize` — source/engine/nodes/interactions/button3D.lua:11
+- `mount` — source/engine/nodes/interactions/button3D.lua:21
 - `pointerCancel` — source/engine/components/interaction/pointerVerbs.lua:42
 - `pointerDown` — source/engine/components/interaction/pointerVerbs.lua:16
 - `pointerUp` — source/engine/components/interaction/pointerVerbs.lua:29
-- `setAdornee` — source/engine/nodes/interactions/button3D.lua:39
+- `setAdornee` — source/engine/nodes/interactions/button3D.lua:40
 - `tap` — source/engine/components/interaction/pointerVerbs.lua:53
 <!-- generated:end -->

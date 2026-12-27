@@ -20,7 +20,7 @@ Base chain: Node
 ## Own methods
 
 - `getMicrophone` — source/plugins/media/mediaDevices/nodes/microphone.lua:71
-- `initialize` — source/engine/nodes/core/specialNode.lua:56
+- `initialize` — source/engine/nodes/core/specialNode.lua:80
 - `read` — source/plugins/media/mediaDevices/nodes/microphone.lua:95
 - `scriptUpdate` — source/plugins/media/mediaDevices/nodes/microphone.lua:111
 - `update` — source/plugins/media/mediaDevices/nodes/microphone.lua:111

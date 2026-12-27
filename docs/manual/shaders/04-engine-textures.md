@@ -81,19 +81,36 @@ particles and transparent meshes are not covered. Use it for motion blur and sme
 
 ## In a Shader2D: what is under the effect { #in-a-shader2d-what-is-under-the-effect }
 
-`TEXTURE` and `hint_screen_texture` hold the same picture in a `Shader2D`: what is under the
-effect's rectangle at the moment it runs. What that picture contains depends on the effect's
-**shader layer** ([Layers, tags and order](05-layers-and-tags.md)):
+A `Shader2D` sees two pictures:
 
-- If the layer reaches the 3D render (it interacts with `Default3D`, or with the layer of an
-  enabled `Shader3D`), the picture is the 3D render with the interface drawn so far on top, and the
-  effect processes both: a full-screen colour grade, a CRT filter, a screen shake.
-- Otherwise the picture is the interface alone, and the effect works on the interface only. Its
-  result never covers more than the interface did there, so the 3D render around and behind the
-  interface stays as it is: a blur on a menu panel, a glow on a button.
+- `TEXTURE` (and the starting `COLOR`) is the parent's own picture: the parent and everything
+  drawn inside it, transparent around them. A colour grade or a pixelation reads it.
+- `hint_screen_texture` is the picture under the parent: what was drawn before it, and the 3D
+  render when the effect's layer reaches it. Frosted glass reads it: an empty, transparent panel
+  with a blur on it blurs what is behind the panel, only inside the panel.
+
+```lua
+-- fragment
+local glass = ui:create('Frame', {
+    position = { 0.6, 0, 0.1, 0 },
+    size = { 0.35, 0, 0.8, 0 },
+    backgroundTransparency = 1,
+}, ui.content)
+ui:create('UICorner', { radius = { 0, 16 } }, glass)
+ui:create('Shader2D', { shaderPath = 'scene://shaders/frost.glsl' }, glass)
+```
+
+What is in the pictures depends on the effect's **shader layer**
+([Layers, tags and order](05-layers-and-tags.md)). If the layer reaches the 3D render (it
+interacts with `Default3D`, or with the layer of an enabled `Shader3D`), the 3D render is part of
+the picture under the parent, and, for an effect on the `World2D`, of its own picture: a
+full-screen colour grade, a CRT filter, a screen shake. Otherwise the effect sees the interface
+only, and its result never covers more than the interface did there, so the 3D render around and
+behind the interface stays as it is.
 
 A new `Shader2D` is on `Default2D`, which does not interact with `Default3D` at start, so it works
-on the interface. To process the whole screen, put the effect on a layer that reaches 3D:
+on the interface. To process the whole screen, put the effect on the `World2D` and on a layer that
+reaches 3D:
 
 ```lua
 -- fragment
@@ -101,15 +118,14 @@ world.shaderLayers:add('Screen', 10)       -- new layers interact with every lay
 ui:create('Shader2D', {
     shaderPath = 'scene://shaders/crt.glsl',
     shaderLayer = 'Screen',
-    position = { 0, 0, 0, 0 },
-    size = { 1, 0, 1, 0 },
-}, ui.content)
+}, ui)
 ```
 
 or let the default layers interact: `world.shaderLayers:setInteracts('Default2D', 'Default3D', true)`.
 
 `hint_depth_texture` and `hint_velocity_texture` in a `Shader2D` follow the same rule: when the
-layer does not reach 3D they read as "infinitely far" and "no motion".
+layer does not reach 3D they read as "infinitely far" and "no motion". The picture under the
+parent is made only for shaders that declare `hint_screen_texture`.
 
 ## History
 

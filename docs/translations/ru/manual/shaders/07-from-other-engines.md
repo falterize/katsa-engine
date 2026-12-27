@@ -14,9 +14,9 @@
 
 | Godot | Katsa | Примечание |
 | --- | --- | --- |
-| `shader_type canvas_item` на CanvasItem | `canvas_item` на `Shader2D` | `Shader2D` — постэффект над прямоугольником; он не заменяет то, как рисуется спрайт или контрол. |
-| `TEXTURE` в canvas_item (текстура узла) | `TEXTURE` = картинка под эффектом | Читается по `SCREEN_UV`. |
-| `UV` в canvas_item (текстурная координата) | `UV` = 0..1 внутри прямоугольника узла | То же значение для спрайта на весь прямоугольник. |
+| `shader_type canvas_item` на CanvasItem | `canvas_item` на `Shader2D` | `Shader2D` — постэффект на картинке родителя; он не заменяет то, как рисуется спрайт или контрол. |
+| `TEXTURE` в canvas_item (текстура узла) | `TEXTURE` = картинка родителя | Читается по `SCREEN_UV`. |
+| `UV` в canvas_item (текстурная координата) | `UV` = 0..1 внутри прямоугольника родителя | То же значение для спрайта на весь прямоугольник. |
 | `SCREEN_PIXEL_SIZE`, `SCREEN_UV` | то же | |
 | `TEXTURE_PIXEL_SIZE` | `SCREEN_PIXEL_SIZE` | Картинка размером с экран. |
 | `VERTEX` во fragment canvas_item | `REGION_ORIGIN + UV * REGION_SIZE` | Позиция пикселя в интерфейсе. |
@@ -52,7 +52,7 @@
 | `Cull Off`, `ZWrite Off` | `cull_disabled`, `depth_draw_never` |
 | `float4`, `lerp`, `frac`, `saturate(x)` | `vec4`, `mix`, `fract`, `clamp(x, 0.0, 1.0)` |
 | `mul(M, v)` | `M * v` |
-| Эффект изображения (`OnRenderImage`) | полноэкранный `Shader2D` на слое, который достаёт до 3D |
+| Эффект изображения (`OnRenderImage`) | `Shader2D` на `World2D`, на слое, который достаёт до 3D |
 
 ## Shadertoy
 

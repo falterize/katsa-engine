@@ -54,10 +54,10 @@
 - `hit` — source/engine/ui/spatial/billboardPicking.lua:20
 - `localPoint` — source/engine/ui/spatial/billboardPicking.lua:8
 - `mount` — source/engine/nodes/render/billboardUI.lua:15
-- `new` — source/engine/ui/spatial/billboard.lua:13
+- `new` — source/engine/ui/spatial/billboard.lua:14
 - `refresh` — source/engine/ui/spatial/billboardCanvas.lua:59
 - `resolveCanvas` — source/engine/ui/spatial/billboardCanvas.lua:7
 - `resolvedSize` — source/engine/ui/spatial/billboardCanvas.lua:27
 - `setAdornee` — source/engine/ui/spatial/billboardPicking.lua:73
-- `update` — source/engine/ui/spatial/billboardProjection.lua:9
+- `update` — source/engine/ui/spatial/billboardProjection.lua:10
 <!-- generated:end -->

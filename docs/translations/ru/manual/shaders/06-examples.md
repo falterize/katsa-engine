@@ -165,7 +165,8 @@ void fragment() {
 
 ## Экран и интерфейс (canvas_item, Shader2D) { #screen-and-interface-canvas_item-shader2d }
 
-Для полноэкранного эффекта поверх 3D-кадра дайте узлу слой, который достаёт до 3D
+`Shader2D` обрабатывает своего родителя. Для полноэкранного эффекта поверх 3D-кадра поставьте его
+на `World2D` и дайте ему слой, который достаёт до 3D
 ([Экран, глубина и другие текстуры движка](04-engine-textures.md#in-a-shader2d-what-is-under-the-effect)):
 
 ```lua
@@ -174,14 +175,14 @@ world.shaderLayers:add('Screen', 10)
 ui:create('Shader2D', {
     shaderPath = 'scene://shaders/vignette.glsl',
     shaderLayer = 'Screen',
-    position = { 0, 0, 0, 0 },
-    size = { 1, 0, 1, 0 },
-}, ui.content)
+}, ui)
 ```
+
+Те же файлы работают на любом узле интерфейса: под `Frame` виньетка затемняет углы этого фрейма.
 
 ### Виньетка
 
-Тёмные углы. `UV` идёт от 0 до 1 внутри узла, поэтому эффект подходит под любой размер.
+Тёмные углы. `UV` идёт от 0 до 1 внутри родителя, поэтому эффект подходит под любой размер.
 
 ```glsl
 shader_type canvas_item;
@@ -196,7 +197,7 @@ void fragment() {
 
 ### Пикселизация
 
-Привязывает каждый пиксель к сетке шагом `size` пикселей интерфейса внутри узла.
+Привязывает каждый пиксель к сетке шагом `size` пикселей интерфейса внутри родителя.
 
 ```glsl
 shader_type canvas_item;
@@ -242,25 +243,43 @@ void fragment() {
 }
 ```
 
-### Размытая панель
+### Матовое стекло
 
-На `Default2D` эффект работает с интерфейсом: мягкое размытие в прямоугольнике панели меню.
+На пустой прозрачной панели: размывает то, что за панелью (`hint_screen_texture`, картинка под
+родителем), сохраняет скруглённые углы панели и рисует её собственных детей чёткими поверх
+(`COLOR`, картинка родителя).
 
 ```glsl
 shader_type canvas_item;
 
+uniform sampler2D behind : hint_screen_texture;
 uniform float radius = 2.0;
+uniform vec4 tint : source_color = vec4(1.0, 1.0, 1.0, 0.15);
 
 void fragment() {
     vec4 sum = vec4(0.0);
     for (int x = -2; x <= 2; x++) {
         for (int y = -2; y <= 2; y++) {
-            sum += texture(TEXTURE, SCREEN_UV + vec2(float(x), float(y)) * radius * SCREEN_PIXEL_SIZE);
+            sum += texture(behind, SCREEN_UV + vec2(float(x), float(y)) * radius * SCREEN_PIXEL_SIZE);
         }
     }
-    COLOR = sum / 25.0;
+    vec4 glass = mix(sum / 25.0, vec4(tint.rgb, 1.0), tint.a);
+    COLOR = COLOR + glass * (1.0 - COLOR.a);   // the panel's children over the frosted glass
 }
 ```
+
+```lua
+-- fragment
+local panel = ui:create('Frame', {
+    position = { 0.6, 0, 0.1, 0 },
+    size = { 0.35, 0, 0.8, 0 },
+    backgroundTransparency = 1,
+}, ui.content)
+ui:create('UICorner', { radius = { 0, 16 } }, panel)
+ui:create('Shader2D', { shaderPath = 'scene://shaders/frost.glsl' }, panel)
+```
+
+Стекло остаётся внутри углов панели: там у панели нет пикселей, и результат обрезается по её форме.
 
 ## Небо и туман (Shader3D в мире)
 

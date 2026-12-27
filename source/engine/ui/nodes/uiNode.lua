@@ -3,7 +3,8 @@ local Node = require('../../nodes')
 local Signals = require('../../nodes.core.signals')
 
 -- Base of every UI node: layout (position, size, anchor), `enabled` and `layerGroup`. What is drawn
--- (`visible`, background, `interactable`) belongs to Frame, so effects and modifiers have none.
+-- (`visible`, background, `interactable`) belongs to Frame. Modifiers (UICorner, UIStroke,
+-- Shader2D) act on their parent and have no layout or layer group of their own.
 local UINode = Node.define('UINode', 'Node')
 Signals.declare(UINode, {
     'press',
@@ -18,10 +19,12 @@ Signals.declare(UINode, {
 UINode.propertySchema = { layerGroup = {} }
 
 function UINode.initialize(self)
-    self.layerGroup = self.layerGroup or 'Default'
-    self.position = self.position or { 0, 0, 0, 0 }
-    self.size = self.size or { 0, 0, 0, 0 }
-    self.anchorPoint = self.anchorPoint or { 0, 0 }
+    if not self._class.modifier then
+        self.layerGroup = self.layerGroup or 'Default'
+        self.position = self.position or { 0, 0, 0, 0 }
+        self.size = self.size or { 0, 0, 0, 0 }
+        self.anchorPoint = self.anchorPoint or { 0, 0 }
+    end
     self.enabled = self.enabled ~= false
 end
 

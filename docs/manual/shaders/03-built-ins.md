@@ -117,11 +117,12 @@ Runs for each sample along the view ray of the volumetric fog.
 
 ## canvas_item { #canvas_item }
 
-`Shader2D` effects. The node's rectangle is the area processed; the picture under it is `TEXTURE`.
+`Shader2D` effects. The parent's rectangle is the area processed; the parent's own picture is
+`TEXTURE`, and the picture under the parent is `hint_screen_texture`.
 
 ### vertex()
 
-Runs for the four corners of the rectangle.
+Runs for the four corners of the parent's rectangle.
 
 | Name | Type | Access | Holds |
 | --- | --- | --- | --- |
@@ -132,32 +133,37 @@ Runs for the four corners of the rectangle.
 
 ### fragment()
 
-Runs once per pixel of the rectangle.
+Runs once per pixel of the parent's rectangle.
 
 | Name | Type | Access | Holds |
 | --- | --- | --- | --- |
 | `FRAGCOORD` | `vec4` | in | Window position of the pixel in pixels. |
-| `UV` | `vec2` | in | 0..1 inside the node's rectangle, (0, 0) at its top-left corner. |
+| `UV` | `vec2` | in | 0..1 inside the parent's rectangle, (0, 0) at its top-left corner. |
 | `SCREEN_UV` | `vec2` | in | 0..1 over the screen, (0, 0) at the top-left; read `TEXTURE` and the engine textures at it. |
 | `SCREEN_PIXEL_SIZE` | `vec2` | in | One interface pixel in `SCREEN_UV` units (1 / screen size). |
-| `REGION_ORIGIN` | `vec2` | in | Top-left corner of the rectangle in interface pixels. |
-| `REGION_SIZE` | `vec2` | in | Size of the rectangle in interface pixels. |
+| `REGION_ORIGIN` | `vec2` | in | Top-left corner of the parent's rectangle in interface pixels. |
+| `REGION_SIZE` | `vec2` | in | Size of the parent's rectangle in interface pixels. |
 | `VERTEX_COLOR` | `vec4` | in | Colour from `vertex()` (white). |
 | `TIME` | `float` | in | Seconds the interface has run. |
-| `TEXTURE` | `sampler2D` | in | The picture under the effect: the interface drawn so far, and the 3D render when the effect's layer reaches it. |
+| `TEXTURE` | `sampler2D` | in | The parent's own picture: the parent and its descendants, with the effects on them applied, transparent around them. Under the `World2D` it is the interface over the 3D render when the effect's layer reaches it. |
 | `COLOR` | `vec4` | inout | Starts as `texture(TEXTURE, SCREEN_UV)`; the result. |
 
 How the coordinates relate:
 
 ```
 SCREEN_UV = (REGION_ORIGIN + UV * REGION_SIZE) * SCREEN_PIXEL_SIZE
-pixel in the rectangle = UV * REGION_SIZE
+pixel in the parent = UV * REGION_SIZE
 ```
 
 So `texture(TEXTURE, SCREEN_UV + vec2(2.0, 0.0) * SCREEN_PIXEL_SIZE)` reads two pixels to the
-right, and `UV` places things inside the node whatever its size.
+right, and `UV` places things inside the parent whatever its size.
 
-`shaderTransparency` on the node blends the result with the untouched picture (0 = full effect).
+Colours are premultiplied by their alpha, as the interface draws them: a half transparent red is
+`vec4(0.5, 0.0, 0.0, 0.5)`. The result never covers more than the parent's picture, plus the
+picture under it when the shader reads `hint_screen_texture`: an opaque colour stays inside the
+parent's corners.
+
+`transparency` on the node blends the result with the untouched picture (0 = full effect).
 
 ## Helper functions
 

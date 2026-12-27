@@ -17,16 +17,16 @@ local track = world:create('AnimationTrack', { looped = true }, model)
 
 ## Собственные методы
 
-- `addController` — source/engine/nodes/animation/animator.lua:207
-- `addModifier` — source/engine/nodes/animation/animator.lua:175
-- `applyRootMotion` — source/engine/nodes/animation/animator.lua:462
-- `fitClip` — source/engine/nodes/animation/animator.lua:59
-- `initialize` — source/engine/nodes/animation/animator.lua:12
-- `load` — source/engine/nodes/animation/animator.lua:91
-- `mount` — source/engine/nodes/animation/animator.lua:37
-- `of` — source/engine/nodes/animation/animator.lua:23
-- `removeController` — source/engine/nodes/animation/animator.lua:219
-- `removeModifier` — source/engine/nodes/animation/animator.lua:194
-- `transition` — source/engine/nodes/animation/animator.lua:142
-- `update` — source/engine/nodes/animation/animator.lua:281
+- `addController` — source/engine/nodes/animation/animator.lua:225
+- `addModifier` — source/engine/nodes/animation/animator.lua:186
+- `applyRootMotion` — source/engine/nodes/animation/animator.lua:494
+- `fitClip` — source/engine/nodes/animation/animator.lua:60
+- `initialize` — source/engine/nodes/animation/animator.lua:13
+- `load` — source/engine/nodes/animation/animator.lua:98
+- `mount` — source/engine/nodes/animation/animator.lua:38
+- `of` — source/engine/nodes/animation/animator.lua:24
+- `removeController` — source/engine/nodes/animation/animator.lua:244
+- `removeModifier` — source/engine/nodes/animation/animator.lua:212
+- `transition` — source/engine/nodes/animation/animator.lua:153
+- `update` — source/engine/nodes/animation/animator.lua:306
 <!-- generated:end -->

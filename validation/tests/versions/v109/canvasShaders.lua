@@ -50,23 +50,23 @@ local function scene()
     return { world = world, ui = ui, shot = shot, resources = resources }
 end
 
-local function effect(s, file, properties)
+-- A Shader2D on `parent` (the World2D by default: the whole screen).
+local function effect(s, file, properties, parent)
     properties = properties or {}
     properties.name = properties.name or file
     properties.shaderPath = fixtures .. file
+    return s.ui:create('Shader2D', properties, parent or s.ui)
+end
+
+local function frame(s, properties, parent)
     properties.position = properties.position or { 0, 0, 0, 0 }
     properties.size = properties.size or { 1, 0, 1, 0 }
-    return s.ui:create('Shader2D', properties, s.ui.content)
+    return s.ui:create('Frame', properties, parent or s.ui.content)
 end
 
 local function screenUV(self)
     local s = scene()
-    -- Interface under the effect (a Default2D effect works on the interface).
-    s.ui:create(
-        'Frame',
-        { position = { 0, 0, 0, 0 }, size = { 1, 0, 1, 0 }, backgroundColor = { 1, 1, 1 } },
-        s.ui.content
-    )
+    frame(s, { backgroundColor = { 1, 1, 1 } })
     local node = effect(s, 'screenUV2D.glsl')
     s.shot()
     local image = s.shot()
@@ -78,17 +78,22 @@ local function screenUV(self)
             g
         )
     )
-    -- On a node covering the right half, UV runs 0..1 inside the node and SCREEN_UV over the
+    -- On a parent covering the right half, UV runs 0..1 inside the parent and SCREEN_UV over the
     -- screen.
-    node.shaderPath = fixtures .. 'nodeUV2D.glsl'
-    node.position, node.size = { 0.5, 0, 0, 0 }, { 0.5, 0, 1, 0 }
+    node:destroy()
+    local half = frame(s, {
+        position = { 0.5, 0, 0, 0 },
+        size = { 0.5, 0, 1, 0 },
+        backgroundColor = { 1, 1, 1 },
+    })
+    effect(s, 'nodeUV2D.glsl', nil, half)
     s.shot()
     image = s.shot()
     r, g = image:getPixel(WIDTH * 0.75, HEIGHT * 0.5)
     local b = select(3, image:getPixel(WIDTH * 0.75, HEIGHT * 0.5))
     self:check(
         near(r, 0.5) and near(g, 0.5) and near(b, 0.75),
-        ('UV runs 0..1 inside the node, SCREEN_UV over the screen (%.2f, %.2f, %.2f)'):format(
+        ('UV runs 0..1 inside the parent, SCREEN_UV over the screen (%.2f, %.2f, %.2f)'):format(
             r,
             g,
             b
@@ -106,14 +111,14 @@ local function screenTexture(self)
     local r, g, b = s.shot():getPixel(WIDTH / 2, HEIGHT / 2)
     self:check(
         b > 0.4 and r < 0.1,
-        ('hint_screen_texture reads the 3D render under a Shader2D whose layer reaches it (%.2f, %.2f, %.2f)'):format(
+        ('hint_screen_texture reads the 3D render under a Shader2D on the World2D whose layer reaches it (%.2f, %.2f, %.2f)'):format(
             r,
             g,
             b
         )
     )
-    -- Default2D does not interact with Default3D: the effect works on the interface only and
-    -- leaves the 3D render as it is, instead of covering it with the empty interface picture.
+    -- Default2D does not interact with Default3D: there is nothing under the World2D for the effect,
+    -- and its opaque result does not cover the 3D render.
     node.shaderLayer = 'Default2D'
     s.shot()
     r, g, b = s.shot():getPixel(WIDTH / 2, HEIGHT / 2)
@@ -125,21 +130,27 @@ local function screenTexture(self)
             b
         )
     )
-    s.ui:create(
-        'Frame',
-        {
-            position = { 0, 0, 0, 0 },
-            size = { 1, 0, 1, 0 },
-            backgroundColor = { 0, 1, 0 },
-            zIndex = -1,
-        },
-        s.ui.content
-    )
+    -- On an empty panel the effect reads the interface under the panel, only inside it.
+    node:destroy()
+    frame(s, { backgroundColor = { 1, 0, 0 } })
+    local panel = frame(s, {
+        position = { 0.5, 0, 0, 0 },
+        size = { 0.5, 0, 1, 0 },
+        backgroundTransparency = 1,
+    })
+    effect(s, 'screenOver3D2D.glsl', nil, panel)
     s.shot()
-    r, g, b = s.shot():getPixel(WIDTH / 2, HEIGHT / 2)
+    local image = s.shot()
+    r, g, b = image:getPixel(WIDTH * 0.75, HEIGHT / 2)
+    local lr, _, lb = image:getPixel(WIDTH * 0.25, HEIGHT / 2)
     self:check(
-        g > 0.9 and r < 0.1 and b < 0.1,
-        ('...and still processes the interface under it (%.2f, %.2f, %.2f)'):format(r, g, b)
+        b > 0.9 and r < 0.1 and lr > 0.9 and lb < 0.1,
+        ('...and on a panel it reads the interface under the panel, inside the panel only (%.2f %.2f, %.2f %.2f)'):format(
+            r,
+            b,
+            lr,
+            lb
+        )
     )
     s.world:release()
 end
@@ -150,12 +161,7 @@ local function ownTexture(self)
     katsa.graphics.setCanvas(green)
     katsa.graphics.clear(0, 1, 0, 1)
     katsa.graphics.setCanvas()
-    -- The effect works on the interface: a blue frame under it.
-    s.ui:create(
-        'Frame',
-        { position = { 0, 0, 0, 0 }, size = { 1, 0, 1, 0 }, backgroundColor = { 0, 0, 1 } },
-        s.ui.content
-    )
+    frame(s, { backgroundColor = { 0, 0, 1 } })
     local node = effect(s, 'sampler2D.glsl', { uniforms = { pattern = green } })
     s.shot()
     local image = s.shot()
@@ -182,10 +188,207 @@ local function ownTexture(self)
     s.world:release()
 end
 
+-- A Shader2D acts on its parent: the parent's own picture, not its neighbours.
+local function parentScope(self)
+    local s = scene()
+    local panel = frame(s, {
+        name = 'Panel',
+        position = { 0, 0, 0, 0 },
+        size = { 0.5, 0, 1, 0 },
+        backgroundColor = { 1, 1, 0 },
+    })
+    -- A sibling drawn after the panel overlaps its right part.
+    frame(s, {
+        name = 'Cover',
+        position = { 0.25, 0, 0, 0 },
+        size = { 0.5, 0, 1, 0 },
+        backgroundColor = { 0, 1, 0 },
+        zIndex = 2,
+    })
+    local node = effect(s, 'invert.glsl', nil, panel)
+    self:check(
+        node.position == nil and node.size == nil and node.layerGroup == nil,
+        'A Shader2D has no position, size or layer group of its own'
+    )
+    s.shot()
+    local image = s.shot()
+    local r, g, b = image:getPixel(WIDTH * 0.1, HEIGHT / 2)
+    local cr, cg, cb = image:getPixel(WIDTH * 0.4, HEIGHT / 2)
+    local wr = image:getPixel(WIDTH * 0.9, HEIGHT / 2)
+    self:check(
+        r < 0.1 and g < 0.1 and b > 0.9,
+        ('The effect processes its parent (yellow inverted to blue: %.2f %.2f %.2f)'):format(
+            r,
+            g,
+            b
+        )
+    )
+    self:check(
+        cr < 0.1 and cg > 0.9 and cb < 0.1 and wr > 0.4,
+        ('A sibling drawn later and the 3D render beside the parent stay as they are (%.2f %.2f %.2f, %.2f)'):format(
+            cr,
+            cg,
+            cb,
+            wr
+        )
+    )
+    -- transparency: 1 leaves the picture, 0.5 mixes half and half.
+    node.transparency = 0.5
+    s.shot()
+    r, g, b = s.shot():getPixel(WIDTH * 0.1, HEIGHT / 2)
+    self:check(
+        near(r, 0.5) and near(g, 0.5) and near(b, 0.5),
+        ('transparency 0.5 mixes the result with the unprocessed picture (%.2f %.2f %.2f)'):format(
+            r,
+            g,
+            b
+        )
+    )
+    node.transparency = 1
+    s.shot()
+    r, g, b = s.shot():getPixel(WIDTH * 0.1, HEIGHT / 2)
+    self:check(r > 0.9 and g > 0.9 and b < 0.1, 'transparency 1 leaves the picture unchanged')
+    node.transparency = 0
+    s.ui.content:find('Cover'):destroy()
+    -- Nested hosts: an inner effect on a child, then the parent's effect over the whole parent.
+    local inner = frame(s, {
+        name = 'Inner',
+        position = { 0, 0, 0, 0 },
+        size = { 0.5, 0, 1, 0 },
+        backgroundColor = { 1, 1, 0 },
+    }, panel)
+    effect(s, 'invert.glsl', nil, inner)
+    s.shot()
+    image = s.shot()
+    r, g, b = image:getPixel(WIDTH * 0.1, HEIGHT / 2)
+    local or_, og, ob = image:getPixel(WIDTH * 0.35, HEIGHT / 2)
+    self:check(
+        r > 0.9 and g > 0.9 and b < 0.1 and or_ < 0.1 and ob > 0.9,
+        ('Effects on a child and on its parent both apply (inverted twice: %.2f %.2f %.2f; once: %.2f %.2f %.2f)'):format(
+            r,
+            g,
+            b,
+            or_,
+            og,
+            ob
+        )
+    )
+    s.world:release()
+end
+
+-- The parent's picture keeps its shape and transparency.
+-- A layer that reaches the 3D render (new layers interact with every layer).
+local function world2DLayer(s)
+    if not s.world.shaderLayers.priorities.Screen then
+        s.world.shaderLayers:add('Screen', 10)
+    end
+end
+
+local function parentShape(self)
+    local s = scene()
+    local grey = 'invert.glsl'
+    local panel = frame(s, {
+        name = 'Rounded',
+        position = { 0, 0, 0, 0 },
+        size = { 1, 0, 1, 0 },
+        backgroundColor = { 1, 1, 1 },
+    })
+    s.ui:create('UICorner', { radius = { 0, 24 } }, panel)
+    effect(s, 'opaque2D.glsl', nil, panel)
+    s.shot()
+    local image = s.shot()
+    local r, g, b = image:getPixel(1, 1)
+    local cr, cg, cb = image:getPixel(WIDTH / 2, HEIGHT / 2)
+    self:check(
+        r > 0.4 and g < 0.1 and b < 0.1 and cr < 0.1 and cg < 0.1 and cb > 0.9,
+        ('An opaque effect on a rounded parent stays inside its corners (corner %.2f %.2f %.2f, centre %.2f %.2f %.2f)'):format(
+            r,
+            g,
+            b,
+            cr,
+            cg,
+            cb
+        )
+    )
+    panel.backgroundTransparency = 0.5
+    s.shot()
+    cr, cg, cb = s.shot():getPixel(WIDTH / 2, HEIGHT / 2)
+    self:check(
+        near(cr, 0.25, 0.06) and near(cb, 0.5, 0.06),
+        ('An opaque effect on a half transparent parent covers no more than the parent: half blue over the red wall (%.2f %.2f %.2f)'):format(
+            cr,
+            cg,
+            cb
+        )
+    )
+    -- An empty rounded panel with an effect that reads the picture under it (frosted glass): the
+    -- result covers the panel's shape, its corners stay clear.
+    panel:destroy()
+    world2DLayer(s)
+    local glass = frame(s, {
+        name = 'Glass',
+        size = { 1, 0, 1, 0 },
+        backgroundTransparency = 1,
+    })
+    s.ui:create('UICorner', { radius = { 0, 24 } }, glass)
+    effect(s, 'underOpaque2D.glsl', { shaderLayer = 'Screen' }, glass)
+    s.shot()
+    image = s.shot()
+    r, g, b = image:getPixel(1, 1)
+    cr, cg, cb = image:getPixel(WIDTH / 2, HEIGHT / 2)
+    self:check(
+        r > 0.4 and b < 0.1 and cr < 0.1 and cb > 0.9,
+        ('Frosted glass on an empty rounded panel keeps its corners (corner %.2f %.2f %.2f, centre %.2f %.2f %.2f)'):format(
+            r,
+            g,
+            b,
+            cr,
+            cg,
+            cb
+        )
+    )
+    glass:destroy()
+    -- A faded CanvasGroup: the effect runs on the group's picture, then the group fades.
+    local group = s.ui:create('CanvasGroup', {
+        name = 'Faded',
+        size = { 1, 0, 1, 0 },
+        transparency = 0.5,
+    }, s.ui.content)
+    frame(s, { backgroundColor = { 1, 1, 0 } }, group)
+    effect(s, grey, nil, group)
+    s.shot()
+    r, g, b = s.shot():getPixel(WIDTH / 2, HEIGHT / 2)
+    self:check(
+        near(r, 0.25, 0.06) and near(g, 0, 0.06) and near(b, 0.5, 0.06),
+        ('An effect on a faded CanvasGroup fades with the group (blue at half over the red wall: %.2f %.2f %.2f)'):format(
+            r,
+            g,
+            b
+        )
+    )
+    s.world:release()
+end
+
+local function placement(self)
+    local s = scene()
+    local ok = pcall(effect, s, 'invert.glsl', nil, s.ui)
+    self:check(ok, 'A Shader2D may sit right under the World2D')
+    local corner = s.ui:create('UICorner', {}, frame(s, {}))
+    local okModifier, message = pcall(effect, s, 'invert.glsl', nil, corner)
+    self:check(
+        not okModifier and tostring(message):find('modifier', 1, true) ~= nil,
+        'A Shader2D under another modifier is an error that says why: ' .. tostring(message)
+    )
+    s.world:release()
+end
+
 function Module.run(self)
     screenUV(self)
     screenTexture(self)
     ownTexture(self)
+    parentScope(self)
+    parentShape(self)
+    placement(self)
 end
 
 return Module

@@ -9,7 +9,7 @@ Low-level API `katsa.scene`.
 
 ## `open`
 
-Source: source/engine/scenes/startup/windowHost.lua:337
+Source: source/engine/scenes/startup/windowHost.lua:340
 
     function katsa.scene.open(source, options)
 

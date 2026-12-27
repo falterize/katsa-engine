@@ -48,7 +48,7 @@ Base chain: Node
 - `checkBreak` — source/engine/physics/2d/joints.lua:153
 - `initialize` — source/engine/nodes/physics/2d/constraints2D.lua:39
 - `mount` — source/engine/nodes/physics/2d/constraints2D.lua:51
-- `releaseJoint` — source/engine/nodes/physics/2d/constraints2D.lua:76
-- `repair` — source/engine/nodes/physics/2d/constraints2D.lua:92
+- `releaseJoint` — source/engine/nodes/physics/2d/constraints2D.lua:79
+- `repair` — source/engine/nodes/physics/2d/constraints2D.lua:95
 - `step` — source/engine/physics/2d/joints.lua:70
 <!-- generated:end -->

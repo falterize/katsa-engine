@@ -51,6 +51,9 @@ function Arrangement.install(UI)
                 arrange(n.children, px, py, pw, ph, clip, hard)
             elseif n:isA('Node2D') then
                 arrange(n.children, 0, 0, n.size[1], n.size[2], nil, nil)
+            elseif n.modifier then
+                -- Modifiers have no rectangle: `place` hands them their parent's (applyLayout).
+                n._x, n._y, n._width, n._height = nil, nil, nil, nil
             elseif n:isA('UINode') then
                 local x, y, w, h = Metrics.rect(n, pw, ph)
                 n._x, n._y, n._width, n._height = px + x, py + y, w, h

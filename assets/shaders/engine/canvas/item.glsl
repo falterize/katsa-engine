@@ -1,19 +1,27 @@
 #pragma language glsl3
 // canvas_item program: Shader2D post effects and UI materials.
 //
-// COLOR starts as the sampled texel times the vertex colour. A Shader2D reads the composited
-// scene canvas (TEXTURE): SCREEN_UV addresses it (0..1 over the screen), UV is 0..1 inside the
-// node's rectangle, and `shaderAmount` (1 - shaderTransparency) blends the result with the
-// untouched pixel. The built-ins are listed in composer/builtins.lua.
+// COLOR starts as the sampled texel times the vertex colour. A Shader2D reads the picture of its
+// parent (TEXTURE): SCREEN_UV addresses it (0..1 over the screen), UV is 0..1 inside the parent's
+// rectangle, and `shaderAmount` (1 - transparency) blends the result with the untouched pixel.
+// The built-ins are listed in composer/builtins.lua.
 uniform highp float time;
 uniform highp vec2 canvasSize;
 uniform highp vec2 regionOrigin;
 uniform highp vec2 regionExtent;
 uniform float shaderAmount;
-// False when the effect's shader layer does not reach the 3D render: the picture under the effect
-// is the interface alone, and the result may cover no more than the interface did, so the 3D
-// render around and behind the interface stays as it is.
-uniform bool sceneUnder;
+// The result never covers more than the parent's picture plus what is under it: where neither has
+// pixels (the 3D render outside the effect's layer, empty screen) the effect leaves the canvas as
+// it is, so an effect that writes opaque colours does not paint over the 3D render. `coverageFree`
+// is true when the picture is opaque anyway (the World2D with the 3D render under its interface);
+// `readsUnder` when the shader reads the picture under the parent (hint_screen_texture), which is
+// then also `underTexture`.
+uniform bool coverageFree;
+uniform bool readsUnder;
+uniform Image underTexture;
+// The parent's corner radius in pixels (UICorner): the picture under the parent only counts inside
+// the parent's shape, so frosted glass on an empty rounded panel keeps its corners.
+uniform highp float regionRadius;
 // linear_depth() for the 3D render under the effect.
 #include "../chunks/linearDepth.glsl"
 
@@ -52,9 +60,23 @@ vec4 effect(vec4 color, Image image, vec2 uv, vec2 screenPosition) {
     KATSA_USER_FRAGMENT;
 #undef TEXTURE
     vec4 result = mix(base, COLOR, shaderAmount);
-    if (!sceneUnder && result.a > base.a) {
-        // Premultiplied: scaling all four channels keeps the colour and lowers the coverage.
-        result *= base.a / result.a;
+    if (!coverageFree) {
+        float limit = base.a;
+        if (readsUnder) {
+            float under = Texel(underTexture, uv).a;
+            float shape = 1.0;
+            if (regionRadius > 0.0) {
+                highp vec2 q = abs((UV - 0.5) * REGION_SIZE) - REGION_SIZE * 0.5 + regionRadius;
+                highp float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - regionRadius;
+                shape = clamp(0.5 - d, 0.0, 1.0);
+            }
+            // The parent's own pixels always count (children may overflow its corners).
+            limit = max(base.a, min(1.0 - (1.0 - base.a) * (1.0 - under), shape));
+        }
+        if (result.a > limit) {
+            // Premultiplied: scaling all four channels keeps the colour and lowers the coverage.
+            result *= limit / result.a;
+        }
     }
     return result;
 #else

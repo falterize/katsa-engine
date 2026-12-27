@@ -4,7 +4,7 @@ Engine module `source.engine.scenes.runtime.systems`.
 
 ## `add`
 
-Source: source/engine/scenes/runtime/systems.lua:8
+Source: source/engine/scenes/runtime/systems.lua:9
 
     function Systems:add(name, system, enabled)
 
@@ -12,7 +12,7 @@ NO COMMENT
 
 ## `discover`
 
-Source: source/engine/scenes/runtime/systems.lua:26
+Source: source/engine/scenes/runtime/systems.lua:43
 
     function Systems:discover(context, state, settings)
 
@@ -23,7 +23,7 @@ create(state, scene, context, settings) returning the system. `context` is the s
 
 ## `isEnabled`
 
-Source: source/engine/scenes/runtime/systems.lua:71
+Source: source/engine/scenes/runtime/systems.lua:102
 
     function Systems:isEnabled(name)
 
@@ -31,7 +31,7 @@ NO COMMENT
 
 ## `new`
 
-Source: source/engine/scenes/runtime/systems.lua:4
+Source: source/engine/scenes/runtime/systems.lua:5
 
     function Systems.new(scene)
 
@@ -39,7 +39,7 @@ NO COMMENT
 
 ## `release`
 
-Source: source/engine/scenes/runtime/systems.lua:110
+Source: source/engine/scenes/runtime/systems.lua:141
 
     function Systems:release()
 
@@ -47,7 +47,7 @@ NO COMMENT
 
 ## `setEnabled`
 
-Source: source/engine/scenes/runtime/systems.lua:61
+Source: source/engine/scenes/runtime/systems.lua:85
 
     function Systems:setEnabled(name, enabled)
 
@@ -55,7 +55,7 @@ NO COMMENT
 
 ## `update`
 
-Source: source/engine/scenes/runtime/systems.lua:98
+Source: source/engine/scenes/runtime/systems.lua:129
 
     function Systems:update(first, second)
 
@@ -63,7 +63,7 @@ NO COMMENT
 
 ## `update2D`
 
-Source: source/engine/scenes/runtime/systems.lua:106
+Source: source/engine/scenes/runtime/systems.lua:137
 
     function Systems:update2D(first, second)
 
@@ -71,7 +71,7 @@ NO COMMENT
 
 ## `update3D`
 
-Source: source/engine/scenes/runtime/systems.lua:102
+Source: source/engine/scenes/runtime/systems.lua:133
 
     function Systems:update3D(first, second)
 

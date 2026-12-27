@@ -27,15 +27,12 @@ function Module.run(self)
     scene:update(1 / 60, 1 / 60)
     local ui = scene.root:find('World3D/World2D')
     local effect = ui:create('Shader2D', {
-        position = { 0, 0, 0, 0 },
-        size = { 1, 0, 1, 0 },
         zIndex = 500,
-        backgroundTransparency = 1,
         shaderPath = 'validation/tests/fixtures/shaders/invert.glsl',
-    }, ui.content)
+    }, ui)
     for _, list in ipairs({ ui.children, ui.content.children }) do
         for _, child in ipairs(list) do
-            if child ~= effect and child ~= ui.content then
+            if child ~= effect and child ~= ui.content and not child.modifier then
                 child.visible = false
             end
         end

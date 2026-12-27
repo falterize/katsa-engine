@@ -18,4 +18,4 @@ Base chain: Node
 
 - `apply` — source/plugins/tools/imgui/nodes/imGuiLayer.lua:46
 - `draw` — source/plugins/tools/imgui/nodes/imGuiLayer.lua:61
-- `initialize` — source/engine/nodes/core/specialNode.lua:56
+- `initialize` — source/engine/nodes/core/specialNode.lua:80

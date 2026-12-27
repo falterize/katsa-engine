@@ -151,7 +151,6 @@ local fields = {
 }
 local limits = {
     timeScale = { 0, 100 },
-    shaderTransparency = { 0, 1 },
     maxParticles = { 0, 16384, true },
     collisionBudget = { 0, 1024, true },
     maxSteps = { 1, 8, true },

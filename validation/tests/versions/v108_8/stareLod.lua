@@ -64,15 +64,14 @@ function Module.run(self)
     local slider = ui:find('LodControls/Slider') or ui.content:find('LodControls'):find('Slider')
     self:check(slider ~= nil, 'The LOD panel has the max distance slider')
 
-    local effect = ui.content:find('Datamosh')
+    -- The screen effects sit on the World2D: they process the whole screen.
+    local effect = ui:find('Datamosh')
     self:check(
         effect and effect.enabled == false and not scene.settings.datamosh.enabled,
         'The Datamosh shader exists and is off by default'
     )
     for _, node in ipairs(ui.content.children) do
-        if node ~= effect then
-            node.visible = false
-        end
+        node.visible = false
     end
     effect.enabled = true
     render(scene)

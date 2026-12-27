@@ -23,17 +23,17 @@ Base chain: Node3D → Node
 
 ## Own methods
 
-- `canSee` — source/engine/cameras/camera.lua:235
-- `checkFov` — source/engine/cameras/camera.lua:63
-- `getLookRotation` — source/engine/cameras/camera.lua:244
-- `isOrthographic` — source/engine/cameras/camera.lua:78
-- `look` — source/engine/cameras/camera.lua:257
+- `canSee` — source/engine/cameras/camera.lua:243
+- `checkFov` — source/engine/cameras/camera.lua:64
+- `getLookRotation` — source/engine/cameras/camera.lua:252
+- `isOrthographic` — source/engine/cameras/camera.lua:84
+- `look` — source/engine/cameras/camera.lua:265
 - `mount` — source/engine/nodes/spatial/camera3D.lua:5
-- `move` — source/engine/cameras/camera.lua:272
-- `new` — source/engine/cameras/camera.lua:14
-- `pixelsPerUnitAt` — source/engine/cameras/camera.lua:202
-- `project` — source/engine/cameras/camera.lua:180
-- `screenRay` — source/engine/cameras/camera.lua:212
-- `update` — source/engine/cameras/camera.lua:84
-- `viewToScreen` — source/engine/cameras/camera.lua:193
-- `zoomBy` — source/engine/cameras/camera.lua:71
+- `move` — source/engine/cameras/camera.lua:280
+- `new` — source/engine/cameras/camera.lua:15
+- `pixelsPerUnitAt` — source/engine/cameras/camera.lua:210
+- `project` — source/engine/cameras/camera.lua:188
+- `screenRay` — source/engine/cameras/camera.lua:220
+- `update` — source/engine/cameras/camera.lua:90
+- `viewToScreen` — source/engine/cameras/camera.lua:201
+- `zoomBy` — source/engine/cameras/camera.lua:72

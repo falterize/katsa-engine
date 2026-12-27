@@ -8,14 +8,6 @@ local function less(a, b)
     if za ~= zb then
         return za < zb
     end
-    local world = a.node._sceneWorld or b.node._sceneWorld
-    if world then
-        local pa = a.node:isA('Shader2D') and world.shaderLayers:priority(a.node.shaderLayer) or 0
-        local pb = b.node:isA('Shader2D') and world.shaderLayers:priority(b.node.shaderLayer) or 0
-        if pa ~= pb then
-            return pa < pb
-        end
-    end
     return a.index < b.index
 end
 

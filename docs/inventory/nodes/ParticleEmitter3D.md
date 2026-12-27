@@ -55,12 +55,12 @@ Base chain: Node3D → Node
 
 ## Own methods
 
-- `clear` — source/engine/nodes/effects/particleEmitter3D.lua:146
-- `emissionMatrix` — source/engine/nodes/effects/particleEmitter3D.lua:113
-- `emit` — source/engine/nodes/effects/particleEmitter3D.lua:140
-- `getRenderWorldMatrix` — source/engine/nodes/effects/particleEmitter3D.lua:135
-- `getWorldMatrix` — source/engine/nodes/effects/particleEmitter3D.lua:130
-- `initialize` — source/engine/nodes/effects/particleEmitter3D.lua:67
-- `mount` — source/engine/nodes/effects/particleEmitter3D.lua:84
-- `setAdornee` — source/engine/nodes/effects/particleEmitter3D.lua:107
-- `setSeed` — source/engine/nodes/effects/particleEmitter3D.lua:155
+- `clear` — source/engine/nodes/effects/particleEmitter3D.lua:149
+- `emissionMatrix` — source/engine/nodes/effects/particleEmitter3D.lua:114
+- `emit` — source/engine/nodes/effects/particleEmitter3D.lua:141
+- `getRenderWorldMatrix` — source/engine/nodes/effects/particleEmitter3D.lua:136
+- `getWorldMatrix` — source/engine/nodes/effects/particleEmitter3D.lua:131
+- `initialize` — source/engine/nodes/effects/particleEmitter3D.lua:68
+- `mount` — source/engine/nodes/effects/particleEmitter3D.lua:85
+- `setAdornee` — source/engine/nodes/effects/particleEmitter3D.lua:108
+- `setSeed` — source/engine/nodes/effects/particleEmitter3D.lua:158

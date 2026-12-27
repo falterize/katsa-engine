@@ -51,6 +51,18 @@ local omit = {
     Root = { 'visible', 'replicated' },
 }
 
+-- A UI modifier (UICorner, UIStroke, Shader2D) acts on its parent: it has no rectangle or layer
+-- group of its own.
+local modifierOmits = {
+    'position',
+    'size',
+    'anchorPoint',
+    'relativeTo',
+    'sizeRelativeTo',
+    'positionRelativeTo',
+    'layerGroup',
+}
+
 local cache = setmetatable({}, { __mode = 'k' })
 
 -- The set of omitted property names of a class (own list, plugin list and ancestors').
@@ -68,6 +80,11 @@ local function omitted(class)
             end
         end
         node = node.base
+    end
+    if class and class.modifier then
+        for _, key in ipairs(modifierOmits) do
+            set[key] = true
+        end
     end
     if class then
         cache[class] = set

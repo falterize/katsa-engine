@@ -17,7 +17,7 @@ NO COMMENT
 
 ## `addLayer`
 
-Source: source/engine/world/world.lua:107
+Source: source/engine/world/world.lua:111
 
     function World3D:addLayer(name)
 
@@ -25,7 +25,7 @@ NO COMMENT
 
 ## `addLight`
 
-Source: source/engine/world/world.lua:258
+Source: source/engine/world/world.lua:276
 
     function World3D:addLight(l)
 
@@ -41,7 +41,7 @@ NO COMMENT
 
 ## `configure`
 
-Source: source/engine/world/world.lua:209
+Source: source/engine/world/world.lua:227
 
     function World3D:configure(values)
 
@@ -50,7 +50,7 @@ Sets Environment values from a table: `world:configure({ sky = { enabled = false
 
 ## `create`
 
-Source: source/engine/world/world.lua:146
+Source: source/engine/world/world.lua:150
 
     function World3D:create(className, properties, parent)
 
@@ -58,7 +58,7 @@ NO COMMENT
 
 ## `createPhysics`
 
-Source: source/engine/world/world.lua:95
+Source: source/engine/world/world.lua:96
 
     function World3D:createPhysics(settings)
 
@@ -74,7 +74,7 @@ NO COMMENT
 
 ## `invalidateRender`
 
-Source: source/engine/world/world.lua:243
+Source: source/engine/world/world.lua:261
 
     function World3D:invalidateRender()
 
@@ -82,7 +82,7 @@ NO COMMENT
 
 ## `loadModel`
 
-Source: source/engine/world/world.lua:184
+Source: source/engine/world/world.lua:202
 
     function World3D:loadModel(path, settings)
 
@@ -90,7 +90,7 @@ NO COMMENT
 
 ## `new`
 
-Source: source/engine/world/world.lua:37
+Source: source/engine/world/world.lua:38
 
     function World3D.new(resources, lighting, options)
 
@@ -98,7 +98,7 @@ NO COMMENT
 
 ## `occluded`
 
-Source: source/engine/world/world.lua:300
+Source: source/engine/world/world.lua:318
 
     function World3D:occluded(camera, x, y, distance)
 
@@ -106,7 +106,7 @@ Picking occurs only on a press, never as per-frame CPU triangle rendering.
 
 ## `registerName`
 
-Source: source/engine/world/world.lua:335
+Source: source/engine/world/world.lua:353
 
     function World3D:registerName(object, name)
 
@@ -115,7 +115,7 @@ Source: source/engine/world/world.lua:335
 
 ## `registerNodeType`
 
-Source: source/engine/world/world.lua:191
+Source: source/engine/world/world.lua:209
 
     function World3D:registerNodeType(name, definition)
 
@@ -123,7 +123,7 @@ NO COMMENT
 
 ## `release`
 
-Source: source/engine/world/world.lua:247
+Source: source/engine/world/world.lua:265
 
     function World3D:release()
 
@@ -131,7 +131,7 @@ NO COMMENT
 
 ## `removeBillboard`
 
-Source: source/engine/world/world.lua:391
+Source: source/engine/world/world.lua:409
 
     function World3D:removeBillboard(billboard)
 
@@ -139,7 +139,7 @@ NO COMMENT
 
 ## `removeLight`
 
-Source: source/engine/world/world.lua:377
+Source: source/engine/world/world.lua:395
 
     function World3D:removeLight(light)
 
@@ -147,7 +147,7 @@ NO COMMENT
 
 ## `removeObject`
 
-Source: source/engine/world/world.lua:363
+Source: source/engine/world/world.lua:381
 
     function World3D:removeObject(object)
 
@@ -155,7 +155,7 @@ NO COMMENT
 
 ## `renameObject`
 
-Source: source/engine/world/world.lua:357
+Source: source/engine/world/world.lua:375
 
     function World3D:renameObject(object, name)
 
@@ -179,7 +179,7 @@ NO COMMENT
 
 ## `setInteractionSource`
 
-Source: source/engine/world/world.lua:195
+Source: source/engine/world/world.lua:213
 
     function World3D:setInteractionSource(node)
 
@@ -187,7 +187,7 @@ NO COMMENT
 
 ## `setLayerVisible`
 
-Source: source/engine/world/world.lua:111
+Source: source/engine/world/world.lua:115
 
     function World3D:setLayerVisible(camera, name, enabled)
 
@@ -195,7 +195,7 @@ NO COMMENT
 
 ## `setQualityProfile`
 
-Source: source/engine/world/world.lua:214
+Source: source/engine/world/world.lua:232
 
     function World3D:setQualityProfile(name)
 
@@ -203,7 +203,7 @@ NO COMMENT
 
 ## `unregisterName`
 
-Source: source/engine/world/world.lua:342
+Source: source/engine/world/world.lua:360
 
     function World3D:unregisterName(object)
 
@@ -219,7 +219,7 @@ NO COMMENT
 
 ## `updateCameras`
 
-Source: source/engine/world/world.lua:117
+Source: source/engine/world/world.lua:121
 
     function World3D:updateCameras(dt)
 
@@ -227,7 +227,7 @@ NO COMMENT
 
 ## `updateNodes`
 
-Source: source/engine/world/world.lua:229
+Source: source/engine/world/world.lua:247
 
     function World3D:updateNodes(dt)
 

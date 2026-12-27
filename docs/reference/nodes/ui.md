@@ -138,15 +138,15 @@ Methods:
 
 ### Shader2D
 
-Draws a custom shader over a UI area.
+A `canvas_item` effect on its parent: processes the picture of the parent and its descendants (under the World2D, the whole screen). A modifier: no position, size or layer group of its own.
 
 Base class and inherited properties: [UINode](ui.md#uinode) → [Node](core.md#node).
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `shaderLayer` | string | `Default2D` | `Default2D`, `Default3D` | Layer the shader is applied to. |
+| `shaderLayer` | string | `Default2D` | `Default2D`, `Default3D` | Shader layer: priority and interactions (and whether the 3D render is processed too). |
 | `shaderPath` | string | `''` | — | Path of the shader file. |
-| `shaderTransparency` | number | `0` | 0…1 | How much of the original picture shows through the shader result (0 = only the shader, 1 = the original unchanged). |
+| `transparency` | number | `0` | 0…1 | How much of the original picture shows through the shader result (0 = only the shader, 1 = the original unchanged). |
 | `uniforms` | table | `{}` | — | Values passed to the shader uniforms by name. |
 | `viewLayers` | string | `''` | — | Layer groups of the 3D scene this shader sees through hint_layer_texture and hint_layer_depth_texture, separated by commas (empty: it sees no layer pass). |
 

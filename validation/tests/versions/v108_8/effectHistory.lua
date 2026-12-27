@@ -57,9 +57,7 @@ function Module.run(self)
     local effect = ui:create('Shader2D', {
         name = 'Feedback',
         shaderPath = fixtures .. 'history2D.glsl',
-        position = { 0, 0, 0, 0 },
-        size = { 1, 0, 1, 0 },
-    }, ui.content)
+    }, ui)
     shot()
     local r, _, b = shot():getPixel(WIDTH / 2, HEIGHT / 2)
     self:check(
@@ -84,9 +82,7 @@ function Module.run(self)
     ui:create('Shader2D', {
         name = 'Motion',
         shaderPath = fixtures .. 'velocity2D.glsl',
-        position = { 0, 0, 0, 0 },
-        size = { 1, 0, 1, 0 },
-    }, ui.content)
+    }, ui)
     shot(true)
     local still = shot(true):getPixel(WIDTH / 2, HEIGHT / 2)
     camera.position = { 2, 0, 0 }
@@ -150,11 +146,9 @@ function Module.run(self)
     local mosh = ui4:create('Shader2D', {
         name = 'Mosh',
         shaderPath = 'game/scenes/stareShooter/assets/shaders/datamosh.glsl',
-        position = { 0, 0, 0, 0 },
-        size = { 1, 0, 1, 0 },
         animated = true,
         uniforms = { pin = 0 },
-    }, ui4.content)
+    }, ui4)
     local out = katsa.graphics.newCanvas(WIDTH, HEIGHT)
     local tick = 0
     local function mosh4()

@@ -45,19 +45,18 @@ sparks:emit(24)                     -- вспышка из 24 частиц
 
 ## Шейдеры
 
-`Shader2D` запускает шейдер над своим прямоугольником: размытие за меню, вспышка при попадании, марево.
+`Shader2D` запускает шейдер на своём родителе: вспышка при попадании на спрайте, матовое стекло на панели, марево на всём экране. Позиции и размера у него нет: он обрабатывает родителя и всё, что нарисовано внутри него, а на `World2D` — весь экран.
 
 ```lua
 -- fragment
-ui:create('Shader2D', {
+local flash = ui:create('Shader2D', {
     shaderPath = 'scene://shaders/flash.glsl',
-    position = { 0, 0, 0, 0 },
-    size = { 1, 0, 1, 0 },
-    shaderTransparency = 0,
-}, ui.content)
+    transparency = 1,               -- invisible until a hit
+}, playerSprite)
+flash.transparency = 0              -- full effect; animate it back to 1
 ```
 
-Шейдеры пишутся на языке движка в стиле Godot (`shader_type canvas_item`): `COLOR` приходит с пикселем под эффектом, `UV` идёт от 0 до 1 внутри узла, а `SCREEN_UV` — по всему экрану. Раздел [Шейдеры](../shaders/01-overview.md) объясняет язык, перечисляет все [встроенные переменные](../shaders/03-built-ins.md#canvas_item) и содержит [экранные эффекты для копирования](../shaders/06-examples.md#screen-and-interface-canvas_item-shader2d).
+Шейдеры пишутся на языке движка в стиле Godot (`shader_type canvas_item`): `COLOR` приходит с пикселем родителя, `UV` идёт от 0 до 1 внутри родителя, а `SCREEN_UV` — по всему экрану. Раздел [Шейдеры](../shaders/01-overview.md) объясняет язык, перечисляет все [встроенные переменные](../shaders/03-built-ins.md#canvas_item) и содержит [экранные эффекты для копирования](../shaders/06-examples.md#screen-and-interface-canvas_item-shader2d).
 
 ## Движение
 

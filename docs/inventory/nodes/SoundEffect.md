@@ -16,5 +16,5 @@ Base chain: Node
 
 ## Own methods
 
-- `initialize` — source/engine/nodes/audio/soundEffect.lua:6
-- `mount` — source/engine/nodes/audio/soundEffect.lua:14
+- `initialize` — source/engine/nodes/audio/soundEffect.lua:7
+- `mount` — source/engine/nodes/audio/soundEffect.lua:15

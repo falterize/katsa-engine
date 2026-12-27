@@ -30,30 +30,30 @@ world:create('Mesh3D', { shape = 'Box' }, pivot)
 
 ## Собственные методы
 
-- `decomposeMatrix` — source/engine/nodes/spatial/transformApi.lua:60
-- `getCFrame` — source/engine/nodes/spatial/node3D.lua:312
-- `getEffectiveOpacity` — source/engine/nodes/spatial/node3D.lua:44
-- `getLocalMatrix` — source/engine/nodes/spatial/transformApi.lua:41
-- `getLocalTransform` — source/engine/nodes/spatial/transformApi.lua:48
-- `getRenderWorldCFrame` — source/engine/nodes/spatial/node3D.lua:308
-- `getRenderWorldMatrix` — source/engine/nodes/spatial/node3D.lua:217
-- `getRenderWorldPosition` — source/engine/nodes/spatial/node3D.lua:281
-- `getVisibilityState` — source/engine/nodes/spatial/node3D.lua:60
-- `getWorldCFrame` — source/engine/nodes/spatial/node3D.lua:301
-- `getWorldMatrix` — source/engine/nodes/spatial/node3D.lua:91
-- `getWorldPosition` — source/engine/nodes/spatial/node3D.lua:289
-- `getWorldTransform` — source/engine/nodes/spatial/transformApi.lua:54
-- `initialize` — source/engine/nodes/spatial/node3D.lua:12
-- `isVisible` — source/engine/nodes/spatial/node3D.lua:78
-- `pointToLocalSpace` — source/engine/nodes/spatial/transformApi.lua:136
-- `pointToWorldSpace` — source/engine/nodes/spatial/transformApi.lua:129
-- `setCFrame` — source/engine/nodes/spatial/node3D.lua:317
-- `setLocalMatrix` — source/engine/nodes/spatial/transformApi.lua:92
-- `setLocalTransform` — source/engine/nodes/spatial/transformApi.lua:66
-- `setParent` — source/engine/nodes/spatial/transformApi.lua:166
-- `setWorldCFrame` — source/engine/nodes/spatial/transformApi.lua:122
-- `setWorldMatrix` — source/engine/nodes/spatial/transformApi.lua:98
-- `setWorldTransform` — source/engine/nodes/spatial/transformApi.lua:109
-- `vectorToLocalSpace` — source/engine/nodes/spatial/transformApi.lua:152
-- `vectorToWorldSpace` — source/engine/nodes/spatial/transformApi.lua:144
+- `decomposeMatrix` — source/engine/nodes/spatial/transformApi.lua:61
+- `getCFrame` — source/engine/nodes/spatial/node3D.lua:322
+- `getEffectiveOpacity` — source/engine/nodes/spatial/node3D.lua:45
+- `getLocalMatrix` — source/engine/nodes/spatial/transformApi.lua:42
+- `getLocalTransform` — source/engine/nodes/spatial/transformApi.lua:49
+- `getRenderWorldCFrame` — source/engine/nodes/spatial/node3D.lua:318
+- `getRenderWorldMatrix` — source/engine/nodes/spatial/node3D.lua:227
+- `getRenderWorldPosition` — source/engine/nodes/spatial/node3D.lua:291
+- `getVisibilityState` — source/engine/nodes/spatial/node3D.lua:61
+- `getWorldCFrame` — source/engine/nodes/spatial/node3D.lua:311
+- `getWorldMatrix` — source/engine/nodes/spatial/node3D.lua:92
+- `getWorldPosition` — source/engine/nodes/spatial/node3D.lua:299
+- `getWorldTransform` — source/engine/nodes/spatial/transformApi.lua:55
+- `initialize` — source/engine/nodes/spatial/node3D.lua:13
+- `isVisible` — source/engine/nodes/spatial/node3D.lua:79
+- `pointToLocalSpace` — source/engine/nodes/spatial/transformApi.lua:139
+- `pointToWorldSpace` — source/engine/nodes/spatial/transformApi.lua:132
+- `setCFrame` — source/engine/nodes/spatial/node3D.lua:327
+- `setLocalMatrix` — source/engine/nodes/spatial/transformApi.lua:95
+- `setLocalTransform` — source/engine/nodes/spatial/transformApi.lua:67
+- `setParent` — source/engine/nodes/spatial/transformApi.lua:169
+- `setWorldCFrame` — source/engine/nodes/spatial/transformApi.lua:125
+- `setWorldMatrix` — source/engine/nodes/spatial/transformApi.lua:101
+- `setWorldTransform` — source/engine/nodes/spatial/transformApi.lua:112
+- `vectorToLocalSpace` — source/engine/nodes/spatial/transformApi.lua:155
+- `vectorToWorldSpace` — source/engine/nodes/spatial/transformApi.lua:147
 <!-- generated:end -->

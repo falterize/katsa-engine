@@ -35,6 +35,6 @@ Base chain: Node3D → Node
 ## Own methods
 
 - `getLevel` — source/plugins/world/lod/nodes/lodGroup.lua:149
-- `initialize` — source/engine/nodes/core/specialNode.lua:56
+- `initialize` — source/engine/nodes/core/specialNode.lua:80
 - `scriptUpdate` — source/plugins/world/lod/nodes/lodGroup.lua:390
 - `update` — source/plugins/world/lod/nodes/lodGroup.lua:390

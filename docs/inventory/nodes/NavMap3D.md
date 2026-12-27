@@ -34,7 +34,7 @@ Base chain: Node3D → Node
 - `getCrowd` — source/plugins/world/pathfinding/nodes/navMap3D.lua:454
 - `getMap` — source/plugins/world/pathfinding/nodes/navMap3D.lua:103
 - `getMesh` — source/plugins/world/pathfinding/nodes/navMap3D.lua:418
-- `initialize` — source/engine/nodes/core/specialNode.lua:56
+- `initialize` — source/engine/nodes/core/specialNode.lua:80
 - `isBaked` — source/plugins/world/pathfinding/nodes/navMap3D.lua:108
 - `levelAt` — source/plugins/world/pathfinding/nodes/navMap3D.lua:469
 - `moveObstacle` — source/plugins/world/pathfinding/nodes/navMap3D.lua:444

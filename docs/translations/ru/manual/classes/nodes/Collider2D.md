@@ -48,8 +48,8 @@ ui:create('Collider2D', {
 
 ## Собственные методы
 
-- `descriptor` — source/engine/nodes/physics/2d/collider2D.lua:38
-- `initialize` — source/engine/nodes/physics/2d/collider2D.lua:23
-- `mount` — source/engine/nodes/physics/2d/collider2D.lua:31
-- `setPoints` — source/engine/nodes/physics/2d/collider2D.lua:63
+- `descriptor` — source/engine/nodes/physics/2d/collider2D.lua:41
+- `initialize` — source/engine/nodes/physics/2d/collider2D.lua:24
+- `mount` — source/engine/nodes/physics/2d/collider2D.lua:32
+- `setPoints` — source/engine/nodes/physics/2d/collider2D.lua:66
 <!-- generated:end -->

@@ -4,7 +4,7 @@ Engine module `source.engine.animation.clips.formats.flipbookXml`.
 
 ## `bind`
 
-Source: source/engine/animation/clips/formats/flipbookXml.lua:118
+Source: source/engine/animation/clips/formats/flipbookXml.lua:136
 
     function FlipbookXml.bind(resources, target, source)
 
@@ -12,7 +12,7 @@ NO COMMENT
 
 ## `load`
 
-Source: source/engine/animation/clips/formats/flipbookXml.lua:191
+Source: source/engine/animation/clips/formats/flipbookXml.lua:211
 
     function FlipbookXml.load(resources, path, target)
 
@@ -20,7 +20,7 @@ NO COMMENT
 
 ## `parse`
 
-Source: source/engine/animation/clips/formats/flipbookXml.lua:51
+Source: source/engine/animation/clips/formats/flipbookXml.lua:55
 
     function FlipbookXml.parse(text)
 
@@ -29,7 +29,7 @@ The narrow schema rejects unknown tags/attributes instead of ignoring typos.
 
 ## `playback`
 
-Source: source/engine/animation/clips/formats/flipbookXml.lua:183
+Source: source/engine/animation/clips/formats/flipbookXml.lua:203
 
     function FlipbookXml.playback(resources, target)
 
@@ -37,7 +37,7 @@ NO COMMENT
 
 ## `read`
 
-Source: source/engine/animation/clips/formats/flipbookXml.lua:109
+Source: source/engine/animation/clips/formats/flipbookXml.lua:125
 
     function FlipbookXml.read(resources, path)
 

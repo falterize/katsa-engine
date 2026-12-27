@@ -14,9 +14,9 @@ The structure is Godot 4's: `shader_type`, `render_mode`, `uniform` with hints, 
 
 | Godot | Katsa | Note |
 | --- | --- | --- |
-| `shader_type canvas_item` on a CanvasItem | `canvas_item` on a `Shader2D` | A `Shader2D` is a post effect over a rectangle; it does not replace how a sprite or control is drawn. |
-| `TEXTURE` in canvas_item (the node's texture) | `TEXTURE` = the picture under the effect | Read it at `SCREEN_UV`. |
-| `UV` in canvas_item (the texture coordinate) | `UV` = 0..1 inside the node's rectangle | Same meaning for a full-rectangle sprite. |
+| `shader_type canvas_item` on a CanvasItem | `canvas_item` on a `Shader2D` | A `Shader2D` is a post effect on its parent's picture; it does not replace how a sprite or control is drawn. |
+| `TEXTURE` in canvas_item (the node's texture) | `TEXTURE` = the parent's picture | Read it at `SCREEN_UV`. |
+| `UV` in canvas_item (the texture coordinate) | `UV` = 0..1 inside the parent's rectangle | Same meaning for a full-rectangle sprite. |
 | `SCREEN_PIXEL_SIZE`, `SCREEN_UV` | the same | |
 | `TEXTURE_PIXEL_SIZE` | `SCREEN_PIXEL_SIZE` | The picture is screen sized. |
 | `VERTEX` in canvas_item fragment | `REGION_ORIGIN + UV * REGION_SIZE` | Pixel position in the interface. |
@@ -52,7 +52,7 @@ The structure is Godot 4's: `shader_type`, `render_mode`, `uniform` with hints, 
 | `Cull Off`, `ZWrite Off` | `cull_disabled`, `depth_draw_never` |
 | `float4`, `lerp`, `frac`, `saturate(x)` | `vec4`, `mix`, `fract`, `clamp(x, 0.0, 1.0)` |
 | `mul(M, v)` | `M * v` |
-| Image effect (`OnRenderImage`) | a full-screen `Shader2D` on a layer that reaches 3D |
+| Image effect (`OnRenderImage`) | a `Shader2D` on the `World2D`, on a layer that reaches 3D |
 
 ## Shadertoy
 

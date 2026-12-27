@@ -4,7 +4,7 @@ Engine module `source.engine.import.models`.
 
 ## `decode`
 
-Source: source/engine/import/models.lua:25
+Source: source/engine/import/models.lua:26
 
     function Models.decode(path, resources)
 
@@ -12,7 +12,7 @@ NO COMMENT
 
 ## `instantiate`
 
-Source: source/engine/import/models.lua:130
+Source: source/engine/import/models.lua:137
 
     function Models.instantiate(world, model, settings)
 
@@ -20,7 +20,7 @@ Source: source/engine/import/models.lua:130
 
 ## `load`
 
-Source: source/engine/import/models.lua:80
+Source: source/engine/import/models.lua:87
 
     function Models.load(path, resources)
 
@@ -28,7 +28,7 @@ NO COMMENT
 
 ## `supports`
 
-Source: source/engine/import/models.lua:21
+Source: source/engine/import/models.lua:22
 
     function Models.supports(path)
 

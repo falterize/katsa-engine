@@ -1,6 +1,5 @@
 local ipairs = require('../../math.array').ipairs
 local PixelGrid = require('./pixelGrid')
-local Tags = require('../../graphics.shaders.tags')
 local Drawing = {}
 
 function Drawing.install(UI)
@@ -100,6 +99,7 @@ function Drawing.install(UI)
                 expandBounds(child.children, b)
             elseif
                 child:isA('UINode')
+                and not child.modifier
                 and child.visible ~= false
                 and not child._layoutCollapsed
             then
@@ -196,6 +196,18 @@ function Drawing.install(UI)
             end
         end
         g.push('all')
+        -- Inside a composited frame the group's canvas joins the stack of pictures, so effects
+        -- inside the group see what is under them (with the group's fade and tint).
+        local tint = n.groupColor
+        local joined = require('source.engine.ui.drawing.compositor').enterGroup(
+            self,
+            n._groupCanvas,
+            rx,
+            ry,
+            self.density,
+            tinted and { alpha * tint[1], alpha * tint[2], alpha * tint[3], alpha }
+                or { alpha, alpha, alpha, alpha }
+        )
         g.setCanvas({ n._groupCanvas, stencil = true })
         -- Clear the whole offscreen target, not the inherited viewport scissor.
         g.setScissor()
@@ -212,6 +224,7 @@ function Drawing.install(UI)
         self:drawNode(n)
         n._drawingGroup = nil
         self._stencilLevel, self._stencilStack = level, stack
+        require('source.engine.ui.drawing.compositor').leaveGroup(self, joined)
         g.pop()
         -- Temporary Canvas stencil contents can be lost across target switches.
         -- Restore the ancestor masks in the resumed target before compositing.
@@ -283,6 +296,12 @@ function Drawing.install(UI)
             and ((n.transparency or 0) > 0 or n:isTinted())
         then
             self:drawCanvasGroup(n)
+            return
+        end
+        -- A node some Shader2D effects act on is drawn into a picture of its own first.
+        local effects = self._hostEffects and self._hostEffects[n]
+        if effects and not n._hosting then
+            require('source.engine.ui.drawing.compositor').host(self, n, effects)
             return
         end
         x, y = n._x, n._y
@@ -360,12 +379,6 @@ function Drawing.install(UI)
             n:drawScrollBar(self)
         end
         require('source.engine.ui.drawing.modifiers').drawBorders(n)
-        if n:isA('Shader2D') and not (rawget(n, '_tags') and Tags.has(n)) then
-            require('source.engine.ui.drawing.compositor').apply(self, n)
-        end
-        if self._taggedEffects and self._taggedEffects[1] then
-            require('source.engine.ui.drawing.compositor').applyTagged(self, n)
-        end
         if n.material then
             g.pop()
         end

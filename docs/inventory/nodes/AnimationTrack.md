@@ -28,13 +28,13 @@ Base chain: Node
 
 ## Own methods
 
-- `advance` — source/engine/nodes/animation/animationTrack.lua:121
-- `fade` — source/engine/nodes/animation/animationTrack.lua:57
-- `getMarkerSignal` — source/engine/nodes/animation/animationTrack.lua:42
-- `initialize` — source/engine/nodes/animation/animationTrack.lua:25
-- `pause` — source/engine/nodes/animation/animationTrack.lua:95
-- `play` — source/engine/nodes/animation/animationTrack.lua:76
-- `range` — source/engine/nodes/animation/animationTrack.lua:67
-- `resume` — source/engine/nodes/animation/animationTrack.lua:102
-- `setPlaying` — source/engine/nodes/animation/animationTrack.lua:48
-- `stop` — source/engine/nodes/animation/animationTrack.lua:110
+- `advance` — source/engine/nodes/animation/animationTrack.lua:139
+- `fade` — source/engine/nodes/animation/animationTrack.lua:65
+- `getMarkerSignal` — source/engine/nodes/animation/animationTrack.lua:43
+- `initialize` — source/engine/nodes/animation/animationTrack.lua:26
+- `pause` — source/engine/nodes/animation/animationTrack.lua:113
+- `play` — source/engine/nodes/animation/animationTrack.lua:92
+- `range` — source/engine/nodes/animation/animationTrack.lua:83
+- `resume` — source/engine/nodes/animation/animationTrack.lua:120
+- `setPlaying` — source/engine/nodes/animation/animationTrack.lua:56
+- `stop` — source/engine/nodes/animation/animationTrack.lua:128

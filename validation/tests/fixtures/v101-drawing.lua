@@ -148,9 +148,6 @@ return function(UI)
             n:drawScrollBar(self)
         end
         require('source.engine.ui.drawing.modifiers').drawBorders(n)
-        if n:isA('Shader2D') then
-            require('source.engine.ui.drawing.compositor').apply(self, n)
-        end
         if n.material then
             g.pop()
         end

@@ -23,15 +23,15 @@ Base chain: Node2D → Node
 
 ## Own methods
 
-- `apply` — source/engine/nodes/spatial/camera2D.lua:85
-- `getFocalLength` — source/engine/nodes/spatial/camera2D.lua:66
-- `getVisibleSize` — source/engine/nodes/spatial/camera2D.lua:78
-- `initialize` — source/engine/nodes/spatial/camera2D.lua:15
-- `mount` — source/engine/nodes/spatial/camera2D.lua:24
-- `project` — source/engine/nodes/spatial/camera2D.lua:114
-- `projectionScale` — source/engine/nodes/spatial/camera2D.lua:54
-- `screenToWorld` — source/engine/nodes/spatial/camera2D.lua:96
-- `setFocalLength` — source/engine/nodes/spatial/camera2D.lua:71
-- `unproject` — source/engine/nodes/spatial/camera2D.lua:121
-- `updateFollow` — source/engine/nodes/spatial/camera2D.lua:39
-- `worldToScreen` — source/engine/nodes/spatial/camera2D.lua:105
+- `apply` — source/engine/nodes/spatial/camera2D.lua:121
+- `getFocalLength` — source/engine/nodes/spatial/camera2D.lua:95
+- `getVisibleSize` — source/engine/nodes/spatial/camera2D.lua:114
+- `initialize` — source/engine/nodes/spatial/camera2D.lua:16
+- `mount` — source/engine/nodes/spatial/camera2D.lua:25
+- `project` — source/engine/nodes/spatial/camera2D.lua:150
+- `projectionScale` — source/engine/nodes/spatial/camera2D.lua:62
+- `screenToWorld` — source/engine/nodes/spatial/camera2D.lua:132
+- `setFocalLength` — source/engine/nodes/spatial/camera2D.lua:100
+- `unproject` — source/engine/nodes/spatial/camera2D.lua:157
+- `updateFollow` — source/engine/nodes/spatial/camera2D.lua:40
+- `worldToScreen` — source/engine/nodes/spatial/camera2D.lua:141

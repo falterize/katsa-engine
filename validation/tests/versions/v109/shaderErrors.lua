@@ -93,7 +93,9 @@ local function spatial(self)
     )
     self:check(
         names(entries, 'broken/spatial.glsl') == 1 and #entries == 1,
-        ('...and the error is journaled once, naming the file and line (%d entries)'):format(#entries)
+        ('...and the error is journaled once, naming the file and line (%d entries)'):format(
+            #entries
+        )
     )
     s.world:release()
 end
@@ -108,8 +110,6 @@ local function canvasItem(self)
     s.ui:create('Shader2D', {
         name = 'Broken',
         shaderPath = fixtures .. 'broken/canvas.glsl',
-        position = { 0, 0, 0, 0 },
-        size = { 1, 0, 1, 0 },
     }, s.ui.content)
     local ok, image, entries = drawTwice(s)
     self:check(ok, 'A Shader2D that does not compile does not stop the frame')
@@ -123,7 +123,9 @@ local function canvasItem(self)
     )
     self:check(
         names(entries, 'broken/canvas.glsl') == 1 and #entries == 1,
-        ('...and the error is journaled once, naming the file and line (%d entries)'):format(#entries)
+        ('...and the error is journaled once, naming the file and line (%d entries)'):format(
+            #entries
+        )
     )
     s.world:release()
 end
@@ -136,7 +138,9 @@ local function sky(self)
     self:check(ok, 'A sky shader that does not compile does not stop the frame')
     self:check(
         names(entries, 'broken/sky.glsl') == 1 and #entries == 1,
-        ('...and the error is journaled once, naming the file and line (%d entries)'):format(#entries)
+        ('...and the error is journaled once, naming the file and line (%d entries)'):format(
+            #entries
+        )
     )
     s.world:release()
 end

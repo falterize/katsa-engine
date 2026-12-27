@@ -17,9 +17,10 @@ interface nodes. `enabled = false` switches it off without removing it.
 **sky and fog.** A `Shader3D` whose file is `shader_type sky` or `shader_type fog` acts on the whole
 world wherever it sits; the first enabled one of each kind is used.
 
-**Shader2D.** Acts on its own rectangle (its position and size, like any interface node), on what
-is drawn before it: the interface below it in drawing order and, if its layer reaches 3D, the 3D
-render.
+**Shader2D.** Acts on its parent: the parent's own picture, with everything drawn inside it, and
+never on its neighbours. It has no position or size of its own. Under the `World2D` it acts on the
+whole screen, and, if its layer reaches 3D, on the 3D render too. A modifier cannot hold it (a
+`Shader2D` under a `UICorner` is an error). `enabled = false` switches it off without removing it.
 
 ## Order
 
@@ -27,8 +28,10 @@ On one object, active `Shader3D`s run in order of their shader layer's priority,
 `zIndex`, lowest first. Each one sees what the previous one left in `ALBEDO`, `NORMAL` and the
 other built-ins; for `light()`, every shader that defines it adds its light.
 
-`Shader2D` effects run as the interface is drawn, in interface order (`zIndex`, then tree order).
-Each one processes the picture with the effects drawn before it already applied.
+`Shader2D` effects on one parent run in order of their shader layer's priority, then of their
+`zIndex`, then of the tree order. Each one processes the picture the previous one left. Effects on
+a child run before the effects on its parent, so nested effects stack from the inside out. A
+`CanvasGroup` with effects runs them on the group's picture, then fades it by its `transparency`.
 
 ## Shader layers
 
@@ -108,12 +111,14 @@ none = unlimited). For one object the nearest tagged ancestor (the object itself
 and at one node an exclusion beats an inclusion. Tagged shaders that share a group stack by layer
 priority.
 
-A tagged `Shader2D` runs over the rectangle of each interface node that carries its tag, instead of
-its own; children of that node excluded with `#noshader-<group>` are cut out of the effect.
+A tagged `Shader2D` acts on each interface node that carries its tag, as if it were its parent,
+instead of its own parent; children of that node excluded with `#noshader-<group>` are cut out of
+the effect.
 
 ## Mixing effect strength
 
-`shaderTransparency` on a `Shader2D` blends its result with the untouched picture: 0 is the full
-effect, 1 shows nothing of it. Animate it to fade an effect in and out.
+`transparency` on a `Shader2D` blends its result with the untouched picture: 0 is the full
+effect, 1 shows nothing of it. Animate it to fade an effect in and out; at 1 the effect costs
+nothing.
 
 **Next:** [Examples](06-examples.md).

@@ -32,5 +32,5 @@ Base chain: Node
 
 ## Own methods
 
-- `initialize` — source/engine/nodes/render/surfaceAppearance3D.lua:31
-- `mount` — source/engine/nodes/render/surfaceAppearance3D.lua:57
+- `initialize` — source/engine/nodes/render/surfaceAppearance3D.lua:32
+- `mount` — source/engine/nodes/render/surfaceAppearance3D.lua:58

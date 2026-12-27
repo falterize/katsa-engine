@@ -25,7 +25,7 @@
 
 ## Собственные методы
 
-- `initialize` — source/engine/nodes/core/specialNode.lua:56
+- `initialize` — source/engine/nodes/core/specialNode.lua:80
 - `scriptUpdate` — source/plugins/world/pathfinding/nodes/navArea3D.lua:58
 - `update` — source/plugins/world/pathfinding/nodes/navArea3D.lua:58
 <!-- generated:end -->

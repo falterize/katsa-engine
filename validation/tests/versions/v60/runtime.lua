@@ -177,21 +177,19 @@ function Test:update()
             zIndex = 70,
             backgroundColor = { 1, 0, 0 },
         }, ui.content)
+        -- The effects act on the left half of the red strip (their parent).
+        local left = ui:create('Frame', {
+            name = 'EffectArea',
+            size = { 0, 90, 1, 0 },
+            backgroundColor = { 1, 0, 0 },
+        }, self.testBackground)
         self.testEffect = ui:create('Shader2D', {
-            position = { 0, 330, 0, 440 },
-            size = { 0, 90, 0, 50 },
-            zIndex = 71,
-            backgroundTransparency = 1,
             shaderPath = 'validation/tests/fixtures/shaders/invert.glsl',
-        }, ui.content)
+        }, left)
         self.upperEffect = ui:create('Shader2D', {
-            position = { 0, 330, 0, 440 },
-            size = { 0, 90, 0, 50 },
-            zIndex = 72,
             shaderLayer = 'Pixel',
-            backgroundTransparency = 1,
             shaderPath = 'validation/tests/fixtures/shaders/identity.glsl',
-        }, ui.content)
+        }, left)
         self:check(
             not pcall(
                 scene.world.addObject,
@@ -307,7 +305,7 @@ function Test:draw()
             local rr, gg, bb = image:getPixel(470, 460)
             self:check(
                 r > 0.9 and g < 0.05 and b < 0.05 and rr > 0.9 and gg < 0.05,
-                'Upper Shader2D suppresses lower effect only in its rectangle'
+                'Upper Shader2D suppresses the lower effect on its parent only'
             )
         end
         if name == 'camera-free' then

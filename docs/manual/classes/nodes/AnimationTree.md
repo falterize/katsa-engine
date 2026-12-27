@@ -23,13 +23,13 @@ Base chain: Node
 
 ## Own methods
 
-- `connect` — source/engine/nodes/animation/animationTree.lua:51
-- `get` — source/engine/nodes/animation/animationTree.lua:143
-- `initialize` — source/engine/nodes/animation/animationTree.lua:38
-- `mount` — source/engine/nodes/animation/animationTree.lua:43
-- `rebuild` — source/engine/nodes/animation/animationTree.lua:96
-- `set` — source/engine/nodes/animation/animationTree.lua:133
-- `travel` — source/engine/nodes/animation/animationTree.lua:156
-- `trigger` — source/engine/nodes/animation/animationTree.lua:148
-- `update` — source/engine/nodes/animation/animationTree.lua:114
+- `connect` — source/engine/nodes/animation/animationTree.lua:52
+- `get` — source/engine/nodes/animation/animationTree.lua:144
+- `initialize` — source/engine/nodes/animation/animationTree.lua:39
+- `mount` — source/engine/nodes/animation/animationTree.lua:44
+- `rebuild` — source/engine/nodes/animation/animationTree.lua:97
+- `set` — source/engine/nodes/animation/animationTree.lua:134
+- `travel` — source/engine/nodes/animation/animationTree.lua:157
+- `trigger` — source/engine/nodes/animation/animationTree.lua:149
+- `update` — source/engine/nodes/animation/animationTree.lua:115
 <!-- generated:end -->

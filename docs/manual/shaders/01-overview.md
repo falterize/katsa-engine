@@ -27,7 +27,7 @@ familiar; [Coming from other engines](07-from-other-engines.md) lists every diff
 | `spatial` | `Shader3D` | Changes 3D surfaces: meshes, models, particles, beams, trails. |
 | `sky` | `Shader3D` in the world | Computes the world background instead of the sky image. |
 | `fog` | `Shader3D` in the world | Shapes the volumetric fog: density, colour, glow. |
-| `canvas_item` | `Shader2D` | Processes the picture in a rectangle of the interface, or the whole screen. |
+| `canvas_item` | `Shader2D` | Processes the picture of its parent interface node, or the whole screen. |
 
 A `Shader3D` decides by the first line of its file whether it is `spatial`, `sky` or `fog`. A
 `Shader2D` only runs `canvas_item` files.
@@ -77,17 +77,27 @@ void fragment() {
 
 ```lua
 -- fragment
-ui:create('Shader2D', {
-    shaderPath = 'scene://shaders/grey.glsl',
-    position = { 0, 0, 0, 0 },
-    size = { 1, 0, 1, 0 },
-}, ui.content)
+ui:create('Shader2D', { shaderPath = 'scene://shaders/grey.glsl' }, ui)
 ```
 
-A `Shader2D` is an interface node: its position and size give the rectangle it processes. In
-`fragment()`, `COLOR` arrives holding the pixel that is already drawn there, and what you leave in
-`COLOR` replaces it. Here the whole screen turns grey: the interface, and also the 3D render if
-the effect's shader layer reaches it (see [Layers, tags and order](05-layers-and-tags.md)).
+A `Shader2D` has no position or size: like `UICorner`, it is a modifier of its parent. It
+processes the picture of the parent and everything drawn inside it. Under a `Frame` it greys
+that frame with its children; under a `CanvasGroup`, the group; under the `World2D` (`ui` above),
+the whole screen: the interface, and also the 3D render if the effect's shader layer reaches it
+(see [Layers, tags and order](05-layers-and-tags.md)). In `fragment()`, `COLOR` arrives holding
+the parent's pixel, with its rounded corners and transparency, and what you leave in `COLOR`
+replaces it. The result stays inside the parent: an opaque colour does not cover the corners or
+what shows through a half transparent background.
+
+| Property | Meaning |
+| --- | --- |
+| `shaderPath` | the `canvas_item` file |
+| `transparency` | 0 is the full effect, 1 leaves the picture as it is, 0.5 mixes them |
+| `enabled` | off: the parent is drawn as if the effect were not there |
+| `shaderLayer` | priority and interactions with other layers |
+| `zIndex` | order among the effects on the same parent |
+| `uniforms` | values for the shader's uniforms by name |
+| `viewLayers` | the layer groups of the 3D scene `hint_layer_texture` shows |
 
 ## Where a shader acts
 
@@ -96,8 +106,8 @@ the effect's shader layer reaches it (see [Layers, tags and order](05-layers-and
 - A tagged `Shader3D` (`#shader-<group>`) acts on the nodes that carry the same tag, wherever they
   are.
 - A `sky` or `fog` shader acts on the whole world; the first enabled one is used.
-- A `Shader2D` acts on its own rectangle, or, when tagged, on the rectangles of the interface nodes
-  that carry its tag.
+- A `Shader2D` acts on its parent and everything drawn inside it (under the `World2D`, the whole
+  screen), or, when tagged, on the interface nodes that carry its tag.
 
 ## When shaders meet
 
@@ -106,8 +116,10 @@ another, ordered by shader layer priority, then by `zIndex`: the second `fragmen
 `ALBEDO` the first one left. Names in different files never clash, because the engine renames
 each file's uniforms and functions.
 
-Several `Shader2D` effects over the same pixels run one after another as the interface is drawn:
-each one processes the picture with the effects below it already applied.
+Several `Shader2D` effects on the same parent run one after another, ordered by shader layer
+priority, then by `zIndex`: each one processes the picture the previous one left. An effect on a
+child runs before the effect on its parent, so the parent's effect sees the child already
+processed.
 
 Two shaders whose layers do not interact never combine: the higher layer wins on that object.
 [Layers, tags and order](05-layers-and-tags.md) explains the matrix.

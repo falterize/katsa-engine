@@ -63,7 +63,6 @@ function ChangeTracking.install(UI)
         'imageMode',
         'xml',
         'shaderPath',
-        'shaderTransparency',
         'shaderLayer',
         'interpolation',
     }

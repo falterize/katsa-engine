@@ -63,6 +63,8 @@ local meshNodeKeys, meshNodeVectors = joined(nodeKeys, meshKeys), joined(nodeVec
 local lightNodeKeys, lightNodeVectors =
     joined(nodeKeys, lightKeys), joined(nodeVectors, lightVectors)
 local cameraNodeKeys = joined(nodeKeys, cameraKeys)
+-- What decides where and in which order a Shader3D applies (its path is tracked on its own).
+local shaderNodeKeys = joined(nodeKeys, { 'shaderLayer', 'zIndex', 'viewLayers', 'animated' })
 
 function Cache.inspect(renderer, world, camera, time, offscreen)
     local c = renderer._frameCache
@@ -246,6 +248,8 @@ function Cache.inspect(renderer, world, camera, time, offscreen)
             keys, vectors = lightNodeKeys, lightNodeVectors
         elseif kind == 'camera' then
             keys = cameraNodeKeys
+        elseif kind == 'shader' then
+            keys = shaderNodeKeys
         end
         local handled, propertyChanged = Properties.fast(r, n, keys, vectors, c)
         if not handled then
@@ -376,7 +380,7 @@ function Cache.inspect(renderer, world, camera, time, offscreen)
         end
         for _, n in ipairs(list) do
             if name == 'shaderNodes' then
-                local changed = node(n)
+                local changed = node(n, 'shader')
                 local pathChanged = scalar(c.nodes[n], 'shaderPath', n.shaderPath)
                 sceneChanged = pathChanged or changed or sceneChanged
                 -- A shader edit changes how meshes resolve their material: refresh them once.

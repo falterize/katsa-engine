@@ -9,7 +9,7 @@ Engine module `source.engine.nodes.core.clone`.
 
 ## `collect`
 
-Source: source/engine/nodes/core/clone.lua:37
+Source: source/engine/nodes/core/clone.lua:38
 
     function Clone.collect(node)
 
@@ -17,7 +17,7 @@ NO COMMENT
 
 ## `node`
 
-Source: source/engine/nodes/core/clone.lua:101
+Source: source/engine/nodes/core/clone.lua:102
 
     function Clone.node(node, overrides, parent)
 
@@ -25,7 +25,7 @@ NO COMMENT
 
 ## `uniqueName`
 
-Source: source/engine/nodes/core/clone.lua:54
+Source: source/engine/nodes/core/clone.lua:55
 
     function Clone.uniqueName(world, name)
 
