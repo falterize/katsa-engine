@@ -223,12 +223,36 @@ local function addTiming(key, stamp)
     end
 end
 
+-- The renderer's own phase timings (milliseconds) that the perf log lists under the 3D render.
+local RENDER_PHASES = {
+    cache = 'cacheCheckMilliseconds',
+    culling = 'cullingMilliseconds',
+    lights = 'lightSelectionMilliseconds',
+    shadowScan = 'shadowScanMilliseconds',
+    shadowBuild = 'shadowBuildMilliseconds',
+    prepass = 'depthPrepassMilliseconds',
+    main = 'mainSubmissionMilliseconds',
+    post = 'postMilliseconds',
+}
+
+local function addRenderPhases(stats)
+    local timings = Runtime.timings
+    local phases = timings and timings.render3DPhases
+    if not phases then
+        return
+    end
+    for key, field in pairs(RENDER_PHASES) do
+        phases[key] = (phases[key] or 0) + (tonumber(stats[field]) or 0)
+    end
+end
+
 function Host:draw()
     local rendered = self.world.activeCamera ~= nil
     if rendered then
         local renderStamp = katsa.timer.getTime()
         self.renderer:draw(self.world, self.camera, self.time.elapsed)
         addTiming('render3D', renderStamp)
+        addRenderPhases(self.renderer.stats)
         self._ui.backgroundCanvas = self.renderer.canvas
         -- Shader2D scene hints (depth, velocity, layer passes) read the renderer that drew the 3D.
         self._ui.backgroundRenderer = self.renderer

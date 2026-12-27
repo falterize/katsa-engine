@@ -43,6 +43,24 @@ function PerfLog.new()
     }, PerfLog)
 end
 
+-- Order of the 3D render's phases in the log line (see Host's RENDER_PHASES): the main pass time
+-- includes the depth prepass and the post-processing chain.
+local PHASES =
+    { 'cache', 'culling', 'lights', 'shadowScan', 'shadowBuild', 'prepass', 'main', 'post' }
+
+-- One line per window: where the 3D render's time goes, averaged per frame.
+function PerfLog:logPhases(frames)
+    local sums = self.sum.phases
+    if not sums then
+        return
+    end
+    local parts = {}
+    for _, key in ipairs(PHASES) do
+        parts[#parts + 1] = ('%s %.1f'):format(key, (sums[key] or 0) / frames)
+    end
+    katsa.log.write('log', '3d phases: ' .. table.concat(parts, ', ') .. ' ms', 'perf')
+end
+
 -- One line per window: how many traces the compiler started, finished, abandoned and flushed, and
 -- the commonest abort reasons.
 function PerfLog:logJit()
@@ -207,6 +225,14 @@ function PerfLog:sample(timings, frameMs)
     for _, key in ipairs({ 'events', 'update', 'draw', 'render3D', 'interface', 'present', 'sleep' }) do
         self.sum[key] = (self.sum[key] or 0) + timings[key]
     end
+    local phases = timings.render3DPhases
+    if phases then
+        local sums = self.sum.phases or {}
+        self.sum.phases = sums
+        for key, value in pairs(phases) do
+            sums[key] = (sums[key] or 0) + value
+        end
+    end
     self.worst = math.max(self.worst, frameMs)
     self:trackScene(now, nil)
     if now - self.started < WINDOW then
@@ -242,6 +268,7 @@ function PerfLog:sample(timings, frameMs)
         ),
         'perf'
     )
+    self:logPhases(n)
     self:logJit()
     self.frames, self.started, self.sum, self.worst, self.gpuFrames = 0, now, {}, 0, nil
 end

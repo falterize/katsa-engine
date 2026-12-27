@@ -18,6 +18,8 @@
 #include <signal.h>
 #include <unistd.h>
 #include <unwind.h>
+#include <dlfcn.h>
+#include <ucontext.h>
 
 #include <SDL.h>
 
@@ -107,18 +109,37 @@ static void crash_hex(const char* label, uintptr_t value) {
     write(crash_fd, out, n);
 }
 
+/* One address of the report: the address, then the library that holds it, the offset inside that
+ * library (what addr2line or ndk-stack takes) and the nearest exported symbol. dladdr is not on the
+ * async-signal-safe list, but it only reads the loader's tables; the process is lost anyway, and
+ * without library names the report cannot be resolved (the GPU driver, libc and libmain.so share
+ * the address space). */
+static void crash_address(const char* label, uintptr_t pc) {
+    crash_hex(label, pc);
+    Dl_info info;
+    if (pc && dladdr((void*)pc, &info) && info.dli_fname) {
+        crash_write("      in ");
+        crash_write(info.dli_fname);
+        crash_hex(" +", pc - (uintptr_t)info.dli_fbase);
+        if (info.dli_sname) {
+            crash_write("      near ");
+            crash_write(info.dli_sname);
+            crash_hex(" +", pc - (uintptr_t)info.dli_saddr);
+        }
+    }
+}
+
 static _Unwind_Reason_Code crash_frame(struct _Unwind_Context* context, void* argument) {
     int* count = (int*)argument;
     uintptr_t pc = _Unwind_GetIP(context);
     if (pc && *count < 48) {
-        crash_hex("  pc ", pc);
+        crash_address("  pc ", pc);
         (*count)++;
     }
     return *count < 48 ? _URC_NO_REASON : _URC_END_OF_STACK;
 }
 
 static void crash_handler(int signal_number, siginfo_t* info, void* context) {
-    (void)context;
     /* Opened here, not at install: Session.start deletes the previous run's report file. */
     crash_fd = open(crash_path, O_WRONLY | O_CREAT | O_APPEND, 0600);
     if (crash_fd >= 0) {
@@ -126,7 +147,20 @@ static void crash_handler(int signal_number, siginfo_t* info, void* context) {
         crash_hex("", (uintptr_t)signal_number);
         crash_hex("code ", (uintptr_t)info->si_code);
         crash_hex("fault address ", (uintptr_t)info->si_addr);
-        crash_write("backtrace (offsets resolve with the libmain.so symbols):\n");
+        /* The faulting instruction and its caller come from the interrupted context: the unwind
+         * below starts inside this handler and may not get past the signal frame. */
+#if defined(__aarch64__)
+        const ucontext_t* interrupted = (const ucontext_t*)context;
+        crash_address("faulting pc ", (uintptr_t)interrupted->uc_mcontext.pc);
+        crash_address("return address (lr) ", (uintptr_t)interrupted->uc_mcontext.regs[30]);
+#elif defined(__arm__)
+        const ucontext_t* interrupted = (const ucontext_t*)context;
+        crash_address("faulting pc ", (uintptr_t)interrupted->uc_mcontext.arm_pc);
+        crash_address("return address (lr) ", (uintptr_t)interrupted->uc_mcontext.arm_lr);
+#else
+        (void)context;
+#endif
+        crash_write("backtrace:\n");
         int count = 0;
         _Unwind_Backtrace(crash_frame, &count);
         fsync(crash_fd);

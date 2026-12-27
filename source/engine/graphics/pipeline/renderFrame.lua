@@ -57,6 +57,7 @@ function RenderFrame.install(Renderer)
         local finished = katsa.timer.getTime()
         local elapsed = (finished - start) * 1000
         self.stats.cacheCheckMilliseconds = elapsed
+        self.stats.postMilliseconds = 0
         local window = self._checkTimingWindow
         if not window then
             window = { start = finished, sum = 0, maximum = 0, count = 0 }

@@ -1,7 +1,8 @@
 -- The Android frame log: it keeps the frame's draw statistics, and it starts no sampling profile
 -- unless asked (stopping one flushes every compiled trace). The perf line splits the draw phase
 -- into the 3D render and the interface, and gives the GPU time (n/a where no timer query exists).
--- Once per scene it times every GL call for one window and logs the heaviest.
+-- A second line lists the 3D render's phases. Once per scene it times every GL call for one
+-- window and logs the heaviest.
 local PerfLog = require('source.engine.debug.profile.perfLog')
 local Module = {}
 
@@ -33,8 +34,16 @@ function Module.run(self)
     local line = PerfLog.new()
     line.stats = { drawcalls = 1, drawcallsbatched = 0, canvasswitches = 0, shaderswitches = 0 }
     line.sum.gpu, line.gpuFrames = 24, 2
-    local timings =
-        { events = 1, update = 2, draw = 9, render3D = 6, interface = 3, present = 0, sleep = 0 }
+    local timings = {
+        events = 1,
+        update = 2,
+        draw = 9,
+        render3D = 6,
+        interface = 3,
+        present = 0,
+        sleep = 0,
+        render3DPhases = { shadowBuild = 4, main = 1 },
+    }
     local ok, message = pcall(function()
         line:sample(timings, 12)
         line.started = line.started - 10
@@ -47,6 +56,13 @@ function Module.run(self)
             and text:find('draw 9.0 (3d 6.0, ui 3.0)', 1, true) ~= nil
             and text:find('gpu 12.0 ms', 1, true) ~= nil,
         'The perf line splits the draw into 3D and interface and gives the GPU time: ' .. text
+    )
+    local phases = lines[2] or ''
+    self:check(
+        phases:find('3d phases:', 1, true) ~= nil
+            and phases:find('shadowBuild 4.0', 1, true) ~= nil
+            and phases:find('main 1.0', 1, true) ~= nil,
+        'A second line lists the 3D render phases: ' .. phases
     )
 
     local GL = require('source.katsa.graphics.gl.gl')

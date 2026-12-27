@@ -19,7 +19,7 @@ waits, and the scene decides what else to skip with `scene.focused`.
 
 ## `canReuseWindowFrame`
 
-Source: source/engine/scenes/runtime/host.lua:270
+Source: source/engine/scenes/runtime/host.lua:294
 
     function Host:canReuseWindowFrame()
 
@@ -62,7 +62,7 @@ NO COMMENT
 
 ## `draw`
 
-Source: source/engine/scenes/runtime/host.lua:226
+Source: source/engine/scenes/runtime/host.lua:249
 
     function Host:draw()
 
@@ -86,7 +86,7 @@ Calls the hook on every module.
 
 ## `enter`
 
-Source: source/engine/scenes/runtime/host.lua:278
+Source: source/engine/scenes/runtime/host.lua:302
 
     function Host:enter()
 
@@ -94,7 +94,7 @@ NO COMMENT
 
 ## `exit`
 
-Source: source/engine/scenes/runtime/host.lua:406
+Source: source/engine/scenes/runtime/host.lua:430
 
     function Host:exit()
 
@@ -102,7 +102,7 @@ Leaving the scene: modules close their panels, input and audio stop, application
 
 ## `gamepadpressed`
 
-Source: source/engine/scenes/runtime/host.lua:362
+Source: source/engine/scenes/runtime/host.lua:386
 
     function Host:gamepadpressed(pad, button)
 
@@ -110,7 +110,7 @@ NO COMMENT
 
 ## `gamepadreleased`
 
-Source: source/engine/scenes/runtime/host.lua:368
+Source: source/engine/scenes/runtime/host.lua:392
 
     function Host:gamepadreleased(pad, button)
 
@@ -126,7 +126,7 @@ The recording in progress, or nil.
 
 ## `keypressed`
 
-Source: source/engine/scenes/runtime/host.lua:328
+Source: source/engine/scenes/runtime/host.lua:352
 
     function Host:keypressed(key)
 
@@ -134,7 +134,7 @@ NO COMMENT
 
 ## `keyreleased`
 
-Source: source/engine/scenes/runtime/host.lua:352
+Source: source/engine/scenes/runtime/host.lua:376
 
     function Host:keyreleased(key)
 
@@ -168,7 +168,7 @@ The installed module with this name, or nil when it is not installed.
 
 ## `mousebutton`
 
-Source: source/engine/scenes/runtime/host.lua:357
+Source: source/engine/scenes/runtime/host.lua:381
 
     function Host:mousebutton(button, down)
 
@@ -194,7 +194,7 @@ out earlier.
 
 ## `pause`
 
-Source: source/engine/scenes/runtime/host.lua:389
+Source: source/engine/scenes/runtime/host.lua:413
 
     function Host:pause()
 
@@ -202,7 +202,7 @@ NO COMMENT
 
 ## `pointercancelled`
 
-Source: source/engine/scenes/runtime/host.lua:323
+Source: source/engine/scenes/runtime/host.lua:347
 
     function Host:pointercancelled(id)
 
@@ -210,7 +210,7 @@ NO COMMENT
 
 ## `pointermoved`
 
-Source: source/engine/scenes/runtime/host.lua:309
+Source: source/engine/scenes/runtime/host.lua:333
 
     function Host:pointermoved(id, x, y, dx, dy)
 
@@ -218,7 +218,7 @@ NO COMMENT
 
 ## `pointerpressed`
 
-Source: source/engine/scenes/runtime/host.lua:301
+Source: source/engine/scenes/runtime/host.lua:325
 
     function Host:pointerpressed(id, x, y)
 
@@ -226,7 +226,7 @@ NO COMMENT
 
 ## `pointerreleased`
 
-Source: source/engine/scenes/runtime/host.lua:317
+Source: source/engine/scenes/runtime/host.lua:341
 
     function Host:pointerreleased(id, x, y)
 
@@ -254,7 +254,7 @@ quality (0..1, 0.75), bitrate (bits per second, instead of quality), audio (true
 
 ## `release`
 
-Source: source/engine/scenes/runtime/host.lua:413
+Source: source/engine/scenes/runtime/host.lua:437
 
     function Host:release()
 
@@ -270,7 +270,7 @@ Scene release: a recording still running is written out, capture objects are fre
 
 ## `resize`
 
-Source: source/engine/scenes/runtime/host.lua:284
+Source: source/engine/scenes/runtime/host.lua:308
 
     function Host:resize(width, height)
 
@@ -278,7 +278,7 @@ NO COMMENT
 
 ## `resume`
 
-Source: source/engine/scenes/runtime/host.lua:395
+Source: source/engine/scenes/runtime/host.lua:419
 
     function Host:resume()
 
@@ -286,7 +286,7 @@ NO COMMENT
 
 ## `suspend`
 
-Source: source/engine/scenes/runtime/host.lua:401
+Source: source/engine/scenes/runtime/host.lua:425
 
     function Host:suspend()
 
@@ -294,7 +294,7 @@ The scene is frozen under a key (manager:freeze): its services pause until it is
 
 ## `textinput`
 
-Source: source/engine/scenes/runtime/host.lua:346
+Source: source/engine/scenes/runtime/host.lua:370
 
     function Host:textinput(text)
 
@@ -320,7 +320,7 @@ own World2D (scrolling, video) and the UI of billboards, which has no scene to s
 
 ## `wheelmoved`
 
-Source: source/engine/scenes/runtime/host.lua:372
+Source: source/engine/scenes/runtime/host.lua:396
 
     function Host:wheelmoved(x, y)
 

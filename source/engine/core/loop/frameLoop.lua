@@ -27,6 +27,11 @@ function FrameLoop.run()
         local started = katsa.timer.getTime()
         -- Parts of the draw phase, added by the scene hosts that draw this frame.
         timings.render3D, timings.interface = 0, 0
+        local phases = timings.render3DPhases or {}
+        timings.render3DPhases = phases
+        for key in pairs(phases) do
+            phases[key] = 0
+        end
         -- Measure at the same boundary each frame. Measuring after event pumping
         -- makes a short event queue look like an FPS spike after a long one.
         Runtime.frameDelta = previousStarted and started - previousStarted or nil

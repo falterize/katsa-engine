@@ -96,6 +96,7 @@ end
 
 -- Runs the chain. Returns the finished canvas when `offscreen`, nil after drawing to the screen.
 function Post:apply(renderer, offscreen)
+    local started = katsa.timer.getTime()
     local environment = renderer.world.environment
     local passes = plan(environment)
     local ctx = setmetatable({
@@ -119,6 +120,7 @@ function Post:apply(renderer, offscreen)
         image = destination
     end
     self.result = image
+    renderer.stats.postMilliseconds = (katsa.timer.getTime() - started) * 1000
     return image
 end
 
