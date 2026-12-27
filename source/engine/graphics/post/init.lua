@@ -5,6 +5,7 @@
 -- Only the enabled passes run; each reads the previous image and writes a pooled canvas, the
 -- last one writes the destination. Everything follows the Environment sections described in
 -- post/settings.lua. Passes live in post/passes, one effect per file.
+local Breadcrumbs = require('source.katsa.host.breadcrumbs')
 local Settings = require('./settings')
 local Targets = require('./targets')
 local SceneDepth = require('./sceneDepth')
@@ -97,6 +98,7 @@ end
 -- Runs the chain. Returns the finished canvas when `offscreen`, nil after drawing to the screen.
 function Post:apply(renderer, offscreen)
     local started = katsa.timer.getTime()
+    Breadcrumbs.phase('draw 3d: post-processing')
     local environment = renderer.world.environment
     local passes = plan(environment)
     local ctx = setmetatable({

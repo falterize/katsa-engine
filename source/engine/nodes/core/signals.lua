@@ -21,6 +21,8 @@ function Signals.declare(class, names)
         set = {}
         rawset(class, 'signalSet', set)
     end
+    -- Node lookups cache what each key is; a new signal name changes that.
+    require('./classDefinition').changed()
     for key, value in pairs(names) do
         local name = type(key) == 'string' and key or value
         if not (type(name) == 'string' and name ~= '') then

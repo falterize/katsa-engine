@@ -1,5 +1,6 @@
 -- Shader objects: translate (shaderTranslator), compile, link, uniform introspection and sending.
 local ffi = require('ffi')
+local Breadcrumbs = require('source.katsa.host.breadcrumbs')
 local Core = require('source.katsa.graphics.gl.core')
 local Translator = require('source.katsa.graphics.shader.shaderTranslator')
 local Uniforms = require('./uniforms')
@@ -53,7 +54,15 @@ local function infoLog(object, isProgram)
     return ffi.string(buffer)
 end
 
-local function compileStage(kind, text, label)
+-- A short name of a shader for the crash report: its file, or the first line and length of its source.
+local function describe(code, source)
+    if type(code) == 'string' and not code:find('\n', 1, true) and code:match('%.glsl$') then
+        return code
+    end
+    return ('%s (%d chars)'):format((source:match('[^\r\n]+') or ''):sub(1, 60), #source)
+end
+
+local function compileStage(kind, text, label, name)
     local gl, E = Core.gl, Core.enum
     local shader = gl.glCreateShader(kind)
     local pointer = ffi.new('const GLchar*[1]', ffi.cast('const GLchar*', text))
@@ -63,6 +72,7 @@ local function compileStage(kind, text, label)
     if katsa then
         katsa.log.write('log', 'compiling ' .. tostring(label) .. ' shader', 'gl')
     end
+    Breadcrumbs.shader(('compiling %s shader of %s'):format(label, name))
     gl.glCompileShader(shader)
     local status = ffi.new('GLint[1]')
     gl.glGetShaderiv(shader, E.COMPILE_STATUS, status)
@@ -91,7 +101,7 @@ local function resolveSource(code)
     return code
 end
 
-local function buildProgram(source, renderTargets)
+local function buildProgram(source, renderTargets, name)
     local translated, message = Translator.translate(source, {
         target = Core.es and 'es' or 'desktop',
         renderTargets = renderTargets,
@@ -100,12 +110,12 @@ local function buildProgram(source, renderTargets)
         return nil, message
     end
     local gl, E = Core.gl, Core.enum
-    local vertex, err = compileStage(E.VERTEX_SHADER, translated.vertex, 'vertex')
+    local vertex, err = compileStage(E.VERTEX_SHADER, translated.vertex, 'vertex', name)
     if not vertex then
         return nil, err
     end
     local pixel
-    pixel, err = compileStage(E.FRAGMENT_SHADER, translated.pixel, 'pixel')
+    pixel, err = compileStage(E.FRAGMENT_SHADER, translated.pixel, 'pixel', name)
     if not pixel then
         gl.glDeleteShader(vertex)
         return nil, err
@@ -113,6 +123,7 @@ local function buildProgram(source, renderTargets)
     local program = gl.glCreateProgram()
     gl.glAttachShader(program, vertex)
     gl.glAttachShader(program, pixel)
+    Breadcrumbs.shader('linking ' .. name)
     gl.glLinkProgram(program)
     gl.glDeleteShader(vertex)
     gl.glDeleteShader(pixel)
@@ -126,9 +137,9 @@ local function buildProgram(source, renderTargets)
     return program, translated
 end
 
-local function build(source, renderTargets)
+local function build(source, renderTargets, name)
     local started = katsa and katsa.loadNote and katsa.timer.getTime()
-    local program, translated = buildProgram(source, renderTargets)
+    local program, translated = buildProgram(source, renderTargets, name or describe(nil, source))
     if started then
         katsa.loadNote(
             'shaders',
@@ -155,10 +166,13 @@ end
 function Shader.new(code, extra)
     assert(extra == nil, 'Separate vertex and pixel sources are not supported; use one source')
     local source = resolveSource(code)
-    local program, translated = build(source)
+    local name = describe(code, source)
+    local program, translated = build(source, nil, name)
     if not program then
         error(translated, 2)
     end
+    -- The crash report names the shader of the last program switch (Core.useProgram).
+    Core.programNames[program] = 'drawing with ' .. name
     local gl, E = Core.gl, Core.enum
     local self = setmetatable({
         _program = program,

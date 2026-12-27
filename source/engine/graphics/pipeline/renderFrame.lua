@@ -1,3 +1,4 @@
+local Breadcrumbs = require('source.katsa.host.breadcrumbs')
 local ipairs = require('../../math.array').ipairs
 -- Install one cohesive responsibility on the public class.
 local RenderFrame = {}
@@ -116,10 +117,12 @@ function RenderFrame.install(Renderer)
         self.stats.frameReused = false
         self.stats.renderedFrames = (self.stats.renderedFrames or 0) + 1
         self.stats.cacheReason = dependencies.reason
+        Breadcrumbs.phase('draw 3d: culling, lights, shadows')
         self:prepare(world, camera, time, dependencies)
         -- After prepare: it refreshes the camera matrices this frame is drawn with.
         Velocity.track(self, camera, false)
         local mainStart = katsa.timer.getTime()
+        Breadcrumbs.phase('draw 3d: main pass')
         local g = katsa.graphics
         local s = world.debug and world.debug.wireframe and self.wireShader or nil
         g.push('all')

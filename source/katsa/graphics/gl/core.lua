@@ -2,6 +2,7 @@
 local ffi = require('ffi')
 local GL = require('source.katsa.graphics.gl.gl')
 
+local Breadcrumbs = require('source.katsa.host.breadcrumbs')
 local Core = { gl = nil, boundTextures = {}, activeUnit = 0, garbage = {}, limits = {} }
 
 function Core.init(platform)
@@ -117,8 +118,12 @@ function Core.setEnabledAttributes(wanted)
 end
 
 Core.currentProgram = nil
+-- program id -> 'drawing with <shader>' (Shader.new), the crash report's last shader.
+Core.programNames = {}
+
 function Core.useProgram(program)
     if Core.currentProgram ~= program then
+        Breadcrumbs.shader(Core.programNames[program] or 'drawing with an unnamed program')
         Core.gl.glUseProgram(program)
         Core.currentProgram = program
     end
@@ -209,6 +214,7 @@ local function deleteResources(res)
         if Core.currentProgram == res.program then
             Core.currentProgram = nil
         end
+        Core.programNames[res.program] = nil
         gl.glDeleteProgram(res.program)
     end
     if Core.onDelete then

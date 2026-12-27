@@ -8,6 +8,8 @@
  *     katsa_host.args   command-line arguments after the program name, { [1] = ..., ... },
  *                       UTF-8 on every system (Windows converts the UTF-16 command line)
  *     katsa_host.nativeCrash  Android: file the signal handler writes a native crash report to
+ *     katsa_host.breadcrumbs  Android: { size, [1] = frame phase, [2] = last shader } buffers
+ *                             (light userdata) the crash report prints (source/katsa/host/breadcrumbs.lua)
  *     katsa_host.read   function(name) -> contents of a STORE entry, or nil
  *
  * boot.lua may return an integer, which becomes the process exit status.
@@ -64,6 +66,16 @@ static void publish_host_table(lua_State* L, int argc, char** argv) {
         lua_pushstring(L, crash_file);
         lua_setfield(L, -2, "nativeCrash");
     }
+    /* katsa_host.breadcrumbs = { size = n, [1] = phase buffer, [2] = shader buffer } */
+    lua_newtable(L);
+    for (int slot = 0; slot < 2; slot++) {
+        size_t size = 0;
+        lua_pushlightuserdata(L, host_android_breadcrumb(slot, &size));
+        lua_rawseti(L, -2, slot + 1);
+        lua_pushinteger(L, (lua_Integer)size);
+        lua_setfield(L, -2, "size");
+    }
+    lua_setfield(L, -2, "breadcrumbs");
 #endif
 
     lua_pushstring(L, image.path);

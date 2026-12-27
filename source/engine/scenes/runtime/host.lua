@@ -11,6 +11,7 @@ local TextFocus = require('../../ui.widgets.textFocus')
 local ToolKey = require('../../debug.toolKey')
 local Modules = require('./modules')
 local Describe = require('../../core.util.describe')
+local Breadcrumbs = require('source.katsa.host.breadcrumbs')
 local Runtime = require('../../core.loop.runtime')
 
 -- The scene host: it owns the engine resources of a scene (world, renderer, UI, input, audio, clock)
@@ -274,6 +275,7 @@ function Host:draw()
     local profiler = self.manager.profiler
     local uiStamp = profiler:begin() or (self.showStats and katsa.timer.getTime())
     local interfaceStamp = katsa.timer.getTime()
+    Breadcrumbs.phase('draw interface')
     self._ui:draw()
     addTiming('interface', interfaceStamp)
     self._paintRevision = self._ui.revision

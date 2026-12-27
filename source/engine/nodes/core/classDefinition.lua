@@ -25,6 +25,36 @@ local function computedEntry(class, key)
     end
 end
 
+-- Lookup plans (see `classify` below) stay valid while no class gains a key and no signal is
+-- declared; either bumps the generation and every class rebuilds its plan on the next miss.
+local generation = 0
+-- ABSENT is plain data that no class in the chain has a default for: a default added later is a new
+-- key of some class table, which bumps the generation.
+local METHOD, FULL, DATA, ABSENT = 'method', 'full', 'data', 'absent'
+-- Keys whose meaning depends on the class or the node (aliases, World cameras, setters).
+local SPECIAL_KEYS = {
+    priority = true,
+    debug = true,
+    TimeScale = true,
+    Pixelate = true,
+    currentCamera = true,
+    CurrentCamera = true,
+    playing = true,
+    enabled = true,
+    adornee = true,
+    parent = true,
+}
+
+local function classChanged(class, key, value)
+    rawset(class, key, value)
+    generation = generation + 1
+end
+
+-- Called when a class gains a key outside its table's own writes (Signals.declare).
+function ClassDefinition.changed()
+    generation = generation + 1
+end
+
 function ClassDefinition.install(Node)
     function Node.define(name, base, registry)
         local classes = registry or Node.classes
@@ -41,9 +71,88 @@ function ClassDefinition.install(Node)
             class._types[ancestor.name] = true
             ancestor = ancestor.base
         end
-        setmetatable(class, { __index = base })
+        setmetatable(class, { __index = base, __newindex = classChanged })
         local spatial = class._types.Node3D
         local trackable = spatial or class._types.SurfaceAppearance3D
+        -- The full lookup of a public key that is not a field of the node itself.
+        local function resolve(instance, key)
+            if spatial and spatialKeys[key] then
+                local typed = rawget(instance, '_typedValues')
+                local value = typed and typed[key]
+                if value ~= nil then
+                    return value
+                end
+            end
+            local method = class[key]
+            if type(method) == 'function' then
+                return method
+            end
+            if class.name == 'AnimationTrack' and key == 'priority' then
+                return instance.order
+            end
+            local observed = trackable and rawget(instance, '_observedValues')
+            if observed and observed[key] ~= nil then
+                return observed[key]
+            end
+            local typed = rawget(instance, '_typedValues')
+            if typed and typed[key] ~= nil then
+                return typed[key]
+            end
+            local vectors = rawget(instance, '_billboardVectors')
+            if vectors and vectors[key] then
+                return vectors[key]
+            end
+            if key == 'debug' and class.name == 'World2D' then
+                return instance.environment and instance.environment.debug
+            end
+            if key == 'TimeScale' then
+                return instance.timeScale
+            end
+            if key == 'Pixelate' then
+                return instance.pixelate
+            end
+            if
+                (key == 'currentCamera' or key == 'CurrentCamera')
+                and (class.name == 'World3D' or class.name == 'World2D')
+            then
+                if class.name == 'World2D' then
+                    return rawget(instance, '_currentCamera')
+                end
+                return instance._world and instance._world.activeCamera
+            end
+            if key == 'playing' and instance.setPlaying then
+                return rawget(instance, '_playing') or false
+            end
+            if key == 'enabled' and instance.getEnabled then
+                return instance:getEnabled()
+            end
+            if key == 'adornee' and instance.setAdornee then
+                return rawget(instance, '_adornee')
+            end
+            if key == 'parent' then
+                return rawget(instance, '_parent')
+            end
+            -- Live runtime state such as Body velocity: `class.computed[key] = {get, set}`.
+            local entry = computedEntry(class, key)
+            if entry then
+                return entry.get(instance)
+            end
+            return class[key]
+        end
+        -- What each public key is, found once per key: a method, a computed entry, a key that
+        -- needs the full lookup (aliases, spatial values, keys with a special meaning) or plain data
+        -- (the node's property tables, then the class default). Rebuilt when any class changes.
+        local plan, planGeneration = {}, -1
+        local function classify(key)
+            if SPECIAL_KEYS[key] or (spatial and spatialKeys[key]) or type(key) ~= 'string' then
+                return FULL
+            end
+            local default = class[key]
+            if type(default) == 'function' then
+                return METHOD
+            end
+            return computedEntry(class, key) or default == nil and ABSENT or DATA
+        end
         class.instanceMetatable = {
             __index = function(instance, key)
                 -- Internal cache misses still inherit private class defaults, but
@@ -51,66 +160,38 @@ function ClassDefinition.install(Node)
                 if type(key) == 'string' and key:byte() == 95 then
                     return class[key]
                 end
-                if spatial and spatialKeys[key] then
-                    local typed = rawget(instance, '_typedValues')
-                    local value = typed and typed[key]
-                    if value ~= nil then
-                        return value
-                    end
+                if planGeneration ~= generation then
+                    plan, planGeneration = {}, generation
                 end
-                local method = class[key]
-                if type(method) == 'function' then
-                    return method
+                local kind = plan[key]
+                if kind == nil then
+                    kind = classify(key)
+                    plan[key] = kind
                 end
-                if class.name == 'AnimationTrack' and key == 'priority' then
-                    return instance.order
+                if kind == METHOD then
+                    return class[key]
+                elseif kind == FULL then
+                    return resolve(instance, key)
                 end
                 local observed = trackable and rawget(instance, '_observedValues')
-                if observed and observed[key] ~= nil then
-                    return observed[key]
+                local value = observed and observed[key]
+                if value ~= nil then
+                    return value
                 end
                 local typed = rawget(instance, '_typedValues')
-                if typed and typed[key] ~= nil then
-                    return typed[key]
+                value = typed and typed[key]
+                if value ~= nil then
+                    return value
                 end
                 local vectors = rawget(instance, '_billboardVectors')
-                if vectors and vectors[key] then
-                    return vectors[key]
+                value = vectors and vectors[key]
+                if value then
+                    return value
                 end
-                if key == 'debug' and class.name == 'World2D' then
-                    return instance.environment and instance.environment.debug
-                end
-                if key == 'TimeScale' then
-                    return instance.timeScale
-                end
-                if key == 'Pixelate' then
-                    return instance.pixelate
-                end
-                if
-                    (key == 'currentCamera' or key == 'CurrentCamera')
-                    and (class.name == 'World3D' or class.name == 'World2D')
-                then
-                    if class.name == 'World2D' then
-                        return rawget(instance, '_currentCamera')
-                    end
-                    return instance._world and instance._world.activeCamera
-                end
-                if key == 'playing' and instance.setPlaying then
-                    return rawget(instance, '_playing') or false
-                end
-                if key == 'enabled' and instance.getEnabled then
-                    return instance:getEnabled()
-                end
-                if key == 'adornee' and instance.setAdornee then
-                    return rawget(instance, '_adornee')
-                end
-                if key == 'parent' then
-                    return rawget(instance, '_parent')
-                end
-                -- Live runtime state such as Body velocity: `class.computed[key] = {get, set}`.
-                local entry = computedEntry(class, key)
-                if entry then
-                    return entry.get(instance)
+                if kind == ABSENT then
+                    return nil
+                elseif kind ~= DATA then
+                    return kind.get(instance)
                 end
                 return class[key]
             end,

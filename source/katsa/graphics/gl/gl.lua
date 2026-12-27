@@ -274,7 +274,7 @@ GL.enum = {
     VIEWPORT = 0xBA2,
 }
 
--- Entry points that may be missing (desktop only); loaded when present.
+-- Entry points that may be missing; loaded when present.
 GL.optional = {
     glPolygonMode = 'void (*)(GLenum, GLenum)',
     -- Timer queries (GL 3.3 core ARB_timer_query): GPU time per frame for the statistics panel.
@@ -289,6 +289,10 @@ GL.optional = {
     glGetQueryObjectui64vEXT = 'void (*)(GLuint, GLenum, unsigned long long*)',
 }
 
+-- Optional entry points that GLES does not have. They are not even looked up on GLES: EGL may hand
+-- out an address for any name, and calling one GLES lacks is undefined (a driver crash on a phone).
+GL.desktopOnly = { glPolygonMode = true, glGetQueryObjectui64v = true }
+
 -- Loads every entry point; returns the table or nil plus the first missing name.
 function GL.load(platform)
     local gl = { enum = GL.enum }
@@ -300,8 +304,8 @@ function GL.load(platform)
         gl[name] = ffi.cast(signature, address)
     end
     for name, signature in pairs(GL.optional) do
-        local address = platform:getProcAddress(name)
-        if address ~= nil and address ~= ffi.cast('void*', 0) then
+        local address = not (platform.es and GL.desktopOnly[name]) and platform:getProcAddress(name)
+        if address and address ~= nil and address ~= ffi.cast('void*', 0) then
             gl[name] = ffi.cast(signature, address)
         end
     end

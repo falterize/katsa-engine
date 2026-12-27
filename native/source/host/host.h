@@ -58,6 +58,11 @@ __attribute__((visibility("default"))) int katsa_android_notification_permission
 /* Installs fatal-signal handlers; returns the file that receives the report, or NULL. */
 const char* host_android_install_crash_handler(void);
 
+/* What the engine was doing, for the native crash report: Lua writes NUL-terminated text into these
+ * buffers (katsa_host.breadcrumbs) as it goes, and the signal handler prints them. `slot` 0 is the
+ * frame phase, 1 the shader GL worked with last. Returns the buffer and sets *size. */
+char* host_android_breadcrumb(int slot, size_t* size);
+
 /* Reads image->path whole into the image (image.c); android.c fills the path first. */
 int host_read_image_file(HostImage* image);
 #endif

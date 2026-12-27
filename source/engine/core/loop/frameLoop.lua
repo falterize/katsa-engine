@@ -1,3 +1,4 @@
+local Breadcrumbs = require('source.katsa.host.breadcrumbs')
 local Runtime = require('./runtime')
 local Deadline = require('./timing.deadline')
 local PerfLog = require('../../debug.profile.perfLog')
@@ -37,6 +38,7 @@ function FrameLoop.run()
         Runtime.frameDelta = previousStarted and started - previousStarted or nil
         previousStarted = started
         if katsa.event then
+            Breadcrumbs.phase('events')
             katsa.event.pump()
             slowName, slowTime = 'pump', katsa.timer.getTime() - started
             for name, a, b, c, d, e, f in katsa.event.poll() do
@@ -44,6 +46,7 @@ function FrameLoop.run()
                     return a or 0
                 end
                 local before = katsa.timer.getTime()
+                Breadcrumbs.phase(name)
                 katsa.handlers[name](a, b, c, d, e, f)
                 local spent = katsa.timer.getTime() - before
                 if spent > slowTime then
@@ -72,6 +75,7 @@ function FrameLoop.run()
             )
         end
         local dt = katsa.timer.step()
+        Breadcrumbs.phase('update')
         if katsa.update then
             katsa.update(dt)
         end
@@ -91,6 +95,7 @@ function FrameLoop.run()
                     and Runtime.canReuseWindowFrame()
                 or false
             if not reused then
+                Breadcrumbs.phase('draw')
                 katsa.graphics.origin()
                 katsa.graphics.clear(katsa.graphics.getBackgroundColor())
                 if katsa.draw then
@@ -101,6 +106,7 @@ function FrameLoop.run()
                 end
                 local presented = katsa.timer.getTime()
                 draw = (presented - drawn) * 1000
+                Breadcrumbs.phase('present')
                 katsa.graphics.present()
                 present = (katsa.timer.getTime() - presented) * 1000
                 Runtime.windowFrameDirty = false

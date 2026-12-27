@@ -146,6 +146,17 @@ function Batches:prepare(objects, dependencies, meshes)
                 target = group
             end
         end
+        -- Without trusted revisions the object is compared in full, first with the group it joined
+        -- last time (usually still its group), then with the rest.
+        if not target and previous and not o.skin then
+            local group = previous.group
+            if not group.retired and group.drawMesh == drawMesh and not group.example.destroyed then
+                self.comparisons = self.comparisons + 1
+                if same(o, group.example) then
+                    target = group
+                end
+            end
+        end
         if not target then
             for _, group in ipairs(self.groups) do
                 self.comparisons = self.comparisons + 1

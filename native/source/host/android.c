@@ -89,6 +89,12 @@ void host_android_redirect_output(void) {
  * moves it into the crash log (Session.start). Only async-signal-safe calls are used. */
 static char crash_path[512];
 static int crash_fd = -1;
+static char breadcrumbs[2][192];
+
+char* host_android_breadcrumb(int slot, size_t* size) {
+    *size = sizeof breadcrumbs[0];
+    return breadcrumbs[slot & 1];
+}
 
 static void crash_write(const char* text) {
     write(crash_fd, text, strlen(text));
@@ -160,7 +166,12 @@ static void crash_handler(int signal_number, siginfo_t* info, void* context) {
 #else
         (void)context;
 #endif
-        crash_write("backtrace:\n");
+        /* The buffers end in a NUL Lua never overwrites (it copies at most size - 1 bytes). */
+        crash_write("engine phase: ");
+        crash_write(breadcrumbs[0]);
+        crash_write("\nlast shader: ");
+        crash_write(breadcrumbs[1]);
+        crash_write("\nbacktrace:\n");
         int count = 0;
         _Unwind_Backtrace(crash_frame, &count);
         fsync(crash_fd);
