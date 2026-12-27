@@ -19,10 +19,10 @@ Base chain: Node
 
 ## Own methods
 
-- `bind` — source/plugins/ui/uiStyler/nodes/uiStyler.lua:34
-- `getStyler` — source/plugins/ui/uiStyler/nodes/uiStyler.lua:56
+- `bind` — source/plugins/ui/uiStyler/nodes/uiStyler.lua:32
+- `getStyler` — source/plugins/ui/uiStyler/nodes/uiStyler.lua:54
 - `initialize` — source/engine/nodes/core/specialNode.lua:80
-- `scriptUpdate` — source/plugins/ui/uiStyler/nodes/uiStyler.lua:88
-- `setTheme` — source/plugins/ui/uiStyler/nodes/uiStyler.lua:49
-- `update` — source/plugins/ui/uiStyler/nodes/uiStyler.lua:88
+- `scriptUpdate` — source/plugins/ui/uiStyler/nodes/uiStyler.lua:86
+- `setTheme` — source/plugins/ui/uiStyler/nodes/uiStyler.lua:47
+- `update` — source/plugins/ui/uiStyler/nodes/uiStyler.lua:86
 <!-- generated:end -->

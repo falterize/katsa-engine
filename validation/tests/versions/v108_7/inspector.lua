@@ -30,13 +30,15 @@ function Module.run(self)
         'a numeric ambient row opens no colour editor'
     )
     self:check(color and color.colorMaximum ~= nil, 'a colour row still opens the colour editor')
-    local Hints = require('source.engine.editor.hints')
+    -- Descriptions are editor text: the devTools plugin brings the engine's.
+    require('source.engine.plugins').activate(world, { 'devTools' })
+    local Hints = require('source.engine.editor.inspectors.hints')
     self:check(
-        Hints.get({ _settingsKind = 'Fog' }, 'density'):find('Fog thickness'),
-        'settings hints come from editor/hints'
+        (Hints.get({ _settingsKind = 'Fog' }, 'density') or ''):find('Fog thickness'),
+        'settings hints come from the devTools plugin'
     )
     self:check(
-        Hints.get({ _class = world._node._class }, 'sensitivity'):find('Degrees per'),
+        (Hints.get({ _class = world._node._class }, 'sensitivity') or ''):find('Degrees per'),
         'common hints apply to any class'
     )
     self:check(

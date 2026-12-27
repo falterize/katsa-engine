@@ -1,7 +1,14 @@
 local Node = require('../core.baseNode')
 local Describe = require('../../core.util.describe')
+local Properties = require('source.engine.nodes.core.properties')
 
 local Effect = Node.define('SoundEffect', 'Node')
+Properties.define(Effect, {
+    { 'enabled', type = 'boolean' },
+    { 'volume', type = 'number', min = 0, max = 1 },
+    { 'effectType', type = 'string' },
+    { 'status', type = 'string' },
+})
 local serial = 0
 
 function Effect.initialize(self)

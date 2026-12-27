@@ -2,44 +2,44 @@ local Node = require('../../nodes')
 local Math = require('../../math.math3d')
 local ScrollBar = require('../scrolling.scrollBar')
 local Canvas = require('../layout.scrollCanvas')
+local Properties = require('source.engine.nodes.core.properties')
 
 local Class = Node.define('ScrollFrame', 'Frame')
 Class.scrollable = true
 Class.interactive = true
-Class.propertySchema = {
-    scrollingDirection = { options = { 'X', 'Y', 'XY' } },
-    scrollingEnabled = {},
-    canvasSize = {},
-    canvasPosition = {},
-    automaticCanvasSize = { options = { 'None', 'X', 'Y', 'XY' } },
-    absoluteCanvasSize = { readOnly = true },
-    absoluteWindowSize = { readOnly = true },
-    horizontalScrollBarInset = { options = { 'None', 'Always', 'ScrollBar' } },
-    verticalScrollBarInset = { options = { 'None', 'Always', 'ScrollBar' } },
-    scrollBarThickness = { min = 0, max = 64 },
-    scrollBarImageColor3 = {},
-    scrollBarImageTransparency = { min = 0, max = 1 },
-    verticalScrollBarPosition = { options = { 'Left', 'Right' } },
-    dragWithMouse = {},
-    inertia = {
-        min = 0,
-        max = 1,
-    },
-    overscroll = {
-        min = 0,
-        max = 1,
-    },
-    bounceSpeed = {
+Properties.define(Class, {
+    { 'scrollingDirection', type = 'string', options = { 'X', 'Y', 'XY' } },
+    { 'scrollingEnabled', type = 'boolean' },
+    { 'canvasSize', type = 'udim2' },
+    { 'canvasPosition', type = 'vector2' },
+    { 'automaticCanvasSize', type = 'string', options = { 'None', 'X', 'Y', 'XY' } },
+    { 'absoluteCanvasSize', type = 'vector2', readOnly = true },
+    { 'absoluteWindowSize', type = 'vector2', readOnly = true },
+    { 'contentPadding', type = 'number', min = 0 },
+    { 'scrollX', type = 'number' },
+    { 'scrollY', type = 'number', min = 0 },
+    { 'dragWithMouse', type = 'boolean' },
+    { 'inertia', type = 'number', min = 0, max = 1 },
+    { 'overscroll', type = 'number', min = 0, max = 1 },
+    {
+        'bounceSpeed',
+        type = 'number',
         min = 1,
         max = 40,
         visibleWhen = function(target)
             return (target.overscroll or 0) > 0
         end,
     },
-    topImage = {},
-    midImage = {},
-    bottomImage = {},
-}
+    { 'horizontalScrollBarInset', type = 'string', options = { 'None', 'Always', 'ScrollBar' } },
+    { 'verticalScrollBarInset', type = 'string', options = { 'None', 'Always', 'ScrollBar' } },
+    { 'scrollBarThickness', type = 'number', min = 0, max = 64 },
+    { 'scrollBarImageColor3', type = 'table' },
+    { 'scrollBarImageTransparency', type = 'number', min = 0, max = 1 },
+    { 'verticalScrollBarPosition', type = 'string', options = { 'Left', 'Right' } },
+    { 'topImage', type = 'string' },
+    { 'midImage', type = 'string' },
+    { 'bottomImage', type = 'string' },
+})
 
 function Class.initialize(self)
     self.scrollingDirection = self.scrollingDirection or 'Y'

@@ -1,10 +1,12 @@
 local ipairs = require('../../math.array').ipairs
 local pairs = require('../../math.array').pairs
--- Inherited class descriptions keep public properties independent of cache layout.
+-- What the Inspector lists and how: the rows of a node come from its class's property declarations
+-- (nodes/core/properties.lua); the editor's own targets (Environment settings sections, input
+-- panels, a physics body) are described here.
 local Schema = {}
-local Fields = require('./schemaFields')
+local Properties = require('../../nodes.core.properties')
+local GroupOptions = require('../../nodes.core.groupOptions')
 local bodyOf = require('../../physics.bodyOf')
-local groups, enum = Fields.groups, Fields.enum
 
 function Schema.keys(target, fallback)
     local pluginKeys = require('source.engine.plugins').settingsKeys[target]
@@ -88,77 +90,9 @@ function Schema.keys(target, fallback)
     if not target._class then
         return fallback
     end
-    local keys, seen = {}, {}
-
-    local function add(name)
-        for _, key in ipairs(groups[name] or {}) do
-            if not seen[key] then
-                seen[key] = true
-                keys[#keys + 1] = key
-            end
-        end
-    end
-
-    local function walk(class)
-        if class.base then
-            walk(class.base)
-        end
-        add(class.name)
-        local own = {}
-        for key in pairs(rawget(class, 'propertySchema') or {}) do
-            own[#own + 1] = key
-        end
-        table.sort(own)
-        for _, key in ipairs(own) do
-            if not seen[key] then
-                seen[key] = true
-                keys[#keys + 1] = key
-            end
-        end
-    end
-    walk(target._class)
-    if target.modifier then
-        keys = { 'name', 'enabled', 'layerGroup' }
-        seen = { name = true, enabled = true, layerGroup = true }
-        add(target.className)
-    end
-    if target:isA('BillboardUI') or target:isA('Decal3D') then
-        for i = #keys, 1, -1 do
-            if keys[i] == 'scale' then
-                table.remove(keys, i)
-            end
-        end
-    end
-    if target:isA('Body3D') then
-        for i = #keys, 1, -1 do
-            if keys[i] == 'size' or keys[i] == 'scale' then
-                table.remove(keys, i)
-            end
-        end
-    end
-    -- Properties the class omits do not exist on its nodes, so they are not listed either.
-    local omitted = require('source.engine.nodes.core.classPolicy').omitted(target._class)
+    local keys = Properties.list(target._class)
     for i = #keys, 1, -1 do
-        if omitted[keys[i]] then
-            table.remove(keys, i)
-        end
-    end
-    if target:isA('SurfaceUI') then
-        local excluded = {
-            offset = true,
-            offsetWorldSpace = true,
-            extentsOffset = true,
-            extentsOffsetWorldSpace = true,
-            screenPosition = true,
-        }
-        for i = #keys, 1, -1 do
-            if excluded[keys[i]] then
-                table.remove(keys, i)
-            end
-        end
-    end
-    for i = #keys, 1, -1 do
-        if not Schema.visible(target, keys[i]) then
+        if Schema.descriptor(target, keys[i]).createOnly or not Schema.visible(target, keys[i]) then
             table.remove(keys, i)
         end
     end
@@ -187,50 +121,29 @@ function Schema.hasProperty(target, key)
 end
 
 function Schema.options(target, key)
-    if key == 'shaderLayer' then
-        local world = target._world or target._sceneWorld
-        return world.shaderLayers.names
-    end
-    if key == 'layerGroup' or key == 'shadowGroup' then
-        local world = target._world or target._sceneWorld
-        return world and world.layerGroups.names
-    end
-    if key == 'collisionGroup' then
-        local body = bodyOf(target) or target._body or target.parent and bodyOf(target.parent)
-        local world = target._world or target._sceneWorld
-        local physics = body and body.space or world and world.physics
-        return physics and physics.collisionGroups.names
-    end
-    if key == 'poseMode' then
-        return { 'Render', 'Solver', 'Both' }
-    end
-    if key == 'followMode' then
-        return { 'Free', 'FirstPerson', 'ThirdPerson' }
-    end
     local options = Schema.descriptor(target, key).options
     if type(options) == 'function' then
-        -- Dynamic lists (the bones of a model) may be empty: no list means a free text field.
+        -- Dynamic lists (the bones of a model, the groups of a world) may be empty: no list means
+        -- a free text field.
         options = options(target)
         return options and #options > 0 and options or nil
     end
     if options then
         return options
     end
-    if key == 'target' then
-        if target:isA('UIStroke') then
-            return { 'Border', 'Text' }
-        end
-        if target:isA('Ramp') then
-            return { 'Background', 'Text' }
-        end
-    end
-    if key == 'mode' then
-        return { 'Exponential', 'Linear' }
+    -- The editor's own targets: a physics body and the Environment settings sections.
+    if target._body and key == 'collisionGroup' then
+        return GroupOptions.collision(target._body.node or target)
     end
     if target._body and key == 'type' then
         return { 'Dynamic', 'Static', 'Kinematic' }
     end
-    return enum[key]
+    if key == 'poseMode' then
+        return { 'Render', 'Solver', 'Both' }
+    end
+    if key == 'mode' and target._settingsKind then
+        return { 'Exponential', 'Linear' }
+    end
 end
 
 function Schema.colorMaximum(target, key)
@@ -287,9 +200,6 @@ function Schema.reason(target, key)
         return 'World3D defines the fixed physics coordinate system.'
     end
 end
--- Generic descriptors: a conditional property is hidden, never erased.
-local descriptions = require('./schemaDescriptors')
-
 function Schema.descriptor(target, key)
     local post = require('source.engine.graphics.post.settings').definition(target._settingsKind)
     if post then
@@ -341,46 +251,19 @@ function Schema.descriptor(target, key)
             return {}
         end
     end
-    local class = target._class
-    while class do
-        local descriptor = (rawget(class, 'propertySchema') or {})[key]
-            or (descriptions[class.name] or {})[key]
-        if descriptor then
-            return descriptor
-        end
-        class = class.base
-    end
-    return {}
+    return target._class and Properties.descriptor(target._class, key) or {}
 end
 
 function Schema.visible(target, key)
-    if target.isA then
-        if
-            target:isA('Environment')
-            and target._dimension == 2
-            and ({ systemLayers = true, toneMapping = true, exposure = true })[key]
-        then
-            return false
-        end
-        if
-            target:isA('World3D')
-            and ({ position = true, rotation = true, scale = true, size = true })[key]
-        then
-            return false
-        end
-        if target:isA('Collider2D') and ({ visible = true, transparency = true })[key] then
-            return false
-        end
+    local descriptor = Schema.descriptor(target, key)
+    if descriptor.hidden then
+        return false
     end
-    local rule = Schema.descriptor(target, key).visibleWhen
-    if key:match('^follow') and key ~= 'followMode' or key == 'pitchMin' or key == 'pitchMax' then
-        if target.followMode == 'Free' then
-            return false
-        end
-    end
-    local bodyType = target._body and target._body.type or target.bodyType
+    local rule = descriptor.visibleWhen
+    -- A physics body target shows the mass settings only while it is Dynamic (a node class says
+    -- the same with visibleWhen).
     if
-        bodyType
+        target._body
         and ({
             mass = true,
             density = true,
@@ -390,7 +273,7 @@ function Schema.visible(target, key)
             autoSleep = true,
         })[key]
     then
-        return bodyType == 'Dynamic'
+        return target._body.type == 'Dynamic'
     end
     if not rule then
         return true
@@ -444,13 +327,18 @@ function Schema.signature(target)
     return text
 end
 
--- The text of the Inspector's hint popup (see editor/hints).
+-- The text of the Inspector's hint popup, from the enabled plugins (editor/inspectors/hints.lua).
 function Schema.hint(target, key)
-    return require('source.engine.editor.hints').get(
+    return require('source.engine.editor.inspectors.hints').get(
         target,
         key,
         Schema.descriptor(target, key).hint
     )
+end
+
+-- The hint of one of the Inspector's own rows (tags, attributes, blend shapes ...).
+function Schema.rowHint(name)
+    return require('source.engine.editor.inspectors.hints').row(name)
 end
 
 return Schema

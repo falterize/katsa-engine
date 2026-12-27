@@ -50,6 +50,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `width1` | number | `1` | 0… | Beam width at attachment1, in world units. |
 | `xml` | string | `''` | — | Path of the XML manifest that describes the atlas and its animations. *Shown when `imageMode` = `XML`.* |
 | `zOffset` | number | `0` | — | World units added to the sorting depth. Positive values draw the ribbon earlier (behind other transparent objects). |
+| `rampBindings` | table | — | — | Creation only: curves along the ribbon 0..1 (width, transparency, color), kept by its Ramp child. |
 
 ### ParticleEmitter2D
 
@@ -90,17 +91,17 @@ Base class and inherited properties: [Node2D](spatial.md#node2d) → [Node](core
 | `lifetime` | table | `{1, 2}` | — | Minimum and maximum particle lifetime in seconds. |
 | `lightInfluence` | number | `0` | 0…1 | How much scene lighting affects the result. |
 | `liveCount` | number | `0` | — | Read-only count of live particles. |
-| `maxDistance` | number | `0` | — | Beyond this distance from the camera the node is hidden. 0 means no limit. |
-| `maxParticles` | number | `512` | — | Most particles alive at once. |
+| `maxDistance` | number | `0` | 0… | Beyond this distance from the camera the node is hidden. 0 means no limit. |
+| `maxParticles` | number | `512` | 0…16384 | Most particles alive at once. |
 | `offscreenBehavior` | string | `Pause` | `Pause`, `Simulate` | What the emitter does while it is off screen. |
 | `orientation` | string | `Camera` | `Camera`, `Velocity`, `Axes` | How particles face the camera. |
 | `rate` | number | `30` | — | Particles emitted per second. |
-| `restitution` | number | `0.4` | — | Bounce coefficient (dimensionless, >=0). Usually 0..1; >1 adds energy. Example: 0.7 for a bouncing ball. Contact uses both materials. *Shown when `collisionEnabled` = `true`.* |
-| `seed` | number | `1` | — | Random seed of the emitter. |
+| `restitution` | number | `0.4` | 0… | Bounce coefficient (dimensionless, >=0). Usually 0..1; >1 adds energy. Example: 0.7 for a bouncing ball. Contact uses both materials. *Shown when `collisionEnabled` = `true`.* |
+| `seed` | number | `1` | 0…2147483647 | Random seed of the emitter. |
 | `shape` | string | `Point` | `Point`, `Box`, `Disc`, `Line` | Shape of the collider or emitter. |
 | `shapeSize` | table | `{32, 32}` | — | Size of the emission shape. *Shown when `shape` is one of `Box`, `Sphere`, `Disc`, `Cylinder`.* |
 | `simulationSpace` | string | `World` | `World`, `Local` | Local (LockedOnPart): existing particles follow the emitter/attachment position, rotation and scale. World: existing particles stay in world space. Changes affect new births. |
-| `speed` | table | `{40, 100}` | — | Speed. |
+| `speed` | table | `{40, 100}` | 0… | Speed. |
 | `spread` | number | `25` | — | Cone angle of the emission in degrees. |
 | `startRotation` | table | `{0, 360}` | — | Minimum and maximum starting rotation in degrees. |
 | `startSize` | table | `{8, 16}` | — | Minimum and maximum starting size. |
@@ -109,6 +110,8 @@ Base class and inherited properties: [Node2D](spatial.md#node2d) → [Node](core
 | `useWorldGravity` | boolean | `true` | — | Apply the world gravity to the particles. |
 | `windInfluence` | number | `1` | — | How strongly the world wind moves the particles. |
 | `xml` | string | `''` | — | Path of the XML manifest that describes the atlas and its animations. *Shown when `imageMode` = `XML`.* |
+| `layerGroup` | string | `Default` | — | Named visibility group chosen from the scene matrix. Legacy internal mask: camera.layers and shadow masks test shared bits. Not a physics collision group. Example: 1, 2 or 3 (both). |
+| `lifetimeBindings` | table | — | — | Creation only: curves over the particle age 0..1 for size, transparency and color, kept by the LifetimeRamp child. |
 
 Methods:
 
@@ -161,22 +164,22 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `lifetime` | table | `{1, 2}` | — | Seconds: randomized Min / Max at birth. |
 | `lightInfluence` | number | `0` | 0…1 | 0: unlit, the node shows its own colour and ignores lights, shadows, fog and tone mapping. 1: fully lit by the scene. Values in between blend the two. |
 | `liveCount` | number | `0` | — | Current live particles. Runtime read-only. |
-| `maxDistance` | number | `600` | — | World-unit render cutoff per particle; 0 disables it. OffscreenBehavior controls simulation outside the camera view. |
-| `maxParticles` | number | `512` | — | Birth cap, further limited by the shared MaxParticles budget. Existing particles drain after lowering it. |
+| `maxDistance` | number | `600` | 0… | World-unit render cutoff per particle; 0 disables it. OffscreenBehavior controls simulation outside the camera view. |
+| `maxParticles` | number | `512` | 0…16384 | Birth cap, further limited by the shared MaxParticles budget. Existing particles drain after lowering it. |
 | `offscreenBehavior` | string | `Pause` | `Pause`, `Simulate` | Pause stops simulation, births and collision queries outside the camera view. Simulate preserves continuous offscreen physics. Existing world-space particles also participate in visibility. |
 | `orientation` | string | `Camera` | `Camera`, `Velocity`, `Axes` | How particles face the camera. |
 | `pixelate` | boolean | `false` | — | Draw with nearest-neighbour sampling instead of smoothing. |
 | `rate` | number | `30` | — | Births per second, controlled directly by Rate. |
 | `receiveShadow` | boolean | `false` | — | Shadows from other objects darken this node. It only shows when the node is lit (see its light settings). |
-| `restitution` | number | `0.4` | — | Bounce coefficient (dimensionless, >=0). Usually 0..1; >1 adds energy. Example: 0.7 for a bouncing ball. Contact uses both materials. *Shown when `collisionEnabled` = `true`.* |
-| `seed` | number | `1` | — | Random seed of the emitter. |
+| `restitution` | number | `0.4` | 0… | Bounce coefficient (dimensionless, >=0). Usually 0..1; >1 adds energy. Example: 0.7 for a bouncing ball. Contact uses both materials. *Shown when `collisionEnabled` = `true`.* |
+| `seed` | number | `1` | 0…2147483647 | Random seed of the emitter. |
 | `shadowAlphaCutoff` | number | `0.1` | 0…1 | Shadow pass only: texels more transparent than this cast no shadow, so a soft edge does not produce a hard shadow. It never changes how the node is drawn. *Shown when `castShadow` = `true`.* |
 | `shadowGroup` | string | `Default` | `Default`, `Player`, `SceneCamera` | Layer group that decides which lights this node casts into and receives from. *Shown when the node state allows it.* |
 | `shadowMaxParticles` | number | `128` | — | Most particles that are written into the shadow maps per frame. *Shown when `castShadow` = `true`.* |
 | `shape` | string | `Point` | `Point`, `Box`, `Sphere`, `Disc`, `Cylinder` | Shape of the collider or emitter. |
 | `shapeSize` | table | `{10, 10, 10}` | — | Full local X/Y/Z extents; cylinder/disc radii are half X/Z. *Shown when `shape` is one of `Box`, `Sphere`, `Disc`, `Cylinder`.* |
 | `simulationSpace` | string | `World` | `World`, `Local` | Local (LockedOnPart): existing particles follow the emitter/attachment position, rotation and scale. World: existing particles stay in world space. Changes affect new births. |
-| `speed` | table | `{5, 15}` | — | Local units per second: Min / Max at birth. |
+| `speed` | table | `{5, 15}` | 0… | Local units per second: Min / Max at birth. |
 | `spread` | number | `25` | — | Cone half-angle in degrees, 0 to 180. |
 | `startRotation` | table | `{0, 360}` | — | Minimum and maximum starting rotation in degrees. |
 | `startSize` | table | `{4, 8}` | — | Full quad width/height in world units at birth, before the lifetime `size` binding. |
@@ -190,6 +193,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `useWorldGravity` | boolean | `true` | — | Use Physics.gravity when present; otherwise use the emitter gravity vector. Disable to author an independent field. |
 | `windInfluence` | number | `1` | — | How strongly the world wind moves the particles. |
 | `xml` | string | `''` | — | Path of the XML manifest that describes the atlas and its animations. *Shown when `imageMode` = `XML`.* |
+| `lifetimeBindings` | table | — | — | Creation only: curves over the particle age 0..1 for size, transparency and color, kept by the LifetimeRamp child. |
 
 Methods:
 
@@ -256,6 +260,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `width` | number | `0.5` | 0… | Single mode: width of the trail in world units. *Shown when `trailMode` = `Single`.* |
 | `xml` | string | `''` | — | Path of the XML manifest that describes the atlas and its animations. *Shown when `imageMode` = `XML`.* |
 | `zOffset` | number | `0` | — | World units added to the sorting depth. Positive values draw the ribbon earlier (behind other transparent objects). |
+| `rampBindings` | table | — | — | Creation only: curves along the ribbon 0..1 (width, transparency, color), kept by its Ramp child. |
 
 Methods:
 

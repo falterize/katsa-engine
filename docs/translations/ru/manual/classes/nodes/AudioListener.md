@@ -22,7 +22,7 @@
 
 ## Собственные методы
 
-- `getPose` — source/engine/nodes/audio/audioListener.lua:38
-- `initialize` — source/engine/nodes/audio/audioListener.lua:10
-- `mount` — source/engine/nodes/audio/audioListener.lua:15
+- `getPose` — source/engine/nodes/audio/audioListener.lua:42
+- `initialize` — source/engine/nodes/audio/audioListener.lua:14
+- `mount` — source/engine/nodes/audio/audioListener.lua:19
 <!-- generated:end -->

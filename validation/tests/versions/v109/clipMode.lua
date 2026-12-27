@@ -27,7 +27,7 @@ local function build(mode, scrolled)
         backgroundColor = { 1, 0, 0 },
         backgroundTransparency = 0,
         clipMode = mode,
-        interactive = true,
+        capture = true,
     }, host)
     return ui, popup
 end
@@ -130,7 +130,7 @@ function Module.run(self)
         position = { 0, 10, 0, 10 },
         size = { 0, 200, 0, 30 },
         backgroundColor = { 1, 0, 0 },
-        interactive = true,
+        capture = true,
         clipMode = 'Ignore',
     }, group)
     ui:layout()

@@ -21,7 +21,7 @@ world:create('Collider3D', { shape = 'Box', size = { 20, 1, 20 } }, floor)
 <!-- generated:begin -->
 Цепочка базовых классов: Node3D → Node
 
-## Свойства (25)
+## Свойства (26)
 
 | ключ | тип | по умолчанию | мин | макс | варианты | виден когда | описание |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -29,21 +29,22 @@ world:create('Collider3D', { shape = 'Box', size = { 20, 1, 20 } }, floor)
 | visible | nil | — | — | — |  |  | Скрыть этот узел и потомков; скрытые ветви не получают ввод и не участвуют в автоматической длине прокрутки. |
 | enabled | nil | — | — | — |  |  | Выкл.: узел пропускается покадровым обновлением (update, update3D, update2D). Его дети от этого не отключаются. |
 | replicated | boolean | false | — | — |  |  | Отправляется ли узел клиентам репликацией `katsa.net`. |
-| transparency | number | 0 | — | — |  |  | 0 — непрозрачно, 1 — невидимо. |
+| transparency | number | 0 | 0 | 1 |  |  | 0 — непрозрачно, 1 — невидимо. |
 | position | userdata | Vector3(0, 0, 0) | — | — |  |  | Позиция в пространстве родителя (Y вверх). У UI-узлов см. позицию UDim2 раскладки. |
 | rotation | userdata | Vector3(0, 0, 0) | — | — |  |  | Поворот в градусах. |
+| scale | userdata | Vector3(1, 1, 1) | 1e-06 | — |  |  | Масштаб по каждой оси. |
 | inheritScale | nil | — | — | — |  |  | Включить масштаб пространственного родителя в систему координат этого узла и локальный перенос. False отбрасывает масштаб родителя; потомки наследуют получившуюся систему по собственной настройке. У Attachment3D по умолчанию false. |
 | layerGroup | nil | — | — | — | Default, Player, SceneCamera |  | Именованная группа видимости, выбираемая из матрицы сцены. Прежняя внутренняя маска: camera.layers и маски теней проверяют общие биты. Не группа физических столкновений. Пример: 1, 2 или 3 (обе). |
 | bodyType | string | 'Dynamic' | — | — | Static, Dynamic, Kinematic |  | Static, Kinematic или Dynamic. |
-| autoSleep | boolean | true | — | — |  |  | Разрешить решателю усыплять тело, когда оно покоится. |
+| autoSleep | boolean | true | — | — |  | bodyType = 'Dynamic' | Разрешить решателю усыплять тело, когда оно покоится. |
 | bullet | boolean | false | — | — |  |  | Непрерывное обнаружение столкновений с быстро движущимися телами. |
-| mass | nil | — | 1e-05 | — |  |  | Масса в кг. Показывает массу, выведенную из плотности, пока не задано явное значение; действует только для динамических тел. |
-| density | number | 1 | 1e-05 | — |  |  | Масса на площадь (2D) или объём (3D). |
+| mass | nil | — | 1e-05 | — |  | bodyType = 'Dynamic' | Масса в кг. Показывает массу, выведенную из плотности, пока не задано явное значение; действует только для динамических тел. |
+| density | number | 1 | 1e-05 | — |  | bodyType = 'Dynamic' | Масса на площадь (2D) или объём (3D). |
 | friction | number | 0.5 | — | — |  |  | Коэффициент трения. |
-| restitution | number | 0 | — | — |  |  | Коэффициент отскока (безразмерный, >=0). Обычно 0..1; >1 добавляет энергию. Пример: 0.7 для прыгающего мяча. В контакте учитываются оба материала. |
-| gravityScale | number | 1 | — | — |  |  | Множитель гравитации мира для этого тела. |
-| linearDamping | number | 0.05 | — | — |  |  | Затухание линейной скорости в 1/секунду (>=0). 0 — без сопротивления; 1 замедляет свободное движение примерно до 37% за секунду. Гравитация по-прежнему действует. |
-| angularDamping | number | 0.05 | — | — |  |  | Затухание угловой скорости в 1/секунду (>=0). 0 сохраняет вращение; 2 быстро успокаивает вращение. Не зависит от трения. |
+| restitution | number | 0 | 0 | — |  |  | Коэффициент отскока (безразмерный, >=0). Обычно 0..1; >1 добавляет энергию. Пример: 0.7 для прыгающего мяча. В контакте учитываются оба материала. |
+| gravityScale | number | 1 | — | — |  | bodyType = 'Dynamic' | Множитель гравитации мира для этого тела. |
+| linearDamping | number | 0.05 | 0 | — |  | bodyType = 'Dynamic' | Затухание линейной скорости в 1/секунду (>=0). 0 — без сопротивления; 1 замедляет свободное движение примерно до 37% за секунду. Гравитация по-прежнему действует. |
+| angularDamping | number | 0.05 | 0 | — |  | bodyType = 'Dynamic' | Затухание угловой скорости в 1/секунду (>=0). 0 сохраняет вращение; 2 быстро успокаивает вращение. Не зависит от трения. |
 | rotationFactor | nil | — | — | — |  |  | Покоординатный множитель вращения, которое может применить решатель. |
 | velocity | table | {0, 0, 0} | — | — |  |  | Линейная скорость. |
 | angularVelocity | table | {0, 0, 0} | — | — |  |  | Угловая скорость. |
@@ -53,10 +54,10 @@ world:create('Collider3D', { shape = 'Box', size = { 20, 1, 20 } }, floor)
 
 ## Собственные методы
 
-- `applyCollision` — source/engine/nodes/physics/3d/body3D.lua:145
-- `getCollider` — source/engine/nodes/physics/3d/body3D.lua:135
-- `initialize` — source/engine/nodes/physics/3d/body3D.lua:55
-- `mount` — source/engine/nodes/physics/3d/body3D.lua:71
-- `refreshColliders` — source/engine/nodes/physics/3d/body3D.lua:222
-- `update` — source/engine/nodes/physics/3d/body3D.lua:180
+- `applyCollision` — source/engine/nodes/physics/3d/body3D.lua:186
+- `getCollider` — source/engine/nodes/physics/3d/body3D.lua:176
+- `initialize` — source/engine/nodes/physics/3d/body3D.lua:96
+- `mount` — source/engine/nodes/physics/3d/body3D.lua:112
+- `refreshColliders` — source/engine/nodes/physics/3d/body3D.lua:263
+- `update` — source/engine/nodes/physics/3d/body3D.lua:221
 <!-- generated:end -->

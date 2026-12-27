@@ -33,12 +33,23 @@ function Tests.layers(tester)
     )
     local rectangle =
         ui:create('Frame', { position = { 0, 100, 0, 0 }, size = { 0, 40, 0, 40 } }, ui.content)
-    ui:create('UICorner', { layerGroup = 'TestHidden', radius = { 0, 12 } }, rectangle)
+    -- A modifier has no layer group of its own: it acts on its parent, whose layer decides.
+    local ok, message = pcall(
+        ui.create,
+        ui,
+        'UICorner',
+        { layerGroup = 'TestHidden', radius = { 0, 12 } },
+        rectangle
+    )
+    tester:check(
+        not ok and tostring(message):find('(UICorner omits it)', 1, true) ~= nil,
+        'A UI modifier has no layer group of its own'
+    )
+    ui:create('UICorner', { radius = { 0, 12 } }, rectangle)
     ui:layout()
-    tester:check(not rectangle._rounded, 'Layer-hidden UI modifiers do not affect visual layout')
+    tester:check(rectangle._rounded, 'A UICorner rounds its parent')
     world.layerGroups:set('TestViewer', 'TestHidden', true)
     ui:layout()
-    tester:check(rectangle._rounded, 'Enabling a modifier layer restores its visual effect')
     tester:check(ui:layerVisible(hud), 'Layer matrix changes invalidate visibility caches')
     local mesh = world:create('Mesh3D', { name = 'LayeredMaterial', geometry = world.geometry.Box })
     local material = world:create('SurfaceAppearance3D', { layerGroup = 'TestHidden' }, mesh)

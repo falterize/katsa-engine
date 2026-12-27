@@ -2,13 +2,15 @@
 --
 --   Extensions.add('Body3D', {
 --       plugin = 'pathfinding',
---       properties = { navWalkable = { default = true, hint = '...' } },   -- shown in the editor
---       methods = { navCost = function(self) ... end },                    -- added to the class
---       initialize = function(node) ... end,                               -- runs for each new node
+--       properties = { navWalkable = { type = 'boolean', default = true } }, -- see properties.lua
+--       methods = { navCost = function(self) ... end },                      -- added to the class
+--       initialize = function(node) ... end,                                 -- runs for each node
 --   })
 --
 -- The class itself is global, so an extension applies to every node of that class created after
--- the plugin was first activated in this process. Adding the same plugin twice is a no-op.
+-- the plugin was first activated in this process. Adding the same plugin twice is a no-op. The
+-- properties follow the class's own (Properties.list), so `create` accepts them; their Inspector
+-- descriptions come from the plugin's propertyHints (plugins/extensions.lua).
 local Tables = require('../../core.util.tables')
 local Extensions = { list = {}, applied = {} }
 
@@ -33,6 +35,7 @@ function Extensions.add(className, spec)
         assert(class[name] == nil, 'Extension method exists: ' .. name)
         class[name] = method
     end
+    require('./propertyNames').invalidate()
     local entries = Extensions.list[className] or {}
     Extensions.list[className] = entries
     entries[#entries + 1] = spec

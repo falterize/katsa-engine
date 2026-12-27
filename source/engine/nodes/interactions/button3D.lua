@@ -2,8 +2,17 @@ local Node = require('../core.baseNode')
 local M = require('../../math.math3d')
 local Signals = require('../core.signals')
 local Describe = require('../../core.util.describe')
+local Properties = require('source.engine.nodes.core.properties')
 
 local Class = Node.define('Button3D', 'Node')
+Properties.define(Class, {
+    { 'adornee', type = 'node' },
+    { 'includeDescendants', type = 'boolean' },
+    { 'radius', type = 'number', min = 0 },
+    { 'priority', type = 'number' },
+    { 'enabled', type = 'boolean' },
+    { 'positionSource', type = 'node' },
+})
 Signals.declare(Class, { 'press', 'release', 'click', 'cancel' })
 
 require('../../components.ordering.priority').describe(Class)

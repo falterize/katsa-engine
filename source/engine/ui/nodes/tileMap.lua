@@ -19,18 +19,21 @@ local TileSet = require('../../tilemap.tileSet')
 local Terrain = require('../../tilemap.terrain')
 local Colliders = require('../../tilemap.colliders')
 local Signals = require('../../nodes.core.signals')
+local Properties = require('source.engine.nodes.core.properties')
 
 local Class = Node.define('TileMap', 'Frame')
 Signals.declare(Class, { 'cellPointer' })
 -- Takes part in hit testing like a Slider; `interactable` (off by default) decides whether it
 -- really receives the pointer, so a plain tile background never blocks clicks.
 Class.interactive = true
-Class.propertySchema = {
-    tileSet = {},
-    mapFile = {},
-    cellSize = {},
-    pixelate = {},
-}
+Properties.define(Class, {
+    { 'tileSet', type = 'string' },
+    { 'mapFile', type = 'string' },
+    { 'cellSize', type = 'table' },
+    { 'pixelate', type = 'boolean' },
+    { 'imageColor', type = 'color', min = 0, max = 1 },
+    { 'imageTransparency', type = 'number', min = 0, max = 1 },
+})
 
 local DEFAULT_LAYER = 'Ground'
 

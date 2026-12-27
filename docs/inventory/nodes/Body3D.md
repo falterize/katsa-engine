@@ -2,7 +2,7 @@
 
 Base chain: Node3D → Node
 
-## Properties (25)
+## Properties (26)
 
 | key | type | default | min | max | options | visible when | hint |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -10,21 +10,22 @@ Base chain: Node3D → Node
 | visible | nil | — | — | — |  |  | Hide this node and descendants; hidden branches do not receive input or contribute to automatic scroll length. |
 | enabled | nil | — | — | — |  |  | Off: the node is skipped by the per-frame update (update, update3D, update2D). Its children are not disabled by it. |
 | replicated | boolean | false | — | — |  |  | Whether the node is sent to clients by `katsa.net` replication. |
-| transparency | number | 0 | — | — |  |  | 0 is opaque, 1 is invisible. |
+| transparency | number | 0 | 0 | 1 |  |  | 0 is opaque, 1 is invisible. |
 | position | userdata | Vector3(0, 0, 0) | — | — |  |  | Position in the parent space (Y up). For UI nodes see the UDim2 position of the layout. |
 | rotation | userdata | Vector3(0, 0, 0) | — | — |  |  | Rotation in degrees. |
+| scale | userdata | Vector3(1, 1, 1) | 1e-06 | — |  |  | Scale along each axis. |
 | inheritScale | nil | — | — | — |  |  | Include spatial parent scale in this node frame and local translation. False strips parent scale; descendants inherit the resulting frame according to their own setting. Attachment3D defaults false. |
 | layerGroup | nil | — | — | — | Default, Player, SceneCamera |  | Named visibility group chosen from the scene matrix. Legacy internal mask: camera.layers and shadow masks test shared bits. Not a physics collision group. Example: 1, 2 or 3 (both). |
 | bodyType | string | 'Dynamic' | — | — | Static, Dynamic, Kinematic |  | Static, Kinematic or Dynamic. |
-| autoSleep | boolean | true | — | — |  |  | Allow the solver to put the body to sleep when it rests. |
+| autoSleep | boolean | true | — | — |  | bodyType = 'Dynamic' | Allow the solver to put the body to sleep when it rests. |
 | bullet | boolean | false | — | — |  |  | Continuous collision detection against fast-moving bodies. |
-| mass | nil | — | 1e-05 | — |  |  | Mass in kg. Shows density-derived mass until an explicit override is authored; effective only for dynamic bodies. |
-| density | number | 1 | 1e-05 | — |  |  | Mass per area (2D) or volume (3D). |
+| mass | nil | — | 1e-05 | — |  | bodyType = 'Dynamic' | Mass in kg. Shows density-derived mass until an explicit override is authored; effective only for dynamic bodies. |
+| density | number | 1 | 1e-05 | — |  | bodyType = 'Dynamic' | Mass per area (2D) or volume (3D). |
 | friction | number | 0.5 | — | — |  |  | Friction coefficient. |
-| restitution | number | 0 | — | — |  |  | Bounce coefficient (dimensionless, >=0). Usually 0..1; >1 adds energy. Example: 0.7 for a bouncing ball. Contact uses both materials. |
-| gravityScale | number | 1 | — | — |  |  | Multiplier of the world gravity for this body. |
-| linearDamping | number | 0.05 | — | — |  |  | Linear velocity decay in 1/second (>=0). 0 has no drag; 1 slows free movement to about 37% in one second. Gravity still applies. |
-| angularDamping | number | 0.05 | — | — |  |  | Angular velocity decay in 1/second (>=0). 0 preserves spin; 2 makes rotation settle quickly. Independent of friction. |
+| restitution | number | 0 | 0 | — |  |  | Bounce coefficient (dimensionless, >=0). Usually 0..1; >1 adds energy. Example: 0.7 for a bouncing ball. Contact uses both materials. |
+| gravityScale | number | 1 | — | — |  | bodyType = 'Dynamic' | Multiplier of the world gravity for this body. |
+| linearDamping | number | 0.05 | 0 | — |  | bodyType = 'Dynamic' | Linear velocity decay in 1/second (>=0). 0 has no drag; 1 slows free movement to about 37% in one second. Gravity still applies. |
+| angularDamping | number | 0.05 | 0 | — |  | bodyType = 'Dynamic' | Angular velocity decay in 1/second (>=0). 0 preserves spin; 2 makes rotation settle quickly. Independent of friction. |
 | rotationFactor | nil | — | — | — |  |  | Per-axis factor on the rotation the solver may apply. |
 | velocity | table | {0, 0, 0} | — | — |  |  | Linear velocity. |
 | angularVelocity | table | {0, 0, 0} | — | — |  |  | Angular velocity. |
@@ -34,9 +35,9 @@ Base chain: Node3D → Node
 
 ## Own methods
 
-- `applyCollision` — source/engine/nodes/physics/3d/body3D.lua:145
-- `getCollider` — source/engine/nodes/physics/3d/body3D.lua:135
-- `initialize` — source/engine/nodes/physics/3d/body3D.lua:55
-- `mount` — source/engine/nodes/physics/3d/body3D.lua:71
-- `refreshColliders` — source/engine/nodes/physics/3d/body3D.lua:222
-- `update` — source/engine/nodes/physics/3d/body3D.lua:180
+- `applyCollision` — source/engine/nodes/physics/3d/body3D.lua:186
+- `getCollider` — source/engine/nodes/physics/3d/body3D.lua:176
+- `initialize` — source/engine/nodes/physics/3d/body3D.lua:96
+- `mount` — source/engine/nodes/physics/3d/body3D.lua:112
+- `refreshColliders` — source/engine/nodes/physics/3d/body3D.lua:263
+- `update` — source/engine/nodes/physics/3d/body3D.lua:221

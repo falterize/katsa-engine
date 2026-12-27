@@ -31,4 +31,6 @@ return {
         },
         draw = './debug',
     },
+    -- Descriptions of the properties, for the editor's Inspector (plugins/extensions.lua).
+    extensions = { propertyHints = './hints' },
 }

@@ -23,13 +23,13 @@ world:create('DirectionalLight3D', { rotation = { -50, 30, 0 }, brightness = 1.2
 | rotation | userdata | Vector3(0, 0, 0) | — | — |  |  | Поворот в градусах. |
 | layerGroup | nil | — | — | — | Default, Player, SceneCamera |  | Именованная группа видимости, выбираемая из матрицы сцены. Прежняя внутренняя маска: camera.layers и маски теней проверяют общие биты. Не группа физических столкновений. Пример: 1, 2 или 3 (обе). |
 | color | userdata | {255, 245, 220} | — | — |  |  | Цвет узла. |
-| brightness | number | 1 | — | — |  |  | Неотрицательный множитель RGB. 1 сохраняет яркость содержимого. Не меняет альфу, не излучает свет и не даёт блум. |
+| brightness | number | 1 | 0 | — |  |  | Неотрицательный множитель RGB. 1 сохраняет яркость содержимого. Не меняет альфу, не излучает свет и не даёт блум. |
 | castShadow | boolean | true | — | — |  |  | Записывает этот узел в карты теней как геометрию с альфа-тестом. |
 | shadowGroup | string | 'Default' | — | — | Default, Player, SceneCamera | function | Группа слоёв, определяющая, в какие источники света узел отбрасывает тень и от каких принимает. |
 | priority | number | 0 | — | — |  |  | Ранг, когда узлы соревнуются за одну роль (главное солнце среди направленных источников, детекторы, отвечающие на один клик): выше — первым, при равных используется обычный порядок. |
 
 ## Собственные методы
 
-- `initialize` — source/engine/nodes/lighting/directionalLight3D.lua:11
-- `mount` — source/engine/nodes/lighting/directionalLight3D.lua:29
+- `initialize` — source/engine/nodes/lighting/directionalLight3D.lua:20
+- `mount` — source/engine/nodes/lighting/directionalLight3D.lua:32
 <!-- generated:end -->

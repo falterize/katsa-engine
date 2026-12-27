@@ -15,6 +15,7 @@ local CFrame = require('../../math.cframe')
 local Math = require('../../math.math3d')
 local BoneOffsets = require('../../animation.skeleton.boneOffsets')
 local Animator = require('./animator')
+local Properties = require('source.engine.nodes.core.properties')
 
 local Bone = Node.define('Bone3D', 'Node3D')
 
@@ -73,12 +74,12 @@ Bone.computed = {
     transformRotation = { get = getRotation, set = setRotation },
 }
 
-Bone.propertySchema = {
-    transformPosition = { get = getPosition },
-    transformRotation = { get = getRotation },
-    restPosition = { readOnly = true },
-    restRotation = { readOnly = true, labels = { 'X', 'Y', 'Z', 'W' } },
-    restScale = { readOnly = true },
-}
+Properties.define(Bone, {
+    { 'transformPosition', type = 'vector3', get = getPosition },
+    { 'transformRotation', type = 'vector3', get = getRotation },
+    { 'restPosition', type = 'vector3', readOnly = true },
+    { 'restRotation', type = 'table', readOnly = true, labels = { 'X', 'Y', 'Z', 'W' } },
+    { 'restScale', type = 'vector3', readOnly = true },
+})
 
 return Bone

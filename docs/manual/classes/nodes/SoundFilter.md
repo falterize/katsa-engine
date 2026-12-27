@@ -15,7 +15,7 @@ Base chain: SoundEffect → Node
 | visible | nil | — | — | — |  |  | Hide this node and descendants; hidden branches do not receive input or contribute to automatic scroll length. |
 | enabled | boolean | true | — | — |  |  | Off: the effect is not applied to its Sound or SoundGroup. |
 | replicated | boolean | false | — | — |  |  | Whether the node is sent to clients by `katsa.net` replication. |
-| volume | number | 1 | — | — |  |  | Loudness, 1 is the source level. |
+| volume | number | 1 | 0 | 1 |  |  | Loudness, 1 is the source level. |
 | effectType | string | 'filter' | — | — |  |  | Kind of the effect. |
 | status | string | 'Not applied' | — | — |  |  | Read-only text describing the current state of the node (for example why it is not working). |
 | filterType | string | 'Lowpass' | — | — | Lowpass, Highpass, Bandpass |  | Low-pass, high-pass or band-pass. |
@@ -25,5 +25,5 @@ Base chain: SoundEffect → Node
 
 ## Own methods
 
-- `initialize` — source/engine/nodes/audio/effectTypes/init.lua:22
+- `initialize` — source/engine/nodes/audio/effectTypes/init.lua:24
 <!-- generated:end -->

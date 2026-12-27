@@ -141,9 +141,7 @@ local function drawList(ig, list)
             local changed, text = ig.inputText('##text' .. i, node.text or '')
             if changed then
                 node.text = text
-                if node.onTextChanged then
-                    node.onTextChanged(node)
-                end
+                Signals.emit(node, 'textChanged', node, text)
             end
         elseif isButton(node) and not node:isA('TextBox') then
             if isToggle(node) then

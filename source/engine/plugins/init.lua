@@ -129,6 +129,10 @@ end
 --       Entries for extension points that a subsystem declares (plugins/extensions.lua). The loader
 --       knows no kind: it stores the entries, './x' strings made absolute, and the subsystem reads
 --       them with `Extensions.list(kind)`. Global, added at the first activation.
+--   extensions = { propertyHints = './hints' }
+--       The short form: one module of this plugin for a kind another plugin reads (how plugins
+--       work together without requiring each other); read with `Extensions.modules(kind)`, which
+--       loads the module only then.
 --   quality = { Low = { lodBias = 1.5 }, High = { lodBias = 1 } }
 --       Extra Environment.render values a quality profile (Low / Medium / High) sets.
 --   debug = { key = 'pathfinding', title = 'Pathfinding', defaults = { enabled = false, ... },
@@ -283,6 +287,10 @@ function Plugins.activate(world, names, options)
                 require('source.engine.nodes.core.extensions').add(className, spec)
             end
             for kind, entries in pairs(info.extensions or {}) do
+                if type(entries) == 'string' then
+                    -- The short form: one module of this plugin, named after it.
+                    entries = { [name] = { module = entries } }
+                end
                 for entryName, spec in pairs(entries) do
                     Extensions.add(kind, entryName, absolutes(name, spec), name)
                 end

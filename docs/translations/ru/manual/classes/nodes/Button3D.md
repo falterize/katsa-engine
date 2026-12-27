@@ -17,20 +17,20 @@
 | replicated | boolean | false | — | — |  |  | Отправляется ли узел клиентам репликацией `katsa.net`. |
 | adornee | nil | — | — | — |  |  | Независимая пространственная опора в этом World3D. Узлом по-прежнему владеет Parent. Удалённая опора скрывает его, пока не выбрана новая ссылка или явное None. |
 | includeDescendants | boolean | true | — | — |  |  | Кликабельна вся модель под целью, а не только сам узел-цель. |
-| radius | number | 32 | — | — |  |  | Наибольшее расстояние в мировых единицах от источника взаимодействия до начала координат цели, при котором клик засчитывается. |
+| radius | number | 32 | 0 | — |  |  | Наибольшее расстояние в мировых единицах от источника взаимодействия до начала координат цели, при котором клик засчитывается. |
 | priority | number | 0 | — | — |  |  | Ранг, когда узлы соревнуются за одну роль (главное солнце среди направленных источников, детекторы, отвечающие на один клик): выше — первым, при равных используется обычный порядок. |
 | positionSource | nil | — | — | — |  |  | Источник позиции игрока для проверки Radius, а не кликнутая цель. None использует World3D.interactionSource. Цель — родительский Mesh3D; расстояние меряется до его начала координат. Запасного варианта с камерой нет. |
 
 ## Собственные методы
 
-- `canActivate` — source/engine/nodes/interactions/button3D.lua:57
-- `contains` — source/engine/nodes/interactions/button3D.lua:91
-- `getTarget` — source/engine/nodes/interactions/button3D.lua:48
-- `initialize` — source/engine/nodes/interactions/button3D.lua:11
-- `mount` — source/engine/nodes/interactions/button3D.lua:21
+- `canActivate` — source/engine/nodes/interactions/button3D.lua:66
+- `contains` — source/engine/nodes/interactions/button3D.lua:100
+- `getTarget` — source/engine/nodes/interactions/button3D.lua:57
+- `initialize` — source/engine/nodes/interactions/button3D.lua:20
+- `mount` — source/engine/nodes/interactions/button3D.lua:30
 - `pointerCancel` — source/engine/components/interaction/pointerVerbs.lua:42
 - `pointerDown` — source/engine/components/interaction/pointerVerbs.lua:16
 - `pointerUp` — source/engine/components/interaction/pointerVerbs.lua:29
-- `setAdornee` — source/engine/nodes/interactions/button3D.lua:40
+- `setAdornee` — source/engine/nodes/interactions/button3D.lua:49
 - `tap` — source/engine/components/interaction/pointerVerbs.lua:53
 <!-- generated:end -->

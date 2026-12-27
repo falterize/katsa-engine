@@ -42,7 +42,6 @@ PREFIXES = {
     'Node index: ': 'Указатель узлов: ',
     'Function index: ': 'Указатель функций: ',
     'Base class and inherited properties: ': 'Базовый класс и унаследованные свойства: ',
-    'Types: ': 'Типы: ',
 }
 FIXED = {
     'Methods:': 'Методы:',

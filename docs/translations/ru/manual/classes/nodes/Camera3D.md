@@ -20,7 +20,7 @@ world.currentCamera = camera
 <!-- generated:begin -->
 Цепочка базовых классов: Node3D → Node
 
-## Свойства (14)
+## Свойства (15)
 
 | ключ | тип | по умолчанию | мин | макс | варианты | виден когда | описание |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -36,8 +36,9 @@ world.currentCamera = camera
 | fov | number | 83.974424991633 | 1 | 179 |  | projectionMode = 'Perspective' | Вертикальное поле зрения в градусах. |
 | near | number | 1 | 0.001 | — |  | projectionMode = 'Perspective' | Ближняя дистанция отсечения в перспективе; должна быть меньше far. |
 | far | number | 5000 | 0.002 | — |  |  | Дальняя дистанция отсечения; должна быть больше near. |
-| drawDistance | number | 244.94897427832 | — | — |  |  | Наибольшее расстояние от камеры, которое рисуется. |
+| drawDistance | number | 244.94897427832 | 1 | — |  |  | Наибольшее расстояние от камеры, которое рисуется. |
 | followMode | string | 'Free' | — | — | Free, FirstPerson, ThirdPerson |  | Стиль слежения камеры. |
+| pitchLimit | nil | — | 0 | 89 |  | followMode = 'Free' | Наибольший угол взгляда вверх или вниз в градусах для `look` у камеры Free; пусто — без ограничения. |
 
 ## Собственные методы
 
@@ -46,7 +47,7 @@ world.currentCamera = camera
 - `getLookRotation` — source/engine/cameras/camera.lua:252
 - `isOrthographic` — source/engine/cameras/camera.lua:84
 - `look` — source/engine/cameras/camera.lua:265
-- `mount` — source/engine/nodes/spatial/camera3D.lua:5
+- `mount` — source/engine/nodes/spatial/camera3D.lua:60
 - `move` — source/engine/cameras/camera.lua:280
 - `new` — source/engine/cameras/camera.lua:15
 - `pixelsPerUnitAt` — source/engine/cameras/camera.lua:210

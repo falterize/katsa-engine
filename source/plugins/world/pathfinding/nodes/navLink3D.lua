@@ -14,44 +14,35 @@ local Definition = {
             default = nil,
             kind = 'node',
             nodeClass = 'NavMap3D',
-            hint = 'NavMap3D to join. Empty = the first baked NavMap3D of the world.',
         },
         action = {
             default = 'jump',
-            hint = 'Name of the action that crosses the link. Agents price it with actionCosts.',
         },
         endNode = {
             default = nil,
             kind = 'node',
             nodeClass = 'Node3D',
-            hint = 'Node at the far end. Empty = the node position plus endOffset.',
         },
         endOffset = {
             default = { 0, 0, 4 },
-            hint = 'Far end relative to this node (world axes), used when endNode is empty.',
         },
         bidirectional = {
             default = true,
-            hint = 'Agents may cross both ways. Off: from this node to the far end only.',
         },
         active = {
             default = true,
-            hint = 'Turn the link on and off (a door, a bridge). Routes are renewed.',
         },
         arcHeight = {
             default = 1,
             min = 0,
-            hint = 'Height of the arc a jump script draws (the plugin only stores it).',
         },
         duration = {
             default = 0,
             min = 0,
-            hint = 'Seconds the action should take for scripts that honour it (0 = their choice).',
         },
         state = {
             default = 'unlinked',
             readOnly = true,
-            hint = 'linked once a NavMap3D has accepted the link.',
         },
     },
 }

@@ -6,10 +6,15 @@ local Node = require('../core.baseNode')
 local bodyOf = require('../../physics.bodyOf')
 local Pose = require('../../animation.skeleton.pose')
 local Describe = require('../../core.util.describe')
+local Properties = require('source.engine.nodes.core.properties')
 
 local Animator = Node.define('Animator', 'Node')
-Animator.propertySchema =
-    { debugEnabled = {}, rootMotionEnabled = {}, poseRate = { min = 1, max = 240 } }
+Properties.define(Animator, {
+    { 'debugEnabled', type = 'boolean' },
+    { 'poseRate', type = 'number', min = 1, max = 240 },
+    { 'rootMotionEnabled', type = 'boolean' },
+    { 'model', type = 'table', readOnly = true },
+})
 function Animator.initialize(self)
     self.poseRate = self.poseRate or 60
     self.tracks = {}

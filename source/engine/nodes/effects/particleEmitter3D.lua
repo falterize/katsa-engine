@@ -5,13 +5,17 @@ local pairs = require('../../math.array').pairs
 local Node = require('../core.baseNode')
 local Describe = require('../../core.util.describe')
 
+local GroupOptions = require('source.engine.nodes.core.groupOptions')
+local Properties = require('source.engine.nodes.core.properties')
 local C = Node.define('ParticleEmitter3D', 'Node3D')
 local Definition = require('../../particles.emitterDefinition')
 local defaults, enums = Definition.defaults, Definition.enums
 C.defaults = defaults
 
-C.propertySchema = {
-    pixelate = {
+Properties.define(C, {
+    {
+        'pixelate',
+        type = 'boolean',
         get = function(node)
             return require('source.engine.components.media.image').pixelate(
                 node,
@@ -19,13 +23,73 @@ C.propertySchema = {
             )
         end,
     },
-    adornee = {},
-    supportStatus = { readOnly = true },
-}
-for key, value in pairs(defaults) do
-    C.propertySchema[key] = {
-        options = enums[key],
-    }
+    { 'adornee', type = 'node' },
+    { 'supportStatus', type = 'string', readOnly = true },
+    { 'acceleration', type = 'table' },
+    { 'angularSpeed', type = 'table' },
+    { 'atlasAnimation', type = 'string' },
+    { 'atlasEnabled', type = 'boolean' },
+    { 'atlasFPS', type = 'number' },
+    { 'atlasFrame', type = 'number' },
+    { 'atlasGrid', type = 'vector2' },
+    { 'atlasLoop', type = 'boolean' },
+    { 'attractionEnabled', type = 'boolean' },
+    { 'attractionPoint', type = 'table' },
+    { 'attractionRange', type = 'number' },
+    { 'attractionSoftening', type = 'number' },
+    { 'attractionStrength', type = 'number' },
+    { 'axisRight', type = 'table' },
+    { 'axisUp', type = 'table' },
+    { 'blendMode', type = 'string' },
+    { 'brightness', type = 'number', min = 0 },
+    { 'castShadow', type = 'boolean' },
+    { 'collisionEnabled', type = 'boolean' },
+    { 'collisionFriction', type = 'number' },
+    { 'collisionGroup', type = 'string', options = GroupOptions.collision },
+    { 'collisionResponse', type = 'string' },
+    { 'direction', type = 'vector3' },
+    { 'disabledBehavior', type = 'string' },
+    { 'drag', type = 'number' },
+    { 'fitMode', type = 'string', options = { 'Fit', 'Crop', 'Stretch', 'Tile' } },
+    { 'gravity', type = 'table' },
+    { 'gravityScale', type = 'number' },
+    { 'imageMode', type = 'string' },
+    { 'lifetime', type = 'table' },
+    { 'lightInfluence', type = 'number' },
+    { 'liveCount', type = 'number' },
+    { 'maxDistance', type = 'number', min = 0 },
+    { 'maxParticles', type = 'number', min = 0, max = 16384, integer = true },
+    { 'offscreenBehavior', type = 'string' },
+    { 'orientation', type = 'string' },
+    { 'rate', type = 'number' },
+    { 'receiveShadow', type = 'boolean' },
+    { 'restitution', type = 'number', min = 0 },
+    { 'seed', type = 'number', min = 0, max = 2147483647, integer = true },
+    { 'shadowAlphaCutoff', type = 'number' },
+    { 'shadowGroup', type = 'string', options = GroupOptions.layer },
+    { 'shadowMaxParticles', type = 'number' },
+    { 'shape', type = 'string' },
+    { 'shapeSize', type = 'table' },
+    { 'simulationSpace', type = 'string' },
+    { 'speed', type = 'table', min = 0 },
+    { 'spread', type = 'number' },
+    { 'startRotation', type = 'table' },
+    { 'startSize', type = 'table' },
+    { 'surfaceOnly', type = 'boolean' },
+    { 'texture', type = 'string' },
+    { 'textureOffset', type = 'vector2' },
+    { 'textureSize', type = 'vector2' },
+    { 'tileOffset', type = 'vector2' },
+    { 'tileSize', type = 'table' },
+    { 'useWorldGravity', type = 'boolean' },
+    { 'windInfluence', type = 'number' },
+    { 'xml', type = 'string' },
+    { 'lifetimeBindings', type = 'table', createOnly = true },
+})
+for key in pairs(defaults) do
+    local descriptor = C.propertySchema[key] or {}
+    descriptor.options = enums[key] or descriptor.options
+    C.propertySchema[key] = descriptor
 end
 for _, key in ipairs({
     'attractionPoint',

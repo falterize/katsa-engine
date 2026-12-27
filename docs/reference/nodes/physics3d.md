@@ -35,13 +35,13 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `mass` | number | — | 1e-05… | Mass in kg. Shows density-derived mass until an explicit override is authored; effective only for dynamic bodies. |
 | `density` | number | `1` | 1e-05… | Mass per area (2D) or volume (3D). |
 | `friction` | number | `0.5` | — | Friction coefficient. |
-| `restitution` | number | `0` | — | Bounce coefficient (dimensionless, >=0). Usually 0..1; >1 adds energy. Example: 0.7 for a bouncing ball. Contact uses both materials. |
+| `restitution` | number | `0` | 0… | Bounce coefficient (dimensionless, >=0). Usually 0..1; >1 adds energy. Example: 0.7 for a bouncing ball. Contact uses both materials. |
 | `gravityScale` | number | `1` | — | Multiplier of the world gravity for this body. |
-| `linearDamping` | number | `0.05` | — | Linear velocity decay in 1/second (>=0). 0 has no drag; 1 slows free movement to about 37% in one second. Gravity still applies. |
-| `angularDamping` | number | `0.05` | — | Angular velocity decay in 1/second (>=0). 0 preserves spin; 2 makes rotation settle quickly. Independent of friction. |
-| `rotationFactor` | vector | — | — | Per-axis factor on the rotation the solver may apply. |
-| `velocity` | table | `{0, 0, 0}` | — | Linear velocity. |
-| `angularVelocity` | table | `{0, 0, 0}` | — | Angular velocity. |
+| `linearDamping` | number | `0.05` | 0… | Linear velocity decay in 1/second (>=0). 0 has no drag; 1 slows free movement to about 37% in one second. Gravity still applies. |
+| `angularDamping` | number | `0.05` | 0… | Angular velocity decay in 1/second (>=0). 0 preserves spin; 2 makes rotation settle quickly. Independent of friction. |
+| `rotationFactor` | vector3 | — | — | Per-axis factor on the rotation the solver may apply. |
+| `velocity` | vector3 | `{0, 0, 0}` | — | Linear velocity. |
+| `angularVelocity` | vector3 | `{0, 0, 0}` | — | Angular velocity. |
 | `isSleeping` | boolean | `false` | — | Read-only: the solver has put the body to sleep. |
 | `navFloor` | number | `0` | 0… | The NavMap3D floor this collider is the ground of. 0 or 1 = the first floor; ramps, decks and other upper storeys use 2, 3... |
 | `navWalkable` | boolean | `true` | — | NavMap3D baking takes this collider into account. Turn off to ignore it (a trigger volume, a decoration, a moving platform). |

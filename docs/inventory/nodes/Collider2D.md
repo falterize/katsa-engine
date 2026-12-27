@@ -11,26 +11,26 @@ Base chain: Node2D → Node
 | replicated | boolean | false | — | — |  |  | Whether the node is sent to clients by `katsa.net` replication. |
 | position | userdata | Vector2(0, 0) | — | — |  |  | Position in the parent space (Y up). For UI nodes see the UDim2 position of the layout. |
 | rotation | number | 0 | — | — |  |  | Rotation in degrees. |
-| scale | userdata | Vector2(1, 1) | — | — |  |  | Scale along each axis. |
 | size | userdata | Vector2(32, 32) | — | — |  |  | Size of the node. UI nodes use a UDim2 (scale and pixels). |
-| alphaThreshold | number | 0.5 | 0 | 1 |  |  | Image shape: pixels with alpha above this value count as solid (0..1). |
-| collisionLevel | string | 'Simple' | — | — | Simple, Convex, Detailed |  | Image shape quality. Simple: one outline of the opaque area; Convex: convex pieces; Detailed: keeps transparent holes, within maxFixtures. |
-| density | nil | — | 0 | — |  |  | Mass per area (2D) or volume (3D). |
-| friction | nil | — | 0 | — |  |  | Friction coefficient. |
+| scale | userdata | Vector2(1, 1) | 1e-06 | — |  |  | Scale along each axis. |
 | image | nil | — | — | — |  |  | Path of the image. |
+| collisionLevel | string | 'Simple' | — | — | Simple, Convex, Detailed |  | Image shape quality. Simple: one outline of the opaque area; Convex: convex pieces; Detailed: keeps transparent holes, within maxFixtures. |
 | imageResolution | number | 128 | 1 | 2048 |  |  | Image shape: the image is sampled on a grid of at most this many pixels along its longest side before the outline is built. |
-| isTrigger | nil | — | — | — |  |  | Reports overlaps but does not collide. |
-| loop | nil | — | — | — |  |  | Chain shape: join the last vertex to the first so the chain is closed. |
+| alphaThreshold | number | 0.5 | 0 | 1 |  |  | Image shape: pixels with alpha above this value count as solid (0..1). |
 | maxFixtures | number | 1024 | 1 | 16384 |  |  | Upper bound of Box2D fixtures one image or polygon shape may create. |
 | points | nil | — | — | — |  |  | Polygon points in local coordinates. |
-| radius | nil | — | 0.001 | — |  |  | Radius of the Circle shape, in world units. |
-| restitution | nil | — | 0 | — |  |  | Bounce coefficient (dimensionless, >=0). Usually 0..1; >1 adds energy. Example: 0.7 for a bouncing ball. Contact uses both materials. |
-| shape | string | 'Box' | — | — | Box, Circle, Polygon, Image, Edge, Chain |  | Shape of the collider or emitter. |
 | vertices | nil | — | — | — |  |  | Polygon, Edge and Chain shapes: local points {x, y} in world units, counterclockwise for a polygon. |
+| shape | string | 'Box' | — | — | Box, Circle, Polygon, Image, Edge, Chain |  | Shape of the collider or emitter. |
+| radius | nil | — | 0.001 | — |  |  | Radius of the Circle shape, in world units. |
+| loop | nil | — | — | — |  |  | Chain shape: join the last vertex to the first so the chain is closed. |
+| density | nil | — | 0 | — |  |  | Mass per area (2D) or volume (3D). |
+| friction | nil | — | 0 | — |  |  | Friction coefficient. |
+| restitution | nil | — | 0 | — |  |  | Bounce coefficient (dimensionless, >=0). Usually 0..1; >1 adds energy. Example: 0.7 for a bouncing ball. Contact uses both materials. |
+| isTrigger | nil | — | — | — |  |  | Reports overlaps but does not collide. |
 
 ## Own methods
 
-- `descriptor` — source/engine/nodes/physics/2d/collider2D.lua:41
-- `initialize` — source/engine/nodes/physics/2d/collider2D.lua:24
-- `mount` — source/engine/nodes/physics/2d/collider2D.lua:32
-- `setPoints` — source/engine/nodes/physics/2d/collider2D.lua:66
+- `descriptor` — source/engine/nodes/physics/2d/collider2D.lua:49
+- `initialize` — source/engine/nodes/physics/2d/collider2D.lua:32
+- `mount` — source/engine/nodes/physics/2d/collider2D.lua:40
+- `setPoints` — source/engine/nodes/physics/2d/collider2D.lua:74

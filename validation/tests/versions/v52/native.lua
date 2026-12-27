@@ -23,10 +23,8 @@ return function(test)
     local camera = world:addCamera()
     world:setCamera(camera)
     camera:update(640, 360)
-    local body = world:create(
-        'Body3D',
-        { name = 'Independent', position = { 0, 0, 60 }, size = { 8, 8, 8 }, gravityScale = 0 }
-    )
+    local body =
+        world:create('Body3D', { name = 'Independent', position = { 0, 0, 60 }, gravityScale = 0 })
     local collider = world:create('Collider3D', { shape = 'Sphere', size = { 8, 8, 8 } }, body)
     world:updateNodes(0.01)
     check(
@@ -85,11 +83,8 @@ return function(test)
         'Body3D search terminates and preserves ancestors'
     )
     local parent = world:create('Node3D', { position = { 20, 0, 0 }, rotation = { 0, 0, 90 } })
-    local nested = world:create(
-        'Body3D',
-        { name = 'NestedPhysics', position = { 2, 0, 60 }, size = { 2, 2, 2 } },
-        parent
-    )
+    local nested =
+        world:create('Body3D', { name = 'NestedPhysics', position = { 2, 0, 60 } }, parent)
     local p = nested:getWorldPosition()
     check(
         close(p[1], 20) and close(p[2], 2),
@@ -120,7 +115,6 @@ return function(test)
         name = 'Sensor',
         bodyType = 'Static',
         position = { 0, 0, 60 },
-        size = { 30, 30, 30 },
     })
     world:create('Collider3D', { shape = 'Box', size = { 30, 30, 30 }, isTrigger = true }, sensor)
     world:updateNodes(0.01) -- the body reads its collider children on the next step
@@ -178,10 +172,7 @@ return function(test)
     local doomed = world:create('Body3D', { name = 'DeleteInTrigger', position = { 0, 0, 60 } })
     world.physics:update(1 / 60)
     check(doomed.destroyed, 'Trigger callbacks may destroy bodies without corrupting the solver')
-    local floor = world:create(
-        'Body3D',
-        { bodyType = 'Static', position = { 300, 0, 60 }, size = { 20, 2, 10 } }
-    )
+    local floor = world:create('Body3D', { bodyType = 'Static', position = { 300, 0, 60 } })
     world:create('Collider3D', { shape = 'Box', size = { 20, 2, 10 } }, floor)
     local compound = world:create(
         'Body3D',
@@ -221,7 +212,7 @@ return function(test)
     compound:destroy()
     local light = world:create('DirectionalLight3D', {
         name = 'Directional',
-        direction = { 0, -1, 1 },
+        rotation = { 45, 0, 0 },
         brightness = 2,
         color = { 255, 200, 180 },
         castShadow = true,
@@ -233,7 +224,7 @@ return function(test)
     )
     settings.shadows.enabled = true
     light.parent = world._node
-    light.direction = { 0.4, -1, 0.2 }
+    light.rotation = { 65.905, -63.435, 0 } -- shining along { 0.4, -1, 0.2 }
     light.enabled = true
     world:create('Mesh3D', {
         name = 'ShadowReceiver',
@@ -366,7 +357,7 @@ return function(test)
         position = { 0, 30, 0, 15 },
         size = { 0, 100, 0, 70 },
         backgroundColor = { 1, 1, 1 },
-        transparency = 0,
+        backgroundTransparency = 0,
         clip = true,
     }, ui.content)
     ui:create('UICorner', { radius = { 0, 30 } }, clip)
@@ -375,7 +366,7 @@ return function(test)
     label.visible = false
     local mask = draw()
     label.visible = true
-    clip.transparency = 1
+    clip.backgroundTransparency = 1
     data = draw()
     local escaped = 0
     for y = 0, 99 do

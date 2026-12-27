@@ -15,19 +15,19 @@
 | visible | nil | — | — | — |  |  | Скрыть этот узел и потомков; скрытые ветви не получают ввод и не участвуют в автоматической длине прокрутки. |
 | enabled | nil | — | — | — |  |  | Выкл.: узел пропускается покадровым обновлением (update, update3D, update2D). Его дети от этого не отключаются. |
 | replicated | boolean | false | — | — |  |  | Отправляется ли узел клиентам репликацией `katsa.net`. |
-| advance | string | 'Auto' | — | — | Auto, Disabled |  | Auto срабатывает сам; Disabled используется только в travel. |
-| curve | string | 'Default' | — | — | Default, Linear, Smooth, EaseIn, EaseOut |  | Форма перекрёстного затухания; Default берёт кривую автомата. |
-| expression | string | '' | — | — |  |  | Условие над параметрами, например speed > 0.5 and not grounded. |
-| fade | number | -1 | -1 | — |  |  | Секунды перекрёстного затухания; -1 берёт затухание автомата. |
 | from | string | '*' | — | — | * |  | Состояние, из которого выходит переход; * — любое состояние. |
-| onFinish | boolean | false | — | — |  |  | Срабатывать, когда текущее состояние доиграло. |
-| param | string | '' | — | — |  |  | Имя параметра или триггера, который должен быть задан, чтобы переход сработал. |
-| priority | number | 0 | — | — |  |  | Меньшие числа пробуются первыми. |
-| reset | boolean | true | — | — |  |  | Перезапускать целевое состояние при входе в него. |
-| switch | string | 'Immediate' | — | — | Immediate, Sync, AtEnd |  | Immediate, Sync (новое состояние продолжает с той же фазы) или AtEnd (ждать конца клипа). |
 | to | string | '' | — | — | End |  | Состояние, в которое входит переход; End завершает автомат. |
+| param | string | '' | — | — |  |  | Имя параметра или триггера, который должен быть задан, чтобы переход сработал. |
+| expression | string | '' | — | — |  |  | Условие над параметрами, например speed > 0.5 and not grounded. |
+| onFinish | boolean | false | — | — |  |  | Срабатывать, когда текущее состояние доиграло. |
+| switch | string | 'Immediate' | — | — | Immediate, Sync, AtEnd |  | Immediate, Sync (новое состояние продолжает с той же фазы) или AtEnd (ждать конца клипа). |
+| advance | string | 'Auto' | — | — | Auto, Disabled |  | Auto срабатывает сам; Disabled используется только в travel. |
+| priority | number | 0 | — | — |  |  | Меньшие числа пробуются первыми. |
+| fade | number | -1 | -1 | — |  |  | Секунды перекрёстного затухания; -1 берёт затухание автомата. |
+| curve | string | 'Default' | — | — | Default, Linear, Smooth, EaseIn, EaseOut |  | Форма перекрёстного затухания; Default берёт кривую автомата. |
+| reset | boolean | true | — | — |  |  | Перезапускать целевое состояние при входе в него. |
 
 ## Собственные методы
 
-- `initialize` — source/engine/nodes/animation/animationTransition.lua:41
+- `initialize` — source/engine/nodes/animation/animationTransition.lua:42
 <!-- generated:end -->

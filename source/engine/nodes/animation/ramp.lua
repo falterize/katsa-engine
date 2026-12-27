@@ -6,41 +6,71 @@ local Sequence = require('../../animation.clips.sequence')
 local Tint = require('../../components.rendering.tint')
 local Signals = require('../core.signals')
 local Describe = require('../../core.util.describe')
+local GroupOptions = require('source.engine.nodes.core.groupOptions')
+local Properties = require('source.engine.nodes.core.properties')
 
 local Ramp = Node.define('Ramp', 'Node')
 Signals.declare(Ramp, { 'started', 'completed', 'stopped', 'resumed' })
-Ramp.propertySchema = {
-    layerGroup = {
+Properties.define(Ramp, {
+    {
+        'layerGroup',
+        type = 'string',
         visibleWhen = function(node)
             return node.ui ~= nil
         end,
+        options = GroupOptions.layer,
     },
-    playing = { visibleWhen = { key = 'mode', equals = 'Animated' } },
-    mode = { options = { 'Static', 'Animated' } },
-    interpolation = {
+    { 'playing', type = 'boolean', visibleWhen = { key = 'mode', equals = 'Animated' } },
+    { 'mode', type = 'string', options = { 'Static', 'Animated' } },
+    {
+        'interpolation',
+        type = 'string',
         visibleWhen = function()
             return false
         end,
     },
-    points = { kind = 'sequence' },
-    bindings = {
+    { 'points', type = 'table', kind = 'sequence' },
+    {
+        'bindings',
+        type = 'table',
         kind = 'bindings',
         visibleWhen = function()
             return false
         end,
     },
-    goals = { kind = 'bindings' },
-    target = { options = { 'Background', 'Text' } },
-    offset = {},
-    rotation = {},
-    transparency = {},
-    playbackTime = { min = 0.0001, visibleWhen = { key = 'mode', equals = 'Animated' } },
-    reverses = { visibleWhen = { key = 'mode', equals = 'Animated' } },
-    repeatCount = { min = -1, visibleWhen = { key = 'mode', equals = 'Animated' } },
-    reverseDelay = { min = 0, visibleWhen = { key = 'mode', equals = 'Animated' } },
-    repeatDelay = { min = 0, visibleWhen = { key = 'mode', equals = 'Animated' } },
-    adornee = { kind = 'node' },
-}
+    { 'goals', type = 'table', kind = 'bindings' },
+    { 'target', type = 'string', options = { 'Background', 'Text' } },
+    { 'offset', type = 'udim2' },
+    { 'rotation', type = 'number' },
+    { 'transparency', type = 'number', min = 0, max = 1 },
+    {
+        'playbackTime',
+        type = 'number',
+        min = 0.0001,
+        visibleWhen = { key = 'mode', equals = 'Animated' },
+    },
+    { 'reverses', type = 'boolean', visibleWhen = { key = 'mode', equals = 'Animated' } },
+    {
+        'repeatCount',
+        type = 'number',
+        min = -1,
+        visibleWhen = { key = 'mode', equals = 'Animated' },
+    },
+    {
+        'reverseDelay',
+        type = 'number',
+        min = 0,
+        visibleWhen = { key = 'mode', equals = 'Animated' },
+    },
+    {
+        'repeatDelay',
+        type = 'number',
+        min = 0,
+        visibleWhen = { key = 'mode', equals = 'Animated' },
+    },
+    { 'adornee', type = 'node', kind = 'node' },
+    { 'colorStops', type = 'table', createOnly = true },
+})
 for _, key in ipairs({ 'target', 'offset', 'rotation', 'transparency' }) do
     Ramp.propertySchema[key].visibleWhen = function(node)
         return node:isSpatialGradient()

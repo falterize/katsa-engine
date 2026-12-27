@@ -25,10 +25,8 @@ function Benchmark:draw()
         local resources = self.manager.resources:scope()
         local world = World.new(resources)
         world.physics = Physics.new({ backend = 'jolt', workerThreads = workers })
-        world:create(
-            'Body3D',
-            { bodyType = 'Static', position = { 0, -10, 0 }, size = { 2000, 20, 2000 } }
-        )
+        local floor = world:create('Body3D', { bodyType = 'Static', position = { 0, -10, 0 } })
+        world:create('Collider3D', { shape = 'Box', size = { 2000, 20, 2000 } }, floor)
         for index = 0, count - 1 do
             local node = world:create('Body3D', {
                 name = 'BenchmarkBox' .. index,
@@ -37,9 +35,9 @@ function Benchmark:draw()
                     10 + math.floor(index / 144) * 19.8,
                     (math.floor(index / 24) % 6) * 24 - 72,
                 },
-                size = { 20, 20, 20 },
                 autoSleep = false,
             })
+            world:create('Collider3D', { shape = 'Box', size = { 20, 20, 20 } }, node)
             node.physics:set({ autoSleep = false })
         end
         collectgarbage('collect')

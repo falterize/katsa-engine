@@ -7,7 +7,7 @@
 <!-- generated:begin -->
 Цепочка базовых классов: Node
 
-## Свойства (18)
+## Свойства (13)
 
 | ключ | тип | по умолчанию | мин | макс | варианты | виден когда | описание |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -15,35 +15,30 @@
 | visible | nil | — | — | — |  |  | Скрыть этот узел и потомков; скрытые ветви не получают ввод и не участвуют в автоматической длине прокрутки. |
 | enabled | boolean | true | — | — |  |  | Приостановить ввод и время материала в этой ветке интерфейса; модификаторы перестают применяться. BillboardUI сохраняет последний холст. Видимое содержимое остаётся на экране. |
 | replicated | boolean | false | — | — |  |  | Отправляется ли узел клиентам репликацией `katsa.net`. |
-| interactable | nil | — | — | — |  |  | Разрешить ввод мышью/касанием в этой ветви. False отменяет захваты, не останавливая обновления визуальных материалов и работу модификаторов. |
 | position | userdata | {0, 0, 0, 0} | — | — |  |  | Позиция в пространстве родителя (Y вверх). У UI-узлов см. позицию UDim2 раскладки. |
 | size | userdata | {0, 0, 0, 0} | — | — |  |  | Размер узла. UI-узлы используют UDim2 (масштаб и пиксели). |
-| anchorPoint | userdata | Vector2(0, 0) | — | — |  |  | Точка узла в долях 0..1 его собственного размера, к которой относится `position`. |
+| anchorPoint | userdata | Vector2(0, 0) | 0 | 1 |  |  | Точка узла в долях 0..1 его собственного размера, к которой относится `position`. |
 | relativeTo | nil | — | — | — | XY, XX, YY |  | Пространство раскладки, в котором измеряются позиция и размер. |
 | positionRelativeTo | nil | — | — | — | XY, XX, YY |  | Переопределяет пространство раскладки `position`. |
 | sizeRelativeTo | nil | — | — | — | XY, XX, YY |  | Переопределяет пространство раскладки `size`. |
-| zIndex | number | 0 | — | — |  |  | Порядок отрисовки среди соседей; больший рисуется сверху. |
-| backgroundColor | nil | — | — | — |  |  | Цвет фона. |
-| backgroundTransparency | nil | — | — | — |  |  | Прозрачность фона, 0 — непрозрачный, 1 — невидимый. |
-| clip | nil | — | — | — |  |  | Обрезать UI потомков по прямоугольнику этого контейнера. False позволяет потомкам выходить за границы; отсечения предков по-прежнему действуют. |
-| clipMode | nil | — | — | — | Inherit, Ignore |  | Inherit сохраняет отсечения предков; Ignore сбрасывает их (всплывающее окно, которое может выйти из своих контейнеров), но никогда не покидает окно ScrollFrame. Узел всё равно может обрезать собственных потомков через clip. |
+| zIndex | number | 0 | -100000 | 100000 |  |  | Порядок отрисовки среди соседей; больший рисуется сверху. |
 | layoutStatus | nil | — | — | — |  |  | Диагностика раскладки, только чтение. |
 | layerGroup | string | 'Default' | — | — | Default, Player, SceneCamera |  | Именованная группа видимости, выбираемая из матрицы сцены. Прежняя внутренняя маска: camera.layers и маски теней проверяют общие биты. Не группа физических столкновений. Пример: 1, 2 или 3 (обе). |
 
 ## Собственные методы
 
-- `drawSelf` — source/engine/ui/nodes/uiNode.lua:36
-- `getAbsolutePosition` — source/engine/ui/nodes/uiNode.lua:55
-- `getAbsoluteSize` — source/engine/ui/nodes/uiNode.lua:45
-- `getChildOffset` — source/engine/ui/nodes/uiNode.lua:115
-- `getChildOffsetX` — source/engine/ui/nodes/uiNode.lua:109
-- `getPixelPosition` — source/engine/ui/nodes/uiNode.lua:71
-- `getPixelSize` — source/engine/ui/nodes/uiNode.lua:64
-- `getScreenCenter` — source/engine/ui/nodes/uiNode.lua:81
-- `initialize` — source/engine/ui/nodes/uiNode.lua:21
-- `mount` — source/engine/ui/nodes/uiNode.lua:31
-- `pointer` — source/engine/ui/nodes/uiNode.lua:40
-- `pointerDown` — source/engine/ui/nodes/uiNode.lua:91
-- `pointerUp` — source/engine/ui/nodes/uiNode.lua:97
-- `tap` — source/engine/ui/nodes/uiNode.lua:103
+- `drawSelf` — source/engine/ui/nodes/uiNode.lua:48
+- `getAbsolutePosition` — source/engine/ui/nodes/uiNode.lua:67
+- `getAbsoluteSize` — source/engine/ui/nodes/uiNode.lua:57
+- `getChildOffset` — source/engine/ui/nodes/uiNode.lua:127
+- `getChildOffsetX` — source/engine/ui/nodes/uiNode.lua:121
+- `getPixelPosition` — source/engine/ui/nodes/uiNode.lua:83
+- `getPixelSize` — source/engine/ui/nodes/uiNode.lua:76
+- `getScreenCenter` — source/engine/ui/nodes/uiNode.lua:93
+- `initialize` — source/engine/ui/nodes/uiNode.lua:33
+- `mount` — source/engine/ui/nodes/uiNode.lua:43
+- `pointer` — source/engine/ui/nodes/uiNode.lua:52
+- `pointerDown` — source/engine/ui/nodes/uiNode.lua:103
+- `pointerUp` — source/engine/ui/nodes/uiNode.lua:109
+- `tap` — source/engine/ui/nodes/uiNode.lua:115
 <!-- generated:end -->

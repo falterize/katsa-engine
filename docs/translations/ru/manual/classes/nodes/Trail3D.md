@@ -20,7 +20,7 @@ world:create('Trail3D', { attachment0 = tip, lifetime = 0.5 })
 | visible | boolean | true | — | — |  |  | Скрыть этот узел и потомков; скрытые ветви не получают ввод и не участвуют в автоматической длине прокрутки. |
 | enabled | boolean | true | — | — |  |  | Выкл.: узел пропускается покадровым обновлением (update, update3D, update2D). Его дети от этого не отключаются. |
 | replicated | boolean | false | — | — |  |  | Отправляется ли узел клиентам репликацией `katsa.net`. |
-| transparency | number | 0 | — | — |  |  | 0 — непрозрачно, 1 — невидимо. |
+| transparency | number | 0 | 0 | 1 |  |  | 0 — непрозрачно, 1 — невидимо. |
 | layerGroup | nil | — | — | — | Default, Player, SceneCamera |  | Именованная группа видимости, выбираемая из матрицы сцены. Прежняя внутренняя маска: camera.layers и маски теней проверяют общие биты. Не группа физических столкновений. Пример: 1, 2 или 3 (обе). |
 | atlasEnabled | boolean | false | — | — |  | imageMode in Decal/Atlas | Проигрывает анимацию атласа. |
 | attachment0 | nil | — | — | — |  |  | Single: узел, за которым следует след (пусто — этот Trail3D). Dual: верхний край. Подходит любой Node3D, Attachment3D не обязателен. |
@@ -48,7 +48,7 @@ world:create('Trail3D', { attachment0 = tip, lifetime = 0.5 })
 
 ## Собственные методы
 
-- `clear` — source/engine/nodes/effects/trail3D.lua:73
-- `initialize` — source/engine/nodes/effects/trail3D.lua:54
-- `mount` — source/engine/nodes/effects/trail3D.lua:68
+- `clear` — source/engine/nodes/effects/trail3D.lua:117
+- `initialize` — source/engine/nodes/effects/trail3D.lua:98
+- `mount` — source/engine/nodes/effects/trail3D.lua:112
 <!-- generated:end -->

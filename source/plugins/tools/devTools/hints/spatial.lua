@@ -11,6 +11,8 @@ return {
     Camera3D = {
         drawDistance = 'Largest distance from the camera that is drawn.',
         followMode = 'Camera follow style.',
+        pitchLimit = 'Largest up or down look angle in degrees for `look` on a Free camera; empty '
+            .. 'means no limit.',
     },
     Node2D = {
         position = 'Position in the parent space (Y up). For UI nodes see the UDim2 position of '
@@ -21,6 +23,7 @@ return {
         transparency = '0 is opaque, 1 is invisible.',
     },
     Node3D = {
+        poseMatrix = "Matrix applied before the node's own transform: the pose an imported model gives the node. Empty = none.",
         position = 'Position in the parent space (Y up). For UI nodes see the UDim2 position of '
             .. 'the layout.',
         rotation = 'Rotation in degrees.',

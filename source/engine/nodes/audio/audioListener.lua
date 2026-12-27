@@ -3,9 +3,13 @@ local Describe = require('../../core.util.describe')
 -- the first one in creation order replaces the camera as the listener position and orientation.
 local ipairs = require('../../math.array').ipairs
 local Node = require('../core.baseNode')
+local Properties = require('source.engine.nodes.core.properties')
 
 local Listener = Node.define('AudioListener', 'Node3D')
-Listener.propertySchema = { enabled = {}, status = { readOnly = true } }
+Properties.define(Listener, {
+    { 'enabled', type = 'boolean' },
+    { 'status', type = 'string', readOnly = true },
+})
 
 function Listener.initialize(self)
     self.enabled = self.enabled ~= false

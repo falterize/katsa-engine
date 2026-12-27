@@ -63,11 +63,40 @@ return {
     debug = { key = 'myPlugin', title = 'My plugin',
               defaults = { enabled = false }, draw = './debug' },  -- Environment.debug.myPlugin
     services = { profiler = './profiler' },                    -- заменить нулевой сервис
-    sceneModules = { './toolbar' },                            -- модули, устанавливаемые на хост сцены
+    sceneModules = { './toolbar' },
+    extensions = { propertyHints = './hints' },                -- необязательные файлы для других плагинов                            -- модули, устанавливаемые на хост сцены
 }
 ```
 
-Определение узла регистрируется как `world:registerNodeType`: `base`, `properties` (дескрипторы с `default`, `min`, `max`, `hint`, `options`, `visibleWhen`), `initialize` и `update`. Давайте каждому свойству `hint`: его показывают инспектор и справочник узлов. Плагин может требовать другие плагины (`requires`), и они загружаются первыми. Ядро никогда не должно подключать плагин.
+Определение узла регистрируется как `world:registerNodeType`: `base`, `properties` (дескрипторы с `type`, `default`, `min`, `max`, `options`, `visibleWhen`), `initialize` и `update`. Ровно эти имена `world:create` принимает для узла: неизвестное имя — ошибка, в которой названо ближайшее подходящее. Плагин может требовать другие плагины (`requires`), и они загружаются первыми. Ядро никогда не должно подключать плагин.
+
+## Взаимодействие плагинов
+
+Плагин может предложить необязательный файл, который читают другие плагины, и при этом ни один из них не подключает другой. Манифест указывает файл в `extensions` под именем вида (kind); читающий плагин запрашивает все модули этого вида:
+
+```lua
+-- fragment
+-- манифест плагина, у которого есть файл
+extensions = { propertyHints = './hints' },
+
+-- плагин, который читает такие файлы
+local Extensions = require('source.engine.plugins.extensions')
+for _, entry in ipairs(Extensions.modules('propertyHints')) do
+    print(entry.plugin, entry.module.classes)
+end
+```
+
+В списке только плагины, включённые сценой, а модуль загружается при первом запросе. Поэтому файлы выключенных плагинов, как и файлы, которые никто не читает, не загружаются вообще. Длинная форма `extensions = { kind = { name = { module = './x', ... } } }` добавляет именованные записи с дополнительными полями.
+
+Так устроены описания, которые показывают инспектор и справочник узлов: это текст редактора, поэтому в движке их нет. Плагин devTools приносит описания классов движка (`source/plugins/tools/devTools/hints/`), а каждый плагин — свои, в файле `hints.lua`:
+
+```lua
+-- fragment
+-- hints.lua плагина
+return {
+    classes = { Spinner3D = { speed = 'Degrees per second.' } },
+}
+```
 
 !!! tip
     Скопируйте самый маленький плагин, похожий на ваш (`ik` для узла с решателем, `lod` для узла, управляющего детьми), и переименуйте его.

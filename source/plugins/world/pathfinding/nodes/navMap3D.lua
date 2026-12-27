@@ -28,52 +28,43 @@ local NavMap3D = {
     properties = {
         areaSize = {
             default = { 100, 100 },
-            hint = 'Width and depth (X, Z) of the baked region, centered on the node.',
         },
         cellSize = {
             default = 2,
             min = 0.05,
-            hint = 'Edge of one navigation cell, in world units. Smaller is more exact and slower to bake.',
         },
         floors = {
             default = 1,
             min = 1,
-            hint = 'Number of storeys (car park, bridge). A collider belongs to a floor through its navFloor setting.',
         },
-        castTop = { default = 50, hint = 'Height above the node where baking rays start.' },
-        castBottom = { default = -50, hint = 'Height below the node where baking rays stop.' },
+        castTop = { default = 50 },
+        castBottom = { default = -50 },
         agentRadius = {
             default = 1.5,
             min = 0,
-            hint = 'Blocked cells grow by whole cells of this radius (radius / cellSize, rounded down) so routes keep clear of walls.',
         },
         agentHeight = {
             default = 1.5,
             min = 0,
-            hint = 'Free height a cell needs above its surface.',
         },
         maxSlope = {
             default = 35,
             min = 0,
             max = 89,
-            hint = 'Steepest walkable surface, in degrees.',
         },
         maxStep = {
             default = 0.6,
             min = 0,
-            hint = 'Largest height jump between neighboring cells before the edge counts as a cliff; also joins floors.',
         },
         meshTile = {
             default = 16,
             min = 4,
             max = 64,
             integer = true,
-            hint = 'Cells per side of one NavMesh tile. Obstacles rebuild whole tiles, so smaller tiles update faster but make more polygons.',
         },
         meshFlatness = {
             default = 0.3,
             min = 0,
-            hint = 'Largest height difference inside one NavMesh polygon. Lower values follow slopes more closely with more polygons.',
         },
     },
 }

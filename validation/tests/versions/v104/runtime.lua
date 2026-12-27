@@ -26,13 +26,13 @@ function Tests:adapter(name)
         name = 'Anchor',
         bodyType = 'Static',
         position = { 0, 80, 0 },
-        size = { 20, 20, 20 },
     })
+    anchor.physics:setCollider({ shape = 'Box', size = { 20, 20, 20 } })
     local weight = world:create('Body3D', {
         name = 'Weight',
         position = { 0, 40, 0 },
-        size = { 20, 20, 20 },
     })
+    weight.physics:setCollider({ shape = 'Box', size = { 20, 20, 20 } })
     local a = world:create('Attachment3D', {}, anchor)
     local b = world:create('Attachment3D', {}, weight)
     local constraint = world:create('BallSocketConstraint3D', { attachment0 = a, attachment1 = b })

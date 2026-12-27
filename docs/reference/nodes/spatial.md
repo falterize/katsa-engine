@@ -67,14 +67,15 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `orthoNear` | number | — | — | Near clip plane in orthographic mode. Defaults to `-far`. *Shown when `projectionMode` = `Orthographic`.* |
 | `near` | number | `1` | 0.001… | Perspective near clip distance; must be below far. *Shown when `projectionMode` = `Perspective`.* |
 | `far` | number | `5000` | 0.002… | Far clip distance; must be above near. |
-| `drawDistance` | number | `244.94897427832` | — | Largest distance from the camera that is drawn. |
+| `drawDistance` | number | `244.94897427832` | 1… | Largest distance from the camera that is drawn. |
 | `followMode` | string | `Free` | `Free`, `FirstPerson`, `ThirdPerson` | Camera follow style. |
 | `followTarget` | string | `''` | — | Node the camera follows. |
-| `followDistance` | number | `75` | — | Distance to the followed target. |
-| `followSensitivity` | number | `0.18` | — | Mouse sensitivity while following. |
-| `followSmooth` | number | `12` | — | Smoothing speed of the follow motion. |
-| `pitchMin` | number | `-80` | — | Lowest look angle in degrees. |
-| `pitchMax` | number | `80` | — | Highest look angle in degrees. |
+| `followDistance` | number | `75` | 0… | Distance to the followed target. |
+| `followSensitivity` | number | `0.18` | 0…10 | Mouse sensitivity while following. |
+| `followSmooth` | number | `12` | 0…120 | Smoothing speed of the follow motion. |
+| `pitchMin` | number | `-80` | -89…89 | Lowest look angle in degrees. |
+| `pitchMax` | number | `80` | -89…89 | Highest look angle in degrees. |
+| `pitchLimit` | number | — | 0…89 | Largest up or down look angle in degrees for `look` on a Free camera; empty means no limit. |
 
 Methods:
 
@@ -101,7 +102,7 @@ Base class and inherited properties: [Node](core.md#node).
 | --- | --- | --- | --- | --- |
 | `position` | vector2 | `{0, 0}` | — | Position in the parent space (Y up). For UI nodes see the UDim2 position of the layout. |
 | `rotation` | number | `0` | — | Rotation in degrees. |
-| `scale` | vector2 | `{1, 1}` | — | Scale along each axis. |
+| `scale` | vector2 | `{1, 1}` | 1e-06… | Scale along each axis. |
 | `size` | vector2 | `{32, 32}` | — | Size of the node. UI nodes use a UDim2 (scale and pixels). |
 | `transparency` | number | `0` | 0…1 | 0 is opaque, 1 is invisible. |
 
@@ -120,12 +121,13 @@ Base class and inherited properties: [Node](core.md#node).
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `transparency` | number | `0` | — | 0 is opaque, 1 is invisible. |
+| `transparency` | number | `0` | 0…1 | 0 is opaque, 1 is invisible. |
 | `position` | vector3 | `{0, 0, 0}` | — | Position in the parent space (Y up). For UI nodes see the UDim2 position of the layout. |
 | `rotation` | vector3 | `{0, 0, 0}` | — | Rotation in degrees. |
-| `scale` | vector3 | `{1, 1, 1}` | — | Scale along each axis. |
+| `scale` | vector3 | `{1, 1, 1}` | 1e-06… | Scale along each axis. |
 | `inheritScale` | boolean | — | — | Include spatial parent scale in this node frame and local translation. False strips parent scale; descendants inherit the resulting frame according to their own setting. Attachment3D defaults false. |
 | `layerGroup` | string | — | `Default`, `Player`, `SceneCamera` | Named visibility group chosen from the scene matrix. Legacy internal mask: camera.layers and shadow masks test shared bits. Not a physics collision group. Example: 1, 2 or 3 (both). |
+| `poseMatrix` | table | — | — | Matrix applied before the node's own transform: the pose an imported model gives the node. Empty = none. |
 
 Methods:
 
@@ -181,9 +183,9 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
 | `currentCamera` | node | — | — | The camera that renders this world. |
-| `timeScale` | number | `1` | — | Speed of this world clock, 1 is real time, 0 pauses (range 0..100). |
+| `timeScale` | number | `1` | 0…100 | Speed of this world clock, 1 is real time, 0 pauses (range 0..100). |
 | `gravity` | number | — | 0… | Acceleration magnitude in world units per second squared. |
-| `gravityDirection` | vector | — | — | World-space direction; normalized by the solver. Zero disables gravity. |
+| `gravityDirection` | vector3 | — | — | World-space direction; normalized by the solver. Zero disables gravity. |
 
 Methods:
 

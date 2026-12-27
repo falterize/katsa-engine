@@ -8,27 +8,48 @@ local Node = require('../../core.baseNode')
 local Level = require('source.engine.physics.3d.collisionLevel')
 local Decomposition = require('source.engine.physics.3d.decomposition')
 local PrimitiveShape = require('source.engine.physics.3d.primitiveShape')
+local GroupOptions = require('source.engine.nodes.core.groupOptions')
+local Properties = require('source.engine.nodes.core.properties')
 
 local Class = Node.define('Collider3D', 'Node')
-Class.propertySchema = {
-    points = { visibleWhen = { key = 'shape', equals = 'Points' } },
-    indices = { visibleWhen = { key = 'shape', equals = 'Points' } },
-    status = { readOnly = true },
-    shape = { options = { 'Box', 'Sphere', 'Capsule', 'Cylinder', 'Cone', 'Geometry', 'Points' } },
-    geometrySource = {
+Properties.define(Class, {
+    {
+        'shape',
+        type = 'string',
+        options = { 'Box', 'Sphere', 'Capsule', 'Cylinder', 'Cone', 'Geometry', 'Points' },
+    },
+    { 'size', type = 'table' },
+    { 'position', type = 'table' },
+    { 'rotation', type = 'table' },
+    { 'canCollide', type = 'boolean' },
+    { 'canQuery', type = 'boolean' },
+    { 'isTrigger', type = 'boolean' },
+    { 'collisionGroup', type = 'string', options = GroupOptions.collision },
+    { 'points', type = 'table', visibleWhen = { key = 'shape', equals = 'Points' } },
+    { 'indices', type = 'table', visibleWhen = { key = 'shape', equals = 'Points' } },
+    { 'status', type = 'string', readOnly = true },
+    {
+        'geometrySource',
+        type = 'node',
         kind = 'node',
         visibleWhen = { key = 'shape', equals = 'Geometry' },
     },
-    collisionLevel = {
+    {
+        'collisionLevel',
+        type = 'string',
         options = Level.names,
         visibleWhen = { key = 'shape', oneOf = { 'Geometry', 'Points' } },
     },
-    maxTriangles = {
+    {
+        'maxTriangles',
+        type = 'number',
         min = 1,
         max = 100000,
         visibleWhen = { key = 'shape', oneOf = { 'Geometry', 'Points' } },
     },
-    hullPoints = {
+    {
+        'hullPoints',
+        type = 'number',
         min = 4,
         max = 128,
         visibleWhen = {
@@ -36,7 +57,9 @@ Class.propertySchema = {
             { key = 'collisionLevel', oneOf = { 'Simplified Convex', 'Multiple Convex' } },
         },
     },
-    maxHulls = {
+    {
+        'maxHulls',
+        type = 'number',
         min = 1,
         max = 64,
         visibleWhen = {
@@ -44,7 +67,9 @@ Class.propertySchema = {
             { key = 'collisionLevel', oneOf = { 'Multiple Convex' } },
         },
     },
-    concavity = {
+    {
+        'concavity',
+        type = 'number',
         min = 0,
         max = 1,
         visibleWhen = {
@@ -52,7 +77,9 @@ Class.propertySchema = {
             { key = 'collisionLevel', oneOf = { 'Multiple Convex' } },
         },
     },
-    resolution = {
+    {
+        'resolution',
+        type = 'number',
         min = 8,
         max = 96,
         visibleWhen = {
@@ -60,7 +87,7 @@ Class.propertySchema = {
             { key = 'collisionLevel', oneOf = { 'Multiple Convex' } },
         },
     },
-}
+})
 
 function Class.initialize(self)
     self.shape = self.shape or 'Box'

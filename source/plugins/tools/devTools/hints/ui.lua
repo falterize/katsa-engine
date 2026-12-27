@@ -54,7 +54,10 @@ return {
             .. 'of 4K files on weak devices.',
     },
     Label = {
+        textParams = 'Values for the {name} placeholders of the translated textKey text.',
         align = 'Horizontal text alignment.',
+        font = 'Font file (.ttf or .otf; the extension may be left out). Empty uses the engine '
+            .. 'font, and so does a file that is missing.',
         fontSize = 'Font size in pixels.',
         maxTextSize = 'Largest size when `textScaled` is on.',
         minTextSize = 'Smallest size when `textScaled` is on.',
@@ -102,6 +105,8 @@ return {
         transparency = '0 is opaque, 1 is invisible.',
     },
     Shader2D = {
+        viewLayers = 'Layer groups of the 3D scene this shader sees through hint_layer_texture and '
+            .. 'hint_layer_depth_texture, separated by commas (empty: it sees no layer pass).',
         transparency = 'How much of what the shader is given shows through its result '
             .. '(0 = only the shader, 1 = as if it were not there: it does not run).',
         shaderLayer = 'Shader layer: priority and interactions (and whether the 3D render is '
@@ -112,6 +117,8 @@ return {
         enabled = 'Off: the effect is not applied.',
     },
     Slider = {
+        min = 'Smallest value.',
+        max = 'Largest value; must exceed min.',
         value = 'Current value.',
     },
     TextBox = {
@@ -126,7 +133,15 @@ return {
         transparency = '0 is opaque, 1 is invisible.',
     },
     ViewportFrame = {
+        contentAspect = 'What happens when the shape of the area differs from the base size: Ignore '
+            .. 'distorts, Keep adds bars, KeepWidth/KeepHeight keep one side and show more of '
+            .. 'the other, Expand grows both.',
+        contentFactor = 'Zooms the content: it sees a size divided by this value.',
+        contentScaleMode = 'Integer rounds the scale down so every pixel is the same size.',
         autoUpdate = 'Re-render the viewport every frame.',
         pixelate = 'Draw with nearest-neighbour sampling instead of smoothing.',
+    },
+    Frame = {
+        capture = 'Take pointer input over this rectangle even without click handlers, so nothing under it receives it.',
     },
 }

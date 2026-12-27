@@ -8,9 +8,6 @@ local Objects = {}
 -- Mesh3D.shape names and the generator of each one (engine/graphics/geometry/primitives.lua).
 local factories =
     { Box = 'cube', Sphere = 'sphere', Capsule = 'capsule', Plane = 'plane', Quad = 'quad' }
--- The old lowercase names of `kind`, for the hint of the error that reports a leftover `kind`.
-local shapeNames =
-    { cube = 'Box', sphere = 'Sphere', capsule = 'Capsule', plane = 'Plane', quad = 'Quad' }
 
 -- Capsule meshes exist per diameter / height ratio (in steps of 1/64, at most 64 geometries),
 -- because a scale cannot keep the end caps round.
@@ -63,13 +60,6 @@ function Objects.install(World3D)
         o.visible = o.visible ~= false
         require('source.engine.components.rendering.renderRange').normalize(o, 0)
         require('source.engine.components.rendering.tint').normalize(o, 'Object')
-        assert(
-            o.kind == nil,
-            'Mesh3D.kind was renamed to shape (Box, Sphere, Capsule, Plane or Quad): '
-                .. 'use shape = "'
-                .. (shapeNames[tostring(o.kind)] or 'Box')
-                .. '"'
-        )
         o.shape = o.shape or 'Box'
         o._capsuleShaped = not o.geometry and o.shape == 'Capsule'
         if not o.geometry and o.shape ~= 'Capsule' and not self.geometry[o.shape] then

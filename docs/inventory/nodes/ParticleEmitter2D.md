@@ -2,7 +2,7 @@
 
 Base chain: Node2D → Node
 
-## Properties (40)
+## Properties (41)
 
 | key | type | default | min | max | options | visible when | hint |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -12,8 +12,8 @@ Base chain: Node2D → Node
 | replicated | boolean | false | — | — |  |  | Whether the node is sent to clients by `katsa.net` replication. |
 | position | userdata | Vector2(0, 0) | — | — |  |  | Position in the parent space (Y up). For UI nodes see the UDim2 position of the layout. |
 | rotation | number | 0 | — | — |  |  | Rotation in degrees. |
-| scale | userdata | Vector2(1, 1) | — | — |  |  | Scale along each axis. |
 | size | userdata | Vector2(32, 32) | — | — |  |  | Size of the node. UI nodes use a UDim2 (scale and pixels). |
+| scale | userdata | Vector2(1, 1) | 1e-06 | — |  |  | Scale along each axis. |
 | transparency | number | 0 | 0 | 1 |  |  | 0 is opaque, 1 is invisible. |
 | acceleration | table | {0, 0} | — | — |  |  | Constant acceleration of particles. |
 | adornee | nil | — | — | — |  |  | Optional emission support in the same World2D; ownership follows Parent. |
@@ -31,30 +31,31 @@ Base chain: Node2D → Node
 | lifetime | table | {1, 2} | — | — |  |  | Minimum and maximum particle lifetime in seconds. |
 | lightInfluence | number | 0 | 0 | 1 |  |  | How much scene lighting affects the result. |
 | liveCount | number | 0 | — | — |  |  | Read-only count of live particles. |
-| maxDistance | number | 0 | — | — |  |  | Beyond this distance from the camera the node is hidden. 0 means no limit. |
-| maxParticles | number | 512 | — | — |  |  | Most particles alive at once. |
+| maxDistance | number | 0 | 0 | — |  |  | Beyond this distance from the camera the node is hidden. 0 means no limit. |
+| maxParticles | number | 512 | 0 | 16384 |  |  | Most particles alive at once. |
 | offscreenBehavior | string | 'Pause' | — | — | Pause, Simulate |  | What the emitter does while it is off screen. |
 | orientation | string | 'Camera' | — | — | Camera, Velocity, Axes |  | How particles face the camera. |
 | rate | number | 30 | — | — |  |  | Particles emitted per second. |
-| seed | number | 1 | — | — |  |  | Random seed of the emitter. |
+| seed | number | 1 | 0 | 2147483647 |  |  | Random seed of the emitter. |
 | shape | string | 'Point' | — | — | Point, Box, Disc, Line |  | Shape of the collider or emitter. |
 | simulationSpace | string | 'World' | — | — | World, Local |  | Local (LockedOnPart): existing particles follow the emitter/attachment position, rotation and scale. World: existing particles stay in world space. Changes affect new births. |
-| speed | table | {40, 100} | — | — |  |  | Speed. |
+| speed | table | {40, 100} | 0 | — |  |  | Speed. |
 | spread | number | 25 | — | — |  |  | Cone angle of the emission in degrees. |
 | startRotation | table | {0, 360} | — | — |  |  | Minimum and maximum starting rotation in degrees. |
 | startSize | table | {8, 16} | — | — |  |  | Minimum and maximum starting size. |
 | texture | string | 'assets/textures/engine/particles/soft.png' | — | — |  |  | Path of the particle texture. |
 | useWorldGravity | boolean | true | — | — |  |  | Apply the world gravity to the particles. |
 | windInfluence | number | 1 | — | — |  |  | How strongly the world wind moves the particles. |
+| layerGroup | nil | — | — | — | Default, Player, SceneCamera |  | Named visibility group chosen from the scene matrix. Legacy internal mask: camera.layers and shadow masks test shared bits. Not a physics collision group. Example: 1, 2 or 3 (both). |
 
 ## Own methods
 
-- `clear` — source/engine/nodes/effects/particleEmitter3D.lua:149
-- `emissionMatrix` — source/engine/nodes/effects/particleEmitter2D.lua:80
-- `emit` — source/engine/nodes/effects/particleEmitter2D.lua:125
-- `getEffectiveOpacity` — source/engine/nodes/effects/particleEmitter2D.lua:66
-- `getRenderWorldMatrix` — source/engine/nodes/effects/particleEmitter2D.lua:120
-- `getWorldMatrix` — source/engine/nodes/effects/particleEmitter2D.lua:115
-- `initialize` — source/engine/nodes/effects/particleEmitter2D.lua:37
-- `mount` — source/engine/nodes/effects/particleEmitter2D.lua:49
-- `setSeed` — source/engine/nodes/effects/particleEmitter3D.lua:158
+- `clear` — source/engine/nodes/effects/particleEmitter3D.lua:213
+- `emissionMatrix` — source/engine/nodes/effects/particleEmitter2D.lua:139
+- `emit` — source/engine/nodes/effects/particleEmitter2D.lua:184
+- `getEffectiveOpacity` — source/engine/nodes/effects/particleEmitter2D.lua:125
+- `getRenderWorldMatrix` — source/engine/nodes/effects/particleEmitter2D.lua:179
+- `getWorldMatrix` — source/engine/nodes/effects/particleEmitter2D.lua:174
+- `initialize` — source/engine/nodes/effects/particleEmitter2D.lua:96
+- `mount` — source/engine/nodes/effects/particleEmitter2D.lua:108
+- `setSeed` — source/engine/nodes/effects/particleEmitter3D.lua:222

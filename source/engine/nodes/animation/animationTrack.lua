@@ -2,26 +2,28 @@ local ipairs = require('../../math.array').ipairs
 local Node = require('../core.baseNode')
 local Signals = require('../core.signals')
 local Describe = require('../../core.util.describe')
+local Properties = require('source.engine.nodes.core.properties')
 
 local Track = Node.define('AnimationTrack', 'Node')
 Signals.declare(Track, { 'started', 'stopped', 'completed', 'marker' })
-Track.propertySchema = {
-    playing = {},
-    speed = {},
-    looped = {},
-    timePosition = { min = 0 },
-    weight = { min = 0, max = 1 },
-    order = {},
-    fadeIn = { min = 0 },
-    fadeOut = { min = 0 },
-    boneMask = { kind = 'bindings' },
-    startTime = { min = 0 },
-    endTime = { min = 0 },
-    loopMode = { options = { 'Linear', 'PingPong' } },
-    additive = {},
-    subtract = {},
-    additiveReference = { options = { 'FirstFrame', 'Rest' } },
-}
+Properties.define(Track, {
+    { 'playing', type = 'boolean' },
+    { 'speed', type = 'number', min = 0 },
+    { 'looped', type = 'boolean' },
+    { 'timePosition', type = 'number', min = 0 },
+    { 'weight', type = 'number', min = 0, max = 1 },
+    { 'order', type = 'number' },
+    { 'fadeIn', type = 'number', min = 0 },
+    { 'fadeOut', type = 'number', min = 0 },
+    { 'boneMask', type = 'table', kind = 'bindings' },
+    { 'startTime', type = 'number', min = 0 },
+    { 'endTime', type = 'number', min = 0 },
+    { 'loopMode', type = 'string', options = { 'Linear', 'PingPong' } },
+    { 'additive', type = 'boolean' },
+    { 'subtract', type = 'boolean' },
+    { 'additiveReference', type = 'string', options = { 'FirstFrame', 'Rest' } },
+    { 'clip', type = 'table', readOnly = true },
+})
 
 function Track.initialize(self)
     self.speed = self.speed or 1

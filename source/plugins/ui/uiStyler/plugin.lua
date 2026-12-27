@@ -8,4 +8,6 @@ return {
     demoScene = 'launcherShowcase',
     -- Adds the UIStyler node (theme and style folder in the Inspector).
     nodes = { UIStyler = './nodes.uiStyler' },
+    -- Descriptions of the properties, for the editor's Inspector (plugins/extensions.lua).
+    extensions = { propertyHints = './hints' },
 }

@@ -15,16 +15,16 @@
 | visible | nil | — | — | — |  |  | Скрыть этот узел и потомков; скрытые ветви не получают ввод и не участвуют в автоматической длине прокрутки. |
 | enabled | boolean | true | — | — |  |  | Выкл.: шейдер не применяется. |
 | replicated | boolean | false | — | — |  |  | Отправляется ли узел клиентам репликацией `katsa.net`. |
+| shaderPath | string | '' | — | — |  |  | Путь к файлу шейдера. |
+| transparency | number | 0 | 0 | 1 |  |  | Насколько сквозь результат шейдера видно то, что он получил (0 — только шейдер, 1 — как будто его нет: он не выполняется). |
+| shaderLayer | string | 'Default3D' | — | — | Default2D, Default3D |  | Слой, к которому применяется шейдер. |
+| zIndex | number | 0 | -100000 | 100000 |  |  | Порядок среди шейдеров на одной ноде; больший выполняется позже. |
+| uniforms | table | {…} | — | — |  |  | Значения, передаваемые uniform-переменным шейдера по имени. |
 | animated | boolean | false | — | — |  |  | Обновляет шейдер каждый кадр. |
 | boundsMode | string | 'Conservative' | — | — | Conservative, Padding |  | Как вычисляются границы рендера шейдера. |
-| shaderLayer | string | 'Default3D' | — | — | Default2D, Default3D |  | Слой, к которому применяется шейдер. |
-| shaderPath | string | '' | — | — |  |  | Путь к файлу шейдера. |
-| transparency | number | 0 | 0 | 1 |  |  | How much of what the shader is given shows through its result (0 = only the shader, 1 = as if it were not there). |
-| uniforms | table | {…} | — | — |  |  | Значения, передаваемые uniform-переменным шейдера по имени. |
-| zIndex | number | 0 | — | — |  |  | Порядок среди шейдеров на одной ноде; больший выполняется позже. |
 
 ## Собственные методы
 
-- `initialize` — source/engine/nodes/render/shader3D.lua:12
-- `mount` — source/engine/nodes/render/shader3D.lua:19
+- `initialize` — source/engine/nodes/render/shader3D.lua:21
+- `mount` — source/engine/nodes/render/shader3D.lua:28
 <!-- generated:end -->

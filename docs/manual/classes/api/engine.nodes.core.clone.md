@@ -17,7 +17,7 @@ NO COMMENT
 
 ## `node`
 
-Source: source/engine/nodes/core/clone.lua:102
+Source: source/engine/nodes/core/clone.lua:107
 
     function Clone.node(node, overrides, parent)
 
@@ -25,7 +25,7 @@ NO COMMENT
 
 ## `uniqueName`
 
-Source: source/engine/nodes/core/clone.lua:55
+Source: source/engine/nodes/core/clone.lua:60
 
     function Clone.uniqueName(world, name)
 

@@ -1,18 +1,20 @@
 local ipairs = require('../../math.array').ipairs
 local Node = require('../core.baseNode')
 local Describe = require('../../core.util.describe')
+local GroupOptions = require('source.engine.nodes.core.groupOptions')
+local Properties = require('source.engine.nodes.core.properties')
 
 local C = Node.define('World2D', 'Node')
-C.propertySchema = {
-    layerGroup = {},
-    gravity = { min = 0 },
-    gravityDirection = {
-        kind = 'vector',
-    },
-    timeScale = { min = 0, max = 100 },
-    transparency = { min = 0, max = 1 },
-    currentCamera = { kind = 'node', nodeClass = 'Camera2D' },
-}
+Properties.define(C, {
+    { 'layerGroup', type = 'string', options = GroupOptions.layer },
+    { 'gravity', type = 'number', min = 0 },
+    { 'gravityDirection', type = 'vector2', kind = 'vector' },
+    { 'timeScale', type = 'number', min = 0, max = 100 },
+    { 'transparency', type = 'number', min = 0, max = 1 },
+    { 'currentCamera', type = 'node', kind = 'node', nodeClass = 'Camera2D' },
+    { 'width', type = 'number', min = 1, createOnly = true },
+    { 'height', type = 'number', min = 1, createOnly = true },
+})
 
 function C.initialize(self)
     require('source.engine.world.simulation.gravity').initialize(self, 2)

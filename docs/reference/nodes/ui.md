@@ -13,7 +13,7 @@ Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uin
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `transparency` | number | `0` | — | 0 is opaque, 1 is invisible. |
+| `transparency` | number | `0` | 0…1 | 0 is opaque, 1 is invisible. |
 | `groupColor` | table | `{1, 1, 1}` | — | Colour multiplied into the whole group picture (white keeps it unchanged). A tinted group renders into its own canvas like a translucent one. |
 
 Methods:
@@ -25,6 +25,15 @@ Methods:
 The basic drawn UI rectangle: background colour, clipping and pointer input.
 
 Base class and inherited properties: [UINode](ui.md#uinode) → [Node](core.md#node).
+
+| Property | Type | Default | Range / options | Description |
+| --- | --- | --- | --- | --- |
+| `interactable` | boolean | — | — | Allow mouse/touch input in this branch. False cancels captures without stopping visual material updates or modifier work. |
+| `backgroundColor` | color | — | 0…1 | Background colour. |
+| `backgroundTransparency` | number | — | 0…1 | Background transparency, 0 opaque to 1 invisible. |
+| `clip` | boolean | — | — | Clip descendant UI to this container rectangle. False allows descendants outside its bounds; ancestor clips still apply. |
+| `clipMode` | string | — | `Inherit`, `Ignore` | Inherit keeps the clips of the ancestors; Ignore drops them (a popup that may leave its containers) but never leaves a ScrollFrame window. The node can still clip its own descendants with clip. |
+| `capture` | boolean | `false` | — | Take pointer input over this rectangle even without click handlers, so nothing under it receives it. |
 
 Methods:
 
@@ -39,8 +48,8 @@ Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uin
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
 | `image` | string | — | — | Optional image override. An empty path uses the XML manifest image in XML mode. |
-| `imageColor` | color | — | — | Tint multiplied with the image. |
-| `imageTransparency` | number | — | — | Transparency of the image. |
+| `imageColor` | color | — | 0…1 | Tint multiplied with the image. |
+| `imageTransparency` | number | — | 0…1 | Transparency of the image. |
 | `fitMode` | string | `Stretch` | `Fit`, `Crop`, `Stretch` | How the image is fitted to the node (for example stretch or tile). *Shown when `imageMode` is one of `Decal`, `Atlas`, `XML`.* |
 | `pixelate` | boolean | `false` | — | Draw with nearest-neighbour sampling instead of smoothing. |
 | `tileSize` | udim2 | `{0, 32, 0, 32}` | — | Tiles mode: size of one tile as a UDim2 (a share of the area plus logical pixels). World-space nodes convert their area with canvasPixelsPerUnit. *Shown when `imageMode` = `Tiles`.* |
@@ -66,16 +75,18 @@ Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uin
 | --- | --- | --- | --- | --- |
 | `text` | string | — | — | Text shown. |
 | `textKey` | string | — | — | Localization key. When set, the text follows the current language (Localization.get():setLocale) and `text` is filled from the key. |
-| `fontSize` | number | — | — | Font size in pixels. |
-| `textColor` | color | — | — | Text colour. |
-| `textTransparency` | number | — | — | Text transparency, 0 opaque to 1 invisible. |
+| `font` | string | — | — | Font file (.ttf or .otf; the extension may be left out). Empty uses the engine font, and so does a file that is missing. |
+| `fontSize` | number | — | 1…120 | Font size in pixels. |
+| `textColor` | color | — | 0…1 | Text colour. |
+| `textTransparency` | number | — | 0…1 | Text transparency, 0 opaque to 1 invisible. |
 | `textScaled` | boolean | — | — | Scale the text to fit the node. |
 | `richText` | boolean | — | — | Interpret markup in `text`. |
-| `minTextSize` | number | — | — | Smallest size when `textScaled` is on. |
-| `maxTextSize` | number | — | — | Largest size when `textScaled` is on. |
+| `minTextSize` | number | — | 1…200 | Smallest size when `textScaled` is on. |
+| `maxTextSize` | number | — | 1…200 | Largest size when `textScaled` is on. |
 | `align` | string | — | `Left`, `Center`, `Right`, `Justify` | Horizontal text alignment. |
 | `verticalAlign` | string | — | `Top`, `Center`, `Bottom` | Vertical text alignment. |
 | `padding` | number | `6` | — | Space between the node edge and its content. |
+| `textParams` | table | — | — | Values for the {name} placeholders of the translated textKey text. |
 
 Methods:
 
@@ -106,9 +117,9 @@ Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uin
 | `automaticCanvasSize` | string | `None` | `None`, `X`, `Y`, `XY` | Extend the authored canvas minimum to visible descendant bounds on None, X, Y or XY axes. |
 | `absoluteCanvasSize` | vector2 | `{0, 0}` | — | Resolved canvas extent in logical pixels, including automatic content bounds. |
 | `absoluteWindowSize` | vector2 | `{0, 0}` | — | Resolved viewport dimensions after scrollbar insets, in logical pixels. |
-| `contentPadding` | number | `0` | — | Padding around the scroll content. |
+| `contentPadding` | number | `0` | 0… | Padding around the scroll content. |
 | `scrollX` | number | `0` | — | Horizontal scroll offset in pixels. |
-| `scrollY` | number | `0` | — | Vertical scroll offset in pixels. |
+| `scrollY` | number | `0` | 0… | Vertical scroll offset in pixels. |
 | `dragWithMouse` | boolean | `false` | — | Swipe-scroll with the mouse (hold and drag the content). Touch always swipes; the mouse only does when this is on. The scrollbar thumb and wheel work either way. |
 | `inertia` | number | `0.6` | 0…1 | How far the content keeps gliding after a swipe. 0 stops dead, 1 glides for a long time. |
 | `overscroll` | number | `0.25` | 0…1 | Rubber-band stretch past the ends as a fraction of the window size. 0 hard stops, 0.25 feels like a phone list. |
@@ -159,6 +170,8 @@ Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uin
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
 | `value` | number | `0` | — | Current value. |
+| `min` | number | `0` | — | Smallest value. |
+| `max` | number | `1` | — | Largest value; must exceed min. |
 
 Methods:
 
@@ -220,8 +233,8 @@ Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uin
 | `mapFile` | string | `''` | — | Lua file with saved cells (TileMap:toData). Loaded when it changes. |
 | `cellSize` | table | `{16, 16}` | — | Size of one cell on screen, in UI pixels. |
 | `pixelate` | boolean | `true` | — | Sharp pixels instead of smoothing; right for pixel art. |
-| `imageColor` | color | — | — | Tint multiplied with the image. |
-| `imageTransparency` | number | — | — | Transparency of the image. |
+| `imageColor` | color | — | 0…1 | Tint multiplied with the image. |
+| `imageTransparency` | number | — | 0…1 | Transparency of the image. |
 
 Methods:
 
@@ -255,7 +268,7 @@ Base class and inherited properties: [UINode](ui.md#uinode) → [Node](core.md#n
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `radius` | vector2 | `{0, 12}` | — | Corner radius as {scale, offset}: scale is a share of the parent's shorter side, offset is in pixels; clamped to half the shorter side. |
+| `radius` | vector2 | `{0, 12}` | 0… | Corner radius as {scale, offset}: scale is a share of the parent's shorter side, offset is in pixels; clamped to half the shorter side. |
 
 Methods:
 
@@ -270,18 +283,13 @@ Base class and inherited properties: [Node](core.md#node).
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `interactable` | boolean | — | — | Allow mouse/touch input in this branch. False cancels captures without stopping visual material updates or modifier work. |
 | `position` | udim2 | `{0, 0, 0, 0}` | — | Position in the parent space (Y up). For UI nodes see the UDim2 position of the layout. |
 | `size` | udim2 | `{0, 0, 0, 0}` | — | Size of the node. UI nodes use a UDim2 (scale and pixels). |
-| `anchorPoint` | vector2 | `{0, 0}` | — | Point of the node, in 0..1 of its own size, that `position` refers to. |
+| `anchorPoint` | vector2 | `{0, 0}` | 0…1 | Point of the node, in 0..1 of its own size, that `position` refers to. |
 | `relativeTo` | string | — | `XY`, `XX`, `YY` | Layout space the position and size are measured in. |
 | `positionRelativeTo` | string | — | `XY`, `XX`, `YY` | Overrides the layout space of `position`. |
 | `sizeRelativeTo` | string | — | `XY`, `XX`, `YY` | Overrides the layout space of `size`. |
-| `zIndex` | number | `0` | — | Draw order among siblings; larger draws on top. |
-| `backgroundColor` | color | — | — | Background colour. |
-| `backgroundTransparency` | number | — | — | Background transparency, 0 opaque to 1 invisible. |
-| `clip` | boolean | — | — | Clip descendant UI to this container rectangle. False allows descendants outside its bounds; ancestor clips still apply. |
-| `clipMode` | string | — | `Inherit`, `Ignore` | Inherit keeps the clips of the ancestors; Ignore drops them (a popup that may leave its containers) but never leaves a ScrollFrame window. The node can still clip its own descendants with clip. |
+| `zIndex` | number | `0` | -100000…100000 | Draw order among siblings; larger draws on top. |
 | `layoutStatus` | string | — | — | Read-only layout diagnostics. |
 | `layerGroup` | string | `Default` | `Default`, `Player`, `SceneCamera` | Named visibility group chosen from the scene matrix. Legacy internal mask: camera.layers and shadow masks test shared bits. Not a physics collision group. Example: 1, 2 or 3 (both). |
 
@@ -310,8 +318,8 @@ Base class and inherited properties: [UINode](ui.md#uinode) → [Node](core.md#n
 | --- | --- | --- | --- | --- |
 | `target` | string | `Border` | `Border`, `Text` | Border strokes the outline of the node; Text strokes its letters. |
 | `color` | color | `{0, 0, 0}` | — | Colour of the node. |
-| `transparency` | number | `0` | — | 0 is opaque, 1 is invisible. |
-| `thickness` | vector2 | `{0, 2}` | — | Vector2 Scale/Offset: min(parent width,height)*Scale + pixel Offset. Rendering clamps Border to 64 px and Text to 8 px. |
+| `transparency` | number | `0` | 0…1 | 0 is opaque, 1 is invisible. |
+| `thickness` | vector2 | `{0, 2}` | 0… | Vector2 Scale/Offset: min(parent width,height)*Scale + pixel Offset. Rendering clamps Border to 64 px and Text to 8 px. |
 
 Methods:
 
@@ -337,7 +345,7 @@ Base class and inherited properties: [Frame](ui.md#frame) → [UINode](ui.md#uin
 | `status` | string | `Empty` | — | Loading, ready, playing, paused, finished, or the error message. |
 | `fitMode` | string | `Fit` | `Fit`, `Crop`, `Stretch` | Fit keeps the whole picture inside the node, Crop fills it and cuts the overflow, Stretch ignores the aspect ratio. |
 | `pixelate` | boolean | `false` | — | Draw with nearest-neighbour sampling instead of smoothing. |
-| `imageColor` | color | — | — | Tint multiplied with the image. |
+| `imageColor` | color | — | 0…1 | Tint multiplied with the image. |
 | `imageTransparency` | number | — | 0…1 | Transparency of the image. |
 | `maxResolution` | number | `0` | 0…4320 | Decode at most this many pixels of height (0 = native). Lowers the cost of 4K files on weak devices. |
 

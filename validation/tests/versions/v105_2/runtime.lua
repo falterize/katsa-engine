@@ -96,7 +96,8 @@ function Tests:physics()
         unitsPerMeter = 20,
         workerThreads = 0,
     })
-    local node = world:create('Body3D', { position = { 0, 50, 0 }, size = { 20, 20, 20 } })
+    local node = world:create('Body3D', { position = { 0, 50, 0 } })
+    world:create('Collider3D', { shape = 'Box', size = { 20, 20, 20 } }, node)
     local body, driver = node.physics, world.physics.adapter
     body:setVelocity({ 40, 0, 0 })
     world.physics:update(1 / 60)
@@ -149,10 +150,7 @@ function Tests:physics()
         math.abs(replacement.x - body.raw:getPosition().x) < 0.00001,
         'Replacement colliders bind their mirror to the live body rather than the candidate'
     )
-    local sensor = world:create(
-        'Body3D',
-        { bodyType = 'Static', position = { 120, 50, 0 }, size = { 30, 30, 30 } }
-    )
+    local sensor = world:create('Body3D', { bodyType = 'Static', position = { 120, 50, 0 } })
     world:create('Collider3D', { shape = 'Box', size = { 30, 30, 30 }, isTrigger = true }, sensor)
     local entered, exited = 0, 0
     sensor.triggerEnter:connect(function()

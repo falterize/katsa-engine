@@ -2,31 +2,45 @@ local ipairs = require('../../math.array').ipairs
 local Node = require('../core.baseNode')
 local Tint = require('../../components.rendering.tint')
 local Describe = require('../../core.util.describe')
+local GroupOptions = require('source.engine.nodes.core.groupOptions')
+local Properties = require('source.engine.nodes.core.properties')
 
 local C = Node.define('SurfaceAppearance3D', 'Node')
-C.propertySchema = {
-    layerGroup = {},
-    transparency = {
+Properties.define(C, {
+    { 'layerGroup', type = 'string', options = GroupOptions.layer },
+    { 'transparency', type = 'number', min = 0, max = 1 },
+    { 'colorMap', type = 'string' },
+    { 'normalMap', type = 'string' },
+    { 'roughnessMap', type = 'string' },
+    { 'metalnessMap', type = 'string' },
+    { 'occlusionMap', type = 'string' },
+    { 'emissionMap', type = 'string' },
+    { 'color', type = 'color' },
+    { 'roughness', type = 'number', min = 0, max = 1 },
+    { 'metalness', type = 'number', min = 0, max = 1 },
+    { 'normalScale', type = 'number', min = 0 },
+    { 'occlusionStrength', type = 'number', min = 0, max = 1 },
+    { 'emissionColor', type = 'color' },
+    { 'emissionStrength', type = 'number', min = 0 },
+    { 'pixelate', type = 'boolean' },
+    { 'alphaMode', type = 'string', options = { 'Inherit', 'Opaque', 'Mask', 'Blend' } },
+    {
+        'alphaCutoff',
+        type = 'number',
         min = 0,
         max = 1,
+        visibleWhen = { key = 'alphaMode', equals = 'Mask' },
     },
-    colorMap = {},
-    normalMap = {},
-    roughnessMap = {},
-    metalnessMap = {},
-    occlusionMap = {},
-    emissionMap = {},
-    color = {},
-    roughness = { min = 0, max = 1 },
-    metalness = { min = 0, max = 1 },
-    normalScale = { min = 0 },
-    occlusionStrength = { min = 0, max = 1 },
-    emissionColor = {},
-    emissionStrength = { min = 0 },
-    pixelate = {},
-    alphaMode = { options = { 'Inherit', 'Opaque', 'Mask', 'Blend' } },
-    alphaCutoff = { min = 0, max = 1, visibleWhen = { key = 'alphaMode', equals = 'Mask' } },
-}
+    { 'atlasFrame', type = 'number' },
+    { 'atlasGrid', type = 'vector2' },
+    { 'fitMode', type = 'string', options = { 'Fit', 'Crop', 'Stretch', 'Tile' } },
+    { 'imageMode', type = 'string' },
+    { 'textureOffset', type = 'vector2' },
+    { 'textureSize', type = 'vector2' },
+    { 'tileOffset', type = 'vector2' },
+    { 'tileSize', type = 'udim2' },
+    { 'xml', type = 'string' },
+})
 require('../../components.media.image').describe(C)
 
 function C.initialize(self)

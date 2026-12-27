@@ -9,4 +9,6 @@ return {
     demoScene = 'ikLab',
     -- Enabled per scene with `plugins = { ik = true }`: adds the InverseKinematics3D node.
     nodes = { InverseKinematics3D = './nodes.inverseKinematics3D' },
+    -- Descriptions of the properties, for the editor's Inspector (plugins/extensions.lua).
+    extensions = { propertyHints = './hints' },
 }

@@ -13,7 +13,7 @@ sound.playing = true
 <!-- generated:begin -->
 Цепочка базовых классов: Node3D → Node
 
-## Свойства (21)
+## Свойства (23)
 
 | ключ | тип | по умолчанию | мин | макс | варианты | виден когда | описание |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -27,40 +27,42 @@ sound.playing = true
 | source | string | '' | — | — |  |  | Файл или объект, из которого читает узел. |
 | playing | boolean | false | — | — |  |  | Проигрывается ли он. |
 | looped | boolean | false | — | — |  |  | Перезапускать в конце. |
-| volume | number | 1 | — | — |  |  | Громкость, 1 — уровень источника. |
-| playbackSpeed | number | 1 | — | — |  |  | Множитель скорости воспроизведения, 1 — обычная. |
+| volume | number | 1 | 0 | 1 |  |  | Громкость, 1 — уровень источника. |
+| playbackSpeed | number | 1 | 0.01 | 8 |  |  | Множитель скорости воспроизведения, 1 — обычная. |
 | time | number | 0 | — | — |  |  | Позиция воспроизведения в секундах. |
 | duration | number | 0 | — | — |  |  | Длина в секундах, только чтение. |
 | spatial | boolean | false | — | — |  |  | Позиционировать звук в 3D. |
 | stream | boolean | false | — | — |  |  | Потоковое чтение с диска вместо полной загрузки. |
-| minDistance | number | 20 | — | — |  |  | Расстояние, в пределах которого звук играет на полной громкости. |
-| maxDistance | number | 300 | — | — |  |  | Дальше этого расстояния от камеры узел скрыт. 0 — без ограничения. |
+| minDistance | number | 20 | 0 | — |  |  | Расстояние, в пределах которого звук играет на полной громкости. |
+| maxDistance | number | 300 | 0 | — |  |  | Дальше этого расстояния от камеры узел скрыт. 0 — без ограничения. |
 | rolloff | string | 'LinearSquare' | — | — | Linear, LinearSquare, Inverse |  | Как быстро громкость падает с расстоянием. |
-| stereoWidth | number | 4 | — | — |  |  | Стереоширина звука. |
+| stereoWidth | number | 4 | 0 | — |  |  | Стереоширина звука. |
+| group | nil | — | — | — |  |  | SoundGroup, через которую играет звук, помимо SoundGroup среди его предков; применяются её громкость и эффекты. |
+| timeScaled | boolean | true | — | — |  |  | Следовать масштабу времени игровых часов и мира: замедление понижает высоту тона, а масштаб 0 ставит звук на паузу. Выключите для звуков интерфейса и музыки. |
 | status | string | 'Stopped' | — | — |  |  | Текст только для чтения, описывающий текущее состояние узла (например, почему он не работает). |
 
 ## Собственные методы
 
-- `clearQueue` — source/engine/nodes/audio/sound.lua:342
-- `closeQueue` — source/engine/nodes/audio/sound.lua:310
-- `feedHold` — source/engine/nodes/audio/sound.lua:358
-- `feedStart` — source/engine/nodes/audio/sound.lua:350
-- `getEnabled` — source/engine/nodes/audio/sound.lua:74
-- `getQueueTime` — source/engine/nodes/audio/sound.lua:329
-- `halt` — source/engine/nodes/audio/sound.lua:391
-- `initialize` — source/engine/nodes/audio/sound.lua:95
-- `isHeld` — source/engine/nodes/audio/sound.lua:336
-- `isPlaying` — source/engine/nodes/audio/sound.lua:409
-- `mount` — source/engine/nodes/audio/sound.lua:118
-- `openQueue` — source/engine/nodes/audio/sound.lua:300
-- `pause` — source/engine/nodes/audio/sound.lua:366
-- `play` — source/engine/nodes/audio/sound.lua:241
-- `queue` — source/engine/nodes/audio/sound.lua:320
-- `seek` — source/engine/nodes/audio/sound.lua:414
-- `setEnabled` — source/engine/nodes/audio/sound.lua:79
-- `setPlaying` — source/engine/nodes/audio/sound.lua:87
-- `start` — source/engine/nodes/audio/sound.lua:251
-- `stop` — source/engine/nodes/audio/sound.lua:381
-- `sync` — source/engine/nodes/audio/sound.lua:152
-- `tell` — source/engine/nodes/audio/sound.lua:434
+- `clearQueue` — source/engine/nodes/audio/sound.lua:358
+- `closeQueue` — source/engine/nodes/audio/sound.lua:326
+- `feedHold` — source/engine/nodes/audio/sound.lua:374
+- `feedStart` — source/engine/nodes/audio/sound.lua:366
+- `getEnabled` — source/engine/nodes/audio/sound.lua:90
+- `getQueueTime` — source/engine/nodes/audio/sound.lua:345
+- `halt` — source/engine/nodes/audio/sound.lua:407
+- `initialize` — source/engine/nodes/audio/sound.lua:111
+- `isHeld` — source/engine/nodes/audio/sound.lua:352
+- `isPlaying` — source/engine/nodes/audio/sound.lua:425
+- `mount` — source/engine/nodes/audio/sound.lua:134
+- `openQueue` — source/engine/nodes/audio/sound.lua:316
+- `pause` — source/engine/nodes/audio/sound.lua:382
+- `play` — source/engine/nodes/audio/sound.lua:257
+- `queue` — source/engine/nodes/audio/sound.lua:336
+- `seek` — source/engine/nodes/audio/sound.lua:430
+- `setEnabled` — source/engine/nodes/audio/sound.lua:95
+- `setPlaying` — source/engine/nodes/audio/sound.lua:103
+- `start` — source/engine/nodes/audio/sound.lua:267
+- `stop` — source/engine/nodes/audio/sound.lua:397
+- `sync` — source/engine/nodes/audio/sound.lua:168
+- `tell` — source/engine/nodes/audio/sound.lua:450
 <!-- generated:end -->

@@ -35,25 +35,21 @@ local Definition = {
             options = function()
                 return Plugins.require('mediaDevices').getMicrophoneNames()
             end,
-            hint = 'Microphone to record from. Default is the one the system uses.',
         },
         sampleRate = {
             default = 12000,
             min = 8000,
             max = 48000,
-            hint = 'Samples per second (mono, 16 bit). 12000 is enough for speech.',
         },
-        gain = { default = 1, min = 0, max = 8, hint = 'Volume applied to what read() returns.' },
-        active = { default = false, hint = 'Record while this is on.' },
+        gain = { default = 1, min = 0, max = 8 },
+        active = { default = false },
         level = {
             readOnly = true,
             get = computed.level.get,
-            hint = 'Loudness of the last frame, 0 to 1.',
         },
         status = {
             readOnly = true,
             get = computed.status.get,
-            hint = 'ready, stopped, or why the microphone cannot be used.',
         },
     },
 }

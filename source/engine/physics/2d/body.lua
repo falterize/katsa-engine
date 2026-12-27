@@ -31,9 +31,7 @@ end
 function Body.new(physics, object, settings)
     local x, y, rotation = pose(object)
     for key, value in pairs(settings) do
-        if key ~= 'collider' then
-            object[key == 'type' and 'bodyType' or key] = value
-        end
+        object[key == 'type' and 'bodyType' or key] = value
     end
     local self = setmetatable({
         space = physics,
@@ -42,10 +40,9 @@ function Body.new(physics, object, settings)
         overlaps = {},
         triggerOverlaps = {},
         collisionOverlaps = {},
-        _defaultCollider = not settings.collider and not object.collider,
-        collider = settings.collider
-            or object.collider
-            or { shape = 'Box', size = object.size or { 32, 32 } },
+        -- Without Collider2D children the body is a box of its size (see descriptors).
+        _defaultCollider = true,
+        collider = { shape = 'Box', size = object.size or { 32, 32 } },
         previousX = x,
         previousY = y,
         previousAngle = math.rad(rotation),

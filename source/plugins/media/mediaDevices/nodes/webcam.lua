@@ -41,30 +41,25 @@ local Definition = {
             options = function()
                 return Plugins.require('mediaDevices').getWebcamNames()
             end,
-            hint = 'Webcam to use. Default is the first one the system lists.',
         },
-        width = { default = 640, min = 16, max = 4096, hint = 'Requested picture width in pixels.' },
-        height = { default = 480, min = 16, max = 4096, hint = 'Requested picture height.' },
-        fps = { default = 30, min = 1, max = 120, hint = 'Requested frames per second.' },
+        width = { default = 640, min = 16, max = 4096 },
+        height = { default = 480, min = 16, max = 4096 },
+        fps = { default = 30, min = 1, max = 120 },
         mirror = {
             default = false,
-            hint = 'Flip the picture left to right (a selfie view).',
         },
-        active = { default = false, hint = 'Capture while this is on.' },
+        active = { default = false },
         actualSize = {
             readOnly = true,
             get = computed.actualSize.get,
-            hint = 'The size the camera really delivers.',
         },
         measuredFps = {
             readOnly = true,
             get = computed.measuredFps.get,
-            hint = 'Frames per second received over the last second.',
         },
         status = {
             readOnly = true,
             get = computed.status.get,
-            hint = 'ready, stopped, or why the webcam cannot be used.',
         },
     },
 }

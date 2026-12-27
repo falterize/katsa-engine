@@ -15,12 +15,12 @@
 | visible | nil | — | — | — |  |  | Скрыть этот узел и потомков; скрытые ветви не получают ввод и не участвуют в автоматической длине прокрутки. |
 | enabled | boolean | true | — | — |  |  | Выкл.: эффект не применяется к своему Sound или SoundGroup. |
 | replicated | boolean | false | — | — |  |  | Отправляется ли узел клиентам репликацией `katsa.net`. |
-| volume | number | 1 | — | — |  |  | Громкость, 1 — уровень источника. |
+| volume | number | 1 | 0 | 1 |  |  | Громкость, 1 — уровень источника. |
 | effectType | nil | — | — | — |  |  | Вид эффекта. |
 | status | string | 'Not applied' | — | — |  |  | Текст только для чтения, описывающий текущее состояние узла (например, почему он не работает). |
 
 ## Собственные методы
 
-- `initialize` — source/engine/nodes/audio/soundEffect.lua:7
-- `mount` — source/engine/nodes/audio/soundEffect.lua:15
+- `initialize` — source/engine/nodes/audio/soundEffect.lua:14
+- `mount` — source/engine/nodes/audio/soundEffect.lua:22
 <!-- generated:end -->

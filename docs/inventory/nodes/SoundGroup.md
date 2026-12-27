@@ -10,10 +10,10 @@ Base chain: Node
 | visible | nil | — | — | — |  |  | Hide this node and descendants; hidden branches do not receive input or contribute to automatic scroll length. |
 | enabled | nil | — | — | — |  |  | Off: the node is skipped by the per-frame update (update, update3D, update2D). Its children are not disabled by it. |
 | replicated | boolean | false | — | — |  |  | Whether the node is sent to clients by `katsa.net` replication. |
-| volume | number | 1 | — | — |  |  | Loudness, 1 is the source level. |
+| volume | number | 1 | 0 | 1 |  |  | Loudness, 1 is the source level. |
 | muted | boolean | false | — | — |  |  | Silences the group. |
 
 ## Own methods
 
-- `initialize` — source/engine/nodes/audio/soundGroup.lua:7
-- `mount` — source/engine/nodes/audio/soundGroup.lua:12
+- `initialize` — source/engine/nodes/audio/soundGroup.lua:12
+- `mount` — source/engine/nodes/audio/soundGroup.lua:17

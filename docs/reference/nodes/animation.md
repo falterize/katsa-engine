@@ -70,11 +70,12 @@ Base class and inherited properties: [Node](core.md#node).
 | `looped` | boolean | `true` | — | Restart at the end. |
 | `order` | number | `0` | — | Sort order of the track; larger is applied later. |
 | `playing` | boolean | `false` | — | Whether it is playing. |
-| `speed` | number | `1` | — | Speed. |
+| `speed` | number | `1` | 0… | Speed. |
 | `startTime` | number | — | 0… | Start of the played part of the clip, in seconds. |
 | `subtract` | boolean | — | — | Subtracts the reference pose from the track. |
 | `timePosition` | number | `0` | 0… | Playback position in seconds. |
 | `weight` | number | `1` | 0…1 | Blend weight of the track. |
+| `clip` | table | — | — | The animation clip this track plays (the animator sets it when it loads the clip). |
 
 Methods:
 
@@ -128,6 +129,7 @@ Base class and inherited properties: [Node](core.md#node).
 | --- | --- | --- | --- | --- |
 | `active` | boolean | `true` | — | Drives the Animator when on. Turn off to freeze the blend weights. |
 | `animator` | node | — | — | The Animator of the model to drive. Empty uses the model this node sits under. |
+| `definition` | table | — | — | The graph table (see `engine/animation/tree`); used instead of `definitionFile` when set. |
 | `definitionFile` | string | — | — | File that defines the graph. |
 | `liveEdit` | boolean | `true` | — | When the graph is built from AnimationGraphNode children, rebuild it as soon as they are edited. |
 | `state` | string | — | — | Active state of the first state machine in the graph. |
@@ -153,6 +155,7 @@ Base class and inherited properties: [Node](core.md#node).
 | `debugEnabled` | boolean | — | — | Draw debug information. |
 | `poseRate` | number | — | 1…240 | Pose evaluations per second. |
 | `rootMotionEnabled` | boolean | — | — | — |
+| `model` | table | — | — | The model instance this animator drives. |
 
 Methods:
 
@@ -174,11 +177,11 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `transformPosition` | vector | — | — | Offset of the bone from its animated pose, in the bone frame (model units). It bends the skin. Zero together with the rotation costs nothing. |
-| `transformRotation` | vector | — | — | Rotation offset of the bone from its animated pose, in degrees, in the bone frame. It bends the skin. |
-| `restPosition` | vector | — | — | Rest-pose position. |
+| `transformPosition` | vector3 | — | — | Offset of the bone from its animated pose, in the bone frame (model units). It bends the skin. Zero together with the rotation costs nothing. |
+| `transformRotation` | vector3 | — | — | Rotation offset of the bone from its animated pose, in degrees, in the bone frame. It bends the skin. |
+| `restPosition` | vector3 | — | — | Rest-pose position. |
 | `restRotation` | table | — | — | Rest-pose rotation. |
-| `restScale` | vector | — | — | Rest-pose scale. |
+| `restScale` | vector3 | — | — | Rest-pose scale. |
 
 ### Ramp
 
@@ -204,7 +207,8 @@ Base class and inherited properties: [Node](core.md#node).
 | `reverses` | boolean | `false` | — | Plays backward after reaching the goal. *Shown when `mode` = `Animated`.* |
 | `rotation` | number | `0` | — | Spatial gradient only: rotates the gradient, in degrees. *Shown when the node state allows it.* |
 | `target` | string | `Background` | `Background`, `Text` | Colour ramp under a UI node: Background drives backgroundColor, Text drives textColor. *Shown when the node state allows it.* |
-| `transparency` | number | `0` | — | Spatial gradient only: 0 is opaque, 1 is invisible. *Shown when the node state allows it.* |
+| `transparency` | number | `0` | 0…1 | Spatial gradient only: 0 is opaque, 1 is invisible. *Shown when the node state allows it.* |
+| `colorStops` | table | — | — | Creation only: { time, color, transparency } stops the Ramp makes its gradient from. |
 
 Methods:
 

@@ -7,7 +7,7 @@
 <!-- generated:begin -->
 Цепочка базовых классов: Node
 
-## Свойства (8)
+## Свойства (10)
 
 | ключ | тип | по умолчанию | мин | макс | варианты | виден когда | описание |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -19,20 +19,22 @@
 | workers | number | 1 | 1 | 64 |  |  | Рабочие потоки, выполняющие скрипт. Запросы уходят наименее занятому. |
 | autoStart | boolean | true | — | — |  |  | Запустить рабочие потоки при создании узла. |
 | messagesPerFrame | number | 64 | 1 | 4096 |  |  | Наибольшее число результатов, доставляемых на один рабочий поток за кадр. |
+| args | nil | — | — | — |  |  | Простая таблица, которую каждый рабочий поток получает как Actor.args. |
+| modules | nil | — | — | — |  |  | Модули, которые скрипт рабочего потока может подключать: имя модуля = путь к файлу. Они читаются при запуске актора, поэтому работают и архивы. |
 
 ## Собственные методы
 
-- `broadcast` — source/engine/nodes/core/actor.lua:160
-- `getFallbackReason` — source/engine/nodes/core/actor.lua:137
-- `getStats` — source/engine/nodes/core/actor.lua:170
-- `initialize` — source/engine/nodes/core/actor.lua:44
-- `isRunning` — source/engine/nodes/core/actor.lua:127
-- `isThreaded` — source/engine/nodes/core/actor.lua:132
-- `mount` — source/engine/nodes/core/actor.lua:52
-- `on` — source/engine/nodes/core/actor.lua:146
-- `request` — source/engine/nodes/core/actor.lua:165
-- `send` — source/engine/nodes/core/actor.lua:155
-- `start` — source/engine/nodes/core/actor.lua:72
-- `stop` — source/engine/nodes/core/actor.lua:119
-- `update` — source/engine/nodes/core/actor.lua:175
+- `broadcast` — source/engine/nodes/core/actor.lua:155
+- `getFallbackReason` — source/engine/nodes/core/actor.lua:132
+- `getStats` — source/engine/nodes/core/actor.lua:165
+- `initialize` — source/engine/nodes/core/actor.lua:39
+- `isRunning` — source/engine/nodes/core/actor.lua:122
+- `isThreaded` — source/engine/nodes/core/actor.lua:127
+- `mount` — source/engine/nodes/core/actor.lua:47
+- `on` — source/engine/nodes/core/actor.lua:141
+- `request` — source/engine/nodes/core/actor.lua:160
+- `send` — source/engine/nodes/core/actor.lua:150
+- `start` — source/engine/nodes/core/actor.lua:67
+- `stop` — source/engine/nodes/core/actor.lua:114
+- `update` — source/engine/nodes/core/actor.lua:170
 <!-- generated:end -->

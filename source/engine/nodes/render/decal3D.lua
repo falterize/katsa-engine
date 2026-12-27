@@ -2,8 +2,50 @@ local Node = require('../core.baseNode')
 local Math = require('../../math.math3d')
 local Brightness = require('../../components.rendering.brightness')
 local Tint = require('../../components.rendering.tint')
+local Properties = require('source.engine.nodes.core.properties')
 
 local Class = Node.define('Decal3D', 'Node3D')
+Properties.define(Class, {
+    { 'adornee', type = 'node' },
+    { 'supportStatus', type = 'string' },
+    { 'brightness', type = 'number', min = 0 },
+    { 'supportSize', type = 'table' },
+    { 'spatialPosition', type = 'table' },
+    { 'position', type = 'vector3' },
+    { 'size', type = 'udim2' },
+    { 'anchorPoint', type = 'vector2', min = 0, max = 1 },
+    { 'relativeTo', type = 'string', options = { 'XY', 'XX', 'YY' } },
+    { 'positionRelativeTo', type = 'string', options = { 'XY', 'XX', 'YY' } },
+    { 'sizeRelativeTo', type = 'string', options = { 'XY', 'XX', 'YY' } },
+    { 'face', type = 'string', options = { 'Front', 'Back', 'Left', 'Right', 'Top', 'Bottom' } },
+    { 'surfaceOffset', type = 'number', min = 0.0001 },
+    { 'image', type = 'string' },
+    { 'fitMode', type = 'string', options = { 'Fit', 'Crop', 'Stretch', 'Tile' } },
+    { 'pixelate', type = 'boolean' },
+    { 'textureSize', type = 'vector2' },
+    { 'textureOffset', type = 'vector2' },
+    { 'tileSize', type = 'udim2' },
+    { 'tileOffset', type = 'vector2' },
+    {
+        'canvasPixelsPerUnit',
+        type = 'number',
+        visibleWhen = { key = 'imageMode', equals = 'Tiles' },
+    },
+    { 'imageOffset', type = 'table', visibleWhen = { key = 'imageMode', equals = 'Decal' } },
+    { 'imageRotation', type = 'number' },
+    { 'color', type = 'color' },
+    { 'transparency', type = 'number', min = 0, max = 1 },
+    { 'onTop', type = 'boolean' },
+    { 'lightInfluence', type = 'number' },
+    { 'receiveShadow', type = 'boolean' },
+    { 'maxDistance', type = 'number', min = 0 },
+    { 'zIndex', type = 'number', min = -100000, max = 100000, integer = true },
+    { 'doubleSided', type = 'boolean' },
+    { 'atlasFrame', type = 'number' },
+    { 'atlasGrid', type = 'vector2' },
+    { 'imageMode', type = 'string' },
+    { 'xml', type = 'string' },
+})
 require('../../components.media.image').describe(Class)
 require('../../components.illumination.lighting').describe(Class)
 require('../../components.rendering.renderRange').describe(Class)

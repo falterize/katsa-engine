@@ -1,17 +1,19 @@
 local Node = require('../core.baseNode')
 local Spatial = require('./node2D')
 local Describe = require('../../core.util.describe')
+local GroupOptions = require('source.engine.nodes.core.groupOptions')
+local Properties = require('source.engine.nodes.core.properties')
 
 local Camera2D = Node.define('Camera2D', 'Node2D')
-Camera2D.propertySchema = {
-    layerGroup = {},
-    zoom = { min = 0.001 },
-    followTarget = { kind = 'node', nodeClass = 'Node2D' },
-    fov = { min = 1, max = 179 },
-    referenceHeight = { min = 1 },
-    drawDistance = { min = 0 },
-    offset = { kind = 'vector' },
-}
+Properties.define(Camera2D, {
+    { 'layerGroup', type = 'string', options = GroupOptions.layer },
+    { 'zoom', type = 'number', min = 0.001 },
+    { 'followTarget', type = 'node', kind = 'node', nodeClass = 'Node2D' },
+    { 'fov', type = 'number', min = 1, max = 179 },
+    { 'referenceHeight', type = 'number', min = 1 },
+    { 'drawDistance', type = 'number', min = 0 },
+    { 'offset', type = 'table', kind = 'vector' },
+})
 
 function Camera2D.initialize(self)
     self.layerGroup = self.layerGroup or 'Default'

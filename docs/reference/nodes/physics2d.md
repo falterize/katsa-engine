@@ -95,13 +95,13 @@ Base class and inherited properties: [Node](core.md#node).
 | `correctionFactor` | number | — | 0…1 | How quickly the position error is corrected, 0..1. |
 | `dampingRatio` | number | — | 0…1 | Damping of a soft constraint, 0 = undamped, 1 = critically damped. |
 | `frequency` | number | — | 0… | Stiffness of a soft constraint in hertz. 0 makes it rigid. |
-| `groundAnchor0` | vector | — | — | Fixed anchor above the first body. |
-| `groundAnchor1` | vector | — | — | Fixed anchor above the second body. |
+| `groundAnchor0` | vector2 | — | — | Fixed anchor above the first body. |
+| `groundAnchor1` | vector2 | — | — | Fixed anchor above the second body. |
 | `joint0` | node | — | — | First joint of the coupling. |
 | `joint1` | node | — | — | Second joint of the coupling. |
 | `length` | number | — | 0… | Rest length in world units. |
 | `limitsEnabled` | boolean | — | — | Turns the lower/upper limits on. |
-| `linearOffset` | vector | — | — | Target linear offset between the bodies. |
+| `linearOffset` | vector2 | — | — | Target linear offset between the bodies. |
 | `lowerLimit` | number | `-45` | — | Lower limit of the constraint motion (degrees for rotation, units for translation). |
 | `maxForce` | number | — | 0… | Largest force the constraint applies. |
 | `maxLength` | number | — | 0… | Largest allowed length in world units. |
@@ -111,7 +111,7 @@ Base class and inherited properties: [Node](core.md#node).
 | `motorSpeed` | number | — | — | Target speed of the motor. |
 | `ratio` | number | `1` | — | Coupling ratio. |
 | `status` | string | `Waiting for attachments` | — | Read-only text describing the current state of the node (for example why it is not working). |
-| `target` | vector | — | — | Mouse constraint: the world point {x, y} the body is dragged toward, in world units. |
+| `target` | vector2 | — | — | Mouse constraint: the world point {x, y} the body is dragged toward, in world units. |
 | `upperLimit` | number | `45` | — | Upper limit of the constraint motion (degrees for rotation, units for translation). |
 
 Methods:

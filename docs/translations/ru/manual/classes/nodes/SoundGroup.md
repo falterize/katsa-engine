@@ -15,11 +15,11 @@
 | visible | nil | — | — | — |  |  | Скрыть этот узел и потомков; скрытые ветви не получают ввод и не участвуют в автоматической длине прокрутки. |
 | enabled | nil | — | — | — |  |  | Выкл.: узел пропускается покадровым обновлением (update, update3D, update2D). Его дети от этого не отключаются. |
 | replicated | boolean | false | — | — |  |  | Отправляется ли узел клиентам репликацией `katsa.net`. |
-| volume | number | 1 | — | — |  |  | Громкость, 1 — уровень источника. |
+| volume | number | 1 | 0 | 1 |  |  | Громкость, 1 — уровень источника. |
 | muted | boolean | false | — | — |  |  | Заглушает группу. |
 
 ## Собственные методы
 
-- `initialize` — source/engine/nodes/audio/soundGroup.lua:7
-- `mount` — source/engine/nodes/audio/soundGroup.lua:12
+- `initialize` — source/engine/nodes/audio/soundGroup.lua:12
+- `mount` — source/engine/nodes/audio/soundGroup.lua:17
 <!-- generated:end -->

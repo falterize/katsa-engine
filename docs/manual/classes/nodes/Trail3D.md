@@ -20,7 +20,7 @@ Base chain: Node3D → Node
 | visible | boolean | true | — | — |  |  | Hide this node and descendants; hidden branches do not receive input or contribute to automatic scroll length. |
 | enabled | boolean | true | — | — |  |  | Off: the node is skipped by the per-frame update (update, update3D, update2D). Its children are not disabled by it. |
 | replicated | boolean | false | — | — |  |  | Whether the node is sent to clients by `katsa.net` replication. |
-| transparency | number | 0 | — | — |  |  | 0 is opaque, 1 is invisible. |
+| transparency | number | 0 | 0 | 1 |  |  | 0 is opaque, 1 is invisible. |
 | layerGroup | nil | — | — | — | Default, Player, SceneCamera |  | Named visibility group chosen from the scene matrix. Legacy internal mask: camera.layers and shadow masks test shared bits. Not a physics collision group. Example: 1, 2 or 3 (both). |
 | atlasEnabled | boolean | false | — | — |  | imageMode in Decal/Atlas | Plays the atlas animation. |
 | attachment0 | nil | — | — | — |  |  | Single: the node the trail follows (empty = this Trail3D). Dual: top edge. Any Node3D works, an Attachment3D is not required. |
@@ -48,7 +48,7 @@ Base chain: Node3D → Node
 
 ## Own methods
 
-- `clear` — source/engine/nodes/effects/trail3D.lua:73
-- `initialize` — source/engine/nodes/effects/trail3D.lua:54
-- `mount` — source/engine/nodes/effects/trail3D.lua:68
+- `clear` — source/engine/nodes/effects/trail3D.lua:117
+- `initialize` — source/engine/nodes/effects/trail3D.lua:98
+- `mount` — source/engine/nodes/effects/trail3D.lua:112
 <!-- generated:end -->

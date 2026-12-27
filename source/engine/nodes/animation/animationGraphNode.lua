@@ -14,6 +14,7 @@
 -- reads them again).
 local Node = require('../core.baseNode')
 local Graph = require('../../animation.tree.graph')
+local Properties = require('source.engine.nodes.core.properties')
 
 local Class = Node.define('AnimationGraphNode', 'Node')
 
@@ -72,17 +73,29 @@ local function parentIs(...)
     end
 end
 
-Class.propertySchema = {
-    type = { options = KINDS },
-    clip = { options = clipNames, visibleWhen = only('Animation') },
-    speed = { min = 0, visibleWhen = only('Animation') },
-    stretch = { min = 0, visibleWhen = only('Animation') },
-    playMode = { options = { 'Forward', 'Backward' }, visibleWhen = only('Animation') },
-    loopMode = { options = { 'None', 'Linear', 'PingPong' }, visibleWhen = only('Animation') },
-    startTime = { min = 0, visibleWhen = only('Animation') },
-    endTime = { min = 0, visibleWhen = only('Animation') },
-    order = { visibleWhen = only('Animation') },
-    param = {
+Properties.define(Class, {
+    { 'type', type = 'string', options = KINDS },
+    { 'clip', type = 'string', options = clipNames, visibleWhen = only('Animation') },
+    { 'speed', type = 'number', min = 0, visibleWhen = only('Animation') },
+    { 'stretch', type = 'number', min = 0, visibleWhen = only('Animation') },
+    {
+        'playMode',
+        type = 'string',
+        options = { 'Forward', 'Backward' },
+        visibleWhen = only('Animation'),
+    },
+    {
+        'loopMode',
+        type = 'string',
+        options = { 'None', 'Linear', 'PingPong' },
+        visibleWhen = only('Animation'),
+    },
+    { 'startTime', type = 'number', min = 0, visibleWhen = only('Animation') },
+    { 'endTime', type = 'number', min = 0, visibleWhen = only('Animation') },
+    { 'order', type = 'number', visibleWhen = only('Animation') },
+    {
+        'param',
+        type = 'string',
         visibleWhen = only(
             'Blend',
             'Blend1D',
@@ -96,13 +109,21 @@ Class.propertySchema = {
             'Transition'
         ),
     },
-    paramY = { visibleWhen = only('Blend2D') },
-    value = { visibleWhen = only('Blend', 'Blend3', 'Add2', 'Add3', 'Sub2', 'TimeScale') },
-    blendMode = {
+    { 'paramY', type = 'string', visibleWhen = only('Blend2D') },
+    {
+        'value',
+        type = 'number',
+        visibleWhen = only('Blend', 'Blend3', 'Add2', 'Add3', 'Sub2', 'TimeScale'),
+    },
+    {
+        'blendMode',
+        type = 'string',
         options = { 'Interpolated', 'Discrete', 'Carry' },
         visibleWhen = only('Blend1D', 'Blend2D'),
     },
-    sync = {
+    {
+        'sync',
+        type = 'boolean',
         visibleWhen = only(
             'Blend',
             'Blend1D',
@@ -115,25 +136,36 @@ Class.propertySchema = {
             'Transition'
         ),
     },
-    filter = { visibleWhen = only('Blend', 'Add2', 'Add3', 'Sub2', 'OneShot') },
-    filterChildren = { visibleWhen = only('Blend', 'Add2', 'Add3', 'Sub2', 'OneShot') },
-    reference = {
+    { 'filter', type = 'string', visibleWhen = only('Blend', 'Add2', 'Add3', 'Sub2', 'OneShot') },
+    {
+        'filterChildren',
+        type = 'boolean',
+        visibleWhen = only('Blend', 'Add2', 'Add3', 'Sub2', 'OneShot'),
+    },
+    {
+        'reference',
+        type = 'string',
         options = { 'FirstFrame', 'Rest' },
         visibleWhen = only('Add2', 'Add3', 'Sub2', 'OneShot'),
     },
-    request = { visibleWhen = only('OneShot') },
-    abort = { visibleWhen = only('OneShot') },
-    fadeIn = { min = 0, visibleWhen = only('OneShot') },
-    fadeOut = { min = 0, visibleWhen = only('OneShot') },
-    restartOnRequest = { visibleWhen = only('OneShot') },
-    shotMode = { options = { 'Blend', 'Add' }, visibleWhen = only('OneShot') },
-    fade = { min = 0, visibleWhen = only('Transition', 'StateMachine') },
-    curve = { options = CURVES, visibleWhen = only('Transition', 'StateMachine') },
-    reset = { visibleWhen = only('Transition') },
-    startState = { options = stateNames, visibleWhen = only('StateMachine') },
-    pointX = { visibleWhen = parentIs('Blend1D', 'Blend2D') },
-    pointY = { visibleWhen = parentIs('Blend2D') },
-}
+    { 'request', type = 'string', visibleWhen = only('OneShot') },
+    { 'abort', type = 'string', visibleWhen = only('OneShot') },
+    { 'fadeIn', type = 'number', min = 0, visibleWhen = only('OneShot') },
+    { 'fadeOut', type = 'number', min = 0, visibleWhen = only('OneShot') },
+    { 'restartOnRequest', type = 'boolean', visibleWhen = only('OneShot') },
+    { 'shotMode', type = 'string', options = { 'Blend', 'Add' }, visibleWhen = only('OneShot') },
+    { 'fade', type = 'number', min = 0, visibleWhen = only('Transition', 'StateMachine') },
+    {
+        'curve',
+        type = 'string',
+        options = CURVES,
+        visibleWhen = only('Transition', 'StateMachine'),
+    },
+    { 'reset', type = 'boolean', visibleWhen = only('Transition') },
+    { 'startState', type = 'string', options = stateNames, visibleWhen = only('StateMachine') },
+    { 'pointX', type = 'number', visibleWhen = parentIs('Blend1D', 'Blend2D') },
+    { 'pointY', type = 'number', visibleWhen = parentIs('Blend2D') },
+})
 
 function Class.initialize(self)
     self.type = self.type or 'Animation'

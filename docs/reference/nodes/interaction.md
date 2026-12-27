@@ -35,7 +35,7 @@ Base class and inherited properties: [Node](core.md#node).
 | --- | --- | --- | --- | --- |
 | `adornee` | node | — | — | Independent spatial support in this World3D. Parent still owns the node. Removed support hides it until a new reference or explicit None is chosen. |
 | `includeDescendants` | boolean | `true` | — | The whole model below the target is clickable, not only the target node. |
-| `radius` | number | `32` | — | Largest distance, in world units, from the interaction source to the target's origin for a click to count. |
+| `radius` | number | `32` | 0… | Largest distance, in world units, from the interaction source to the target's origin for a click to count. |
 | `priority` | number | `0` | — | Ranking when nodes compete for one role (the main sun among directional lights, the detectors answering one click): higher goes first, equal priorities fall back to the usual order. |
 | `positionSource` | node | — | — | Player position source for the Radius check, not the clicked target. None uses World3D.interactionSource. The target is Parent Mesh3D; distance is measured to its origin. No camera fallback. |
 

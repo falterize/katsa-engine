@@ -8,8 +8,16 @@ function Tests.run(tester)
     local world = World.new(tester.manager.resources:scope())
     world:createPhysics({ backend = 'oimo', gravity = { 0, 0, 0 } })
     Plugins.activate(world, { 'pathfinding' })
-    world:create('Body3D', { bodyType = 'Static', size = { 40, 1, 40 }, position = { 0, -0.5, 0 } })
-    world:create('Body3D', { bodyType = 'Static', size = { 3, 4, 20 }, position = { 0, 2, -15 } })
+    world:create(
+        'Collider3D',
+        { shape = 'Box', size = { 40, 1, 40 } },
+        world:create('Body3D', { bodyType = 'Static', position = { 0, -0.5, 0 } })
+    )
+    world:create(
+        'Collider3D',
+        { shape = 'Box', size = { 3, 4, 20 } },
+        world:create('Body3D', { bodyType = 'Static', position = { 0, 2, -15 } })
+    )
     world:updateNodes(1 / 60)
     local map = world:create('NavMap3D', {
         areaSize = { 40, 40 },

@@ -27,9 +27,9 @@
 
 ## Собственные методы
 
-- `getImage` — source/plugins/media/mediaDevices/nodes/webcam.lua:86
-- `getWebcam` — source/plugins/media/mediaDevices/nodes/webcam.lua:81
+- `getImage` — source/plugins/media/mediaDevices/nodes/webcam.lua:81
+- `getWebcam` — source/plugins/media/mediaDevices/nodes/webcam.lua:76
 - `initialize` — source/engine/nodes/core/specialNode.lua:80
-- `scriptUpdate` — source/plugins/media/mediaDevices/nodes/webcam.lua:101
-- `update` — source/plugins/media/mediaDevices/nodes/webcam.lua:101
+- `scriptUpdate` — source/plugins/media/mediaDevices/nodes/webcam.lua:96
+- `update` — source/plugins/media/mediaDevices/nodes/webcam.lua:96
 <!-- generated:end -->

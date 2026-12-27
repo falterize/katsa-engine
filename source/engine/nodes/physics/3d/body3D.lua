@@ -2,6 +2,8 @@ local ipairs = require('source.engine.math.array').ipairs
 local Node = require('../../core.baseNode')
 local Snapshot = require('source.engine.ui.layout.valueSnapshot')
 local Signals = require('../../core.signals')
+local bodyOf = require('source.engine.physics.bodyOf')
+local Properties = require('source.engine.nodes.core.properties')
 
 local Class = Node.define('Body3D', 'Node3D')
 Signals.declare(Class, { 'contactBegin', 'contactEnd', 'triggerEnter', 'triggerExit' })
@@ -46,11 +48,50 @@ Class.computed = {
         end,
     },
 }
-Class.propertySchema = {
-    velocity = { readOnly = true, get = Class.computed.velocity.get },
-    angularVelocity = { readOnly = true, get = Class.computed.angularVelocity.get },
-    isSleeping = { readOnly = true, get = Class.computed.isSleeping.get },
-}
+Properties.define(Class, {
+    { 'bodyType', type = 'string', options = { 'Static', 'Dynamic', 'Kinematic' } },
+    { 'autoSleep', type = 'boolean', visibleWhen = { key = 'bodyType', equals = 'Dynamic' } },
+    { 'bullet', type = 'boolean' },
+    {
+        'mass',
+        type = 'number',
+        min = 0.00001,
+        get = function(node)
+            return node.mass or bodyOf(node) and bodyOf(node):getMass()
+        end,
+        visibleWhen = { key = 'bodyType', equals = 'Dynamic' },
+    },
+    {
+        'density',
+        type = 'number',
+        min = 0.00001,
+        visibleWhen = { key = 'bodyType', equals = 'Dynamic' },
+    },
+    { 'friction', type = 'number' },
+    { 'restitution', type = 'number', min = 0 },
+    { 'gravityScale', type = 'number', visibleWhen = { key = 'bodyType', equals = 'Dynamic' } },
+    {
+        'linearDamping',
+        type = 'number',
+        min = 0,
+        visibleWhen = { key = 'bodyType', equals = 'Dynamic' },
+    },
+    {
+        'angularDamping',
+        type = 'number',
+        min = 0,
+        visibleWhen = { key = 'bodyType', equals = 'Dynamic' },
+    },
+    { 'rotationFactor', type = 'vector3' },
+    { 'velocity', type = 'vector3', readOnly = true, get = Class.computed.velocity.get },
+    {
+        'angularVelocity',
+        type = 'vector3',
+        readOnly = true,
+        get = Class.computed.angularVelocity.get,
+    },
+    { 'isSleeping', type = 'boolean', readOnly = true, get = Class.computed.isSleeping.get },
+})
 
 function Class.initialize(self)
     self._independentBody = true

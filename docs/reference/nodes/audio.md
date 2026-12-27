@@ -39,16 +39,18 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `source` | string | `''` | — | File or object the node reads from. |
 | `playing` | boolean | — | — | Whether it is playing. |
 | `looped` | boolean | — | — | Restart at the end. |
-| `volume` | number | `1` | — | Loudness, 1 is the source level. |
-| `playbackSpeed` | number | `1` | — | Playback speed multiplier, 1 is normal. |
+| `volume` | number | `1` | 0…1 | Loudness, 1 is the source level. |
+| `playbackSpeed` | number | `1` | 0.01…8 | Playback speed multiplier, 1 is normal. |
 | `time` | number | — | — | Playback position in seconds. |
 | `duration` | number | — | — | Read-only length in seconds. |
 | `spatial` | boolean | — | — | Position the sound in 3D. |
 | `stream` | boolean | — | — | Stream from disk instead of loading it whole. |
-| `minDistance` | number | `20` | — | Distance within which the sound plays at full volume. |
-| `maxDistance` | number | `300` | — | Beyond this distance from the camera the node is hidden. 0 means no limit. |
+| `minDistance` | number | `20` | 0… | Distance within which the sound plays at full volume. |
+| `maxDistance` | number | `300` | 0… | Beyond this distance from the camera the node is hidden. 0 means no limit. |
 | `rolloff` | string | — | `Linear`, `LinearSquare`, `Inverse` | How fast volume falls with distance. |
-| `stereoWidth` | number | `4` | — | Stereo width of the sound. |
+| `stereoWidth` | number | `4` | 0… | Stereo width of the sound. |
+| `group` | node | — | — | SoundGroup the sound plays through, besides the SoundGroup ancestors it has; its volume and effects apply. |
+| `timeScaled` | boolean | `true` | — | Follow the time scale of the game clock and the world: slow motion lowers the pitch and a scale of 0 pauses the sound. Off for interface sounds and music. |
 | `status` | string | `Stopped` | — | Read-only text describing the current state of the node (for example why it is not working). |
 
 Methods:
@@ -122,7 +124,7 @@ Base class and inherited properties: [Node](core.md#node).
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
 | `enabled` | boolean | `true` | — | Off: the effect is not applied to its Sound or SoundGroup. |
-| `volume` | number | `1` | — | Loudness, 1 is the source level. |
+| `volume` | number | `1` | 0…1 | Loudness, 1 is the source level. |
 | `effectType` | string | — | — | Kind of the effect. |
 | `status` | string | `Not applied` | — | Read-only text describing the current state of the node (for example why it is not working). |
 
@@ -147,7 +149,7 @@ Base class and inherited properties: [Node](core.md#node).
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `volume` | number | `1` | — | Loudness, 1 is the source level. |
+| `volume` | number | `1` | 0…1 | Loudness, 1 is the source level. |
 | `muted` | boolean | `false` | — | Silences the group. |
 
 ### SoundPitch
@@ -158,7 +160,7 @@ Base class and inherited properties: [SoundEffect](audio.md#soundeffect) → [No
 
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
-| `playbackSpeed` | number | `1` | — | Playback speed multiplier, 1 is normal. |
+| `playbackSpeed` | number | `1` | 0.01…8 | Playback speed multiplier, 1 is normal. |
 
 ### SoundReverb
 
@@ -169,6 +171,6 @@ Base class and inherited properties: [SoundEffect](audio.md#soundeffect) → [No
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
 | `gain` | number | `0.35` | — | Gain of the effect. |
-| `density` | number | `1` | — | Reverb density: how thickly the late reverb is packed with modes (1 is the full effect). |
+| `density` | number | `1` | 0… | Reverb density: how thickly the late reverb is packed with modes (1 is the full effect). |
 | `diffusion` | number | `1` | — | Echo density of the reverb. |
 | `decayTime` | number | `1.8` | — | Reverb decay time in seconds. |

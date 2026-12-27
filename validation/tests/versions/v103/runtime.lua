@@ -33,10 +33,14 @@ local function body(w, name, position, kind, shape)
     local node = w:create('Body3D', {
         name = name,
         position = position,
-        size = { 20, 20, 20 },
         bodyType = kind or 'Dynamic',
     })
-    w:create('Collider3D', shape or { shape = 'Box', size = { 20, 20, 20 } }, node)
+    -- Primitive shapes default to the 20-unit cube the scene is built from.
+    local collider = shape or { shape = 'Box' }
+    if collider.shape ~= 'Convex' and collider.shape ~= 'Points' then
+        collider.size = collider.size or { 20, 20, 20 }
+    end
+    w:create('Collider3D', collider, node)
     return node
 end
 

@@ -22,21 +22,21 @@ Base chain: Constraint3D → Node
 | visible | nil | — | — | — |  |  | Hide this node and descendants; hidden branches do not receive input or contribute to automatic scroll length. |
 | enabled | boolean | true | — | — |  |  | Off: the joint is released and not simulated (status reads Disabled). |
 | replicated | boolean | false | — | — |  |  | Whether the node is sent to clients by `katsa.net` replication. |
-| allowCollision | nil | — | — | — |  |  | Whether the two connected bodies may still collide with each other. |
 | attachment0 | nil | — | — | — |  |  | First endpoint attachment. |
 | attachment1 | nil | — | — | — |  |  | Second endpoint attachment. |
+| status | string | 'Waiting for attachments' | — | — |  |  | Read-only text describing the current state of the node (for example why it is not working). |
+| length | number | 30 | 0 | — |  | function | Rest length of the spring, in world units. |
+| stiffness | number | 15 | 0 | — |  | function | Spring constant: force per world unit of stretch away from the rest length. |
+| damping | number | 2 | 0 | — |  | function | Velocity damping of the spring, in force per unit of speed. Higher settles faster. |
+| lowerLimit | number | -45 | — | — |  |  | Lower limit of the constraint motion (degrees for rotation, units for translation). |
+| upperLimit | number | 45 | — | — |  |  | Upper limit of the constraint motion (degrees for rotation, units for translation). |
+| motorSpeed | number | 0 | — | — |  |  | Target speed of the motor. |
+| motorForce | number | 0 | 0 | — |  |  | Maximum force or torque the motor may apply. |
+| frequency | number | 0 | 0 | — |  |  | Stiffness of a soft constraint in hertz. 0 makes it rigid. |
+| dampingRatio | number | 0.7 | 0 | — |  |  | Damping of a soft constraint, 0 = undamped, 1 = critically damped. |
+| allowCollision | nil | — | — | — |  |  | Whether the two connected bodies may still collide with each other. |
 | breakForce | number | 0 | 0 | — |  |  | Force above which the constraint breaks. 0 never breaks. |
 | breakTorque | number | 0 | 0 | — |  |  | Torque above which the constraint breaks. 0 never breaks. |
-| damping | number | 2 | 0 | — |  | function | Velocity damping of the spring, in force per unit of speed. Higher settles faster. |
-| dampingRatio | number | 0.7 | 0 | — |  |  | Damping of a soft constraint, 0 = undamped, 1 = critically damped. |
-| frequency | number | 0 | 0 | — |  |  | Stiffness of a soft constraint in hertz. 0 makes it rigid. |
-| length | number | 30 | 0 | — |  | function | Rest length of the spring, in world units. |
-| lowerLimit | number | -45 | — | — |  |  | Lower limit of the constraint motion (degrees for rotation, units for translation). |
-| motorForce | number | 0 | 0 | — |  |  | Maximum force or torque the motor may apply. |
-| motorSpeed | number | 0 | — | — |  |  | Target speed of the motor. |
-| status | string | 'Waiting for attachments' | — | — |  |  | Read-only text describing the current state of the node (for example why it is not working). |
-| stiffness | number | 15 | 0 | — |  | function | Spring constant: force per world unit of stretch away from the rest length. |
-| upperLimit | number | 45 | — | — |  |  | Upper limit of the constraint motion (degrees for rotation, units for translation). |
 
 ## Own methods
 

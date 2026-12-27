@@ -40,126 +40,119 @@ local Definition = {
         type = {
             default = 'TwoBone',
             options = TYPES,
-            hint = 'TwoBone: arm or leg. CCD / FABRIK / Jacobian: chains. Spline: chain follows a '
-                .. 'curve. LookAt: aim bones at a target. FK: pose bones by angles.',
         },
         influence = {
             default = 1,
             min = 0,
             max = 1,
-            hint = 'Blend between the animation (0) and the solved pose (1).',
         },
         priority = {
             default = 0,
-            hint = 'Order among the modifiers of one model; lower runs first.',
         },
-        debug = { default = false, hint = 'Draw the chain, target and pole over the 3D view.' },
+        debug = { default = false },
         rootBone = {
             default = '',
             options = boneNames,
-            hint = 'First bone of the chain (TwoBone: the upper arm or thigh).',
         },
         midBone = {
             default = '',
             options = boneNames,
-            hint = 'Middle bone (elbow, knee). Empty = the parent of the tip bone.',
+
             visibleWhen = only('TwoBone'),
         },
         tipBone = {
             default = '',
             options = boneNames,
-            hint = 'Last bone of the chain: the hand, foot, head or end effector.',
         },
         target = {
             default = nil,
             kind = 'node',
             nodeClass = 'Node3D',
-            hint = 'Node the end of the chain reaches for or looks at.',
+
             visibleWhen = only('TwoBone', 'CCD', 'FABRIK', 'Jacobian', 'LookAt'),
         },
         pole = {
             default = nil,
             kind = 'node',
             nodeClass = 'Node3D',
-            hint = 'Node the elbow / knee bends toward.',
+
             visibleWhen = only('TwoBone', 'FABRIK'),
         },
         softness = {
             default = 0,
             min = 0,
-            hint = 'Model units over which the limb eases into full extension.',
+
             visibleWhen = only('TwoBone'),
         },
         iterations = {
             default = 10,
             min = 1,
             max = 64,
-            hint = 'Solver passes per pose evaluation.',
+
             visibleWhen = only('CCD', 'FABRIK', 'Jacobian'),
         },
         tolerance = {
             default = 0.001,
             min = 0,
-            hint = 'Stop when the tip is this close to the target (model units).',
+
             visibleWhen = only('CCD', 'FABRIK', 'Jacobian'),
         },
         maxStep = {
             default = 20,
             min = 0,
-            hint = 'Largest rotation of one joint per iteration, in degrees (0 = unlimited for CCD).',
+
             visibleWhen = only('CCD', 'Jacobian'),
         },
         jointLimit = {
             default = 0,
             min = 0,
             max = 180,
-            hint = 'How far a joint may leave the animated pose, in degrees (0 = unlimited).',
+
             visibleWhen = only('CCD', 'Jacobian'),
         },
         damping = {
             default = 0.2,
             min = 0,
-            hint = 'Jacobian damping relative to the chain length; higher is steadier but slower.',
+
             visibleWhen = only('Jacobian'),
         },
         splineOffset = {
             default = 0,
-            hint = 'Slides the chain along the curve (model units). The curve goes through the '
-                .. 'Node3D children of this node, in order.',
+
             visibleWhen = only('Spline'),
         },
         forward = {
             default = { 0, 0, 1 },
-            hint = 'Bone-local axis that should face the target.',
+
             visibleWhen = only('LookAt'),
         },
         maxAngle = {
             default = 0,
             min = 0,
             max = 180,
-            hint = 'Largest turn away from the animated facing, in degrees (0 = unlimited).',
+
             visibleWhen = only('LookAt'),
         },
         smoothing = {
             default = 0,
             min = 0,
-            hint = 'Follow speed in 1/second; 0 turns instantly.',
+
             visibleWhen = only('LookAt'),
         },
         rotation = {
             default = { 0, 0, 0 },
-            hint = 'Euler degrees (Z * Y * X) applied to every bone of the chain.',
+
             visibleWhen = only('FK'),
         },
         falloff = {
             default = 1,
-            hint = 'Scale of the rotation per joint along the chain (0.8 curls a finger).',
+
             visibleWhen = only('FK'),
         },
         fkMode = {
             default = 'Additive',
             options = { 'Additive', 'FromRest' },
-            hint = 'Additive turns the animated pose; FromRest ignores the animation.',
+
             visibleWhen = only('FK'),
         },
     },

@@ -180,6 +180,11 @@ function Popup:input(label, value, y, callback)
         fontSize = 14,
         backgroundColor = { 0.085, 0.135, 0.19 },
     }, self.body)
+    node.textChanged:connect(function(input)
+        if self.focusNode == node then
+            self.workspace.buffer = input.text
+        end
+    end)
     node.press:connect(function()
         local ws = self.workspace
         if self.focusNode == node and ws.editing then
@@ -188,9 +193,6 @@ function Popup:input(label, value, y, callback)
         ws._editingNode = nil
         ws.editing = { popup = true }
         ws.buffer = node.text
-        node.onTextChanged = function(input)
-            ws.buffer = input.text
-        end
         self.focusNode, self.inputCallback = node, callback
         ws:showKeyboard()
     end)

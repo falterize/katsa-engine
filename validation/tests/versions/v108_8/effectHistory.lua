@@ -146,7 +146,6 @@ function Module.run(self)
     local mosh = ui4:create('Shader2D', {
         name = 'Mosh',
         shaderPath = 'game/scenes/stareShooter/assets/shaders/datamosh.glsl',
-        animated = true,
         uniforms = { pin = 0 },
     }, ui4)
     local out = katsa.graphics.newCanvas(WIDTH, HEIGHT)

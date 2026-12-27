@@ -17,11 +17,9 @@ local Definition = {
             options = function()
                 return Plugins.require('uiStyler').themeNames()
             end,
-            hint = 'Token set the style rules read through $name values. Changing it restyles the UI.',
         },
         stylesFolder = {
             default = '',
-            hint = 'Folder of style files (scene://styles). A file returns { selector = { property = value } }.',
         },
     },
 }

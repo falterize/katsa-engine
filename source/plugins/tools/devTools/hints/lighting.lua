@@ -12,11 +12,15 @@ return {
     },
     PointLight3D = {
         color = 'Colour of the node.',
+        forceUpdate = 'Refresh the shadow map every frame instead of at the distance-based rate '
+            .. '(Lighting > nearUpdateHz / farUpdateHz). For a light that moves with the camera.',
         rainbow = 'Cycles the light colour over time.',
         range = 'Distance at which the light fades out.',
     },
     SpotLight3D = {
         color = 'Colour of the node.',
+        forceUpdate = 'Refresh the shadow map every frame instead of at the distance-based rate '
+            .. '(Lighting > nearUpdateHz / farUpdateHz). For a light that moves with the camera.',
         rainbow = 'Cycles the light colour over time.',
         range = 'Distance at which the light fades out.',
     },

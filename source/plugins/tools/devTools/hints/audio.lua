@@ -6,6 +6,10 @@ return {
             .. 'not working).',
     },
     Sound = {
+        timeScaled = 'Follow the time scale of the game clock and the world: slow motion lowers the '
+            .. 'pitch and a scale of 0 pauses the sound. Off for interface sounds and music.',
+        group = 'SoundGroup the sound plays through, besides the SoundGroup ancestors it has; its '
+            .. 'volume and effects apply.',
         duration = 'Read-only length in seconds.',
         looped = 'Restart at the end.',
         maxDistance = 'Beyond this distance from the camera the node is hidden. 0 means no limit.',

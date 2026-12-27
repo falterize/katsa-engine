@@ -64,6 +64,10 @@ return {
         maxDistance = Common.shared.renderRange,
     },
     Mesh3D = {
+        canQuery = 'Whether pointer picking (clicks in a ViewportFrame, the editor) can hit the mesh. '
+            .. 'Off for helpers such as gizmos and grids.',
+        blend = 'Draw with alpha blending, sorted with the transparent objects (the glTF BLEND alpha mode).',
+        surfaceAppearance = 'Creation only: the properties of a SurfaceAppearance3D child to create with the mesh.',
         alphaCutoff = 'Pixels with alpha below this value are discarded.',
         color = 'Colour of the node.',
         doubleSided = 'Draw both faces of every triangle.',

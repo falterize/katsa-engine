@@ -27,13 +27,13 @@
 
 ## Собственные методы
 
-- `decompositionKey` — source/engine/nodes/physics/3d/collider3D.lua:122
-- `descriptor` — source/engine/nodes/physics/3d/collider3D.lua:128
-- `getPointsFromMesh` — source/engine/nodes/physics/3d/collider3D.lua:221
-- `initialize` — source/engine/nodes/physics/3d/collider3D.lua:65
-- `mount` — source/engine/nodes/physics/3d/collider3D.lua:86
-- `setPoints` — source/engine/nodes/physics/3d/collider3D.lua:232
-- `setPointsFromMesh` — source/engine/nodes/physics/3d/collider3D.lua:247
-- `update` — source/engine/nodes/physics/3d/collider3D.lua:119
-- `warnSize` — source/engine/nodes/physics/3d/collider3D.lua:107
+- `decompositionKey` — source/engine/nodes/physics/3d/collider3D.lua:149
+- `descriptor` — source/engine/nodes/physics/3d/collider3D.lua:155
+- `getPointsFromMesh` — source/engine/nodes/physics/3d/collider3D.lua:248
+- `initialize` — source/engine/nodes/physics/3d/collider3D.lua:92
+- `mount` — source/engine/nodes/physics/3d/collider3D.lua:113
+- `setPoints` — source/engine/nodes/physics/3d/collider3D.lua:259
+- `setPointsFromMesh` — source/engine/nodes/physics/3d/collider3D.lua:274
+- `update` — source/engine/nodes/physics/3d/collider3D.lua:146
+- `warnSize` — source/engine/nodes/physics/3d/collider3D.lua:134
 <!-- generated:end -->

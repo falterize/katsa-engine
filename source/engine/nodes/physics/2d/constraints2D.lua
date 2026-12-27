@@ -1,40 +1,41 @@
 local Node = require('../../core.baseNode')
 local Joints = require('source.engine.physics.2d.joints')
 local Signals = require('../../core.signals')
+local Properties = require('source.engine.nodes.core.properties')
 
 local Constraint2D = Node.define('Constraint2D', 'Node')
 Signals.declare(Constraint2D, { 'broken' })
 Constraint2D.kind = 'Hinge'
-Constraint2D.propertySchema = {
-    attachment0 = { kind = 'node', nodeClass = 'Attachment2D' },
-    attachment1 = { kind = 'node', nodeClass = 'Attachment2D' },
-    status = { readOnly = true },
-    enabled = {},
-    limitsEnabled = {},
-    lowerLimit = {},
-    upperLimit = {},
-    motorEnabled = {},
-    motorSpeed = {},
-    motorForce = { min = 0 },
-    length = { min = 0 },
-    maxLength = { min = 0 },
-    frequency = { min = 0 },
-    dampingRatio = { min = 0, max = 1 },
-    allowCollision = {},
-    breakForce = { min = 0 },
-    breakTorque = { min = 0 },
-    maxForce = { min = 0 },
-    maxTorque = { min = 0 },
-    ratio = {},
-    linearOffset = { kind = 'vector' },
-    angularOffset = {},
-    correctionFactor = { min = 0, max = 1 },
-    joint0 = { kind = 'node', nodeClass = 'Constraint2D' },
-    joint1 = { kind = 'node', nodeClass = 'Constraint2D' },
-    groundAnchor0 = { kind = 'vector' },
-    groundAnchor1 = { kind = 'vector' },
-    target = { kind = 'vector' },
-}
+Properties.define(Constraint2D, {
+    { 'attachment0', type = 'node', kind = 'node', nodeClass = 'Attachment2D' },
+    { 'attachment1', type = 'node', kind = 'node', nodeClass = 'Attachment2D' },
+    { 'status', type = 'string', readOnly = true },
+    { 'enabled', type = 'boolean' },
+    { 'limitsEnabled', type = 'boolean' },
+    { 'lowerLimit', type = 'number' },
+    { 'upperLimit', type = 'number' },
+    { 'motorEnabled', type = 'boolean' },
+    { 'motorSpeed', type = 'number' },
+    { 'motorForce', type = 'number', min = 0 },
+    { 'length', type = 'number', min = 0 },
+    { 'maxLength', type = 'number', min = 0 },
+    { 'frequency', type = 'number', min = 0 },
+    { 'dampingRatio', type = 'number', min = 0, max = 1 },
+    { 'allowCollision', type = 'boolean' },
+    { 'breakForce', type = 'number', min = 0 },
+    { 'breakTorque', type = 'number', min = 0 },
+    { 'maxForce', type = 'number', min = 0 },
+    { 'maxTorque', type = 'number', min = 0 },
+    { 'ratio', type = 'number' },
+    { 'linearOffset', type = 'vector2', kind = 'vector' },
+    { 'angularOffset', type = 'number' },
+    { 'correctionFactor', type = 'number', min = 0, max = 1 },
+    { 'joint0', type = 'node', kind = 'node', nodeClass = 'Constraint2D' },
+    { 'joint1', type = 'node', kind = 'node', nodeClass = 'Constraint2D' },
+    { 'groundAnchor0', type = 'vector2', kind = 'vector' },
+    { 'groundAnchor1', type = 'vector2', kind = 'vector' },
+    { 'target', type = 'vector2', kind = 'vector' },
+})
 
 function Constraint2D.initialize(self)
     self.enabled = self.enabled ~= false

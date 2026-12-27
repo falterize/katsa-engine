@@ -17,24 +17,25 @@ local Animator = require('./animator')
 local Tree = require('../../animation.tree')
 local FromNodes = require('../../animation.tree.fromNodes')
 local Signals = require('../core.signals')
+local Properties = require('source.engine.nodes.core.properties')
 
 local Class = Node.define('AnimationTree', 'Node')
 Signals.declare(Class, { 'stateChanged' })
-Class.propertySchema = {
-    active = {},
-    liveEdit = {},
-    animator = {
-        kind = 'node',
-        nodeClass = 'Animator',
-    },
-    definitionFile = {},
-    state = {
+Properties.define(Class, {
+    { 'active', type = 'boolean' },
+    { 'liveEdit', type = 'boolean' },
+    { 'animator', type = 'node', kind = 'node', nodeClass = 'Animator' },
+    { 'definition', type = 'table' },
+    { 'definitionFile', type = 'string' },
+    {
+        'state',
+        type = 'string',
         readOnly = true,
         get = function(node)
             return node.tree and node.tree:state() or ''
         end,
     },
-}
+})
 
 function Class.initialize(self)
     self.active = self.active ~= false

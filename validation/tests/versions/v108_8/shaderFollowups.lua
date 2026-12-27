@@ -184,8 +184,6 @@ local function depth2D(self)
     local effect = ui:create('Shader2D', {
         name = 'Depth',
         shaderPath = fixtures .. 'depth2D.glsl',
-        position = { 0, 0, 0, 0 },
-        size = { 1, 0, 1, 0 },
     }, ui.content)
     local canvas = katsa.graphics.newCanvas(WIDTH, HEIGHT)
     local frame = 0

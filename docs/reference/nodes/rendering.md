@@ -15,15 +15,15 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | --- | --- | --- | --- | --- |
 | `adornee` | node | — | — | Independent spatial support in this World3D. Parent still owns the node. Removed support hides it until a new reference or explicit None is chosen. |
 | `supportStatus` | string | `Ready` | — | Read-only text telling whether the current hardware can do this. |
-| `brightness` | number | `1` | — | Nonnegative RGB multiplier. 1 preserves content brightness. Does not change alpha, emit light or generate bloom. |
+| `brightness` | number | `1` | 0… | Nonnegative RGB multiplier. 1 preserves content brightness. Does not change alpha, emit light or generate bloom. |
 | `supportSize` | table | `{1, 1, 1}` | — | Local bounding dimensions for non-Mesh3D support (including Attachment3D), default 1 x 1 x 1 world unit before support scale. |
-| `offset` | vector | `{0, 0, 0}` | — | Anchor translation on the support-local X/Y/Z axes, in world units. |
-| `offsetWorldSpace` | vector | `{0, 0, 0}` | — | BillboardUI anchor translation on world X/Y/Z axes, in world units. |
-| `extentsOffset` | vector | `{0, 0, 0}` | — | Panel displacement along camera Right/Up/Forward, in half dimensions of the camera-aligned support bounds. Does not move the anchor. |
-| `extentsOffsetWorldSpace` | vector | `{0, 0, 0}` | — | Panel displacement along world X/Y/Z, in half dimensions of world-aligned support bounds. Does not move the anchor. |
+| `offset` | vector3 | `{0, 0, 0}` | — | Anchor translation on the support-local X/Y/Z axes, in world units. |
+| `offsetWorldSpace` | vector3 | `{0, 0, 0}` | — | BillboardUI anchor translation on world X/Y/Z axes, in world units. |
+| `extentsOffset` | vector3 | `{0, 0, 0}` | — | Panel displacement along camera Right/Up/Forward, in half dimensions of the camera-aligned support bounds. Does not move the anchor. |
+| `extentsOffsetWorldSpace` | vector3 | `{0, 0, 0}` | — | Panel displacement along world X/Y/Z, in half dimensions of world-aligned support bounds. Does not move the anchor. |
 | `screenPosition` | udim2 | `{0, 0, 0, 0}` | — | Position on the screen. |
 | `size` | udim2 | `{0, 240, 0, 120}` | — | Size of the node. UI nodes use a UDim2 (scale and pixels). |
-| `anchorPoint` | vector2 | `{0.5, 0.5}` | — | Point of the node, in 0..1 of its own size, that `position` refers to. |
+| `anchorPoint` | vector2 | `{0.5, 0.5}` | 0…1 | Point of the node, in 0..1 of its own size, that `position` refers to. |
 | `relativeTo` | string | `XY` | `XY`, `XX`, `YY` | Layout space the position and size are measured in. |
 | `positionRelativeTo` | string | — | `XY`, `XX`, `YY` | Overrides the layout space of `position`. |
 | `sizeRelativeTo` | string | — | `XY`, `XX`, `YY` | Overrides the layout space of `size`. |
@@ -32,11 +32,11 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `sizeMode` | string | `Screen` | `Screen`, `World3D` | Whether `size` is in world units or screen pixels. |
 | `debugEnabled` | boolean | `false` | — | Draw debug information. |
 | `onTop` | boolean | `true` | — | Draw above the rest of the scene. |
-| `maxDistance` | number | `500` | — | Beyond this distance from the camera the node is hidden. 0 means no limit. |
+| `maxDistance` | number | `500` | 0… | Beyond this distance from the camera the node is hidden. 0 means no limit. |
 | `interactable` | boolean | `true` | — | Allow mouse/touch input in this branch. False cancels captures without stopping visual material updates or modifier work. |
 | `clip` | boolean | `false` | — | Clip descendant UI to this container rectangle. False allows descendants outside its bounds; ancestor clips still apply. |
 | `clipMode` | string | — | `Inherit`, `Ignore` | Inherit keeps the clips of the ancestors; Ignore drops them (a popup that may leave its containers) but never leaves a ScrollFrame window. The node can still clip its own descendants with clip. |
-| `zIndex` | number | `0` | — | Draw order among siblings; larger draws on top. |
+| `zIndex` | number | `0` | -100000…100000 | Draw order among siblings; larger draws on top. |
 | `doubleSided` | boolean | — | — | Draw both faces of every triangle. |
 | `pixelate` | boolean | — | — | Draw with nearest-neighbour sampling instead of smoothing. |
 
@@ -66,12 +66,12 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `supportSize` | table | `{1, 1, 1}` | — | Local bounding dimensions for non-Mesh3D support (including Attachment3D), default 1 x 1 x 1 world unit before support scale. |
 | `spatialPosition` | table | `{0, 0, 0}` | — | Position in world space. |
 | `size` | udim2 | `{1, 0, 1, 0}` | — | Size of the node. UI nodes use a UDim2 (scale and pixels). |
-| `anchorPoint` | vector2 | `{0.5, 0.5}` | — | Point of the node, in 0..1 of its own size, that `position` refers to. |
+| `anchorPoint` | vector2 | `{0.5, 0.5}` | 0…1 | Point of the node, in 0..1 of its own size, that `position` refers to. |
 | `relativeTo` | string | `XY` | `XY`, `XX`, `YY` | Layout space the position and size are measured in. |
 | `positionRelativeTo` | string | — | `XY`, `XX`, `YY` | Overrides the layout space of `position`. |
 | `sizeRelativeTo` | string | — | `XY`, `XX`, `YY` | Overrides the layout space of `size`. |
 | `face` | string | `Front` | `Front`, `Back`, `Left`, `Right`, `Top`, `Bottom` | Face of the target surface the decal is projected onto. |
-| `surfaceOffset` | number | — | — | Distance from the surface. |
+| `surfaceOffset` | number | — | 0.0001… | Distance from the surface. |
 | `image` | string | `''` | — | Path of the image. |
 | `fitMode` | string | `Stretch` | `Fit`, `Crop`, `Stretch` | How the image is fitted to the node (for example stretch or tile). *Shown when `imageMode` is one of `Decal`, `Atlas`, `XML`.* |
 | `pixelate` | boolean | `false` | — | Draw with nearest-neighbour sampling instead of smoothing. |
@@ -87,7 +87,7 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `lightInfluence` | number | `0` | 0…1 | 0: unlit, the node shows its own colour and ignores lights, shadows, fog and tone mapping. 1: fully lit by the scene. Values in between blend the two. |
 | `receiveShadow` | boolean | — | — | Shadows from other objects darken this node. It only shows when the node is lit (see its light settings). |
 | `maxDistance` | number | `500` | 0… | Render cutoff distance from the camera in world units; 0 disables it. |
-| `zIndex` | number | `0` | — | Draw order among siblings; larger draws on top. |
+| `zIndex` | number | `0` | -100000…100000 | Draw order among siblings; larger draws on top. |
 | `doubleSided` | boolean | `false` | — | Draw both faces of every triangle. |
 | `atlasFrame` | number | `0` | — | Index of the atlas cell shown. *Shown when `imageMode` is one of `Atlas`, `XML`.* |
 | `atlasGrid` | vector2 | `{1, 1}` | — | Columns and rows of the atlas image. *Shown when `imageMode` = `Atlas`.* |
@@ -117,14 +117,17 @@ Base class and inherited properties: [Node3D](spatial.md#node3d) → [Node](core
 | `receiveShadow` | boolean | `true` | — | Shadows from other objects darken this node. It only shows when the node is lit (see its light settings). |
 | `shadowGroup` | string | `Default` | `Default`, `Player`, `SceneCamera` | Layer group that decides which lights this node casts into and receives from. *Shown when the node state allows it.* |
 | `doubleSided` | boolean | `false` | — | Draw both faces of every triangle. |
-| `alphaCutoff` | number | — | — | Pixels with alpha below this value are discarded. |
+| `alphaCutoff` | number | — | 0…1 | Pixels with alpha below this value are discarded. |
 | `onTop` | boolean | — | — | Draw above the rest of the scene. |
-| `zIndex` | number | — | — | Draw order among siblings; larger draws on top. |
+| `canQuery` | boolean | — | — | Whether pointer picking (clicks in a ViewportFrame, the editor) can hit the mesh. Off for helpers such as gizmos and grids. |
+| `zIndex` | number | — | -100000…100000 | Draw order among siblings; larger draws on top. |
 | `shadowBoundsPadding` | number | — | — | Extra space added around the shadow bounds. |
 | `bonePaletteLimit` | number | `32` | 1…32 | Requested bones per draw (1..32). Triangles keep all required joints; smaller palettes may add draws. |
 | `effectiveBonePaletteLimit` | number | `0` | — | Largest palette used; may exceed the request to preserve an indivisible triangle. |
 | `maxBoneInfluences` | number | `8` | 1…8 | Strongest weights retained per vertex (1..8), then normalized. Imported data stays intact. |
 | `skinDrawCount` | number | `0` | — | Draw pieces after applying skin limits. |
+| `blend` | boolean | — | — | Draw with alpha blending, sorted with the transparent objects (the glTF BLEND alpha mode). |
+| `surfaceAppearance` | table | — | — | Creation only: the properties of a SurfaceAppearance3D child to create with the mesh. |
 
 Methods:
 
@@ -152,7 +155,7 @@ Base class and inherited properties: [Folder](core.md#folder) → [Node](core.md
 | `shadowBoundsPadding` | number | `0` | 0… | Extra space added around the shadow bounds. *Shown when `boundsMode` = `Padding`.* |
 | `transparency` | number | `0` | 0…1 | How much of what the shader is given shows through its result (0 = only the shader, 1 = as if it were not there: it does not run). |
 | `uniforms` | table | `{}` | — | Values passed to the shader uniforms by name. |
-| `zIndex` | number | `0` | — | Order among the shaders on the same node; larger runs later. |
+| `zIndex` | number | `0` | -100000…100000 | Order among the shaders on the same node; larger runs later. |
 
 ### SurfaceAppearance3D
 
@@ -199,7 +202,7 @@ Base class and inherited properties: [BillboardUI](rendering.md#billboardui) →
 | Property | Type | Default | Range / options | Description |
 | --- | --- | --- | --- | --- |
 | `face` | string | `Front` | `Front`, `Back`, `Left`, `Right`, `Top`, `Bottom` | Face of the target surface the decal is projected onto. |
-| `surfaceOffset` | number | — | — | Distance from the surface. |
+| `surfaceOffset` | number | — | 0.0001… | Distance from the surface. |
 | `spatialPosition` | table | `{0, 0, 0}` | — | Position in world space. |
 
 Methods:

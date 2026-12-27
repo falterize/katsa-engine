@@ -1,6 +1,13 @@
 local Node = require('../../nodes')
+local Properties = require('source.engine.nodes.core.properties')
 
 local Stroke = Node.define('UIStroke', 'UINode')
+Properties.define(Stroke, {
+    { 'target', type = 'string', options = { 'Border', 'Text' } },
+    { 'color', type = 'color' },
+    { 'transparency', type = 'number', min = 0, max = 1 },
+    { 'thickness', type = 'vector2', min = 0 },
+})
 Stroke.modifier = true
 
 function Stroke.initialize(self)

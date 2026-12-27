@@ -139,7 +139,7 @@ function BillboardUI.new(world, settings)
     settings.resources = world.resources
     settings.bounds = { 0, 0, settings.resolvedCanvasSize[1], settings.resolvedCanvasSize[2] }
     settings.dirty = true
-    local owner = settings.parent or rawget(settings, 'attachment') or world._node
+    local owner = settings.parent or world._node
     rawset(settings, 'parent', nil)
     local node =
         Node.adopt(setmetatable(settings, BillboardUI), settings.className or 'BillboardUI')

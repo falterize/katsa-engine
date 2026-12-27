@@ -33,9 +33,9 @@ world:create('InverseKinematics3D', { type = 'TwoBone', target = hand })
 
 ## Собственные методы
 
-- `drawDebug` — source/plugins/animation/ik/nodes/inverseKinematics3D.lua:263
+- `drawDebug` — source/plugins/animation/ik/nodes/inverseKinematics3D.lua:256
 - `initialize` — source/engine/nodes/core/specialNode.lua:80
-- `process` — source/plugins/animation/ik/nodes/inverseKinematics3D.lua:240
-- `scriptUpdate` — source/plugins/animation/ik/nodes/inverseKinematics3D.lua:234
-- `update` — source/plugins/animation/ik/nodes/inverseKinematics3D.lua:234
+- `process` — source/plugins/animation/ik/nodes/inverseKinematics3D.lua:233
+- `scriptUpdate` — source/plugins/animation/ik/nodes/inverseKinematics3D.lua:227
+- `update` — source/plugins/animation/ik/nodes/inverseKinematics3D.lua:227
 <!-- generated:end -->

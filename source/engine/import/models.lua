@@ -240,13 +240,14 @@ function Models.instantiate(world, model, settings)
             elseif #entries == 1 and not n.isBone then
                 n.instance = mesh(entries[1].part, entries[1].index, parent, n.name, n.localPose)
             else
-                n.instance = world:create(n.isBone and 'Bone3D' or 'Node3D', {
-                    name = n.name,
-                    poseMatrix = n.localPose,
-                    restPosition = n.rest.translation,
-                    restRotation = n.rest.rotation,
-                    restScale = n.rest.scale,
-                }, parent)
+                -- Only a bone keeps its rest pose: it is what skinning and the animator measure from.
+                local properties = { name = n.name, poseMatrix = n.localPose }
+                if n.isBone then
+                    properties.restPosition = n.rest.translation
+                    properties.restRotation = n.rest.rotation
+                    properties.restScale = n.rest.scale
+                end
+                n.instance = world:create(n.isBone and 'Bone3D' or 'Node3D', properties, parent)
                 if n.isBone then
                     -- Bone3D.transform edits this skeleton node (animation/skeleton/boneOffsets).
                     rawset(n.instance, '_skeletonNode', n)

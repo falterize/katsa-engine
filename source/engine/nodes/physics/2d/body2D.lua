@@ -1,6 +1,8 @@
 local Node = require('../../core.baseNode')
 local Spatial = require('../../spatial.node2D')
 local Signals = require('../../core.signals')
+local GroupOptions = require('source.engine.nodes.core.groupOptions')
+local Properties = require('source.engine.nodes.core.properties')
 
 local Body2D = Node.define('Body2D', 'Node2D')
 Signals.declare(Body2D, {
@@ -10,24 +12,42 @@ Signals.declare(Body2D, {
     'triggerEnter',
     'triggerExit',
 })
-Body2D.propertySchema = {
-    bodyType = { options = { 'Static', 'Dynamic', 'Kinematic' } },
-    mass = { min = 0.001 },
-    density = { min = 0 },
-    friction = { min = 0 },
-    restitution = { min = 0 },
-    gravityScale = {},
-    linearDamping = { min = 0 },
-    angularDamping = { min = 0 },
-    autoSleep = {},
-    bullet = {},
-    fixedRotation = {},
-    canCollide = {},
-    canQuery = {},
-    isTrigger = {},
-    collisionGroup = {},
-    enabled = {},
-}
+Properties.define(Body2D, {
+    { 'bodyType', type = 'string', options = { 'Static', 'Dynamic', 'Kinematic' } },
+    {
+        'mass',
+        type = 'number',
+        min = 0.001,
+        visibleWhen = { key = 'bodyType', equals = 'Dynamic' },
+    },
+    { 'density', type = 'number', min = 0, visibleWhen = { key = 'bodyType', equals = 'Dynamic' } },
+    { 'friction', type = 'number', min = 0 },
+    { 'restitution', type = 'number', min = 0 },
+    { 'gravityScale', type = 'number', visibleWhen = { key = 'bodyType', equals = 'Dynamic' } },
+    {
+        'linearDamping',
+        type = 'number',
+        min = 0,
+        visibleWhen = { key = 'bodyType', equals = 'Dynamic' },
+    },
+    {
+        'angularDamping',
+        type = 'number',
+        min = 0,
+        visibleWhen = { key = 'bodyType', equals = 'Dynamic' },
+    },
+    { 'autoSleep', type = 'boolean', visibleWhen = { key = 'bodyType', equals = 'Dynamic' } },
+    { 'bullet', type = 'boolean' },
+    { 'fixedRotation', type = 'boolean' },
+    { 'canCollide', type = 'boolean' },
+    { 'canQuery', type = 'boolean' },
+    { 'isTrigger', type = 'boolean' },
+    { 'collisionGroup', type = 'string', options = GroupOptions.collision },
+    { 'enabled', type = 'boolean' },
+    { 'angularVelocity', type = 'number' },
+    { 'isSleeping', type = 'boolean' },
+    { 'velocity', type = 'vector2' },
+})
 
 -- Live solver state, read and written through `node.physics` (docs/manual/physics/01-bodies-and-colliders.md).
 Body2D.computed = {
@@ -89,7 +109,7 @@ function Body2D.mount(context, properties, parent)
         node._plane.physics,
         'This World2D has no physics: call world2D:createPhysics(settings) before creating Body2D nodes'
     )
-    node._plane.physics:addBody(node, { collider = properties.collider })
+    node._plane.physics:addBody(node, {})
     return node
 end
 

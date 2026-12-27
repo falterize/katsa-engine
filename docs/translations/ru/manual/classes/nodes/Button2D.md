@@ -27,10 +27,10 @@ button.click:connect(function() print('clicked') end)
 
 ## Собственные методы
 
-- `canActivate` — source/engine/nodes/interactions/button2D.lua:45
-- `getTarget` — source/engine/nodes/interactions/button2D.lua:40
-- `initialize` — source/engine/nodes/interactions/button2D.lua:15
-- `mount` — source/engine/nodes/interactions/button2D.lua:21
+- `canActivate` — source/engine/nodes/interactions/button2D.lua:50
+- `getTarget` — source/engine/nodes/interactions/button2D.lua:45
+- `initialize` — source/engine/nodes/interactions/button2D.lua:20
+- `mount` — source/engine/nodes/interactions/button2D.lua:26
 - `pointerCancel` — source/engine/components/interaction/pointerVerbs.lua:42
 - `pointerDown` — source/engine/components/interaction/pointerVerbs.lua:16
 - `pointerUp` — source/engine/components/interaction/pointerVerbs.lua:29

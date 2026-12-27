@@ -3,42 +3,30 @@
 -- of its own (ViewportFrame; the Window node adds its own base size and mode). The geometry is the
 -- one the windows use (katsa/platform/contentScale.lua).
 local Geometry = require('source.katsa.platform.contentScale')
+local ipairs = require('source.engine.math.array').ipairs
+local pairs = require('source.engine.math.array').pairs
 
 local Component = {}
 
-local DESCRIPTORS = {
-    contentAspect = {
-        default = 'Keep',
-        options = Geometry.ASPECTS,
-        hint = 'What happens when the shape of the area differs from the base size: Ignore '
-            .. 'distorts, Keep adds bars, KeepWidth/KeepHeight keep one side and show more of the '
-            .. 'other, Expand grows both.',
-    },
-    contentScaleMode = {
-        default = 'Fractional',
-        options = Geometry.SCALE_MODES,
-        hint = 'Integer rounds the scale down so every pixel is the same size.',
-    },
-    contentFactor = {
-        default = 1,
-        min = 0.1,
-        max = 16,
-        hint = 'Zooms the content: it sees a size divided by this value.',
-    },
+local PROPERTIES = {
+    { 'contentAspect', type = 'string', default = 'Keep', options = Geometry.ASPECTS },
+    { 'contentScaleMode', type = 'string', default = 'Fractional', options = Geometry.SCALE_MODES },
+    { 'contentFactor', type = 'number', default = 1, min = 0.1, max = 16 },
 }
 
--- Fresh descriptors; `overrides[key]` replaces fields (a default, visibleWhen, a hint).
-function Component.descriptors(overrides)
+-- Fresh property entries (nodes/core/properties.lua); `overrides[name]` replaces fields (a
+-- default, visibleWhen).
+function Component.properties(overrides)
     local out = {}
-    for key, descriptor in pairs(DESCRIPTORS) do
+    for index, entry in ipairs(PROPERTIES) do
         local copy = {}
-        for field, value in pairs(descriptor) do
+        for field, value in pairs(entry) do
             copy[field] = value
         end
-        for field, value in pairs(overrides and overrides[key] or {}) do
+        for field, value in pairs(overrides and overrides[entry[1]] or {}) do
             copy[field] = value
         end
-        out[key] = copy
+        out[index] = copy
     end
     return out
 end
@@ -46,9 +34,9 @@ end
 -- Gives a node the default of each property it does not have yet (nodes of a class without
 -- descriptor defaults call this from `initialize`).
 function Component.initialize(node, overrides)
-    for key, descriptor in pairs(Component.descriptors(overrides)) do
-        if node[key] == nil then
-            node[key] = descriptor.default
+    for _, entry in ipairs(Component.properties(overrides)) do
+        if node[entry[1]] == nil then
+            node[entry[1]] = entry.default
         end
     end
 end

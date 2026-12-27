@@ -159,12 +159,12 @@ function Tests:parallel()
         local world = World.new(resources)
         world.physics = Physics.new({ backend = 'jolt', workerThreads = workers })
         local physics = world.physics
-        world:create('Body3D', {
+        local floor = world:create('Body3D', {
             name = 'Floor',
             bodyType = 'Static',
             position = { 0, -10, 0 },
-            size = { 1000, 20, 1000 },
         })
+        world:create('Collider3D', { shape = 'Box', size = { 1000, 20, 1000 } }, floor)
         local bodies = {}
         for index = 1, 144 do
             bodies[index] = world:create('Body3D', {
@@ -174,9 +174,9 @@ function Tests:parallel()
                     10 + math.floor((index - 1) / 12) * 19,
                     0,
                 },
-                size = { 20, 20, 20 },
                 autoSleep = false,
             })
+            world:create('Collider3D', { shape = 'Box', size = { 20, 20, 20 } }, bodies[index])
         end
         for _ = 1, 90 do
             world:updateNodes(1 / 60)
@@ -212,7 +212,8 @@ function Tests:parallel()
             bodies[index]:destroy()
         end
         for index = 1, 72 do
-            world:create('Body3D', { position = { index * 2, 300, 0 }, size = { 10, 10, 10 } })
+            local box = world:create('Body3D', { position = { index * 2, 300, 0 } })
+            world:create('Collider3D', { shape = 'Box', size = { 10, 10, 10 } }, box)
         end
         physics:update(1 / 60)
         self:check(true, 'Native body metadata survives removal and ID reuse: ' .. workers)

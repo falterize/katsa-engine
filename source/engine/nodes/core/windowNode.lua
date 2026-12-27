@@ -71,7 +71,7 @@ Window.runsWhenDisabled = true
 -- Widgets created with a Window as parent go into its UI (see World3D:create).
 Window.hostsWindowUI = true
 
-Window.propertySchema = WindowSchema.propertySchema
+require('./properties').define(Window, WindowSchema.properties)
 Window.computed = WindowSchema.computed
 
 local DEFAULTS = Tables.copyAuthored

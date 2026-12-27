@@ -2,7 +2,7 @@
 
 Base chain: Node3D → Node
 
-## Properties (14)
+## Properties (15)
 
 | key | type | default | min | max | options | visible when | hint |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -18,8 +18,9 @@ Base chain: Node3D → Node
 | fov | number | 83.974424991633 | 1 | 179 |  | projectionMode = 'Perspective' | Vertical field of view in degrees. |
 | near | number | 1 | 0.001 | — |  | projectionMode = 'Perspective' | Perspective near clip distance; must be below far. |
 | far | number | 5000 | 0.002 | — |  |  | Far clip distance; must be above near. |
-| drawDistance | number | 244.94897427832 | — | — |  |  | Largest distance from the camera that is drawn. |
+| drawDistance | number | 244.94897427832 | 1 | — |  |  | Largest distance from the camera that is drawn. |
 | followMode | string | 'Free' | — | — | Free, FirstPerson, ThirdPerson |  | Camera follow style. |
+| pitchLimit | nil | — | 0 | 89 |  | followMode = 'Free' | Largest up or down look angle in degrees for `look` on a Free camera; empty means no limit. |
 
 ## Own methods
 
@@ -28,7 +29,7 @@ Base chain: Node3D → Node
 - `getLookRotation` — source/engine/cameras/camera.lua:252
 - `isOrthographic` — source/engine/cameras/camera.lua:84
 - `look` — source/engine/cameras/camera.lua:265
-- `mount` — source/engine/nodes/spatial/camera3D.lua:5
+- `mount` — source/engine/nodes/spatial/camera3D.lua:60
 - `move` — source/engine/cameras/camera.lua:280
 - `new` — source/engine/cameras/camera.lua:15
 - `pixelsPerUnitAt` — source/engine/cameras/camera.lua:210

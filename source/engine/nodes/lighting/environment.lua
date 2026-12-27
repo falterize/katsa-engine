@@ -2,9 +2,20 @@ local Node = require('../core.baseNode')
 local ParticleSettings = require('../../particles.settings')
 local Debug2DSettings = require('../../physics.2d.debugSettings')
 local Describe = require('../../core.util.describe')
+local Properties = require('source.engine.nodes.core.properties')
 
 local C = Node.define('Environment', 'Node')
-C.propertySchema = { systemLayers = { kind = 'bindings' } }
+-- What only a 3D scene's Environment has.
+local function in3D(node)
+    return node._dimension ~= 2
+end
+
+Properties.define(C, {
+    { 'ambient', type = 'table' },
+    { 'toneMapping', type = 'string', visibleWhen = in3D },
+    { 'exposure', type = 'number', min = 0.001, visibleWhen = in3D },
+    { 'systemLayers', type = 'table', kind = 'bindings', visibleWhen = in3D },
+})
 
 function C.initialize(self)
     self.particles = self.particles or ParticleSettings.create(self._dimension or 3)

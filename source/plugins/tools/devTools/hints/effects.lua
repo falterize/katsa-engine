@@ -5,6 +5,8 @@ local Common = require('./common')
 
 return {
     Beam3D = {
+        rampBindings = 'Creation only: curves along the ribbon 0..1 (width, transparency, color), '
+            .. 'kept by its Ramp child.',
         atlasEnabled = 'Plays the atlas animation.',
         color = 'Colour of the node.',
         fitMode = 'How the image is fitted to the node (for example stretch or tile).',
@@ -27,6 +29,7 @@ return {
         width1 = 'Beam width at attachment1, in world units.',
     },
     ParticleEmitter2D = {
+        lifetimeBindings = 'Creation only: curves over the particle age 0..1 for size, transparency and color, kept by the LifetimeRamp child.',
         acceleration = 'Constant acceleration of particles.',
         angularSpeed = 'Minimum and maximum rotation speed in degrees per second.',
         atlasEnabled = 'Plays the atlas animation.',
@@ -60,6 +63,7 @@ return {
         adornee = 'Optional emission support in the same World2D; ownership follows Parent.',
     },
     ParticleEmitter3D = {
+        lifetimeBindings = 'Creation only: curves over the particle age 0..1 for size, transparency and color, kept by the LifetimeRamp child.',
         acceleration = 'Constant acceleration of particles.',
         angularSpeed = 'Minimum and maximum rotation speed in degrees per second.',
         atlasEnabled = 'Plays the atlas animation.',
@@ -112,6 +116,8 @@ return {
             .. 'vector. Disable to author an independent field.',
     },
     Trail3D = {
+        rampBindings = 'Creation only: curves along the ribbon 0..1 (width, transparency, color), '
+            .. 'kept by its Ramp child.',
         atlasEnabled = 'Plays the atlas animation.',
         color = 'Colour of the node.',
         fitMode = 'How the image is fitted to the node (for example stretch or tile).',

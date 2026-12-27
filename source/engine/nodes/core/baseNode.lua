@@ -14,6 +14,7 @@ local Node = {
 }
 local ClassPolicy = require('./classPolicy')
 local Traceback = require('../../core.util.traceback')
+local Properties = require('source.engine.nodes.core.properties')
 local inheritInitializers = ClassPolicy.initialize
 require('./classDefinition').install(Node)
 
@@ -269,6 +270,14 @@ function Node:attachment(properties)
     return Node.new('Attachment3D', properties or {}, self)
 end
 local BaseNode = Node.define('Node')
+Properties.define(BaseNode, {
+    { 'name', type = 'string' },
+    { 'visible', type = 'boolean' },
+    { 'enabled', type = 'boolean' },
+    { 'replicated', type = 'boolean' },
+    -- Edited through its own Inspector row, which exists only while the node is replicated.
+    { 'replicatedProperties', type = 'table', hidden = true },
+})
 Signals.declare(BaseNode, {
     'started',
     'destroying',

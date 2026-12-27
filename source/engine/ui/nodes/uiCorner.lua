@@ -1,7 +1,11 @@
 local readValue = require('../../math.managedValue').read
 local Node = require('../../nodes')
+local Properties = require('source.engine.nodes.core.properties')
 
 local Class = Node.define('UICorner', 'UINode')
+Properties.define(Class, {
+    { 'radius', type = 'vector2', min = 0 },
+})
 Class.modifier = true
 
 function Class.initialize(self)

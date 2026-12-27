@@ -1,26 +1,25 @@
 -- What Shader2D and Shader3D share. They cannot share a class: a Shader2D is a UI modifier (a
 -- UINode in the interface tree) and a Shader3D a node of the 3D scene, and a class has one parent.
 -- Both take their common properties, defaults and the "does it run" rule from here.
+local ipairs = require('../../math.array').ipairs
+local GroupOptions = require('source.engine.nodes.core.groupOptions')
+
 local ShaderNode = {}
 
--- Schema entries of the common properties; a class adds its own to the returned table.
-function ShaderNode.schema(own)
-    local schema = {
-        shaderPath = {},
-        transparency = {
-            min = 0,
-            max = 1,
-            hint = 'How much of what the shader is given shows through its result: 0 only the '
-                .. 'shader, 1 as if it were not there (it does not run).',
-        },
-        shaderLayer = {},
-        zIndex = { hint = 'Order among the shaders on the same node; larger runs later.' },
-        uniforms = { kind = 'bindings' },
+-- The property list of a shader class (nodes/core/properties.lua): the common properties, then
+-- the class's own `own` entries.
+function ShaderNode.properties(own)
+    local list = {
+        { 'shaderPath', type = 'string' },
+        { 'transparency', type = 'number', min = 0, max = 1 },
+        { 'shaderLayer', type = 'string', options = GroupOptions.shader },
+        { 'zIndex', type = 'number', min = -100000, max = 100000, integer = true },
+        { 'uniforms', type = 'table', kind = 'bindings' },
     }
-    for key, descriptor in pairs(own or {}) do
-        schema[key] = descriptor
+    for _, entry in ipairs(own or {}) do
+        list[#list + 1] = entry
     end
-    return schema
+    return list
 end
 
 -- Defaults of the common properties. `layer` is the shader layer a new node starts in.

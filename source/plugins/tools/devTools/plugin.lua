@@ -8,4 +8,6 @@ return {
     requires = { 'imgui', 'profiler' },
     -- Modules the scene host installs where the runtime's module list says '@plugins'.
     sceneModules = { './editor', './debugMenu', './shadowProbe' },
+    -- Descriptions of the engine's node properties, for the Inspector (plugins/extensions.lua).
+    extensions = { propertyHints = './hints' },
 }

@@ -20,7 +20,7 @@ world:create('Beam3D', { attachment0 = a, attachment1 = b })
 | visible | boolean | true | — | — |  |  | Скрыть этот узел и потомков; скрытые ветви не получают ввод и не участвуют в автоматической длине прокрутки. |
 | enabled | boolean | true | — | — |  |  | Выкл.: узел пропускается покадровым обновлением (update, update3D, update2D). Его дети от этого не отключаются. |
 | replicated | boolean | false | — | — |  |  | Отправляется ли узел клиентам репликацией `katsa.net`. |
-| transparency | number | 0 | — | — |  |  | 0 — непрозрачно, 1 — невидимо. |
+| transparency | number | 0 | 0 | 1 |  |  | 0 — непрозрачно, 1 — невидимо. |
 | layerGroup | nil | — | — | — | Default, Player, SceneCamera |  | Именованная группа видимости, выбираемая из матрицы сцены. Прежняя внутренняя маска: camera.layers и маски теней проверяют общие биты. Не группа физических столкновений. Пример: 1, 2 или 3 (обе). |
 | atlasEnabled | boolean | false | — | — |  | imageMode in Decal/Atlas | Проигрывает анимацию атласа. |
 | attachment0 | nil | — | — | — |  |  | Начало луча: любой Node3D (Attachment3D не обязателен). Кривая выходит вдоль его оси X. |
@@ -48,6 +48,6 @@ world:create('Beam3D', { attachment0 = a, attachment1 = b })
 
 ## Собственные методы
 
-- `initialize` — source/engine/nodes/effects/beam3D.lua:36
-- `mount` — source/engine/nodes/effects/beam3D.lua:43
+- `initialize` — source/engine/nodes/effects/beam3D.lua:78
+- `mount` — source/engine/nodes/effects/beam3D.lua:85
 <!-- generated:end -->

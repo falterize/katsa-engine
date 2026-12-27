@@ -2,12 +2,28 @@ local ipairs = require('../../math.array').ipairs
 local Node = require('../core.baseNode')
 local Routing = require('../../audio.effects.routing')
 local Describe = require('../../core.util.describe')
+local Properties = require('source.engine.nodes.core.properties')
 
 local Sound = Node.define('Sound', 'Node3D')
-Sound.propertySchema = {
-    playing = {},
-    enabled = {},
-}
+Properties.define(Sound, {
+    { 'source', type = 'string' },
+    { 'playing', type = 'boolean' },
+    { 'looped', type = 'boolean' },
+    { 'volume', type = 'number', min = 0, max = 1 },
+    { 'playbackSpeed', type = 'number', min = 0.01, max = 8 },
+    { 'time', type = 'number' },
+    { 'duration', type = 'number' },
+    { 'spatial', type = 'boolean' },
+    { 'stream', type = 'boolean' },
+    { 'minDistance', type = 'number', min = 0 },
+    { 'maxDistance', type = 'number', min = 0 },
+    { 'rolloff', type = 'string', options = { 'Linear', 'LinearSquare', 'Inverse' } },
+    { 'stereoWidth', type = 'number', min = 0 },
+    { 'group', type = 'node', kind = 'node', nodeClass = 'SoundGroup' },
+    { 'timeScaled', type = 'boolean' },
+    { 'status', type = 'string' },
+    { 'enabled', type = 'boolean' },
+})
 
 -- A Sound that a VideoFrame plays through is linked to it (`_link`, set by the video): play, pause,
 -- stop, seek and the time act on the video, which drives the voice through feedStart/feedHold.

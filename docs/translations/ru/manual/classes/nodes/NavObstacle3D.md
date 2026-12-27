@@ -16,7 +16,7 @@
 | replicated | boolean | false | — | — |  |  | Отправляется ли узел клиентам репликацией `katsa.net`. |
 | position | userdata | Vector3(0, 0, 0) | — | — |  |  | Позиция в пространстве родителя (Y вверх). У UI-узлов см. позицию UDim2 раскладки. |
 | rotation | userdata | Vector3(0, 0, 0) | — | — |  |  | Поворот в градусах. |
-| scale | userdata | Vector3(1, 1, 1) | — | — |  |  | Масштаб по каждой оси. |
+| scale | userdata | Vector3(1, 1, 1) | 1e-06 | — |  |  | Масштаб по каждой оси. |
 | inheritScale | nil | — | — | — |  |  | Включить масштаб пространственного родителя в систему координат этого узла и локальный перенос. False отбрасывает масштаб родителя; потомки наследуют получившуюся систему по собственной настройке. У Attachment3D по умолчанию false. |
 | blocking | boolean | true | — | — |  |  | Включить и выключить препятствие, не удаляя узел. |
 | height | number | 0 | 0 | — |  |  | Блокировать только этажи, поверхность которых в пределах этой высоты от узла (0 — каждый этаж). |
@@ -27,6 +27,6 @@
 ## Собственные методы
 
 - `initialize` — source/engine/nodes/core/specialNode.lua:80
-- `scriptUpdate` — source/plugins/world/pathfinding/nodes/navObstacle3D.lua:96
-- `update` — source/plugins/world/pathfinding/nodes/navObstacle3D.lua:96
+- `scriptUpdate` — source/plugins/world/pathfinding/nodes/navObstacle3D.lua:92
+- `update` — source/plugins/world/pathfinding/nodes/navObstacle3D.lua:92
 <!-- generated:end -->

@@ -2,9 +2,9 @@
 
 Every node class of the engine and its bundled plugins, grouped by area. Property tables list the inspector properties of the class (including inherited ones); defaults are the values of a node created with no arguments (— when the engine applies the default elsewhere). `world:create('Class', { property = value }, parent)` creates a node.
 
-Types: `boolean`, `number`, `string`, `color`, `vector`, `table` and `node` (a reference to another node; empty until set). A `—` default means the property has no fixed value: it is unset until authored or computed from the node's state.
+Types: `boolean`, `number`, `string`, `color`, `vector2`, `vector3`, `udim2`, `table` and `node` (a reference to another node; empty until set). A `—` default means the property has no fixed value: it is unset until authored or computed from the node's state.
 
-Property descriptions are the editor hints (`source/engine/editor/hints`) and method descriptions are the comments above the methods; `--test-docs.reference` rewrites them and `--test-v109.reference` checks that the pages match the runtime. When you add or change a node property, change its hint and run both.
+The type and range of a property come from its class declaration (`Properties.define` in the class file), its description from the editor hints of the plugin that owns the class (`source/plugins/tools/devTools/hints` for the engine's), and method descriptions from the comments above the methods; `--test-docs.reference` rewrites them and `--test-v109.reference` checks that the pages match the runtime. When you add or change a node property, declare it in its class, write its hint and run both.
 
 ## [Core nodes](core.md)
 

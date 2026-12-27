@@ -13,7 +13,6 @@ local function fall2D(self, units)
         size = { 2, 2 },
         bodyType = 'Dynamic',
         linearDamping = 0,
-        collider = { shape = 'Box', size = { 2, 2 } },
     })
     for _ = 1, 60 do
         physics:update(1 / 60)

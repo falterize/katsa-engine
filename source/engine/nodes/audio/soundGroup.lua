@@ -1,8 +1,13 @@
 local ipairs = require('../../math.array').ipairs
 local Node = require('../core.baseNode')
 local Describe = require('../../core.util.describe')
+local Properties = require('source.engine.nodes.core.properties')
 
 local Group = Node.define('SoundGroup', 'Node')
+Properties.define(Group, {
+    { 'volume', type = 'number', min = 0, max = 1 },
+    { 'muted', type = 'boolean' },
+})
 
 function Group.initialize(self)
     self.volume = self.volume or 1

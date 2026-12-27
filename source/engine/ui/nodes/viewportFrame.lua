@@ -3,11 +3,19 @@ local ipairs = require('../../math.array').ipairs
 local Node = require('../../nodes')
 local PixelGrid = require('../drawing.pixelGrid')
 local ContentScale = require('../../components.media.contentScale')
+local Properties = require('source.engine.nodes.core.properties')
 
 local Class = Node.define('ViewportFrame', 'Frame')
 Class.interactive = true
-Class.propertySchema = {
-    pixelate = {
+-- canvasSize is the base size of the picture; contentAspect, contentScaleMode and contentFactor
+-- say how it fits the frame. The defaults (ignore, fractional, 1) stretch it over the whole frame.
+local CONTENT = { contentAspect = { default = 'Ignore' } }
+local properties = {
+    { 'canvasSize', type = 'udim2' },
+    { 'autoUpdate', type = 'boolean' },
+    {
+        'pixelate',
+        type = 'boolean',
         get = function(node)
             return require('source.engine.components.media.image').pixelate(
                 node,
@@ -16,13 +24,10 @@ Class.propertySchema = {
         end,
     },
 }
-
--- canvasSize is the base size of the picture; contentAspect, contentScaleMode and contentFactor
--- say how it fits the frame. The defaults (ignore, fractional, 1) stretch it over the whole frame.
-local CONTENT = { contentAspect = { default = 'Ignore' } }
-for key, descriptor in pairs(ContentScale.descriptors(CONTENT)) do
-    Class.propertySchema[key] = descriptor
+for _, entry in ipairs(ContentScale.properties(CONTENT)) do
+    properties[#properties + 1] = entry
 end
+Properties.define(Class, properties)
 
 function Class.initialize(self)
     ContentScale.initialize(self, CONTENT)

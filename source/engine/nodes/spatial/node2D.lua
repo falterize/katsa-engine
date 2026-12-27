@@ -1,14 +1,15 @@
 local Node = require('../core.baseNode')
+local Properties = require('source.engine.nodes.core.properties')
 
 local Node2D = Node.define('Node2D', 'Node')
-Node2D.propertySchema = {
-    position = { kind = 'vector' },
-    rotation = {},
-    size = { kind = 'vector' },
-    scale = { kind = 'vector' },
-    visible = {},
-    transparency = { min = 0, max = 1 },
-}
+Properties.define(Node2D, {
+    { 'position', type = 'vector2', kind = 'vector' },
+    { 'rotation', type = 'number' },
+    { 'size', type = 'vector2', kind = 'vector' },
+    { 'scale', type = 'vector2', kind = 'vector', min = 1e-06 },
+    { 'visible', type = 'boolean' },
+    { 'transparency', type = 'number', min = 0, max = 1 },
+})
 
 function Node2D.initialize(self)
     self.position = self.position or { 0, 0 }

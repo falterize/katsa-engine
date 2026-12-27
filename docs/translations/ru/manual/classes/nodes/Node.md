@@ -28,10 +28,10 @@ child:destroy()
 ## Собственные методы
 
 - `addTag` — source/engine/nodes/core/hierarchy.lua:249
-- `attachment` — source/engine/nodes/core/baseNode.lua:268
+- `attachment` — source/engine/nodes/core/baseNode.lua:269
 - `attributeView` — source/engine/nodes/core/attributes.lua:155
-- `clone` — source/engine/nodes/core/baseNode.lua:239
-- `create` — source/engine/nodes/core/baseNode.lua:246
+- `clone` — source/engine/nodes/core/baseNode.lua:240
+- `create` — source/engine/nodes/core/baseNode.lua:247
 - `destroy` — source/engine/nodes/core/lifecycle.lua:58
 - `find` — source/engine/nodes/core/hierarchy.lua:97
 - `findAll` — source/engine/nodes/core/hierarchy.lua:41
@@ -43,20 +43,20 @@ child:destroy()
 - `getChildren` — source/engine/nodes/core/hierarchy.lua:10
 - `getDescendants` — source/engine/nodes/core/hierarchy.lua:19
 - `getFullName` — source/engine/nodes/core/hierarchy.lua:175
-- `getPropertySignal` — source/engine/nodes/core/baseNode.lua:230
+- `getPropertySignal` — source/engine/nodes/core/baseNode.lua:231
 - `getTags` — source/engine/nodes/core/hierarchy.lua:285
 - `hasTag` — source/engine/nodes/core/hierarchy.lua:280
-- `isA` — source/engine/nodes/core/baseNode.lua:201
+- `isA` — source/engine/nodes/core/baseNode.lua:202
 - `isAttributeReference` — source/engine/nodes/core/attributes.lua:140
 - `isDescendantOf` — source/engine/nodes/core/hierarchy.lua:162
-- `isStored` — source/engine/nodes/core/baseNode.lua:71
+- `isStored` — source/engine/nodes/core/baseNode.lua:72
 - `onDestroy` — source/engine/nodes/core/lifecycle.lua:9
 - `own` — source/engine/nodes/core/lifecycle.lua:41
 - `removeTag` — source/engine/nodes/core/hierarchy.lua:271
 - `setAttribute` — source/engine/nodes/core/attributes.lua:49
 - `setAttributeReference` — source/engine/nodes/core/attributes.lua:81
-- `setParent` — source/engine/nodes/core/baseNode.lua:162
-- `setProcess` — source/engine/nodes/core/baseNode.lua:84
+- `setParent` — source/engine/nodes/core/baseNode.lua:163
+- `setProcess` — source/engine/nodes/core/baseNode.lua:85
 - `trackConnection` — source/engine/nodes/core/lifecycle.lua:24
 - `waitFor` — source/engine/nodes/core/hierarchy.lua:200
 <!-- generated:end -->

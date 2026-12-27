@@ -8,7 +8,11 @@ local function build()
     local world = World.new(Tests.manager.resources:scope())
     world:createPhysics({ backend = 'oimo', gravity = { 0, 0, 0 } })
     Plugins.activate(world, { 'pathfinding' })
-    world:create('Body3D', { bodyType = 'Static', size = { 40, 1, 40 }, position = { 0, -0.5, 0 } })
+    world:create(
+        'Collider3D',
+        { shape = 'Box', size = { 40, 1, 40 } },
+        world:create('Body3D', { bodyType = 'Static', position = { 0, -0.5, 0 } })
+    )
     return world
 end
 
@@ -53,7 +57,11 @@ function Tests.run(tester)
     nav:destroy()
 
     world = build()
-    world:create('Body3D', { bodyType = 'Static', size = { 2, 4, 40 }, position = { 0, 2, 0 } })
+    world:create(
+        'Collider3D',
+        { shape = 'Box', size = { 2, 4, 40 } },
+        world:create('Body3D', { bodyType = 'Static', position = { 0, 2, 0 } })
+    )
     nav = map(world)
     tester:check(nav:findSmoothPath(from, to) == nil, 'a full-width wall leaves no route')
     local node = world:create('NavLink3D', {

@@ -9,4 +9,6 @@ return {
     nodes = {
         ImGuiLayer = './nodes.imGuiLayer',
     },
+    -- Descriptions of the properties, for the editor's Inspector (plugins/extensions.lua).
+    extensions = { propertyHints = './hints' },
 }

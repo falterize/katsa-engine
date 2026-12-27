@@ -176,7 +176,7 @@ function Module.run(self)
     for _, node in ipairs(root:getDescendants()) do
         tip = tip or (node.name == 'Tip' and node)
     end
-    local track = model.animator:load('Wave', { loop = true })
+    local track = model.animator:load('Wave', { looped = true })
     track:play()
     local function bend()
         return tip.poseMatrix[1] -- cosine of the bend around Z: 1 at rest

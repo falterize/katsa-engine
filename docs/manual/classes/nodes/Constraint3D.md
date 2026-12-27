@@ -15,23 +15,23 @@ Base chain: Node
 | visible | nil | — | — | — |  |  | Hide this node and descendants; hidden branches do not receive input or contribute to automatic scroll length. |
 | enabled | boolean | true | — | — |  |  | Off: the joint is released and not simulated (status reads Disabled). |
 | replicated | boolean | false | — | — |  |  | Whether the node is sent to clients by `katsa.net` replication. |
-| allowCollision | nil | — | — | — |  |  | Whether the two connected bodies may still collide with each other. |
 | attachment0 | nil | — | — | — |  |  | First endpoint attachment. |
 | attachment1 | nil | — | — | — |  |  | Second endpoint attachment. |
+| status | string | 'Waiting for attachments' | — | — |  |  | Read-only text describing the current state of the node (for example why it is not working). |
+| lowerLimit | number | -45 | — | — |  |  | Lower limit of the constraint motion (degrees for rotation, units for translation). |
+| upperLimit | number | 45 | — | — |  |  | Upper limit of the constraint motion (degrees for rotation, units for translation). |
+| motorSpeed | number | 0 | — | — |  |  | Target speed of the motor. |
+| motorForce | number | 0 | 0 | — |  |  | Maximum force or torque the motor may apply. |
+| frequency | number | 0 | 0 | — |  |  | Stiffness of a soft constraint in hertz. 0 makes it rigid. |
+| dampingRatio | number | 0.7 | 0 | — |  |  | Damping of a soft constraint, 0 = undamped, 1 = critically damped. |
+| allowCollision | nil | — | — | — |  |  | Whether the two connected bodies may still collide with each other. |
 | breakForce | number | 0 | 0 | — |  |  | Force above which the constraint breaks. 0 never breaks. |
 | breakTorque | number | 0 | 0 | — |  |  | Torque above which the constraint breaks. 0 never breaks. |
-| dampingRatio | number | 0.7 | 0 | — |  |  | Damping of a soft constraint, 0 = undamped, 1 = critically damped. |
-| frequency | number | 0 | 0 | — |  |  | Stiffness of a soft constraint in hertz. 0 makes it rigid. |
-| lowerLimit | number | -45 | — | — |  |  | Lower limit of the constraint motion (degrees for rotation, units for translation). |
-| motorForce | number | 0 | 0 | — |  |  | Maximum force or torque the motor may apply. |
-| motorSpeed | number | 0 | — | — |  |  | Target speed of the motor. |
-| status | string | 'Waiting for attachments' | — | — |  |  | Read-only text describing the current state of the node (for example why it is not working). |
-| upperLimit | number | 45 | — | — |  |  | Upper limit of the constraint motion (degrees for rotation, units for translation). |
 
 ## Own methods
 
-- `initialize` — source/engine/nodes/physics/3d/constraints3D.lua:61
-- `mount` — source/engine/nodes/physics/3d/constraints3D.lua:81
-- `releaseJoint` — source/engine/nodes/physics/3d/constraints3D.lua:104
-- `step` — source/engine/nodes/physics/3d/constraints3D.lua:143
+- `initialize` — source/engine/nodes/physics/3d/constraints3D.lua:62
+- `mount` — source/engine/nodes/physics/3d/constraints3D.lua:82
+- `releaseJoint` — source/engine/nodes/physics/3d/constraints3D.lua:105
+- `step` — source/engine/nodes/physics/3d/constraints3D.lua:144
 <!-- generated:end -->

@@ -24,7 +24,7 @@ local function build()
     local world = World3D.new(resources, settings)
     world:create(
         'DirectionalLight3D',
-        { name = 'Sun', direction = { 0.4, -1, 0.2 }, castShadow = false }
+        { name = 'Sun', rotation = { 65.905, -63.435, 0 }, castShadow = false }
     )
     local camera = world:addCamera({
         position = { 0, 60, -60 },

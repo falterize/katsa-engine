@@ -214,7 +214,7 @@ function PropertyRead.install(Properties)
                     key = key,
                     kind = 'string',
                     value = '<embedded image>',
-                    hint = 'Replace with a project image path; an empty path removes this map.',
+                    hint = Schema.rowHint('embeddedMap'),
                 }
             elseif kind == 'userdata' then
                 result[#result + 1] = {
@@ -255,7 +255,7 @@ function PropertyRead.install(Properties)
                 key = 'replicatedProperties',
                 kind = 'string',
                 value = table.concat(rawget(target, 'replicatedProperties') or {}, ', '),
-                hint = 'Properties the server sends to every client, for example: position, size, color.',
+                hint = Schema.rowHint('replicatedProperties'),
                 readOnly = rawget(target, 'replica') == true,
                 reason = 'Controlled by the server; a client copy cannot change what is replicated.',
             }
@@ -265,7 +265,7 @@ function PropertyRead.install(Properties)
                 key = 'tags',
                 kind = 'string',
                 value = table.concat(target:getTags(), ', '),
-                hint = 'Tags separated by commas (Node:find({ tag = ... })). #shader-<group> binds a Shader3D/Shader2D to the nodes carrying the same tag.',
+                hint = Schema.rowHint('tags'),
             }
         end
         if target._node and target.getAttributeNames then
@@ -276,7 +276,7 @@ function PropertyRead.install(Properties)
                     key = name,
                     attribute = true,
                     container = view,
-                    hint = 'Attribute: a named value stored on this node (Node:setAttribute).',
+                    hint = Schema.rowHint('attribute'),
                 }
                 if target:isAttributeReference(name) then
                     row.kind, row.value = 'node', value
@@ -306,8 +306,7 @@ function PropertyRead.install(Properties)
                 attribute = true,
                 attributeNew = true,
                 container = view,
-                hint = 'name = value adds or changes an attribute (true, false, a number, "1, 2, 3" for a '
-                    .. 'vector, or text); name: node adds an empty node slot; name = (nothing) removes it.',
+                hint = Schema.rowHint('addAttribute'),
             }
         end
         require('source.engine.editor.inspectors.blendShapeRows').append(target, result)

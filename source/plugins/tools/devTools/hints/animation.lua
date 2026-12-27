@@ -12,6 +12,8 @@ return {
             .. 'the bone frame. It bends the skin.',
     },
     AnimationTree = {
+        definition = 'The graph table (see `engine/animation/tree`); used instead of '
+            .. '`definitionFile` when set.',
         definitionFile = 'File that defines the graph.',
         active = 'Drives the Animator when on. Turn off to freeze the blend weights.',
         liveEdit = 'When the graph is built from AnimationGraphNode children, rebuild it as soon '
@@ -70,6 +72,7 @@ return {
         reset = 'Restart the target state when entering it.',
     },
     AnimationTrack = {
+        clip = 'The animation clip this track plays (the animator sets it when it loads the clip).',
         additive = 'Adds the track on top of other tracks.',
         additiveReference = 'Reference pose used by additive tracks.',
         boneMask = 'Bones the track affects. Empty means all.',
@@ -87,6 +90,7 @@ return {
         weight = 'Blend weight of the track.',
     },
     Ramp = {
+        colorStops = 'Creation only: { time, color, transparency } stops the Ramp makes its gradient from.',
         adornee = 'Node whose properties the ramp changes. Empty uses the Parent.',
         goals = 'Property values to reach.',
         mode = 'Static: the ramp only supplies values (a gradient, a lifetime curve). Animated: '
@@ -99,5 +103,8 @@ return {
         target = 'Colour ramp under a UI node: Background drives backgroundColor, Text drives '
             .. 'textColor.',
         transparency = 'Spatial gradient only: 0 is opaque, 1 is invisible.',
+    },
+    Animator = {
+        model = 'The model instance this animator drives.',
     },
 }

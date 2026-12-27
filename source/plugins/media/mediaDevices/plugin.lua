@@ -13,4 +13,6 @@ return {
         Microphone = './nodes.microphone',
         Webcam = './nodes.webcam',
     },
+    -- Descriptions of the properties, for the editor's Inspector (plugins/extensions.lua).
+    extensions = { propertyHints = './hints' },
 }

@@ -33,7 +33,7 @@ function Arrangement.install(UI)
             end
             childClip = c
         end
-        n._radius = n.radius or 0
+        n._radius = 0
         n._rounded = false
         n._backgroundGradient, n._textGradient, n._imageGradient = nil, nil, nil
         for _, child in ipairs(n.children) do

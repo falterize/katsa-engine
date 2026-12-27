@@ -21,10 +21,10 @@ world:create('LODGroup', { distances = { 20, 60 } })
 | visible | boolean | true | — | — |  |  | Скрыть этот узел и потомков; скрытые ветви не получают ввод и не участвуют в автоматической длине прокрутки. |
 | enabled | boolean | true | — | — |  |  | Выкл.: узел пропускается покадровым обновлением (update, update3D, update2D). Его дети от этого не отключаются. |
 | replicated | boolean | false | — | — |  |  | Отправляется ли узел клиентам репликацией `katsa.net`. |
-| transparency | number | 0 | — | — |  |  | 0 — непрозрачно, 1 — невидимо. |
+| transparency | number | 0 | 0 | 1 |  |  | 0 — непрозрачно, 1 — невидимо. |
 | position | userdata | Vector3(0, 0, 0) | — | — |  |  | Позиция в пространстве родителя (Y вверх). У UI-узлов см. позицию UDim2 раскладки. |
 | rotation | userdata | Vector3(0, 0, 0) | — | — |  |  | Поворот в градусах. |
-| scale | userdata | Vector3(1, 1, 1) | — | — |  |  | Масштаб по каждой оси. |
+| scale | userdata | Vector3(1, 1, 1) | 1e-06 | — |  |  | Масштаб по каждой оси. |
 | inheritScale | nil | — | — | — |  |  | Включить масштаб пространственного родителя в систему координат этого узла и локальный перенос. False отбрасывает масштаб родителя; потомки наследуют получившуюся систему по собственной настройке. У Attachment3D по умолчанию false. |
 | layerGroup | nil | — | — | — | Default, Player, SceneCamera |  | Именованная группа видимости, выбираемая из матрицы сцены. Прежняя внутренняя маска: camera.layers и маски теней проверяют общие биты. Не группа физических столкновений. Пример: 1, 2 или 3 (обе). |
 | animationRates | string | '' | — | — |  |  | Частота вычисления поз Animator (в секунду) для каждого уровня, через запятую (например, 60, 30, 10). Пусто — оставляет частоту анимации как есть. |
@@ -45,8 +45,8 @@ world:create('LODGroup', { distances = { 20, 60 } })
 
 ## Собственные методы
 
-- `getLevel` — source/plugins/world/lod/nodes/lodGroup.lua:149
+- `getLevel` — source/plugins/world/lod/nodes/lodGroup.lua:131
 - `initialize` — source/engine/nodes/core/specialNode.lua:80
-- `scriptUpdate` — source/plugins/world/lod/nodes/lodGroup.lua:390
-- `update` — source/plugins/world/lod/nodes/lodGroup.lua:390
+- `scriptUpdate` — source/plugins/world/lod/nodes/lodGroup.lua:372
+- `update` — source/plugins/world/lod/nodes/lodGroup.lua:372
 <!-- generated:end -->

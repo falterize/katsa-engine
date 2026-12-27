@@ -11,7 +11,8 @@ function Module.run(self)
     local resources = self.manager.resources:scope()
     local world = World.new(resources)
     world:createPhysics({ backend = 'oimo', gravity = { 0, 0, 0 } })
-    local box = world:create('Body3D', { position = { 0, 10, 0 }, size = { 2, 2, 2 } })
+    local box = world:create('Body3D', { position = { 0, 10, 0 } })
+    world:create('Collider3D', { shape = 'Box', size = { 2, 2, 2 } }, box)
     local body = box.physics
     self:check(
         body and body.node == box and body.space == world.physics and body.raw ~= nil,
@@ -40,9 +41,13 @@ function Module.run(self)
     self:check(body:getVelocity(reused) == reused, 'getVelocity(out) fills the provided table')
     local floor = world:create('Body3D', {
         position = { 20, 10, 0 },
-        size = { 2, 2, 2 },
         bodyType = 'Static',
     })
+    world:create('Collider3D', { shape = 'Box', size = { 2, 2, 2 } }, floor)
+    -- The body reads its Collider3D children on the next update; a step puts the shape in the
+    -- broad phase the ray tests.
+    world:updateNodes(1 / 60)
+    world.physics:update(1 / 60)
     local hit = world.physics:raycast({ 10, 10, 0 }, { 30, 10, 0 })
     self:check(
         hit and hit.node == floor and hit.node == floor,

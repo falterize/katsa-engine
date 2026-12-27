@@ -1,6 +1,8 @@
 local ipairs = require('../../math.array').ipairs
 local Node = require('../../nodes')
 local Signals = require('../../nodes.core.signals')
+local GroupOptions = require('source.engine.nodes.core.groupOptions')
+local Properties = require('source.engine.nodes.core.properties')
 
 -- Base of every UI node: layout (position, size, anchor), `enabled` and `layerGroup`. What is drawn
 -- (`visible`, background, `interactable`) belongs to Frame. Modifiers (UICorner, UIStroke,
@@ -16,7 +18,17 @@ Signals.declare(UINode, {
     'leave',
     'hover',
 })
-UINode.propertySchema = { layerGroup = {} }
+Properties.define(UINode, {
+    { 'position', type = 'udim2' },
+    { 'size', type = 'udim2' },
+    { 'anchorPoint', type = 'vector2', min = 0, max = 1 },
+    { 'relativeTo', type = 'string', options = { 'XY', 'XX', 'YY' } },
+    { 'positionRelativeTo', type = 'string', options = { 'XY', 'XX', 'YY' } },
+    { 'sizeRelativeTo', type = 'string', options = { 'XY', 'XX', 'YY' } },
+    { 'zIndex', type = 'number', min = -100000, max = 100000, integer = true },
+    { 'layoutStatus', type = 'string' },
+    { 'layerGroup', type = 'string', options = GroupOptions.layer },
+})
 
 function UINode.initialize(self)
     if not self._class.modifier then

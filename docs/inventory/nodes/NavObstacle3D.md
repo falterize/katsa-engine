@@ -11,7 +11,7 @@ Base chain: Node3D → Node
 | replicated | boolean | false | — | — |  |  | Whether the node is sent to clients by `katsa.net` replication. |
 | position | userdata | Vector3(0, 0, 0) | — | — |  |  | Position in the parent space (Y up). For UI nodes see the UDim2 position of the layout. |
 | rotation | userdata | Vector3(0, 0, 0) | — | — |  |  | Rotation in degrees. |
-| scale | userdata | Vector3(1, 1, 1) | — | — |  |  | Scale along each axis. |
+| scale | userdata | Vector3(1, 1, 1) | 1e-06 | — |  |  | Scale along each axis. |
 | inheritScale | nil | — | — | — |  |  | Include spatial parent scale in this node frame and local translation. False strips parent scale; descendants inherit the resulting frame according to their own setting. Attachment3D defaults false. |
 | blocking | boolean | true | — | — |  |  | Turn the obstacle on and off without removing the node. |
 | height | number | 0 | 0 | — |  |  | Only block floors whose surface is within this height of the node (0 = every floor). |
@@ -22,5 +22,5 @@ Base chain: Node3D → Node
 ## Own methods
 
 - `initialize` — source/engine/nodes/core/specialNode.lua:80
-- `scriptUpdate` — source/plugins/world/pathfinding/nodes/navObstacle3D.lua:96
-- `update` — source/plugins/world/pathfinding/nodes/navObstacle3D.lua:96
+- `scriptUpdate` — source/plugins/world/pathfinding/nodes/navObstacle3D.lua:92
+- `update` — source/plugins/world/pathfinding/nodes/navObstacle3D.lua:92

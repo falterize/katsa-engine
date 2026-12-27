@@ -11,24 +11,19 @@
 -- Only the selected components are written; the others keep the target's own values. It runs
 -- after the other processed nodes (lateUpdate), so it never lags behind bodies or animators.
 local Node = require('../core.baseNode')
+local Properties = require('source.engine.nodes.core.properties')
 
 local Class = Node.define('RemoteTransform3D', 'Node3D')
 Class.lateUpdate = true
-Class.propertySchema = {
-    source = {
-        kind = 'node',
-        nodeClass = 'Node3D',
-    },
-    target = {
-        kind = 'node',
-        nodeClass = 'Node3D',
-    },
-    enabled = { default = true },
-    useGlobal = { default = true },
-    updatePosition = { default = true },
-    updateRotation = { default = true },
-    updateScale = { default = true },
-}
+Properties.define(Class, {
+    { 'source', type = 'node', kind = 'node', nodeClass = 'Node3D' },
+    { 'target', type = 'node', kind = 'node', nodeClass = 'Node3D' },
+    { 'enabled', type = 'boolean', default = true },
+    { 'useGlobal', type = 'boolean', default = true },
+    { 'updatePosition', type = 'boolean', default = true },
+    { 'updateRotation', type = 'boolean', default = true },
+    { 'updateScale', type = 'boolean', default = true },
+})
 
 -- Components of a transform table, in the order they are copied.
 local COMPONENTS = {

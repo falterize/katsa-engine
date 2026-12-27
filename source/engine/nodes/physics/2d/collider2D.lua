@@ -1,25 +1,33 @@
 local Node = require('../../core.baseNode')
 local Spatial = require('../../spatial.node2D')
 local Describe = require('../../../core.util.describe')
+local Properties = require('source.engine.nodes.core.properties')
 
 local Collider2D = Node.define('Collider2D', 'Node2D')
-Collider2D.propertySchema = {
-    image = {},
-    collisionLevel = { options = { 'Simple', 'Convex', 'Detailed' } },
-    imageResolution = { min = 1, max = 2048, integer = true },
-    alphaThreshold = { min = 0, max = 1 },
-    maxFixtures = { min = 1, max = 16384, integer = true },
-    points = {},
-    vertices = {},
-    shape = { options = { 'Box', 'Circle', 'Polygon', 'Image', 'Edge', 'Chain' } },
-    radius = { min = 0.001 },
-    loop = {},
-    density = { min = 0 },
-    friction = { min = 0 },
-    restitution = { min = 0 },
-    isTrigger = {},
-    enabled = {},
-}
+Properties.define(Collider2D, {
+    -- A collider draws nothing of its own.
+    { 'visible', hidden = true },
+    { 'transparency', hidden = true },
+    { 'image', type = 'string' },
+    { 'collisionLevel', type = 'string', options = { 'Simple', 'Convex', 'Detailed' } },
+    { 'imageResolution', type = 'number', min = 1, max = 2048, integer = true },
+    { 'alphaThreshold', type = 'number', min = 0, max = 1 },
+    { 'maxFixtures', type = 'number', min = 1, max = 16384, integer = true },
+    { 'points', type = 'table' },
+    { 'vertices', type = 'table' },
+    {
+        'shape',
+        type = 'string',
+        options = { 'Box', 'Circle', 'Polygon', 'Image', 'Edge', 'Chain' },
+    },
+    { 'radius', type = 'number', min = 0.001 },
+    { 'loop', type = 'boolean' },
+    { 'density', type = 'number', min = 0 },
+    { 'friction', type = 'number', min = 0 },
+    { 'restitution', type = 'number', min = 0 },
+    { 'isTrigger', type = 'boolean' },
+    { 'enabled', type = 'boolean' },
+})
 
 function Collider2D.initialize(self)
     self.shape = self.shape or 'Box'

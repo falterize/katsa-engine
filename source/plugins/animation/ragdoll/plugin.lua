@@ -9,4 +9,6 @@ return {
     demoScene = 'stareShooter',
     -- Enabled per scene with `plugins = { ragdoll = true }`: adds the Ragdoll3D node.
     nodes = { Ragdoll3D = './nodes.ragdoll3D' },
+    -- Descriptions of the properties, for the editor's Inspector (plugins/extensions.lua).
+    extensions = { propertyHints = './hints' },
 }

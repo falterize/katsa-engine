@@ -46,15 +46,20 @@ function Tests:environment(options)
     local world = World.new(resources)
     local ui = world:create('World2D', { width = 1280, height = 720 })
     local physics = ui:createPhysics(options or { gravity = { 0, 0 } })
+    -- A body is a 20 x 20 box unless a shape description is given: it becomes the body's own
+    -- shape (`physics:setCollider`), which Collider2D children replace while they exist.
     local function body(x, y, kind, collider)
-        return ui:create('Body2D', {
+        local node = ui:create('Body2D', {
             position = { x, y },
             size = { 20, 20 },
             bodyType = kind or 'Dynamic',
             linearDamping = 0,
             angularDamping = 0,
-            collider = collider or { shape = 'Box', size = { 20, 20 } },
         })
+        if collider then
+            node.physics:setCollider(collider)
+        end
+        return node
     end
     local function release()
         world:release()
@@ -236,7 +241,9 @@ function Tests:collidersAndQueries()
             },
         },
     }) do
-        local item = body(300, 300, 'Static', shape)
+        -- The physics body takes any shape description; Collider2D nodes use the same builder.
+        local item = body(300, 300, 'Static')
+        item.physics:setCollider(shape)
         self:check(#item.physics.fixtures > 0, shape.shape .. ' collider builds native fixtures')
     end
     local original = box.physics.fixtures[1]
@@ -447,7 +454,7 @@ function Tests:cameraAndMixed()
         'Solver world pose converts back to local hierarchy coordinates'
     )
     world:createPhysics({ backend = 'oimo', gravity = { 0, 0, 0 } })
-    local spatial = world:create('Body3D', { position = { 0, 10, 0 }, size = { 1, 1, 1 } })
+    local spatial = world:create('Body3D', { position = { 0, 10, 0 } })
     spatial.physics:setVelocity({ 1, 0, 0 })
     target.physics:setVelocity({ 10, 0 })
     for _ = 1, 60 do

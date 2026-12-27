@@ -27,6 +27,8 @@ Base class and inherited properties: [Node](core.md#node).
 | `workers` | number | `1` | 1…64 | Worker threads running the script. Requests go to the least busy one. |
 | `autoStart` | boolean | `true` | — | Start the workers when the node is created. |
 | `messagesPerFrame` | number | `64` | 1…4096 | Largest number of results delivered per worker per frame. |
+| `args` | table | — | — | Plain table every worker gets as Actor.args. |
+| `modules` | table | — | — | Modules the worker script may require: module name = file path. They are read when the actor starts, so archives work. |
 
 Methods:
 
@@ -58,6 +60,7 @@ Base class of everything in the tree: a name, a parent, ordered children, signal
 | `visible` | boolean | — | — | Hide this node and descendants; hidden branches do not receive input or contribute to automatic scroll length. |
 | `enabled` | boolean | — | — | Off: the node is skipped by the per-frame update (update, update3D, update2D). Its children are not disabled by it. |
 | `replicated` | boolean | `false` | — | Whether the node is sent to clients by `katsa.net` replication. |
+| `replicatedProperties` | table | — | — | Names of the properties that follow the server on a replicated node. |
 
 Methods:
 
@@ -179,6 +182,8 @@ Base class and inherited properties: [Node](core.md#node).
 | `layerGroup` | string | `Default` | `Default`, `Player`, `SceneCamera` | Named visibility group chosen from the scene matrix. Legacy internal mask: camera.layers and shadow masks test shared bits. Not a physics collision group. Example: 1, 2 or 3 (both). |
 | `timeScale` | number | `1` | 0…100 | Speed of this world clock, 1 is real time, 0 pauses (range 0..100). |
 | `transparency` | number | `0` | 0…1 | 0 is opaque, 1 is invisible. |
+| `width` | number | `640` | 1… | Creation only: width of the 2D plane in units until its window or view sizes it. |
+| `height` | number | `360` | 1… | Creation only: height of the 2D plane in units until its window or view sizes it. |
 
 Methods:
 

@@ -5,8 +5,19 @@ local Affine = require('../../math.affine')
 local Validate = require('../../core.util.validate')
 local bodyOf = require('../../physics.bodyOf')
 local Describe = require('../../core.util.describe')
+local GroupOptions = require('source.engine.nodes.core.groupOptions')
+local Properties = require('source.engine.nodes.core.properties')
 
 local Node3D = Node.define('Node3D', 'Node')
+Properties.define(Node3D, {
+    { 'transparency', type = 'number', min = 0, max = 1 },
+    { 'position', type = 'vector3' },
+    { 'rotation', type = 'vector3' },
+    { 'scale', type = 'vector3', min = 1e-06 },
+    { 'inheritScale', type = 'boolean' },
+    { 'layerGroup', type = 'string', options = GroupOptions.layer },
+    { 'poseMatrix', type = 'table', hidden = true },
+})
 
 local UNIT, ZERO = { 1, 1, 1 }, { 0, 0, 0 }
 
@@ -16,8 +27,7 @@ function Node3D.initialize(self)
         self.transparency = self.transparency or 0
     end
     if not omitted.shadowGroup then
-        self.shadowGroup = self.shadowGroup
-            or (self.shadowLayers == 1 and 'SceneCamera' or 'Default')
+        self.shadowGroup = self.shadowGroup or 'Default'
     end
     if not omitted.position then
         self.position = self.position or { 0, 0, 0 }

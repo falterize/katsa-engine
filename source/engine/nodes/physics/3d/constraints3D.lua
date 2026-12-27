@@ -9,6 +9,7 @@ local Inputs = require('source.engine.physics.3d.constraints.inputs')
 local Settings = require('source.engine.physics.3d.constraints.settings')
 local Distance = require('source.engine.physics.3d.constraints.distance')
 local Signals = require('../../core.signals')
+local Properties = require('source.engine.nodes.core.properties')
 
 local settingFields = {
     'lowerLimit',
@@ -24,28 +25,28 @@ local settingFields = {
 local C = Node.define('Constraint3D', 'Node')
 Signals.declare(C, { 'broken' })
 C.kind = 'Spherical'
-C.propertySchema = {
-    attachment0 = { kind = 'node' },
-    attachment1 = { kind = 'node' },
-    status = { readOnly = true },
-    enabled = {},
-    length = { min = 0 },
-    stiffness = { min = 0 },
-    damping = { min = 0 },
-    lowerLimit = {},
-    upperLimit = {},
-    motorSpeed = {},
-    motorForce = { min = 0 },
-    frequency = { min = 0 },
-    dampingRatio = { min = 0 },
-    allowCollision = {},
-    breakForce = { min = 0 },
-    breakTorque = { min = 0 },
-    translationLower = {},
-    translationUpper = {},
-    rotationLower = {},
-    rotationUpper = {},
-}
+Properties.define(C, {
+    { 'attachment0', type = 'node', kind = 'node' },
+    { 'attachment1', type = 'node', kind = 'node' },
+    { 'status', type = 'string', readOnly = true },
+    { 'enabled', type = 'boolean' },
+    { 'length', type = 'number', min = 0 },
+    { 'stiffness', type = 'number', min = 0 },
+    { 'damping', type = 'number', min = 0 },
+    { 'lowerLimit', type = 'number' },
+    { 'upperLimit', type = 'number' },
+    { 'motorSpeed', type = 'number' },
+    { 'motorForce', type = 'number', min = 0 },
+    { 'frequency', type = 'number', min = 0 },
+    { 'dampingRatio', type = 'number', min = 0 },
+    { 'allowCollision', type = 'boolean' },
+    { 'breakForce', type = 'number', min = 0 },
+    { 'breakTorque', type = 'number', min = 0 },
+    { 'translationLower', type = 'table' },
+    { 'translationUpper', type = 'table' },
+    { 'rotationLower', type = 'table' },
+    { 'rotationUpper', type = 'table' },
+})
 for _, key in ipairs({ 'length', 'stiffness', 'damping' }) do
     C.propertySchema[key].visibleWhen = function(node)
         return key == 'length' and (node.kind == 'Rope' or node.kind == 'Spring')

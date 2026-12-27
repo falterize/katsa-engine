@@ -12,20 +12,20 @@ Base chain: Node
 | replicated | boolean | false | — | — |  |  | Whether the node is sent to clients by `katsa.net` replication. |
 | position | userdata | Vector2(0, 0) | — | — |  |  | Position in the parent space (Y up). For UI nodes see the UDim2 position of the layout. |
 | rotation | number | 0 | — | — |  |  | Rotation in degrees. |
-| scale | userdata | Vector2(1, 1) | — | — |  |  | Scale along each axis. |
 | size | userdata | Vector2(32, 32) | — | — |  |  | Size of the node. UI nodes use a UDim2 (scale and pixels). |
+| scale | userdata | Vector2(1, 1) | 1e-06 | — |  |  | Scale along each axis. |
 | transparency | number | 0 | 0 | 1 |  |  | 0 is opaque, 1 is invisible. |
 
 ## Own methods
 
-- `getRenderWorldPose` — source/engine/nodes/spatial/node2D.lua:83
-- `getWorldPose` — source/engine/nodes/spatial/node2D.lua:75
-- `getWorldTransform` — source/engine/nodes/spatial/node2D.lua:44
-- `initialize` — source/engine/nodes/spatial/node2D.lua:13
-- `isVisible` — source/engine/nodes/spatial/node2D.lua:142
-- `mount` — source/engine/nodes/spatial/node2D.lua:30
-- `pointToLocalSpace` — source/engine/nodes/spatial/node2D.lua:114
-- `pointToWorldSpace` — source/engine/nodes/spatial/node2D.lua:106
-- `setWorldPose` — source/engine/nodes/spatial/node2D.lua:90
-- `vectorToLocalSpace` — source/engine/nodes/spatial/node2D.lua:131
-- `vectorToWorldSpace` — source/engine/nodes/spatial/node2D.lua:123
+- `getRenderWorldPose` — source/engine/nodes/spatial/node2D.lua:84
+- `getWorldPose` — source/engine/nodes/spatial/node2D.lua:76
+- `getWorldTransform` — source/engine/nodes/spatial/node2D.lua:45
+- `initialize` — source/engine/nodes/spatial/node2D.lua:14
+- `isVisible` — source/engine/nodes/spatial/node2D.lua:143
+- `mount` — source/engine/nodes/spatial/node2D.lua:31
+- `pointToLocalSpace` — source/engine/nodes/spatial/node2D.lua:115
+- `pointToWorldSpace` — source/engine/nodes/spatial/node2D.lua:107
+- `setWorldPose` — source/engine/nodes/spatial/node2D.lua:91
+- `vectorToLocalSpace` — source/engine/nodes/spatial/node2D.lua:132
+- `vectorToWorldSpace` — source/engine/nodes/spatial/node2D.lua:124

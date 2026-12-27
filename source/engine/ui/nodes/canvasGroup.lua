@@ -1,6 +1,11 @@
 local Node = require('../../nodes')
+local Properties = require('source.engine.nodes.core.properties')
 
 local CanvasGroup = Node.define('CanvasGroup', 'Frame')
+Properties.define(CanvasGroup, {
+    { 'transparency', type = 'number', min = 0, max = 1 },
+    { 'groupColor', type = 'table' },
+})
 -- Layout reads this: the group's own rectangle is a hard limit for ignoring descendants.
 CanvasGroup.canvasGroup = true
 

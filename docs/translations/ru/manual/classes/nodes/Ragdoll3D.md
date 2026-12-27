@@ -28,9 +28,9 @@
 
 ## Собственные методы
 
-- `getBody` — source/plugins/animation/ragdoll/nodes/ragdoll3D.lua:122
+- `getBody` — source/plugins/animation/ragdoll/nodes/ragdoll3D.lua:114
 - `initialize` — source/engine/nodes/core/specialNode.lua:80
-- `process` — source/plugins/animation/ragdoll/nodes/ragdoll3D.lua:114
-- `scriptUpdate` — source/plugins/animation/ragdoll/nodes/ragdoll3D.lua:101
-- `update` — source/plugins/animation/ragdoll/nodes/ragdoll3D.lua:101
+- `process` — source/plugins/animation/ragdoll/nodes/ragdoll3D.lua:106
+- `scriptUpdate` — source/plugins/animation/ragdoll/nodes/ragdoll3D.lua:93
+- `update` — source/plugins/animation/ragdoll/nodes/ragdoll3D.lua:93
 <!-- generated:end -->

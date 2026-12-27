@@ -17,4 +17,6 @@ return {
         Medium = { lodBias = 1.2 },
         High = { lodBias = 1 },
     },
+    -- Descriptions of the properties, for the editor's Inspector (plugins/extensions.lua).
+    extensions = { propertyHints = './hints' },
 }

@@ -31,12 +31,27 @@
 world:registerNodeType('Spinner3D', {
     base = 'Node3D',
     properties = {
-        speed = { default = 90, min = -720, max = 720, hint = 'Degrees per second.' },
+        speed = { type = 'number', default = 90, min = -720, max = 720 },
     },
     initialize = function(self) end,
     update = function(self, dt) self.rotationY = self.rotationY + self.speed * dt end,
 })
 ```
+
+Класс движка объявляет свои свойства в собственном файле, в порядке инспектора: имя, тип, пределы, варианты и условие показа строки. Этот список — единственный источник: `create` принимает ровно эти имена, инспектор их показывает, `clone` копирует, а столбцы Type и Range справочника узлов строятся из него.
+
+```lua
+-- fragment
+local Properties = require('source.engine.nodes.core.properties')
+local Spinner = Node.define('Spinner3D', 'Node3D')
+Properties.define(Spinner, {
+    { 'speed', type = 'number', min = -720, max = 720 },
+    { 'mode', type = 'string', options = { 'Constant', 'Eased' } },
+    { 'easing', type = 'number', min = 0, max = 1, visibleWhen = { key = 'mode', equals = 'Eased' } },
+})
+```
+
+Описание свойства пишется в `source/plugins/tools/devTools/hints/` (описания — текст редактора, а не код движка); после этого запустите `--test-docs.reference`, чтобы обновить справочник.
 
 Хуки жизненного цикла: `initialize`, `mount`, `start`, `update` и `onDestroy`; классы с `lateUpdate = true` выполняются вторым проходом после остальных. Сигнал не должен совпадать по имени с методом или полем состояния. У каждого метода узла должна быть описательная строка-комментарий над ним: страницы справочника генерируются из неё, и тест это проверяет.
 

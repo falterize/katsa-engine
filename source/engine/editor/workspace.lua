@@ -133,10 +133,10 @@ function Workspace.new(scene)
         fontSize = 16,
         align = 'Left',
         backgroundColor = buttonColor,
-        onTextChanged = function(node)
-            self.buffer = node.text
-        end,
     }, self.panel)
+    self.entry.textChanged:connect(function(node)
+        self.buffer = node.text
+    end)
     self.entry.press:connect(function()
         self:showKeyboard()
     end)

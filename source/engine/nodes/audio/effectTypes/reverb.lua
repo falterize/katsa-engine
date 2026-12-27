@@ -9,4 +9,11 @@ return {
         density = 1,
         diffusion = 1,
     },
+    -- Own properties of the class, in Inspector order (nodes/core/properties.lua).
+    properties = {
+        { 'gain', type = 'number' },
+        { 'density', type = 'number', min = 0 },
+        { 'diffusion', type = 'number' },
+        { 'decayTime', type = 'number' },
+    },
 }

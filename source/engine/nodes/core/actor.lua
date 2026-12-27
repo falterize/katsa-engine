@@ -12,22 +12,17 @@
 -- handles for big buffers). Results are delivered on the main thread while the node updates.
 local Node = require('./baseNode')
 local Pool = require('source.engine.core.resources.pool')
+local Properties = require('source.engine.nodes.core.properties')
 
 local Actor = Node.define('Actor', 'Node')
-Actor.propertySchema = {
-    script = {},
-    workers = {
-        default = 1,
-        min = 1,
-        max = 64,
-    },
-    autoStart = { default = true },
-    messagesPerFrame = {
-        default = 64,
-        min = 1,
-        max = 4096,
-    },
-}
+Properties.define(Actor, {
+    { 'script', type = 'string' },
+    { 'workers', type = 'number', default = 1, min = 1, max = 64 },
+    { 'autoStart', type = 'boolean', default = true },
+    { 'messagesPerFrame', type = 'number', default = 64, min = 1, max = 4096 },
+    { 'args', type = 'table' },
+    { 'modules', type = 'table', kind = 'bindings' },
+})
 
 -- `scene://`, `shared://` and plain paths: the world's resource scope resolves them, so a scene
 -- script folder inside an archive works like any other asset (scene:// maps to the scene's assets).

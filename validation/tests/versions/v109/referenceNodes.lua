@@ -1,7 +1,8 @@
 -- docs/reference/nodes describes every node class: its properties with their ranges. The pages
--- are read back and compared with the registered classes, plugin classes included.
-local Fields = require('source.engine.editor.inspectors.schemaFields')
-local Policy = require('source.engine.nodes.core.classPolicy')
+-- are read back and compared with the registered classes, plugin classes included. The class
+-- declarations (nodes/core/properties.lua) are the source of each row's type, range and options;
+-- the plugins' propertyHints of its description. The default column is written by hand.
+local Properties = require('source.engine.nodes.core.properties')
 
 local ReferenceNodes = {}
 
@@ -42,16 +43,6 @@ function ReferenceNodes.parse()
     return classes
 end
 
-local function descriptorOf(class, key)
-    while class do
-        local descriptor = (rawget(class, 'propertySchema') or {})[key]
-        if descriptor then
-            return descriptor
-        end
-        class = class.base
-    end
-end
-
 -- Problems as text lines. `lookup(name)` returns the class table of a registered class.
 function ReferenceNodes.compare(lookup)
     local problems = {}
@@ -64,22 +55,16 @@ function ReferenceNodes.compare(lookup)
         else
             -- A class lists its own properties; the inherited ones are on its base class pages.
             local inherited, code = {}, {}
-            local level, own = class, true
+            local level = class
             while level do
                 local page = parsed[level.name]
                 for key in pairs(page and page.properties or {}) do
                     inherited[key] = true
                 end
-                for _, key in ipairs(Fields.groups[level.name] or {}) do
-                    code[key] = true
-                end
-                for key in pairs(rawget(level, 'propertySchema') or {}) do
-                    code[key] = true
-                end
-                level, own = level.base, false
+                level = level.base
             end
-            for key in pairs(Policy.omitted(class)) do
-                code[key] = nil
+            for _, key in ipairs(Properties.list(class)) do
+                code[key] = true
             end
             for _, key in ipairs(sortedKeys(code)) do
                 if not inherited[key] then
@@ -89,14 +74,6 @@ function ReferenceNodes.compare(lookup)
             for _, key in ipairs(sortedKeys(documented.properties)) do
                 if not code[key] then
                     problems[#problems + 1] = name .. '.' .. key .. ': documented, not in code'
-                end
-                local low, high = documented.ranges[key]:match('^(%-?[%d%.]+)…(%-?[%d%.]+)$')
-                local descriptor = low and descriptorOf(class, key)
-                if
-                    descriptor
-                    and (descriptor.min ~= tonumber(low) or descriptor.max ~= tonumber(high))
-                then
-                    problems[#problems + 1] = name .. '.' .. key .. ': range differs from the code'
                 end
             end
         end
@@ -141,10 +118,34 @@ function ReferenceNodes.syncMethods(lookup, write)
     return problems
 end
 
--- The Description column comes from the editor hints, the single source of property text. Returns
--- the rows whose text differs; with `write` the pages are rewritten from the hints instead.
+local function number(value)
+    return ('%.10g'):format(value)
+end
+
+-- The Range / options cell of a descriptor; nil when the class gives none it can print (a list
+-- made at run time keeps the page's text).
+local function rangeText(descriptor)
+    local options = descriptor.options
+    if type(options) == 'table' then
+        local names = {}
+        for index, name in ipairs(options) do
+            names[index] = '`' .. tostring(name) .. '`'
+        end
+        return table.concat(names, ', ')
+    elseif type(options) == 'function' then
+        return nil
+    elseif descriptor.min or descriptor.max then
+        return (descriptor.min and number(descriptor.min) or '')
+            .. '…'
+            .. (descriptor.max and number(descriptor.max) or '')
+    end
+    return '—'
+end
+
+-- The Type, Range / options and Description columns come from the class declarations and the
+-- plugins' hints. Returns the rows that differ; with `write` the pages are rewritten instead.
 function ReferenceNodes.syncDescriptions(lookup, write)
-    local Hints = require('source.engine.editor.hints')
+    local Hints = require('source.engine.editor.inspectors.hints')
     local problems = {}
     local listing = io.popen('ls ' .. DOCS)
     for page in listing:lines() do
@@ -153,15 +154,24 @@ function ReferenceNodes.syncDescriptions(lookup, write)
             for line in io.lines(path) do
                 local name = line:match('^### (%w+)$')
                 current = name and lookup(name) or (name == nil and current or nil)
-                local head, key, text = line:match('^(| `([%w_]+)` | [^|]+ | .- | [^|]* | )(.*) |$')
-                if key and current then
-                    local descriptor = descriptorOf(current, key) or {}
+                local key, kind, default, range, text =
+                    line:match('^| `([%w_]+)` | ([^|]+) | (.-) | ([^|]*) | (.*) |$')
+                local descriptor = key and current and Properties.descriptor(current, key)
+                if descriptor then
                     local hint = Hints.get({ _class = current }, key, descriptor.hint)
                     local body, suffix = text:match('^(.-)( %*Shown when.*%*)$')
                     body, suffix = body or text, suffix or ''
-                    if hint and body ~= hint then
+                    local wanted = ('| `%s` | %s | %s | %s | %s%s |'):format(
+                        key,
+                        descriptor.type or kind,
+                        default,
+                        rangeText(descriptor) or range,
+                        hint or body,
+                        suffix
+                    )
+                    if wanted ~= line then
                         problems[#problems + 1] = current.name .. '.' .. key
-                        line, changed = head .. hint .. suffix .. ' |', true
+                        line, changed = wanted, true
                     end
                 end
                 lines[#lines + 1] = line

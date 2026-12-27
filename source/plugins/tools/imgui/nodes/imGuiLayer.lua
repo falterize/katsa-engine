@@ -23,17 +23,14 @@ local Definition = {
         theme = {
             default = 'Dark',
             options = THEMES,
-            hint = 'Colour set of every ImGui window in this scene.',
         },
         scale = {
             default = 1,
             min = 0.5,
             max = 3,
-            hint = 'Size of text and widgets (1 = normal; 2 for high-density screens).',
         },
         showDemo = {
             default = false,
-            hint = 'Open the Dear ImGui demo window: every widget with its code in the ImGui sources.',
         },
     },
 }

@@ -1,12 +1,19 @@
 local ipairs = require('../../math.array').ipairs
 local Node = require('../../nodes')
+local Properties = require('source.engine.nodes.core.properties')
 
 -- The drawn UI node: it can be hidden (`visible`), has a background and takes pointer input.
 local Class = Node.define('Frame', 'UINode')
+Properties.define(Class, {
+    { 'interactable', type = 'boolean' },
+    { 'backgroundColor', type = 'color', min = 0, max = 1 },
+    { 'backgroundTransparency', type = 'number', min = 0, max = 1 },
+    { 'clip', type = 'boolean' },
+    { 'clipMode', type = 'string', options = { 'Inherit', 'Ignore' } },
+    { 'capture', type = 'boolean' },
+})
 
 function Class.initialize(self)
-    assert(self.color == nil, 'Frame.color was removed; use backgroundColor')
-    assert(self.tint == nil, 'Frame.tint was removed; use imageColor')
     self._backgroundAuthored = self.backgroundColor ~= nil
     self._backgroundTransparencyAuthored = self.backgroundTransparency ~= nil
     for _, channel in ipairs({ 'background', 'image', 'text' }) do

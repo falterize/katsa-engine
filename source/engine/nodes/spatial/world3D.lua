@@ -1,13 +1,18 @@
 local ipairs = require('../../math.array').ipairs
 local Node = require('../core.baseNode')
+local Properties = require('source.engine.nodes.core.properties')
 
 local C = Node.define('World3D', 'Node3D')
-C.propertySchema = {
-    gravity = { min = 0 },
-    gravityDirection = {
-        kind = 'vector',
-    },
-}
+Properties.define(C, {
+    -- World3D defines the fixed coordinate system of its scene: it has no transform to edit.
+    { 'position', hidden = true },
+    { 'rotation', hidden = true },
+    { 'scale', hidden = true },
+    { 'currentCamera', type = 'node' },
+    { 'timeScale', type = 'number', min = 0, max = 100 },
+    { 'gravity', type = 'number', min = 0 },
+    { 'gravityDirection', type = 'vector3', kind = 'vector' },
+})
 
 -- The world's services are reached through the node, never through a second "world" object:
 -- `world3D.environment`, `world3D.physics = physics3D`, `world3D.byName.Cube`, `world3D.lights`.

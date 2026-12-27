@@ -2,6 +2,7 @@ local ipairs = require('../math.array').ipairs
 local pairs = require('../math.array').pairs
 local unpack = require('../math.array').unpack
 local Node = require('../nodes')
+local PropertyNames = require('../nodes.core.propertyNames')
 local Clock = require('../world.simulation.clock')
 local Describe = require('../core.util.describe')
 require('./nodes')
@@ -243,7 +244,7 @@ end
 -- UI and 2D nodes.
 function UI:create(className, properties, parent)
     properties = properties or {}
-    local class = Node.getClass(className, self)
+    PropertyNames.check(Node.getClass(className, self), properties)
     -- Without a parent the node goes to the root of this world.
     parent = parent or self
     local node = Node.instantiate(className, properties, parent, self)

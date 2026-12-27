@@ -3,8 +3,50 @@
 local Node = require('../core.baseNode')
 local V = require('../../core.util.validate')
 local Ribbon = require('./ribbon')
+local GroupOptions = require('source.engine.nodes.core.groupOptions')
+local Properties = require('source.engine.nodes.core.properties')
 
 local C = Node.define('Beam3D', 'Node3D')
+Properties.define(C, {
+    { 'atlasAnimation', type = 'string' },
+    { 'atlasEnabled', type = 'boolean' },
+    { 'atlasFPS', type = 'number' },
+    { 'atlasFrame', type = 'number' },
+    { 'atlasGrid', type = 'vector2' },
+    { 'atlasLoop', type = 'boolean' },
+    { 'attachment0', type = 'node' },
+    { 'attachment1', type = 'node' },
+    { 'brightness', type = 'number', min = 0 },
+    { 'castShadow', type = 'boolean' },
+    { 'color', type = 'color' },
+    { 'curveSize0', type = 'number' },
+    { 'curveSize1', type = 'number' },
+    { 'faceCamera', type = 'boolean' },
+    { 'fitMode', type = 'string', options = { 'Fit', 'Crop', 'Stretch', 'Tile' } },
+    { 'imageMode', type = 'string' },
+    { 'lightEmission', type = 'number' },
+    { 'lightInfluence', type = 'number' },
+    { 'maxDistance', type = 'number', min = 0 },
+    { 'pixelate', type = 'boolean' },
+    { 'receiveShadow', type = 'boolean' },
+    { 'ribbonKind', type = 'string' },
+    { 'segments', type = 'number' },
+    { 'shadowAlphaCutoff', type = 'number' },
+    { 'shadowGroup', type = 'string', options = GroupOptions.layer },
+    { 'texture', type = 'string' },
+    { 'textureLength', type = 'number' },
+    { 'textureMode', type = 'string' },
+    { 'textureOffset', type = 'vector2' },
+    { 'textureSize', type = 'vector2' },
+    { 'textureSpeed', type = 'number' },
+    { 'tileOffset', type = 'vector2' },
+    { 'tileSize', type = 'table' },
+    { 'width0', type = 'number' },
+    { 'width1', type = 'number' },
+    { 'xml', type = 'string' },
+    { 'zOffset', type = 'number' },
+    { 'rampBindings', type = 'table', createOnly = true },
+})
 C.defaults = {
     width0 = 1,
     width1 = 1,

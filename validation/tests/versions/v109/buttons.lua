@@ -79,7 +79,6 @@ function Module.physics(self)
         position = { 100, 100 },
         size = { 40, 40 },
         bodyType = 'Dynamic',
-        collider = { shape = 'Box', size = { 40, 40 } },
     })
     local picture = ui:create('Frame', { size = { 0, 40, 0, 40 } }, body)
     local clicks = 0

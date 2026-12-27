@@ -1,7 +1,13 @@
 local Node = require('../../nodes')
 local Signals = require('../../nodes.core.signals')
+local Properties = require('source.engine.nodes.core.properties')
 
 local Class = Node.define('Slider', 'Frame')
+Properties.define(Class, {
+    { 'value', type = 'number' },
+    { 'min', type = 'number' },
+    { 'max', type = 'number' },
+})
 Signals.declare(Class, { 'changed' })
 local trackColor = { 0.18, 0.25, 0.34, 1 }
 local fillColor = { 0.25, 0.72, 1, 1 }

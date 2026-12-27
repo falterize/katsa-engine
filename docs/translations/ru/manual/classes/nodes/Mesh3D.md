@@ -27,7 +27,7 @@ crate.rotation = { 0, 45, 0 }
 <!-- generated:begin -->
 Цепочка базовых классов: Node3D → Node
 
-## Свойства (28)
+## Свойства (30)
 
 | ключ | тип | по умолчанию | мин | макс | варианты | виден когда | описание |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -35,10 +35,10 @@ crate.rotation = { 0, 45, 0 }
 | visible | boolean | true | — | — |  |  | Скрыть этот узел и потомков; скрытые ветви не получают ввод и не участвуют в автоматической длине прокрутки. |
 | enabled | nil | — | — | — |  |  | Выкл.: узел пропускается покадровым обновлением (update, update3D, update2D). Его дети от этого не отключаются. |
 | replicated | boolean | false | — | — |  |  | Отправляется ли узел клиентам репликацией `katsa.net`. |
-| transparency | number | 0 | — | — |  |  | 0 — непрозрачно, 1 — невидимо. |
+| transparency | number | 0 | 0 | 1 |  |  | 0 — непрозрачно, 1 — невидимо. |
 | position | userdata | Vector3(0, 0, 0) | — | — |  |  | Позиция в пространстве родителя (Y вверх). У UI-узлов см. позицию UDim2 раскладки. |
 | rotation | userdata | Vector3(0, 0, 0) | — | — |  |  | Поворот в градусах. |
-| scale | userdata | Vector3(1, 1, 1) | — | — |  |  | Масштаб по каждой оси. |
+| scale | userdata | Vector3(1, 1, 1) | 1e-06 | — |  |  | Масштаб по каждой оси. |
 | inheritScale | nil | — | — | — |  |  | Включить масштаб пространственного родителя в систему координат этого узла и локальный перенос. False отбрасывает масштаб родителя; потомки наследуют получившуюся систему по собственной настройке. У Attachment3D по умолчанию false. |
 | layerGroup | string | 'Default' | — | — | Default, Player, SceneCamera |  | Именованная группа видимости, выбираемая из матрицы сцены. Прежняя внутренняя маска: camera.layers и маски теней проверяют общие биты. Не группа физических столкновений. Пример: 1, 2 или 3 (обе). |
 | shape | string | 'Box' | — | — | Box, Sphere, Capsule, Plane, Quad |  | Встроенная геометрия: Box, Sphere, Capsule, Plane или Quad. Игнорируется, если задана `geometry`. |
@@ -51,24 +51,26 @@ crate.rotation = { 0, 45, 0 }
 | receiveShadow | boolean | true | — | — |  |  | Тени от других объектов затемняют этот узел. Видно, только когда узел освещён (см. его настройки света). |
 | shadowGroup | string | 'Default' | — | — | Default, Player, SceneCamera | function | Группа слоёв, определяющая, в какие источники света узел отбрасывает тень и от каких принимает. |
 | doubleSided | boolean | false | — | — |  |  | Рисовать обе стороны каждого треугольника. |
-| alphaCutoff | nil | — | — | — |  |  | Пиксели с альфой ниже этого значения отбрасываются. |
+| alphaCutoff | nil | — | 0 | 1 |  |  | Пиксели с альфой ниже этого значения отбрасываются. |
 | onTop | nil | — | — | — |  |  | Рисовать поверх остальной сцены. |
-| zIndex | nil | — | — | — |  |  | Порядок отрисовки среди соседей; больший рисуется сверху. |
+| canQuery | nil | — | — | — |  |  | Может ли выбор указателем (щелчки во ViewportFrame, редактор) попасть в меш. Выключите для вспомогательных объектов вроде гизмо и сеток. |
+| zIndex | nil | — | -100000 | 100000 |  |  | Порядок отрисовки среди соседей; больший рисуется сверху. |
 | shadowBoundsPadding | nil | — | — | — |  |  | Дополнительное место вокруг границ теней. |
+| maxBoneInfluences | number | 8 | 1 | 8 |  |  | Сильнейшие веса, сохраняемые на вершину (1..8), затем нормализуются. Импортированные данные остаются нетронутыми. |
 | bonePaletteLimit | number | 32 | 1 | 32 |  |  | Запрошенное число костей на отрисовку (1..32). Треугольники сохраняют все нужные суставы; меньшие палитры могут добавить отрисовки. |
 | effectiveBonePaletteLimit | number | 0 | — | — |  |  | Наибольшая используемая палитра; может превысить запрос, чтобы сохранить неделимый треугольник. |
-| maxBoneInfluences | number | 8 | 1 | 8 |  |  | Сильнейшие веса, сохраняемые на вершину (1..8), затем нормализуются. Импортированные данные остаются нетронутыми. |
 | skinDrawCount | number | 0 | — | — |  |  | Рисовать части после применения лимитов скина. |
+| blend | nil | — | — | — |  |  | Рисовать со смешиванием по альфе, сортируя вместе с прозрачными объектами (режим альфы glTF BLEND). |
 
 ## Собственные методы
 
-- `findBlendShapeByName` — source/engine/nodes/render/mesh3D.lua:71
-- `getBlendShapeCount` — source/engine/nodes/render/mesh3D.lua:50
-- `getBlendShapeName` — source/engine/nodes/render/mesh3D.lua:66
-- `getBlendShapeValue` — source/engine/nodes/render/mesh3D.lua:76
-- `getBlendShapes` — source/engine/nodes/render/mesh3D.lua:55
-- `getCollisionPoints` — source/engine/nodes/render/mesh3D.lua:92
-- `initialize` — source/engine/nodes/render/mesh3D.lua:28
-- `mount` — source/engine/nodes/render/mesh3D.lua:37
-- `setBlendShapeValue` — source/engine/nodes/render/mesh3D.lua:83
+- `findBlendShapeByName` — source/engine/nodes/render/mesh3D.lua:80
+- `getBlendShapeCount` — source/engine/nodes/render/mesh3D.lua:59
+- `getBlendShapeName` — source/engine/nodes/render/mesh3D.lua:75
+- `getBlendShapeValue` — source/engine/nodes/render/mesh3D.lua:85
+- `getBlendShapes` — source/engine/nodes/render/mesh3D.lua:64
+- `getCollisionPoints` — source/engine/nodes/render/mesh3D.lua:101
+- `initialize` — source/engine/nodes/render/mesh3D.lua:37
+- `mount` — source/engine/nodes/render/mesh3D.lua:46
+- `setBlendShapeValue` — source/engine/nodes/render/mesh3D.lua:92
 <!-- generated:end -->

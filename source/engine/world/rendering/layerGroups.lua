@@ -43,7 +43,16 @@ function LayerGroups.install(World3D)
             node.layerGroup = group
             node.layers = node:isA('Camera3D') and registry.masks[group] or registry.bits[group]
             if node.shadowGroup then
-                assert(registry.masks[node.shadowGroup], 'Unknown shadow group')
+                assert(
+                    registry.masks[node.shadowGroup],
+                    'Unknown shadow group "'
+                        .. tostring(node.shadowGroup)
+                        .. '" on '
+                        .. tostring(node.className)
+                        .. ' "'
+                        .. tostring(node.name)
+                        .. '"'
+                )
                 node.shadowLayers = registry.masks[node.shadowGroup]
             end
             node._groupRevision, node._resolvedGroup, node._resolvedShadow =

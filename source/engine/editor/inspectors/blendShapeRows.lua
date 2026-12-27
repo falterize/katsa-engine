@@ -14,7 +14,7 @@ function BlendShapeRows.append(target, result)
             kind = 'number',
             value = state.values[index],
             container = state.proxy,
-            hint = 'Blend shape weight, usually 0..1 (Blender Shape Key value).',
+            hint = require('source.engine.editor.inspectors.schema').rowHint('blendShape'),
         }
     end
 end

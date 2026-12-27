@@ -3,6 +3,7 @@
 -- `to = 'End'` ends the machine. The condition is a parameter name (`param`), an `expression` such
 -- as 'speed > 0.5 and not grounded', or `onFinish`.
 local Node = require('../core.baseNode')
+local Properties = require('source.engine.nodes.core.properties')
 
 local Class = Node.define('AnimationTransition', 'Node')
 
@@ -24,19 +25,19 @@ local function targets(node)
     return list
 end
 
-Class.propertySchema = {
-    from = { options = states },
-    to = { options = targets },
-    param = {},
-    expression = {},
-    onFinish = {},
-    switch = { options = { 'Immediate', 'Sync', 'AtEnd' } },
-    advance = { options = { 'Auto', 'Disabled' } },
-    priority = {},
-    fade = { min = -1 },
-    curve = { options = { 'Default', 'Linear', 'Smooth', 'EaseIn', 'EaseOut' } },
-    reset = {},
-}
+Properties.define(Class, {
+    { 'from', type = 'string', options = states },
+    { 'to', type = 'string', options = targets },
+    { 'param', type = 'string' },
+    { 'expression', type = 'string' },
+    { 'onFinish', type = 'boolean' },
+    { 'switch', type = 'string', options = { 'Immediate', 'Sync', 'AtEnd' } },
+    { 'advance', type = 'string', options = { 'Auto', 'Disabled' } },
+    { 'priority', type = 'number' },
+    { 'fade', type = 'number', min = -1 },
+    { 'curve', type = 'string', options = { 'Default', 'Linear', 'Smooth', 'EaseIn', 'EaseOut' } },
+    { 'reset', type = 'boolean' },
+})
 
 function Class.initialize(self)
     self.from = self.from or '*'

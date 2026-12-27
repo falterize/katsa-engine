@@ -17,10 +17,10 @@ Base chain: Node2D → Node
 | replicated | boolean | false | — | — |  |  | Whether the node is sent to clients by `katsa.net` replication. |
 | position | userdata | Vector2(0, 0) | — | — |  |  | Position in the parent space (Y up). For UI nodes see the UDim2 position of the layout. |
 | rotation | number | 0 | — | — |  |  | Rotation in degrees. |
-| scale | userdata | Vector2(1, 1) | — | — |  |  | Scale along each axis. |
 | size | userdata | Vector2(32, 32) | — | — |  |  | Size of the node. UI nodes use a UDim2 (scale and pixels). |
+| scale | userdata | Vector2(1, 1) | 1e-06 | — |  |  | Scale along each axis. |
 
 ## Own methods
 
-- `mount` — source/engine/nodes/spatial/node2D.lua:30
+- `mount` — source/engine/nodes/spatial/node2D.lua:31
 <!-- generated:end -->

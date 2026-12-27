@@ -3,15 +3,16 @@ local Editor = require('../widgets.textEditor')
 local Focus = require('../widgets.textFocus')
 local utf8 = require('utf8')
 local Signals = require('../../nodes.core.signals')
+local Properties = require('source.engine.nodes.core.properties')
 local Class = Node.define('TextBox', 'Label')
 Signals.declare(Class, { 'textChanged', 'submitted', 'focused', 'focusLost' })
 Class.interactive, Class.dragCapture = true, true
-Class.propertySchema = {
-    placeholderText = {},
-    readOnly = {},
-    multiline = {},
-    maxLength = { min = 0, integer = true },
-}
+Properties.define(Class, {
+    { 'placeholderText', type = 'string' },
+    { 'readOnly', type = 'boolean' },
+    { 'multiline', type = 'boolean' },
+    { 'maxLength', type = 'number', min = 0, integer = true },
+})
 local clipboard = { get = katsa.system.getClipboardText, set = katsa.system.setClipboardText }
 
 function Class.initialize(self)
@@ -41,9 +42,6 @@ function Class:changedText()
     self.ui:invalidatePaint()
     if old ~= self.text then
         Signals.emit(self, 'textChanged', self, self.text)
-        if self.onTextChanged then
-            self.onTextChanged(self, self.text)
-        end
     end
 end
 
@@ -86,9 +84,6 @@ function Class:blur()
     katsa.keyboard.setTextInput(false)
     katsa.keyboard.setKeyRepeat(self._repeatBefore == true)
     Signals.emit(self, 'focusLost', self)
-    if self.onFocusLost then
-        self.onFocusLost(self)
-    end
     if self.ui and not self.ui.released then
         self.ui:invalidatePaint()
     end
@@ -115,9 +110,6 @@ function Class:sendKey(key)
             self:insertText('\n')
         else
             Signals.emit(self, 'submitted', self, self.text)
-            if self.onSubmit then
-                self.onSubmit(self, self.text)
-            end
             self:blur()
         end
     else

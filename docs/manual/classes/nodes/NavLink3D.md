@@ -27,8 +27,8 @@ Base chain: Node3D → Node
 
 ## Own methods
 
-- `getLink` — source/plugins/world/pathfinding/nodes/navLink3D.lua:108
+- `getLink` — source/plugins/world/pathfinding/nodes/navLink3D.lua:99
 - `initialize` — source/engine/nodes/core/specialNode.lua:80
-- `scriptUpdate` — source/plugins/world/pathfinding/nodes/navLink3D.lua:113
-- `update` — source/plugins/world/pathfinding/nodes/navLink3D.lua:113
+- `scriptUpdate` — source/plugins/world/pathfinding/nodes/navLink3D.lua:104
+- `update` — source/plugins/world/pathfinding/nodes/navLink3D.lua:104
 <!-- generated:end -->

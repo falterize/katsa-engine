@@ -20,7 +20,7 @@ Base chain: Node3D → Node
 | visible | boolean | true | — | — |  |  | Hide this node and descendants; hidden branches do not receive input or contribute to automatic scroll length. |
 | enabled | boolean | true | — | — |  |  | Off: the node is skipped by the per-frame update (update, update3D, update2D). Its children are not disabled by it. |
 | replicated | boolean | false | — | — |  |  | Whether the node is sent to clients by `katsa.net` replication. |
-| transparency | number | 0 | — | — |  |  | 0 is opaque, 1 is invisible. |
+| transparency | number | 0 | 0 | 1 |  |  | 0 is opaque, 1 is invisible. |
 | layerGroup | nil | — | — | — | Default, Player, SceneCamera |  | Named visibility group chosen from the scene matrix. Legacy internal mask: camera.layers and shadow masks test shared bits. Not a physics collision group. Example: 1, 2 or 3 (both). |
 | atlasEnabled | boolean | false | — | — |  | imageMode in Decal/Atlas | Plays the atlas animation. |
 | attachment0 | nil | — | — | — |  |  | Start of the beam: any Node3D (an Attachment3D is not required). The curve leaves along its X axis. |
@@ -48,6 +48,6 @@ Base chain: Node3D → Node
 
 ## Own methods
 
-- `initialize` — source/engine/nodes/effects/beam3D.lua:36
-- `mount` — source/engine/nodes/effects/beam3D.lua:43
+- `initialize` — source/engine/nodes/effects/beam3D.lua:78
+- `mount` — source/engine/nodes/effects/beam3D.lua:85
 <!-- generated:end -->

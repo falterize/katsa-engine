@@ -117,7 +117,10 @@ function Module.run(self)
     local resources = Resources.new(require('validation.tests.fixtures.manifest'))
     local world =
         World3D.new(resources, require('source.engine.graphics.lighting.defaults').create())
-    Plugins.activate(world, { 'pathfinding', 'ik', 'lod', 'ragdoll', 'uiStyler', 'imgui' })
+    Plugins.activate(
+        world,
+        { 'pathfinding', 'ik', 'lod', 'ragdoll', 'uiStyler', 'imgui', 'devTools' }
+    )
     local problems = Nodes.compare(function(name)
         return world.nodeTypes[name] or Node.classes[name]
     end)
@@ -132,7 +135,8 @@ function Module.run(self)
     stale = Nodes.syncDescriptions(lookup, Module.write)
     self:check(
         #stale == 0 or Module.write,
-        'Every property description is the editor hint (run --test-docs.reference to rewrite): '
+        'Every property row has its class type, range and plugin hint (run --test-docs.reference '
+            .. 'to rewrite): '
             .. table.concat(stale, ', ', 1, math.min(#stale, 12))
     )
     local methods = Nodes.syncMethods(lookup, Module.write)

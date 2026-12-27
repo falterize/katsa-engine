@@ -37,23 +37,23 @@ Base chain: Node3D → Node
 
 ## Own methods
 
-- `addLink` — source/plugins/world/pathfinding/nodes/navMap3D.lua:373
-- `addObstacle` — source/plugins/world/pathfinding/nodes/navMap3D.lua:438
-- `applyAreas` — source/plugins/world/pathfinding/nodes/navMap3D.lua:337
-- `bake` — source/plugins/world/pathfinding/nodes/navMap3D.lua:194
-- `findPath` — source/plugins/world/pathfinding/nodes/navMap3D.lua:407
-- `findSmoothPath` — source/plugins/world/pathfinding/nodes/navMap3D.lua:425
-- `getClearance` — source/plugins/world/pathfinding/nodes/navMap3D.lua:115
-- `getCrowd` — source/plugins/world/pathfinding/nodes/navMap3D.lua:454
-- `getMap` — source/plugins/world/pathfinding/nodes/navMap3D.lua:103
-- `getMesh` — source/plugins/world/pathfinding/nodes/navMap3D.lua:418
+- `addLink` — source/plugins/world/pathfinding/nodes/navMap3D.lua:364
+- `addObstacle` — source/plugins/world/pathfinding/nodes/navMap3D.lua:429
+- `applyAreas` — source/plugins/world/pathfinding/nodes/navMap3D.lua:328
+- `bake` — source/plugins/world/pathfinding/nodes/navMap3D.lua:185
+- `findPath` — source/plugins/world/pathfinding/nodes/navMap3D.lua:398
+- `findSmoothPath` — source/plugins/world/pathfinding/nodes/navMap3D.lua:416
+- `getClearance` — source/plugins/world/pathfinding/nodes/navMap3D.lua:106
+- `getCrowd` — source/plugins/world/pathfinding/nodes/navMap3D.lua:445
+- `getMap` — source/plugins/world/pathfinding/nodes/navMap3D.lua:94
+- `getMesh` — source/plugins/world/pathfinding/nodes/navMap3D.lua:409
 - `initialize` — source/engine/nodes/core/specialNode.lua:80
-- `isBaked` — source/plugins/world/pathfinding/nodes/navMap3D.lua:108
-- `levelAt` — source/plugins/world/pathfinding/nodes/navMap3D.lua:469
-- `moveObstacle` — source/plugins/world/pathfinding/nodes/navMap3D.lua:444
-- `removeLink` — source/plugins/world/pathfinding/nodes/navMap3D.lua:395
-- `removeObstacle` — source/plugins/world/pathfinding/nodes/navMap3D.lua:449
-- `scriptUpdate` — source/plugins/world/pathfinding/nodes/navMap3D.lua:461
-- `setLinkEnabled` — source/plugins/world/pathfinding/nodes/navMap3D.lua:400
-- `update` — source/plugins/world/pathfinding/nodes/navMap3D.lua:461
+- `isBaked` — source/plugins/world/pathfinding/nodes/navMap3D.lua:99
+- `levelAt` — source/plugins/world/pathfinding/nodes/navMap3D.lua:460
+- `moveObstacle` — source/plugins/world/pathfinding/nodes/navMap3D.lua:435
+- `removeLink` — source/plugins/world/pathfinding/nodes/navMap3D.lua:386
+- `removeObstacle` — source/plugins/world/pathfinding/nodes/navMap3D.lua:440
+- `scriptUpdate` — source/plugins/world/pathfinding/nodes/navMap3D.lua:452
+- `setLinkEnabled` — source/plugins/world/pathfinding/nodes/navMap3D.lua:391
+- `update` — source/plugins/world/pathfinding/nodes/navMap3D.lua:452
 <!-- generated:end -->

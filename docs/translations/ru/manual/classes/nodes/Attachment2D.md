@@ -17,10 +17,10 @@
 | replicated | boolean | false | — | — |  |  | Отправляется ли узел клиентам репликацией `katsa.net`. |
 | position | userdata | Vector2(0, 0) | — | — |  |  | Позиция в пространстве родителя (Y вверх). У UI-узлов см. позицию UDim2 раскладки. |
 | rotation | number | 0 | — | — |  |  | Поворот в градусах. |
-| scale | userdata | Vector2(1, 1) | — | — |  |  | Масштаб по каждой оси. |
 | size | userdata | Vector2(32, 32) | — | — |  |  | Размер узла. UI-узлы используют UDim2 (масштаб и пиксели). |
+| scale | userdata | Vector2(1, 1) | 1e-06 | — |  |  | Масштаб по каждой оси. |
 
 ## Собственные методы
 
-- `mount` — source/engine/nodes/spatial/node2D.lua:30
+- `mount` — source/engine/nodes/spatial/node2D.lua:31
 <!-- generated:end -->

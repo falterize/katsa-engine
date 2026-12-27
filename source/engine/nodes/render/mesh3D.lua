@@ -1,25 +1,34 @@
 local Node = require('../core.baseNode')
 local Describe = require('../../core.util.describe')
+local GroupOptions = require('source.engine.nodes.core.groupOptions')
+local Properties = require('source.engine.nodes.core.properties')
 
 local Class = Node.define('Mesh3D', 'Node3D')
 
-Class.propertySchema = {
-    shape = { options = { 'Box', 'Sphere', 'Capsule', 'Plane', 'Quad' } },
-    maxBoneInfluences = {
-        min = 1,
-        max = 8,
-        integer = true,
-    },
-    bonePaletteLimit = {
-        min = 1,
-        max = 32,
-        integer = true,
-    },
-    effectiveBonePaletteLimit = {
-        readOnly = true,
-    },
-    skinDrawCount = { readOnly = true },
-}
+Properties.define(Class, {
+    { 'shape', type = 'string', options = { 'Box', 'Sphere', 'Capsule', 'Plane', 'Quad' } },
+    { 'maxDistance', type = 'number', min = 0 },
+    { 'geometry', type = 'table' },
+    { 'size', type = 'vector3' },
+    { 'color', type = 'color' },
+    { 'transparency', type = 'number', min = 0, max = 1 },
+    { 'lightInfluence', type = 'number' },
+    { 'castShadow', type = 'boolean' },
+    { 'receiveShadow', type = 'boolean' },
+    { 'shadowGroup', type = 'string', options = GroupOptions.layer },
+    { 'doubleSided', type = 'boolean' },
+    { 'alphaCutoff', type = 'number', min = 0, max = 1 },
+    { 'onTop', type = 'boolean' },
+    { 'canQuery', type = 'boolean' },
+    { 'zIndex', type = 'number', min = -100000, max = 100000, integer = true },
+    { 'shadowBoundsPadding', type = 'number' },
+    { 'maxBoneInfluences', type = 'number', min = 1, max = 8, integer = true },
+    { 'bonePaletteLimit', type = 'number', min = 1, max = 32, integer = true },
+    { 'effectiveBonePaletteLimit', type = 'number', readOnly = true },
+    { 'skinDrawCount', type = 'number', readOnly = true },
+    { 'blend', type = 'boolean' },
+    { 'surfaceAppearance', type = 'table', createOnly = true },
+})
 
 require('../../components.illumination.lighting').describe(Class)
 require('../../components.rendering.renderRange').describe(Class)

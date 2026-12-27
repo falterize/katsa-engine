@@ -61,8 +61,8 @@ function Module.run(self)
     )
     local old, hint = pcall(world.create, world, 'Mesh3D', { name = 'Old', kind = 'cube' })
     self:check(
-        not old and hint:find('shape = "Box"', 1, true),
-        'The removed Mesh3D.kind fails with the new name'
+        not old and hint:find('Mesh3D has no property "kind"', 1, true),
+        'The removed Mesh3D.kind is an unknown property'
     )
 
     world.physics = require('source.engine.physics.3d').new()

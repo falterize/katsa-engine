@@ -3,8 +3,64 @@ local Source = require('./particleEmitter3D')
 local Array = require('../../math.array')
 local Settings = require('../../particles.settings')
 local Describe = require('../../core.util.describe')
+local GroupOptions = require('source.engine.nodes.core.groupOptions')
+local Properties = require('source.engine.nodes.core.properties')
 local Class = Node.define('ParticleEmitter2D', 'Node2D')
-Class.defaults, Class.propertySchema = {}, {}
+Properties.define(Class, {
+    { 'acceleration', type = 'table' },
+    { 'adornee', type = 'node' },
+    { 'angularSpeed', type = 'table' },
+    { 'atlasAnimation', type = 'string' },
+    { 'atlasEnabled', type = 'boolean' },
+    { 'atlasFPS', type = 'number' },
+    { 'atlasFrame', type = 'number' },
+    { 'atlasGrid', type = 'vector2' },
+    { 'atlasLoop', type = 'boolean' },
+    { 'attractionEnabled', type = 'boolean' },
+    { 'attractionPoint', type = 'table' },
+    { 'attractionRange', type = 'number' },
+    { 'attractionSoftening', type = 'number' },
+    { 'attractionStrength', type = 'number' },
+    { 'axisRight', type = 'table' },
+    { 'axisUp', type = 'table' },
+    { 'blendMode', type = 'string' },
+    { 'brightness', type = 'number', min = 0 },
+    { 'collisionEnabled', type = 'boolean' },
+    { 'collisionFriction', type = 'number' },
+    { 'collisionGroup', type = 'string', options = GroupOptions.collision },
+    { 'collisionResponse', type = 'string' },
+    { 'direction', type = 'table' },
+    { 'disabledBehavior', type = 'string' },
+    { 'drag', type = 'number' },
+    { 'gravity', type = 'table' },
+    { 'gravityScale', type = 'number' },
+    { 'imageMode', type = 'string' },
+    { 'lifetime', type = 'table' },
+    { 'lightInfluence', type = 'number' },
+    { 'liveCount', type = 'number' },
+    { 'maxDistance', type = 'number', min = 0 },
+    { 'maxParticles', type = 'number', min = 0, max = 16384, integer = true },
+    { 'offscreenBehavior', type = 'string' },
+    { 'orientation', type = 'string' },
+    { 'rate', type = 'number' },
+    { 'restitution', type = 'number', min = 0 },
+    { 'seed', type = 'number', min = 0, max = 2147483647, integer = true },
+    { 'shape', type = 'string' },
+    { 'shapeSize', type = 'table' },
+    { 'simulationSpace', type = 'string' },
+    { 'speed', type = 'table', min = 0 },
+    { 'spread', type = 'number' },
+    { 'startRotation', type = 'table' },
+    { 'startSize', type = 'table' },
+    { 'surfaceOnly', type = 'boolean' },
+    { 'texture', type = 'string' },
+    { 'useWorldGravity', type = 'boolean' },
+    { 'windInfluence', type = 'number' },
+    { 'xml', type = 'string' },
+    { 'layerGroup', type = 'string', options = GroupOptions.layer },
+    { 'lifetimeBindings', type = 'table', createOnly = true },
+})
+Class.defaults = {}
 local excluded = {
     castShadow = true,
     receiveShadow = true,
@@ -15,9 +71,12 @@ local excluded = {
 for key, value in pairs(Source.defaults) do
     if not excluded[key] then
         Class.defaults[key] = Array.is(value) and { Array.unpack(value) } or value
-        local schema = {}
+        -- The 3D emitter's descriptor, keeping the type this class declares.
+        local schema = Class.propertySchema[key] or {}
         for name, setting in pairs(Source.propertySchema[key] or {}) do
-            schema[name] = setting
+            if name ~= 'type' or schema.type == nil then
+                schema[name] = setting
+            end
         end
         Class.propertySchema[key] = schema
     end

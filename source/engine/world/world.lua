@@ -4,6 +4,7 @@ local M = require('../math.math3d')
 local Geometry = require('../graphics.geometry.primitives')
 local Validate = require('../core.util.validate')
 local Node = require('../nodes')
+local PropertyNames = require('../nodes.core.propertyNames')
 local NodeTree = require('../nodes.core.nodeTree')
 local Describe = require('../core.util.describe')
 
@@ -153,6 +154,7 @@ function World3D:create(className, properties, parent)
         parent = parent or self._node
     end
     local class = Node.getClass(className, self)
+    PropertyNames.check(class, properties)
     local c = class
     local context = self
     if class._types.Node2D or class._types.Constraint2D then

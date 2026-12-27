@@ -39,6 +39,8 @@ function Module.run(self)
         decal.lightInfluence == 0 and emitter.lightInfluence == 0 and beam.lightInfluence == 0,
         'decals, particles and ribbons are unlit by default'
     )
+    -- Descriptions are editor text: the devTools plugin brings the engine's.
+    require('source.engine.plugins').activate(world, { 'devTools' })
     local hint = Schema.hint(mesh, 'lightInfluence')
     self:check(
         hint ~= nil

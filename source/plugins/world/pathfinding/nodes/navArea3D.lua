@@ -11,17 +11,14 @@ local Definition = {
             default = nil,
             kind = 'node',
             nodeClass = 'NavMap3D',
-            hint = 'NavMap3D this area belongs to. Empty = every NavMap3D of the world.',
         },
         area = {
             default = 'water',
-            hint = 'Name of the area. Agents price it with areaCosts; unset areas cost 1.',
         },
         size = {
             default = { 6, 4, 6 },
-            hint = 'Width, height and depth (X, Y, Z) of the box, centered on the node.',
         },
-        active = { default = true, hint = 'Turn the area on and off without removing the node.' },
+        active = { default = true },
     },
 }
 

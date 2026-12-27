@@ -10,4 +10,12 @@ return {
         feedback = 0.4,
         spread = -1,
     },
+    -- Own properties of the class, in Inspector order (nodes/core/properties.lua).
+    properties = {
+        { 'delay', type = 'number' },
+        { 'tapDelay', type = 'number' },
+        { 'damping', type = 'number' },
+        { 'feedback', type = 'number' },
+        { 'spread', type = 'number' },
+    },
 }

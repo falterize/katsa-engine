@@ -33,23 +33,23 @@ Base chain: Node
 
 ## Own methods
 
-- `clearTarget` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:223
-- `getActionTarget` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:268
-- `getDistanceToTarget` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:315
-- `getNextAction` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:257
-- `getNextLink` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:263
-- `getNextPathPosition` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:248
-- `getPath` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:276
-- `getVelocity` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:294
-- `getWorldPosition` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:149
+- `clearTarget` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:209
+- `getActionTarget` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:254
+- `getDistanceToTarget` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:301
+- `getNextAction` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:243
+- `getNextLink` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:249
+- `getNextPathPosition` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:234
+- `getPath` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:262
+- `getVelocity` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:280
+- `getWorldPosition` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:135
 - `initialize` — source/engine/nodes/core/specialNode.lua:80
-- `isMoving` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:310
-- `isNavigationFinished` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:300
-- `isTargetReached` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:305
-- `scriptUpdate` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:346
-- `setActionCost` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:240
-- `setAreaCost` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:231
-- `setPosition` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:163
-- `setTarget` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:215
-- `update` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:346
+- `isMoving` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:296
+- `isNavigationFinished` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:286
+- `isTargetReached` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:291
+- `scriptUpdate` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:332
+- `setActionCost` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:226
+- `setAreaCost` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:217
+- `setPosition` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:149
+- `setTarget` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:201
+- `update` — source/plugins/world/pathfinding/nodes/navAgent3D.lua:332
 <!-- generated:end -->

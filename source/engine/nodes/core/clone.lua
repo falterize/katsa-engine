@@ -36,11 +36,16 @@ local function copyValue(value, seen)
 end
 
 function Clone.collect(node)
-    local Schema = require('source.engine.editor.inspectors.schema')
-    local fields = require('source.engine.editor.inspectors.propertyPolicy').fields
+    local Properties = require('./properties')
     local result = { name = node.name }
-    for _, key in ipairs(Schema.keys(node, fields)) do
-        if not SKIPPED[key] then
+    for _, key in ipairs(Properties.list(node._class)) do
+        local descriptor = Properties.descriptor(node._class, key)
+        -- What the runtime reports (a body's velocity, an emitter's live count) is not authored;
+        -- a creation-time description was already turned into the node's state or children.
+        if
+            not SKIPPED[key]
+            and not (descriptor and (descriptor.readOnly or descriptor.createOnly))
+        then
             local value = node[key]
             if value ~= nil and type(value) ~= 'function' then
                 result[key] = copyValue(value)

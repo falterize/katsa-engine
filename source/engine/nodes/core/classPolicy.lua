@@ -47,13 +47,28 @@ local omit = {
     Bone3D = { 'transparency' },
     AudioListener = { 'transparency', 'scale', 'inheritScale' },
     Sound = { 'transparency', 'scale', 'inheritScale' },
-    StorageFolder = { 'replicated' },
-    Root = { 'visible', 'replicated' },
+    StorageFolder = { 'replicated', 'replicatedProperties' },
+    -- World3D UI is sized with `size`; an independent scale is unsupported.
+    BillboardUI = { 'scale' },
+    Decal3D = { 'scale' },
+    -- A SurfaceUI lies on a face of its adornee: no screen or extents offset.
+    SurfaceUI = {
+        'offset',
+        'offsetWorldSpace',
+        'extentsOffset',
+        'extentsOffsetWorldSpace',
+        'screenPosition',
+    },
+    Root = { 'visible', 'replicated', 'replicatedProperties' },
 }
 
--- A UI modifier (UICorner, UIStroke, Shader2D) acts on its parent: it has no rectangle or layer
--- group of its own.
+-- A UI modifier (UICorner, UIStroke, Shader2D) acts on its parent: it has no rectangle, layer
+-- group, visibility or drawing order of its own (a class that declares one itself keeps it:
+-- Shader2D's zIndex orders the shaders on a node).
 local modifierOmits = {
+    'visible',
+    'zIndex',
+    'layoutStatus',
     'position',
     'size',
     'anchorPoint',

@@ -1,6 +1,7 @@
 local Node = require('../../nodes')
 local ImageDraw = require('../drawing.image')
 local Signals = require('../../nodes.core.signals')
+local Properties = require('source.engine.nodes.core.properties')
 
 -- Plays a video file; its sound plays through the Sound node in `sound` (silent without one): Ogg Theora (.ogv) on the built-in decoder, other formats
 -- with a video decoder plugin.
@@ -50,22 +51,22 @@ Class.computed = {
     },
 }
 
-Class.propertySchema = {
-    source = {},
-    playing = {},
-    looped = {},
-    volume = { min = 0, max = 1 },
-    playbackSpeed = { min = 0.1, max = 4 },
-    sound = { kind = 'node', nodeClass = 'Sound' },
-    time = { get = Class.computed.time.get },
-    duration = { readOnly = true, get = Class.computed.duration.get },
-    status = { readOnly = true, get = Class.computed.status.get },
-    fitMode = { options = { 'Fit', 'Crop', 'Stretch' } },
-    pixelate = {},
-    imageColor = {},
-    imageTransparency = { min = 0, max = 1 },
-    maxResolution = { min = 0, max = 4320 },
-}
+Properties.define(Class, {
+    { 'source', type = 'string' },
+    { 'sound', type = 'node', kind = 'node', nodeClass = 'Sound' },
+    { 'playing', type = 'boolean' },
+    { 'looped', type = 'boolean' },
+    { 'volume', type = 'number', min = 0, max = 1 },
+    { 'playbackSpeed', type = 'number', min = 0.1, max = 4 },
+    { 'time', type = 'number', get = Class.computed.time.get },
+    { 'duration', type = 'number', readOnly = true, get = Class.computed.duration.get },
+    { 'status', type = 'string', readOnly = true, get = Class.computed.status.get },
+    { 'fitMode', type = 'string', options = { 'Fit', 'Crop', 'Stretch' } },
+    { 'pixelate', type = 'boolean' },
+    { 'imageColor', type = 'color', min = 0, max = 1 },
+    { 'imageTransparency', type = 'number', min = 0, max = 1 },
+    { 'maxResolution', type = 'number', min = 0, max = 4320 },
+})
 
 local function unload(self)
     local current = player(self)

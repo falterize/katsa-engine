@@ -1,6 +1,12 @@
 local Node = require('../core.baseNode')
+local Properties = require('source.engine.nodes.core.properties')
 
 local Class = Node.define('SurfaceUI', 'BillboardUI')
+Properties.define(Class, {
+    { 'face', type = 'string', options = { 'Front', 'Back', 'Left', 'Right', 'Top', 'Bottom' } },
+    { 'surfaceOffset', type = 'number', min = 0.0001 },
+    { 'spatialPosition', type = 'table' },
+})
 
 function Class.mount(world, properties, parent)
     assert(

@@ -12,7 +12,6 @@ function Module.run(self)
     local ball = world:create('Body3D', {
         name = 'Faller',
         position = { 0, 30, 0 },
-        size = { 1, 1, 1 },
     })
     world:create('Collider3D', { shape = 'Sphere', size = { 1, 1, 1 } }, ball)
     for _ = 1, 10 do
