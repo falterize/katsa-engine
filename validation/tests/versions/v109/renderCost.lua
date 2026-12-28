@@ -3,7 +3,9 @@
 --   camera bob of millimetres leaves its matrix (and depth) alone;
 -- - batching without trusted revisions compares an object with its previous group first, not with
 --   every group;
--- - node lookups cache what each key is, and a key or signal added to a class later is still found.
+-- - node lookups cache what each key is, and a key or signal added to a class later is still found;
+-- - an Image or Canvas on a surface (a texture imported from a glb) keeps the frame cache stable
+--   until its pixels change.
 local Module = {}
 
 local function newWorld()
@@ -102,7 +104,56 @@ local function lookups(self)
     local _ = world
 end
 
+local function surfaceTextures(self)
+    local Resources = require('source.engine.core.resources')
+    local World3D = require('source.engine.world.world')
+    local Renderer = require('source.engine.graphics.pipeline.renderer')
+    local resources = Resources.new(require('validation.tests.fixtures.manifest'))
+    local settings = require('source.engine.graphics.lighting.defaults').create()
+    settings.debug.gizmos.enabled, settings.shadows.enabled = false, false
+    local world = World3D.new(resources, settings)
+    local camera = world:addCamera({ position = { 0, 0, -10 }, drawDistance = 100 })
+    world:setCamera(camera)
+    local renderer = Renderer.new(resources)
+    renderer.targetWidth, renderer.targetHeight = 64, 36
+    world.environment.render.msaa, world.environment.render.renderDensity = 0, 1
+    local data = require('source.katsa.image').newImageData(2, 2, 'rgba8')
+    local image = katsa.graphics.newImage(data)
+    local canvas = katsa.graphics.newCanvas(4, 4)
+    local a = world:create('Mesh3D', { name = 'Imported', shape = 'Box' })
+    world:create('SurfaceAppearance3D', { colorMap = image }, a)
+    local b = world:create('Mesh3D', { name = 'Screen', shape = 'Box', position = { 2, 0, 0 } })
+    world:create('SurfaceAppearance3D', { colorMap = canvas }, b)
+    local frame = 0
+    local function draw()
+        frame = frame + 1
+        renderer:draw(world, camera, frame / 60, true)
+        return renderer._frameCache
+    end
+    draw()
+    draw()
+    local cache = draw()
+    self:check(
+        cache.reason ~= 'External texture' and cache.meshSnapshots,
+        'Unchanged Image and Canvas maps keep the frame cache: ' .. tostring(cache.reason)
+    )
+    image:replacePixels(data)
+    cache = draw()
+    self:check(cache.reason == 'External texture', 'Replacing pixels of a map refreshes the meshes')
+    cache = draw()
+    self:check(cache.reason ~= 'External texture', 'The next frame is stable again')
+    katsa.graphics.setCanvas(canvas)
+    katsa.graphics.clear(1, 0, 0, 1)
+    katsa.graphics.setCanvas()
+    cache = draw()
+    self:check(cache.reason == 'External texture', 'Drawing into a canvas map refreshes the meshes')
+    renderer:release()
+    image:release()
+    canvas:release()
+end
+
 function Module.run(self)
+    surfaceTextures(self)
     cascades(self)
     batching(self)
     lookups(self)

@@ -31,6 +31,29 @@ local fields = State.fields
 local settings = State.settings
 -- Child lists are ordinary node arrays. Stable membership needs no numeric-value
 -- conversion/version machinery, including the common empty and one-child cases.
+-- A texture object on a surface (an imported or generated Image, a Canvas) moves the meshes only
+-- when its pixels change: replaced pixels and drawing into a canvas bump its `_contentRevision`.
+-- Checked once per frame; an object without that counter (userdata) always counts as changed.
+local function texturesChanged(sr, c)
+    if not sr.textures then
+        return false
+    end
+    if sr.textureEpoch == c.epoch then
+        return sr.texturesMoved or false
+    end
+    sr.textureEpoch = c.epoch
+    local moved = false
+    for texture, revision in pairs(sr.textures) do
+        local now = type(texture) == 'table' and (texture._contentRevision or 0)
+        if not now or now ~= revision then
+            sr.textures[texture] = now
+            moved = true
+        end
+    end
+    sr.texturesMoved = moved
+    return moved
+end
+
 local function childrenChanged(record, children)
     local previous = record.members
     if previous and #previous == #children then
@@ -224,7 +247,7 @@ function Cache.inspect(renderer, world, camera, time, offscreen)
                 local sr = c.nodes[child]
                 if sr then
                     sr.epoch = c.epoch
-                    if sr.externalTexture or not Properties.unchanged(sr, child, c) then
+                    if texturesChanged(sr, c) or not Properties.unchanged(sr, child, c) then
                         stable = false
                     end
                 else
@@ -306,15 +329,18 @@ function Cache.inspect(renderer, world, camera, time, offscreen)
                     end
                     changed = surfaceChanged or changed
                     if surfaceChanged then
-                        sr.externalTexture = false
+                        sr.textures = nil
                         for _, key in ipairs(mapKeys) do
-                            if Objects.isObject(child[key]) then
-                                sr.externalTexture = true
-                                break
+                            local texture = child[key]
+                            if Objects.isObject(texture) then
+                                sr.textures = sr.textures or {}
+                                sr.textures[texture] = type(texture) == 'table'
+                                    and (texture._contentRevision or 0)
                             end
                         end
+                        sr.textureEpoch = nil
                     end
-                    if sr.externalTexture then
+                    if texturesChanged(sr, c) then
                         live('External texture')
                     end
                 end

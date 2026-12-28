@@ -259,6 +259,12 @@ function G.setCanvasInternal(canvases, options)
             )
         end
         local fbo, status = fboFor(canvases, options)
+        if fbo then
+            -- Drawing into a canvas changes its pixels (see Texture `_contentRevision`).
+            for _, canvas in ipairs(canvases) do
+                canvas._contentRevision = (canvas._contentRevision or 0) + 1
+            end
+        end
         if not fbo then
             local message = 'Canvas cannot be used as a render target (framebuffer status 0x%X)'
             error(message:format(status), 3)

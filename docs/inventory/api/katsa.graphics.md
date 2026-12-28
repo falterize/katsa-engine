@@ -86,7 +86,7 @@ Returns the blend mode ('alpha', 'add', 'multiply' ...) and its alpha mode ('alp
 
 ## `getCanvas`
 
-Source: source/katsa/graphics/objects/canvas.lua:295
+Source: source/katsa/graphics/objects/canvas.lua:301
 
     function G.getCanvas()
 
@@ -94,7 +94,7 @@ Returns the canvases that are drawn to now, or nothing when drawing goes to the 
 
 ## `getCanvasFormats`
 
-Source: source/katsa/graphics/objects/canvas.lua:332
+Source: source/katsa/graphics/objects/canvas.lua:338
 
     function G.getCanvasFormats(readable)
 
@@ -360,7 +360,7 @@ Draws a connected line through the points: line(x1, y1, x2, y2, ...) or line({ x
 
 ## `newCanvas`
 
-Source: source/katsa/graphics/objects/canvas.lua:304
+Source: source/katsa/graphics/objects/canvas.lua:310
 
     function G.newCanvas(width, height, settings)
 
@@ -377,7 +377,7 @@ Creates a font from a file path or data and a size, or the default font at a siz
 
 ## `newImage`
 
-Source: source/katsa/graphics/objects/canvas.lua:318
+Source: source/katsa/graphics/objects/canvas.lua:324
 
     function G.newImage(source, settings)
 
@@ -386,7 +386,7 @@ dpiscale.
 
 ## `newMesh`
 
-Source: source/katsa/graphics/objects/canvas.lua:324
+Source: source/katsa/graphics/objects/canvas.lua:330
 
     function G.newMesh(...)
 
@@ -565,7 +565,7 @@ Sets how drawing mixes with what is already there: 'alpha', 'add', 'subtract', '
 
 ## `setCanvas`
 
-Source: source/katsa/graphics/objects/canvas.lua:284
+Source: source/katsa/graphics/objects/canvas.lua:290
 
     function G.setCanvas(...)
 

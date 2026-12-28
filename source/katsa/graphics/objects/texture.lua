@@ -228,8 +228,11 @@ end
 
 -- Uploads tightly packed pixels of the Image's own format straight from memory (a pointer), e.g.
 -- decoded video frames; `replacePixels` is the ImageData version.
+-- `_contentRevision` counts changes of a texture's pixels (replaced pixels, drawing into a canvas):
+-- render caches keep a texture they have seen as long as it does not move.
 function Methods:replaceRaw(pointer, width, height, x, y)
     assert(self._kind == 'image', 'replaceRaw is only valid for Images')
+    self._contentRevision = (self._contentRevision or 0) + 1
     local gl, E = Core.gl, Core.enum
     x, y = x or 0, y or 0
     local inside = x >= 0 and y >= 0 and x + width <= self._pw and y + height <= self._ph
