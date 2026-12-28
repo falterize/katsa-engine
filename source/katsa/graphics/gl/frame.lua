@@ -446,6 +446,7 @@ function G.present()
     M.presentRoot()
     Breadcrumbs.phase('present: swap buffers')
     Core.platform:swap()
+    Core.presentedFrames = Core.presentedFrames + 1
     Breadcrumbs.phase('present: read and start GPU timer')
     gpuTimerBegin()
     Breadcrumbs.phase('present: delete GL objects')

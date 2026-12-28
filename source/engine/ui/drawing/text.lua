@@ -9,18 +9,23 @@ local Text = {}
 -- Node alignment names (PascalCase) to the printf names of katsa.graphics.
 local GL_ALIGN = { Left = 'left', Center = 'center', Right = 'right', Justify = 'justify' }
 
+-- The node's drawable cache, released with the node. Kept out of `drawables`, which runs for every
+-- text in every frame: LuaJIT does not compile a function that defines a closure on any of its
+-- return paths (bytecode UCLO).
+local function createDrawables(node)
+    local cache = {}
+    node._textDrawables = cache
+    node:onDestroy(function()
+        for i = #cache, 1, -1 do
+            cache[i]:release()
+            cache[i] = nil
+        end
+    end)
+    return cache
+end
+
 local function drawables(node, mode)
-    local cache = node._textDrawables
-    if not cache then
-        cache = {}
-        node._textDrawables = cache
-        node:onDestroy(function()
-            for i = #cache, 1, -1 do
-                cache[i]:release()
-                cache[i] = nil
-            end
-        end)
-    end
+    local cache = node._textDrawables or createDrawables(node)
     if cache.mode ~= mode then
         for i = #cache, 1, -1 do
             cache[i]:release()
@@ -260,6 +265,21 @@ function Text.draw(ui, node, dx, dy, outline, exactOffsets)
     end
 end
 
+-- The UIStroke outlines of a label, drawn by repeating its text at offsets. Kept out of `drawLabel`,
+-- which runs for every label in every frame: LuaJIT does not compile a function that defines a
+-- closure on any of its return paths (bytecode UCLO).
+local function strokePlain(node, font, glyphs, y, width)
+    require('source.engine.ui.drawing.modifiers').textStrokes(node, function(dx, dy)
+        drawPlain(node, font, glyphs, y, width, true, dx, dy)
+    end)
+end
+
+local function strokeRich(ui, node)
+    require('source.engine.ui.drawing.modifiers').textStrokes(node, function(dx, dy)
+        Text.draw(ui, node, dx, dy, true, true)
+    end)
+end
+
 function Text.drawLabel(ui, node)
     local g = katsa.graphics
     -- printf rounds fractional outline offsets differently from retained Text.
@@ -313,9 +333,7 @@ function Text.drawLabel(ui, node)
         g.push('all')
         g.setShader()
         if exactOffsets then
-            require('source.engine.ui.drawing.modifiers').textStrokes(node, function(dx, dy)
-                drawPlain(node, font, glyphs, y, width, true, dx, dy)
-            end)
+            strokePlain(node, font, glyphs, y, width)
         end
         g.setShader(shader)
         require('source.engine.ui.drawing.modifiers').bindGradient(ui, node, 'Text')
@@ -328,9 +346,7 @@ function Text.drawLabel(ui, node)
         g.push('all')
         g.setShader()
         if exactOffsets then
-            require('source.engine.ui.drawing.modifiers').textStrokes(node, function(dx, dy)
-                Text.draw(ui, node, dx, dy, true, true)
-            end)
+            strokeRich(ui, node)
         end
         g.setShader(shader)
         require('source.engine.ui.drawing.modifiers').bindGradient(ui, node, 'Text')

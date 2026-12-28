@@ -28,11 +28,11 @@ Base chain: —
 ## Own methods
 
 - `addTag` — source/engine/nodes/core/hierarchy.lua:249
-- `attachment` — source/engine/nodes/core/baseNode.lua:269
+- `attachment` — source/engine/nodes/core/baseNode.lua:273
 - `attributeView` — source/engine/nodes/core/attributes.lua:155
-- `clone` — source/engine/nodes/core/baseNode.lua:240
-- `create` — source/engine/nodes/core/baseNode.lua:247
-- `destroy` — source/engine/nodes/core/lifecycle.lua:58
+- `clone` — source/engine/nodes/core/baseNode.lua:244
+- `create` — source/engine/nodes/core/baseNode.lua:251
+- `destroy` — source/engine/nodes/core/lifecycle.lua:69
 - `find` — source/engine/nodes/core/hierarchy.lua:97
 - `findAll` — source/engine/nodes/core/hierarchy.lua:41
 - `findAncestor` — source/engine/nodes/core/hierarchy.lua:147
@@ -43,10 +43,10 @@ Base chain: —
 - `getChildren` — source/engine/nodes/core/hierarchy.lua:10
 - `getDescendants` — source/engine/nodes/core/hierarchy.lua:19
 - `getFullName` — source/engine/nodes/core/hierarchy.lua:175
-- `getPropertySignal` — source/engine/nodes/core/baseNode.lua:231
+- `getPropertySignal` — source/engine/nodes/core/baseNode.lua:235
 - `getTags` — source/engine/nodes/core/hierarchy.lua:285
 - `hasTag` — source/engine/nodes/core/hierarchy.lua:280
-- `isA` — source/engine/nodes/core/baseNode.lua:202
+- `isA` — source/engine/nodes/core/baseNode.lua:206
 - `isAttributeReference` — source/engine/nodes/core/attributes.lua:140
 - `isDescendantOf` — source/engine/nodes/core/hierarchy.lua:162
 - `isStored` — source/engine/nodes/core/baseNode.lua:72
@@ -55,7 +55,7 @@ Base chain: —
 - `removeTag` — source/engine/nodes/core/hierarchy.lua:271
 - `setAttribute` — source/engine/nodes/core/attributes.lua:49
 - `setAttributeReference` — source/engine/nodes/core/attributes.lua:81
-- `setParent` — source/engine/nodes/core/baseNode.lua:163
+- `setParent` — source/engine/nodes/core/baseNode.lua:167
 - `setProcess` — source/engine/nodes/core/baseNode.lua:85
 - `trackConnection` — source/engine/nodes/core/lifecycle.lua:24
 - `waitFor` — source/engine/nodes/core/hierarchy.lua:200

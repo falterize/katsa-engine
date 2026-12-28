@@ -13,37 +13,42 @@ local function clear(t)
     end
 end
 
+-- The scratch of trigger queries and the broadphase callback, made once per physics world. Kept
+-- out of `step`, which runs every step: LuaJIT does not compile a function that defines a closure
+-- on any of its return paths (bytecode UCLO).
+local function createState(physics)
+    local state = {
+        matrix = O.CollisionMatrix.new(),
+        result = O.DetectorResult.new(),
+        triggers = {},
+        candidates = {},
+        seen = {},
+        callback = O.AabbTestCallback.new(),
+    }
+    physics._triggerState = state
+    state.callback.process = function(_, shape)
+        local body = shape.userData
+        if
+            body
+            and body ~= state.sensor
+            and not body.destroyed
+            and body.colliderEnabled ~= false
+            and not state.seen[body]
+            and bit.band(physics.groups[body.group], physics.masks[state.sensor.group]) ~= 0
+            and bit.band(physics.groups[state.sensor.group], physics.masks[body.group]) ~= 0
+        then
+            state.seen[body] = true
+            state.candidates[#state.candidates + 1] = body
+        end
+    end
+    return state
+end
+
 function Triggers.step(physics)
     if not next(physics.triggerBodies) then
         return
     end
-    local state = physics._triggerState
-    if not state then
-        state = {
-            matrix = O.CollisionMatrix.new(),
-            result = O.DetectorResult.new(),
-            triggers = {},
-            candidates = {},
-            seen = {},
-            callback = O.AabbTestCallback.new(),
-        }
-        physics._triggerState = state
-        state.callback.process = function(_, shape)
-            local body = shape.userData
-            if
-                body
-                and body ~= state.sensor
-                and not body.destroyed
-                and body.colliderEnabled ~= false
-                and not state.seen[body]
-                and bit.band(physics.groups[body.group], physics.masks[state.sensor.group]) ~= 0
-                and bit.band(physics.groups[state.sensor.group], physics.masks[body.group]) ~= 0
-            then
-                state.seen[body] = true
-                state.candidates[#state.candidates + 1] = body
-            end
-        end
-    end
+    local state = physics._triggerState or createState(physics)
     local spent = 0
     local sensors = state.triggers
     clear(sensors)

@@ -9,15 +9,9 @@ function Gizmos.new()
     return setmetatable({ lines = {}, nextUpdate = 0 }, Gizmos)
 end
 
-function Gizmos:update(world, lights, time)
-    local settings = world.lighting.debug.gizmos
-    if not settings.enabled then
-        return
-    end
-    if time < self.nextUpdate then
-        return
-    end
-    self.nextUpdate = time + 1 / math.max(0.01, settings.updateHz)
+-- Rebuilds the gizmo lines of every light. Kept out of `update`, which runs every frame: LuaJIT does
+-- not compile a function that defines a closure on any of its return paths (bytecode UCLO).
+local function collect(self, world, settings)
     local lines = self.lines
     for i = #lines, 1, -1 do
         lines[i] = nil
@@ -99,6 +93,18 @@ function Gizmos:update(world, lights, time)
             end
         end
     end
+end
+
+function Gizmos:update(world, lights, time)
+    local settings = world.lighting.debug.gizmos
+    if not settings.enabled then
+        return
+    end
+    if time < self.nextUpdate then
+        return
+    end
+    self.nextUpdate = time + 1 / math.max(0.01, settings.updateHz)
+    collect(self, world, settings)
 end
 
 function Gizmos:draw(world, camera)

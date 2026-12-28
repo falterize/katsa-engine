@@ -107,6 +107,14 @@ local function unlink(node)
     end
 end
 
+-- Class initializers, typed values and observed fields of a new node. A module-level function
+-- passed to xpcall: a closure made for every node would keep LuaJIT from compiling `adopt`.
+local function initialize(class, node)
+    inheritInitializers(class, node)
+    require('source.engine.math.valueTypes').initialize(node)
+    PropertyChanges.initialize(node)
+end
+
 function Node.adopt(node, className)
     if rawget(node, '_node') then
         return node
@@ -123,11 +131,7 @@ function Node.adopt(node, className)
     node._class = class
     node.className = class.name
     setmetatable(node, class.instanceMetatable)
-    local ok, message = xpcall(function()
-        inheritInitializers(class, node)
-        require('source.engine.math.valueTypes').initialize(node)
-        PropertyChanges.initialize(node)
-    end, Traceback.handler)
+    local ok, message = xpcall(initialize, Traceback.handler, class, node)
     if not ok then
         pcall(node.destroy, node)
         error(

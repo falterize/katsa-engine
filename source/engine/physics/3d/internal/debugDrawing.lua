@@ -5,6 +5,53 @@ local DebugDrawing = {}
 
 local SOLVER_TINT = { 1, 0.2, 0.85 }
 
+-- The solver's debug drawer: its callbacks project every wireframe edge through the camera of the
+-- frame. Made once per physics world, apart from `drawDebug`, which runs every frame: LuaJIT does
+-- not compile a function that defines a closure on any of its return paths (bytecode UCLO).
+local function createDebugDraw(self)
+    local draw = O.DebugDraw.new()
+    draw.wireframe = true
+    self.debugDraw = draw
+    -- Scratch points: the solver calls these callbacks for every wireframe edge, so
+    -- nothing here may allocate.
+    local pa, pb, pc = { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }
+    local function project(point, v)
+        local u = self.units
+        point[1], point[2], point[3] = v.x * u, v.y * u, v.z * u
+        return self.debugCamera:project(point)
+    end
+    local function paint(color)
+        local tint = self.debugTint or color
+        local r, g, b = tint[1] or tint.x, tint[2] or tint.y, tint[3] or tint.z
+        katsa.graphics.setColor(r, g, b, 0.9)
+    end
+    draw.line = function(_, a, b, color)
+        local ax, ay = project(pa, a)
+        local bx, by = project(pb, b)
+        if ax and bx then
+            paint(color)
+            katsa.graphics.segment(ax, ay, bx, by)
+        end
+    end
+    -- Each corner is projected once and shared by its two edges.
+    draw.triangle = function(_, a, b, c, _, _, _, color)
+        local ax, ay = project(pa, a)
+        local bx, by = project(pb, b)
+        local cx, cy = project(pc, c)
+        paint(color)
+        if ax and bx then
+            katsa.graphics.segment(ax, ay, bx, by)
+        end
+        if bx and cx then
+            katsa.graphics.segment(bx, by, cx, cy)
+        end
+        if cx and ax then
+            katsa.graphics.segment(cx, cy, ax, ay)
+        end
+    end
+    self.world:setDebugDraw(draw)
+end
+
 function DebugDrawing.install(Physics, Body3D)
     -- Visuals follow the interpolated pose, which trails the solver by up to one fixed step. The
     -- wireframes must use the same pose, otherwise fast bodies seem to drive ahead of their
@@ -69,47 +116,7 @@ function DebugDrawing.install(Physics, Body3D)
         end
         self.debugCamera = camera
         if not self.debugDraw then
-            local draw = O.DebugDraw.new()
-            draw.wireframe = true
-            self.debugDraw = draw
-            -- Scratch points: the solver calls these callbacks for every wireframe edge, so
-            -- nothing here may allocate.
-            local pa, pb, pc = { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }
-            local function project(point, v)
-                local u = self.units
-                point[1], point[2], point[3] = v.x * u, v.y * u, v.z * u
-                return self.debugCamera:project(point)
-            end
-            local function paint(color)
-                local tint = self.debugTint or color
-                local r, g, b = tint[1] or tint.x, tint[2] or tint.y, tint[3] or tint.z
-                katsa.graphics.setColor(r, g, b, 0.9)
-            end
-            draw.line = function(_, a, b, color)
-                local ax, ay = project(pa, a)
-                local bx, by = project(pb, b)
-                if ax and bx then
-                    paint(color)
-                    katsa.graphics.segment(ax, ay, bx, by)
-                end
-            end
-            -- Each corner is projected once and shared by its two edges.
-            draw.triangle = function(_, a, b, c, _, _, _, color)
-                local ax, ay = project(pa, a)
-                local bx, by = project(pb, b)
-                local cx, cy = project(pc, c)
-                paint(color)
-                if ax and bx then
-                    katsa.graphics.segment(ax, ay, bx, by)
-                end
-                if bx and cx then
-                    katsa.graphics.segment(bx, by, cx, cy)
-                end
-                if cx and ax then
-                    katsa.graphics.segment(cx, cy, ax, ay)
-                end
-            end
-            self.world:setDebugDraw(draw)
+            createDebugDraw(self)
         end
         for key, value in pairs(self._debugSettings) do
             if key ~= 'enabled' and type(value) == 'boolean' then

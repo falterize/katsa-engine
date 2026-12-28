@@ -220,31 +220,10 @@ function Resources:image(name)
     return self:imageVariant(name, nil)
 end
 
--- `wrap` is 'repeat' (default) or 'clamp'. A clamped image is a texture of its own, so the
--- shared repeating copy that other users sample is never changed.
-function Resources:imageVariant(name, pixel, wrap)
-    wrap = wrap or 'repeat'
-    local suffix = wrap == 'repeat' and '' or '|' .. wrap
-    local lookupKey = name == nil and '' or name .. suffix
-    if name == nil or name == '' then
-        name = missingImage
-    end
-    local entry = self.manifest[name]
-    local authored = entry and entry.path or name
-    if name == 'white' and not entry then
-        authored = whiteImage
-    end
-    local filter = pixel == nil and (entry and entry.filter or 'linear')
-        or (pixel and 'nearest' or 'linear')
-    local lookup = self.imageLookups[lookupKey]
-    if
-        lookup
-        and lookup.path == authored
-        and lookup.filter == filter
-        and self.leases[lookup.id]
-    then
-        return lookup.image
-    end
+-- Loads (or finds in the store) one texture of an image file with its sampler settings and
+-- remembers it under `lookupKey`. Kept out of `imageVariant`, which runs for every mesh in every
+-- frame: LuaJIT does not compile a function that defines a closure on any of its return paths.
+local function loadImageVariant(self, name, lookupKey, authored, filter, pixel, wrap, suffix)
     local path = self:canonical(authored)
     local image = self:cached('image', path .. '|' .. filter .. suffix, function(owner)
         local value
@@ -276,11 +255,39 @@ function Resources:imageVariant(name, pixel, wrap)
         local cache = pixel and self.imageVariants or self.images
         cache[name] = image
     end
-    lookup = lookup or {}
+    local lookup = self.imageLookups[lookupKey] or {}
     self.imageLookups[lookupKey] = lookup
     lookup.path, lookup.filter, lookup.image = authored, filter, image
     lookup.id = 'image:' .. path .. '|' .. filter .. suffix
     return image
+end
+
+-- `wrap` is 'repeat' (default) or 'clamp'. A clamped image is a texture of its own, so the
+-- shared repeating copy that other users sample is never changed.
+function Resources:imageVariant(name, pixel, wrap)
+    wrap = wrap or 'repeat'
+    local suffix = wrap == 'repeat' and '' or '|' .. wrap
+    local lookupKey = name == nil and '' or name .. suffix
+    if name == nil or name == '' then
+        name = missingImage
+    end
+    local entry = self.manifest[name]
+    local authored = entry and entry.path or name
+    if name == 'white' and not entry then
+        authored = whiteImage
+    end
+    local filter = pixel == nil and (entry and entry.filter or 'linear')
+        or (pixel and 'nearest' or 'linear')
+    local lookup = self.imageLookups[lookupKey]
+    if
+        lookup
+        and lookup.path == authored
+        and lookup.filter == filter
+        and self.leases[lookup.id]
+    then
+        return lookup.image
+    end
+    return loadImageVariant(self, name, lookupKey, authored, filter, pixel, wrap, suffix)
 end
 
 -- Hot reload: replaces the pixels of every loaded copy of an image file (one per sampler filter).

@@ -132,21 +132,10 @@ function Modifiers.drawBorders(node)
     end
 end
 
-function Modifiers.textStrokes(node, draw)
-    local active = false
-    for _, stroke in ipairs(node.children) do
-        if
-            stroke:isA('UIStroke')
-            and stroke.target == 'Text'
-            and require('source.engine.ui').isWorking(stroke)
-        then
-            active = true
-            break
-        end
-    end
-    if not active then
-        return
-    end
+-- Draws the text's UIStroke outlines: `draw(dx, dy)` paints the text at an offset. Kept out of
+-- `textStrokes`, which runs for every text in every frame: LuaJIT does not compile a function that
+-- defines a closure on any of its return paths (bytecode UCLO).
+local function drawTextStrokes(node, draw)
     local ui = node.ui
     local g = katsa.graphics
     if not ui.outlineMaskShader then
@@ -211,6 +200,23 @@ function Modifiers.textStrokes(node, draw)
     end
     g.pop()
     g.setStencilTest(comparison, value)
+end
+
+function Modifiers.textStrokes(node, draw)
+    local active = false
+    for _, stroke in ipairs(node.children) do
+        if
+            stroke:isA('UIStroke')
+            and stroke.target == 'Text'
+            and require('source.engine.ui').isWorking(stroke)
+        then
+            active = true
+            break
+        end
+    end
+    if active then
+        drawTextStrokes(node, draw)
+    end
 end
 
 return Modifiers

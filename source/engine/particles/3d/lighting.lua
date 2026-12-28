@@ -5,32 +5,37 @@ local Lighting = require('../../components.illumination.lighting')
 
 local L = {}
 
-function L.bind(shader, world, camera, emitter)
-    local function send(name, ...)
-        if shader:hasUniform(name) then
-            shader:send(name, ...)
-        end
+-- Sends a uniform the particle shader declares; others are skipped. A module-level function: a
+-- closure made for every emitter in every frame would keep LuaJIT from compiling `bind`.
+local function send(shader, name, ...)
+    if shader:hasUniform(name) then
+        shader:send(name, ...)
     end
+end
+
+function L.bind(shader, world, camera, emitter)
     local influence = Lighting.influence(emitter)
     local enabled = influence > 0
-    send('particleUnlit', not enabled)
-    send('particleDetach', 1 - influence)
-    send('particleBrightness', emitter.brightness)
+    send(shader, 'particleUnlit', not enabled)
+    send(shader, 'particleDetach', 1 - influence)
+    send(shader, 'particleBrightness', emitter.brightness)
     local ambient = world.environment.ambient
     send(
+        shader,
         'particleLighting',
         enabled and { ambient[1] / 255, ambient[2] / 255, ambient[3] / 255 } or { 1, 1, 1 }
     )
-    send('particleFacing', { -camera.forward[1], -camera.forward[2], -camera.forward[3] })
+    send(shader, 'particleFacing', { -camera.forward[1], -camera.forward[2], -camera.forward[3] })
     local renderer = world._activeRenderer
     if renderer then
         renderer.shadows:send(shader, world.environment)
     end
     send(
+        shader,
         'receiveShadow',
         enabled and emitter.receiveShadow == true and world.environment.shadows.enabled
     )
-    send('cameraPosition', camera.worldPosition or camera.position)
+    send(shader, 'cameraPosition', camera.worldPosition or camera.position)
     -- A receiving emitter that also casts shadows would test against its own billboards. Offset
     -- the lookup toward the light by the largest live half-size so those quads never occlude it.
     local offset = 0
@@ -41,7 +46,7 @@ function L.bind(shader, world, camera, emitter)
         end
         offset = largest * 0.5 + 0.02
     end
-    send('particleShadowOffset', offset)
+    send(shader, 'particleShadowOffset', offset)
     emitter._shadowSlots = emitter._shadowSlots or {}
     local count = 0
     emitter._lightPositions = emitter._lightPositions or {}
@@ -89,12 +94,12 @@ function L.bind(shader, world, camera, emitter)
             end
         end
     end
-    send('particleLightCount', count)
+    send(shader, 'particleLightCount', count)
     if count > 0 then
-        send('particleShadowSlot', unpack(emitter._shadowSlots, 1, count))
-        send('particleLightPosition', unpack(emitter._lightPositions, 1, count))
-        send('particleLightColor', unpack(emitter._lightColors, 1, count))
-        send('particleLightDirection', unpack(emitter._lightDirections, 1, count))
+        send(shader, 'particleShadowSlot', unpack(emitter._shadowSlots, 1, count))
+        send(shader, 'particleLightPosition', unpack(emitter._lightPositions, 1, count))
+        send(shader, 'particleLightColor', unpack(emitter._lightColors, 1, count))
+        send(shader, 'particleLightDirection', unpack(emitter._lightDirections, 1, count))
     end
 end
 

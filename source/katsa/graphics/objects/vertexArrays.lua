@@ -7,7 +7,12 @@ local builtinLocation = { VertexPosition = 0, VertexTexCoord = 1, VertexColor = 
 local Methods = {}
 
 local glTypes
+-- A mesh keeps up to MAX_VAOS vertex arrays it has not drawn with lately; the ones drawn in this or
+-- the last frame are always kept. One geometry shared by many instanced batches is drawn with one
+-- vertex array per batch and pass (each batch attaches its own instance buffer): with a fixed cap
+-- every frame dropped and rebuilt them all. LIMIT is the backstop for draws that never present.
 local MAX_VAOS = 8
+local LIMIT = 256
 local weakKeys = { __mode = 'k' }
 
 -- Frees the vertex array objects of this mesh (they hold pointers into buffers that are going
@@ -19,6 +24,38 @@ local function dropVertexArrays(self)
         self._res.vaos = {}
     end
     self._vaos, self._vaoCount = setmetatable({}, weakKeys), 0
+end
+
+-- Frees the vertex arrays this mesh drew with in neither this frame nor the last one.
+local function dropStale(self)
+    local recent = Core.presentedFrames - 1
+    local list = self._res.vaos
+    local stale = {}
+    for _, byKey in pairs(self._vaos) do
+        for key, entry in pairs(byKey) do
+            if entry.frame < recent then
+                byKey[key] = nil
+                stale[entry.vao] = true
+            end
+        end
+    end
+    if not next(stale) then
+        return
+    end
+    local ids, kept = {}, 0
+    for _, vao in ipairs(list) do
+        if stale[vao] then
+            ids[#ids + 1] = vao
+        else
+            kept = kept + 1
+            list[kept] = vao
+        end
+    end
+    for i = #list, kept + 1, -1 do
+        list[i] = nil
+    end
+    Core.deleteVertexArrays(ids)
+    self._vaoCount = self._vaoCount - #ids
 end
 
 -- Builds the vertex array object for (this mesh, shader): pointers, enables, divisors and the
@@ -153,6 +190,9 @@ function Methods:_bindAttributes(shader)
         Core.bindVAO(entry.vao)
     else
         if self._vaoCount >= MAX_VAOS then
+            dropStale(self)
+        end
+        if self._vaoCount >= LIMIT then
             dropVertexArrays(self)
             vaos, byKey = self._vaos, nil
         end
@@ -164,6 +204,7 @@ function Methods:_bindAttributes(shader)
         byKey[key] = entry
         self._vaoCount = self._vaoCount + 1
     end
+    entry.frame = Core.presentedFrames
     local generic = entry.generic
     for i = 1, #generic do
         local g = generic[i]

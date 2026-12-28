@@ -363,6 +363,21 @@ local function makeFbo(self, attach)
     return id[0]
 end
 
+-- The two framebuffers of a multisampled canvas's resolve: its renderbuffer and its texture.
+-- Kept out of `_resolve`, which runs every frame: LuaJIT does not compile a function that defines
+-- a closure on any of its return paths (bytecode UCLO).
+local function makeResolveFbos(self, res, point)
+    local gl, E = Core.gl, Core.enum
+    res.msaaFbo = makeFbo(self, function()
+        gl.glFramebufferRenderbuffer(E.FRAMEBUFFER, point, E.RENDERBUFFER, res.msaaRenderbuffer)
+    end)
+    res.resolveFbo = makeFbo(self, function()
+        gl.glFramebufferTexture2D(E.FRAMEBUFFER, point, E.TEXTURE_2D, res.texture, 0)
+    end)
+    res.fbos[#res.fbos + 1] = res.msaaFbo
+    res.fbos[#res.fbos + 1] = res.resolveFbo
+end
+
 -- Resolves multisampled contents into the sampleable texture.
 function Methods:_resolve()
     local res = self._res
@@ -377,14 +392,7 @@ function Methods:_resolve()
         point = self._info.stencil and E.DEPTH_STENCIL_ATTACHMENT or E.DEPTH_ATTACHMENT
     end
     if not res.msaaFbo then
-        res.msaaFbo = makeFbo(self, function()
-            gl.glFramebufferRenderbuffer(E.FRAMEBUFFER, point, E.RENDERBUFFER, res.msaaRenderbuffer)
-        end)
-        res.resolveFbo = makeFbo(self, function()
-            gl.glFramebufferTexture2D(E.FRAMEBUFFER, point, E.TEXTURE_2D, res.texture, 0)
-        end)
-        res.fbos[#res.fbos + 1] = res.msaaFbo
-        res.fbos[#res.fbos + 1] = res.resolveFbo
+        makeResolveFbos(self, res, point)
     end
     gl.glBindFramebuffer(E.READ_FRAMEBUFFER, res.msaaFbo)
     gl.glBindFramebuffer(E.DRAW_FRAMEBUFFER, res.resolveFbo)

@@ -78,6 +78,8 @@ end
 -- Single VAO: element buffer binding and attribute arrays are tracked here.
 Core.boundElementBuffer = nil
 Core.boundVAO = nil
+-- Frames presented so far: caches of GL objects use it to tell what is still drawn.
+Core.presentedFrames = 0
 function Core.bindVAO(id)
     if Core.boundVAO ~= id then
         Core.gl.glBindVertexArray(id)

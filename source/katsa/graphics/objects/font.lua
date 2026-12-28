@@ -419,6 +419,22 @@ function Methods:_layout(cps, emit)
     return x
 end
 
+-- Lays one line out into its quad list. Kept apart from `_lineQuads`: a function that defines a
+-- closure cannot be compiled by LuaJIT on any of its return paths (bytecode UCLO), and the cached
+-- lookup runs for every text drawn in every frame.
+local function buildLineQuads(font, line)
+    local quads, count = { count = 0 }, 0
+    font:_layout(decode(line), function(texture, x, y, w, h, u0, v0, u1, v1)
+        local at = count * 9
+        quads[at + 1], quads[at + 2], quads[at + 3], quads[at + 4], quads[at + 5] =
+            texture, x, y, w, h
+        quads[at + 6], quads[at + 7], quads[at + 8], quads[at + 9] = u0, v0, u1, v1
+        count = count + 1
+    end)
+    quads.count = count
+    return remember(font, '_lineCache', line, quads), count
+end
+
 -- The glyph quads of one line as a flat array (9 numbers per glyph: texture, x, y, w, h, u0, v0,
 -- u1, v1; pixel offsets from the line origin) and the glyph count. Glyph records are final once
 -- made (fixed atlas cells), so the list stays valid for the life of the font.
@@ -428,16 +444,7 @@ function Methods:_lineQuads(line)
     if cached then
         return cached, cached.count
     end
-    local quads, count = { count = 0 }, 0
-    self:_layout(decode(line), function(texture, x, y, w, h, u0, v0, u1, v1)
-        local at = count * 9
-        quads[at + 1], quads[at + 2], quads[at + 3], quads[at + 4], quads[at + 5] =
-            texture, x, y, w, h
-        quads[at + 6], quads[at + 7], quads[at + 8], quads[at + 9] = u0, v0, u1, v1
-        count = count + 1
-    end)
-    quads.count = count
-    return remember(self, '_lineCache', line, quads), count
+    return buildLineQuads(self, line)
 end
 
 function Methods:release()

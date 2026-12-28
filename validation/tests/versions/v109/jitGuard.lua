@@ -1,7 +1,23 @@
 -- A storm of trace-cache flushes turns the JIT off; a few flushes do not. The machine code is
 -- reserved as one area, so ARM64's branch range cannot make LuaJIT flush (MCODEAL), and each flush
--- is put down to what caused it.
+-- is put down to what caused it. Abort reasons are named even where the build has no jit.vmdef
+-- (Android), so a phone log does not say "code 7".
 local Module = {}
+
+local function abortNames(self, Guard)
+    local reasons, vmdef = Guard.stats.reasons, package.loaded['jit.vmdef']
+    Guard.stats.reasons = { [7] = 5, [9] = 2 }
+    package.loaded['jit.vmdef'] = {}
+    local without = table.concat(Guard.topReasons(2), '; ')
+    package.loaded['jit.vmdef'] = vmdef
+    local with = table.concat(Guard.topReasons(2), '; ')
+    Guard.stats.reasons = reasons
+    self:check(
+        without == 'NYI: bytecode x5; inner loop in root trace x2',
+        'Without jit.vmdef the abort reasons are named: ' .. without
+    )
+    self:check(with == without, "LuaJIT's own names read the same: " .. with)
+end
 
 -- Distinct hot functions: each one compiles traces of its own.
 local function hotFunctions(count)
@@ -18,6 +34,7 @@ end
 
 function Module.run(self)
     local Guard = require('source.engine.core.loop.jitGuard')
+    abortNames(self, Guard)
     local Runtime = require('source.engine.core.loop.runtime')
     local options = require('jit.opt')
     local budget = Runtime.machineCodeKiB

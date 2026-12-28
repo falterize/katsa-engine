@@ -50,7 +50,7 @@ NO COMMENT
 
 ## `imageVariant`
 
-Source: source/engine/core/resources/init.lua:225
+Source: source/engine/core/resources/init.lua:267
 
     function Resources:imageVariant(name, pixel, wrap)
 
@@ -59,7 +59,7 @@ shared repeating copy that other users sample is never changed.
 
 ## `isMissingImage`
 
-Source: source/engine/core/resources/init.lua:308
+Source: source/engine/core/resources/init.lua:315
 
     function Resources:isMissingImage(name)
 
@@ -101,7 +101,7 @@ NO COMMENT
 
 ## `preload`
 
-Source: source/engine/core/resources/init.lua:316
+Source: source/engine/core/resources/init.lua:323
 
     function Resources:preload(items)
 
@@ -109,7 +109,7 @@ NO COMMENT
 
 ## `release`
 
-Source: source/engine/core/resources/init.lua:351
+Source: source/engine/core/resources/init.lua:358
 
     function Resources:release()
 
@@ -125,7 +125,7 @@ NO COMMENT
 
 ## `releaseOwned`
 
-Source: source/engine/core/resources/init.lua:341
+Source: source/engine/core/resources/init.lua:348
 
     function Resources:releaseOwned(value)
 
@@ -133,7 +133,7 @@ NO COMMENT
 
 ## `reloadImage`
 
-Source: source/engine/core/resources/init.lua:289
+Source: source/engine/core/resources/init.lua:296
 
     function Resources:reloadImage(path)
 

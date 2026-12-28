@@ -53,6 +53,17 @@ function Lifecycle.own(self, resource)
     return resource
 end
 
+-- Runs one destroy step; the first failure is kept and raised once every step has run. A
+-- module-level function: a closure made in every destroy would keep LuaJIT from compiling it
+-- (bytecode FNEW), and games destroy nodes every frame (shells, tracers, decals).
+local function attempt(firstError, callback, ...)
+    local ok, message = pcall(callback, ...)
+    if not ok then
+        return firstError or message
+    end
+    return firstError
+end
+
 -- Destroys the node and all its descendants: runs the onDestroy callbacks, removes it from its
 -- parent and releases what it owns. Destroying twice does nothing.
 function Lifecycle.destroy(self)
@@ -76,26 +87,18 @@ function Lifecycle.destroy(self)
         Hierarchy.bind(self, nil, self._sceneWorld)
     end
     local children = self:getChildren()
-    local firstError
-
-    local function attempt(callback, ...)
-        local ok, message = pcall(callback, ...)
-        if not ok then
-            firstError = firstError or message
-        end
-    end
-    attempt(Signals.emit, self, 'destroying', self)
+    local firstError = attempt(nil, Signals.emit, self, 'destroying', self)
     for _, child in ipairs(children) do
-        attempt(child.destroy, child)
+        firstError = attempt(firstError, child.destroy, child)
     end
     self.destroyed = true
     Signals.clear(self)
     for i = #self._cleanup, 1, -1 do
-        attempt(self._cleanup[i], self)
+        firstError = attempt(firstError, self._cleanup[i], self)
     end
     self._cleanup, self._tags = {}, nil
     if self.ui and self.ui.invalidate then
-        attempt(self.ui.invalidate, self.ui)
+        firstError = attempt(firstError, self.ui.invalidate, self.ui)
     end
     if firstError then
         error(firstError, 0)

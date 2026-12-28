@@ -14,6 +14,15 @@ local Eligibility = require('./shadowEligibility')
 local Task = require('./shadowTask')
 local ShadowUpdate = {}
 
+-- Shadow faces waiting longest go first; ties keep the light order. A module-level function: a
+-- closure made inside `update` would keep LuaJIT from compiling it (bytecode FNEW).
+local function longestWaiting(a, b)
+    if a.since ~= b.since then
+        return a.since < b.since
+    end
+    return a.base < b.base
+end
+
 function ShadowUpdate.install(Shadows)
     function Shadows:update(world, camera, lights, time, receivers)
         local settings = world.lighting.shadows
@@ -198,12 +207,7 @@ function ShadowUpdate.install(Shadows)
                 tasks[#tasks + 1] = record
             end
         end
-        table.sort(tasks, function(a, b)
-            if a.since ~= b.since then
-                return a.since < b.since
-            end
-            return a.base < b.base
-        end)
+        table.sort(tasks, longestWaiting)
         local budget = settings.maxUpdateFaces or 12
         Validate.number(budget, 'Shadows.maxUpdateFaces', 1, 195)
         if not (budget == math.floor(budget)) then

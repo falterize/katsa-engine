@@ -101,34 +101,41 @@ function Compositor.isTagRoot(effect, target)
         and not (target.parent and Tags.applies(effect, target.parent))
 end
 
+-- Releases the compositor's canvases and shaders with the UI. Kept out of `canvas`, which runs for
+-- every effect in every frame: LuaJIT does not compile a function that defines a closure on any of
+-- its return paths (bytecode UCLO).
+local function releaseWithNode(ui)
+    ui._compositorCleanup = true
+    ui:onDestroy(function()
+        for _, name in ipairs({
+            '_sceneCanvas',
+            '_postSnapshot',
+            '_postUnder',
+            '_adjustShader',
+            '_skipCoverage',
+            '_restoreShader',
+        }) do
+            if ui[name] then
+                ui.resources:releaseOwned(ui[name])
+                ui[name] = nil
+            end
+        end
+        for _, pooled in pairs(ui._hostCanvases or {}) do
+            ui.resources:releaseOwned(pooled)
+        end
+        ui._hostCanvases = nil
+        for _, mask in pairs(ui._skipMasks or {}) do
+            ui.resources:releaseOwned(mask)
+        end
+        ui._skipMasks = nil
+    end)
+end
+
 local function canvas(ui, key, w, h, density, msaa)
     density = density or katsa.graphics.getDPIScale()
     msaa = msaa or 0
     if not ui._compositorCleanup then
-        ui._compositorCleanup = true
-        ui:onDestroy(function()
-            for _, name in ipairs({
-                '_sceneCanvas',
-                '_postSnapshot',
-                '_postUnder',
-                '_adjustShader',
-                '_skipCoverage',
-                '_restoreShader',
-            }) do
-                if ui[name] then
-                    ui.resources:releaseOwned(ui[name])
-                    ui[name] = nil
-                end
-            end
-            for _, pooled in pairs(ui._hostCanvases or {}) do
-                ui.resources:releaseOwned(pooled)
-            end
-            ui._hostCanvases = nil
-            for _, mask in pairs(ui._skipMasks or {}) do
-                ui.resources:releaseOwned(mask)
-            end
-            ui._skipMasks = nil
-        end)
+        releaseWithNode(ui)
     end
     local store = type(key) == 'number' and ui._skipMasks or ui
     local old = store[key]
@@ -594,6 +601,18 @@ local function sendSceneTextures(ui, effect, program, with3D, input)
     end
 end
 
+-- Limits drawing to `part` inside the scissor that was set (cx, cy, cw, ch; none when cx is nil).
+-- A module-level function: a closure made for every effect would keep LuaJIT from compiling the
+-- effect pass (bytecode UCLO).
+local function clipTo(part, cx, cy, cw, ch)
+    local g = katsa.graphics
+    g.setScissor()
+    if cx then
+        g.setScissor(cx, cy, cw, ch)
+    end
+    g.intersectScissor(unpack(part))
+end
+
 -- Runs one effect over `rect` (canvas pixels) of `picture`, the host's own picture.
 --   root    the host is the World2D: the picture is the scene canvas, and the 3D render belongs to
 --           it when the layer reaches Default3D.
@@ -683,16 +702,9 @@ local function run(ui, frame, effect, region, picture, rect, root, final)
     g.origin()
     g.setColor(1, 1, 1, 1)
     g.setBlendMode(final and 'alpha' or 'replace', 'premultiplied')
-    local function clipTo(part)
-        g.setScissor()
-        if cx then
-            g.setScissor(cx, cy, cw, ch)
-        end
-        g.intersectScissor(unpack(part))
-    end
     g.setShader(program)
     for _, part in ipairs(list) do
-        clipTo(part)
+        clipTo(part, cx, cy, cw, ch)
         g.draw(input, effect._effectQuad, x, y)
     end
     g.setShader()
@@ -703,7 +715,7 @@ local function run(ui, frame, effect, region, picture, rect, root, final)
             rest = Regions.subtract(rest, part)
         end
         for _, part in ipairs(rest) do
-            clipTo(part)
+            clipTo(part, cx, cy, cw, ch)
             g.draw(picture)
         end
     end
@@ -837,18 +849,17 @@ function Compositor.leaveGroup(ui, depth)
     end
 end
 
-local function byOrder(world)
-    return function(a, b)
-        local pa = world.shaderLayers:priority(a.shaderLayer)
-        local pb = world.shaderLayers:priority(b.shaderLayer)
-        if pa ~= pb then
-            return pa < pb
-        end
-        if a.zIndex ~= b.zIndex then
-            return a.zIndex < b.zIndex
-        end
-        return a._effectIndex < b._effectIndex
+-- Effects run by layer priority, then z-index, then creation order. `_effectPriority` is set just
+-- before sorting: a comparator closed over the world, made in every frame, would keep LuaJIT from
+-- compiling `Compositor.draw` (bytecode FNEW).
+local function byOrder(a, b)
+    if a._effectPriority ~= b._effectPriority then
+        return a._effectPriority < b._effectPriority
     end
+    if a.zIndex ~= b.zIndex then
+        return a.zIndex < b.zIndex
+    end
+    return a._effectIndex < b._effectIndex
 end
 
 function Compositor.draw(ui, draw)
@@ -873,10 +884,13 @@ function Compositor.draw(ui, draw)
     end
     local world = layerWorld(ui)
     if world then
-        local order = byOrder(world)
+        local layers = world.shaderLayers
         for _, list in pairs(frame.hosts) do
             if list[2] then
-                table.sort(list, order)
+                for _, effect in ipairs(list) do
+                    effect._effectPriority = layers:priority(effect.shaderLayer)
+                end
+                table.sort(list, byOrder)
             end
         end
     end

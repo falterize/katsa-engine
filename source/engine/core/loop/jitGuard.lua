@@ -15,14 +15,55 @@ local JitGuard = {
 local installed = false
 local recent, windowStart = 0, nil
 
--- Names of the abort codes, when LuaJIT's own table is shipped with the build (flush causes are
--- names already).
+-- LuaJIT 2.1's abort codes (lj_traceerr.h), for builds that do not ship `jit.vmdef` (Android):
+-- a phone log then names the reason instead of a number.
+local ABORTS = {
+    [0] = 'error thrown or hook called during recording',
+    'trace too short',
+    'trace too long',
+    'trace too deep',
+    'too many snapshots',
+    'blacklisted',
+    'retry recording',
+    'NYI: bytecode',
+    'leaving loop in root trace',
+    'inner loop in root trace',
+    'loop unroll limit reached',
+    'bad argument type',
+    'JIT compilation disabled for function',
+    'call unroll limit reached',
+    'down-recursion, restarting',
+    'NYI: unsupported variant of FastFunc',
+    'NYI: return to lower frame',
+    'store with nil or NaN key',
+    'missing metamethod',
+    'looping index lookup',
+    'NYI: mixed sparse/dense table',
+    'symbol not in cache',
+    'NYI: unsupported C type conversion',
+    'NYI: unsupported C function type',
+    'guard would always fail',
+    'too many PHIs',
+    'persistent type instability',
+    'failed to allocate mcode memory',
+    'machine code too long',
+    'hit mcode limit (retrying)',
+    'too many spill slots',
+    'inconsistent register allocation',
+    'NYI: cannot assemble IR instruction',
+    'NYI: PHI shuffling too complex',
+    'NYI: register coalescing too complex',
+}
+
+-- Names of the abort codes: LuaJIT's own table when the build ships it, else the copy above (flush
+-- causes are names already).
 local function reasonName(code)
     if type(code) ~= 'number' then
         return code
     end
     local ok, vmdef = pcall(require, 'jit.vmdef')
     local name = ok and vmdef.traceerr and vmdef.traceerr[code]
+    name = name and name:gsub(' %%[sd]$', '') or ABORTS[code]
     return name or ('code ' .. tostring(code))
 end
 

@@ -61,6 +61,23 @@ local function overlaps(record, light)
     return (record.x - p[1]) ^ 2 + (record.y - p[2]) ^ 2 + (record.z - p[3]) ^ 2 <= radius ^ 2
 end
 
+-- Marks dirty every shadow assignment whose light can see `bounds` (an object's old or new place).
+-- A module-level function: a closure made inside `scan` would keep LuaJIT from compiling it.
+local function invalidate(assignments, layers, bounds)
+    for _, assignment in ipairs(assignments) do
+        if
+            bit.band(bounds.layers or 1, layers or -1, assignment.light.shadowLayers or -1) ~= 0
+            and (
+                bounds.unbounded
+                or assignment.kind == 2 and Frusta.intersects(bounds, assignment.frusta)
+                or assignment.kind ~= 2 and overlaps(bounds, assignment.light)
+            )
+        then
+            assignment.dirty = true
+        end
+    end
+end
+
 function Cache.new()
     return setmetatable({ objects = {}, epoch = 0 }, Cache)
 end
@@ -72,21 +89,6 @@ function Cache:scan(objects, assignments, layers, dependencies)
         and not dependencies.refreshMeshes
     self.epoch = self.epoch + 1
 
-    local function invalidate(bounds)
-        for _, assignment in ipairs(assignments) do
-            if
-                bit.band(bounds.layers or 1, layers or -1, assignment.light.shadowLayers or -1)
-                    ~= 0
-                and (
-                    bounds.unbounded
-                    or assignment.kind == 2 and Frusta.intersects(bounds, assignment.frusta)
-                    or assignment.kind ~= 2 and overlaps(bounds, assignment.light)
-                )
-            then
-                assignment.dirty = true
-            end
-        end
-    end
     for _, object in ipairs(objects) do
         local record = self.objects[object]
         if not record then
@@ -148,7 +150,7 @@ function Cache:scan(objects, assignments, layers, dependencies)
                 or record.radius ~= radius
                 or (material and material.vertexAnimated)
             if changed and record.active then
-                invalidate(record)
+                invalidate(assignments, layers, record)
             end
             record.active, record.x, record.y, record.z, record.radius =
                 active, p[1], p[2], p[3], radius
@@ -156,7 +158,7 @@ function Cache:scan(objects, assignments, layers, dependencies)
             record.unbounded = object._shaderBoundsUnknown == true
             record.layers = object.shadowLayers or object.layers or 1
             if changed and active then
-                invalidate(record)
+                invalidate(assignments, layers, record)
             end
             record.revision = object._batchRevision
         end
@@ -164,7 +166,7 @@ function Cache:scan(objects, assignments, layers, dependencies)
     for object, record in pairs(self.objects) do
         if record.epoch ~= self.epoch then
             if record.active then
-                invalidate(record)
+                invalidate(assignments, layers, record)
             end
             self.objects[object] = nil
         end

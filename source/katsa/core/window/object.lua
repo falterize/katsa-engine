@@ -162,14 +162,10 @@ local function receive(self, message)
     end
 end
 
--- Delivers the queued messages; the frame loop does it before the scenes update.
-function WindowObject:deliverMessages()
-    local record = self._record
-    local inbox = record.inbox
-    if not inbox or #inbox == 0 or not record.raw then
-        return
-    end
-    record.inbox = nil
+-- Hands one batch of messages to the window's scene. Kept out of `deliverMessages`, which runs every
+-- frame for every window: LuaJIT does not compile a function that defines a closure on any of its
+-- return paths (bytecode UCLO).
+local function deliver(self, inbox)
     self:call(function()
         for _, message in ipairs(inbox) do
             local ok, failure = pcall(receive, self, message)
@@ -184,6 +180,17 @@ function WindowObject:deliverMessages()
             end
         end
     end)
+end
+
+-- Delivers the queued messages; the frame loop does it before the scenes update.
+function WindowObject:deliverMessages()
+    local record = self._record
+    local inbox = record.inbox
+    if not inbox or #inbox == 0 or not record.raw then
+        return
+    end
+    record.inbox = nil
+    deliver(self, inbox)
 end
 
 -- Parent, children, modality ---------------------------------------------------------------------

@@ -5,7 +5,11 @@
 --   every group;
 -- - node lookups cache what each key is, and a key or signal added to a class later is still found;
 -- - an Image or Canvas on a surface (a texture imported from a glb) keeps the frame cache stable
---   until its pixels change.
+--   until its pixels change;
+-- - a geometry drawn by many instanced batches keeps one vertex array per batch from frame to
+--   frame instead of rebuilding them all (a cap of 8 per mesh did, about 48 a frame in a game);
+-- - functions that run every frame define no closures: LuaJIT cannot compile a function that
+--   does on any of its return paths (bytecode UCLO), nor a trace through a closure (FNEW).
 local Module = {}
 
 local function newWorld()
@@ -152,7 +156,116 @@ local function surfaceTextures(self)
     canvas:release()
 end
 
+local function vertexArrays(self)
+    local graphics = katsa.graphics
+    local Core = require('source.katsa.graphics.gl.core')
+    local geometry = graphics.newMesh({ { 'VertexPosition', 'float', 2 } }, {
+        { 0, 0 },
+        { 1, 0 },
+        { 0, 1 },
+    }, 'triangles')
+    local shader = graphics.newShader([[
+attribute vec2 Offset;
+vec4 position(mat4 transformProjection, vec4 vertexPosition) {
+    return transformProjection * (vertexPosition + vec4(Offset, 0.0, 0.0));
+}]])
+    local batches = {}
+    for i = 1, 12 do
+        batches[i] = graphics.newMesh({ { 'Offset', 'float', 2 } }, { { i, 0 } }, 'points')
+    end
+    local canvas = graphics.newCanvas(16, 16)
+    local function frame(count)
+        graphics.setCanvas(canvas)
+        graphics.setShader(shader)
+        for i = 1, count do
+            geometry:attachAttribute('Offset', batches[i], 'perinstance')
+            graphics.drawInstanced(geometry, 1)
+        end
+        graphics.setShader()
+        graphics.setCanvas()
+        Core.presentedFrames = Core.presentedFrames + 1
+    end
+    frame(12)
+    local first = {}
+    for i, vao in ipairs(geometry._res.vaos) do
+        first[i] = vao
+    end
+    frame(12)
+    local same = #geometry._res.vaos == 12
+    for i, vao in ipairs(geometry._res.vaos) do
+        same = same and first[i] == vao
+    end
+    self:check(
+        same,
+        'Twelve batches of one geometry reuse their 12 vertex arrays in the next frame'
+    )
+    frame(2)
+    frame(2)
+    -- A new batch needs a new vertex array: the ten unused for two frames make room.
+    batches[1]:release()
+    batches[1] = graphics.newMesh({ { 'Offset', 'float', 2 } }, { { 0, 1 } }, 'points')
+    frame(1)
+    self:check(
+        geometry._vaoCount <= 8,
+        'Vertex arrays not drawn with lately are freed once the mesh needs a new one: '
+            .. geometry._vaoCount
+    )
+    geometry:release()
+    for _, mesh in ipairs(batches) do
+        mesh:release()
+    end
+    shader:release()
+    canvas:release()
+end
+
+-- Functions that run every frame and must stay compilable (see the header).
+local function noClosures(self)
+    local util = require('jit.util')
+    local Resources = require('source.engine.core.resources')
+    local world = newWorld()
+    local renderer = require('source.engine.graphics.pipeline.renderer').new(world.resources)
+    local font = katsa.graphics.newFont(12)
+    local canvas = katsa.graphics.newCanvas(4, 4)
+    local node = world:create('Mesh3D', { name = 'Probe' })
+    local hot = {
+        ['Font:_lineQuads'] = font._lineQuads,
+        ['Canvas:_resolve'] = canvas._resolve,
+        ['Resources:imageVariant'] = Resources.imageVariant,
+        ['Text.drawLabel'] = require('source.engine.ui.drawing.text').drawLabel,
+        ['Modifiers.textStrokes'] = require('source.engine.ui.drawing.modifiers').textStrokes,
+        ['Compositor.draw'] = require('source.engine.ui.drawing.compositor').draw,
+        ['Triggers.step'] = require('source.engine.physics.3d.triggers').step,
+        ['Physics:drawDebug'] = rawget(require('source.engine.physics.3d'), 'drawDebug'),
+        ['Shadows:update'] = renderer.shadows.update,
+        ['ShadowCache:scan'] = require('source.engine.graphics.shadows.shadowCache').scan,
+        ['Gizmos:update'] = require('source.engine.graphics.debug.gizmos').update,
+        ['particle lighting bind'] = require('source.engine.particles.3d.lighting').bind,
+        ['WindowObject:deliverMessages'] = require('source.katsa.core.window.object').deliverMessages,
+        ['Node destroy'] = require('source.engine.nodes.core.lifecycle').destroy,
+        ['Node.adopt'] = require('source.engine.nodes.core.baseNode').adopt,
+        ['Mesh:_bindAttributes'] = require('source.katsa.graphics.objects.vertexArrays')._bindAttributes,
+    }
+    local names = {}
+    for name in pairs(hot) do
+        names[#names + 1] = name
+    end
+    table.sort(names)
+    for _, name in ipairs(names) do
+        local fn = hot[name]
+        self:check(
+            type(fn) == 'function' and not util.funcinfo(fn).children,
+            name .. ' defines no closure'
+        )
+    end
+    node:destroy()
+    renderer:release()
+    font:release()
+    canvas:release()
+end
+
 function Module.run(self)
+    noClosures(self)
+    vertexArrays(self)
     surfaceTextures(self)
     cascades(self)
     batching(self)
