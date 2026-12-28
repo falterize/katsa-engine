@@ -67,6 +67,9 @@ function Core.forgetFramebuffer(id)
     if Core.boundFramebuffer == id then
         Core.boundFramebuffer = nil
     end
+    if Core.onRenderTargetDeleted then
+        Core.onRenderTargetDeleted()
+    end
     if Core.onFramebufferDeleted then
         Core.onFramebufferDeleted(id)
     end

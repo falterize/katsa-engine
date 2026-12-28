@@ -56,7 +56,7 @@ mesh; the transform arguments follow as in draw.
 
 ## `drawToWindow`
 
-Source: source/katsa/graphics/gl/frame.lua:473
+Source: source/katsa/graphics/gl/frame.lua:488
 
     function G.drawToWindow(record, fn)
 
@@ -469,7 +469,7 @@ Restores the state saved by the matching push. Popping more than was pushed is a
 
 ## `present`
 
-Source: source/katsa/graphics/gl/frame.lua:410
+Source: source/katsa/graphics/gl/frame.lua:425
 
     function G.present()
 
@@ -519,7 +519,7 @@ Re-applies the viewport and scissor after the window or the canvas changed size.
 
 ## `reset`
 
-Source: source/katsa/graphics/gl/frame.lua:484
+Source: source/katsa/graphics/gl/frame.lua:499
 
     function G.reset()
 
@@ -765,7 +765,7 @@ true, or false and the compiler message. gles checks the mobile dialect.
 
 ## `withWindow`
 
-Source: source/katsa/graphics/gl/frame.lua:446
+Source: source/katsa/graphics/gl/frame.lua:461
 
     function G.withWindow(record, fn)
 

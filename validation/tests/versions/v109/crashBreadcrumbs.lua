@@ -69,6 +69,30 @@ vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen) { return color; }
         loaded.glPolygonMode == nil and not asked.glPolygonMode and loaded.glGenQueries ~= nil,
         'On GLES the desktop-only GL entry points are not looked up'
     )
+
+    -- A render target deleted while GPU timer queries are in flight retires the whole set: they
+    -- are never read, restarted or deleted (the Mali driver faulted there on a rotation).
+    local Frame = require('source.katsa.graphics.gl.frame')
+    katsa.graphics.present()
+    katsa.graphics.present()
+    local before = Frame.gpuTimerQueries()
+    if before then
+        local canvas = katsa.graphics.newCanvas(8, 8)
+        katsa.graphics.setCanvas(canvas)
+        katsa.graphics.clear(0, 0, 0, 1)
+        katsa.graphics.setCanvas()
+        canvas:release()
+        katsa.graphics.present()
+        local retired = Frame.gpuTimerQueries() == nil
+        katsa.graphics.present()
+        local after = Frame.gpuTimerQueries()
+        self:check(
+            retired and after and after ~= before,
+            'A render target deleted during a GPU timing retires the queries; a new set follows'
+        )
+    else
+        self:check(true, 'No GPU timer queries on this GPU: nothing to retire')
+    end
 end
 
 return Module

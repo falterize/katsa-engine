@@ -305,6 +305,16 @@ local GPU_TIME_ELAPSED, GPU_AVAILABLE, GPU_RESULT, GPU_DISJOINT = 0x88BF, 0x8867
 local timer = { queries = nil, head = 1, active = false, pending = {} }
 local RING = 4
 
+-- A framebuffer deleted while queries are in flight (a resize, a density change, a scene load) ends
+-- them all: the Mali driver faults reading or restarting a query whose interval saw a render target
+-- deleted. Those query objects are never touched again, not even deleted (the driver walks the same
+-- data then); a fresh set is made the next frame. A few small objects per resize stay behind.
+Core.onRenderTargetDeleted = function()
+    if timer.queries and (timer.active or next(timer.pending)) then
+        timer.abandoned = true
+    end
+end
+
 local function timerReady()
     if timer.queries == nil then
         timer.queries = false
@@ -334,6 +344,11 @@ local function gpuTimerEnd()
 end
 
 local function gpuTimerBegin()
+    if timer.abandoned then
+        timer.queries, timer.abandoned, timer.pending, timer.head = nil, false, {}, 0
+        stats.gpuMilliseconds = nil
+        return
+    end
     local queries = timerReady()
     if not queries then
         return
@@ -515,5 +530,10 @@ end
 
 M.applyViewport = applyViewport
 M.rootCanvas = rootCanvas
+-- The GPU timer's query set (nil before the first present, false without timer queries): tests
+-- check that a deleted render target retires it.
+function M.gpuTimerQueries()
+    return timer.queries
+end
 
 return M
