@@ -11,6 +11,47 @@ local SLOW_EVENTS_MS = 30
 -- (a file append and a logcat write each) would add to the slowness it reports.
 local SLOW_EVENTS_EVERY = 1
 
+-- Where a slow event phase went: time and count per handler name, the OS pump ('pump') and the
+-- rest ('reading events': the platform's poll, which translates and merges what the OS queued).
+local EventParts = {}
+EventParts.__index = EventParts
+
+function EventParts.new()
+    return setmetatable({ time = {}, count = {}, names = {} }, EventParts)
+end
+
+function EventParts:clear()
+    local names = self.names
+    for i = #names, 1, -1 do
+        self.time[names[i]], self.count[names[i]], names[i] = nil, nil, nil
+    end
+end
+
+function EventParts:add(name, seconds)
+    if not self.time[name] then
+        self.names[#self.names + 1] = name
+        self.time[name], self.count[name] = 0, 0
+    end
+    self.time[name] = self.time[name] + seconds
+    self.count[name] = self.count[name] + 1
+end
+
+-- "reading events 30 ms (40), touchmoved 13 ms (3), pump 2 ms (1)": the `limit` largest parts.
+function EventParts:describe(limit)
+    local names, time, count = self.names, self.time, self.count
+    table.sort(names, function(a, b)
+        return time[a] > time[b]
+    end)
+    local parts = {}
+    for i = 1, math.min(limit, #names) do
+        local name = names[i]
+        parts[i] = ('%s %.0f ms (%d)'):format(name, time[name] * 1000, count[name])
+    end
+    return table.concat(parts, ', ')
+end
+
+FrameLoop.EventParts = EventParts
+
 function FrameLoop.run()
     if katsa.load then
         katsa.load(katsa.arg.parseGameArguments(arg), arg)
@@ -22,7 +63,7 @@ function FrameLoop.run()
     Runtime.timings = timings
     local perf = katsa.log and PerfLog.enabled() and PerfLog.new() or nil
     local previousStarted
-    local slowName, slowTime = 'pump', 0
+    local eventParts = EventParts.new()
     local slowReported = -math.huge
     return function()
         local started = katsa.timer.getTime()
@@ -39,8 +80,11 @@ function FrameLoop.run()
         previousStarted = started
         if katsa.event then
             Breadcrumbs.phase('events')
+            eventParts:clear()
             katsa.event.pump()
-            slowName, slowTime = 'pump', katsa.timer.getTime() - started
+            local pumped = katsa.timer.getTime() - started
+            eventParts:add('pump', pumped)
+            local handled = 0
             for name, a, b, c, d, e, f in katsa.event.poll() do
                 if name == 'quit' and (not katsa.quit or not katsa.quit()) then
                     return a or 0
@@ -49,15 +93,15 @@ function FrameLoop.run()
                 Breadcrumbs.phase(name)
                 katsa.handlers[name](a, b, c, d, e, f)
                 local spent = katsa.timer.getTime() - before
-                if spent > slowTime then
-                    slowName, slowTime = name, spent
-                end
+                eventParts:add(name, spent)
+                handled = handled + spent
             end
+            eventParts:add('reading events', katsa.timer.getTime() - started - pumped - handled)
         end
         local updated = katsa.timer.getTime()
         JitGuard.update(updated)
         local events = (updated - started) * 1000
-        -- A long event phase is either the OS (the pump) or one handler; say which.
+        -- A long event phase is the OS (the pump), reading the queue or the handlers; say which.
         if
             events > SLOW_EVENTS_MS
             and katsa.log
@@ -65,11 +109,7 @@ function FrameLoop.run()
         then
             slowReported = updated
             katsa.log.warn(
-                ('Slow event phase: %.0f ms, longest part "%s" %.0f ms'):format(
-                    events,
-                    slowName,
-                    slowTime * 1000
-                ),
+                ('Slow event phase: %.0f ms | %s'):format(events, eventParts:describe(3)),
                 'Events',
                 false
             )

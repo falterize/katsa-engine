@@ -103,6 +103,22 @@ function Module.run(self)
         'The perf log times the GL calls for one window per scene and logs them: '
             .. tostring(lines[1])
     )
+    -- A slow event phase names its largest parts with their time and count.
+    local Parts = require('source.engine.core.loop.frameLoop').EventParts
+    local parts = Parts.new()
+    parts:add('pump', 0.002)
+    parts:add('touchmoved', 0.004)
+    parts:add('touchmoved', 0.009)
+    parts:add('reading events', 0.030)
+    parts:add('keypressed', 0.001)
+    local text = parts:describe(3)
+    self:check(
+        text == 'reading events 30 ms (1), touchmoved 13 ms (2), pump 2 ms (1)',
+        'A slow event phase is split into its largest parts: ' .. text
+    )
+    parts:clear()
+    parts:add('pump', 0.001)
+    self:check(parts:describe(3) == 'pump 1 ms (1)', 'Each frame starts the parts afresh')
 end
 
 return Module
