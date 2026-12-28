@@ -1,5 +1,6 @@
 -- Window metrics, setup, present, screenshots and reset.
 
+local Breadcrumbs = require('source.katsa.host.breadcrumbs')
 local ffi = require('ffi')
 local Core = require('source.katsa.graphics.gl.core')
 local Texture = require('source.katsa.graphics.objects.texture')
@@ -410,6 +411,8 @@ function G.present()
     State.requireReady()
     State.flush()
     assert(not S.canvases, 'present cannot be called while a Canvas is active.')
+    -- The steps are named for the native crash report: a GPU driver may fault at any of them.
+    Breadcrumbs.phase('present: end GPU timer')
     gpuTimerEnd()
     require('source.katsa.graphics.gl.gl').report()
     if #State.screenshots > 0 then
@@ -424,9 +427,13 @@ function G.present()
             end
         end
     end
+    Breadcrumbs.phase('present: draw root canvas')
     M.presentRoot()
+    Breadcrumbs.phase('present: swap buffers')
     Core.platform:swap()
+    Breadcrumbs.phase('present: read and start GPU timer')
     gpuTimerBegin()
+    Breadcrumbs.phase('present: delete GL objects')
     Core.collect()
     stats.drawcalls, stats.drawcallsbatched, stats.canvasswitches, stats.shaderswitches = 0, 0, 0, 0
     applyViewport()
