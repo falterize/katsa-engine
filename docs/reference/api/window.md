@@ -41,6 +41,7 @@ window creation and queries.
 | `katsa.window.getMode()` | Returns width, height and the flags table the window was opened with (fullscreen, resizable, vsync, msaa, borderless ...). |
 | `katsa.window.getNativeHandle()` | The native handle of the window on Windows (an HWND pointer), nil elsewhere. |
 | `katsa.window.getOpacity()` | Returns the window opacity, 0 (invisible) to 1 (opaque). |
+| `katsa.window.getOrientation()` | Returns the orientation the game asked for: 'Any', 'Landscape' or 'Portrait'. |
 | `katsa.window.getOverscan()` | Returns the overscan in pixels that setOverscan applied to this window (0 when off). |
 | `katsa.window.getPosition()` | Returns the window position on the desktop in OS pixels: x, y. |
 | `katsa.window.getSafeArea()` | Returns the area of the window that is free of notches and system bars: x, y, width, height in logical units. The whole window on desktop platforms. |
@@ -72,6 +73,7 @@ window creation and queries.
 | `katsa.window.setMinimumSize(width, height)` | Sets the smallest size the user can resize the window to. Does not change the current size. |
 | `katsa.window.setMode(width, height, flags)` | Opens or changes the window: width, height and a flags table (fullscreen, resizable, borderless, vsync, msaa, minwidth, minheight ...). Returns true, or false and a message. |
 | `katsa.window.setOpacity(opacity)` | Opacity of the main window (0..1); with the `transparent` window flag the framebuffer also keeps alpha, so a background cleared with alpha 0 shows the desktop where the compositor allows. |
+| `katsa.window.setOrientation(orientation)` | Fixes which way a phone may turn the game, or frees it: 'Landscape' (both landscape sides), 'Portrait' (both portrait sides) or 'Any' (every side, following the person's rotation lock). Starts as conf.lua `app.orientation`. Returns true when the screen follows it now (Android); on the desktop nothing turns and this returns false, keeping the setting for getOrientation. |
 | `katsa.window.setOverscan(pixels)` | Overscan, after Godot's fullscreen window: a window that covers its display is made `pixels` wider (half on each side, 2 when true) and clipped back to the display, so Windows does not treat it as an exclusive fullscreen window (the black frame when it starts to change size). The game does not feel it: the content size stays the display's (the picture is centred in the wider window at scale 1 and the rim is clipped away by setRegion), so layout, pointer and sizes are those of the display. Call it on a window that has the size of its display; setOverscan(0) (or false) takes it away and restores the window and its content settings. It replaces the content settings while it is on. Returns the overscan in pixels. |
 | `katsa.window.setOwned(owned)` | Owned (the default of created windows): stays above the main window and minimises with it. Free: an independent top-level window. The main window has no owner. |
 | `katsa.window.setPlatform(p)` | Connects the window layer to a platform backend. Called once by the host at start; games do not call it. |

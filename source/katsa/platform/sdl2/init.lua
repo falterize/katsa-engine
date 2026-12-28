@@ -205,6 +205,9 @@ local Platform = {}
 for name, method in pairs(require('./contentMethods')) do
     Platform[name] = method
 end
+for name, method in pairs(require('./orientationMethods')) do
+    Platform[name] = method
+end
 Platform.__index = Platform
 
 local function sdlError(sdl)
@@ -250,6 +253,11 @@ function Platform.new(config)
         rects = { ffi.new('int[1]'), ffi.new('int[1]') },
     }, Platform)
     self:initGamepads()
+    -- conf.lua app.orientation, before the window exists: SDL applies it when it creates one. An
+    -- unknown name is reported by katsa.app (conf.app) and leaves the default.
+    if not pcall(self.setOrientation, self, self.config.orientation or 'Any') then
+        self:setOrientation('Any')
+    end
     return self
 end
 

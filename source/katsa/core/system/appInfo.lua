@@ -4,6 +4,7 @@
 local AppInfo = {}
 
 local MAX_LENGTH = 250
+local Orientations = require('source.katsa.core.system.orientations')
 
 -- '1.2.3' -> '1.2.3.0'; anything else keeps its leading numbers (at most four, each below 65536).
 function AppInfo.numericVersion(text)
@@ -41,6 +42,7 @@ function AppInfo.resolve(conf)
         assemblyVersion = app.assemblyVersion or AppInfo.numericVersion(version),
         packageId = app.packageId or ('com.katsa.' .. identity:lower():gsub('[^%w]+', '')),
         icon = app.icon,
+        orientation = app.orientation or 'Any',
     }
     local problems = {}
     for key, value in pairs(info) do
@@ -50,6 +52,8 @@ function AppInfo.resolve(conf)
             problems[#problems + 1] = 'conf.app.' .. key .. ' is longer than 250 characters'
         end
     end
+    -- What the packager writes into the APK manifest.
+    info.screenOrientation = Orientations.get(info.orientation, 'conf.app.orientation').android
     return info, problems
 end
 

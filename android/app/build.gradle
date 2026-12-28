@@ -21,7 +21,11 @@ android {
         // Change these for your own game, or pass -PkatsaAppId / -PkatsaAppName (the bench APK does,
         // so it installs next to the game instead of replacing it).
         applicationId project.findProperty('katsaAppId') ?: appInfo.getProperty('appId', 'org.katsa.game')
-        manifestPlaceholders = [appLabel: project.findProperty('katsaAppName') ?: appInfo.getProperty('appName', 'Katsa Game')]
+        manifestPlaceholders = [
+            appLabel: project.findProperty('katsaAppName') ?: appInfo.getProperty('appName', 'Katsa Game'),
+            // conf.lua app.orientation as prepare.py writes it (source/katsa/core/system/orientations.lua).
+            screenOrientation: appInfo.getProperty('screenOrientation', 'fullUser'),
+        ]
         minSdk 24
         targetSdk 34
         versionCode appInfo.getProperty('versionCode', '1').toInteger()

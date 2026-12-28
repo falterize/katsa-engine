@@ -70,6 +70,12 @@ function Panel.new(ui, parent)
             end,
         },
         {
+            'Share',
+            function()
+                self:share()
+            end,
+        },
+        {
             'Window',
             function(node)
                 self:toggleScope(node)
@@ -158,6 +164,21 @@ function Panel:copy()
     self.message = 'Copied '
         .. Export.copy(katsa.log.entries(self.filter, nil, self:windowKey()))
         .. ' entries'
+    self.dirty = true
+end
+
+-- Saves the (filtered) log as a .log file and opens the system share sheet with it (Android), so
+-- the file goes straight to a messenger or mail. Elsewhere the file is saved and its path shown.
+function Panel:share()
+    local ok, path = pcall(function()
+        return Export.save(katsa.log.entries(self.filter, nil, self:windowKey()), 'log')
+    end)
+    if not ok then
+        self.message = 'Share failed: ' .. tostring(path)
+    else
+        local shared, reason = katsa.system.shareFile(path, 'Share the log')
+        self.message = shared and ('Sharing ' .. path) or reason
+    end
     self.dirty = true
 end
 

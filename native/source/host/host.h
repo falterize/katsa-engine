@@ -54,6 +54,11 @@ void host_android_redirect_output(void);
 __attribute__((visibility("default"))) int katsa_android_notify(int id, const char* title, const char* text, int kind);
 __attribute__((visibility("default"))) void katsa_android_cancel_notification(int id);
 __attribute__((visibility("default"))) int katsa_android_notification_permission(int request);
+/* Opens the share sheet with a file of the app's storage (the save directory); 1 when it opened. */
+__attribute__((visibility("default"))) int katsa_android_share_file(const char* path, const char* title);
+/* Turns the activity to an orientation named as android:screenOrientation spells it
+ * (source/katsa/core/system/orientations.lua); 1 when the name is known. */
+__attribute__((visibility("default"))) int katsa_android_set_orientation(const char* orientation);
 #endif
 /* Installs fatal-signal handlers; returns the file that receives the report, or NULL. */
 const char* host_android_install_crash_handler(void);

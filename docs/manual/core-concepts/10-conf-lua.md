@@ -88,6 +88,7 @@ Every `app` field is an optional string used by the packagers (Windows file prop
 | `fileVersion`, `assemblyVersion` | `version` as four numbers | numeric versions (also the Android version code) |
 | `packageId` | `com.katsa.<identity>` | the bundle and Android application id |
 | `icon` | the engine icon | the window, program and launcher icon |
+| `orientation` | `Any` | which way a phone may turn the game: `Any`, `Landscape` (both landscape sides) or `Portrait` (both portrait sides); the APK manifest and SDL's orientation hint |
 
 ## Every scene key
 

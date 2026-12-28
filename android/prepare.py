@@ -179,6 +179,8 @@ def write_app_info(game, project=None):
     lines = {
         'appId': info['packageId'], 'appName': info['product'],
         'versionName': info['version'], 'versionCode': str(max(code, 1)),
+        # conf.lua app.orientation, resolved by source/katsa/core/system/orientations.lua.
+        'screenOrientation': info['screenOrientation'],
     }
     (HERE / 'app' / 'katsa-app.properties').write_text(
         ''.join(f'{key}={value}\n' for key, value in lines.items()), encoding='utf-8'

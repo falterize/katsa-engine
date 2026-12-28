@@ -4,18 +4,24 @@ import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
+import android.content.ClipData;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Matrix;
 import android.graphics.Rect;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.RelativeLayout;
+
+import java.io.File;
+import java.util.Locale;
 
 import org.libsdl.app.SDLActivity;
 import org.libsdl.app.SDLSurface;
@@ -112,6 +118,94 @@ public class KatsaActivity extends SDLActivity {
         } catch (PackageManager.NameNotFoundException ignored) {
         }
         return 720;
+    }
+
+    // ---- Orientation (katsa.window.setOrientation; the C side is native/source/host/android.c) ----
+
+    /**
+     * Turns the activity to `orientation`, spelled as android:screenOrientation spells it (the
+     * names come from source/katsa/core/system/orientations.lua). Returns false for another name.
+     */
+    public boolean setOrientation(String orientation) {
+        final int requested;
+        switch (orientation) {
+            case "fullUser":
+                requested = ActivityInfo.SCREEN_ORIENTATION_FULL_USER;
+                break;
+            case "sensorLandscape":
+                requested = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE;
+                break;
+            case "sensorPortrait":
+                requested = ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT;
+                break;
+            default:
+                return false;
+        }
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                setRequestedOrientation(requested);
+            }
+        });
+        return true;
+    }
+
+    // ---- Sharing (katsa.system.shareFile; the C side is native/source/host/android.c) ----
+
+    /** The MIME type of a file, by its extension; receiving apps filter on it. */
+    public static String mimeType(String path) {
+        String name = path == null ? "" : path.toLowerCase(Locale.ROOT);
+        if (name.endsWith(".log") || name.endsWith(".txt")) {
+            return "text/plain";
+        }
+        if (name.endsWith(".json")) {
+            return "application/json";
+        }
+        if (name.endsWith(".csv")) {
+            return "text/csv";
+        }
+        if (name.endsWith(".png")) {
+            return "image/png";
+        }
+        if (name.endsWith(".jpg") || name.endsWith(".jpeg")) {
+            return "image/jpeg";
+        }
+        return "application/octet-stream";
+    }
+
+    /**
+     * Opens the system share sheet with one file of the app's storage (the save directory). Returns
+     * false when the file is outside that storage or missing; the sheet itself opens on the UI
+     * thread.
+     */
+    public boolean shareFile(String path, String title) {
+        final Uri uri;
+        try {
+            File file = new File(path);
+            if (!file.isFile()) {
+                return false;
+            }
+            uri = KatsaFileProvider.uriFor(this, file);
+        } catch (java.io.IOException problem) {
+            return false;
+        }
+        if (uri == null) {
+            return false;
+        }
+        final Intent send = new Intent(Intent.ACTION_SEND)
+            .setType(mimeType(path))
+            .putExtra(Intent.EXTRA_STREAM, uri)
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        // The grant travels with the ClipData to the app chosen in the sheet.
+        send.setClipData(ClipData.newRawUri(null, uri));
+        final Intent chooser = Intent.createChooser(send, title);
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                startActivity(chooser);
+            }
+        });
+        return true;
     }
 
     // ---- Notifications (katsa.notification; the C side is native/source/host/android.c) ----

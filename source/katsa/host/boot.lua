@@ -248,6 +248,7 @@ local function run(host)
     local platform, message = Platform.new({
         title = config.window and config.window.title,
         headless = headless,
+        orientation = type(conf.app) == 'table' and conf.app.orientation or nil,
     })
     if not platform then
         report('Cannot start the platform layer: ' .. tostring(message))

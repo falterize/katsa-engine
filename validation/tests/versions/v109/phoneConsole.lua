@@ -1,4 +1,5 @@
--- The phone console: a three-finger gesture, the copy button and the tap-to-copy failure screen.
+-- The phone console: a three-finger gesture, the copy and share buttons and the tap-to-copy failure
+-- screen.
 local Gesture = require('source.engine.debug.console.touchGesture')
 local Export = require('source.engine.debug.log.logExport')
 local Empty = require('source.engine.scenes.startup.empty')
@@ -30,6 +31,26 @@ function Module.run(self)
         count > 0 and copied:find('phone console probe', 1, true),
         'Copy puts the log on the clipboard'
     )
+
+    -- Share saves a .log file (the text Copy gives) and hands it to the share sheet.
+    local path = Export.save(katsa.log.entries(), 'log')
+    local saved = katsa.filesystem.read(path)
+    self:check(
+        path:match('^logs/console%-.+%.log$') and saved:find('phone console probe', 1, true),
+        'The log is saved as a .log file for sharing: ' .. path
+    )
+    local shared, reason = katsa.system.shareFile(path, 'Share the log')
+    self:check(
+        katsa.system.canShare() == false and shared == false and reason:find(path, 1, true),
+        'Without a share sheet (desktop) shareFile says where the file is: ' .. tostring(reason)
+    )
+    self:check(
+        not pcall(katsa.system.shareFile, nil),
+        'shareFile needs the path of a file in the save directory'
+    )
+    local Panel = require('source.engine.debug.console.consolePanel')
+    self:check(type(Panel.share) == 'function', 'The console has a Share button action')
+    katsa.filesystem.remove(path)
 
     copied = nil
     local empty = Empty.new({}, { reason = 'No scene to run.' })

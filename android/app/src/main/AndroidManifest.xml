@@ -21,7 +21,7 @@
         <activity
             android:name=".KatsaActivity"
             android:exported="true"
-            android:screenOrientation="fullSensor"
+            android:screenOrientation="${screenOrientation}"
             android:launchMode="singleTask"
             android:configChanges="keyboardHidden|keyboard|orientation|screenSize|smallestScreenSize|screenLayout|uiMode|density|navigation|colorMode"
             android:resizeableActivity="true">
@@ -30,5 +30,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- Lends a file of the app's storage to the app picked in the share sheet. -->
+        <provider
+            android:name=".KatsaFileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true" />
     </application>
 </manifest>

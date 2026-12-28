@@ -251,6 +251,19 @@ function Window.cancelAttention()
     return platform ~= nil and platform:cancelFlash()
 end
 
+-- Fixes which way a phone may turn the game, or frees it: 'Landscape' (both landscape sides),
+-- 'Portrait' (both portrait sides) or 'Any' (every side, following the person's rotation lock).
+-- Starts as conf.lua `app.orientation`. Returns true when the screen follows it now (Android); on
+-- the desktop nothing turns and this returns false, keeping the setting for getOrientation.
+function Window.setOrientation(orientation)
+    return platform:setOrientation(orientation, 'katsa.window.setOrientation')
+end
+
+-- Returns the orientation the game asked for: 'Any', 'Landscape' or 'Portrait'.
+function Window.getOrientation()
+    return platform:getOrientation()
+end
+
 -- Returns the window title.
 function Window.getTitle()
     return platform:getTitle()

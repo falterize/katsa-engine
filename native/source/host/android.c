@@ -268,7 +268,7 @@ int host_load_image(HostImage* image, const char* argv0) {
 }
 
 /* ---------------------------------------------------------------------------------------------- */
-/* Notifications: methods of KatsaActivity                                                        */
+/* Notifications and sharing: methods of KatsaActivity                                            */
 /* ---------------------------------------------------------------------------------------------- */
 
 /* Calls an instance method of the activity from the game thread. The method is looked up on the
@@ -323,6 +323,52 @@ void katsa_android_cancel_notification(int id) {
     if (activity) {
         (*env)->DeleteLocalRef(env, activity);
     }
+}
+
+int katsa_android_share_file(const char* path, const char* title) {
+    JNIEnv* env = (JNIEnv*)SDL_AndroidGetJNIEnv();
+    jobject activity = (jobject)SDL_AndroidGetActivity();
+    int shared = 0;
+    if (env && activity) {
+        jmethodID method = activity_method(env, activity, "shareFile", "(Ljava/lang/String;Ljava/lang/String;)Z");
+        if (method) {
+            jstring java_path = (*env)->NewStringUTF(env, path);
+            jstring java_title = (*env)->NewStringUTF(env, title);
+            shared = (*env)->CallBooleanMethod(env, activity, method, java_path, java_title);
+            if ((*env)->ExceptionCheck(env)) {
+                (*env)->ExceptionClear(env);
+                shared = 0;
+            }
+            (*env)->DeleteLocalRef(env, java_path);
+            (*env)->DeleteLocalRef(env, java_title);
+        }
+    }
+    if (activity) {
+        (*env)->DeleteLocalRef(env, activity);
+    }
+    return shared;
+}
+
+int katsa_android_set_orientation(const char* orientation) {
+    JNIEnv* env = (JNIEnv*)SDL_AndroidGetJNIEnv();
+    jobject activity = (jobject)SDL_AndroidGetActivity();
+    int applied = 0;
+    if (env && activity) {
+        jmethodID method = activity_method(env, activity, "setOrientation", "(Ljava/lang/String;)Z");
+        if (method) {
+            jstring java_orientation = (*env)->NewStringUTF(env, orientation);
+            applied = (*env)->CallBooleanMethod(env, activity, method, java_orientation);
+            if ((*env)->ExceptionCheck(env)) {
+                (*env)->ExceptionClear(env);
+                applied = 0;
+            }
+            (*env)->DeleteLocalRef(env, java_orientation);
+        }
+    }
+    if (activity) {
+        (*env)->DeleteLocalRef(env, activity);
+    }
+    return applied;
 }
 
 int katsa_android_notification_permission(int request) {

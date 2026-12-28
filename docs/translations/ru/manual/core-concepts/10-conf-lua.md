@@ -74,7 +74,7 @@ return {
 
 Ключи `window`: `width`, `height` (1280 x 720 с учётом DPI системы), `minwidth`, `minheight` (320 x 240), `title`, `resizable` (`true`), `borderless`, `fullscreen`, `fullscreentype` (`desktop` или `exclusive`), `vsync` (`true`, `false` или `adaptive`; на Android включён по умолчанию), `msaa`, `depth` (24), `stencil` (8), `highdpi` (`true`), `x`, `y` (по центру) и `content` для масштабирования содержимого (`width`, `height`, `mode` = `Disabled`/`CanvasItems`/`Viewport`, `aspect`, `scaleMode`, `factor`, `filter`, `displayScale`, `layoutScale`).
 
-## Данные приложения
+## Данные приложения { #application-info }
 
 Каждое поле `app` — необязательная строка; их читают упаковщики (свойства файла Windows, пакет macOS, файл `.desktop` Linux, подпись Android) и `katsa.app`:
 
@@ -88,6 +88,7 @@ return {
 | `fileVersion`, `assemblyVersion` | `version` из четырёх чисел | числовые версии (и код версии Android) |
 | `packageId` | `com.katsa.<identity>` | идентификатор пакета и приложения Android |
 | `icon` | значок движка | значок окна, программы и ярлыка |
+| `orientation` | `Any` | куда телефон может поворачивать игру: `Any`, `Landscape` (обе альбомные стороны) или `Portrait` (обе портретные); манифест APK и подсказка ориентации SDL |
 
 ## Все ключи сцены
 

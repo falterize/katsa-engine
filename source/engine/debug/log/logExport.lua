@@ -1,5 +1,5 @@
--- Console export: JSON or CSV snapshots of katsa.log entries, written to `logs/` in the save
--- directory. Serialization is manual and never runs while idle.
+-- Console export: JSON, CSV or plain-text (`log`) snapshots of katsa.log entries, written to `logs/`
+-- in the save directory. Serialization is manual and never runs while idle.
 local Json = require('vendor.json')
 local Csv = require('./csv')
 local Version = require('../../core.version')
@@ -31,8 +31,10 @@ function Export.build(entries, format)
             lines[#lines + 1] = Csv.row(values, #columns)
         end
         return table.concat(lines, '\r\n') .. '\r\n'
+    elseif format == 'log' then
+        return Export.text(entries) .. '\n'
     end
-    error('Unknown log export format: ' .. tostring(format))
+    error('Unknown log export format: ' .. tostring(format) .. ' (json, csv or log)')
 end
 
 -- Plain text, one line per entry, for the clipboard and the failure screens.
