@@ -1,5 +1,5 @@
 -- On-screen console: level filter (All / Warn / Error), text filter-free tail of katsa.log,
--- JSON/CSV export and Clear. Refreshes only while visible and only when entries arrive.
+-- JSON/CSV export, Copy, Share (a .log file to the system share sheet) and Clear. Refreshes only while visible and only when entries arrive.
 local Export = require('../log.logExport')
 
 local Panel = {}
@@ -7,6 +7,12 @@ Panel.__index = Panel
 
 local LINES = 200
 local ROW = 15 -- pixel height of one 12 px log line
+-- The buttons share the width of the panel, so all of them stay on screen on a phone held upright
+-- (about 540 units wide): a row of fixed-width buttons ran past the edge from the seventh on. The
+-- status line has a row of its own below them.
+local BUTTONS_Y, BUTTON_HEIGHT, BUTTON_GAP = 8, 26, 4
+local STATUS_Y, STATUS_HEIGHT = BUTTONS_Y + BUTTON_HEIGHT + 4, 18
+local LOG_Y = STATUS_Y + STATUS_HEIGHT + 4
 local TAGS = { log = ' ', warn = 'W', error = 'E' }
 
 -- The console of the window the scene runs in: it shows that window's log (the entries carry the
@@ -91,8 +97,8 @@ function Panel.new(ui, parent)
     for index, button in ipairs(buttons) do
         do
             local node = ui:labelButton({
-                position = { 0, 8 + (index - 1) * 88, 0, 8 },
-                size = { 0, 82, 0, 26 },
+                position = { (index - 1) / #buttons, BUTTON_GAP, 0, BUTTONS_Y },
+                size = { 1 / #buttons, -BUTTON_GAP, 0, BUTTON_HEIGHT },
                 text = button[1],
                 fontSize = 12,
             }, self.root)
@@ -107,16 +113,16 @@ function Panel.new(ui, parent)
         end
     end
     self.status = ui:create('Label', {
-        position = { 0, 8 + #buttons * 88, 0, 8 },
-        size = { 1, -(16 + #buttons * 88), 0, 26 },
+        position = { 0, 8, 0, STATUS_Y },
+        size = { 1, -16, 0, STATUS_HEIGHT },
         fontSize = 12,
         align = 'Left',
         verticalAlign = 'Center',
         _fixedTextLayout = true,
     }, self.root)
     self.scroll = ui:create('ScrollFrame', {
-        position = { 0, 8, 0, 40 },
-        size = { 1, -16, 1, -48 },
+        position = { 0, 8, 0, LOG_Y },
+        size = { 1, -16, 1, -(LOG_Y + 8) },
         canvasSize = { 0, 0, 0, 400 },
         backgroundColor = { 0.04, 0.05, 0.08 },
     }, self.root)

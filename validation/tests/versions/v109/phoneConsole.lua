@@ -48,8 +48,33 @@ function Module.run(self)
         not pcall(katsa.system.shareFile, nil),
         'shareFile needs the path of a file in the save directory'
     )
+    -- The buttons share the panel's width: none may start past its right edge on a narrow screen.
     local Panel = require('source.engine.debug.console.consolePanel')
-    self:check(type(Panel.share) == 'function', 'The console has a Share button action')
+    local buttons = {}
+    local fake = {}
+    local function node(props)
+        props.press = { connect = function() end }
+        return props
+    end
+    function fake:create(_, props)
+        return node(props)
+    end
+    function fake:labelButton(props)
+        buttons[#buttons + 1] = props
+        return node(props)
+    end
+    local panel = Panel.new(fake, nil)
+    local inside, share = true, false
+    for _, button in ipairs(buttons) do
+        inside = inside and button.position[1] + button.size[1] <= 1 + 1e-9 and button.size[1] > 0
+        share = share or button.text == 'Share'
+    end
+    panel:release()
+    self:check(share and type(Panel.share) == 'function', 'The console has a Share button')
+    self:check(
+        inside,
+        'All ' .. #buttons .. ' console buttons fit the width of the panel, however narrow'
+    )
     katsa.filesystem.remove(path)
 
     copied = nil
