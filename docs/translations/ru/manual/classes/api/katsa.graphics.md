@@ -9,7 +9,7 @@ Low-level API `katsa.graphics`.
 
 ## `captureScreenshot`
 
-Source: source/katsa/graphics/gl/frame.lua:271
+Source: source/katsa/graphics/gl/frame.lua:272
 
     function G.captureScreenshot(target)
 
@@ -56,7 +56,7 @@ mesh; the transform arguments follow as in draw.
 
 ## `drawToWindow`
 
-Source: source/katsa/graphics/gl/frame.lua:466
+Source: source/katsa/graphics/gl/frame.lua:473
 
     function G.drawToWindow(record, fn)
 
@@ -124,7 +124,7 @@ Returns which colour channels drawing writes: r, g, b, a booleans.
 
 ## `getDPIScale`
 
-Source: source/katsa/graphics/gl/frame.lua:219
+Source: source/katsa/graphics/gl/frame.lua:220
 
     function G.getDPIScale()
 
@@ -149,7 +149,7 @@ Returns the depth comparison ('less', 'lequal' ...) and whether depth is written
 
 ## `getDimensions`
 
-Source: source/katsa/graphics/gl/frame.lua:194
+Source: source/katsa/graphics/gl/frame.lua:195
 
     function G.getDimensions()
 
@@ -173,7 +173,7 @@ Returns which vertex order counts as the front of a triangle: 'cw' or 'ccw'.
 
 ## `getHeight`
 
-Source: source/katsa/graphics/gl/frame.lua:188
+Source: source/katsa/graphics/gl/frame.lua:189
 
     function G.getHeight()
 
@@ -213,7 +213,7 @@ Returns the triangle culling of meshes: 'none', 'back' or 'front'.
 
 ## `getPixelDimensions`
 
-Source: source/katsa/graphics/gl/frame.lua:213
+Source: source/katsa/graphics/gl/frame.lua:214
 
     function G.getPixelDimensions()
 
@@ -221,7 +221,7 @@ Returns width, height of the active canvas or window in pixels.
 
 ## `getPixelHeight`
 
-Source: source/katsa/graphics/gl/frame.lua:208
+Source: source/katsa/graphics/gl/frame.lua:209
 
     function G.getPixelHeight()
 
@@ -229,7 +229,7 @@ Returns the height of the active canvas or window in pixels.
 
 ## `getPixelWidth`
 
-Source: source/katsa/graphics/gl/frame.lua:203
+Source: source/katsa/graphics/gl/frame.lua:204
 
     function G.getPixelWidth()
 
@@ -245,7 +245,7 @@ Returns the size of points drawn with points, in pixels.
 
 ## `getRendererInfo`
 
-Source: source/katsa/graphics/gl/frame.lua:234
+Source: source/katsa/graphics/gl/frame.lua:235
 
     function G.getRendererInfo()
 
@@ -253,7 +253,7 @@ Returns the graphics driver strings: name, version, vendor, device.
 
 ## `getRootCanvas`
 
-Source: source/katsa/graphics/gl/frame.lua:124
+Source: source/katsa/graphics/gl/frame.lua:125
 
     function G.getRootCanvas()
 
@@ -281,7 +281,7 @@ Returns the shader drawing uses now, or nil for the default shader.
 
 ## `getStats`
 
-Source: source/katsa/graphics/gl/frame.lua:256
+Source: source/katsa/graphics/gl/frame.lua:257
 
     function G.getStats(into)
 
@@ -298,7 +298,7 @@ Returns the stencil comparison and reference value, or 'always', 0 when the test
 
 ## `getSystemLimits`
 
-Source: source/katsa/graphics/gl/frame.lua:240
+Source: source/katsa/graphics/gl/frame.lua:241
 
     function G.getSystemLimits()
 
@@ -306,7 +306,7 @@ Returns a table with the limits of the GPU (texturesize, multicanvas, canvasmsaa
 
 ## `getWidth`
 
-Source: source/katsa/graphics/gl/frame.lua:183
+Source: source/katsa/graphics/gl/frame.lua:184
 
     function G.getWidth()
 
@@ -332,7 +332,7 @@ transformPoint).
 
 ## `isActive`
 
-Source: source/katsa/graphics/gl/frame.lua:224
+Source: source/katsa/graphics/gl/frame.lua:225
 
     function G.isActive()
 
@@ -340,7 +340,7 @@ Returns true while the graphics module is created and the window is visible.
 
 ## `isCreated`
 
-Source: source/katsa/graphics/gl/frame.lua:229
+Source: source/katsa/graphics/gl/frame.lua:230
 
     function G.isCreated()
 
@@ -469,7 +469,7 @@ Restores the state saved by the matching push. Popping more than was pushed is a
 
 ## `present`
 
-Source: source/katsa/graphics/gl/frame.lua:409
+Source: source/katsa/graphics/gl/frame.lua:410
 
     function G.present()
 
@@ -511,7 +511,7 @@ Draws a rectangle: mode 'fill' or 'line', x, y, width, height and optional corne
 
 ## `refreshViewport`
 
-Source: source/katsa/graphics/gl/frame.lua:129
+Source: source/katsa/graphics/gl/frame.lua:130
 
     function G.refreshViewport()
 
@@ -519,7 +519,7 @@ Re-applies the viewport and scissor after the window or the canvas changed size.
 
 ## `reset`
 
-Source: source/katsa/graphics/gl/frame.lua:477
+Source: source/katsa/graphics/gl/frame.lua:484
 
     function G.reset()
 
@@ -713,7 +713,7 @@ Turns wireframe drawing of meshes on or off.
 
 ## `setup`
 
-Source: source/katsa/graphics/gl/frame.lua:138
+Source: source/katsa/graphics/gl/frame.lua:139
 
     function G.setup(platform)
 
@@ -765,7 +765,7 @@ true, or false and the compiler message. gles checks the mobile dialect.
 
 ## `withWindow`
 
-Source: source/katsa/graphics/gl/frame.lua:439
+Source: source/katsa/graphics/gl/frame.lua:446
 
     function G.withWindow(record, fn)
 
